@@ -27,11 +27,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .box{position:absolute;border:2px solid var(--line);border-radius:14px;background:rgba(12,16,21,.9)}
 .row{display:flex;align-items:center;gap:26px;font:800 48px Inter}
 .mono{font-family:Mono;font-weight:700}
+.lab{font:700 26px Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:8px 12px 7px;border-radius:5px;white-space:nowrap}
+.sub{font:700 22px Mono;letter-spacing:1.5px;color:#fff;background:#ff3b30;padding:6px 10px 5px;border-radius:4px;white-space:nowrap}
+.pin{position:absolute;display:flex;align-items:center;transform:translate(-15px,-50%)}
+.dot{width:30px;height:30px;border-radius:50%;background:#fff;border:8px solid #ff3b30;box-shadow:0 0 0 3px #fff,0 0 30px #ff3b30;margin-right:12px;flex:none}
 .bub{position:absolute;background:#fff;color:#111;font:700 34px Inter;padding:18px 26px;border-radius:26px 26px 26px 6px}
 </style></head><body>
-<div class="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
+<canvas id="gl" width="1080" height="1920" style="position:absolute;inset:0;display:none"></canvas>
+<div class="tex" id="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
+<script src="../assets/lib/topojson-client.min.js"></script>
 <div id="ov"></div>
-<script>
+<script type="module">
+import { createGlobe } from "../assets/globe.js";
 const F = +(new URLSearchParams(location.search).get("f") || 1);
 const ov = document.getElementById("ov"), H = (s) => ov.insertAdjacentHTML("beforeend", s);
 const C = { ice: "#5ad1ff", warm: "#ff9a3c", hot: "#ff3b30" };
@@ -43,15 +50,36 @@ const photo = (src, top, h, cr, lv, pos = "50% 50%") => H(`<div class="ph" style
 const legs = (x, y, run, col) => run
   ? `<g transform="translate(${x},${y})" stroke="${col}" stroke-width="12" stroke-linecap="round" fill="none"><circle cx="0" cy="-250" r="34" fill="${col}" stroke="none"/><path d="M0 -210 L-8 -100"/><path d="M-8 -190 L-60 -140 M-8 -190 L50 -150"/><path d="M-8 -100 L60 -60 L40 -10"/><path d="M-8 -100 L-70 -70 L-110 -40"/></g>`
   : `<g transform="translate(${x},${y})" stroke="${col}" stroke-width="12" stroke-linecap="round" fill="none"><circle cx="0" cy="-260" r="34" fill="${col}" stroke="none"/><path d="M0 -220 L0 -110"/><path d="M0 -200 L-50 -150 M0 -200 L45 -160"/><path d="M0 -110 L55 0"/><path d="M0 -110 L-40 -50 L-60 0"/></g>`;
+async function map(view, pins) {
+  const cv = document.getElementById("gl"); cv.style.display = "block";
+  document.getElementById("tex").style.opacity = ".45"; document.getElementById("glow").style.opacity = ".12";
+  const g = await createGlobe(cv, { W: 1080, H: 1920, base: "../assets/" });
+  const topo = await (await fetch("../assets/geo/countries-10m.json")).json();
+  const countries = topojson.feature(topo, topo.objects.countries).features;
+  const ST = (await (await fetch("../assets/geo/my-states.json")).json()).features;
+  const b = g.layer("borders", 0, { lon0: 92, lon1: 140, lat0: -6, lat1: 34, ppd: 80 });
+  b.ctx.strokeStyle = "rgba(255,255,255,.35)"; b.ctx.lineWidth = 1; for (const f of countries) { b.path(f.geometry); b.ctx.stroke(); } b.tex.needsUpdate = true;
+  const st = g.layer("states", 1, { lon0: 99, lon1: 120, lat0: 0.5, lat1: 7.5, ppd: 300 });
+  st.ctx.strokeStyle = "rgba(255,255,255,.45)"; st.ctx.lineWidth = 1.5; for (const f of ST) { st.path(f.geometry); st.ctx.stroke(); }
+  const KL = ST.find((f) => /Kuala Lumpur/.test(f.properties.name));
+  if (KL) { st.ctx.save(); st.path(KL.geometry); st.ctx.clip("evenodd"); st.ctx.fillStyle = "rgba(90,209,255,.35)"; st.ctx.fillRect(0, 0, st.OW, st.OH); st.ctx.restore();
+    st.ctx.shadowColor = "#5ad1ff"; st.ctx.shadowBlur = 20; st.ctx.strokeStyle = "#5ad1ff"; st.ctx.lineWidth = 4; st.path(KL.geometry); st.ctx.stroke(); st.ctx.shadowBlur = 0; }
+  st.tex.needsUpdate = true;
+  g.setView(view); g.render();
+  for (const [lat, lon, t, sub] of pins) { const p = g.project(lat, lon);
+    H(`<div class="pin" style="left:${p.x}px;top:${p.y}px"><div class="dot"></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><div class="lab">${t}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>`); }
+}
+const UPNM = [3.051, 101.722], PUTRAJAYA = [2.926, 101.696];
 const FR = {
   1() { glow("hot"); hud("JDP SIRI 3 · UPNM", "▲ DIPERTIKAI", "hot");
     H(`<div class="title">JALAN<br><span style="color:${C.hot}">ATAU LARI?</span></div>`);
     photo("mpress-tangkapan.jpg", 520, 560, "Video: @olahragamalaysia · Threads", "● KLIP TULAR", "50% 45%");
     H(`<svg style="position:absolute;left:0;top:0" width="1080" height="1920"><ellipse cx="420" cy="935" rx="135" ry="62" fill="none" stroke="${C.hot}" stroke-width="8"/><rect x="80" y="1110" width="430" height="52" rx="6" fill="${C.hot}"/><text x="98" y="1147" fill="#fff" font-family="Mono" font-weight="700" font-size="30">DUA KAKI TERANGKAT?</text></svg>`);
     cap("tengok betul-betul budak", "baju oren", "hot"); },
-  2() { glow("ice"); hud("MAKLUMAT ACARA", "● 14 NOV 2026", "ice");
-    H(`<div class="title">LUMBA<br><span style="color:${C.ice}">JALAN KAKI</span></div>`);
-    H(`<div class="box" style="left:80px;top:560px;width:920px;padding:40px 44px">${[["ACARA", "JUNIOR DEVELOPMENT PROGRAMME · SIRI 3"], ["TEMPAT", "STADIUM UPNM"], ["TARIKH", "14 NOV 2026"], ["PESERTA", "KANAK-KANAK"]].map(([k, v]) => `<div style="display:flex;gap:30px;padding:16px 0;border-bottom:2px solid #1b222b"><span class="mono" style="font-size:28px;color:${C.ice};width:190px;letter-spacing:2px">${k}</span><span style="font:800 40px Inter">${v}</span></div>`).join("")}</div>`);
+  async 2() { glow("ice"); await map({ lat: 3.0, lon: 101.75, dist: 0.075, tilt: 24, yShift: 0.2 }, [[UPNM[0], UPNM[1], "STADIUM UPNM", "14 NOV 2026"]]);
+    hud("SUNGAI BESI · KUALA LUMPUR", "● 14 NOV 2026", "ice");
+    H(`<div class="title" style="font-size:100px">LUMBA<br><span style="color:${C.ice}">JALAN KAKI</span></div>`);
+    H(`<div class="box" style="left:80px;top:860px;width:920px;padding:26px 36px">${[["ACARA", "JDP · SIRI 3"], ["PENGANJUR", "PERSATUAN LUMBA JALAN KAKI MALAYSIA + OLAHRAGA WP"], ["PESERTA", "KANAK-KANAK"]].map(([k, v]) => `<div style="display:flex;gap:26px;padding:12px 0;border-bottom:2px solid #1b222b"><span class="mono" style="font-size:28px;color:${C.ice};width:210px;flex:none;letter-spacing:2px">${k}</span><span style="font:800 34px/1.2 Inter">${v}</span></div>`).join("")}</div>`);
     cap("Acara lumba jalan kaki", "kanak-kanak.", "ice"); },
   3() { glow("hot"); hud("50 M SEBELUM PENAMAT", "▲ MEMINTAS", "hot");
     photo("utusan-tangkapan.png", 330, 760, "Video: @olahragamalaysia · Threads · muka dikabur", "SLOW-MO", "50% 50%");
@@ -74,9 +102,10 @@ const FR = {
     H(`<div class="box" style="left:80px;top:620px;width:920px;height:380px;padding:40px"><div class="mono" style="font-size:30px;color:${C.dim};letter-spacing:2px">BORANG BANTAHAN</div>${[0, 1, 2, 3].map((i) => `<div style="height:22px;background:#1b222b;border-radius:6px;margin-top:30px;width:${[90, 75, 82, 50][i]}%"></div>`).join("")}</div>`);
     H(`<div class="stamp" style="left:130px;top:760px;font-size:74px">BANTAHAN DITOLAK</div>`);
     cap("Bapanya buat bantahan.", "Bantahan ditolak.", "hot"); },
-  7() { glow("warm"); hud("THREADS · @OLAHRAGAMALAYSIA", "● TULAR", "warm");
-    H(`<div class="big" style="position:absolute;left:70px;top:300px;color:${C.warm};text-shadow:0 0 60px rgba(255,154,60,.5)">3.3J</div><div style="position:absolute;left:84px;top:580px;font:800 48px Inter">TONTONAN · 3,500+ KOMEN</div>`);
-    H(`<div class="box" style="left:80px;top:720px;width:920px;padding:36px 40px"><div class="mono" style="font-size:26px;color:${C.dim};letter-spacing:2px">MENTERI BELIA &amp; SUKAN · TAUFIQ JOHARI</div><div style="font:700 50px/1.25 Inter;margin-top:20px">"Atlet dan ibu bapa <span style="background:rgba(255,154,60,.35)">berhak untuk tahu</span> bagaimana keputusan itu dibuat."</div></div>`);
+  async 7() { glow("warm"); await map({ lat: 3.4, lon: 104.5, dist: 0.62, tilt: 10, yShift: 0.18 }, [[PUTRAJAYA[0], PUTRAJAYA[1], "KBS · PUTRAJAYA", "MINTA PENJELASAN"]]);
+    hud("THREADS · @OLAHRAGAMALAYSIA", "● TULAR", "warm");
+    H(`<div class="big" style="position:absolute;left:70px;top:250px;color:${C.warm};text-shadow:0 0 60px rgba(255,154,60,.5)">3.3J</div><div style="position:absolute;left:84px;top:530px;font:800 44px Inter">TONTONAN · 3,500+ KOMEN</div>`);
+    H(`<div class="box" style="left:80px;top:860px;width:920px;padding:30px 36px"><div class="mono" style="font-size:26px;color:${C.dim};letter-spacing:2px">MENTERI BELIA &amp; SUKAN · TAUFIQ JOHARI</div><div style="font:700 46px/1.25 Inter;margin-top:16px">"Atlet dan ibu bapa <span style="background:rgba(255,154,60,.35)">berhak untuk tahu</span> bagaimana keputusan itu dibuat."</div></div>`);
     cap("atlet dan ibu bapa", "berhak tahu.", "warm"); },
   8() { glow("ice"); hud("SIAPA PERLU JAWAB", "● HAKIM · PENGANJUR", "ice");
     H(`<div class="title" style="font-size:104px"><span style="color:${C.dim};text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:10px">SALAH BUDAK?</span><br><span style="color:${C.ice}">SOALAN UNTUK HAKIM</span></div>`);
@@ -88,6 +117,6 @@ const FR = {
     H(`<div class="bub" style="left:80px;top:760px">Hakim kena jelaskan</div><div class="bub" style="left:300px;top:880px;background:${C.ice}">Kesian dua-dua budak</div><div class="bub" style="left:120px;top:1000px">Video review perlu ada</div>`);
     cap("Komen", "kat bawah.", "ice"); },
 };
-FR[F]();
+await FR[F]();
 document.fonts.ready.then(() => { const imgs = [...document.images]; Promise.all(imgs.map((i) => i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))).then(() => (document.body.dataset.ready = "1")); });
 </script></body></html>
