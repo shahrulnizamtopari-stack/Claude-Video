@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  body{margin:0;background:#888;padding:20px;display:flex;flex-direction:column;gap:20px}
+  svg{display:block}
+  text{font-family:'Outfit',sans-serif}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Mark A: map pin whose negative space is an "A"; the location dot is the crossbar -->
+    <mask id="pinA" maskUnits="userSpaceOnUse" x="-120" y="-120" width="240" height="320">
+      <rect x="-120" y="-120" width="240" height="320" fill="#fff"/>
+      <path d="M-46,52 L0,-50 L46,52" fill="none" stroke="#000" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="0" cy="22" r="11" fill="#000"/>
+    </mask>
+    <g id="markA">
+      <path d="M0,184 C-34,140 -100,88 -100,0 A100,100 0 1,1 100,0 C100,88 34,140 0,184Z" mask="url(#pinA)"/>
+    </g>
+    <!-- Mark B: monoline A drawn as a route; dashed crossbar, origin dot, pin at apex -->
+    <g id="markB" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-82,100 L-14,-62" stroke-width="26"/>
+      <path d="M14,-62 L82,100" stroke-width="26"/>
+      <path d="M-24,40 l0,0 M0,40 l0,0 M24,40 l0,0" stroke-width="14"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ OPTION A ============ -->
+<svg id="optA" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1000" height="1000" fill="#0E1A3A"/>
+  <g transform="translate(500,330) scale(1.25)" fill="#FF7A1A"><use href="#markA"/></g>
+  <text x="500" y="720" text-anchor="middle" font-weight="800" font-size="118" fill="#fff" letter-spacing="6">ANIMORO</text>
+  <text x="500" y="790" text-anchor="middle" font-weight="500" font-size="38" fill="#FF7A1A" letter-spacing="26">STUDIO</text>
+
+  <rect x="1000" width="600" height="500" fill="#F6F3EE"/>
+  <g transform="translate(1110,236) scale(.52)" fill="#FF7A1A"><use href="#markA"/></g>
+  <text x="1180" y="262" font-weight="800" font-size="70" fill="#0E1A3A" letter-spacing="3">ANIMORO</text>
+  <text x="1183" y="308" font-weight="500" font-size="25" fill="#0E1A3A" letter-spacing="17" opacity=".7">STUDIO</text>
+
+  <rect x="1000" y="500" width="600" height="500" fill="#FF7A1A"/>
+  <circle cx="1300" cy="750" r="190" fill="#0E1A3A"/>
+  <g transform="translate(1300,722) scale(.78)" fill="#FF7A1A"><use href="#markA"/></g>
+</svg>
+
+<!-- ============ OPTION B ============ -->
+<svg id="optB" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1000" height="1000" fill="#0E1A3A"/>
+  <g transform="translate(500,330) scale(1.35)" stroke="#FF7A1A"><use href="#markB"/></g>
+  <circle cx="500" cy="230" r="26" fill="#fff"/><circle cx="500" cy="230" r="10" fill="#0E1A3A"/>
+  <text x="500" y="720" text-anchor="middle" font-weight="800" font-size="118" fill="#fff" letter-spacing="6">ANIMORO</text>
+  <text x="500" y="790" text-anchor="middle" font-weight="500" font-size="38" fill="#FF7A1A" letter-spacing="26">STUDIO</text>
+
+  <rect x="1000" width="600" height="500" fill="#F6F3EE"/>
+  <g transform="translate(1110,258) scale(.55)" stroke="#FF7A1A"><use href="#markB"/></g>
+  <circle cx="1110" cy="213" r="12" fill="#0E1A3A"/><circle cx="1110" cy="213" r="4.5" fill="#F6F3EE"/>
+  <text x="1180" y="262" font-weight="800" font-size="70" fill="#0E1A3A" letter-spacing="3">ANIMORO</text>
+  <text x="1183" y="308" font-weight="500" font-size="25" fill="#0E1A3A" letter-spacing="17" opacity=".7">STUDIO</text>
+
+  <rect x="1000" y="500" width="600" height="500" fill="#FF7A1A"/>
+  <circle cx="1300" cy="750" r="190" fill="#0E1A3A"/>
+  <g transform="translate(1300,760) scale(.95)" stroke="#FF7A1A"><use href="#markB"/></g>
+  <circle cx="1300" cy="680" r="20" fill="#fff"/><circle cx="1300" cy="680" r="8" fill="#0E1A3A"/>
+</svg>
+</body></html>
