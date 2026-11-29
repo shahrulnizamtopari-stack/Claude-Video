@@ -1,16 +1,16 @@
-# Skrip VO: "Didakwa Cederakan Polis, Kini Kembali ke Polis" (draf 1, ≈55 s)
+# Skrip VO: "Beri Dia Peluang?" (draf 2, sudut sokongan, ≈55 s)
 
-Fakta: `research/shuhaily-akps.md`. KES MASIH BERJALAN: nada laporan, tiada andaian bersalah.
-Hook: bekas Pengarah JSJ, didakwa cederakan 2 polis. Re-hook: dikembalikan ke PDRM, dilaporkan ke pejabat KPN.
-Isu komen: patut ke dia kembali berkhidmat dalam polis sebelum kes selesai? (soal keputusan penempatan, bukan soal bersalah)
+Fakta: `research/shuhaily-akps.md`. Sudut: rekod perkhidmatan + praduga tak bersalah + proses yang betul. Tiada serangan kepada pengadu; tiada dakwaan "dia tak bersalah" sebagai fakta.
+Hook: 29 tahun berkhidmat, satu insiden jadi tajuk utama. Re-hook: "tidak bersalah sehingga dibuktikan bersalah".
+Isu komen: patut ke kita beri dia peluang sampai mahkamah buat keputusan?
 
-Dia bekas Pengarah JSJ Bukit Aman, kemudian jadi Ketua Pengarah agensi kawalan sempadan, AKPS. Tapi sekarang, dia didakwa cederakan dua anggota polis! Dua puluh lapan September, KLIA Terminal Satu. Dua anggota Cawangan Khas sedang memantau. Pegawai AKPS rampas telefon mereka, dan bawa mereka berdua jumpa Datuk Seri Mohd Shuhaily. Rakaman CCTV tular, dan AKPS sahkan rakaman tu tulen. Dua puluh satu Oktober, Mahkamah Majistret Sepang. Dua pertuduhan menyebabkan cedera. Dia mengaku tidak bersalah. Tapi tunggu dulu! Menteri Dalam Negeri umum, dia ditamatkan dari AKPS, dan dikembalikan ke PDRM. Terbaru dilaporkan, dia kini ditempatkan di Sekretariat Ketua Polis Negara, Bukit Aman. Jadi, patut ke dia kembali berkhidmat dalam polis, sebelum kes mahkamah selesai? Komen kat bawah!
+Hampir dua puluh sembilan tahun dia berkhidmat dalam polis. Dari Ketua Polis Pulau Pinang, ke Ketua Polis Kuala Lumpur, ke Pengarah JSJ Bukit Aman. Lepas tu, dilantik Ketua Pengarah AKPS, jaga sempadan negara. Tapi satu insiden di KLIA, terus jadi tajuk utama. Dua puluh lapan September, dua anggota Cawangan Khas memantau di KLIA. Pegawai AKPS rampas telefon mereka, dan bawa mereka berjumpa Datuk Seri Mohd Shuhaily. Dia didakwa atas dua pertuduhan menyebabkan cedera, dan dia mengaku tidak bersalah. Tapi tunggu dulu! Ingat, di sisi undang-undang, seseorang tidak bersalah, sehingga dibuktikan bersalah. Kes ni belum dibicarakan pun. Dan menurut Ketua Polis Negara, penempatan semula dia, perlu lalu nasihat Peguam Negara dan perkenan Agong. Kini, dia kembali berkhidmat di Pejabat Ketua Polis Negara. Jadi, patut ke kita beri dia peluang, sampai mahkamah buat keputusan? Komen kat bawah!
 
 ## Babak peta
-1. Hook: kad profil (JSJ → AKPS) + cop "DIDAKWA CEDERAKAN 2 POLIS".
-2. Terbang ke KLIA (imej tajam): pin KLIA T1, "28 SEPT 2026"; ikon 2 anggota SB + telefon dirampas.
-3. Grafik gaya CCTV (ilustrasi, bukan rakaman sebenar) + label "AKPS SAHKAN RAKAMAN TULEN".
-4. Mahkamah Majistret Sepang: kad pertuduhan (Seksyen 323 ×2, maks 1 tahun / RM2,000 setiap satu), "MENGAKU TIDAK BERSALAH", sebutan semula 23 Dis.
-5. Re-hook: Putrajaya (KDN): kad "DITAMATKAN DARI AKPS → PDRM".
-6. Terbang ke Bukit Aman: pin "SEKRETARIAT KPN" + label "DILAPORKAN".
-7. Soalan: PATUT vs TAK PATUT + KOMEN ↓
+1. Hook: garis masa kerjaya atas peta (Pulau Pinang → KL → Bukit Aman → AKPS/sempadan), kad "≈29 TAHUN BERKHIDMAT".
+2. KLIA: pin "28 SEPT", kad ringkas insiden (neutral).
+3. Mahkamah Sepang: "2 PERTUDUHAN · MENGAKU TIDAK BERSALAH".
+4. Re-hook: kad besar "TIDAK BERSALAH SEHINGGA DIBUKTIKAN BERSALAH" + "BELUM DIBICARAKAN · SEBUTAN SEMULA 23 DIS".
+5. Proses: KPN → Peguam Negara → Agong (ikon proses).
+6. Bukit Aman: pin "PEJABAT KPN".
+7. Soalan: BERI PELUANG vs TUNGGU KES SELESAI + KOMEN ↓

@@ -14,4 +14,10 @@ KES MAHKAMAH MASIH BERJALAN (sub judice): guna "didakwa", "mengaku tidak bersala
 | 30–31 Okt: KPN — penempatan bergantung nasihat AGC & perkenan Agong | ✅ | Malay Mail |
 | 4 Nov: dua anggota failkan saman sivil | ✅ | The Vibes |
 | 14 Nov: KPN — masih KP AKPS, tiada arahan lanjut | ✅ | Bernama |
-| Terkini: ditempatkan di Sekretariat KPN (Perancangan Strategik / Hubungan Antarabangsa), Bukit Aman, berkuat kuasa 24 Nov | ⚠️ UtusanMelayuPlus + Briev sahaja, belum Bernama | VO sebut "dilaporkan" |
+| Terkini: ditempatkan di Sekretariat KPN (Perancangan Strategik / Hubungan Antarabangsa), Bukit Aman, berkuat kuasa 24 Nov | ✅ UtusanMelayuPlus + Harian Metro ("Shuhaily dipindahkan ke Pejabat KPN", 29 Nov) | |
+
+## Kerjaya (untuk skrip sokongan)
+- Mula sebagai Kadet ASP 1 Dis 1997 (≈29 tahun) — Wikipedia
+- Ketua Polis Pulau Pinang → Ketua Polis KL (Mei 2023) → Pengarah JSJ Bukit Aman (Ogos 2023) → KP AKPS (1 Jul 2025) — BH, Utusan
+- Prinsip: tidak bersalah sehingga dibuktikan bersalah; kes belum dibicarakan (sebutan semula 23 Dis)
+- Jangan serang / burukkan dua anggota SB (fitnah + sub judice); jangan kata dia "tidak bersalah" sebagai fakta.
