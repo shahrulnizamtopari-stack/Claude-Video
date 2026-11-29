@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Baloo+2:wght@800&display=block" rel="stylesheet">
+<style>
+  body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:20px;padding:20px}
+  svg{width:1080px;height:1080px;display:block}
+  .wm{font-family:'Baloo 2',sans-serif;font-weight:800}
+  .sub{font-family:'Fredoka',sans-serif;font-weight:600}
+</style></head><body>
+
+<svg id="primary" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#1d2a6b"/><stop offset="1" stop-color="#0a0f2e"/>
+    </radialGradient>
+    <radialGradient id="globe" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#2c4bb8"/><stop offset="1" stop-color="#14205e"/>
+    </radialGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff7a0a"/>
+    </linearGradient>
+    <clipPath id="gclip"><circle cx="540" cy="420" r="290"/></clipPath>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- globe -->
+  <circle cx="540" cy="420" r="300" fill="none" stroke="#ff8a1a" stroke-width="10" opacity=".9"/>
+  <circle cx="540" cy="420" r="290" fill="url(#globe)"/>
+  <g clip-path="url(#gclip)" fill="none" stroke="#6f8cff" stroke-opacity=".35" stroke-width="3">
+    <ellipse cx="540" cy="420" rx="290" ry="290"/>
+    <ellipse cx="540" cy="420" rx="200" ry="290"/>
+    <ellipse cx="540" cy="420" rx="100" ry="290"/>
+    <line x1="540" y1="120" x2="540" y2="720"/>
+    <ellipse cx="540" cy="420" rx="290" ry="60"/>
+    <ellipse cx="540" cy="300" rx="260" ry="48"/>
+    <ellipse cx="540" cy="540" rx="260" ry="48"/>
+    <ellipse cx="540" cy="190" rx="160" ry="28"/>
+    <ellipse cx="540" cy="650" rx="160" ry="28"/>
+  </g>
+  <!-- simple land blobs -->
+  <g clip-path="url(#gclip)" fill="#3fbf8f" opacity=".55">
+    <path d="M300,250 C340,200 420,210 440,250 C460,290 420,320 380,330 C350,340 330,380 300,370 C270,360 270,290 300,250Z"/>
+    <path d="M610,200 C660,180 740,200 770,240 C800,290 760,320 720,310 C690,300 680,340 640,340 C600,340 580,290 600,250Z"/>
+    <path d="M640,450 C690,430 760,460 760,520 C760,580 700,620 660,600 C630,585 620,520 640,450Z"/>
+    <path d="M330,480 C370,470 410,500 400,550 C390,600 340,620 320,590 C300,560 300,500 330,480Z"/>
+  </g>
+
+  <!-- route -->
+  <path id="route" d="M330,560 C300,430 400,330 470,340" fill="none" stroke="#fff4e0" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <circle cx="330" cy="560" r="16" fill="#fff4e0"/>
+  <circle cx="330" cy="560" r="7" fill="#ff7a0a"/>
+  <path d="M690,600 C800,560 820,440 760,360" fill="none" stroke="#fff4e0" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <!-- plane -->
+  <g transform="translate(760,350) rotate(-30) scale(1.25)" filter="url(#sh)">
+    <path d="M0,-30 C4,-30 6,-24 6,-18 L6,-6 L34,8 L34,16 L6,8 L6,22 L14,30 L14,36 L0,32 L-14,36 L-14,30 L-6,22 L-6,8 L-34,16 L-34,8 L-6,-6 L-6,-18 C-6,-24 -4,-30 0,-30Z" fill="#fff4e0"/>
+  </g>
+
+  <!-- pin with A -->
+  <g filter="url(#sh)">
+    <path d="M540,660 C480,580 400,500 400,390 A140,140 0 1,1 680,390 C680,500 600,580 540,660Z" fill="url(#pin)" stroke="#2a1405" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M480,460 L540,300 L600,460" fill="none" stroke="#fff4e0" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="505" y1="410" x2="575" y2="410" stroke="#fff4e0" stroke-width="30" stroke-linecap="round"/>
+    <ellipse cx="490" cy="330" rx="34" ry="18" fill="#fff" opacity=".35" transform="rotate(-35 490 330)"/>
+  </g>
+  <ellipse cx="540" cy="672" rx="60" ry="12" fill="#000" opacity=".35"/>
+
+  <!-- wordmark -->
+  <g filter="url(#sh)">
+    <text x="540" y="875" text-anchor="middle" class="wm" font-size="190" fill="#1a0c03" stroke="#1a0c03" stroke-width="34" stroke-linejoin="round" letter-spacing="2">ANIMORO</text>
+    <text x="540" y="875" text-anchor="middle" class="wm" font-size="190" fill="url(#word)" letter-spacing="2">ANIMORO</text>
+  </g>
+  <rect x="330" y="905" width="420" height="78" rx="39" fill="#1a0c03"/>
+  <text x="540" y="962" text-anchor="middle" class="sub" font-size="54" fill="#fff4e0" letter-spacing="20">STUDIO</text>
+</svg>
+
+<svg id="icon" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#22318a"/><stop offset="1" stop-color="#0a0f2e"/>
+    </radialGradient>
+    <linearGradient id="pin2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg2)"/>
+  <g fill="none" stroke="#6f8cff" stroke-opacity=".22" stroke-width="4">
+    <circle cx="540" cy="540" r="420"/>
+    <ellipse cx="540" cy="540" rx="280" ry="420"/>
+    <ellipse cx="540" cy="540" rx="140" ry="420"/>
+    <ellipse cx="540" cy="540" rx="420" ry="90"/>
+    <ellipse cx="540" cy="370" rx="380" ry="70"/>
+    <ellipse cx="540" cy="710" rx="380" ry="70"/>
+  </g>
+  <circle cx="540" cy="540" r="440" fill="none" stroke="#ff8a1a" stroke-width="14"/>
+  <path d="M250,780 C200,560 330,380 420,400" fill="none" stroke="#fff4e0" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <circle cx="250" cy="780" r="22" fill="#fff4e0"/><circle cx="250" cy="780" r="10" fill="#ff7a0a"/>
+  <g transform="translate(800,330) rotate(-35) scale(1.6)">
+    <path d="M0,-30 C4,-30 6,-24 6,-18 L6,-6 L34,8 L34,16 L6,8 L6,22 L14,30 L14,36 L0,32 L-14,36 L-14,30 L-6,22 L-6,8 L-34,16 L-34,8 L-6,-6 L-6,-18 C-6,-24 -4,-30 0,-30Z" fill="#fff4e0"/>
+  </g>
+  <path d="M700,640 C800,560 820,450 790,380" fill="none" stroke="#fff4e0" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <g filter="url(#sh2)">
+    <path d="M540,880 C460,770 350,660 350,510 A190,190 0 1,1 730,510 C730,660 620,770 540,880Z" fill="url(#pin2)" stroke="#2a1405" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M458,610 L540,390 L622,610" fill="none" stroke="#fff4e0" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="493" y1="542" x2="587" y2="542" stroke="#fff4e0" stroke-width="40" stroke-linecap="round"/>
+    <ellipse cx="455" cy="420" rx="46" ry="24" fill="#fff" opacity=".35" transform="rotate(-38 455 420)"/>
+  </g>
+  <ellipse cx="540" cy="895" rx="80" ry="16" fill="#000" opacity=".35"/>
+</svg>
+
+</body></html>
