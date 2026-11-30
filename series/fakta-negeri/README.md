@@ -64,3 +64,12 @@ Notes from ep 6 (rare mosques): real photos from Wikimedia Commons (CC BY-SA 4.0
 credit on screen and in the caption. For a calm subject use a pad/chime/ping bed, not war drums. Globe labels: give each label a side
 and an optional leader length (7th field in LABELS) so clustered cities (Fes, Istanbul, Kaherah, Baghdad) do not overlap.
 `renders/` is git-ignored, so create it before the mix step (`mkdir -p renders`).
+
+## Map FX kit (approved look, from ep 7)
+
+`demo-map-fx/index.html` holds four reusable map effects in plain SVG, all driven by `renderAt(t)`:
+3D state lift (stacked wall copies + blurred shadow + clipped satellite top + glowing edge), attack arrow
+(quadratic path, dashoffset draw, head placed with `getPointAtLength`), shockwave + zoom punch (rings, core flash,
+decaying shake via sin/cos of t, no random), ink spread (circle mask with soft radial edge over state fills) + counter.
+Coordinates are the baked shot's projected shapes (`*-shapes.json`), so they line up with the satellite frame.
+Time each effect to a spoken word (`words.json` cstart) and add a matching sound hit.

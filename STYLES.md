@@ -44,6 +44,31 @@ live, label penunjuk. Ada **versi malam** (latar biru gelap) untuk topik waktu m
 
 ---
 
+## 🗺️ Peta Satelit (siri Fakta Negeri)
+
+| Peta satelit asas | Animasi peta baru |
+|---|---|
+| ![Peta satelit](docs/styles/peta-satelit.jpg) | ![Animasi peta](docs/styles/peta-animasi-fx.jpg) |
+
+**Rupa:** peta satelit **sebenar** (Esri), kamera menjunam dari angkasa ke negeri, sempadan negeri menyala,
+kad nombor besar, B-roll Flow AI dan GAMBAR SEBENAR. Kapsyen bawah, perkataan muncul satu-satu (merah untuk kata kunci).
+
+**Animasi peta baru** (boleh tambah ikut topik):
+1. **Negeri terangkat 3D**: negeri naik dari peta dengan dinding, bayang dan sempadan emas
+2. **Anak panah serangan**: anak panah merah melengkung dari satu tempat ke tempat lain
+3. **Gelombang kejutan + zum hentak**: kilat, gelang mengembang, kamera bergegar (fakta mengejutkan, bom)
+4. **Warna meresap + kaunter**: warna merebak dari satu negeri ke negeri lain, nombor besar naik
+
+**Sesuai untuk:** fakta **tempat, sejarah, peta**: negeri, negara, perang, laluan, sempadan.
+
+**Contoh projek:** `series/fakta-negeri/` (ep01–ep06), demo animasi: `series/fakta-negeri/demo-map-fx/`
+
+**Cara minta:**
+> "Buat Fakta Negeri pasal [topik]."
+> "Guna style **peta satelit** + **anak panah serangan** dan **gelombang kejutan**."
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
@@ -61,6 +86,7 @@ live, label penunjuk. Ada **versi malam** (latar biru gelap) untuk topik waktu m
 Cakap je topik dan *"buat visual gempak"*. Claude akan pilih sendiri:
 - Topik **mekanikal** → v3 teknikal
 - Topik **cantik secara visual** → v4 sinematik
+- Topik **tempat / sejarah / peta** → peta satelit
 
 ---
 
