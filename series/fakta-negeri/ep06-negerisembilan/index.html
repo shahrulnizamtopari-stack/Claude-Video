@@ -204,7 +204,7 @@
         [() => SH.dive.polys.find((p) => p.name === HERO).label, "NEGERI SEMBILAN", "", 4.6, 6.0, 1],
         [() => SH.mosque.points.sendayan, "MASJID SRI SENDAYAN", "Bandar Sri Sendayan", 10.0, 14.2, 1],
         [() => SH.styles.points.sendayan, "SENDAYAN", "", 31.2, 36.1, -1],
-        ...CITIES.map(([k, n, s], i) => [() => SH.styles.points[k], n, s, 31.6 + i * 0.75, 36.1, (k === "beijing" || k === "fes") ? 1 : -1]),
+        ...CITIES.map(([k, n, s], i) => [() => SH.styles.points[k], n, s, 31.6 + i * 0.75, 36.1, k === "cairo" ? -1 : 1, k === "fes" ? 36 : 90]),
         [() => SH.twin.points.sendayan, "SRI SENDAYAN", "2019 · ±RM100 juta", 42.0, 44.4, 1], [() => SH.twin.points.hussain, "MASJID HUSSAIN", "Seremban 2 · 2012", 44.5, 50.1, -1],
       ];
       const PHOTO = "Foto: AyyanD · Wikimedia Commons · CC BY-SA 4.0";
@@ -232,10 +232,10 @@
         Object.keys(outroS.m).forEach((n, i) => { const s = outroS.m[n]; const k = (t - 54.0) * 4 - i * 0.9; const b = k > 0 ? Math.exp(-(((k % 8) + 8) % 8) * 1.4) * (1 - ss(58.0, 58.6, t)) : 0;
           const hero = n === HERO ? 0.45 * (1 - ss(58.0, 58.6, t)) * ss(53.8, 54.2, t) : 0;
           s.fill.setAttribute("fill-opacity", Math.max(0.55 * b, hero)); s.line.setAttribute("stroke-opacity", 0.5 + 0.5 * b); });
-        LABELS.forEach(([src, txt, sub, t0, t1, side], i) => {
+        LABELS.forEach(([src, txt, sub, t0, t1, side, LL], i) => {
           const e = lblEls[i]; const la = win(t, t0, t1, 0.25, 0.25); e.style.opacity = la; if (la <= 0) return;
           const p = src(); e.style.left = p[0] + "px"; e.style.top = p[1] + "px";
-          const L = 90 * ss(t0, t0 + 0.35, t);
+          const L = (LL || 90) * ss(t0, t0 + 0.35, t);
           const ln = e.querySelector(".ln"), tx = e.querySelector(".tx");
           ln.style.width = L + "px"; ln.style.left = side > 0 ? "0px" : -L + "px";
           const h = sub ? `${txt}<small>${sub}</small>` : txt; if (tx.innerHTML !== h) tx.innerHTML = h;
