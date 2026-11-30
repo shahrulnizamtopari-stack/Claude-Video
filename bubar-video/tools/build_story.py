@@ -7,15 +7,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"Agensi": "agensi", "Yang": "yang", "Jaga": "jaga", "Sempadan": "sempadan", "Negara.": "negara.", "Dato'": "Datuk", "Syuhaili": "Shuhaily", "Sri": "Seri",
-       "cawangan": "Cawangan", "khas.": "Khas.", "itu": "tu", "dulu,": "dulu!", "kini": "Kini,"}
-JOIN = {}
-_W = [dict(w) for w in W]
+FIX = {"Perpaduan": "perpaduan", "Amno": "UMNO", "Amno,": "UMNO,", "selesaikannya.": "selesaikannya,", "Salah": "salah", "dulu,": "dulu!", "Menet": "minit",
+       "Mesyuarat": "mesyuarat", "Nafi": "nafi", "Kerajaan": "kerajaan"}
+JOIN = {("Hana.", "Yuh!"): "Hannah Yeoh!"}
+_W = []
+for w in W:
+    if _W and (_W[-1]["text"], w["text"]) in JOIN:
+        _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
+    _W.append(dict(w))
 W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"29", "tahun", "Kuala", "Lumpur,", "JSJ", "AKPS,", "insiden", "KLIA", "segalanya.", "Shuhaily", "didakwa", "cedera", "tidak", "bersalah", "belum", "dibicarakan",
-       "Jun", "2027", "ditamatkan.", "tunggu", "dulu!", "Sekretariat", "meja", "cold", "storage?", "bersalah.", "Adil", "dipinggirkan", "Komen"}
+KEY = {"pecah", "Najib?", "10", "November,", "tahanan", "rumah", "Langgak", "Duta.", "kemelut", "UMNO", "DAP.", "empat", "pilihan", "bubar", "Parlimen!",
+       "Zahid,", "tarik", "sokongan,", "tunggu", "dulu!", "18", "minit", "tersebar.", "tak", "setuju", "Peguam", "Negara", "Hannah Yeoh!", "nafi", "Parlimen", "dibubar", "Komen"}
 SOFT = set()
 
 words = []
@@ -26,6 +30,10 @@ for i, w in enumerate(W):
     t = FIX.get(t, t); t = DISPLAY.get(t, t)
     nxt = W[i + 1]["text"] if i + 1 < len(W) else ""
     if words and re.search(r"[.?!]$", words[-1]["t"]) and t[:1].islower(): t = t[:1].upper() + t[1:]
+    if not words: t = t[:1].upper() + t[1:]
+    if t == "Najib." and len(words) < 8: t = "Najib?"
+    if t == "Parlimen." and nxt == "Presiden": t = "Parlimen!"
+    if t == "Menteri" and nxt == "DAP,": t = "menteri"
     if t == "Ketua" and nxt in ("Agensi", "sebuah"): t = "ketua"
     if t == "strategik" and nxt == "dari": t = "strategik."
     if t == "AKPS" and nxt == "yang": t = "AKPS,"
@@ -78,11 +86,10 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "n29": at("29"), "ketua1": at("Ketua"), "jsj": at("JSJ"), "akps1": at("AKPS"), "sempadan": at("sempadan"), "insiden": at("insiden"), "klia": at("KLIA"),
-  "datuk": at("Datuk"), "didakwa": at("didakwa"), "cawangan": at("Cawangan"), "mengaku": at("mengaku"), "belum": at("belum"), "tempoh": at("tempoh"),
-  "jun": at("Jun"), "ditamatkan": at("ditamatkan"), "tunggu": at("tunggu"), "kini": at("Kini"), "sekretariat": at("Sekretariat"), "sebuah": at("sebuah"),
-  "meja": at("meja"), "penempatan": at("Penempatan"), "cold": at("cold"), "sedangkan": at("Sedangkan"), "tidak2": at("tidak", 2), "adil": at("Adil"),
-  "dipinggirkan": at("dipinggirkan"), "komen": at("Komen"),
+  "pecah": at("pecah"), "nov10": at("10"), "tinggi": at("Tinggi"), "langgak": at("Langgak"), "isu": at("Isu"), "kemelut": at("kemelut"), "empat": at("empat"),
+  "salah": at("salah"), "presiden": at("Presiden"), "zahid": at("Zahid"), "anthony": at("Anthony"), "tarik": at("tarik"), "tunggu": at("tunggu"),
+  "n18": at("18"), "minit": at("minit"), "tersebar": at("tersebar"), "dalam2": at("Dalam", 2), "dua": at("dua"), "peguam": at("Peguam"), "hannah": at("Hannah Yeoh"),
+  "anwar": at("Anwar"), "nafi": at("nafi"), "jadi": at("Jadi"), "patut": at("patut"), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
