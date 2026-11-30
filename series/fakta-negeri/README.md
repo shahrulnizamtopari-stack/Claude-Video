@@ -26,6 +26,8 @@ Look: v4 cinematic adapted for history (night navy `#070b14`, fire orange/red ac
 | 2 | Sarawak | `ep02-sarawak/` | Sarawak Chamber, largest cave chamber in the world by area (≈ 23 football pitches); Deer Cave bats; UNESCO 2000 |
 | 3 | Kedah | `ep03-kedah/` | Sumpahan Mahsuri (legend, tagged LEGENDA) + 1821 Siam attack / 1986 tourism (tagged SEJARAH); A/B question ending |
 | 4 | Terengganu | `ep04-terengganu/` | Ulek Mayang: sea-princess legend (LEGENDA), 7 dancers / coconut blossom (BUDAYA); no song recording used (copyright) |
+| 5 | Perlis | `ep05-perlis/` | Only state with a Raja, not a Sultan; smallest state; Jamalullail line; 2 Agong (no AI faces of royalty) |
+| 6 | Negeri Sembilan | `ep06-negerisembilan/` | Masjid Sri Sendayan, ±RM100 juta waqf of Tan Sri Abdul Rashid Hussain (not a non-Muslim donor); real CC BY-SA photos; calm sound bed |
 
 New episode: copy the newest episode folder, keep `geo.js`, the map code, opener/outro, overlay and tools; replace the
 middle scenes, the state name in the opener, the `SEGMENTS` script and the labels/notes.
@@ -57,3 +59,8 @@ outro works as the comment hook.
 Note from ep 5: the shared outro plate (ep02 bake, centre 109.4,4.4 zoom 5.75) leaves the peninsula off-screen on the left, so a
 peninsula hero state is not visible there. For a "whole peninsula" map use ep01's `march.jpg` + `march-shapes.json`, and for a
 future outro rebake use zoom ≈5.0 (ep01's original framing) so both the peninsula and Borneo fit.
+
+Notes from ep 6 (rare mosques): real photos from Wikimedia Commons (CC BY-SA 4.0) go in "GAMBAR SEBENAR" frames with the author
+credit on screen and in the caption. For a calm subject use a pad/chime/ping bed, not war drums. Globe labels: give each label a side
+and an optional leader length (7th field in LABELS) so clustered cities (Fes, Istanbul, Kaherah, Baghdad) do not overlap.
+`renders/` is git-ignored, so create it before the mix step (`mkdir -p renders`).
