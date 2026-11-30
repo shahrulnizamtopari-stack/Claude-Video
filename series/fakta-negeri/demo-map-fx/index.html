@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/shapes.js"></script>
+<style>
+@font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2") format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070b14; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter", sans-serif; background: #070b14; }
+#cam { position: absolute; inset: 0; transform-origin: 558px 515px; }
+#cam img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#flash { position: absolute; inset: 0; background: radial-gradient(circle at 558px 515px, rgba(255,240,210,0.95), rgba(255,150,60,0.4) 30%, rgba(0,0,0,0) 60%); opacity: 0; pointer-events: none; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(3,5,10,0.75)); }
+#title { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+#title .n { display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: 6px; color: #ffd08a; background: rgba(10,16,30,0.8); padding: 8px 18px; border-radius: 30px; }
+#title .t { margin-top: 14px; font-weight: 800; font-size: 62px; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.9); line-height: 1.05; }
+#title .t em { font-style: normal; color: #ff5a3a; }
+.pill { position: absolute; padding: 10px 18px; border-radius: 12px; background: rgba(244,239,230,0.95); color: #070b14; font-weight: 800; font-size: 30px; white-space: nowrap; opacity: 0; }
+.pill small { display: block; font-weight: 700; font-size: 20px; color: #e0452b; letter-spacing: 2px; }
+#count { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; opacity: 0; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,0.9); }
+#count small { display: block; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: #dfe4ee; }
+#count b { display: block; font-weight: 800; font-size: 190px; letter-spacing: -6px; line-height: 1; color: #ff5a3a; font-variant-numeric: tabular-nums; }
+#count b span { font-size: 80px; letter-spacing: 0; color: #fff; margin-left: 12px; }
+#tag { position: absolute; bottom: 60px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 22px; letter-spacing: 3px; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920" data-fps="30">
+  <div id="cam">
+    <img src="assets/march.jpg" alt="" />
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  </div>
+  <div id="flash"></div>
+  <div id="vig"></div>
+  <div class="pill" id="pKel"><small>NEGERI</small>KELANTAN</div>
+  <div class="pill" id="pJp"><small>8 DIS 1941</small>TENTERA JEPUN MENDARAT</div>
+  <div id="count"><small>JEPUN TAWAN TANAH MELAYU &amp; SINGAPURA</small><b id="cn">0<span>HARI</span></b></div>
+  <div id="title"><div class="n" id="tn">DEMO 1/4</div><div class="t" id="tt"></div></div>
+  <div id="tag">DEMO ANIMASI PETA · FAKTA NEGERI</div>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const sv = document.getElementById("sv");
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || sv).appendChild(e); return e; };
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ss = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const win = (t, a, b, fi, fo) => Math.min(ss(a, a + fi, t), 1 - ss(b - fo, b, t));
+  const KB = SH.kb, KD = SH.polys["Kelantan"];
+  const defs = el("defs", {});
+  const glow = el("filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+  el("feGaussianBlur", { stdDeviation: 6, result: "b" }, glow); const mg = el("feMerge", {}, glow); el("feMergeNode", { in: "b" }, mg); el("feMergeNode", { in: "SourceGraphic" }, mg);
+  const sh = el("filter", { id: "shadow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs); el("feGaussianBlur", { stdDeviation: 14 }, sh);
+  const cp = el("clipPath", { id: "kel" }, defs); el("path", { d: KD }, cp);
+  // ink spread mask
+  const rg = el("radialGradient", { id: "ink", cx: 0.5, cy: 0.5, r: 0.5 }, defs);
+  el("stop", { offset: "0.8", "stop-color": "#fff" }, rg); el("stop", { offset: "1", "stop-color": "#fff", "stop-opacity": 0 }, rg);
+  const mk = el("mask", { id: "inkm", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1080, height: 1920 }, defs);
+  el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#000" }, mk);
+  const inkC = el("circle", { cx: KB[0], cy: KB[1], r: 0, fill: "url(#ink)" }, mk);
+
+  // dim layer for focus
+  const dim = el("rect", { x: -200, y: -200, width: 1480, height: 2320, fill: "#03050a", opacity: 0 });
+  // all state borders
+  const gB = el("g", { opacity: 0 });
+  Object.entries(SH.polys).forEach(([n, d]) => el("path", { d, fill: "none", stroke: "#fff", "stroke-width": 2, "stroke-opacity": 0.55 }, gB));
+  // 3D lift of Kelantan
+  const gLift = el("g", {});
+  const shadow = el("path", { d: KD, fill: "#000", filter: "url(#shadow)", opacity: 0 }, gLift);
+  const walls = []; for (let i = 0; i < 14; i++) walls.push(el("path", { d: KD, fill: `rgb(${70 - i * 3},${48 - i * 2},${30 - i})`, stroke: "rgba(255,180,120,0.25)", "stroke-width": 1 }, gLift));
+  const topG = el("g", {}, gLift);
+  el("image", { href: "assets/march.jpg", x: 0, y: 0, width: 1080, height: 1920, "clip-path": "url(#kel)" }, topG);
+  const topFill = el("path", { d: KD, fill: "#ffb03a", "fill-opacity": 0 }, topG);
+  const edge = el("path", { d: KD, fill: "none", stroke: "#ffd08a", "stroke-width": 5, filter: "url(#glow)", "stroke-linejoin": "round" }, topG);
+  // ink spread fills
+  const gInk = el("g", { mask: "url(#inkm)" });
+  Object.entries(SH.polys).forEach(([n, d]) => el("path", { d, fill: "#e0452b", "fill-opacity": 0.5, stroke: "#ff8a6a", "stroke-width": 3 }, gInk));
+  // attack arrow
+  const S = [1010, 230], C = [930, 620], E = [KB[0] + 26, KB[1] - 6];
+  const ad = `M${S[0]} ${S[1]} Q${C[0]} ${C[1]} ${E[0]} ${E[1]}`;
+  const trail = el("path", { d: ad, fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "14 14", opacity: 0 });
+  const arrowGlow = el("path", { d: ad, fill: "none", stroke: "#ff3a1a", "stroke-width": 34, "stroke-linecap": "round", opacity: 0.35, filter: "url(#glow)" });
+  const arrow = el("path", { d: ad, fill: "none", stroke: "#ff4a26", "stroke-width": 20, "stroke-linecap": "round" });
+  const head = el("polygon", { points: "0,-30 46,0 0,30 10,0", fill: "#ff4a26", stroke: "#fff", "stroke-width": 3 });
+  const AL = arrow.getTotalLength();
+  [arrow, arrowGlow].forEach((p) => p.setAttribute("stroke-dasharray", `${AL} ${AL}`));
+  // shockwave rings
+  const rings = [0, 1, 2].map(() => el("circle", { cx: KB[0], cy: KB[1], r: 0, fill: "none", stroke: "#fff4d8", "stroke-width": 10, opacity: 0, filter: "url(#glow)" }));
+  const core = el("circle", { cx: KB[0], cy: KB[1], r: 0, fill: "#fff2cc", opacity: 0, filter: "url(#glow)" });
+
+  const cam = document.getElementById("cam"), flash = document.getElementById("flash");
+  const pKel = document.getElementById("pKel"), pJp = document.getElementById("pJp"), count = document.getElementById("count"), cn = document.getElementById("cn");
+  const tn = document.getElementById("tn"), tt = document.getElementById("tt"), title = document.getElementById("title");
+  const TITLES = [[0, 3.6, "1/4", "Negeri <em>terangkat 3D</em>"], [3.6, 7.0, "2/4", "Anak panah <em>serangan</em>"], [7.0, 9.6, "3/4", "Gelombang <em>kejutan</em> + zum hentak"], [9.6, 14, "4/4", "Warna <em>meresap</em> + kaunter"]];
+  const cb = { x: 470, y: 400, w: 200, h: 260 };
+
+  function renderAt(t) {
+    const T = TITLES.find(([a, b]) => t >= a && t < b) || TITLES[3];
+    const th = `${T[3]}`; if (tt.innerHTML !== th) { tt.innerHTML = th; tn.textContent = "DEMO " + T[2]; }
+    title.style.opacity = Math.min(ss(T[0], T[0] + 0.3, t), T[1] >= 14 ? 1 : 1 - ss(T[1] - 0.25, T[1], t));
+    // camera: slow push + punch + shake
+    const punch = t > 7.2 ? 0.12 * Math.exp(-(t - 7.2) * 5) * Math.min(1, (t - 7.2) * 30) : 0;
+    const shake = t > 7.2 ? 18 * Math.exp(-(t - 7.2) * 4) : 0;
+    const sx = shake * Math.sin(t * 97.0), sy = shake * Math.cos(t * 83.0);
+    const zoom = 1 + 0.1 * ss(0, 7.2, t) - 0.1 * ss(9.6, 12, t) + punch;
+    cam.style.transformOrigin = `${KB[0]}px ${KB[1] + 300 * ss(9.6, 12, t)}px`;
+    cam.style.transform = `translate(${sx}px, ${sy}px) scale(${zoom})`;
+    // 1: lift
+    const up = eo((t - 0.4) / 0.9) * (1 - ss(9.4, 10.2, t));
+    const h = 64 * up;
+    dim.setAttribute("opacity", 0.5 * up * (1 - ss(9.4, 10, t)));
+    gB.setAttribute("opacity", 0.9 * ss(0.2, 0.8, t));
+    shadow.setAttribute("opacity", 0.75 * up); shadow.setAttribute("transform", `translate(${h * 0.5}, ${h * 0.9})`);
+    walls.forEach((w, i) => { w.setAttribute("transform", `translate(0, ${-h * (i / walls.length)})`); w.style.display = up > 0.01 ? "" : "none"; });
+    const sc = 1 + 0.05 * up;
+    topG.setAttribute("transform", `translate(${KB[0] - 40}, ${KB[1] + 60 - h}) scale(${sc}) translate(${-(KB[0] - 40)}, ${-(KB[1] + 60)})`);
+    topFill.setAttribute("fill-opacity", 0.18 * up + 0.25 * (t > 7.2 ? Math.exp(-(t - 7.2) * 3) : 0));
+    edge.setAttribute("stroke-opacity", ss(0.2, 0.8, t));
+    pKel.style.opacity = win(t, 1.1, 3.6, 0.3, 0.3); pKel.style.left = "640px"; pKel.style.top = (360 - h) + "px";
+    // 2: arrow
+    const ap = eo((t - 3.9) / 2.2);
+    const al = AL * ap;
+    arrow.setAttribute("stroke-dashoffset", AL - al); arrowGlow.setAttribute("stroke-dashoffset", AL - al);
+    const fa = 1 - ss(9.2, 9.8, t);
+    [arrow, arrowGlow, head].forEach((e) => e.style.opacity = (t > 3.9 ? 1 : 0) * fa);
+    arrowGlow.style.opacity = 0.35 * (t > 3.9 ? 1 : 0) * fa * (0.8 + 0.2 * Math.sin(t * 12));
+    trail.setAttribute("opacity", 0.6 * ss(3.7, 4.0, t) * fa); trail.setAttribute("stroke-dashoffset", -t * 60);
+    const P = arrow.getPointAtLength(Math.max(0.1, al)), P0 = arrow.getPointAtLength(Math.max(0, al - 2));
+    const ang = Math.atan2(P.y - P0.y, P.x - P0.x) * 180 / Math.PI;
+    head.setAttribute("transform", `translate(${P.x}, ${P.y}) rotate(${ang}) scale(${0.6 + 0.4 * ss(3.9, 4.2, t)})`);
+    pJp.style.opacity = win(t, 4.4, 7.0, 0.3, 0.3); pJp.style.left = "600px"; pJp.style.top = "330px";
+    // 3: shockwave
+    const k = t - 7.2;
+    core.setAttribute("opacity", k > 0 ? Math.exp(-k * 4) : 0); core.setAttribute("r", k > 0 ? 30 + 120 * eo(k * 3) : 0);
+    rings.forEach((r, i) => { const q = k - i * 0.18; r.setAttribute("r", q > 0 ? 20 + 620 * eo(q / 1.4) : 0); r.setAttribute("opacity", q > 0 ? 0.9 * (1 - clamp(q / 1.4)) : 0); r.setAttribute("stroke-width", q > 0 ? 14 * (1 - clamp(q / 1.4)) + 2 : 0); });
+    flash.style.opacity = k > 0 ? 0.85 * Math.exp(-k * 6) : 0;
+    // 4: ink spread + counter
+    inkC.setAttribute("r", 1900 * eo((t - 9.8) / 3.0));
+    const c = eo((t - 10.0) / 2.6);
+    count.style.opacity = ss(9.9, 10.3, t);
+    cn.firstChild.nodeValue = Math.round(70 * c);
+  }
+  window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+  renderAt(0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+})();
+</script>
+</body>
+</html>
