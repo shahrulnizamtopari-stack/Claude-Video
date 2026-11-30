@@ -7,13 +7,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"Semilan?": "Sembilan?", "Semilan": "Sembilan", "Ini": "Ni", "berlaku?": "berlaku.", "Lassem": "Lasim", "Sumpah": "sumpah",
-       "Muhris.": "Muhriz.", "perkenaan": "perkenan", "hinggap.": "Hinggap.", "majority": "majoriti", "Majority,": "Majoriti,",
-       "dunia.": "DUN.", "Besar": "Besar"}
+FIX = {"9?": "Sembilan?", "asim": "Lasim", "dunia.": "DUN.", "ahad": "Ahad", "Exco": "exco", "Baharu": "baharu", "seri": "Seri",
+       "menanti,": "Menanti,", "Tempat": "Empat", "takat": "taat", "muris,": "Muhriz", "Dun": "DUN", "December.": "Disember.",
+       "Comment": "Komen", "tinggi.": "Tinggi."}
+JOIN = {("serta", "merta"): "serta-merta"}
+_W = []
+for w in W:
+    if _W and (_W[-1]["text"], w["text"]) in JOIN:
+        _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
+    _W.append(dict(w))
+W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"Sembilan?", "jelas.", "Lasim", "sumpah", "18", "11,", "7.", "letak", "jawatan", "surat", "perkenan",
-       "disahkan.", "menghadap", "Hinggap.", "tak", "pernah", "kekal.", "majoriti", "36", "19.", "19?", "betul."}
+KEY = {"kekal.", "majoriti", "22", "jadi.", "tarik", "berlaku.", "27", "6", "angkat", "Empat", "PN.", "dua", "gugur", "serta-merta",
+       "10", "dibatalkan", "bulan,", "kekal", "berulang.", "2027,", "selesai?", "Komen"}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -70,17 +77,15 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "siapa": at("Siapa"), "sembilan1": at("Sembilan?"), "hari": at("Hari"), "jelas": at("jelas"), "ni": at("Ni", 2),
-  "ogos": at("Ogos"), "ismail1": at("Ismail"), "sumpah": at("sumpah"), "prn": at("PRN"), "masa": at("Masa"),
-  "bn": at("BN"), "s18": at("18"), "ph": at("PH"), "s11": at("11"), "pn": at("PN"), "s7": at("7"),
-  "isnin": at("Isnin"), "bn2": at("BN", 2), "letak": at("letak"), "surat1": at("surat"), "tuanku1": at("Tuanku"),
-  "esok": at("Esoknya"), "istana1": at("Istana"), "letak2": at("Letak", 2), "perkenan": at("perkenan"),
-  "surat2": at("surat", 2), "disahkan": at("disahkan"), "pagi": at("Pagi"), "menghadap": at("menghadap"),
-  "hinggap": at("Hinggap"), "diakata": at("Dia"), "serah": at("serah"), "setuju": at("setuju"), "dihantar": at("dihantar"),
-  "tapi": at("Tapi"), "istana3": at("Istana", 3), "istana4": at("Istana", 4), "kekal": at("kekal"), "untuk": at("Untuk"),
-  "majoriti": at("majoriti"), "dun": at("DUN"), "dun2": at("DUN", 2), "s36": at("36"), "majoriti2": at("Majoriti", 2),
-  "s19": at("19"), "jadi": at("Jadi", 2), "betul": at("betul"), "tapi2": at("Tapi", 2), "s19b": at("19", 2),
-  "kita": at("Kita"),
+  "ingat": at("Ingat"), "sembilan1": at("Sembilan"), "sekarang": at("Sekarang"), "ismail1": at("Ismail"), "kekal": at("kekal"),
+  "kali": at("Kali"), "istana1": at("Istana"), "majoriti": at("majoriti"), "lepas": at("Lepas"), "n22": at("22"), "majlis": at("majlis"),
+  "tapi1": at("Tapi"), "jadi": at("jadi"), "menurut": at("Menurut"), "tarik": at("tarik"), "ada2": at("Ada", 3), "baharu1": at("baharu"),
+  "tapi2": at("Tapi", 2), "berlaku": at("berlaku"), "jumaat": at("Jumaat"), "n27": at("27"), "istana2": at("Istana", 2), "seri": at("Seri"),
+  "six": at("6"), "angkat2": at("angkat", 2), "empat": at("Empat"), "dua_pn": at("dua"), "ismail3": at("Ismail", 3), "setiap": at("Setiap"),
+  "portfolio1": at("portfolio"), "dan_mereka": at("Dan"), "gugur": at("gugur"), "kenapa": at("Kenapa"), "n10": at("10"),
+  "dibatalkan": at("dibatalkan"), "september": at("September"), "lebih": at("Lebih"), "penuh": at("penuh"), "tuanku": at("Tuanku"),
+  "kekal2": at("kekal", 2), "berulang": at("berulang"), "langkah": at("Langkah"), "sidang": at("Sidang"), "y2027": at("2027"),
+  "disember": at("Disember"), "pada": at("Pada", 2), "selesai": at("selesai"), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO

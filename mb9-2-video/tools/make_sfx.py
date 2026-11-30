@@ -48,35 +48,25 @@ drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([55, 110, 1
 drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
 put(drone * 0.035, 0, 1)
 
-# camera flights (as K in index.html)
-for t in (0.0, T["ni"] - 0.6, T["masa"], T["isnin"] - 0.1, T["pagi"] - 0.1, T["tapi"], T["dun2"] - 0.1, T["kita"]):
+# camera flights (as K)
+for t in (0.0, T["kali"] - 0.3, T["jumaat"] - 0.2, T["kenapa"] - 0.2, T["tuanku"] - 0.2, T["langkah"] - 0.2):
     put(whoosh(1.4), t, 0.35)
-# zoom punches (as ZP)
-for k in ("sembilan1", "ismail1", "s18", "letak", "surat1", "perkenan", "disahkan", "kekal", "majoriti", "s36", "s19", "s19b"):
+for k in ("sembilan1", "kekal", "majoriti", "n22", "jadi", "berlaku", "six", "empat", "gugur", "n10", "lebih", "kekal2", "y2027", "selesai"):
     put(whoosh(.55), T[k] - 0.2, 0.3)
-# hook slam
-put(impact(.8), 0.62, 0.9)
-# timeline nodes
-for k in ("ogos", "isnin", "esok", "pagi"): put(ping(880), T[k], 0.5)
-# pins
-for k in ("ogos", "letak", "pagi"): put(ping(660), T[k] + 0.05, 0.4)
-# cards in
-for t in (T["ismail1"] - 0.2, T["masa"] - 0.1, T["bn2"] - 0.1, T["istana1"] - 0.1, T["diakata"] - 0.1, T["istana3"] - 0.1, T["dun2"] - 0.1):
-    put(pop(), t, 0.8)
-# seats filling: one tick per seat
-for a, z, n in (("bn", "s18", 18), ("ph", "s11", 11), ("pn", "s7", 7)):
-    d = max(0.5, T[z] - T[a] + 0.3)
-    for i in range(n): put(tick(), T[a] - 0.1 + d * (i + 1) / n, 1)
-for i in range(36): put(tick() * .6, T["dun2"] + 1.2 * (i + 1) / 36, 1)
-# letter flies in, stamp slams
-put(whoosh(.8), T["surat1"] - 0.4, 0.5)
-put(impact(.5), T["disahkan"], 0.75)
-# audience portraits: soft chime
-put(ping(990), T["menghadap"] - 0.4, 0.35); put(ping(1320), T["menghadap"] - 0.2, 0.3)
-# Istana: must prove majority, question mark
-put(impact(.7), T["kekal"], 0.7)
-put(impact(.6), T["tapi2"], 0.6)
-# outro clicks
+put(impact(.8), T["kekal"], 0.95); put(pop(), T["ismail1"] - 0.2, 0.7)
+put(pop(), T["kali"] - 0.1, 0.8)
+for i in range(6): put(pop() * .6, T["majlis"] - 0.1 + i * 0.08, 0.5)
+put(impact(.7), T["jadi"] - 0.05, 0.85); put(pop(), T["ada2"] - 0.1, 0.8); put(impact(.7), T["berlaku"] - 0.05, 0.85)
+put(ping(660), T["istana2"], 0.5)
+for i in range(4): put(pop(), T["empat"] - 0.1 + i * 0.1, 0.7)
+for i in range(2): put(pop(), T["dua_pn"] - 0.1 + i * 0.12, 0.7)
+put(pop(), T["ismail3"] - 0.2, 0.7); put(pop(), T["setiap"] - 0.1, 0.7); put(impact(.4), T["setiap"] + 0.9, 0.5)
+put(pop(), T["dan_mereka"] - 0.1, 0.8); put(impact(.6), T["gugur"], 0.7)
+put(pop(), T["n10"] - 0.2, 0.7); put(impact(.6), T["dibatalkan"], 0.7)
+for i in range(14): put(tick(), T["lebih"] - 0.2 + 1.2 * (1 - (1 - i / 14) ** 2), 1)
+put(ping(660), T["tuanku"], 0.45); put(pop(), T["tuanku"] - 0.1, 0.8)
+for k in ("n27", "sidang"): put(ping(990), T[k], 0.4)
+put(pop(), T["pada"], 0.8); put(pop(), T["pada"] + 0.2, 0.8); put(ping(880), T["komen"] - 0.1, 0.4)
 put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
