@@ -293,17 +293,17 @@ const FR = {
   4() { g.setView({ lat: 3.151, lon: 101.68, dist: 0.012, tilt: 8, yShift: 0.12 }); credit(); dimBg(.5); pin(PARL, "PARLIMEN", "DEWAN RAKYAT");
     html(`<div style="position:absolute;top:240px;left:80px;right:80px;background:rgba(10,12,17,.95);border-radius:18px;padding:22px 26px;border:3px solid #ffce00"><div style="font:700 24px Mono;letter-spacing:4px;color:#ffce00;text-align:center">4 PILIHAN UMNO</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">${[1, 2, 3].map((n) => `<div style="height:90px;border-radius:12px;border:3px dashed #5b6573;display:flex;align-items:center;justify-content:center;font:800 40px Inter;color:#5b6573">${n}</div>`).join("")}<div style="height:90px;border-radius:12px;background:#ff2d46;display:flex;align-items:center;justify-content:center;font:800 32px Inter;color:#fff;box-shadow:0 0 30px rgba(255,45,70,.6)">4 · BUBAR PARLIMEN</div></div></div>`);
-    ph(380, 760, 320, 460, "ZAHID", "presiden UMNO, tunjuk ke Parlimen");
+    fig(130, 760, 500, "zahid-fig.png", "AHMAD ZAHID HAMIDI", "PRESIDEN UMNO");
     capB(`salah satunya, <span class="r">bubar Parlimen!</span>`); },
   5() { g.setView(KLV); credit(); dimBg(.5);
     html(`<div style="position:absolute;top:250px;left:70px;right:70px;background:#f4f1ea;border-radius:14px;padding:30px 36px 24px;box-shadow:0 30px 80px rgba(0,0,0,.8);transform:rotate(-2deg)"><div style="font:italic 700 130px/0.6 Serif;color:#ff2d46">“</div><div style="font:italic 700 58px/1.15 Serif;color:#1b1b1b">Kalau dah tak hormat PM, <mark style="background:rgba(255,45,70,.35);padding:0 6px">tarik sokongan</mark>, jangan desak bubar</div><div style="font:700 20px Mono;letter-spacing:2px;color:#6b6252;margin-top:18px">— ANTHONY LOKE · SETIAUSAHA AGUNG DAP · 11 NOV</div></div>`);
-    ph(380, 860, 320, 440, "ANTHONY LOKE", "tangan bersilang");
+    fig(390, 840, 480, "loke-fig.png", "ANTHONY LOKE", "SETIAUSAHA AGUNG DAP");
     capB(`Anthony Loke balas, <span class="r">tarik sokongan, jangan desak bubar</span>`); },
   6() { g.setView({ lat: 2.936, lon: 101.694, dist: 0.02, tilt: 8, yShift: 0.12 }); credit(); dimBg(.6);
     html(`<div style="position:absolute;top:240px;left:0;right:0;text-align:center"><span style="display:inline-block;font:800 40px Inter;letter-spacing:6px;color:#0b0d12;background:#ffce00;padding:8px 22px;border-radius:8px">TUNGGU DULU…</span></div>`);
     html(`<div class="doc" style="top:340px;left:100px;width:880px"><div style="position:absolute;right:24px;top:-34px;font:800 34px Inter;color:#c8102e;background:#f4f1ea;border:4px solid #c8102e;padding:2px 14px;transform:rotate(8deg)">SULIT</div><div class="h">MINIT LEMBAGA PENGAMPUNAN</div><div class="s">MESYUARAT 18 SEPT 2026 · TERSEBAR 18 NOV</div>
       <div class="sg no"><span>PEGUAM NEGARA</span><span class="sig">✗ TAK SETUJU</span></div><div class="sg no"><span>HANNAH YEOH (DAP)</span><span class="sig">✗ TAK SETUJU</span></div><div class="sg"><span>AHLI LAIN</span><span class="sig">…</span></div></div>`);
-    ph(80, 900, 300, 420, "HANNAH YEOH", "menteri WP (DAP)");
+    fig(110, 880, 430, "hannah-fig.png", "HANNAH YEOH", "MENTERI WP (DAP)");
     fig(640, 880, 430, "anwar-fig.png", "ANWAR IBRAHIM", "NAFI KERAJAAN BOCORKAN");
     capB(`menteri DAP, <span class="r">Hannah Yeoh!</span>`); },
   7() { g.setView({ lat: 3.6, lon: 102.0, dist: 0.65, tilt: 8, yShift: 0.1 });
