@@ -15,7 +15,7 @@ b NAME=mosque FROM="101.95,2.75" CENTER="101.8450,2.6847" ZSTART=8.4 ZEND=17.3 P
 # 3 globe of the styles: Fes, Cairo, Istanbul, Baghdad, Beijing -> Sendayan
 b NAME=styles FROM="101.8,2.7" CENTER="58,24" ZSTART=3.0 ZEND=2.55 PITCH=0 DUR=4.0 PAN=0.5 HOLD=0.6
 # 4 Sendayan + Seremban 2 still (Masjid Hussain)
-b NAME=twin CENTER="101.882,2.69" ZSTART=13.25 ZEND=13.25 DUR=0.034 HOLD=0
+b NAME=twin CENTER="101.882,2.69" ZSTART=12.55 ZEND=12.55 DUR=0.034 HOLD=0
 # 5 outro: all of Malaysia (still), then back out to space (ends on the opener's first frame)
 # reused from ep05: b NAME=outro CENTER="109.0,4.2" ZSTART=5.05 ZEND=5.05 DUR=0.034 HOLD=0
 # reused from ep05: b NAME=out FROM="109.0,4.2" CENTER="96,14" ZSTART=5.05 ZEND=1.9 PITCH=0 DUR=2.6 PAN=1 HOLD=1

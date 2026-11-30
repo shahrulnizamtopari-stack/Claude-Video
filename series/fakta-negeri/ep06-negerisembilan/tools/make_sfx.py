@@ -188,64 +188,65 @@ def nafiri(f, d):
     return reverb(norm(band(x, 300, 6000)), 1.8, 5000, 0.35)
 def fanfare(t0, g=0.3):
     for k, (f, d) in enumerate([(392, 0.3), (523, 0.3), (659, 0.5), (784, 1.0)]): put(nafiri(f, d), t0 + [0, 0.3, 0.6, 1.1][k], g)
-# 1. hook: space, dive, RAJA stamp with a royal hit
-put(fade(drone(8.0, 49), 0.3, 1.2), 0, 0.55)
+# ep 6: Masjid Sri Sendayan -- calm and majestic (no war drums)
+def pad(d, f=146.8):
+    t = tt(d); x = sum(np.sin(2 * np.pi * f * m * t + m) * (0.6 / (k + 1)) for k, m in enumerate((1, 1.5, 2, 2.5, 3))) * np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.2)
+    return reverb(norm(band(x, hi=3000)), 3.0, 4000, 0.5)
+def birds(d, seed=5):
+    r = np.random.default_rng(seed); n = int(d * SR); out = np.zeros(n)
+    for k in range(int(d * 2)):
+        i = r.integers(0, max(1, n - 8000)); tt_ = np.arange(6000) / SR; f = 2500 + 1500 * r.random()
+        out[i:i + 6000] += np.sin(2 * np.pi * np.cumsum(f + 800 * np.sin(2 * np.pi * 18 * tt_)) / SR) * np.hanning(6000) * 0.4
+    return norm(out)
+# 1. hook: space, dive, money counter, "SEORANG"
+put(fade(drone(8.0, 49), 0.3, 1.2), 0, 0.5)
 put(whoosh(2.4, 200, 4000), 0.6, 0.45, -0.3)
-put(riser(1.4), W("RAJA?!") - 1.4, 0.35); put(impact(1.0), W("RAJA?!"), 0.9); put(gong(98), W("RAJA?!"), 0.5); put(stamp(), W("RAJA?!"), 0.5)
-put(whoosh(0.6), U(5.4) - 0.3, 0.4)
-# 2. paddy, then the 9 rulers map: three hits (Sultan x7, YDP Besar, Raja)
-put(fade(waves(U(7.0) - U(5.4) + 0.4, calm=True, seed=2), 0.3, 0.3), U(5.4), 0.25)
-put(whoosh(0.5), U(7.0) - 0.3, 0.4)
-for i in range(7): put(ping(523 * 2 ** (i / 12 * 2)), U(7.4) + i * 0.08, 0.2, -0.6 + 0.2 * i)
-put(ping(659), U(9.0), 0.35); put(impact(0.9), U(11.0), 0.8); fanfare(U(11.0), 0.22)
-# 3. size: count ticks, Sarawak grows, impact
-for tx in np.arange(U(14.0), U(15.2), 0.06): put(tick(2600), tx, 0.12, 0.2)
-put(riser(1.2), U(17.0), 0.3); put(impact(0.8), U(18.2), 0.7)
-# 4. 1821: war drums, stamp, elephants (low growl), fire
-put(stamp(), U(22.0), 0.9); put(impact(0.9), U(22.0), 0.7)
-w0, w1 = U(19.8), U(25.0); beat = 60 / 112; bt = w0
-while bt < w1:
-    k = int(round((bt - w0) / beat)); put(taiko(1.0 if k % 4 == 0 else 0.6, 58), bt, 0.5); bt += beat
-put(nafiri(233, 1.4) * 0.6, U(22.8), 0.3, -0.3)
-for k, tx in enumerate(np.arange(U(23.0), w1, 0.9)): put(explosion(False, 0.35), tx, 0.2, (k % 3 - 1) * 0.5)
-# 5. separation + installation: border draw whoosh, gong, nobat
-put(whoosh(1.2, 300, 5000), U(25.3), 0.4); put(gong(87), U(27.4), 0.6)
-for tx in np.arange(U(27.6), U(31.2), 60 / 92): put(rebana(0.6), tx, 0.22)
-fanfare(U(28.0), 0.25)
-# 6. Hadhramaut: desert wind, oud-like pluck line, globe whoosh
-put(fade(wind(U(33.6) - U(31.2) + 0.5, 3), 0.4, 0.4), U(31.2), 0.35)
-for k, f in enumerate((293.7, 311.1, 370.0, 392.0, 440.0, 392.0)): put(violin(f, 0.5) * 0.6, U(31.4) + k * 0.35, 0.18, 0.2)
-put(whoosh(1.4, 200, 4000), U(33.6), 0.45); put(chime(990), U(35.4), 0.4)
-# 7. 1909 stamp
-put(stamp(), U(37.4), 0.9); put(impact(0.7), U(37.4), 0.6)
-# 8. two Agong: royal procession, nobat, two hits
-for tx in np.arange(U(40.6), U(46.8), 60 / 92): put(rebana(0.6), tx, 0.25)
-for tx in np.arange(U(40.6), U(46.8), 60 / 92 * 4): put(gong(98), tx, 0.4)
-fanfare(U(40.8), 0.25); put(impact(0.7), W("Tuanku"), 0.6); put(impact(0.7), W("Tuanku", 2), 0.6)
-# 9. cili padi: sizzle + whoosh-pop, then the question
-put(impact(1.0), U(47.0), 0.8); put(fade(band(noise(1.6), 2000, 9000) * np.exp(-np.arange(int(1.6 * SR)) / SR * 2), 0.0, 0.3), U(47.6), 0.3)
-put(whoosh(0.5), U(50.0) - 0.3, 0.4)
-put(stamp() * 0.6, U(51.4), 0.4, -0.4); put(stamp() * 0.6, U(52.0), 0.4, 0.4)
+for tx in np.arange(U(3.6), U(5.0), 0.06): put(tick(2600), tx, 0.12, 0.2)
+put(chime(1320), U(5.0), 0.5); put(impact(0.9), U(5.0), 0.7)
+put(impact(0.8), U(6.4), 0.6)
+put(whoosh(2.0, 150, 3500), U(6.0), 0.5)
+# 2. name + donor
+put(fade(pad(U(14.3) - U(7.6), 146.8), 0.8, 0.8), U(7.6), 0.35)
+put(chime(990), U(7.7), 0.45); put(ping(880), U(10.0), 0.3); put(stamp() * 0.6, U(10.6), 0.4)
+# 3. construction time-lapse 2015 -> 2019
+put(fade(wind(U(20.6) - U(14.3), 4), 0.6, 0.6), U(14.3), 0.25)
+for k, tx in enumerate(np.arange(U(14.6), U(20.4), 0.55)): put(clunk() * 0.5, tx, 0.18, (k % 3 - 1) * 0.4)
+put(riser(2.0), U(19.2) - 2.0, 0.35); put(chime(1320), U(19.2), 0.5)
+# 4. worshippers 5,000, land, minarets, domes
+put(fade(pad(U(27.2) - U(20.6), 174.6), 0.8, 0.8), U(20.6), 0.35)
+for tx in np.arange(U(21.0), U(22.6), 0.06): put(tick(2400), tx, 0.12, -0.2)
+for t0 in (24.0, 25.3, 26.2): put(ping(660), U(t0), 0.35)
+# 5. gold dome
+put(riser(1.2), U(27.2), 0.3); put(chime(1760), U(29.0), 0.6); put(chime(1320), U(29.1), 0.4)
+# 6. styles globe: five arcs, five pings
+put(whoosh(1.4, 200, 4000), U(30.8), 0.45)
+for i in range(5): put(ping(523 * 2 ** (i / 12 * 3)), U(31.6 + i * 0.75), 0.35, -0.6 + 0.3 * i)
+put(fade(pad(U(36.3) - U(30.8), 130.8), 0.6, 0.6), U(30.8), 0.3)
+# 7. biggest / most beautiful
+put(impact(0.8), U(37.0), 0.6); put(fade(birds(U(41.5) - U(36.3)), 0.5, 0.5), U(36.3), 0.15)
+# 8. second waqf
+put(whoosh(0.8), U(41.5) - 0.3, 0.4); put(ping(990), U(44.0), 0.35); put(chime(1320), U(46.0), 0.45)
+put(fade(pad(U(50.3) - U(41.5), 146.8), 0.8, 0.8), U(41.5), 0.3)
+# 9. question
+put(fade(birds(U(53.6) - U(50.3), 9), 0.4, 0.4), U(50.3), 0.15)
+put(stamp() * 0.6, U(51.2), 0.4, -0.4); put(stamp() * 0.6, U(51.8), 0.4, 0.4)
 # 10. outro
 for i in range(16): put(ping(880 * 2 ** ((i % 5) / 12 * 2)), U(54.0 + i * 0.225), 0.3, -0.7 + 0.09 * i)
 put(impact(0.6), W("bongkar"), 0.55)
 put(whoosh(2.6, 150, 5000), U(58.6), 0.5)
 put(fade(drone(DUR - U(58.6), 49), 1.2, 0.0), U(58.6), 0.55)
-# heroic ostinato
+# soft pulse bed
 def saw_note(f, d):
     t = tt(d); x = 2 * ((f * t) % 1) - 1; x = x + 0.5 * (2 * ((f * 1.005 * t) % 1) - 1)
-    return band(x, hi=1100) * np.exp(-t * 3.0) * np.minimum(1, t / 0.005)
+    return band(x, hi=900) * np.exp(-t * 2.5) * np.minimum(1, t / 0.01)
 def ostinato(t0, t1, bpm, g, roots):
     e = 60 / bpm / 2; k = 0; tx = t0
     while tx < t1:
         bar = int((tx - t0) / (e * 8)); root = roots[bar % len(roots)]
-        f = root * [1, 1, 2, 1, 1.5, 1, 2, 1.5][k % 8]
+        f = root * [1, 1.5, 2, 1.5, 1, 1.5, 2, 2.5][k % 8]
         put(saw_note(f, e * 1.8), tx, g * (1.0 if k % 2 == 0 else 0.7), 0.25 if k % 2 else -0.25); tx += e; k += 1
-D2, A1, F2, C2, Bb1, G1 = 73.42, 55.0, 87.31, 65.41, 58.27, 49.0
-ostinato(0.4, U(19.6), 100, 0.11, [D2, Bb1, F2, C2])
-ostinato(U(19.6), U(25.0), 112, 0.15, [D2, Bb1, C2, A1])
-ostinato(U(25.0), U(46.8), 100, 0.11, [G1, D2, Bb1, C2])
-ostinato(U(46.8), DUR, 100, 0.12, [D2, Bb1, F2, C2])
+D2, F2, C2, Bb1, G1 = 73.42, 87.31, 65.41, 58.27, 49.0
+ostinato(0.4, DUR, 90, 0.08, [D2, Bb1, F2, C2])
 
 # ---------- master ----------
 mix = np.stack([L, R], 1)[: int(DUR * SR)]

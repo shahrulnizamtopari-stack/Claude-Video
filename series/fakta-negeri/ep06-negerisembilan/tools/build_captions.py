@@ -12,24 +12,24 @@ import json, os, re, html, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEGMENTS = [  # (start, end, script text) -- approved script, canonical design time
-    (0, 5.4, "Korang tahu tak… dari sembilan negeri beraja di Malaysia, cuma SATU yang pemerintahnya bergelar RAJA?!"),
-    (5.4, 7.0, "Negeri tu… Perlis."),
-    (7.0, 12.4, "Tujuh negeri ada Sultan. Negeri Sembilan ada Yang di-Pertuan Besar. Dan Perlis… ada Raja."),
-    (12.4, 19.6, "Perlis juga negeri paling kecil di Malaysia. Cuma lapan ratus sembilan belas kilometer persegi. Sarawak tu, lebih seratus lima puluh kali ganda besar!"),
-    (19.6, 25.0, "Dulu, Perlis sebahagian daripada Kedah. Tapi tahun seribu lapan ratus dua puluh satu, Siam takluk Kedah."),
-    (25.0, 31.2, "Lebih dua puluh tahun kemudian, Siam pisahkan Perlis jadi wilayah sendiri… dan lantik Syed Hussain Jamalullail sebagai pemerintah pertama."),
-    (31.2, 37.0, "Keluarga Jamalullail ni berketurunan Arab Hadhrami, dari Yaman. Dan keturunan mereka masih memerintah Perlis sampai hari ni."),
-    (37.0, 40.6, "Tahun seribu sembilan ratus sembilan, Siam serahkan Perlis kepada British."),
-    (40.6, 46.8, "Dan negeri paling kecil ni dah lahirkan dua Yang di-Pertuan Agong: Tuanku Syed Putra, dan Tuanku Syed Sirajuddin."),
-    (46.8, 53.6, "Kecil-kecil cili padi! Orang Perlis, korang tahu tak sejarah ni?"),
+    (0, 7.6, "Korang tahu tak… ada satu masjid di Negeri Sembilan yang nilainya kira-kira SERATUS JUTA ringgit… dan ia dihadiahkan oleh SEORANG lelaki?!"),
+    (7.6, 9.9, "Namanya Masjid Sri Sendayan, di Seremban."),
+    (9.9, 14.3, "Masjid ni diwakafkan oleh Tan Sri Abdul Rashid Hussain, pengasas RHB Bank."),
+    (14.3, 20.6, "Mula dibina tahun dua ribu lima belas, dan dibuka pada dua puluh September, dua ribu sembilan belas."),
+    (20.6, 27.2, "Ia boleh memuatkan lima ribu jemaah, atas tanah seluas empat setengah hektar. Ada dua menara… dan empat kubah."),
+    (27.2, 30.8, "Bahagian dalam kubah utamanya, dicat emas dua puluh empat karat."),
+    (30.8, 36.3, "Senibinanya pula gabungan gaya Abbasiyah dan Mamluk, dengan sentuhan Uthmaniyah, Mesir, Maghribi… malah unsur Cina."),
+    (36.3, 41.5, "Hari ni, ia masjid terbesar di Negeri Sembilan, dan antara yang tercantik di Malaysia."),
+    (41.5, 50.3, "Dan ini bukan masjid pertama yang dia wakafkan. Sebelum ni, dia dah bina Masjid Hussain di Seremban 2, bernilai dua puluh dua juta ringgit."),
+    (50.3, 53.6, "Orang Negeri Sembilan, korang dah pernah solat di sini?"),
     (53.6, 60, "Negeri mana kita patut bongkar lepas ni?"),
 ]
 # caption display: spoken number words shown as figures ("" = hidden word, its time goes to the word before)
-DISPLAY = [(["sembilan", "negeri", "beraja"], ["9", "negeri", "beraja"]), (["Tujuh", "negeri"], ["7", "negeri"]),
-           (["lapan", "ratus", "sembilan", "belas", "kilometer", "persegi."], ["819", "", "", "", "km².", ""]),
-           (["seratus", "lima", "puluh", "kali"], ["150", "", "", "kali"]), (["dua", "puluh", "tahun"], ["20", "", "tahun"]),
-           (["seribu", "lapan", "ratus", "dua", "puluh", "satu,"], ["1821,", "", "", "", "", ""]),
-           (["seribu", "sembilan", "ratus", "sembilan,"], ["1909,", "", "", ""]), (["dua", "Yang"], ["2", "Yang"])]
+DISPLAY = [(["SERATUS", "JUTA", "ringgit…"], ["RM100", "JUTA…", ""]), (["dua", "ribu", "lima", "belas,"], ["2015,", "", "", ""]),
+           (["dua", "puluh", "September,"], ["20", "", "September,"]), (["dua", "ribu", "sembilan", "belas."], ["2019.", "", "", ""]),
+           (["lima", "ribu", "jemaah,"], ["5,000", "", "jemaah,"]), (["empat", "setengah", "hektar."], ["4.5", "", "hektar."]),
+           (["dua", "menara…"], ["2", "menara…"]), (["empat", "kubah."], ["4", "kubah."]), (["dua", "puluh", "empat", "karat."], ["24", "", "", "karat."]),
+           (["dua", "puluh", "dua", "juta", "ringgit."], ["RM22", "", "", "juta.", ""])]
 BLUE = "#e0452b"
 _vo = os.path.join(ROOT, "assets", "voiceover.mp3")
 # film length = the voiceover's own length (rounded to whole frames); canonical design time stays 0..60
@@ -58,9 +58,9 @@ def words():
     return out
 
 
-KEEP = {("Negeri", "Sembilan"), ("Yang", "di-Pertuan"), ("di-Pertuan", "Besar."), ("di-Pertuan", "Agong:"), ("Syed", "Hussain"), ("Hussain", "Jamalullail"), ("Syed", "Putra,"), ("Syed", "Sirajuddin."), ("Arab", "Hadhrami,"), ("cili", "padi!"), ("819", "km²."), ("150", "kali")}
-WEAK = {"dan", "yang", "di", "ke", "dari", "untuk", "ini", "tu", "tapi", "pun", "dah", "kita", "dalam", "tak", "daripada", "masih", "cuma", "ada", "jadi", "sebagai", "kepada", "lebih", "juga", "mereka", "ni"}
-KEY = {"SATU", "RAJA?!", "Perlis.", "Sultan.", "Raja.", "kecil", "819", "km².", "150", "1821,", "takluk", "Kedah.", "Jamalullail", "Hadhrami,", "Yaman.", "1909,", "British.", "2", "Agong:", "cili", "padi!", "bongkar"}
+KEEP = {("Negeri", "Sembilan"), ("Negeri", "Sembilan,"), ("Sri", "Sendayan,"), ("Masjid", "Sri"), ("Tan", "Sri"), ("Abdul", "Rashid"), ("Rashid", "Hussain,"), ("RHB", "Bank."), ("RM100", "JUTA…"), ("20", "September,"), ("Masjid", "Hussain"), ("Seremban", "2,"), ("RM22", "juta."), ("24", "karat."), ("5,000", "jemaah,"), ("4.5", "hektar."), ("2", "menara…"), ("4", "kubah.")}
+WEAK = {"dan", "yang", "di", "ke", "dari", "untuk", "ini", "tu", "tapi", "pun", "dah", "kita", "dalam", "tak", "daripada", "masih", "ada", "oleh", "pada", "atas", "pula", "dengan", "malah", "ia", "bukan", "boleh", "seluas"}
+KEY = {"RM100", "JUTA…", "SEORANG", "lelaki?!", "Sendayan,", "diwakafkan", "Hussain,", "RHB", "2015,", "2019.", "5,000", "4.5", "2", "4", "emas", "24", "karat.", "Abbasiyah", "Mamluk,", "Cina.", "terbesar", "tercantik", "wakafkan.", "RM22", "juta.", "bongkar"}
 
 
 def phrases(ws, disp=None):

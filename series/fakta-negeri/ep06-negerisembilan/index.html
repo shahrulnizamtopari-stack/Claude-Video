@@ -80,71 +80,79 @@
       #q div { padding: 26px 18px; border-radius: 22px; text-align: center; font-weight: 800; font-size: 44px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,0.5); opacity: 0; }
       #q .a { background: rgba(140,60,200,0.92); } #q .b { background: rgba(30,110,200,0.92); }
       #q div span { display: block; font-size: 22px; letter-spacing: 3px; opacity: 0.85; margin-bottom: 6px; }
-      #nine { top: 1110px; } #nine .nr { display: flex; align-items: center; gap: 16px; margin-top: 10px; opacity: 0; }
-      #nine .nr i { width: 26px; height: 26px; border-radius: 6px; } #nine .nr b { font-weight: 800; font-size: 54px; width: 50px; } #nine .nr span { font-weight: 800; font-size: 28px; letter-spacing: 1px; }
-      #nine #n3 { background: rgba(255,58,26,0.18); border: 2px solid #ff3a1a; border-radius: 14px; padding: 4px 12px; }
-      #size { top: 1000px; } #size .big { font-weight: 800; font-size: 110px; letter-spacing: -4px; line-height: 1; color: #ff6a3a; font-variant-numeric: tabular-nums; } #size .big small { font-size: 40px; color: #f4efe6; margin-left: 10px; letter-spacing: 0; }
-      #size .cmp { display: grid; grid-template-columns: 60px 1fr 200px 1fr; align-items: end; gap: 14px; margin-top: 16px; } #size .sq { background: #ff3a1a; } #size .s1 { width: 16px; height: 16px; justify-self: center; } #size .s2 { width: 0; height: 0; background: rgba(95,211,111,0.85); position: relative; }
-      #size .s2 em { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-style: normal; font-weight: 800; font-size: 40px; color: #08120b; } #size .lab { font-weight: 700; font-size: 24px; color: #aab4c8; }
-      #agong { top: 960px; } #agong .ag { display: grid; grid-template-columns: 130px 240px 1fr; grid-template-rows: auto auto; column-gap: 16px; margin-top: 12px; padding: 14px 18px; border-radius: 16px; background: rgba(255,197,49,0.12); border: 2px solid rgba(255,197,49,0.6); opacity: 0; }
-      #agong .ag img { grid-row: 1 / 3; width: 120px; height: 150px; object-fit: cover; object-position: 50% 15%; border-radius: 10px; border: 3px solid #ffc531; } #agong .gs { margin-top: 10px; font-weight: 700; font-size: 18px; letter-spacing: 2px; color: #aab4c8; }
-      #agong .ag b { grid-row: 1 / 3; font-weight: 800; font-size: 36px; white-space: nowrap; color: #ffc531; align-self: center; } #agong .ag span { font-weight: 800; font-size: 30px; } #agong .ag em { font-style: normal; font-weight: 700; font-size: 24px; color: #aab4c8; }
-      #cili { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-weight: 800; font-size: 76px; line-height: 1.05; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.85); }
-      #cili em { font-style: normal; font-size: 120px; color: #ff3a1a; }
+      .pp .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.45); }
+      .pp .fr { position: absolute; left: 40px; right: 40px; top: 470px; height: 760px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6); border: 3px solid rgba(255,255,255,0.85); }
+      .pp .fr img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      .pp .gs { position: absolute; left: 16px; top: 16px; padding: 6px 14px; background: #ff4a2a; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: 3px; border-radius: 4px; }
+      #money { position: absolute; left: 0; right: 0; top: 700px; text-align: center; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.9); }
+      #money small { display: block; font-weight: 800; font-size: 30px; letter-spacing: 8px; color: #ffd08a; }
+      #money b { display: block; font-weight: 800; font-size: 150px; letter-spacing: -4px; line-height: 1; color: #5fd36f; font-variant-numeric: tabular-nums; }
+      #money em { display: block; font-style: normal; font-weight: 800; font-size: 44px; margin-top: 10px; }
+      #namecard { position: absolute; left: 0; right: 0; top: 330px; text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+      #namecard small { display: block; font-weight: 800; font-size: 26px; letter-spacing: 8px; color: #ffd08a; }
+      #namecard b { display: block; font-weight: 800; font-size: 84px; letter-spacing: -1px; line-height: 1.02; }
+      #donor { top: 1000px; } #donor b { display: block; font-weight: 800; font-size: 50px; } #donor span { display: block; font-weight: 700; font-size: 32px; color: #ffd08a; margin-top: 4px; } #donor em { display: block; font-style: normal; font-weight: 600; font-size: 22px; color: #aab4c8; margin-top: 12px; }
+      #tline { top: 1060px; } #tline .row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; } #tline b { display: block; font-weight: 800; font-size: 72px; color: #ffd08a; line-height: 1; } #tline span { font-weight: 700; font-size: 22px; color: #aab4c8; }
+      #tline .ln { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.12); overflow: hidden; } #tline .ln i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd08a, #5fd36f); }
+      #ppl { top: 1080px; } #ppl .big { font-weight: 800; font-size: 120px; letter-spacing: -4px; line-height: 1; font-variant-numeric: tabular-nums; } #ppl .big small { font-size: 40px; color: #aab4c8; margin-left: 12px; letter-spacing: 0; }
+      #feat { position: absolute; left: 50px; right: 50px; top: 1250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      #feat div { background: rgba(10,16,30,0.9); border: 2px solid rgba(255,208,138,0.6); border-radius: 18px; padding: 14px; text-align: center; opacity: 0; }
+      #feat b { display: block; font-weight: 800; font-size: 64px; color: #ffd08a; line-height: 1; } #feat span { font-weight: 800; font-size: 22px; letter-spacing: 3px; }
+      #gold { position: absolute; left: 0; right: 0; top: 1250px; text-align: center; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.9); }
+      #gold b { display: block; font-weight: 800; font-size: 150px; line-height: 1; background: linear-gradient(180deg, #fff3b0, #ffc531 45%, #b37a12); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      #gold span { font-weight: 800; font-size: 30px; letter-spacing: 3px; }
+      #best { position: absolute; left: 60px; right: 60px; top: 1250px; text-align: center; color: #fff; }
+      #best .a { display: inline-block; padding: 12px 28px; border-radius: 14px; background: #ffc531; color: #070b14; font-weight: 800; font-size: 54px; } #best span { display: block; font-weight: 800; font-size: 30px; margin-top: 8px; text-shadow: 0 3px 12px #000; }
+      #best .b { display: inline-block; margin-top: 12px; padding: 8px 20px; border-radius: 30px; background: rgba(244,239,230,0.95); color: #070b14; font-weight: 800; font-size: 30px; }
+      #hus { top: 1060px; } #hus .row { display: flex; gap: 20px; align-items: center; } #hus img { width: 220px; height: 160px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; }
+      #hus b { display: block; font-weight: 800; font-size: 44px; } #hus span { display: block; font-weight: 700; font-size: 26px; color: #aab4c8; } #hus em { display: block; font-style: normal; font-weight: 800; font-size: 40px; color: #5fd36f; margin-top: 6px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="65.0" data-width="1080" data-height="1920" data-fps="30">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.0" data-width="1080" data-height="1920" data-fps="30">
       <!-- satellite basemaps (Esri World Imagery); real-time positions written by tools/retime_bakes.py -->
-      <video id="v-dive" class="clip bgv" src="assets/maps/dive.mp4" muted playsinline data-start="0.0" data-duration="5.667" data-track-index="0"></video>
-      <div id="p-nine" class="clip plate" data-start="7.433" data-duration="6.0" data-track-index="0"><div id="nineZ" style="position:absolute;inset:0;transform-origin:540px 1100px"><img src="assets/maps/peninsula.jpg" alt="" /><svg id="svg-nine" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
-      <div id="p-close" class="clip plate" data-start="13.433" data-duration="8.7" data-track-index="0"><img src="assets/maps/dive-last.jpg" alt="" /><svg id="svg-close" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
-      <div id="p-siam1" class="clip plate" data-start="22.133" data-duration="3.967" data-track-index="0"><img src="assets/maps/siam.jpg" alt="" /><svg id="svg-siam1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
-      <div id="p-siam2" class="clip plate" data-start="28.9" data-duration="3.233" data-track-index="0"><img src="assets/maps/siam.jpg" alt="" /><svg id="svg-siam2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
-      <video id="v-globe" class="clip bgv" src="assets/maps/globe.mp4" muted playsinline data-start="41.633" data-duration="3.8" data-track-index="0"></video>
-      <div id="p-siam3" class="clip plate" data-start="45.433" data-duration="4.234" data-track-index="0"><img src="assets/maps/siam.jpg" alt="" /><svg id="svg-siam3" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
-      <div id="p-close2" class="clip plate" data-start="59.5" data-duration="1.567" data-track-index="0"><img src="assets/maps/dive-last.jpg" alt="" /></div>
-      <div id="p-outro" class="clip plate" data-start="61.067" data-duration="2.533" data-track-index="0"><div id="outroZ" style="position:absolute;inset:0;transform-origin:540px 960px"><img src="assets/maps/outro.jpg" alt="" /><svg id="svg-outro" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
-      <video id="v-out" class="clip bgv" src="assets/maps/out.mp4" muted playsinline data-start="63.6" data-duration="1.4" data-track-index="0"></video>
+      <video id="v-dive" class="clip bgv" src="assets/maps/dive.mp4" muted playsinline data-start="0.0" data-duration="6.0" data-track-index="0"></video>
+      <video id="v-mosque" class="clip bgv" src="assets/maps/mosque.mp4" muted playsinline data-start="6.0" data-duration="5.0" data-track-index="0"></video>
+      <div id="p-mosque" class="clip plate" data-start="11.0" data-duration="3.3" data-track-index="0"><img src="assets/maps/mosque-last.jpg" alt="" /></div>
+      <div id="p-min" class="clip plate pp" data-start="23.6" data-duration="3.6" data-track-index="0"><img class="bg" src="assets/photos/minarets.jpg" alt="" /><div class="fr"><img src="assets/photos/minarets.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-dome" class="clip plate pp" data-start="28.8" data-duration="2.0" data-track-index="0"><img class="bg" src="assets/photos/domenight.jpg" alt="" /><div class="fr"><img src="assets/photos/domenight.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <video id="v-styles" class="clip bgv" src="assets/maps/styles.mp4" muted playsinline data-start="30.8" data-duration="5.5" data-track-index="0"></video>
+      <div id="p-ext" class="clip plate pp" data-start="36.3" data-duration="5.2" data-track-index="0"><img class="bg" src="assets/photos/exterior.jpg" alt="" /><div class="fr"><img src="assets/photos/exterior.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-twin" class="clip plate" data-start="41.5" data-duration="8.8" data-track-index="0"><img id="twinImg" src="assets/maps/twin.jpg" alt="" /><svg id="svg-twin" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="p-hall" class="clip plate pp" data-start="50.3" data-duration="3.3" data-track-index="0"><img class="bg" src="assets/photos/hall2.jpg" alt="" /><div class="fr"><img src="assets/photos/hall2.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-outro" class="clip plate" data-start="53.6" data-duration="5.0" data-track-index="0"><div id="outroZ" style="position:absolute;inset:0;transform-origin:540px 960px"><img src="assets/maps/outro.jpg" alt="" /><svg id="svg-outro" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
+      <video id="v-out" class="clip bgv" src="assets/maps/out.mp4" muted playsinline data-start="58.6" data-duration="1.4" data-track-index="0"></video>
       <!-- Flow B-roll (ILUSTRASI · AI) -->
-      <video id="br1" class="clip bgv broll" src="assets/broll/1.mp4" muted playsinline data-start="5.667" data-duration="1.766" data-media-start="1.4" data-track-index="1"></video>
-      <video id="br2" class="clip bgv broll" src="assets/broll/2.mp4" muted playsinline data-start="26.1" data-duration="2.8" data-media-start="0.0" data-track-index="1"></video>
-      <video id="br3" class="clip bgv broll" src="assets/broll/3_rt.mp4" muted playsinline data-start="32.133" data-duration="5.667" data-media-start="0.0" data-track-index="1"></video>
-      <video id="br4" class="clip bgv broll" src="assets/broll/4_rt.mp4" muted playsinline data-start="37.8" data-duration="3.833" data-media-start="0.0" data-track-index="1"></video>
-      <video id="br5" class="clip bgv broll" src="assets/broll/5_rt.mp4" muted playsinline data-start="49.667" data-duration="7.2" data-media-start="0.0" data-track-index="1"></video>
-      <video id="br6" class="clip bgv broll" src="assets/broll/6.mp4" muted playsinline data-start="56.867" data-duration="2.633" data-media-start="0.6" data-track-index="1"></video>
-      <svg id="mapfx" class="clip" data-start="0" data-duration="65.0" data-track-index="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-      <div id="ui" class="clip" data-start="0" data-duration="65.0" data-track-index="3" data-track-kind="graphics" data-layout-ignore>
+      <video id="br1" class="clip bgv broll" src="assets/broll/1_rt.mp4" muted playsinline data-start="14.3" data-duration="6.3" data-media-start="0.0" data-track-index="1"></video>
+      <video id="br2" class="clip bgv broll" src="assets/broll/2.mp4" muted playsinline data-start="20.6" data-duration="3.0" data-media-start="0.5" data-track-index="1"></video>
+      <video id="br3" class="clip bgv broll" src="assets/broll/3.mp4" muted playsinline data-start="27.2" data-duration="1.6" data-media-start="1.8" data-track-index="1"></video>
+      <svg id="mapfx" class="clip" data-start="0" data-duration="60.0" data-track-index="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="ui" class="clip" data-start="0" data-duration="60.0" data-track-index="3" data-track-kind="graphics" data-layout-ignore>
         <div class="fade-top"></div><div class="fade-bot"></div>
         <div id="dip"></div>
-        <div id="badge"><i></i>FAKTA NEGERI · #5</div>
+        <div id="badge"><i></i>FAKTA NEGERI · #6</div>
         <div id="title"></div>
         <div id="aitag">ILUSTRASI · AI</div>
-        <div id="era" class="sej">SEJARAH</div>
+        <div id="era" class="sej">MASJID UNIK</div>
         <div id="labels"></div>
         <div id="note"></div>
         <div id="credit"></div>
-        <div id="stamp">RAJA<small>BUKAN SULTAN</small></div>
-        <div id="stamp2"><span id="s2t">1821</span><small id="s2s">SIAM TAKLUK KEDAH</small></div>
-        <div id="nine" class="card"><div class="k">9 NEGERI BERAJA · GELARAN PEMERINTAH</div>
-          <div class="nr" id="n1"><i style="background:#ffc531"></i><b>7</b><span>SULTAN</span></div>
-          <div class="nr" id="n2"><i style="background:#4aa3ff"></i><b>1</b><span>YANG DI-PERTUAN BESAR · N. Sembilan</span></div>
-          <div class="nr" id="n3"><i style="background:#ff3a1a"></i><b>1</b><span>RAJA · Perlis</span></div></div>
-        <div id="size" class="card"><div class="k">NEGERI PALING KECIL</div>
-          <div class="big"><span id="sz">0</span><small>km²</small></div>
-          <div class="cmp"><div class="sq s1"></div><div class="lab">Perlis</div><div class="sq s2"><em>×152</em></div><div class="lab">Sarawak</div></div></div>
-        <div id="agong" class="card"><div class="k">DARI NEGERI PALING KECIL · 2 YANG DI-PERTUAN AGONG</div>
-          <div class="ag" id="a1"><img src="assets/photos/syedputra.jpg" alt="" /><b>Agong ke-3</b><span>Tuanku Syed Putra</span><em>1960–1965</em></div>
-          <div class="ag" id="a2"><img src="assets/photos/sirajuddin.jpg" alt="" /><b>Agong ke-12</b><span>Tuanku Syed Sirajuddin</span><em>2001–2006 · Raja Perlis kini</em></div>
-          <div class="gs">GAMBAR SEBENAR · dihantar pengguna</div></div>
-        <div id="cili">KECIL-KECIL<br><em>CILI PADI!</em></div>
+        <div id="money"><small>NILAI KIRA-KIRA</small><b>RM<span id="mn">0</span> JUTA</b><em id="one">· hadiah SEORANG lelaki ·</em></div>
+        <div id="namecard"><small>SEREMBAN · NEGERI SEMBILAN</small><b>MASJID SRI SENDAYAN</b></div>
+        <div id="donor" class="card"><div class="k">WAKAF · PENDERMA</div><b>Tan Sri Abdul Rashid Hussain</b><span>Pengasas RHB Bank</span><em>Wakaf peribadi · masjid wakaf keduanya</em></div>
+        <div id="tline" class="card"><div class="k">PEMBINAAN</div><div class="row"><div><b>2015</b><span>mula dibina</span></div><div class="ln"><i id="tlI"></i></div><div><b>2019</b><span>dibuka 20 Sept</span></div></div></div>
+        <div id="ppl" class="card"><div class="k">KAPASITI</div><div class="big"><span id="pn">0</span><small>jemaah</small></div></div>
+        <div id="feat"><div id="f1"><b>4.5</b><span>HEKTAR</span></div><div id="f2"><b>2</b><span>MENARA</span></div><div id="f3"><b>4</b><span>KUBAH</span></div></div>
+        <div id="gold"><b>24K</b><span>EMAS · dalam kubah utama</span></div>
+        <div id="best"><div class="a">#1 TERBESAR</div><span>di Negeri Sembilan</span><div class="b">antara TERCANTIK di Malaysia</div></div>
+        <div id="hus" class="card"><div class="k">WAKAF PERTAMA · 2012</div><div class="row"><img src="assets/photos/hussain.jpg" alt="" /><div><b>Masjid Hussain</b><span>Seremban 2</span><em>±RM22.6 juta</em></div></div></div>
         <div id="chip"></div>
-        <div id="q"><div class="a"><span>A</span>DAH TAHU 😎</div><div class="b"><span>B</span>BARU TAHU 😮</div></div>
+        <div id="q"><div class="a"><span>A</span>DAH PERNAH 🙌</div><div class="b"><span>B</span>BELUM LAGI 😅</div></div>
         <div id="cta"><div>Negeri mana kita <em>bongkar</em> lepas ni? ↓</div></div>
       </div>
-      <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="65.0" data-track-index="5" data-volume="1"></audio>
-      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="65.0" data-track-index="6" data-volume="0.4"></audio>
-      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="65.0"
+      <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="60.0" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="60.0" data-track-index="6" data-volume="0.4"></audio>
+      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="60.0"
         data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920"></div>
     </div>
 
@@ -171,75 +179,55 @@
       const stateLayer = (parent, sh) => { const g = el("g", {}, parent); const m = {};
         sh.polys.forEach((p) => { m[p.name] = { fill: el("path", { d: p.d, fill: "#ff3a1a", "fill-opacity": 0, stroke: "none" }, g), line: el("path", { d: p.d, fill: "none", stroke: "#ffffff", "stroke-width": 2.2, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, g), label: p.label }; });
         return { g, m }; };
-      const HERO = "Perlis";
+      const HERO = "Negeri Sembilan";
       const gDive = el("g", {}, fx); const diveS = stateLayer(gDive, SH.dive);
       const heroLine = el("path", { d: SH.dive.polys.find((p) => p.name === HERO).d, fill: "none", stroke: "#ff5a2a", "stroke-width": 6, filter: "url(#glow)", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, "stroke-linejoin": "round" }, gDive);
       const mk = (id) => { const sv = document.getElementById(id); el("defs", {}, sv).appendChild(gl.cloneNode(true)); return sv; };
-      const nineS = stateLayer(mk("svg-nine"), SH.peninsula);
-      const closeSv = mk("svg-close"); const closeS = stateLayer(closeSv, SH.dive);
-      const closeHero = el("path", { d: SH.dive.polys.find((p) => p.name === HERO).d, fill: "none", stroke: "#ff5a2a", "stroke-width": 6, filter: "url(#glow)" }, closeSv);
-      const siamL = ["svg-siam1", "svg-siam2", "svg-siam3"].map((id) => { const sv = mk(id); const st = stateLayer(sv, SH.siam);
-        const ph = el("path", { d: SH.siam.polys.find((p) => p.name === HERO).d, fill: "none", stroke: "#ff5a2a", "stroke-width": 6, filter: "url(#glow)", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, sv); return { st, ph }; });
-      const gGlobe = el("g", {}, fx);
-      const arcP = el("path", { d: SH.globe.lines.yp.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" "), fill: "none", stroke: "#ffd08a", "stroke-width": 5, filter: "url(#glow)", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, "stroke-linecap": "round" }, gGlobe);
+      const gMos = el("g", {}, fx); const mp = SH.mosque.points.sendayan;
+      const ring = el("circle", { cx: mp[0], cy: mp[1], r: 30, fill: "none", stroke: "#ffd08a", "stroke-width": 5, filter: "url(#glow)" }, gMos);
+      const gSty = el("g", {}, fx); const CITIES = [["fes", "FES", "Maghribi"], ["cairo", "KAHERAH", "Mamluk · Mesir"], ["istanbul", "ISTANBUL", "Uthmaniyah"], ["baghdad", "BAGHDAD", "Abbasiyah"], ["beijing", "CHINA", "unsur Cina"]];
+      const arcs = CITIES.map(([k]) => el("path", { d: SH.styles.lines[k].map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" "), fill: "none", stroke: "#ffd08a", "stroke-width": 4, filter: "url(#glow)", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, "stroke-linecap": "round" }, gSty));
+      const twinSv = mk("svg-twin"); const tl = SH.twin.lines.sh;
+      const twinLine = el("path", { d: `M${tl[0][0]} ${tl[0][1]} L${tl[1][0]} ${tl[1][1]}`, fill: "none", stroke: "#ffd08a", "stroke-width": 6, "stroke-dasharray": "18 12", filter: "url(#glow)" }, twinSv);
       const oSvg = mk("svg-outro"); const outroS = stateLayer(oSvg, SH.outro);
-      const SULTAN = ["Johor", "Kedah", "Kelantan", "Pahang", "Perak", "Selangor", "Terengganu"];
 
-      const HOOK = "Satu-satunya negeri ada <em>Raja</em>";
+      const HOOK = "Masjid <em>RM100 juta</em>, hadiah seorang lelaki?!";
       const CH = [
-        [0, 5.4, HOOK], [5.4, 7.0, "<em>Perlis</em>"], [7.0, 12.4, "9 negeri beraja, <em>3 gelaran</em>"], [12.4, 19.6, "Negeri paling <em>kecil</em>"], [19.6, 25.0, "<em>1821</em>: Siam takluk Kedah"],
-        [25.0, 31.2, "Perlis <em>berpisah</em>"], [31.2, 37.0, "Akar dari <em>Yaman</em>"], [37.0, 40.6, "<em>1909</em>: ke tangan British"], [40.6, 46.8, "<em>2 Agong</em> dari Perlis"], [46.8, 53.6, "Kecil-kecil <em>cili padi</em>"], [53.6, 58.6, "Negeri mana <em>lepas ni</em>?"],
+        [0, 7.6, HOOK], [7.6, 14.3, "Masjid <em>Sri Sendayan</em>"], [14.3, 20.6, "<em>2015 → 2019</em>"], [20.6, 27.2, "<em>5,000</em> jemaah"], [27.2, 30.8, "Kubah <em>emas 24K</em>"],
+        [30.8, 36.3, "Gaya dari <em>5 penjuru dunia</em>"], [36.3, 41.5, "Terbesar di <em>Negeri Sembilan</em>"], [41.5, 50.3, "Wakaf <em>kedua</em>"], [50.3, 53.6, "Pernah <em>solat</em> sini?"], [53.6, 58.6, "Negeri mana <em>lepas ni</em>?"],
       ];
       const NOTES = [
-        [12.6, 19.4, "Perlis 819 km² · Sarawak 124,450 km² → ±152 kali ganda"],
-        [25.2, 31.0, "Siam pisahkan Perlis (1842) · Syed Hussain Jamalullail pemerintah pertama (1843)"],
-        [31.4, 36.8, "Keluarga Jamalullail: keturunan Arab Hadhrami, Hadhramaut (Yaman)"],
-        [37.2, 40.4, "Perjanjian Inggeris-Siam 1909: Kedah & Perlis diserahkan kepada Britain"],
+        [10.2, 14.1, "Sumber: Wikipedia (Masjid Sri Sendayan) · arkitek Zailan Yusop"],
+        [31.0, 36.1, "Gaya Abbasiyah + Mamluk, sentuhan Uthmaniyah · dalaman: Mesir, Uthmaniyah, Emiriah, Maghribi, Cina"],
       ];
       const LABELS = [
-        [() => SH.dive.polys.find((p) => p.name === HERO).label, "PERLIS", "", 4.0, 5.4, 1],
-        [() => SH.siam.points.alorsetar, "KEDAH", "", 20.0, 22.5, 1], [() => SH.siam.polys.find((p) => p.name === "Thailand").label, "SIAM", "Thailand hari ini", 21.0, 22.5, -1],
-        [() => SH.siam.points.kangar, "PERLIS", "1842", 25.6, 27.3, 1],
-        [() => SH.globe.points.shibam, "HADHRAMAUT", "Yaman", 34.0, 36.9, -1], [() => SH.globe.points.kangar, "PERLIS", "", 35.2, 36.9, 1],
-        [() => SH.dive.points.arau, "ARAU", "bandar diraja", 50.3, 53.4, 1],
+        [() => SH.dive.polys.find((p) => p.name === HERO).label, "NEGERI SEMBILAN", "", 4.6, 6.0, 1],
+        [() => SH.mosque.points.sendayan, "MASJID SRI SENDAYAN", "Bandar Sri Sendayan", 10.0, 14.2, 1],
+        [() => SH.styles.points.sendayan, "SENDAYAN", "", 31.2, 36.1, -1],
+        ...CITIES.map(([k, n, s], i) => [() => SH.styles.points[k], n, s, 31.6 + i * 0.75, 36.1, (k === "beijing" || k === "fes") ? 1 : -1]),
+        [() => SH.twin.points.sendayan, "SRI SENDAYAN", "2019 · ±RM100 juta", 42.0, 44.4, 1], [() => SH.twin.points.hussain, "MASJID HUSSAIN", "Seremban 2 · 2012", 44.5, 50.1, -1],
       ];
-      const CREDITS = [[0, 5.4, "Imej: Esri World Imagery"], [7.0, 22.6, "Imej: Esri World Imagery"], [25.0, 27.4, "Imej: Esri World Imagery"], [33.6, 40.6, "Imej: Esri World Imagery"], [50, 60, "Imej: Esri World Imagery"]];
-      const CUTS = [5.4, 7.0, 12.4, 19.6, 25.0, 37.0, 40.6, 46.8, 50.0, 53.6];
+      const PHOTO = "Foto: AyyanD · Wikimedia Commons · CC BY-SA 4.0";
+      const CREDITS = [[0, 14.3, "Imej: Esri World Imagery"], [23.6, 27.2, PHOTO], [28.8, 30.8, PHOTO], [30.8, 36.3, "Imej: Esri World Imagery"], [36.3, 41.5, PHOTO], [41.5, 50.3, "Imej: Esri World Imagery · foto Masjid Hussain: Chongkian, CC BY-SA 4.0"], [50.3, 53.6, PHOTO], [53.6, 60, "Imej: Esri World Imagery"]];
+      const CUTS = [6.0, 14.3, 20.6, 23.6, 27.2, 30.8, 36.3, 41.5, 50.3, 53.6];
       const $ = (s) => document.querySelector(s);
       const titleEl = $("#title"), noteEl = $("#note"), labelsEl = $("#labels"), cta = $("#cta"), creditEl = $("#credit"), chip = $("#chip"), era = $("#era");
       const lblEls = LABELS.map(() => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = '<span class="ln"></span><span class="pt"></span><span class="tx"></span>'; labelsEl.appendChild(d); return d; });
-      const CHIPS = [[28.0, 31.0, "Syed Hussain <em>Jamalullail</em> · pemerintah pertama"]];
+      const CHIPS = [];
       function overlay(t) {
         const c = CH.find(([a, b]) => t >= a && t < b);
         const ta = c ? win(t, c[0], c[1], 0.35, 0.3) : 0;
         if (c && titleEl.innerHTML !== c[2]) titleEl.innerHTML = c[2];
         titleEl.style.opacity = ta; titleEl.style.filter = `blur(${(1 - ta) * 10}px)`;
-        let dip = 0; CUTS.forEach((k) => { dip = Math.max(dip, 1 - clamp(Math.abs(t - k) / 0.2)); }); $("#dip").style.opacity = dip * 0.8;
-        gDive.style.opacity = t < 5.4 && t > 3.4 ? ss(3.4, 4.0, t) : 0;
-        for (const [n, s] of Object.entries(diveS.m)) { const k = n === HERO; s.fill.setAttribute("fill-opacity", k ? 0.35 * ss(4.2, 4.8, t) * (0.85 + 0.15 * Math.sin(t * 5)) : 0); s.line.setAttribute("stroke-opacity", k ? 0 : 0.7); }
-        heroLine.setAttribute("stroke-dashoffset", 1 - ss(3.8, 4.8, t));
-        // 9 rulers map
-        for (const [n, s] of Object.entries(nineS.m)) { let col = null, on = 0;
-          if (SULTAN.includes(n)) { col = "#ffc531"; on = ss(7.4, 8.0, t); } else if (n === "Negeri Sembilan") { col = "#4aa3ff"; on = ss(9.0, 9.4, t); } else if (n === HERO) { col = "#ff3a1a"; on = ss(11.0, 11.4, t) * (0.8 + 0.2 * Math.sin(t * 6)); }
-          s.fill.setAttribute("fill", col || "#ffffff"); s.fill.setAttribute("fill-opacity", col ? 0.55 * on : 0); s.line.setAttribute("stroke-opacity", 0.6); }
-        $("#nineZ").style.transform = `scale(${1 + 0.05 * ss(7.0, 12.4, t)})`;
-        const na = win(t, 7.2, 12.3, 0.3, 0.3); $("#nine").style.opacity = na; $("#n1").style.opacity = ss(7.4, 7.8, t); $("#n2").style.opacity = ss(9.0, 9.4, t); $("#n3").style.opacity = ss(11.0, 11.4, t);
-        // size
-        for (const [n, s] of Object.entries(closeS.m)) { s.fill.setAttribute("fill-opacity", n === HERO ? 0.3 : 0); s.line.setAttribute("stroke-opacity", n === HERO ? 0 : 0.6); }
-        const sa2 = win(t, 13.6, 19.5, 0.35, 0.3); $("#size").style.opacity = sa2; $("#sz").textContent = Math.round(819 * ss(14.0, 15.2, t));
-        const grow = ss(17.0, 18.4, t); $("#size .s2").style.width = 200 * grow + "px"; $("#size .s2").style.height = 140 * grow + "px"; $("#size .s2 em").style.opacity = ss(18.2, 18.5, t);
-        // Siam plates
-        siamL.forEach(({ st, ph }, k) => { for (const [n, s] of Object.entries(st.m)) {
-            const thai = n === "Thailand", ked = n === "Kedah", per = n === HERO;
-            let col = "#ffffff", op = 0;
-            if (thai) { col = "#ff3a1a"; op = 0.4 * (k === 0 ? ss(21.0, 21.6, t) : 1); }
-            if (ked) { col = "#ffc531"; op = k === 0 ? 0.35 * ss(20.0, 20.5, t) : 0.2; }
-            if (per) { col = k === 0 ? "#ffc531" : "#ff3a1a"; op = k === 0 ? 0.35 * ss(20.0, 20.5, t) : 0.5; }
-            if (k === 2 && (thai)) { op = 0.15; }
-            if (k === 2 && (ked || per)) { col = "#4aa3ff"; op = 0.45 * ss(37.6, 38.2, t); }
-            s.fill.setAttribute("fill", col); s.fill.setAttribute("fill-opacity", op); s.line.setAttribute("stroke-opacity", 0.7); }
-          ph.setAttribute("stroke-dashoffset", k === 1 ? 1 - ss(25.3, 26.6, t) : k === 2 ? 0 : 1); });
-        gGlobe.style.opacity = t > 33.6 && t < 37.0 ? 1 : 0; arcP.setAttribute("stroke-dashoffset", 1 - ss(34.0, 35.4, t));
+        let dip = 0; CUTS.forEach((k) => { dip = Math.max(dip, 1 - clamp(Math.abs(t - k) / 0.18)); }); $("#dip").style.opacity = dip * 0.7;
+        gDive.style.opacity = t < 6.0 && t > 4.0 ? ss(4.0, 4.6, t) : 0;
+        for (const [n, s] of Object.entries(diveS.m)) { const k = n === HERO; s.fill.setAttribute("fill-opacity", k ? 0.3 * ss(4.6, 5.2, t) * (0.85 + 0.15 * Math.sin(t * 5)) : 0); s.line.setAttribute("stroke-opacity", k ? 0 : 0.7); }
+        heroLine.setAttribute("stroke-dashoffset", 1 - ss(4.2, 5.4, t));
+        gMos.style.opacity = t > 10.0 && t < 14.3 ? ss(10.0, 10.4, t) : 0; const ph = ((t - 10.0) % 1.2) / 1.2; ring.setAttribute("r", 22 + 50 * ph); ring.setAttribute("stroke-opacity", 1 - ph);
+        gSty.style.opacity = t > 30.8 && t < 36.3 ? 1 : 0; arcs.forEach((p, i) => p.setAttribute("stroke-dashoffset", 1 - ss(31.6 + i * 0.75, 32.6 + i * 0.75, t)));
+        twinLine.setAttribute("stroke-dashoffset", -t * 60); twinLine.style.opacity = ss(43.2, 43.8, t);
+        $("#twinImg").style.transform = `scale(${1 + 0.05 * ss(41.5, 50.3, t)})`;
+        document.querySelectorAll(".pp .fr img").forEach((im) => { const p = im.closest(".pp"); const s0 = +p.dataset.start; im.style.transform = `scale(${1.04 + 0.08 * clamp((t - s0) / 5)})`; });
         const oz = 1 + 0.05 * ss(53.6, 58.6, t); $("#outroZ").style.transform = `scale(${oz})`;
         Object.keys(outroS.m).forEach((n, i) => { const s = outroS.m[n]; const k = (t - 54.0) * 4 - i * 0.9; const b = k > 0 ? Math.exp(-(((k % 8) + 8) % 8) * 1.4) * (1 - ss(58.0, 58.6, t)) : 0;
           const hero = n === HERO ? 0.45 * (1 - ss(58.0, 58.6, t)) * ss(53.8, 54.2, t) : 0;
@@ -247,7 +235,7 @@
         LABELS.forEach(([src, txt, sub, t0, t1, side], i) => {
           const e = lblEls[i]; const la = win(t, t0, t1, 0.25, 0.25); e.style.opacity = la; if (la <= 0) return;
           const p = src(); e.style.left = p[0] + "px"; e.style.top = p[1] + "px";
-          const L = 100 * ss(t0, t0 + 0.35, t);
+          const L = 90 * ss(t0, t0 + 0.35, t);
           const ln = e.querySelector(".ln"), tx = e.querySelector(".tx");
           ln.style.width = L + "px"; ln.style.left = side > 0 ? "0px" : -L + "px";
           const h = sub ? `${txt}<small>${sub}</small>` : txt; if (tx.innerHTML !== h) tx.innerHTML = h;
@@ -256,19 +244,20 @@
         const n = NOTES.find(([a, b]) => t >= a && t < b);
         noteEl.style.opacity = n ? win(t, n[0], n[1]) : 0; if (n && noteEl.textContent !== n[2]) noteEl.textContent = n[2];
         const cr = CREDITS.find(([a, b]) => t >= a && t < b); creditEl.textContent = cr ? cr[2] : "";
-        $("#aitag").style.opacity = Math.max(win(t, 5.5, 6.9, 0.2, 0.2), win(t, 22.7, 24.9, 0.2, 0.2), win(t, 27.5, 33.5, 0.2, 0.2), win(t, 40.7, 49.9, 0.2, 0.2));
-        era.textContent = "SEJARAH"; era.style.opacity = win(t, 19.7, 46.7, 0.2, 0.2);
-        const sa = win(t, 4.4, 5.35, 0.1, 0.25); $("#stamp").style.opacity = sa; $("#stamp").style.transform = `translate(-50%, -50%) rotate(-5deg) scale(${1.5 - 0.5 * ss(4.4, 4.6, t)})`;
-        const s1 = win(t, 22.0, 24.9, 0.12, 0.3), s2 = win(t, 37.4, 40.5, 0.12, 0.3);
-        $("#stamp2").style.opacity = Math.max(s1, s2);
-        if (s2 > 0) { $("#s2t").textContent = "1909"; $("#s2s").textContent = "DISERAHKAN KEPADA BRITISH"; } else { $("#s2t").textContent = "1821"; $("#s2s").textContent = "SIAM TAKLUK KEDAH"; }
-        const st0 = s2 > 0 ? 37.4 : 22.0; $("#stamp2").style.transform = `translate(-50%, -50%) rotate(-5deg) scale(${1.5 - 0.5 * ss(st0, st0 + 0.2, t)})`;
-        const aa = win(t, 43.6, 46.7, 0.35, 0.3); $("#agong").style.opacity = aa; $("#agong").style.transform = `translateY(${(1 - ss(43.6, 44.0, t)) * 30}px)`;
-        $("#a1").style.opacity = ss(44.1, 44.5, t); $("#a2").style.opacity = ss(45.5, 45.9, t);
-        const ci = win(t, 47.0, 49.9, 0.15, 0.3); $("#cili").style.opacity = ci; $("#cili").style.transform = `scale(${0.7 + 0.3 * pop(47.0, t, 0.4)})`;
-        const cc = CHIPS.find(([a, b]) => t >= a && t < b); chip.style.opacity = cc ? win(t, cc[0], cc[1], 0.25, 0.3) : 0; if (cc && chip.innerHTML !== cc[2]) chip.innerHTML = cc[2];
-        if (cc) chip.style.transform = `translateX(-50%) scale(${0.8 + 0.2 * pop(cc[0], t)})`;
-        document.querySelectorAll("#q div").forEach((d, i) => { const t0 = 51.4 + i * 0.6; d.style.opacity = win(t, t0, 53.5, 0.25, 0.3); d.style.transform = `translateX(${(1 - ss(t0, t0 + 0.35, t)) * (i ? 60 : -60)}px)`; });
+        $("#aitag").style.opacity = Math.max(win(t, 14.4, 20.5, 0.2, 0.2), win(t, 20.7, 23.5, 0.2, 0.2), win(t, 27.3, 28.7, 0.2, 0.2));
+        era.style.opacity = 0; chip.style.opacity = 0;
+        // ---- cards ----
+        const ma = win(t, 3.4, 7.5, 0.2, 0.3); $("#money").style.opacity = ma; $("#money").style.transform = `scale(${0.8 + 0.2 * pop(3.4, t, 0.45)})`;
+        $("#mn").textContent = Math.round(100 * ss(3.6, 5.0, t)); $("#one").style.opacity = ss(6.4, 6.8, t);
+        const na = win(t, 7.7, 9.9, 0.3, 0.25); $("#namecard").style.opacity = na; $("#namecard").style.transform = `scale(${0.9 + 0.1 * pop(7.7, t, 0.45)})`;
+        const da = win(t, 10.6, 14.2, 0.35, 0.3); $("#donor").style.opacity = da; $("#donor").style.transform = `translateY(${(1 - ss(10.6, 11.0, t)) * 30}px)`;
+        const tla = win(t, 14.8, 20.5, 0.35, 0.3); $("#tline").style.opacity = tla; $("#tlI").style.width = 100 * ss(15.4, 19.2, t) + "%";
+        const pa = win(t, 20.8, 23.5, 0.3, 0.3); $("#ppl").style.opacity = pa; $("#pn").textContent = Math.round(5000 * ss(21.0, 22.6, t)).toLocaleString("en-US");
+        [["#f1", 24.0], ["#f2", 25.3], ["#f3", 26.2]].forEach(([id, t0]) => { const e = $(id); e.style.opacity = win(t, t0, 27.1, 0.2, 0.25); e.style.transform = `scale(${0.8 + 0.2 * pop(t0, t)})`; });
+        const ga = win(t, 29.0, 30.7, 0.15, 0.25); $("#gold").style.opacity = ga; $("#gold").style.transform = `scale(${0.8 + 0.2 * pop(29.0, t, 0.4)})`;
+        const ba = win(t, 37.0, 41.4, 0.25, 0.3); $("#best").style.opacity = ba; $("#best .b").style.opacity = ss(39.2, 39.6, t);
+        const ha = win(t, 46.0, 50.2, 0.35, 0.3); $("#hus").style.opacity = ha; $("#hus").style.transform = `translateY(${(1 - ss(46.0, 46.4, t)) * 30}px)`;
+        document.querySelectorAll("#q div").forEach((d, i) => { const t0 = 51.2 + i * 0.6; d.style.opacity = win(t, t0, 53.5, 0.25, 0.3); d.style.transform = `translateX(${(1 - ss(t0, t0 + 0.35, t)) * (i ? 60 : -60)}px)`; });
         const ctaA = win(t, 54.4, 58.7, 0.35, 0.4); cta.style.opacity = ctaA; cta.style.transform = `translateY(${(1 - ss(54.4, 54.8, t)) * 24}px)`;
         $("#badge").style.opacity = t > 58.6 ? 1 - ss(58.6, 59.1, t) + ss(59.6, 60, t) : 1;
       }

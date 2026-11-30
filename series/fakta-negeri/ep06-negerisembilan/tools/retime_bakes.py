@@ -19,12 +19,12 @@ def unwarp(c):
         if c <= c1: return r0 + (c - c0) / (c1 - c0) * (r1 - r0)
     return A[-1][0]
 FPS = 30
-VIDEOS = {"v-dive": ("dive", 0, 5.4), "v-globe": ("globe", 33.6, 37.0), "v-out": ("out", 58.6, 60)}
-PLATES = {"p-nine": (7.0, 12.4), "p-close": (12.4, 19.6), "p-siam1": (19.6, 22.6), "p-siam2": (25.0, 27.4), "p-siam3": (37.0, 40.6), "p-close2": (50.0, 53.6), "p-outro": (53.6, 58.6)}
+VIDEOS = {"v-dive": ("dive", 0, 6.0), "v-mosque": ("mosque", 6.0, 11.0), "v-styles": ("styles", 30.8, 36.3), "v-out": ("out", 58.6, 60)}
+PLATES = {"p-mosque": (11.0, 14.3), "p-min": (23.6, 27.2), "p-dome": (28.8, 30.8), "p-ext": (36.3, 41.5), "p-twin": (41.5, 50.3), "p-hall": (50.3, 53.6), "p-outro": (53.6, 58.6)}
 # B-roll clips play at their own speed: (canonical start, canonical end, media start); short clips are slowed to fit
-BROLL = {"br1": (5.4, 7.0, 1.4), "br2": (22.6, 25.0, 0.0), "br3": (27.4, 31.2, 0.0), "br4": (31.2, 33.6, 0.6), "br5": (40.6, 46.8, 0.0), "br6": (46.8, 50.0, 0.6)}
+BROLL = {"br1": (14.3, 20.6, 0.0), "br2": (20.6, 23.6, 0.5), "br3": (27.2, 28.8, 1.8)}
 CLIP_LEN = 6.0
-CLIP_LENS = {str(k): 4.0 for k in range(1, 7)}
+CLIP_LENS = {"1": 3.9, "2": 4.0, "3": 4.0}
 q = lambda x: round(round(x * FPS) / FPS, 3)
 html = open(os.path.join(ROOT, "index.html")).read()
 def set_clip(id_, s, d):
