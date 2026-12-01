@@ -18,7 +18,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#07090c; }
 #vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.65)); z-index:21; }
 #glitch { position:absolute; inset:0; z-index:22; opacity:0; }
 #glitch i { position:absolute; left:0; right:0; display:block; }
-#captions { z-index:15; }
+#captions { z-index:15; display: var(--caps, block); }
 #meter { position:absolute; left:80px; right:80px; top:1086px; z-index:14; }
 #meter .top { display:flex; justify-content:space-between; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; margin-bottom:10px; }
 #meter .bar { position:relative; height:34px; border-radius:8px; background:#11161d; border:2px solid #2a3440; overflow:hidden; display:flex; }
