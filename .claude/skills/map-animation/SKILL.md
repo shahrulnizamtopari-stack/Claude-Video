@@ -146,6 +146,11 @@ AI pour clip + animated hook), `nuklear-video/` (top 5 countdown with caricature
   leaderboard where two ranked rows (#28 + #34) merge and climb (row number overridden until merged); pulsing ping +
   "0.2%" tag for a tiny country; little cars shuttling across a causeway between two projected points.
   Historical leaders in a history beat are fine (not endorsing anything); still no merged flag.
+- **Later films (Nov–Dec 2026):** `air-johor-video/` (flags painted inside country shapes at close zoom: keep the whole
+  flag box in view or the Jalur Gemilang reads as the US flag; animated SVG cutaway pipe with coins moving opposite ways;
+  plot-twist + 3 re-hooks), `rohingya-video/` (ICJ ruling, camera flies Asia → Africa → Asia via a high midpoint key),
+  `myid-gaduh-video/` (user's own script, Sukarno vs Tunku). The user likes extra visual life: flags, caricatures, simple
+  animated diagrams, not just cards over the map. Ask before speeding the VO up (recent videos kept it as recorded).
 - **No local server?** If starting `python3 -m http.server` is refused, take stills with Playwright `page.route`
   serving files from disk (a small `snapr.cjs`), and `addStyleTag` to hide captions for the cover background.
 - **AI stills as B-roll** work: show them in the window with a slow push (Ken Burns) and, for gold, a light sweep.
