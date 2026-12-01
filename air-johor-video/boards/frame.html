@@ -321,43 +321,78 @@ const RIVER = [[103.98, 1.78], [103.86, 1.62], [103.78, 1.50], [103.769, 1.452],
 const BACK = [[103.75, 1.40], [103.776, 1.452], [103.765, 1.50], [103.745, 1.55]];
 function flow(L, pts, col, w, dash) { const c = L.ctx; c.save(); c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = col; c.lineWidth = w; c.shadowColor = col; c.shadowBlur = 40; c.setLineDash(dash);
   c.beginPath(); pts.forEach(([lo, la], j) => (j ? c.lineTo(L.ox(lo), L.oy(la)) : c.moveTo(L.ox(lo), L.oy(la)))); c.stroke(); c.restore(); L.tex.needsUpdate = true; }
-const base2 = (op = 0.45) => { fillL("myj", [MYf], `rgba(40,110,255,${op})`, "#8fb4ff", 6, JBW); fillL("sgj", [SGf], `rgba(230,40,50,${op + 0.05})`, "#ff9aa0", 6, JBW); };
+// flag paint inside a country, aligned to a lon/lat box
+function paintMY(c, L) { c.fillStyle = "rgba(40,110,255,.5)"; c.fillRect(0, 0, L.c.width, L.c.height); const x0 = L.ox(103.55), x1 = L.ox(104.2), y0 = L.oy(1.82), y1 = L.oy(1.455), sh = (y1 - y0) / 14;
+  for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "#fff" : "#cc0001"; c.fillRect(x0, y0 + i * sh, x1 - x0, sh + 1); }
+  c.fillStyle = "#010066"; c.fillRect(x0, y0, (x1 - x0) * 0.5, sh * 8); const cx = x0 + (x1 - x0) * 0.2, cy = y0 + sh * 4, r = sh * 2.6;
+  c.fillStyle = "#ffcc00"; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "#010066"; c.beginPath(); c.arc(cx + r * 0.32, cy, r * 0.82, 0, 7); c.fill(); star(c, cx + r * 1.6, cy, r * 0.75, 14, "#ffcc00"); }
+function paintSG(c, L) { const x0 = L.ox(103.6), x1 = L.ox(104.05), y0 = L.oy(1.475), y1 = L.oy(1.235), h = (y1 - y0) / 2;
+  c.fillStyle = "#ef3340"; c.fillRect(x0, y0, x1 - x0, h); c.fillStyle = "#fff"; c.fillRect(x0, y0 + h, x1 - x0, h);
+  const cx = x0 + (x1 - x0) * 0.22, cy = y0 + h * 0.5, r = h * 0.36; c.fillStyle = "#fff"; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "#ef3340"; c.beginPath(); c.arc(cx + r * 0.3, cy, r * 0.85, 0, 7); c.fill();
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; star(c, cx + r * 0.95 + Math.cos(a) * r * 0.45, cy + Math.sin(a) * r * 0.45, r * 0.13, 5, "#fff"); } }
+function star(c, x, y, r, n, col) { c.fillStyle = col; c.beginPath(); for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+const flags = (alpha = 0.75) => { flagFill("myf", MYf, JBW, paintMY, alpha); flagFill("sgf", SGf, JBW, paintSG, alpha); };
+const fMY = `<svg viewBox="0 0 28 14" width="42" height="21"><rect width="28" height="14" fill="#cc0001"/>${[1, 3, 5, 7, 9, 11, 13].map((i) => `<rect y="${i}" width="28" height="1" fill="#fff"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5" cy="4" r="2.6" fill="#fc0"/><circle cx="5.9" cy="4" r="2.2" fill="#010066"/><circle cx="9.3" cy="4" r="1.6" fill="#fc0"/></svg>`;
+const fSG = `<svg viewBox="0 0 30 20" width="42" height="28"><rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.4" fill="#fff"/><circle cx="8.2" cy="5" r="3" fill="#ef3340"/></svg>`;
 const V1 = { lat: 1.5, lon: 103.82, dist: 0.07, tilt: 18, yShift: 0.15 };
-const price = (top) => html(`<div class="gk" style="top:${top}px;text-align:center"><div class="no">1,000 GELEN AIR</div><div style="display:flex;justify-content:center;align-items:center;gap:30px;margin-top:6px"><div><div class="num" style="font-size:140px">3<span>SEN</span></div><div class="kk">JOHOR JUAL (MENTAH)</div></div><div style="font:800 80px Inter;color:#fff">→</div><div><div class="num" style="font-size:140px;color:#ff2d46">50<span>SEN</span></div><div class="kk">JOHOR BELI BALIK (BERSIH)</div></div></div></div>`);
+const fig = (k, x, y, h) => html(`<img class="hs" src="../assets/leaders/${k}-fig.png" style="left:${x}px;top:${y}px;height:${h}px">`);
+const plate = (x, y, name, role, right) => html(`<div class="np2 ${right ? "r" : ""}" style="${right ? `right:${x}px` : `left:${x}px`};top:${y}px"><b>${name}</b><i>${role}</i></div>`);
+// cutaway pipe diagram (SVG) across the Causeway
+function pipe(top, thickBack = false, coins = true) {
+  const raw = "#5aa9d6", clean = "#bff3ff", bw = thickBack ? 64 : 40;
+  html(`<svg style="position:absolute;left:40px;top:${top}px" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6de"/><stop offset=".5" stop-color="#7d8794"/><stop offset="1" stop-color="#3a414b"/></linearGradient>
+  <linearGradient id="tk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3442"/><stop offset="1" stop-color="#1a2029"/></linearGradient></defs>
+  <rect x="0" y="0" width="1000" height="560" rx="26" fill="rgba(10,12,17,.86)"/>
+  <rect x="40" y="120" width="190" height="300" rx="16" fill="url(#tk)" stroke="#8fb4ff" stroke-width="4"/><rect x="52" y="250" width="166" height="158" rx="8" fill="${raw}" opacity=".85"/>
+  <text x="135" y="175" text-anchor="middle" font-family="Inter" font-weight="800" font-size="32" fill="#fff">JOHOR</text><g transform="translate(114,190)">${fMY}</g>
+  <rect x="770" y="120" width="190" height="300" rx="16" fill="url(#tk)" stroke="#ff9aa0" stroke-width="4"/><rect x="782" y="260" width="166" height="148" rx="8" fill="${clean}" opacity=".85"/>
+  <text x="865" y="175" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#fff">SINGAPURA</text><g transform="translate(844,186)">${fSG}</g>
+  <rect x="230" y="160" width="540" height="56" rx="28" fill="url(#pg)"/><rect x="240" y="172" width="520" height="32" rx="16" fill="${raw}"/>
+  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${270 + i * 82}" y="182" width="44" height="12" rx="6" fill="#fff" opacity=".7"/>`).join("")}<path d="M740 188 l-22 -16 v32 z" fill="#fff"/>
+  <rect x="230" y="${330 - bw / 2}" width="540" height="${bw + 24}" rx="${(bw + 24) / 2}" fill="url(#pg)"/><rect x="240" y="${342 - bw / 2}" width="520" height="${bw}" rx="${bw / 2}" fill="${clean}"/>
+  ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${290 + i * 82}" y="${336}" width="44" height="12" rx="6" fill="#2a6f99" opacity=".7"/>`).join("")}<path d="M260 342 l22 -16 v32 z" fill="#2a6f99"/>
+  <text x="500" y="140" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#fff">AIR MENTAH → <tspan fill="#ffcf4a">3 SEN</tspan> / 1,000 GELEN</text>
+  <text x="500" y="${400 + bw / 2}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#fff">← AIR BERSIH · <tspan fill="#ff2d46">50 SEN</tspan> / 1,000 GELEN</text>
+  ${coins ? `<g font-family="Inter" font-weight="800"><circle cx="560" cy="250" r="26" fill="#ffcf4a"/><text x="560" y="259" text-anchor="middle" font-size="22" fill="#111">3¢</text><path d="M520 250 h-40" stroke="#ffcf4a" stroke-width="5" marker-end=""/>
+  <circle cx="430" cy="${440 + bw / 2}" r="30" fill="#ffcf4a"/><text x="430" y="${449 + bw / 2}" text-anchor="middle" font-size="22" fill="#111">50¢</text><path d="M470 ${440 + bw / 2} h40" stroke="#ffcf4a" stroke-width="5"/></g>` : ""}
+  <text x="500" y="535" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20" fill="#9aa3ad">PAIP MERENTAS TAMBAK JOHOR · ILUSTRASI</text></svg>`); }
 const FR = {
-  1() { base2(); g.setView(V1); g.render(); locPin(1.47, 103.76, "JOHOR BAHRU", ""); locPin(1.35, 103.82, "SINGAPURA", "");
-    price(820); html(`<div class="hypo" style="top:240px;font-size:34px;color:#ffcf4a">SETIAP HARI · SELAMA 64 TAHUN</div>`);
+  1() { flags(0.7); g.setView(V1); g.render();
+    html(`<div class="hypo" style="top:240px;font-size:34px;color:#ffcf4a">SETIAP HARI · SELAMA 64 TAHUN</div>`);
+    html(`<div class="ico" style="left:380px;top:430px;font-size:110px">💧</div><div class="bq" style="left:520px;top:470px">🪙 3 SEN</div>`);
+    html(`<div class="gk" style="top:860px;text-align:center"><div class="no">1,000 GELEN AIR</div><div style="display:flex;justify-content:center;align-items:center;gap:30px;margin-top:6px"><div><div class="num" style="font-size:140px">3<span>SEN</span></div><div class="kk">JOHOR JUAL</div></div><div style="font:800 80px Inter;color:#fff">→</div><div><div class="num" style="font-size:140px;color:#ff2d46">50<span>SEN</span></div><div class="kk">JOHOR BELI BALIK</div></div></div></div>`);
     capB(`jual barang tiga sen… <span class="r">beli balik lima puluh sen</span>`); },
-  2() { base2(); const L = g.layer("fl", 9, JB); flow(L, RIVER, "#4fc3ff", 26, [40, 26]); g.setView({ ...V1, lat: 1.58, dist: 0.065 }); g.render();
-    locPin(1.75, 103.98, "SUNGAI JOHOR", "AIR MENTAH"); locPin(1.452, 103.769, "PAIP · TAMBAK JOHOR", "→ SINGAPURA", true);
-    gcard(980, `<div class="no">PERJANJIAN AIR 1962</div><div class="num">250<span> JUTA GELEN / HARI</span></div><div class="ex"><b>SINGAPURA BAYAR <i>3 SEN</i> / 1,000 GELEN</b></div>`);
-    capB(`<span class="r">dua ratus lima puluh juta gelen</span> air mentah sehari`); },
-  3() { base2(); const L = g.layer("fl", 9, JB); flow(L, RIVER, "#4fc3ff", 18, [40, 26]); flow(L, BACK, "#ffffff", 22, [26, 18]); g.setView({ ...V1, lat: 1.44, lon: 103.78, dist: 0.035 }); g.render();
-    locPin(1.40, 103.75, "LOJI RAWATAN", "SINGAPURA", true); locPin(1.53, 103.72, "JOHOR", "BELI BALIK AIR BERSIH");
-    gcard(980, `<div class="no">AIR BERSIH → JOHOR</div><div class="num" style="color:#ff2d46">50<span> SEN / 1,000 GELEN</span></div><div class="ex"><b>JOHOR BERHAK <i>5 JUTA GELEN</i> SEHARI (2%)</b></div>`);
-    capB(`Johor beli balik air bersih: <span class="r">lima puluh sen</span>`); },
-  4() { base2(); g.setView(V1); g.render(); html(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 30%,rgba(255,30,50,.5) 100%)"></div>`);
+  2() { flags(0.55); g.setView({ ...V1, dist: 0.09 }); g.render();
+    html(`<div class="hypo" style="top:240px;font-size:34px;color:#ffcf4a">1962 · PERJANJIAN AIR JOHOR–SINGAPURA</div>`);
+    fig("tunku", 130, 640, 600); fig("lky", 640, 640, 600); html(`<div class="ico" style="left:470px;top:820px;font-size:110px">📜</div>`);
+    plate(40, 1260, "TUNKU ABDUL RAHMAN", "PM MALAYA"); plate(40, 1260, "LEE KUAN YEW", "PM SINGAPURA", true);
+    capB(`Ikut <span class="r">perjanjian tahun 1962</span>`); },
+  3() { flags(0.45); const L = g.layer("fl", 9, JB); flow(L, RIVER, "#4fc3ff", 20, [40, 26]); g.setView({ ...V1, lat: 1.58, dist: 0.065 }); g.render();
+    pipe(760); html(`<div class="gk" style="top:340px;left:200px;right:200px;padding:14px 20px;text-align:center"><div class="num" style="font-size:90px">250<span> JUTA GELEN / HARI</span></div></div>`);
+    capB(`Air tu dirawat di Singapura, <span class="r">lepas tu Johor beli balik</span>`); },
+  4() { flags(0.6); g.setView(V1); g.render(); html(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 30%,rgba(255,30,50,.5) 100%)"></div>`);
     html(`<div class="title" style="top:760px"><div class="c" style="font-size:54px">SEBELUM KORANG MARAH…</div><div class="b" style="font-size:150px!important"><span>PLOT</span></div><div class="b" style="font-size:150px!important;margin-top:-10px"><span style="color:#ffcf4a">TWIST</span></div></div>`);
     capB(`Sebelum korang marah… <span class="r">ada plot twist.</span>`); },
-  5() { base2(0.35); g.setView({ lat: 1.75, lon: 103.75, dist: 0.16, tilt: 14, yShift: 0.2 }); g.render(); locPin(1.93, 103.60, "EMPANGAN LINGGIU", "DIBIAYAI SINGAPURA", true);
-    html(`<div class="bq" style="left:90px;top:560px;white-space:normal;max-width:700px">“50 sen cuma sebahagian kecil daripada kos sebenar merawat air.”<div style="font:700 18px Mono;margin-top:8px;opacity:.75">— KERAJAAN SINGAPURA</div></div>`);
+  5() { flags(0.4); g.setView({ lat: 1.75, lon: 103.75, dist: 0.16, tilt: 14, yShift: 0.2 }); g.render(); locPin(1.93, 103.60, "EMPANGAN LINGGIU", "DIBIAYAI SINGAPURA", true);
+    html(`<div class="bq" style="left:90px;top:540px;white-space:normal;max-width:700px"><span style="vertical-align:-6px">${fSG}</span> “50 sen cuma sebahagian kecil daripada kos sebenar merawat air.”</div><div class="ico" style="left:700px;top:700px;font-size:100px">💰</div>`);
     gcard(960, `<div class="no">EMPANGAN LINGGIU · JOHOR</div><div class="num">S$300<span> JUTA+</span></div><div class="ex"><b>DIBAYAR <i>SINGAPURA</i> · DIMILIKI JOHOR</b></div>`);
     capB(`lebih tiga ratus juta dolar untuk <span class="r">Empangan Linggiu</span>`); },
-  6() { base2(); g.setView(V1); g.render(); price(820); html(`<div class="bigq" style="top:330px;font-size:380px">?</div>`);
-    html(`<div class="bq r" style="left:70px;top:1180px">SINGAPURA: “Malaysia dah hilang hak semakan”</div><div class="bq" style="left:260px;top:1300px">MALAYSIA: “Hak tu masih ada!”</div>`);
+  6() { flags(0.55); g.setView(V1); g.render(); html(`<div class="bigq" style="top:300px;font-size:380px">?</div>`);
+    html(`<div class="bq r" style="left:60px;top:930px"><span style="vertical-align:-6px">${fSG}</span> “Malaysia dah hilang hak semakan”</div><div class="bq" style="left:200px;top:1080px"><span style="vertical-align:-4px">${fMY}</span> “Hak tu masih ada!”</div><div class="vsb" style="left:820px;top:960px;font-size:90px">VS</div>`);
     capB(`Jadi kenapa harga <span class="r">tak pernah naik?</span>`); },
-  7() { base2(); g.setView(V1); g.render();
+  7() { flags(0.45); g.setView(V1); g.render();
     html(`<div class="tl3" style="top:300px"><div class="d"><b></b><i>1962</i><u>PERJANJIAN</u></div><div class="d r"><b></b><i>1987</i><u>BOLEH SEMAK?</u></div><div class="d r"><b></b><i>2000–02</i><u>RUNDINGAN</u></div></div>`);
     gcard(760, `<div class="no">MALAYSIA PERNAH MINTA (MENURUT SINGAPURA)</div><div style="display:flex;gap:26px;align-items:baseline;margin-top:8px"><span class="num" style="font-size:90px;text-decoration:line-through;text-decoration-color:#ff2d46">45 sen</span><span class="num" style="font-size:90px;text-decoration:line-through;text-decoration-color:#ff2d46">60 sen</span><span class="num" style="font-size:90px;text-decoration:line-through;text-decoration-color:#ff2d46">RM6.25</span></div>`);
     html(`<div class="stamp" style="left:330px;top:1120px;font-size:70px">TAK JADI</div>`);
     capB(`malah sampai enam ringgit dua puluh lima sen. <span class="r">Semua tak jadi.</span>`); },
-  8() { base2(); const L = g.layer("fl", 9, JB); flow(L, BACK, "#ffffff", 40, [30, 18]); g.setView({ ...V1, lat: 1.44, lon: 103.78, dist: 0.035 }); g.render();
-    html(`<div class="title" style="top:300px"><div class="c" style="font-size:56px">YANG PALING PELIK…</div></div><div class="stamp" style="left:230px;top:1060px;font-size:96px">BERGANTUNG</div>`);
-    gcard(820, `<div class="no">JOHOR BELI LEBIH AIR BERSIH</div><div class="num" style="font-size:90px">DARI SINGAPURA</div>`);
+  8() { flags(0.45); g.setView(V1); g.render(); pipe(640, true, false);
+    html(`<div class="title" style="top:300px"><div class="c" style="font-size:56px">YANG PALING PELIK…</div></div><div class="stamp" style="left:230px;top:1230px;font-size:96px">BERGANTUNG</div>`);
     capB(`Johor sendiri masih <span class="r">bergantung pada air bersih dari Singapura</span>`); },
-  9() { base2(); g.setView(V1); g.render();
+  9() { flags(0.55); g.setView(V1); g.render();
     html(`<div class="tl3" style="top:280px"><div class="d"><b></b><i>1962</i><u>MULA</u></div><div class="d r"><b></b><i>2026</i><u>SEKARANG</u></div><div class="d"><b></b><i>2061</i><u>TAMAT</u></div></div><div class="hypo" style="top:430px;color:#ffcf4a;font-size:32px">LAGI 35 TAHUN</div>`);
-    html(`<div class="vs" style="top:800px"><div class="opt a">😤<b style="font-size:44px">BERAT SEBELAH</b></div><div class="opt b">🤝<b style="font-size:40px">DUA-DUA UNTUNG</b></div></div><div class="komen" style="top:1250px">KOMEN ↓</div>`);
+    fig("anwar", 40, 520, 470); html(`<div class="ph" style="left:760px;top:540px;width:260px;height:440px;font-size:24px">KARIKATUR<br>LAWRENCE<br>WONG<br><span style="font:700 18px Mono;color:#ffcf4a">(dari Flow)</span></div>`);
+    html(`<div class="vs" style="top:1010px"><div class="opt a" style="width:360px;height:250px">😤<b style="font-size:40px">BERAT SEBELAH</b></div><div class="opt b" style="width:360px;height:250px">🤝<b style="font-size:36px">DUA-DUA UNTUNG</b></div></div><div class="komen" style="top:1300px">KOMEN ↓</div>`);
     capB(`berat sebelah… atau <span class="r">sebenarnya dua-dua untung?</span>`); },
 };
 FR[F]();
