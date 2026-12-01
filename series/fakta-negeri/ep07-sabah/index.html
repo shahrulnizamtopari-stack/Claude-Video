@@ -115,11 +115,11 @@
       <!-- satellite basemaps (Esri World Imagery); real-time positions written by tools/retime_bakes.py -->
       <video id="v-dive" class="clip bgv" src="assets/maps/dive.mp4" muted playsinline data-start="0" data-duration="6.0" data-track-index="0"></video>
       <div id="p-sabah" class="clip plate shk" data-start="6.0" data-duration="4.9" data-track-index="0"><img src="assets/maps/dive-last.jpg" alt="" /></div>
-      <div id="p-summit" class="clip plate pp" data-start="14.0" data-duration="2.5" data-track-index="0"><img class="bg" src="assets/photos/summit.jpg" alt="" /><div class="fr"><img src="assets/photos/summit.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · PUNCAK</span></div></div>
+      <div id="p-summit" class="clip plate pp" data-start="14.0" data-duration="2.5" data-track-index="0"><img class="bg" src="assets/photos/donkey.jpg" alt="" /><div class="fr"><img src="assets/photos/donkey.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · PUNCAK KINABALU</span></div></div>
       <video id="v-kina" class="clip bgv" src="assets/maps/kina.mp4" muted playsinline data-start="16.5" data-duration="2.5" data-track-index="0"></video>
       <div id="p-kina" class="clip plate shk" data-start="19.0" data-duration="3.6" data-track-index="0"><img src="assets/maps/kina-last.jpg" alt="" /></div>
       <div id="p-kund" class="clip plate pp" data-start="29.9" data-duration="7.2" data-track-index="0"><img class="bg" src="assets/photos/kundasang.jpg" alt="" /><div class="fr"><img src="assets/photos/kundasang.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
-      <div id="p-news" class="clip plate pp" data-start="42.4" data-duration="4.4" data-track-index="0"><img class="bg" src="assets/photos/lows.jpg" alt="" /></div>
+      <div id="p-news" class="clip plate pp" data-start="42.4" data-duration="4.4" data-track-index="0"><img class="bg" src="assets/photos/kundasang.jpg" alt="" /></div>
       <div id="p-morn" class="clip plate pp" data-start="51.2" data-duration="4.5" data-track-index="0"><img class="bg" src="assets/photos/morning.jpg" alt="" /><div class="fr"><img src="assets/photos/morning.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
       <div id="p-outro" class="clip plate" data-start="55.7" data-duration="2.9" data-track-index="0"><div id="outroZ" style="position:absolute;inset:0;transform-origin:540px 960px"><img src="assets/maps/outro.jpg" alt="" /><svg id="svg-outro" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
       <video id="v-out" class="clip bgv" src="assets/maps/out.mp4" muted playsinline data-start="58.6" data-duration="1.4" data-track-index="0"></video>
@@ -240,9 +240,9 @@
         [() => SH.kina.points.epi, "PUSAT GEMPA", "Mw 6.0", 19.5, 22.5, 1],
         [() => SH.kina.points.kina, "PUNCAK", "Low's Peak", 20.0, 22.5, -1],
       ];
-      const CRED = {}; // filled from photo meta below
+      const CRED = { donkey: "Foto: BluËSky BlÜe · Wikimedia Commons · CC BY 2.0", kundasang: "Foto: kallerna · Wikimedia Commons · CC BY-SA 4.0", morning: "Foto: Anton Zelenov · Wikimedia Commons · CC BY-SA 4.0" };
       const ESRI = "Imej: Esri World Imagery";
-      const CREDITS = [[0, 10.9, ESRI], [14.0, 16.5, "@summit"], [16.5, 22.6, ESRI], [24.2, 26.2, "@donkey"], [29.9, 37.1, "@kundasang"], [42.4, 46.8, "@lows"], [51.2, 55.7, "@morning"], [55.7, 60, ESRI]];
+      const CREDITS = [[0, 10.9, ESRI], [14.0, 16.5, "@donkey"], [16.5, 22.6, ESRI], [24.2, 26.2, "@donkey"], [29.9, 37.1, "@kundasang"], [42.4, 46.8, "@kundasang"], [51.2, 55.7, "@morning"], [55.7, 60, ESRI]];
       const CUTS = [10.9, 14.0, 16.5, 22.6, 24.2, 26.2, 29.9, 37.1, 42.4, 46.8, 51.2, 55.7];
       const $ = (s) => document.querySelector(s);
       const titleEl = $("#title"), noteEl = $("#note"), labelsEl = $("#labels"), cta = $("#cta"), creditEl = $("#credit"), chip = $("#chip"), era = $("#era");
