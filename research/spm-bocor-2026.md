@@ -1,4 +1,4 @@
-# Riset: "SPM bocor?" (30 Nov 2026)
+# Riset: "SPM bocor?" (30 Nov 2026, kemas kini 1 Dis)
 
 ✅ = sumber kukuh · ⚠️ = hedge / label · ❌ = jangan guna
 Prinsip: tiada kebocoran disahkan · jangan sebar "soalan" atau tangkapan layar soalan · tiada nama / akaun individu · nada menenangkan calon.
@@ -13,10 +13,21 @@ Prinsip: tiada kebocoran disahkan · jangan sebar "soalan" atau tangkapan layar 
 | Dakwaan kertas Matematik bocor; pengguna gagal kemuka bukti dalam tempoh; bukti dihantar sebelum ini dipadam; LP buat laporan polis | ✅ | FMT 30 Nov. Nama akaun tak disebut dalam video. |
 | LP: "tidak akan berkompromi dalam soal keselamatan, kerahsiaan dan integriti peperiksaan awam negara" | ✅ | FMT 30 Nov |
 | LP: jangan sebar dakwaan yang belum disahkan | ✅ | FMT |
-| Dakwaan kertas Sejarah; Pengarah Peperiksaan lapor polis | ⚠️ | Slug URL BH sahaja (403). Tak guna dalam VO. |
+| Matematik **Kertas 1**; hantaran dakwa **39 daripada 40 soalan** bocor; bukti dipadam dari Threads & Facebook | ✅ | Utusan via Newswav 30 Nov 3.08 ptg ("didakwa") |
+| Sejarah: didakwa tersebar **sebelum** peperiksaan | ⚠️ | Rangka Radzi Jidin (Sinar 30 Nov). VO: "didakwa". Tarikh/masa kertas tak diketahui. |
+| Sejarah: Pengarah Peperiksaan buat laporan polis; LP siasat secara menyeluruh | ✅ | Kenyataan LP via Siakap Keli/Newswav 30 Nov; BH (tajuk) |
+| Poster tular "calon perlu duduk semula kertas Sejarah" = **palsu**, bukan kenyataan rasmi (akaun Threads rasmi LP) | ✅ | Siakap Keli/Newswav 30 Nov |
+| LP: calon "kekal tenang", duduki peperiksaan ikut jadual, rujuk pemakluman rasmi KPM & LP | ✅ | Sama |
+| Radzi Jidin (bekas Menteri Pendidikan, MP Putrajaya) gesa LP segera sahkan | ✅ | Sinar 30 Nov. Tak guna dalam VO (politik, tidak perlu). |
+| Tiada pengumuman ulang/batal kertas, tiada tangkapan | ✅ | Tiada dalam laporan setakat 1 Dis |
 | Dakwaan UBBI bocor tidak benar | ⚠️ | Slug Utusan TV 3 Nov (sebelum SPM, mungkin ujian lisan). Tak guna. |
 | Harga / penjual "soalan bocor" | ❌ | Tiada sumber. Jangan sebut angka. |
 | Tangkapan, kenyataan Menteri | ❌ | Tiada sumber. |
+
+## Sumber tambahan (1 Dis)
+- https://sinarharian.com.my/article/806815/berita/nasional/radzi-gesa-lembaga-peperiksaan-segera-sahkan-dakwaan-kertas-sejarah-spm-bocor
+- https://newswav.com/article/lembaga-peperiksaan-buat-laporan-polis-dakwaan-soalan-matematik-spm-bocor-A2611_jd7Ikl
+- https://newswav.com/article/lembaga-peperiksaan-sahkan-hebahan-ulang-kertas-sejarah-spm-palsu-siasat-da-A2611_pwMTuo
 
 ## Sumber
 - https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/11/30/lembaga-peperiksaan-lapor-polis-dakwaan-kertas-spm-bocor
