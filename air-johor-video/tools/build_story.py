@@ -7,11 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"sejarah,": "sejarah…", "mahkamah": "Mahkamah", "dunia": "Dunia", "istihar": "isytihar", "jenosit.": "genosid.", "jenosit": "genosid",
-       "itu": "tu", "keadilan": "Keadilan", "6,": "6:", "herit": "heret", "Afrika,": "Afrika:", "inkar,": "ingkar,", "majlis": "Majlis",
-       "keselamatan": "Keselamatan", "kwasa": "kuasa", "Vito": "veto", "kemana?": "ke mana?", "arakan": "Arakan", "Ami.": "Army.", "UNH.": "UNHCR.",
-       "10": "10", "Masalahnya,": "Masalahnya…", "lalu,": "lalu,"}
-JOIN = {("mangsa", "nya"): "mangsanya", ("antara", "bangsa"): "Antarabangsa"}
+FIX = {"jelen": "gelen", "jelen.": "gelen.", "sungai": "Sungai", "linggu": "Linggiu", "empangan": "Empangan", "sen,": "sen…", "Harganya,": "Harganya:",
+       "bersih.": "bersih:", "tunggu,": "tunggu.", "marah,": "marah…", "sebelah.": "sebelah…", "Comment": "Komen", "pelik,": "pelik:"}
+JOIN = {("6", "ringgit"): "RM6", ("RM6", "25"): "RM6.25", ("RM6.25", "sen."): "RM6.25."}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
@@ -23,9 +21,8 @@ for k in range(len(W) - 1):
     if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
 DROP = set()
 DISPLAY = {}
-KEY = {"pertama", "sejarah…", "genosid.", "Myanmar.", "Malaysia.", "9", "6:", "genosid", "Rohingya", "10", "ribu", "dibunuh.", "700", "Bangladesh.",
-       "Gambia.", "tak", "adil.", "ganti", "rugi", "polis.", "veto", "China.", "ke mana?", "Arakan", "Army.", "habis.", "120", "berhenti", "daftar",
-       "dihantar", "pulang", "bantu?", "hormat."}
+KEY = {"tiga", "sen…", "lima", "puluh", "sen.", "64", "1962,", "250", "juta", "mentah", "sen", "bersih:", "plot", "twist.", "kecil", "300", "dolar",
+       "Linggiu", "kering.", "naik?", "25", "terlepas", "masih", "ada.", "60", "RM6.25.", "jadi.", "bergantung", "2061,", "35", "berat", "sebelah…", "untung?"}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -81,15 +78,12 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "pertama": at("pertama"), "genosid1": at("genosid"), "myanmar1": at("Myanmar"), "mangsa": at("mangsanya"), "malaysia1": at("Malaysia"),
-  "nov": at("November"), "keadilan": at("Keadilan"), "undi": at("undi"), "genosid2": at("genosid", 2), "rakhine": at("Rakhine"),
-  "sekurang": at("Sekurang-kurangnya"), "dibunuh": at("dibunuh"), "lebih": at("Lebih"), "bangladesh": at("Bangladesh"),
-  "tapi": at("Tapi"), "amerika": at("Amerika"), "bukan2": at("bukan", 2), "afrika": at("Afrika"), "gambia": at("Gambia"),
-  "mmkata": at("kata"), "china2": at("China", 2), "arahkan": at("arahkan"), "ganti": at("ganti"), "pulang1": at("pulang"),
-  "masalah": at("Masalahnya"), "polis": at("polis"), "kalau": at("Kalau"), "majlis": at("Majlis"), "veto": at("veto"), "china3": at("China", 3),
-  "pulangke": at("pulang", 2), "sebahagian": at("Sebahagian"), "arakan": at("Arakan"), "perang": at("Perang"), "hormati": at("hormati"),
-  "n120": at("120"), "menurut": at("menurut"), "berhenti": at("berhenti"), "jadi": at("Jadi"), "hantar": at("dihantar"), "bantu": at("bantu"),
-  "komen": at("Komen"),
+  "tiga": at("tiga"), "lima": at("lima"), "setiap": at("Setiap"), "y64": at("64"), "ikut": at("Ikut"), "y62": at("1962"), "n250": at("250"),
+  "sungai": at("Sungai"), "harganya": at("Harganya"), "tiga2": at("tiga", 2), "dirawat": at("dirawat"), "beli2": at("beli", 2), "lima2": at("lima", 2),
+  "tapi": at("Tapi"), "plot": at("plot"), "sg4": at("Singapura", 4), "kos": at("kos"), "n300": at("300"), "linggiu": at("Linggiu"), "kering": at("kering"),
+  "kenapa": at("jadi", 2), "semakan": at("semakan"), "y25": at("25"), "terlepas": at("terlepas"), "masih": at("masih"), "menurut": at("Menurut"),
+  "n60": at("60"), "rm625": at("RM6.25"), "semua": at("Semua"), "pelik": at("pelik"), "bergantung": at("bergantung"), "tamat": at("tamat"),
+  "y2061": at("2061"), "n35": at("35"), "jadi4": at("jadi", 4), "berat": at("berat"), "untung": at("untung"), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
