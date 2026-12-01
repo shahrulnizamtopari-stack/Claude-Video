@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions), 2 captions only (transparent)","default":0,"min":0,"max":2,"step":1}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+:root{--bg:#07090c;--ink:#e9eef3;--dim:#6b7785;--ice:#5ad1ff;--warm:#ff9a3c;--hot:#ff3b30;--line:#2a3440}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:var(--ink);background:var(--bg)}
+#ui{position:absolute;inset:0}
+html.clean #cap{display:none!important}
+html.caps,html.caps body,html.caps #root{background:transparent}
+html.caps #scene,html.caps #fade,html.caps #glitch{visibility:hidden}
+.dots{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/36px 36px}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75))}
+.glow{position:absolute;width:1300px;height:1300px;border-radius:50%;left:-110px;top:160px;filter:blur(70px);opacity:0}
+#tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,40,40,0) 40%,rgba(255,40,40,.55) 100%);opacity:0}
+.el{position:absolute;display:none}
+#hud{position:absolute;left:80px;right:80px;top:196px;display:flex;justify-content:space-between;font:700 28px Mono;letter-spacing:2px;color:var(--dim)}
+.title{left:80px;right:60px;top:250px;font:800 116px/.94 Inter;letter-spacing:-4px;transform-origin:0 50%}
+.box{border:2px solid var(--line);border-radius:14px;background:rgba(12,16,21,.92)}
+.row{display:flex;align-items:center;gap:26px;font:800 48px Inter}
+.mono{font-family:Mono;font-weight:700}
+.stamp{font:800 74px Inter;letter-spacing:3px;color:var(--hot);border:8px solid var(--hot);padding:10px 30px;border-radius:12px;background:rgba(7,9,12,.7);white-space:nowrap}
+.big{font:700 260px/1 Mono;letter-spacing:-8px}
+.clock{font:700 150px/1 Mono;letter-spacing:-4px}
+.ck{font:700 28px Mono;letter-spacing:3px}
+.tag2{font:700 64px Mono;letter-spacing:3px;padding:20px 60px;border:3px solid currentColor;border-radius:8px}
+.bub{background:#fff;color:#111;font:700 34px Inter;padding:18px 26px;border-radius:26px 26px 26px 6px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.post{left:110px;width:860px;background:#101418;border:2px solid #2a3440;border-radius:20px;padding:30px}
+.blur{filter:blur(14px)}
+.av{width:70px;height:70px;border-radius:50%;background:#2a3440}
+.line{height:20px;background:#2a3440;border-radius:6px;margin-top:16px}
+.kv{display:flex;gap:26px;padding:16px 0;border-bottom:2px solid #1b222b}
+#cap{position:absolute;left:80px;top:1196px;max-width:920px;font:700 46px/1.25 Mono;background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:16px 22px;display:none}
+#cap span{white-space:pre}
+#cur{display:inline-block;width:.55em;height:1em;vertical-align:-.12em;margin-left:2px}
+#outro{inset:0;background:rgba(7,9,12,.86)}
+#outro .box2{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;color:#fff;margin-left:-40px}
+#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .fol .h{font:800 30px Inter}
+#outro .fol .btn{font:800 28px Inter;background:var(--hot);border-radius:10px;padding:14px 28px;min-width:190px;text-align:center}
+#glitch{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(90,209,255,0) 0 40px,rgba(90,209,255,.35) 40px 46px,rgba(255,42,109,0) 46px 120px,rgba(255,42,109,.35) 120px 128px)}
+#fade{position:absolute;inset:0;background:#07090c;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="82.36" data-width="1080" data-height="1920" data-fps="30">
+  <div id="ui" class="clip" data-start="0" data-duration="82.36" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div id="scene">
+      <div class="dots"></div><div class="scan"></div>
+      <div class="glow" id="g-ice" style="background:#5ad1ff"></div><div class="glow" id="g-hot" style="background:#ff3b30"></div><div class="glow" id="g-warm" style="background:#ff9a3c"></div>
+      <div class="vig"></div>
+      <div id="tint"></div>
+      <div id="hud"><span id="hudL"></span><span id="hudR"></span></div>
+      <div id="els"></div>
+      <div id="outro" class="el"><div class="box2"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">ISU SEMASA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
+    </div>
+    <div id="cap"></div>
+    <div id="glitch"></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="79.46" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="82.36" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld;
+  window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { DURATION, T, CAPS } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const LAYER = Number(vars.layer) || 0;
+if (LAYER === 1) document.documentElement.classList.add("clean");
+if (LAYER === 2) document.documentElement.classList.add("caps");
+await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono"].map((f) => document.fonts.load(f)));
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eback = (x) => { x = clamp(x); const c1 = 1.8, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = 0.3, fo = 0.3) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+const COL = { ice: "#5ad1ff", warm: "#ff9a3c", hot: "#ff3b30" };
+
+const SC = [
+  { id: "hook", a: 0, b: T.pertama - 0.2, c: "hot", hud: ["SPM 2026 · SEDANG BERLANGSUNG", "▲ TULAR DI THREADS"] },
+  { id: "post", a: T.pertama - 0.2, b: T.tapi1 - 0.2, c: "warm", hud: ["01 · PENDIDIKAN MORAL · 25 NOV", "● 106K TONTONAN"] },
+  { id: "clock", a: T.tapi1 - 0.2, b: T.kedua - 0.2, c: "ice", hud: ["01 · PENDIDIKAN MORAL", "● LEMBAGA PEPERIKSAAN"] },
+  { id: "math", a: T.kedua - 0.2, b: T.yang1 - 0.2, c: "hot", hud: ["02 · MATEMATIK KERTAS 1", "▲ TIADA BUKTI"] },
+  { id: "sej", a: T.yang1 - 0.2, b: T.lepas - 0.2, c: "warm", hud: ["03 · SEJARAH · TERBARU", "⏳ SEDANG DISIASAT"] },
+  { id: "poster", a: T.lepas - 0.2, b: T.untuk_rekod - 0.2, c: "hot", hud: ["POSTER TULAR", "▲ PALSU"] },
+  { id: "upsr", a: T.untuk_rekod - 0.2, b: T.tapi3 - 0.2, c: "warm", hud: ["UNTUK REKOD", "● PERNAH BERLAKU"] },
+  { id: "status", a: T.tapi3 - 0.2, b: T.spm_akhir - 0.2, c: "ice", hud: ["STATUS SEMASA · 1 DIS", "● DISAHKAN: 0"] },
+  { id: "calon", a: T.spm_akhir - 0.2, b: T.pada - 0.2, c: "warm", hud: ["UNTUK CALON SPM", "● TAMAT 17 DIS"] },
+  { id: "close", a: T.pada - 0.2, b: DURATION, c: "ice", hud: ["POLL", "● KOMEN ↓"] },
+];
+const S = Object.fromEntries(SC.map((s) => [s.id, s]));
+const sceneAt = (t) => SC.find((s) => t >= s.a && t < s.b) || SC[SC.length - 1];
+const CUTS = SC.slice(1).map((s) => s.a);
+
+const els = document.getElementById("els");
+const mk = (cls, html, style = "") => { const e = document.createElement("div"); e.className = "el " + cls; e.innerHTML = html; e.style.cssText += style; els.appendChild(e); return e; };
+const show = (el, t, a, b, disp = "block", fi = 0.25, fo = 0.25) => { const k = win(t, a, b, fi, fo); el.style.display = k > 0 ? disp : "none"; el.style.opacity = k; return k; };
+const slam = (el, t, a, k0 = 1.3, rot = 0) => { const u = clamp((t - a) / 0.22); el.style.transform = `rotate(${rot}deg) scale(${k0 - (k0 - 1) * eout(u)})`; };
+const stampAt = (el, t, a, b, rot = -8) => { if (show(el, t, a, b, "block", 0.05) > 0) slam(el, t, a, 1.7, rot); };
+const rows = (r, t, ats) => r.forEach((e, i) => { const u = clamp((t - ats[i]) / 0.3); e.style.opacity = u; e.style.transform = `translateX(${-40 * (1 - eback(u))}px)`; });
+
+// 1 hook
+const hT = mk("title", `<span id="t1">SPM</span><br><span id="t2" style="color:${COL.hot};display:inline-block;transform-origin:0 50%">BOCOR?</span>`, "font-size:150px");
+const t1 = hT.querySelector("#t1"), t2 = hT.querySelector("#t2");
+const paper = mk("", `<svg width="300" height="380" viewBox="0 0 300 380"><rect x="6" y="6" width="288" height="368" rx="14" fill="#e9eef3"/>${[0,1,2,3,4,5,6].map((i) => `<rect x="40" y="${90 + i * 36}" width="${[220,200,180,220,160,210,140][i]}" height="12" rx="6" fill="#b9c2cc"/>`).join("")}<text x="40" y="60" font-family="Mono" font-weight="700" font-size="28" fill="#07090c">SPM 2026</text></svg><div class="stamp" style="position:absolute;left:40px;top:150px;font-size:50px;padding:6px 18px">SULIT</div>`, "left:390px;top:620px");
+// 2 post
+const post = mk("post", `<div style="display:flex;gap:18px;align-items:center"><div class="av"></div><div><div class="line" style="width:220px;margin:0"></div><div class="line" style="width:140px;margin-top:10px"></div></div></div>
+  <div class="blur"><div class="line" style="width:90%;margin-top:30px"></div><div class="line" style="width:70%"></div><div style="display:flex;gap:16px;margin-top:24px"><div style="width:390px;height:420px;background:#dde3ea;border-radius:12px"></div><div style="width:390px;height:420px;background:#e9eef3;border-radius:12px"></div></div></div>
+  <div class="mono" style="font-size:24px;color:#6b7785;margin-top:20px;letter-spacing:2px">KANDUNGAN DIKABURKAN · TIADA SOALAN DITUNJUK</div>`, "top:300px");
+const views = mk("", `<span class="v">0</span>K <span style="font-size:40px;color:#e9eef3">TONTONAN</span>`, `left:80px;top:1010px;font:700 120px Mono;color:${COL.warm}`);
+// 3 clock
+const ck1 = mk("", `<div class="ck" style="color:${COL.ice}">KERTAS TAMAT</div><div class="clock" style="color:${COL.ice};margin-top:20px">10:45</div>`, "left:80px;top:290px");
+const ck2 = mk("", `<div class="ck" style="color:${COL.hot}">HANTARAN DIKESAN</div><div class="clock" style="color:${COL.hot};margin-top:20px">11:44</div>`, "left:80px;top:560px");
+const ckLine = mk("", `<svg width="1080" height="200"><line x1="80" y1="60" x2="1000" y2="60" stroke="#2a3440" stroke-width="8"/><line id="lp" x1="80" y1="60" x2="560" y2="60" stroke="${COL.ice}" stroke-width="8"/><circle cx="560" cy="60" r="18" fill="${COL.ice}"/><circle id="red" cx="900" cy="60" r="18" fill="${COL.hot}"/><line id="gap" x1="560" y1="60" x2="900" y2="60" stroke="${COL.hot}" stroke-width="8" stroke-dasharray="12 10"/><text id="gt" x="730" y="125" text-anchor="middle" font-family="Mono" font-weight="700" font-size="36" fill="#e9eef3">+59 MINIT</text></svg>`, "left:0;top:800px");
+const [gapL, gapT, redC] = ["#gap", "#gt", "#red"].map((s) => ckLine.querySelector(s));
+const stBukan = mk("stamp", "BUKAN KEBOCORAN", `left:110px;top:980px;font-size:66px;color:${COL.ice};border-color:${COL.ice}`);
+// 4 math
+const m39 = mk("", `<div class="ck" style="color:${COL.hot}">DIDAKWA BOCOR</div><div class="big" style="color:${COL.hot};margin-top:10px"><span class="v">0</span><span style="font-size:120px;color:#6b7785">/40</span></div>`, "left:80px;top:280px");
+const mBox = mk("box", `<div class="row r" style="font-size:42px"><span class="mono" style="color:${COL.hot};width:60px">✕</span>Tiada bukti dalam tempoh diberi</div><div class="row r" style="font-size:42px;margin-top:22px"><span class="mono" style="color:${COL.hot};width:60px">✕</span>Hantaran dipadam</div><div class="mono" style="font-size:60px;color:${COL.hot};margin-top:24px" id="tmr">00:00:10</div>`, "left:80px;top:640px;width:920px;padding:30px 40px");
+const mRows = [...mBox.querySelectorAll(".r")], tmr = mBox.querySelector("#tmr");
+const stPolis1 = mk("stamp", "LAPORAN POLIS", "left:160px;top:1010px");
+// 5 sejarah
+const sT = mk("title", `SEJARAH<br><span style="color:${COL.warm}">DISIASAT</span>`, "font-size:120px");
+const sBox = mk("box", [["DAKWAAN", "Tersebar sebelum peperiksaan (didakwa)"], ["TINDAKAN", "Pengarah Peperiksaan buat laporan polis"], ["STATUS", "Siasatan menyeluruh oleh LP"]].map(([k, v]) => `<div class="kv r"><span class="mono" style="font-size:28px;color:${COL.warm};width:200px;flex:none;letter-spacing:2px">${k}</span><span style="font:800 36px/1.2 Inter">${v}</span></div>`).join(""), "left:80px;top:600px;width:920px;padding:30px 40px");
+const sRows = [...sBox.querySelectorAll(".r")];
+// 6 poster
+const poster = mk("post", `<div class="blur"><div style="height:80px;background:#ff3b30;border-radius:10px"></div>${[0,1,2,3,4,5].map((i) => `<div class="line" style="background:#9aa3ad;width:${[90,80,95,70,85,60][i]}%;margin-top:28px"></div>`).join("")}</div><div class="mono" style="position:absolute;bottom:20px;left:30px;font-size:22px;color:#6b7785">"DUDUK SEMULA KERTAS SEJARAH" · DIKABURKAN</div>`, "top:300px;left:230px;width:620px;height:760px;background:#e9eef3");
+const stPalsu = mk("stamp", "PALSU", "left:300px;top:560px;font-size:110px");
+// 7 upsr
+const uT = mk("title", `UPSR<br><span style="color:${COL.warm}">2014</span>`, "font-size:150px");
+const uBox = mk("box", [["KERTAS", "SAINS + BAHASA INGGERIS"], ["STATUS", "BOCOR · DIBATALKAN"], ["CALON", "DUDUK SEMULA"]].map(([k, v]) => `<div class="kv r"><span class="mono" style="font-size:28px;color:${COL.warm};width:180px;flex:none;letter-spacing:2px">${k}</span><span style="font:800 40px/1.2 Inter">${v}</span></div>`).join(""), "left:80px;top:640px;width:920px;padding:30px 40px");
+const uRows = [...uBox.querySelectorAll(".r")];
+const stUlang = mk("stamp", "DIULANG", `left:560px;top:330px;font-size:64px;color:${COL.warm};border-color:${COL.warm}`);
+// 8 status
+const zero = mk("", `<div class="ck" style="color:${COL.ice}">KEBOCORAN DISAHKAN</div><div class="big" style="color:${COL.ice};text-shadow:0 0 60px rgba(90,209,255,.5);margin-top:10px">0</div>`, "left:80px;top:280px");
+const zBox = mk("box", [["MORAL", "✕ BUKAN BOCOR", COL.ice], ["MATEMATIK K1", "⚠ TIADA BUKTI", COL.hot], ["SEJARAH", "⏳ DISIASAT", COL.warm]].map(([k, v, c]) => `<div class="row r" style="padding:18px 0;border-bottom:2px solid #1b222b;font-size:40px"><span>${k}</span><span class="mono" style="margin-left:auto;color:${c};font-size:32px">${v}</span></div>`).join(""), "left:80px;top:640px;width:920px;padding:24px 40px");
+const zRows = [...zBox.querySelectorAll(".r")];
+// 9 calon
+const cT = mk("title", `JANGAN<br><span style="color:${COL.warm}">TERTIPU</span>`);
+const cBox = mk("box", [["✔", "KEKAL TENANG", COL.ice], ["✕", "JANGAN BELI", COL.hot], ["✕", "JANGAN KONGSI", COL.hot], ["✔", "RUJUK PENGUMUMAN RASMI", COL.ice]].map(([i, x, c]) => `<div class="row r" style="padding:20px 0;border-bottom:2px solid #1b222b"><span class="mono" style="color:${c};font-size:60px;width:80px">${i}</span><span style="color:${c}">${x}</span></div>`).join(""), "left:80px;top:560px;width:920px;padding:24px 40px");
+const cRows = [...cBox.querySelectorAll(".r")];
+// 10 close
+const pT = mk("title", `AMBIL<br><span style="color:${COL.ice}">TINDAKAN?</span>`, "font-size:96px");
+const pYa = mk("tag2", "YA", `left:80px;top:540px;color:${COL.ice}`), pTak = mk("tag2", "TAK", "left:330px;top:540px;color:#6b7785");
+const BUB = [["Kesian calon yang panik", 80, 760, "#fff"], ["Semak dulu baru share", 300, 880, COL.ice], ["All the best SPM 2026!", 120, 1000, "#fff"]].map(([x, l, tp, c]) => mk("bub", x, `left:${l}px;top:${tp}px;background:${c}`));
+
+const capEl = document.getElementById("cap");
+const capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+const cur = document.createElement("span"); cur.id = "cur";
+const hudL = document.getElementById("hudL"), hudR = document.getElementById("hudR"), tint = document.getElementById("tint");
+const glows = { ice: document.getElementById("g-ice"), hot: document.getElementById("g-hot"), warm: document.getElementById("g-warm") };
+const glitch = document.getElementById("glitch"), fade = document.getElementById("fade"), outro = document.getElementById("outro");
+const fbtn = document.getElementById("fbtn"), sbtn = document.getElementById("sbtn");
+
+function renderAt(t) {
+  const sc = sceneAt(t);
+  for (const c in glows) glows[c].style.opacity = c === sc.c ? 0.22 : 0;
+  hudL.textContent = sc.hud[0]; hudR.textContent = sc.hud[1]; hudR.style.color = COL[sc.c];
+  document.getElementById("hud").style.display = t > T.end_vo + 0.4 ? "none" : "flex";
+  let gk = 0; for (const c of CUTS) gk = Math.max(gk, 1 - Math.abs(t - c) / 0.12); glitch.style.opacity = clamp(gk);
+  glitch.style.transform = `translateY(${(Math.floor(t * 30) % 7) * 9}px)`;
+
+  // hook
+  if (show(hT, t, 0.02, S.hook.b) > 0) { t1.style.opacity = clamp((t - T.spm1) / 0.2);
+    t2.style.opacity = clamp((t - T.bocor1 + 0.05) / 0.15); slam(t2, t, T.bocor1 - 0.05, 1.5);
+    t2.style.translate = t > T.bocor1 && t < T.bocor1 + 0.25 ? `${Math.floor(t * 60) % 2 ? 8 : -8}px 0` : "0 0"; }
+  if (show(paper, t, 0.4, S.hook.b) > 0) paper.style.transform = `rotate(${-6 + 2 * Math.sin(t * 9) * win(t, T.bocor1, T.bocor1 + 0.6, 0.05, 0.3)}deg) scale(1.15)`;
+  // post
+  if (show(post, t, S.post.a + 0.1, S.post.b) > 0) post.style.transform = `translateY(${30 * (1 - eout((t - S.post.a) / 0.5))}px)`;
+  if (show(views, t, T.satu1, S.post.b) > 0) views.querySelector(".v").textContent = Math.round(106 * eout((t - T.satu1) / 1.2));
+  // clock
+  if (show(ck1, t, S.clock.a + 0.1, S.clock.b) > 0) slam(ck1, t, T.t1045 - 0.05, 1.12);
+  if (show(ck2, t, T.dikesan - 0.1, S.clock.b) > 0) slam(ck2, t, T.t1144 - 0.05, 1.12);
+  if (show(ckLine, t, T.t1144, S.clock.b) > 0) { const u = clamp((t - T.t1045) / 0.8); gapL.style.opacity = u; gapT.style.opacity = u; redC.style.opacity = clamp((t - T.t1144) / 0.2); }
+  stampAt(stBukan, t, T.bukan, S.clock.b);
+  // math
+  if (show(m39, t, S.math.a + 0.1, S.math.b) > 0) m39.querySelector(".v").textContent = Math.round(39 * eout((t - T.n39 + 0.2) / 0.8));
+  if (show(mBox, t, T.beri - 0.2, S.math.b) > 0) { rows(mRows, t, [T.tak - 0.1, T.dipadam - 0.1]);
+    const left = Math.max(0, Math.ceil(10 - 10 * clamp((t - T.beri) / (T.tak - T.beri)))); tmr.textContent = `00:00:${String(left).padStart(2, "0")}`; }
+  stampAt(stPolis1, t, T.laporan1, S.math.b);
+  // sejarah
+  if (show(sT, t, S.sej.a + 0.1, S.sej.b) > 0) slam(sT, t, T.sejarah1 - 0.1, 1.15);
+  if (show(sBox, t, T.sejarah1, S.sej.b) > 0) rows(sRows, t, [T.sebelum1 - 0.3, T.pengarah - 0.1, T.siasat - 0.1]);
+  // poster
+  if (show(poster, t, T.poster1 - 0.1, S.poster.b) > 0) poster.style.transform = `translateY(${30 * (1 - eout((t - T.poster1) / 0.5))}px)`;
+  stampAt(stPalsu, t, T.palsu - 0.05, S.poster.b);
+  // upsr
+  if (show(uT, t, T.upsr - 0.1, S.upsr.b) > 0) slam(uT, t, T.upsr - 0.1, 1.15);
+  if (show(uBox, t, T.upsr + 0.3, S.upsr.b) > 0) rows(uRows, t, [T.sains - 0.2, T.inggeris + 0.3, T.duduk2 - 0.2]);
+  stampAt(stUlang, t, T.duduk2 + 0.2, S.upsr.b);
+  // status
+  if (show(zero, t, S.status.a + 0.1, S.status.b) > 0) slam(zero, t, T.disahkan - 0.05, 1.2);
+  if (show(zBox, t, T.belum - 0.2, S.status.b) > 0) rows(zRows, t, [T.belum - 0.2, T.belum + 0.2, T.belum + 0.6]);
+  // calon
+  if (show(cT, t, S.calon.a + 0.1, S.calon.b) > 0) slam(cT, t, S.calon.a + 0.1, 1.15);
+  if (show(cBox, t, T.kekal - 0.2, S.calon.b) > 0) rows(cRows, t, [T.kekal - 0.1, T.beli - 0.3, T.kongsi2 - 0.2, T.rujuk - 0.1]);
+  // close
+  const cEnd = T.end_vo + 0.4;
+  if (show(pT, t, S.close.a + 0.1, cEnd) > 0) slam(pT, t, T.tindakan - 0.1, 1.15);
+  for (const [e, d] of [[pYa, 0], [pTak, 0.15]]) if (show(e, t, T.tindakan + d, cEnd) > 0) slam(e, t, T.tindakan + d, 1.3);
+  BUB.forEach((e, i) => { const a = T.komen - 0.5 + i * 0.35; if (show(e, t, a, cEnd) > 0) e.style.transform = `scale(${0.6 + 0.4 * eback((t - a) / 0.3)})`; });
+
+  tint.style.opacity = Math.max(0.6 * win(t, T.bocor1, T.bocor1 + 0.3, 0.05, 0.6), 0.5 * win(t, T.laporan1, T.laporan1 + 0.3, 0.05, 0.6), 0.6 * win(t, T.palsu, T.palsu + 0.3, 0.05, 0.6));
+
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > T.end_vo + 0.4) capEl.style.display = "none";
+  else {
+    capEl.style.display = "block";
+    if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capSpans[ci].forEach((s) => capEl.appendChild(s)); capEl.appendChild(cur); capEl.dataset.i = ci; }
+    const ac = COL[sc.c]; let last = -1;
+    CAPS[ci].w.forEach((w, j) => { if (t >= w.at - 0.03) last = j; });
+    CAPS[ci].w.forEach((w, j) => { const s = capSpans[ci][j]; s.style.display = j <= last ? "inline" : "none"; s.style.color = j === last || w.k ? ac : "#e9eef3"; });
+    cur.style.background = ac; cur.style.opacity = Math.floor(t * 3) % 2 ? 1 : 0.15;
+  }
+
+  const ot = T.end_vo + 0.4, ok = win(t, ot, DURATION + 1, 0.4, 0.1);
+  outro.style.display = ok > 0 ? "block" : "none"; outro.style.opacity = ok;
+  outro.firstElementChild.style.transform = `translateY(${40 * (1 - eout((t - ot) / 0.5))}px)`;
+  const followed = t > ot + 1.2; fbtn.textContent = followed ? "Following" : "Follow"; fbtn.style.background = followed ? "#2a2f38" : "#ff3b30";
+  const subbed = t > ot + 1.7; sbtn.textContent = subbed ? "Subscribed" : "Subscribe"; sbtn.style.background = subbed ? "#2a2f38" : "#ff3b30";
+  fade.style.opacity = clamp((t - (DURATION - 0.45)) / 0.4);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DURATION }, 0);
+window.__timelines["main"] = tl;
+renderAt(0);
+resolveWorld();
+</script>
+</body>
+</html>
