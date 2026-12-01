@@ -8,6 +8,7 @@ tiada nama, muka kabur; fokus pada hakim, penganjur, proses.
 | Olahraga Malaysia (MA) jumpa Wafiyya + ibu bapa, minta maaf (SU Agung Nurhayati Karim) | ✅ | NST 30 Nov, The Star 1 Dis |
 | MA hadiahkan kasut lari baru | ✅ | WORLD OF BUZZ, The Star |
 | MA bukan penganjur; akan semak aspek teknikal acara jalan kaki | ✅ | NST, Berita Harian |
+| Menteri Taufiq Johari hadiahkan jaket kontinjen Malaysia; harap dia pakai wakili negara 15–20 tahun lagi | ✅ | Berita Harian, Newswav (Instagram Menteri) |
 | FTAA akui ada kesilapan pengadilan oleh ketua hakim lumba jalan kaki | ✅ | Scoop, FMT, Malay Mail |
 | Ketua hakim digantung serta-merta sementara siasatan; "bukan keputusan muktamad" | ✅ | FMT 30 Nov, NST, Malay Mail 1 Dis |
 | FTAA: dipersetujui keputusan asal kekal | ✅ (dakwaan FTAA) | Scoop, SAYS |
