@@ -19,7 +19,7 @@ SEGMENTS = [  # (start, end, script text) -- approved script, canonical design t
     (22.6, 26.2, "Batu-batu besar runtuh. Salah satu puncaknya, Telinga Keldai, patah."),
     (26.2, 29.9, "Lapan belas pendaki terkorban, termasuk murid dan guru dari Singapura."),
     (29.9, 37.1, "Bagi masyarakat Kadazan-Dusun, Kinabalu ialah tempat suci, tempat roh nenek moyang bersemadi. Ramai percaya semangat gunung sedang marah."),
-    (37.1, 42.4, "Dua minggu kemudian, bobolian mengadakan upacara, dan kerbau disembelih untuk menenangkan semangat gunung."),
+    (37.1, 42.4, "Dua minggu kemudian, bobolian mengadakan upacara, dan kerbau disembelih."),
     (42.4, 46.8, "Empat pelancong itu dipenjara tiga hari, didenda lima ribu ringgit, dan dihantar pulang."),
     (46.8, 51.2, "Tapi saintis kata, punca gempa ialah pergerakan sesar di bawah gunung."),
     (51.2, 55.7, "Jadi korang percaya yang mana? Semangat gunung, atau sesar bumi? Komen!"),
@@ -63,7 +63,7 @@ def words():
 
 KEEP = {("Gunung", "Kinabalu,"), ("Telinga", "Keldai,"), ("4,095", "meter."), ("30", "Mei"), ("5", "Jun,"), ("7:15", "pagi,"), ("6.0", "magnitud"), ("30", "saat."), ("18", "pendaki"), ("3", "hari,"), ("nenek", "moyang"), ("semangat", "gunung"), ("sesar", "bumi?")}
 WEAK = {"dan", "yang", "di", "ke", "dari", "untuk", "ini", "tu", "tapi", "pun", "dah", "kita", "dalam", "tak", "daripada", "masih", "ada", "oleh", "pada", "atas", "pula", "dengan", "malah", "ia", "bukan", "boleh", "seluas"}
-KEY = {"berbogel", "bergegar.", "Kinabalu,", "4,095", "tular.", "gempa", "6.0", "30", "Ranau", "runtuh.", "patah.", "18", "terkorban,", "suci,", "marah.", "kerbau", "bobolian", "dipenjara", "RM5,000,", "saintis", "sesar", "bongkar"}
+KEY = {"berbogel", "bergegar.", "Kinabalu,", "4,095", "tular.", "gempa", "6.0", "30", "Ranau", "runtuh.", "patah.", "18", "terkorban,", "suci,", "marah.", "kerbau", "disembelih.", "bobolian", "dipenjara", "RM5,000,", "saintis", "sesar", "bongkar"}
 
 
 def phrases(ws, disp=None):

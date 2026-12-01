@@ -19,8 +19,8 @@ def unwarp(c):
         if c <= c1: return r0 + (c - c0) / (c1 - c0) * (r1 - r0)
     return A[-1][0]
 FPS = 30
-VIDEOS = {"v-dive": ("dive", 0, 6.0), "v-kina": ("kina", 16.5, 19.0), "v-out": ("out", 58.6, 60)}
-PLATES = {"p-sabah": (6.0, 10.9), "p-summit": (14.0, 16.5), "p-kina": (19.0, 22.6), "p-kund": (29.9, 37.1), "p-news": (42.4, 46.8), "p-morn": (51.2, 55.7), "p-outro": (55.7, 58.6)}
+VIDEOS = {"v-dive": ("dive", 0, 6.0), "v-kina": ("kina", 16.5, 18.8), "v-out": ("out", 58.6, 60)}
+PLATES = {"p-sabah": (6.0, 10.9), "p-summit": (14.0, 16.5), "p-kina": (18.8, 22.6), "p-kund": (29.9, 37.1), "p-news": (42.4, 46.8), "p-morn": (51.2, 55.7), "p-outro": (55.7, 58.6)}
 # B-roll clips play at their own speed: (canonical start, canonical end, media start); short clips are slowed to fit
 BROLL = {"br1": (10.9, 14.0, 0.0), "br2": (22.6, 24.2, 0.3), "br3": (24.2, 26.2, 0.6), "br4": (26.2, 29.9, 0.0), "br5": (37.1, 42.4, 0.0), "br6": (46.8, 51.2, 0.0)}
 CLIP_LEN = 6.0
