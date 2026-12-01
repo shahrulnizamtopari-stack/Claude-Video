@@ -28,6 +28,7 @@ Look: v4 cinematic adapted for history (night navy `#070b14`, fire orange/red ac
 | 4 | Terengganu | `ep04-terengganu/` | Ulek Mayang: sea-princess legend (LEGENDA), 7 dancers / coconut blossom (BUDAYA); no song recording used (copyright) |
 | 5 | Perlis | `ep05-perlis/` | Only state with a Raja, not a Sultan; smallest state; Jamalullail line; 2 Agong (no AI faces of royalty) |
 | 6 | Negeri Sembilan | `ep06-negerisembilan/` | Masjid Sri Sendayan, ±RM100 juta waqf of Tan Sri Abdul Rashid Hussain (not a non-Muslim donor); real CC BY-SA photos; calm sound bed |
+| 7 | Sabah | `ep07-sabah/` | 2015 Kinabalu earthquake: nude-tourist belief (KEPERCAYAAN) vs fault (SAINS); first episode with the map FX kit (shockwave + shake, 3D state lift, red zone, counters); newspaper headline card instead of copyrighted press photos |
 
 New episode: copy the newest episode folder, keep `geo.js`, the map code, opener/outro, overlay and tools; replace the
 middle scenes, the state name in the opener, the `SEGMENTS` script and the labels/notes.
@@ -73,3 +74,7 @@ and an optional leader length (7th field in LABELS) so clustered cities (Fes, Is
 decaying shake via sin/cos of t, no random), ink spread (circle mask with soft radial edge over state fills) + counter.
 Coordinates are the baked shot's projected shapes (`*-shapes.json`), so they line up with the satellite frame.
 Time each effect to a spoken word (`words.json` cstart) and add a matching sound hit.
+
+Notes from ep 7: Whisper can drop a phrase the voice skipped or swallowed; check gaps with `silencedetect` before trusting the alignment, and
+remove unspoken words from `SEGMENTS`. Put beats at `warp(real word start)` (not `cstart`, which is phrase-level) for hits that must land
+on a word (shockwave on "bergegar"/"gempa"). The shake is a CSS transform on every `.shk` element (plates + map SVG) so they move together.
