@@ -19,6 +19,9 @@ Prinsip: tiada kebocoran disahkan · jangan sebar "soalan" atau tangkapan layar 
 | Poster tular "calon perlu duduk semula kertas Sejarah" = **palsu**, bukan kenyataan rasmi (akaun Threads rasmi LP) | ✅ | Siakap Keli/Newswav 30 Nov |
 | LP: calon "kekal tenang", duduki peperiksaan ikut jadual, rujuk pemakluman rasmi KPM & LP | ✅ | Sama |
 | Radzi Jidin (bekas Menteri Pendidikan, MP Putrajaya) gesa LP segera sahkan | ✅ | Sinar 30 Nov. Tak guna dalam VO (politik, tidak perlu). |
+| Rekod: UPSR 2014 kertas Sains & B. Inggeris bocor, dibatalkan, calon duduk semula (30 Sept 2014); Pengarah LP digantung tugas | ✅/⚠️ | mStar 12 Sept 2014, ePutra, blog. VO: "pernah berlaku sebelum ni" (bukan "kali terakhir"/"pertama"). Angka 473,175 calon: blog sahaja, tak guna. |
+| SPM 2014 Matematik K2 "bocor, diulang" = tidak benar (KPM, Idris Jusoh) | ✅ | Sebenarnya.my. Tak guna dalam VO. |
+| Kes SPM diulang kerana bocor | ❌ | Tiada rekod ditemui (carian, bukan arkib penuh). Jangan dakwa "tak pernah". |
 | Tiada pengumuman ulang/batal kertas, tiada tangkapan | ✅ | Tiada dalam laporan setakat 1 Dis |
 | Dakwaan UBBI bocor tidak benar | ⚠️ | Slug Utusan TV 3 Nov (sebelum SPM, mungkin ujian lisan). Tak guna. |
 | Harga / penjual "soalan bocor" | ❌ | Tiada sumber. Jangan sebut angka. |
@@ -30,6 +33,8 @@ Prinsip: tiada kebocoran disahkan · jangan sebar "soalan" atau tangkapan layar 
 - https://newswav.com/article/lembaga-peperiksaan-sahkan-hebahan-ulang-kertas-sejarah-spm-palsu-siasat-da-A2611_pwMTuo
 
 ## Sumber
+- https://www.mstar.com.my/lokal/semasa/2014/09/12/irmohizam-upsr
+- https://sebenarnya.my/soalan-spm-2014-bocor/
 - https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/11/30/lembaga-peperiksaan-lapor-polis-dakwaan-kertas-spm-bocor
 - https://www.sinarharian.com.my/article/806130/berita/semasa/soalan-pendidikan-moral-spm-2026-didakwa-bocor
 - https://www.wilayahku.com.my/lembaga-peperiksaan-lapor-polis-dakwaan-kertas-spm-2026-bocor-modus-penipuan/
