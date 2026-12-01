@@ -1,0 +1,70 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .ice { color:#5ad1ff; } #root .warm { color:#ff9a3c; } #root .hot { color:#ff3b30; } #root .dim { color:#6b7785; }
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:4px; padding:10px 18px; border:3px solid currentColor; border-radius:8px; background:rgba(7,9,12,.8); white-space:nowrap; }
+#root .stamp { display:inline-block; font:900 96px "Inter",sans-serif; letter-spacing:-2px; color:#ff3b30; border:9px solid #ff3b30; border-radius:16px; padding:6px 30px; transform:rotate(-9deg); background:rgba(7,9,12,.85); }
+#root .feed { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .feed img.map { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .feed .fx { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px), radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(7,9,12,.75)); }
+#root .feed .lab { position:absolute; left:18px; top:14px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#e9eef3; background:rgba(7,9,12,.7); padding:4px 12px; border-radius:6px; }
+#root .feed .lab b { color:#ff3b30; }
+#root .feed .cr { position:absolute; width:40px; height:40px; border-color:#e9eef3; border-style:solid; opacity:.7; }
+#root .feed .src { position:absolute; right:14px; bottom:10px; font:500 18px "JetBrains Mono",monospace; color:rgba(233,238,243,.6); }
+#root .pin { position:absolute; width:0; height:0; }
+#root .pin .d { position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; border:5px solid #07090c; }
+#root .pin .r { position:absolute; left:-46px; top:-46px; width:92px; height:92px; border-radius:50%; border:4px solid; opacity:0; }
+#root .pin .t { position:absolute; white-space:nowrap; font:700 28px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.86); padding:6px 12px; border-radius:8px; border:2px solid #2a3440; }
+
+#root .yr { position:absolute; right:30px; bottom:40px; text-align:right; font:800 84px "JetBrains Mono",monospace; color:#e9eef3; text-shadow:0 4px 20px #000; }
+#root .yr small { display:block; font:700 28px "JetBrains Mono",monospace; letter-spacing:4px; color:#5ad1ff; margin-bottom:6px; }
+</style>
+<div id="root" data-composition-id="jepun" data-width="1080" data-height="1920" data-start="0" data-duration="8.3">
+
+<div class="hud"><span class="l">PEMBELI #1</span><span class="r ice">● KONTRAK</span></div>
+<div class="title" id="t2" style="top:250px"><div class="dim" style="font-size:52px;letter-spacing:0;line-height:1">PERTAMA:</div><div class="ice" style="margin-top:10px">JEPUN</div></div>
+<div class="feed" id="f2" style="top:440px;height:640px">
+  <img class="map" src="assets/maps/asia.jpg" alt=""><div class="fx"></div>
+  <svg width="920" height="640" style="position:absolute;left:0;top:0">
+    <path id="arcU" d="M 332 479 Q 640 440 588 147" fill="none" stroke="#07090c" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <path id="arc" d="M 332 479 Q 640 440 588 147" fill="none" stroke="#5ad1ff" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <g id="ship"><circle r="13" fill="#e9eef3"/><circle r="22" fill="none" stroke="#5ad1ff" stroke-width="3"/></g>
+  </svg>
+  <div class="pin" id="pb" style="left:332px;top:479px"><div class="r" id="pbr" style="border-color:#5ad1ff"></div><div class="d" style="background:#5ad1ff;box-shadow:0 0 0 3px #5ad1ff,0 0 24px #5ad1ff"></div><div class="t" style="left:24px;top:10px;color:#5ad1ff">BINTULU LNG</div></div>
+  <div class="pin" id="pt" style="left:588px;top:147px"><div class="r" id="ptr" style="border-color:#5ad1ff"></div><div class="d" style="background:#5ad1ff;box-shadow:0 0 0 3px #5ad1ff,0 0 24px #5ad1ff"></div><div class="t" style="left:26px;top:-20px;color:#5ad1ff">JEPUN</div></div>
+  <div class="yr" id="yr"><small>BEKALAN SEJAK</small><span id="yrn">1983</span></div>
+  <div style="position:absolute;right:24px;top:70px" id="c2"><span class="tag ice">+20 TAHUN</span></div>
+  <div class="lab"><b>●</b> SAT-FEED · ASIA</div><i class="cr" style="left:10px;top:10px;border-width:3px 0 0 3px"></i><i class="cr" style="right:10px;top:10px;border-width:3px 3px 0 0"></i><i class="cr" style="left:10px;bottom:10px;border-width:0 0 3px 3px"></i><i class="cr" style="right:10px;bottom:10px;border-width:0 3px 3px 0"></i><div class="src">Esri, Maxar, Earthstar Geographics</div>
+</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+const ping=(s,t)=>tl.fromTo(s,{scale:.3,opacity:.95},{scale:1.9,opacity:0,duration:.9,ease:"power2.out"},t);const pop=(s,t,o={})=>tl.from(s,Object.assign({opacity:0,y:40,duration:.4,ease:"back.out(1.8)"},o),t);const slam=(s,t)=>tl.from(s,{opacity:0,scale:1.45,duration:.24,ease:"power4.out"},t);
+const P={bx:332,by:479,cx:640,cy:440,tx:588,ty:147}, sh={p:0};
+const place=()=>{const t=sh.p,u=1-t;const x=u*u*P.bx+2*u*t*P.cx+t*t*P.tx, y=u*u*P.by+2*u*t*P.cy+t*t*P.ty;
+  document.querySelector("#ship").setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");};
+place();
+pop("#t2",0.2); tl.from("#f2",{opacity:0,scale:.94,duration:.4,ease:"power3.out"},0.25);
+tl.from("#pb",{opacity:0,scale:0,duration:.3,ease:"back.out(2.5)"},0.87); ping("#pbr",1.07);
+tl.to("#arc,#arcU",{strokeDashoffset:0,duration:1.6,ease:"power2.inOut"},1.55);
+tl.to(sh,{p:1,duration:1.6,ease:"power2.inOut",onUpdate:place},1.55);
+tl.from("#pt",{opacity:0,scale:0,duration:.3,ease:"back.out(2.5)"},2.95); ping("#ptr",3.1500000000000004);
+const yr={v:1983}, setY=()=>document.querySelector("#yrn").textContent=Math.round(yr.v);
+tl.to(yr,{v:2026,duration:1.3,ease:"power2.out",onUpdate:setY},1.95);
+tl.to(sh,{p:0,duration:.01},5.28);
+tl.to(sh,{p:1,duration:1.4,ease:"power2.inOut",onUpdate:place},5.33);
+slam("#c2",5.33);
+tl.to(yr,{v:2048,duration:.7,ease:"power2.in",onUpdate:setY},6.43);
+tl.fromTo("#yrn",{color:"#e9eef3"},{color:"#5ad1ff",duration:.2},7.13);
+tl.from("#yr",{scale:1.15,duration:.25,ease:"power4.out"},7.13);
+
+window.__timelines["jepun"] = tl;
+})();
+</script>
+</template>

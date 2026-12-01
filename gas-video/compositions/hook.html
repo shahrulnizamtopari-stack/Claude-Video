@@ -1,0 +1,61 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .ice { color:#5ad1ff; } #root .warm { color:#ff9a3c; } #root .hot { color:#ff3b30; } #root .dim { color:#6b7785; }
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:4px; padding:10px 18px; border:3px solid currentColor; border-radius:8px; background:rgba(7,9,12,.8); white-space:nowrap; }
+#root .stamp { display:inline-block; font:900 96px "Inter",sans-serif; letter-spacing:-2px; color:#ff3b30; border:9px solid #ff3b30; border-radius:16px; padding:6px 30px; transform:rotate(-9deg); background:rgba(7,9,12,.85); }
+#root .feed { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .feed img.map { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .feed .fx { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px), radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(7,9,12,.75)); }
+#root .feed .lab { position:absolute; left:18px; top:14px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#e9eef3; background:rgba(7,9,12,.7); padding:4px 12px; border-radius:6px; }
+#root .feed .lab b { color:#ff3b30; }
+#root .feed .cr { position:absolute; width:40px; height:40px; border-color:#e9eef3; border-style:solid; opacity:.7; }
+#root .feed .src { position:absolute; right:14px; bottom:10px; font:500 18px "JetBrains Mono",monospace; color:rgba(233,238,243,.6); }
+#root .pin { position:absolute; width:0; height:0; }
+#root .pin .d { position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; border:5px solid #07090c; }
+#root .pin .r { position:absolute; left:-46px; top:-46px; width:92px; height:92px; border-radius:50%; border:4px solid; opacity:0; }
+#root .pin .t { position:absolute; white-space:nowrap; font:700 28px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.86); padding:6px 12px; border-radius:8px; border:2px solid #2a3440; }
+
+#root .core { position:absolute; left:390px; top:610px; width:300px; height:300px; border-radius:50%; border:4px solid #5ad1ff;
+  background:radial-gradient(circle,rgba(90,209,255,.35),rgba(90,209,255,.04) 70%); display:flex; align-items:center; justify-content:center; flex-direction:column; }
+#root .core .v { font:800 92px "JetBrains Mono",monospace; color:#e9eef3; } #root .core .k { font:700 28px "JetBrains Mono",monospace; letter-spacing:6px; color:#5ad1ff; }
+#root .node { position:absolute; width:180px; height:110px; margin-left:-90px; margin-top:-55px; border-radius:14px; border:3px solid #6b7785; background:rgba(7,9,12,.9);
+  display:flex; align-items:center; justify-content:center; font:800 64px "JetBrains Mono",monospace; color:#6b7785; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="5.0">
+
+<div class="hud"><span class="l">BEKALAN GAS · MALAYSIA</span><span class="r warm">▲ REBUTAN</span></div>
+<div class="title" id="t1" style="top:250px">GAS KITA<br><span class="warm">JADI REBUTAN</span></div>
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0" data-layout-ignore>
+  <g stroke-width="5" stroke-dasharray="16 12" fill="none">
+    <line id="l1" x1="190" y1="620" x2="430" y2="700" stroke="#6b7785"/><line id="l2" x1="890" y1="620" x2="650" y2="700" stroke="#6b7785"/>
+    <line id="l3" x1="540" y1="985" x2="540" y2="910" stroke="#6b7785"/></g></svg>
+<div class="core" id="core"><div class="v">GAS</div><div class="k">MALAYSIA</div></div>
+<div class="node" id="n1" style="left:190px;top:620px">?</div>
+<div class="node" id="n2" style="left:890px;top:620px">?</div>
+<div class="node" id="n3" style="left:540px;top:985px"><span id="n3q">?</span><span id="n3k" style="display:none;color:#ff3b30">KAU</span></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+const ping=(s,t)=>tl.fromTo(s,{scale:.3,opacity:.95},{scale:1.9,opacity:0,duration:.9,ease:"power2.out"},t);const pop=(s,t,o={})=>tl.from(s,Object.assign({opacity:0,y:40,duration:.4,ease:"back.out(1.8)"},o),t);const slam=(s,t)=>tl.from(s,{opacity:0,scale:1.45,duration:.24,ease:"power4.out"},t);
+tl.to("#core",{boxShadow:"0 0 60px rgba(90,209,255,.5)",duration:.5,yoyo:true,repeat:7,ease:"sine.inOut"},0);
+["#n1","#n2","#n3"].forEach((s,i)=>tl.to(s,{y:-8,duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"},0.2+i*0.15));
+tl.to("#l1,#l2,#l3",{strokeDashoffset:-56,duration:4.6,ease:"none"},0);
+tl.to("#core",{x:-10,duration:.08,yoyo:true,repeat:9,ease:"none"},1.4);
+tl.to("#core",{x:0,duration:.05},2.2);
+tl.set("#n3q",{display:"none"},3.52); tl.set("#n3k",{display:"inline"},3.52);
+tl.to("#n3",{borderColor:"#ff3b30",boxShadow:"0 0 40px rgba(255,59,48,.6)",duration:.15},3.52);
+tl.from("#n3",{scale:1.5,duration:.25,ease:"power4.out"},3.52);
+tl.to("#l3",{stroke:"#ff3b30",duration:.15},3.52);
+tl.to("#t1",{opacity:0,duration:.3},4.7);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

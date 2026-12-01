@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#07090c; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#bg { position:absolute; inset:0; background:#07090c; }
+#dots { position:absolute; inset:0; background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.6px,transparent 2px); background-size:36px 36px; }
+.glow { position:absolute; inset:0; opacity:0; }
+#g-ice { background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(90,209,255,.16),transparent 70%); }
+#g-hot { background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,59,48,.24),transparent 70%); }
+#g-warm { background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,154,60,.18),transparent 70%); }
+#scan { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px); z-index:20; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.65)); z-index:21; }
+#glitch { position:absolute; inset:0; z-index:22; opacity:0; }
+#glitch i { position:absolute; left:0; right:0; display:block; }
+#captions { z-index:15; }
+#meter { position:absolute; left:80px; right:80px; top:1086px; z-index:14; }
+#meter .top { display:flex; justify-content:space-between; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; margin-bottom:10px; }
+#meter .bar { position:relative; height:34px; border-radius:8px; background:#11161d; border:2px solid #2a3440; overflow:hidden; display:flex; }
+#meter .seg { position:relative; height:100%; border-right:2px solid #07090c; }
+#meter .seg i { position:absolute; inset:0; transform-origin:0 50%; display:block; }
+#meter .seg b { position:absolute; left:10px; top:2px; font:800 24px "JetBrains Mono",monospace; color:#07090c; letter-spacing:2px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="50.0" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div id="dots" data-layout-ignore></div>
+  <div class="glow" id="g-ice" data-layout-ignore></div>
+  <div class="glow" id="g-hot" data-layout-ignore></div>
+  <div class="glow" id="g-warm" data-layout-ignore></div>
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="5.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="jepun" data-composition-id="jepun" data-composition-src="compositions/jepun.html" data-start="4.95" data-duration="8.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="ai" data-composition-id="ai" data-composition-src="compositions/ai.html" data-start="13.2" data-duration="9.25" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="kau" data-composition-id="kau" data-composition-src="compositions/kau.html" data-start="22.4" data-duration="6.05" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="terhad" data-composition-id="terhad" data-composition-src="compositions/terhad.html" data-start="28.4" data-duration="5.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="beralah" data-composition-id="beralah" data-composition-src="compositions/beralah.html" data-start="33.95" data-duration="10.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="komen" data-composition-id="komen" data-composition-src="compositions/komen.html" data-start="43.9" data-duration="6.1" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="meter" class="clip" data-start="0" data-duration="50.0" data-track-index="6" data-track-kind="graphics">
+    <div class="top"><span>BEKALAN GAS</span><span id="mst" style="color:#5ad1ff">● 0% DIGUNA</span></div>
+    <div class="bar" id="mbar">
+      <div class="seg" style="width:30%"><i id="mj" style="background:#5ad1ff"></i><b id="mjb">JEPUN</b></div>
+      <div class="seg" style="width:42%"><i id="ma" style="background:#ff9a3c"></i><b id="mab">AI</b></div>
+      <div class="seg" style="width:28%;border-right:0"><i id="mr" style="background:#ff3b30"></i><b id="mrb">RUMAH</b></div>
+    </div>
+  </div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="50.0" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="scan" data-layout-ignore></div>
+  <div id="vig" data-layout-ignore></div>
+  <div id="glitch" data-layout-ignore><i style="top:420px;height:26px;background:rgba(255,59,48,.55)"></i><i style="top:760px;height:10px;background:rgba(0,229,255,.5)"></i><i style="top:1010px;height:40px;background:rgba(255,255,255,.18)"></i><i style="top:1240px;height:8px;background:rgba(255,42,109,.6)"></i></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="47.92" data-track-index="4" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="50.0" data-track-index="5" data-volume="0.5"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set("#glitch",{opacity:0,x:0},0);
+tl.set("#mj,#ma,#mr",{scaleX:0},0);
+tl.to("#g-ice",{opacity:0,duration:.4},0.00);
+tl.to("#g-warm",{opacity:1,duration:.4},0.00);
+tl.to("#g-hot",{opacity:0,duration:.4},0.00);
+tl.to("#g-ice",{opacity:1,duration:.4},4.85);
+tl.to("#g-warm",{opacity:0,duration:.4},4.85);
+tl.to("#g-hot",{opacity:0,duration:.4},4.85);
+tl.to("#g-ice",{opacity:0,duration:.4},13.10);
+tl.to("#g-warm",{opacity:1,duration:.4},13.10);
+tl.to("#g-hot",{opacity:0,duration:.4},13.10);
+tl.to("#g-ice",{opacity:0,duration:.4},22.30);
+tl.to("#g-warm",{opacity:0,duration:.4},22.30);
+tl.to("#g-hot",{opacity:1,duration:.4},22.30);
+tl.to("#g-ice",{opacity:0,duration:.4},43.80);
+tl.to("#g-warm",{opacity:1,duration:.4},43.80);
+tl.to("#g-hot",{opacity:0,duration:.4},43.80);
+[4.95, 13.2, 22.4, 28.4, 33.95, 43.9].forEach(t => {
+  tl.to("#glitch",{opacity:1,duration:.03},t-0.05);
+  tl.to("#glitch",{x:18,duration:.03},t-0.02);
+  tl.set("#glitch",{x:0},t+0.12);
+  tl.to("#glitch",{opacity:0,duration:.05},t+0.07);
+});
+const st = (t, txt, col) => { tl.set("#mst", {textContent: txt, color: col}, t); };
+// hook: meter shivers while the three ? pull on it
+tl.to("#mbar",{x:5,duration:.05,yoyo:true,repeat:11,ease:"none"},1.40);
+tl.to("#mj",{scaleX:1,duration:0.9,ease:"power2.out"},10.18); tl.to("#mjb",{opacity:1,duration:.2},10.58); st(10.58,"● 30% DIGUNA","#5ad1ff");
+tl.to("#ma",{scaleX:1,duration:4.6,ease:"power1.in"},16.94); tl.to("#mab",{opacity:1,duration:.2},17.94); st(17.94,"▲ 72% DIGUNA","#ff9a3c");
+tl.to("#mr",{scaleX:1,duration:0.9,ease:"power2.out"},27.58); tl.to("#mrb",{opacity:1,duration:.2},27.98); st(28.08,"▲ 100% PENUH","#ff3b30");
+// terhad: the full bar flashes red and shakes
+tl.to("#mbar",{borderColor:"#ff3b30",boxShadow:"0 0 30px rgba(255,59,48,.6)",duration:.2,yoyo:true,repeat:5},30.06);
+tl.to("#mbar",{x:8,duration:.04,yoyo:true,repeat:9,ease:"none"},30.06); st(30.06,"▲ TERHAD","#ff3b30");
+// beralah: each segment lights as its claimant is named
+[["#mj", 37.4], ["#ma", 39.24], ["#mr", 41.88]].forEach(([s,t]) => {
+  tl.to(s,{filter:"brightness(1.8)",duration:.15},t); tl.to(s,{filter:"brightness(1)",duration:.4},t+0.8); });
+st(34.14,"▲ TAK CUKUP?","#ff3b30");
+// komen: the same three light up with the buttons
+[["#mj", 45.98], ["#ma", 46.68], ["#mr", 47.5]].forEach(([s,t]) => {
+  tl.to(s,{filter:"brightness(1.8)",duration:.12},t); tl.to(s,{filter:"brightness(1)",duration:.4},t+0.6); });
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
