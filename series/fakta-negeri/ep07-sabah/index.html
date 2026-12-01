@@ -71,7 +71,7 @@
       #namecard b { display: block; font-weight: 800; font-size: 92px; letter-spacing: -1px; line-height: 1.02; }
       #hgt { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.9); }
       #hgt b { font-weight: 800; font-size: 150px; letter-spacing: -5px; line-height: 1; color: #ffd08a; font-variant-numeric: tabular-nums; } #hgt b small { font-size: 60px; letter-spacing: 0; color: #fff; margin-left: 8px; }
-      #hgt span { display: block; font-weight: 800; font-size: 28px; letter-spacing: 5px; }
+      #hgt > span { display: block; font-weight: 800; font-size: 28px; letter-spacing: 5px; }
       #quake { position: absolute; left: 60px; right: 60px; top: 1100px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       #quake div { background: rgba(10,16,30,0.9); border: 2px solid rgba(255,74,42,0.7); border-radius: 22px; padding: 16px 10px; text-align: center; opacity: 0; }
       #quake b { display: block; font-weight: 800; font-size: 96px; letter-spacing: -3px; line-height: 1; color: #ff5a3a; font-variant-numeric: tabular-nums; }
@@ -237,8 +237,8 @@
       ];
       const LABELS = [
         [() => KP, "KINABALU", "4,095 m", 9.2, 10.8, 1],
-        [() => SH.kina.points.epi, "PUSAT GEMPA", "Mw 6.0", 19.5, 22.5, 1],
-        [() => SH.kina.points.kina, "PUNCAK", "Low's Peak", 20.0, 22.5, -1],
+        [() => SH.kina.points.epi, "PUSAT GEMPA", "Mw 6.0", 19.5, 22.5, -1],
+        [() => SH.kina.points.kina, "PUNCAK", "Low's Peak", 20.0, 22.5, 1],
       ];
       const CRED = { donkey: "Foto: BluËSky BlÜe · Wikimedia Commons · CC BY 2.0", kundasang: "Foto: kallerna · Wikimedia Commons · CC BY-SA 4.0", morning: "Foto: Anton Zelenov · Wikimedia Commons · CC BY-SA 4.0" };
       const ESRI = "Imej: Esri World Imagery";
