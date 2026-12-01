@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25},{"id":"fx","type":"string","label":"effects override (JSON, testing only)","default":""},{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions), 2 captions only (transparent)","default":0,"min":0,"max":2,"step":1}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "./assets/lib/three.module.min.js" } }</script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070b14; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter", sans-serif; background: #070b14; }
+      .bgv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .plate { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+      .plate img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .plate svg { position: absolute; left: 0; top: 0; }
+      #world { position: absolute; inset: 0; z-index: 1; }
+      #world canvas { width: 1080px; height: 1920px; display: block; }
+      #mapfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+      #ui { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+      .fade-top { position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(rgba(7,11,20,0.85) 0%, rgba(7,11,20,0.45) 45%, rgba(7,11,20,0) 100%); }
+      .fade-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(rgba(7,11,20,0), rgba(7,11,20,0.75) 70%, #070b14); }
+      #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 4; }
+      #badge { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 9px 20px; border-radius: 30px;
+        background: rgba(10,16,30,0.7); border: 2px solid rgba(255,90,42,0.55); font-weight: 800; font-size: 24px; letter-spacing: 4px; color: #f4efe6; white-space: nowrap; }
+      #badge i { width: 12px; height: 12px; border-radius: 50%; background: #ff5a2a; box-shadow: 0 0 12px #ff5a2a; }
+      #title { position: absolute; left: 60px; right: 60px; top: 168px; text-align: center; font-weight: 700; font-size: 54px; letter-spacing: -1.2px; color: #f4efe6; line-height: 1.15; text-shadow: 0 2px 20px rgba(0,0,0,0.7); }
+      #title em { font-style: normal; color: #ff7a3a; }
+      .lbl { position: absolute; height: 0; }
+      .lbl .pt { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #ff5a2a; border: 3px solid #fff; box-shadow: 0 0 16px #ff5a2a; }
+      .lbl .ln { position: absolute; top: -1.5px; height: 3px; background: #f4efe6; box-shadow: 0 0 6px rgba(0,0,0,0.6); }
+      .lbl .tx { position: absolute; top: -32px; padding: 7px 14px; font-weight: 800; font-size: 26px; letter-spacing: 3px; color: #070b14; background: rgba(244,239,230,0.96); border-bottom: 4px solid #ff5a2a; white-space: nowrap; }
+      .lbl .tx small { display: block; font-weight: 600; font-size: 19px; letter-spacing: 1px; color: #4a5266; }
+      #note { position: absolute; left: 40px; top: 1398px; max-width: 1000px; padding: 7px 14px; border-radius: 8px; background: rgba(10,16,30,0.78); font-weight: 500; font-size: 22px; color: #b6c0d4; }
+      #credit { position: absolute; right: 24px; top: 1868px; font-weight: 500; font-size: 17px; color: rgba(220,228,240,0.6); text-shadow: 0 1px 3px #000; }
+      #stamp { position: absolute; left: 50%; top: 760px; transform: translate(-50%, -50%) rotate(-5deg); padding: 18px 40px; border: 9px solid #ff4a2a; border-radius: 16px; color: #ff5a2a;
+        font-weight: 800; font-size: 104px; letter-spacing: 4px; background: rgba(7,11,20,0.7); white-space: nowrap; text-shadow: 0 0 30px rgba(255,74,42,0.5); }
+      #stamp small { display: block; text-align: center; font-size: 30px; letter-spacing: 10px; color: #f4efe6; margin-top: 4px; }
+      .card { position: absolute; left: 50px; right: 50px; background: rgba(10,16,30,0.9); border: 2px solid rgba(255,90,42,0.4); border-radius: 26px; padding: 26px 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,90,42,0.12); color: #f4efe6; }
+      .card .k { font-weight: 800; font-size: 22px; letter-spacing: 3px; color: #ff7a3a; margin-bottom: 14px; }
+      /* archive photo card: a print on dark paper, slow push-in */
+      .photo { position: absolute; left: 70px; right: 70px; top: 360px; padding: 14px 14px 18px; background: #e9e2d2; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,0.65); opacity: 0; }
+      .photo .im { position: relative; height: 640px; overflow: hidden; background: #222; }
+      .photo img { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%); filter: grayscale(1) sepia(0.25) contrast(1.08); }
+      .photo .cap { margin-top: 14px; font-weight: 800; font-size: 30px; color: #1a1c22; line-height: 1.2; }
+      .photo .cap span { display: block; margin-top: 6px; font-weight: 600; font-size: 20px; color: #5a5f6c; letter-spacing: 0.5px; }
+      .photo.sm { left: 170px; right: 170px; top: 420px; } .photo.sm .im { height: 500px; }
+      .photo .tag { position: absolute; left: 30px; top: -22px; padding: 6px 16px; background: #ff4a2a; color: #fff; font-weight: 800; font-size: 22px; letter-spacing: 3px; border-radius: 4px; }
+      #cta { position: absolute; left: 0; right: 0; top: 1140px; text-align: center; }
+      #cta div { display: inline-block; padding: 18px 34px; border-radius: 40px; background: rgba(244,239,230,0.96); color: #070b14; font-weight: 800; font-size: 40px; }
+      #cta div em { font-style: normal; color: #e0452b; }
+      #aitag { position: absolute; right: 30px; top: 300px; padding: 6px 14px; border-radius: 6px; background: rgba(7,11,20,0.6); border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); font-weight: 700; font-size: 20px; letter-spacing: 3px; }
+      #today { position: absolute; left: 50%; top: 300px; transform: translateX(-50%); padding: 8px 22px; border-radius: 30px; background: rgba(244,239,230,0.95); color: #070b14; font-weight: 800; font-size: 28px; letter-spacing: 4px; }
+      #captions-host { z-index: 10; }
+      html.caps, html.caps body, html.caps #root { background: transparent !important; }
+      html.caps .bgv, html.caps .plate, html.caps #mapfx, html.caps #ui { visibility: hidden !important; }
+      /* ep07 cards */
+      #era { position: absolute; left: 30px; top: 300px; padding: 6px 14px; border-radius: 6px; font-weight: 800; font-size: 22px; letter-spacing: 4px; color: #fff; }
+      #era.kep { background: rgba(140,60,200,0.9); } #era.sains { background: rgba(30,120,220,0.92); }
+      #chip { position: absolute; left: 50%; top: 1150px; transform: translateX(-50%); padding: 12px 26px; border-radius: 40px; background: rgba(244,239,230,0.95); color: #070b14; font-weight: 800; font-size: 38px; white-space: nowrap; }
+      #chip em { font-style: normal; color: #e0452b; }
+      #stamp2 { position: absolute; left: 50%; top: 980px; transform: translate(-50%, -50%) rotate(-6deg); padding: 14px 40px; border: 9px solid #ff4a2a; border-radius: 16px; color: #ff5a2a;
+        font-weight: 800; font-size: 110px; letter-spacing: 6px; background: rgba(7,11,20,0.7); white-space: nowrap; text-align: center; }
+      #stamp2 small { display: block; font-size: 28px; letter-spacing: 6px; color: #f4efe6; }
+      #namecard { position: absolute; left: 0; right: 0; top: 330px; text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+      #namecard small { display: block; font-weight: 800; font-size: 26px; letter-spacing: 8px; color: #ffd08a; }
+      #namecard b { display: block; font-weight: 800; font-size: 92px; letter-spacing: -1px; line-height: 1.02; }
+      #hgt { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.9); }
+      #hgt b { font-weight: 800; font-size: 150px; letter-spacing: -5px; line-height: 1; color: #ffd08a; font-variant-numeric: tabular-nums; } #hgt b small { font-size: 60px; letter-spacing: 0; color: #fff; margin-left: 8px; }
+      #hgt span { display: block; font-weight: 800; font-size: 28px; letter-spacing: 5px; }
+      #quake { position: absolute; left: 60px; right: 60px; top: 1100px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      #quake div { background: rgba(10,16,30,0.9); border: 2px solid rgba(255,74,42,0.7); border-radius: 22px; padding: 16px 10px; text-align: center; opacity: 0; }
+      #quake b { display: block; font-weight: 800; font-size: 96px; letter-spacing: -3px; line-height: 1; color: #ff5a3a; font-variant-numeric: tabular-nums; }
+      #quake span { font-weight: 800; font-size: 24px; letter-spacing: 4px; color: #f4efe6; }
+      #donk { position: absolute; right: 40px; top: 300px; width: 330px; border-radius: 16px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.6); background: #000; }
+      #donk img { display: block; width: 100%; height: 250px; object-fit: cover; }
+      #donk span { display: block; padding: 8px 12px; font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #070b14; background: #f4efe6; }
+      #donk i { position: absolute; left: 10px; top: 10px; padding: 4px 10px; background: #ff4a2a; color: #fff; font-style: normal; font-weight: 800; font-size: 16px; letter-spacing: 2px; border-radius: 4px; }
+      #toll { position: absolute; left: 0; right: 0; top: 1020px; text-align: center; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.95); }
+      #toll b { display: block; font-weight: 800; font-size: 200px; letter-spacing: -6px; line-height: 1; }
+      #toll span { display: block; font-weight: 800; font-size: 40px; letter-spacing: 6px; }
+      #toll em { display: block; font-style: normal; font-weight: 700; font-size: 26px; color: #c8d0dc; margin-top: 12px; }
+      #belief { top: 1080px; } #belief b { display: block; font-weight: 800; font-size: 54px; } #belief span { display: block; font-weight: 700; font-size: 30px; color: #d9b8ff; margin-top: 4px; }
+      #belief.card { border-color: rgba(170,90,240,0.6); } #belief .k { color: #c99bff; }
+      #angry { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font-weight: 800; font-size: 60px; color: #ff4a2a; text-shadow: 0 4px 24px rgba(0,0,0,0.95); }
+      #ritual { top: 1100px; } #ritual.card { border-color: rgba(170,90,240,0.6); } #ritual .k { color: #c99bff; } #ritual b { display: block; font-weight: 800; font-size: 52px; } #ritual span { display: block; font-weight: 700; font-size: 28px; color: #c8d0dc; margin-top: 4px; }
+      #news { position: absolute; left: 70px; right: 70px; top: 400px; padding: 30px 34px 26px; background: #f3eee2; color: #1a1a1a; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); transform-origin: 50% 0; }
+      #news .k { font-family: "Inter"; font-weight: 800; font-size: 22px; letter-spacing: 4px; color: #b3261e; border-bottom: 3px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 18px; }
+      #news h3 { font-family: Georgia, "DejaVu Serif", serif; font-weight: 700; font-size: 58px; line-height: 1.12; letter-spacing: -0.5px; }
+      #news p { font-family: "Inter"; font-weight: 600; font-size: 24px; color: #555; margin-top: 18px; }
+      #pen { position: absolute; left: 50px; right: 50px; top: 1100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      #pen div { background: rgba(10,16,30,0.92); border: 2px solid rgba(255,90,42,0.6); border-radius: 18px; padding: 16px 8px; text-align: center; opacity: 0; }
+      #pen b { display: block; font-weight: 800; font-size: 58px; color: #ff7a3a; line-height: 1; } #pen span { font-weight: 800; font-size: 21px; letter-spacing: 2px; color: #f4efe6; }
+      #law { position: absolute; left: 50px; right: 50px; top: 1300px; text-align: center; font-weight: 700; font-size: 26px; color: #f4efe6; text-shadow: 0 2px 10px #000; }
+      #law em { font-style: normal; color: #ffd08a; }
+      #sci { top: 1100px; } #sci.card { border-color: rgba(60,150,255,0.7); } #sci .k { color: #7cc0ff; } #sci b { display: block; font-weight: 800; font-size: 56px; } #sci span { display: block; font-weight: 700; font-size: 28px; color: #c8d0dc; margin-top: 4px; }
+      #q { position: absolute; left: 50px; right: 50px; top: 1080px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      #q div { padding: 24px 14px; border-radius: 22px; text-align: center; font-weight: 800; font-size: 40px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,0.5); opacity: 0; line-height: 1.1; }
+      #q .a { background: rgba(140,60,200,0.94); } #q .b { background: rgba(30,120,220,0.94); }
+      #q div span { display: block; font-size: 22px; letter-spacing: 3px; opacity: 0.85; margin-bottom: 6px; }
+      .pp .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(0.45); }
+      .pp .fr { position: absolute; left: 40px; right: 40px; top: 330px; height: 700px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6); border: 3px solid rgba(255,255,255,0.85); }
+      .pp .fr img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      .pp .gs { position: absolute; left: 16px; top: 16px; padding: 6px 14px; background: #ff4a2a; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: 3px; border-radius: 4px; }
+      .shk { transform-origin: 540px 900px; }
+      #br4 { filter: saturate(0.25) brightness(0.8); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30">
+      <!-- satellite basemaps (Esri World Imagery); real-time positions written by tools/retime_bakes.py -->
+      <video id="v-dive" class="clip bgv" src="assets/maps/dive.mp4" muted playsinline data-start="0" data-duration="6.0" data-track-index="0"></video>
+      <div id="p-sabah" class="clip plate shk" data-start="6.0" data-duration="4.9" data-track-index="0"><img src="assets/maps/dive-last.jpg" alt="" /></div>
+      <div id="p-summit" class="clip plate pp" data-start="14.0" data-duration="2.5" data-track-index="0"><img class="bg" src="assets/photos/summit.jpg" alt="" /><div class="fr"><img src="assets/photos/summit.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · PUNCAK</span></div></div>
+      <video id="v-kina" class="clip bgv" src="assets/maps/kina.mp4" muted playsinline data-start="16.5" data-duration="2.5" data-track-index="0"></video>
+      <div id="p-kina" class="clip plate shk" data-start="19.0" data-duration="3.6" data-track-index="0"><img src="assets/maps/kina-last.jpg" alt="" /></div>
+      <div id="p-kund" class="clip plate pp" data-start="29.9" data-duration="7.2" data-track-index="0"><img class="bg" src="assets/photos/kundasang.jpg" alt="" /><div class="fr"><img src="assets/photos/kundasang.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-news" class="clip plate pp" data-start="42.4" data-duration="4.4" data-track-index="0"><img class="bg" src="assets/photos/lows.jpg" alt="" /></div>
+      <div id="p-morn" class="clip plate pp" data-start="51.2" data-duration="4.5" data-track-index="0"><img class="bg" src="assets/photos/morning.jpg" alt="" /><div class="fr"><img src="assets/photos/morning.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-outro" class="clip plate" data-start="55.7" data-duration="2.9" data-track-index="0"><div id="outroZ" style="position:absolute;inset:0;transform-origin:540px 960px"><img src="assets/maps/outro.jpg" alt="" /><svg id="svg-outro" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
+      <video id="v-out" class="clip bgv" src="assets/maps/out.mp4" muted playsinline data-start="58.6" data-duration="1.4" data-track-index="0"></video>
+      <!-- Flow B-roll (ILUSTRASI · AI) -->
+      <video id="br1" class="clip bgv broll" src="assets/broll/1.mp4" muted playsinline data-start="10.9" data-duration="3.1" data-media-start="0" data-track-index="1"></video>
+      <video id="br2" class="clip bgv broll" src="assets/broll/2.mp4" muted playsinline data-start="22.6" data-duration="1.6" data-media-start="0.3" data-track-index="1"></video>
+      <video id="br3" class="clip bgv broll" src="assets/broll/3.mp4" muted playsinline data-start="24.2" data-duration="2.0" data-media-start="0.6" data-track-index="1"></video>
+      <video id="br4" class="clip bgv broll" src="assets/broll/4.mp4" muted playsinline data-start="26.2" data-duration="3.7" data-media-start="0" data-track-index="1"></video>
+      <video id="br5" class="clip bgv broll" src="assets/broll/5.mp4" muted playsinline data-start="37.1" data-duration="5.3" data-media-start="0" data-track-index="1"></video>
+      <video id="br6" class="clip bgv broll" src="assets/broll/6.mp4" muted playsinline data-start="46.8" data-duration="4.4" data-media-start="0" data-track-index="1"></video>
+      <svg id="mapfx" class="clip shk" data-start="0" data-duration="60" data-track-index="2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="flash" style="position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0"></div>
+      <div id="ui" class="clip" data-start="0" data-duration="60" data-track-index="3" data-track-kind="graphics" data-layout-ignore>
+        <div class="fade-top"></div><div class="fade-bot"></div>
+        <div id="dip"></div>
+        <div id="badge"><i></i>FAKTA NEGERI · #7</div>
+        <div id="title"></div>
+        <div id="aitag">ILUSTRASI · AI</div>
+        <div id="era" class="kep">KEPERCAYAAN</div>
+        <div id="labels"></div>
+        <div id="note"></div>
+        <div id="credit"></div>
+        <div id="namecard"><small>SABAH · TERTINGGI DI MALAYSIA</small><b>GUNUNG KINABALU</b></div>
+        <div id="hgt"><b><span id="hn">0</span><small>m</small></b><span>TINGGI</span></div>
+        <div id="stamp2"><small>30 MEI 2015 · GAMBAR</small>TULAR</div>
+        <div id="quake"><div id="qm"><b id="qmn">0.0</b><span>MAGNITUD</span></div><div id="qs"><b id="qsn">0</b><span>SAAT BERGEGAR</span></div></div>
+        <div id="donk"><img src="assets/photos/donkey.jpg" alt="" /><i>SEBENAR · 2007</i><span>TELINGA KELDAI, sebelum patah</span></div>
+        <div id="toll"><b>18</b><span>PENDAKI TERKORBAN</span><em>10 Singapura · 6 Malaysia · 1 China · 1 Jepun</em></div>
+        <div id="belief" class="card"><div class="k">KADAZAN-DUSUN</div><b>Kinabalu = tempat suci</b><span>tempat roh nenek moyang bersemadi</span></div>
+        <div id="angry">Semangat gunung MARAH?</div>
+        <div id="ritual" class="card"><div class="k">20 JUN 2015 · UPACARA</div><b>Bobolian &amp; korban kerbau</b><span>Taman Kinabalu &amp; Mamut, Ranau</span></div>
+        <div id="news"><div class="k">KERATAN AKHBAR · 12 JUN 2015</div><h3>“Sabah quake: Four get three days, fine and deportation”</h3><p>— The Star (tajuk berita)</p></div>
+        <div id="pen"><div><b>3</b><span>HARI PENJARA</span></div><div><b>RM5K</b><span>DENDA SEORANG</span></div><div><b>✈</b><span>DIHANTAR PULANG</span></div></div>
+        <div id="law">Tuduhan: <em>perbuatan lucah</em> (s.294(a)), bukan menyebabkan gempa</div>
+        <div id="sci" class="card"><div class="k">SAINS</div><b>Sesar bergerak</b><span>sesar normal, arah barat daya – timur laut</span></div>
+        <div id="chip"></div>
+        <div id="q"><div class="a"><span>A</span>SEMANGAT GUNUNG 🏔️</div><div class="b"><span>B</span>SESAR BUMI 🌍</div></div>
+        <div id="cta"><div>Negeri mana kita <em>bongkar</em> lepas ni? ↓</div></div>
+      </div>
+      <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="60" data-track-index="5" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="60" data-track-index="6" data-volume="0.4"></audio>
+      <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="60"
+        data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <script type="module">
+      import { warp } from "./assets/timing.js";
+      import { SH } from "./assets/maps/shapes.js";
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      if (Number(vars.layer) === 1) document.getElementById("captions-host").style.display = "none";
+      await Promise.all(["500", "600", "700", "800"].map((w) => document.fonts.load(`${w} 40px "Inter"`)));
+
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const ss = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0)); return u * u * (3 - 2 * u); };
+      const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
+      const win = (t, t0, t1, fin = 0.3, fout = 0.3) => (t0 <= 0 ? 1 : ss(t0, t0 + fin, t)) * (t1 >= 60 ? 1 : 1 - ss(t1 - fout, t1, t));
+      const pop = (t0, t, d = 0.35) => { const u = clamp((t - t0) / d); if (u <= 0) return 0; const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.appendChild(e); return e; };
+
+      // ---------- SVG map layers ----------
+      const fx = document.getElementById("mapfx");
+      const defs = el("defs", {}, fx);
+      const gl = el("filter", { id: "glow", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+      el("feGaussianBlur", { stdDeviation: "6", result: "b" }, gl); const mg = el("feMerge", {}, gl); el("feMergeNode", { in: "b" }, mg); el("feMergeNode", { in: "SourceGraphic" }, mg);
+      const shf = el("filter", { id: "shadow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs); el("feGaussianBlur", { stdDeviation: 14 }, shf);
+      const rg = el("radialGradient", { id: "zone" }, defs);
+      el("stop", { offset: "0", "stop-color": "#ff3a1a", "stop-opacity": 0.55 }, rg); el("stop", { offset: "0.7", "stop-color": "#ff3a1a", "stop-opacity": 0.25 }, rg); el("stop", { offset: "1", "stop-color": "#ff3a1a", "stop-opacity": 0 }, rg);
+      const stateLayer = (parent, sh) => { const g = el("g", {}, parent); const m = {};
+        sh.polys.forEach((p) => { m[p.name] = { fill: el("path", { d: p.d, fill: "#ff3a1a", "fill-opacity": 0, stroke: "none" }, g), line: el("path", { d: p.d, fill: "none", stroke: "#ffffff", "stroke-width": 2.2, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, g), label: p.label }; });
+        return { g, m }; };
+      const HERO = "Sabah";
+      const SD = SH.dive.polys.find((p) => p.name === HERO); const KP = SH.dive.points.kina;
+      // Sabah plate: borders, dim, 3D lift, hook shockwave
+      const gDive = el("g", {}, fx);
+      const dim = el("rect", { x: -100, y: -100, width: 1280, height: 2120, fill: "#03050a", opacity: 0 }, gDive);
+      const diveS = stateLayer(gDive, SH.dive);
+      const cp = el("clipPath", { id: "sabahClip" }, defs); el("path", { d: SD.d }, cp);
+      const gLift = el("g", {}, gDive);
+      const lShadow = el("path", { d: SD.d, fill: "#000", filter: "url(#shadow)", opacity: 0 }, gLift);
+      const walls = []; for (let i = 0; i < 14; i++) walls.push(el("path", { d: SD.d, fill: `rgb(${70 - i * 3},${48 - i * 2},${30 - i})`, stroke: "rgba(255,180,120,0.25)", "stroke-width": 1 }, gLift));
+      const lTop = el("g", {}, gLift);
+      el("image", { href: "assets/maps/dive-last.jpg", x: 0, y: 0, width: 1080, height: 1920, "clip-path": "url(#sabahClip)" }, lTop);
+      const lTint = el("path", { d: SD.d, fill: "#ffb03a", "fill-opacity": 0 }, lTop);
+      const lEdge = el("path", { d: SD.d, fill: "none", stroke: "#ffd08a", "stroke-width": 5, filter: "url(#glow)", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, lTop);
+      const ringsAt = (parent, n) => [...Array(n)].map(() => el("circle", { cx: 0, cy: 0, r: 0, fill: "none", stroke: "#fff4d8", "stroke-width": 10, opacity: 0, filter: "url(#glow)" }, parent));
+      const gHook = el("g", {}, fx); const hookR = ringsAt(gHook, 3); const hookCore = el("circle", { cx: KP[0], cy: KP[1], r: 0, fill: "#fff2cc", opacity: 0, filter: "url(#glow)" }, gHook);
+      hookR.forEach((r) => { r.setAttribute("cx", KP[0]); r.setAttribute("cy", KP[1]); });
+      // Kinabalu plate: epicentre shockwave + shaking zone
+      const EP = SH.kina.points.epi;
+      const gQ = el("g", {}, fx);
+      const zone = el("circle", { cx: EP[0], cy: EP[1], r: 0, fill: "url(#zone)" }, gQ);
+      const qR = ringsAt(gQ, 4); qR.forEach((r) => { r.setAttribute("cx", EP[0]); r.setAttribute("cy", EP[1]); });
+      const qCore = el("circle", { cx: EP[0], cy: EP[1], r: 0, fill: "#fff2cc", opacity: 0, filter: "url(#glow)" }, gQ);
+      const ringFx = (rings, core, k, R, life = 1.4) => {
+        core.setAttribute("opacity", k > 0 ? Math.exp(-k * 4) : 0); core.setAttribute("r", k > 0 ? 24 + 110 * eo(k * 3) : 0);
+        rings.forEach((r, i) => { const q = k - i * 0.18; r.setAttribute("r", q > 0 ? 20 + R * eo(q / life) : 0); r.setAttribute("opacity", q > 0 ? 0.9 * (1 - clamp(q / life)) : 0); r.setAttribute("stroke-width", q > 0 ? 14 * (1 - clamp(q / life)) + 2 : 0); });
+      };
+      const mk = (id) => { const sv = document.getElementById(id); el("defs", {}, sv).appendChild(gl.cloneNode(true)); return sv; };
+      const oSvg = mk("svg-outro"); const outroS = stateLayer(oSvg, SH.outro);
+
+      // ---------- beats (canonical time) ----------
+      const T_HOOK = 6.9, T_LIFT = 8.7, T_QUAKE = 19.3;
+      const HOOK = "Pelancong <em>berbogel</em>… gunung <em>bergegar</em>?!";
+      const CH = [
+        [0, 7.7, HOOK], [7.7, 10.9, "Gunung <em>Kinabalu</em>, Sabah"], [10.9, 16.5, "Gambar di puncak <em>tular</em>"], [16.5, 22.6, "<em>Gempa bumi</em>, 5 Jun 2015"],
+        [22.6, 26.2, "Puncak <em>Telinga Keldai</em> patah"], [26.2, 29.9, "<em>18</em> pendaki terkorban"], [29.9, 37.1, "Semangat gunung <em>marah</em>?"], [37.1, 42.4, "Upacara <em>bobolian</em>"],
+        [42.4, 46.8, "Pelancong <em>dihukum</em>"], [46.8, 51.2, "Kata <em>saintis</em>…"], [51.2, 55.7, "Korang <em>percaya</em> yang mana?"], [55.7, 58.6, "Negeri mana <em>lepas ni</em>?"],
+      ];
+      const NOTES = [
+        [16.8, 22.5, "Gempa Mw 6.0 (USGS) / 5.9 (MetMalaysia) · ±15 km utara Ranau · 07:15:43"],
+        [26.4, 29.8, "Sumber: Wikipedia (2015 Sabah earthquake)"],
+        [37.4, 42.3, "Sumber: The Star, Malay Mail (20 Jun 2015)"],
+        [47.0, 51.1, "Sumber: Wang et al. 2017, Geoscience Letters"],
+      ];
+      const LABELS = [
+        [() => KP, "KINABALU", "4,095 m", 9.2, 10.8, 1],
+        [() => SH.kina.points.epi, "PUSAT GEMPA", "Mw 6.0", 19.5, 22.5, 1],
+        [() => SH.kina.points.kina, "PUNCAK", "Low's Peak", 20.0, 22.5, -1],
+      ];
+      const CRED = {}; // filled from photo meta below
+      const ESRI = "Imej: Esri World Imagery";
+      const CREDITS = [[0, 10.9, ESRI], [14.0, 16.5, "@summit"], [16.5, 22.6, ESRI], [24.2, 26.2, "@donkey"], [29.9, 37.1, "@kundasang"], [42.4, 46.8, "@lows"], [51.2, 55.7, "@morning"], [55.7, 60, ESRI]];
+      const CUTS = [10.9, 14.0, 16.5, 22.6, 24.2, 26.2, 29.9, 37.1, 42.4, 46.8, 51.2, 55.7];
+      const $ = (s) => document.querySelector(s);
+      const titleEl = $("#title"), noteEl = $("#note"), labelsEl = $("#labels"), cta = $("#cta"), creditEl = $("#credit"), chip = $("#chip"), era = $("#era");
+      const lblEls = LABELS.map(() => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = '<span class="ln"></span><span class="pt"></span><span class="tx"></span>'; labelsEl.appendChild(d); return d; });
+      const CHIPS = [[11.2, 13.9, "📅 <em>30 MEI 2015</em>"], [16.7, 19.1, "🕖 5 JUN 2015 · <em>7:15 PAGI</em>"]];
+      const ERAS = [[29.9, 42.4, "kep", "KEPERCAYAAN"], [46.8, 51.2, "sains", "SAINS"]];
+      const shk = document.querySelectorAll(".shk");
+      function overlay(t) {
+        const c = CH.find(([a, b]) => t >= a && t < b);
+        const ta = c ? win(t, c[0], c[1], 0.35, 0.3) : 0;
+        if (c && titleEl.innerHTML !== c[2]) titleEl.innerHTML = c[2];
+        titleEl.style.opacity = ta; titleEl.style.filter = `blur(${(1 - ta) * 10}px)`;
+        let dip = 0; CUTS.forEach((k) => { dip = Math.max(dip, 1 - clamp(Math.abs(t - k) / 0.18)); }); $("#dip").style.opacity = dip * 0.7;
+        // camera shake + zoom punch (hook and quake)
+        const kh = t - T_HOOK, kq = t - T_QUAKE;
+        let amp = 0, punch = 0;
+        if (kh > 0 && kh < 2) { amp = Math.max(amp, 16 * Math.exp(-kh * 3.5)); punch = Math.max(punch, 0.08 * Math.exp(-kh * 5) * Math.min(1, kh * 30)); }
+        if (kq > 0 && kq < 3.4) { amp = Math.max(amp, 22 * Math.exp(-kq * 2.2), 5 * (1 - ss(2.6, 3.3, kq))); punch = Math.max(punch, 0.12 * Math.exp(-kq * 5) * Math.min(1, kq * 30)); }
+        const tf = amp || punch ? `translate(${amp * Math.sin(t * 97)}px, ${amp * Math.cos(t * 83)}px) scale(${1 + punch})` : "";
+        shk.forEach((e) => { e.style.transform = tf; });
+        $("#flash").style.background = "radial-gradient(circle at 50% 40%, rgba(255,240,210,0.9), rgba(255,150,60,0.35) 35%, rgba(0,0,0,0) 65%)";
+        $("#flash").style.opacity = Math.max(kh > 0 ? 0.6 * Math.exp(-kh * 7) : 0, kq > 0 ? 0.8 * Math.exp(-kq * 6) : 0);
+        // Sabah plate
+        const onSabah = t > 4.0 && t < 10.9;
+        gDive.style.opacity = onSabah ? ss(4.0, 4.6, t) : 0;
+        const up = eo((t - T_LIFT) / 0.9); const h = 60 * up;
+        dim.setAttribute("opacity", 0.5 * up);
+        for (const [n, s] of Object.entries(diveS.m)) { s.fill.setAttribute("fill-opacity", 0); s.line.setAttribute("stroke-opacity", n === HERO ? 0 : 0.6); }
+        lEdge.setAttribute("stroke-dashoffset", 1 - ss(4.4, 5.6, t));
+        lShadow.setAttribute("opacity", 0.75 * up); lShadow.setAttribute("transform", `translate(${h * 0.5}, ${h * 0.9})`);
+        walls.forEach((w, i) => { w.setAttribute("transform", `translate(0, ${-h * (i / walls.length)})`); w.style.display = up > 0.01 ? "" : "none"; });
+        const L0 = SD.label; lTop.setAttribute("transform", `translate(${L0[0]}, ${L0[1] - h}) scale(${1 + 0.04 * up}) translate(${-L0[0]}, ${-L0[1]})`);
+        lTint.setAttribute("fill-opacity", 0.12 * up + (kh > 0 ? 0.35 * Math.exp(-kh * 3) : 0));
+        gHook.style.opacity = onSabah ? 1 : 0; ringFx(hookR, hookCore, kh, 520);
+        // Kinabalu plate
+        gQ.style.opacity = t > 19.0 && t < 22.6 ? 1 : 0; ringFx(qR, qCore, kq, 700, 1.6);
+        zone.setAttribute("r", 900 * eo((t - T_QUAKE - 0.2) / 2.4)); zone.setAttribute("opacity", 0.9 - 0.4 * ss(21.5, 22.6, t));
+        document.querySelectorAll(".pp .fr img").forEach((im) => { const p = im.closest(".pp"); const s0 = +p.dataset.start; im.style.transform = `scale(${1.04 + 0.08 * clamp((t - s0) / 5)})`; });
+        const oz = 1 + 0.05 * ss(55.7, 58.6, t); $("#outroZ").style.transform = `scale(${oz})`;
+        Object.keys(outroS.m).forEach((n, i) => { const s = outroS.m[n]; const k = (t - 56.0) * 4 - i * 0.9; const b = k > 0 ? Math.exp(-(((k % 8) + 8) % 8) * 1.4) * (1 - ss(58.0, 58.6, t)) : 0;
+          const hero = n === HERO ? 0.45 * (1 - ss(58.0, 58.6, t)) * ss(55.9, 56.3, t) : 0;
+          s.fill.setAttribute("fill-opacity", Math.max(0.55 * b, hero)); s.line.setAttribute("stroke-opacity", 0.5 + 0.5 * b); });
+        LABELS.forEach(([src, txt, sub, t0, t1, side, LL], i) => {
+          const e = lblEls[i]; const la = win(t, t0, t1, 0.25, 0.25); e.style.opacity = la; if (la <= 0) return;
+          const p = src(); e.style.left = p[0] + "px"; e.style.top = (p[1] - (i === 0 ? h : 0)) + "px";
+          const L = (LL || 90) * ss(t0, t0 + 0.35, t);
+          const ln = e.querySelector(".ln"), tx = e.querySelector(".tx");
+          ln.style.width = L + "px"; ln.style.left = side > 0 ? "0px" : -L + "px";
+          const hh = sub ? `${txt}<small>${sub}</small>` : txt; if (tx.innerHTML !== hh) tx.innerHTML = hh;
+          tx.style.left = side > 0 ? L + "px" : "auto"; tx.style.right = side > 0 ? "auto" : L + "px";
+        });
+        const n = NOTES.find(([a, b]) => t >= a && t < b);
+        noteEl.style.opacity = n ? win(t, n[0], n[1]) : 0; if (n && noteEl.textContent !== n[2]) noteEl.textContent = n[2];
+        const cr = CREDITS.find(([a, b]) => t >= a && t < b); const ct = cr ? (cr[2][0] === "@" ? CRED[cr[2].slice(1)] || "" : cr[2]) : ""; creditEl.textContent = ct;
+        $("#aitag").style.opacity = Math.max(win(t, 11.0, 13.9, 0.2, 0.2), win(t, 22.7, 26.1, 0.2, 0.2), win(t, 26.3, 29.8, 0.2, 0.2), win(t, 37.2, 42.3, 0.2, 0.2), win(t, 46.9, 51.1, 0.2, 0.2));
+        const er = ERAS.find(([a, b]) => t >= a && t < b); era.style.opacity = er ? win(t, er[0], er[1], 0.3, 0.3) : 0;
+        if (er && era.className !== er[2]) { era.className = er[2]; era.textContent = er[3]; }
+        const chp = CHIPS.find(([a, b]) => t >= a && t < b); chip.style.opacity = chp ? win(t, chp[0], chp[1], 0.25, 0.25) : 0;
+        if (chp && chip.innerHTML !== chp[2]) chip.innerHTML = chp[2];
+        chip.style.transform = `translateX(-50%) scale(${chp ? 0.85 + 0.15 * pop(chp[0], t) : 1})`;
+        // ---- cards ----
+        const na = win(t, 7.9, 10.8, 0.3, 0.25); $("#namecard").style.opacity = na; $("#namecard").style.transform = `scale(${0.9 + 0.1 * pop(7.9, t, 0.45)})`;
+        const hg = win(t, 9.4, 10.8, 0.2, 0.25); $("#hgt").style.opacity = hg; $("#hn").textContent = Math.round(4095 * ss(9.5, 10.4, t)).toLocaleString("en-US");
+        const sa = win(t, 15.0, 16.4, 0.12, 0.25); $("#stamp2").style.opacity = sa; $("#stamp2").style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${1.6 - 0.6 * eo((t - 15.0) / 0.25)})`;
+        [["#qm", T_QUAKE + 0.2], ["#qs", 20.6]].forEach(([id, t0]) => { const e = $(id); e.style.opacity = win(t, t0, 22.5, 0.2, 0.25); e.style.transform = `scale(${0.8 + 0.2 * pop(t0, t)})`; });
+        $("#qmn").textContent = (6.0 * ss(T_QUAKE + 0.2, T_QUAKE + 1.0, t)).toFixed(1); $("#qsn").textContent = Math.round(30 * ss(20.6, 22.2, t));
+        const dk = win(t, 24.4, 26.1, 0.3, 0.25); $("#donk").style.opacity = dk; $("#donk").style.transform = `translateX(${(1 - ss(24.4, 24.8, t)) * 60}px)`;
+        const tl = win(t, 26.6, 29.8, 0.6, 0.4); $("#toll").style.opacity = tl; $("#toll em").style.opacity = ss(27.8, 28.3, t);
+        const be = win(t, 31.0, 36.9, 0.35, 0.3); $("#belief").style.opacity = be; $("#belief").style.transform = `translateY(${(1 - ss(31.0, 31.4, t)) * 30}px)`;
+        const an = win(t, 35.4, 37.0, 0.2, 0.25); $("#angry").style.opacity = an; $("#angry").style.transform = `scale(${0.8 + 0.2 * pop(35.4, t)})`;
+        const ri = win(t, 37.6, 42.3, 0.35, 0.3); $("#ritual").style.opacity = ri; $("#ritual").style.transform = `translateY(${(1 - ss(37.6, 38.0, t)) * 30}px)`;
+        const nw = win(t, 42.5, 46.7, 0.3, 0.3); $("#news").style.opacity = nw; $("#news").style.transform = `rotate(${-2 + 2 * ss(42.5, 43.0, t)}deg) scale(${0.92 + 0.08 * pop(42.5, t, 0.45)})`;
+        [43.4, 44.2, 45.0].forEach((t0, i) => { const e = $("#pen").children[i]; e.style.opacity = win(t, t0, 46.7, 0.2, 0.25); e.style.transform = `scale(${0.8 + 0.2 * pop(t0, t)})`; });
+        $("#law").style.opacity = win(t, 45.4, 46.7, 0.3, 0.25);
+        const sc = win(t, 48.6, 51.1, 0.35, 0.3); $("#sci").style.opacity = sc; $("#sci").style.transform = `translateY(${(1 - ss(48.6, 49.0, t)) * 30}px)`;
+        document.querySelectorAll("#q div").forEach((d, i) => { const t0 = 52.8 + i * 0.7; d.style.opacity = win(t, t0, 55.6, 0.25, 0.3); d.style.transform = `translateX(${(1 - ss(t0, t0 + 0.35, t)) * (i ? 60 : -60)}px)`; });
+        const ctaA = win(t, 56.3, 58.7, 0.35, 0.4); cta.style.opacity = ctaA; cta.style.transform = `translateY(${(1 - ss(56.3, 56.7, t)) * 24}px)`;
+        $("#badge").style.opacity = t > 58.6 ? 1 - ss(58.6, 59.1, t) + ss(59.6, 60, t) : 1;
+      }
+      function renderAt(t) { overlay(warp(t)); }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      renderAt(0);
+    </script>
+  </body>
+</html>
