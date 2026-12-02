@@ -97,3 +97,28 @@ for k in range(5):
     dun[s:s + m] += seg * env(m, 0.002, 0.03) * (0.7 + 0.075 * k)
 save("dun.wav", dun, 0.8)
 print("sfx ok")
+
+# soft tap: small low thump + click for the minor beats (big impacts are kept for the 6 key words)
+ts = t(0.25)
+tap = np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-ts / 0.03)) / SR) * env(len(ts), 0.001, 0.06)
+tap += 0.25 * lp(rng.standard_normal(len(ts)), 0.5) * env(len(ts), 0.0005, 0.006)
+save("tap.wav", tap, 0.7)
+
+# dark bed: low drone (A1 + E2) with a slow breathing filter and a soft 76 BPM sub pulse; it drops out
+# (fast fade) inside the two black cards so they feel silent, and fades at the very end.
+BED_LEN = 36.6
+BLACKS = [(8.41, 11.02), (21.97, 23.95)]
+tb = t(BED_LEN)
+drone = (np.sin(2 * np.pi * 55 * tb) + 0.6 * np.sin(2 * np.pi * 82.4 * tb + 1.0) + 0.25 * np.sin(2 * np.pi * 110.3 * tb + 2.0))
+air = lp(rng.standard_normal(len(tb)), 0.02) * 3.0
+breath = 0.75 + 0.25 * np.sin(2 * np.pi * tb / 6.0)
+beat = 60 / 76
+ph = (tb % beat) / beat
+pulse = np.sin(2 * np.pi * 45 * tb) * np.exp(-ph * 9) * 0.9
+bed = (drone * 0.55 + air * 0.25) * breath + pulse
+gain = np.ones_like(tb)
+for a, b in BLACKS:
+    gain *= 1 - np.clip(np.minimum((tb - (a - 0.15)) / 0.15, ((b - 0.05) - tb) / 0.3), 0, 1)
+gain *= np.clip(tb / 0.6, 0, 1) * np.clip((BED_LEN - tb) / 1.2, 0, 1)
+save("bed.wav", bed * gain, 0.6)
+print("bed ok")

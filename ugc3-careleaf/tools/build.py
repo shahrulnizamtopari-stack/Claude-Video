@@ -11,7 +11,7 @@ Look (copied by eye/ear from a reference teaser, style only):
 """
 import json
 
-DUR = 35.1
+DUR = 36.6               # 35.1 s of takes + a 1.5 s freeze to hold the CTA
 VOICE = 34.4
 Y = "#F8F83C"            # lemon yellow
 BLACK = (8.41, 11.02)    # full black re-hook card (covers "tangan kaki pula selalu sejuk, kebas")
@@ -24,12 +24,15 @@ GRADES = {
     "std": {"adjust": _ADJ, "details": {"vignette": 0.55}},
     "bw": {"adjust": {**_ADJ, "saturation": -1.0, "contrast": 0.32, "vibrance": 0}, "details": {"vignette": 0.6}},
     "warm": {"adjust": {**_ADJ, "saturation": -0.1, "vibrance": -0.1}, "details": {"vignette": 0.5}},
+    # B-roll pulled into the same dark world as the talking head
+    "broll": {"adjust": {"contrast": 0.24, "highlights": -0.4, "shadows": -0.22, "blacks": -0.26, "vibrance": -0.35,
+                         "saturation": -0.32, "temperature": -0.06}, "details": {"vignette": 0.72}},
 }
 # (id, footage, start, end, media-start, grade)
 SHOTS = [
     ("v-a1", "th1_penat", 0.00, 2.25, 0.04, "std"),
-    ("v-bola", "br_bola", 2.25, 5.14, 0.50, "std"),
-    ("v-yawn", "br_menguap", 5.14, 6.12, 0.20, "std"),
+    ("v-bola", "br_bola", 2.25, 5.14, 0.50, "broll"),
+    ("v-yawn", "br_menguap", 5.14, 6.12, 0.20, "broll"),
     ("v-a5", "th1_penat", 6.12, BLACK[0], 7.36, "bw"),
     ("v-b2", "th2_kotak", BLACK[1], 14.36, 3.15, "std"),
     ("v-b3", "th2_kotak", 14.36, 15.80, 6.68, "std"),
@@ -43,7 +46,8 @@ SHOTS = [
     ("v-d3", "th4_cta", 28.65, 29.26, 2.54, "std"),
     ("v-d4", "th4_cta", 29.26, 30.71, 3.63, "std"),
     ("v-d5", "th4_cta", 30.71, 33.47, 5.34, "std"),
-    ("v-d6", "th4_cta", 33.47, DUR, 8.29, "std"),
+    ("v-d6", "th4_cta", 33.47, 35.10, 8.29, "std"),
+    ("v-d7", "th4_hold", 35.10, DUR, 0.0, "std"),
 ]
 # (t, selector, props, duration, ease)  duration 0 = hard set
 MOVES = [
@@ -91,10 +95,13 @@ MOVES = [
     (33.04, "#v-d5", dict(scale=1.3, x=50, y=200), 0, None),           # punch: jimat
     (33.04, "#v-d5", dict(scale=1.32, x=52, y=206), 0.43, "none"),
     (33.47, "#v-d6", dict(scale=1.08, x=0, y=70), 0, None),
-    (33.47, "#v-d6", dict(scale=1.13, y=80), DUR - 33.47, "none"),
+    (33.47, "#v-d6", dict(scale=1.13, y=80), 35.10 - 33.47, "none"),
+    (35.10, "#v-d7", dict(scale=1.13, x=0, y=80), 0, None),
+    (35.10, "#v-d7", dict(scale=1.16, y=86), DUR - 35.10, "none"),
 ]
 # blur-to-sharp moments on the footage (a backdrop-blur veil): (t, peak blur px, in-duration, out-duration)
-BLURS = [(0.0, 24, 0, 0.4), (2.25, 14, 0, 0.3), (6.12, 14, 0, 0.3), (BLACK[1], 22, 0, 0.4), (15.80, 16, 0, 0.35),
+BLURS = [(0.0, 0, 0, 0.01),   # frame 0 is sharp (TikTok thumbnail); first entry only sets the baseline
+         (2.25, 14, 0, 0.3), (6.12, 14, 0, 0.3), (BLACK[1], 22, 0, 0.4), (15.80, 16, 0, 0.35),
          (17.39, 14, 0, 0.3), (20.58, 12, 0, 0.25), (BLACK2[1], 22, 0, 0.4), (26.50, 14, 0, 0.3)]
 BLUR_OUTS = [BLACK[0], BLACK2[0]]   # footage blurs away into each black card
 
@@ -124,11 +131,12 @@ GROUPS = [
          script=[("aliran", 24.92, "c"), ("darah", 25.30, "s"), ("dan", 25.74, "s")], giant=("stamina", ".", 25.98)),
     dict(id="g11", t0=26.52, out=27.86, top=290, small=[("Rasa", 26.54)], script=[("peach,", 26.92, "c")],
          giant=("sedap", ",", 27.62)),
-    dict(id="g12", t0=27.92, out=29.14, top=290, small=[("zero", 27.96), ("sugar,", 28.22)], script=None, giant=("halal", ".", 28.86)),
+    dict(id="g12", t0=27.92, out=29.14, top=300, small=[], script=None, giant=None,
+         chips=[("Zero sugar", 27.96), ("Halal", 28.86)]),
     dict(id="g13", t0=29.24, out=30.62, top=290, small=[("Kunyah", 29.26)],
          script=[("dua", 29.66, "c"), ("biji", 29.88, "s"), ("je", 30.22, "s")], giant=("sehari", ".", 30.34)),
     dict(id="g14", t0=30.74, out=33.30, top=290, small=[("Tengah", 30.76), ("promo", 31.12), ("sekarang,", 31.40)],
-         script=[("ambil", 31.96, "s"), ("3", 32.28, "c"), ("kotak", 32.50, "s"), ("lagi", 32.84, "s")], giant=("jimat", ".", 33.04)),
+         script=[("ambil", 31.96, "s"), ("3", 32.28, "c"), ("kotak", 32.50, "s"), ("lagi", 32.84, "s")], giant=("jimat", ".", 33.04), tiles=32.28),
     dict(id="g15", t0=CTA, out=None, top=330, small=[("Tekan", 33.44)], script=[("beg", 33.78, "c")],
          giant=("kuning", ".", 33.96), glow=True),
 ]
@@ -186,8 +194,12 @@ SFX = [
     ("sx-w19", "whoosh.wav", 33.36, 0.28),
     ("sx-i19", "impact.wav", 33.96, 0.45),
     ("sx-click", "tick.wav", 34.46, 0.4),
+    ("sx-bed", "bed.wav", 0.0, 0.2),
 ]
-SFX_LEN = {"tone.wav": 8.4, "tone_short.wav": 2.0, "whoosh.wav": 0.35, "tick.wav": 0.06, "impact.wav": 1.4, "riser.wav": 0.6, "dun.wav": 0.45}
+KEY_HITS = {1.60, 4.36, 10.60, 16.40, 25.98, 33.96}   # only these keep the big impact; other giant words get a soft tap
+SFX = [(i, "tap.wav", t, min(0.5, v + 0.1)) if fn == "impact.wav" and round(t, 2) not in KEY_HITS else (i, fn, t, v)
+       for i, fn, t, v in SFX]
+SFX_LEN = {"tone.wav": 8.4, "tone_short.wav": 2.0, "bed.wav": 36.6, "tap.wav": 0.25, "whoosh.wav": 0.35, "tick.wav": 0.06, "impact.wav": 1.4, "riser.wav": 0.6, "dun.wav": 0.45}
 
 # ------------------------------------------------------------------ helpers
 tw = []    # film timeline
@@ -219,6 +231,9 @@ def small_words(prefix, words):
     for i, (w, t) in enumerate(words):
         wid = f"{prefix}w{i}"
         letters = "".join(f'<span class="l">{c}</span>' for c in w)
+        if t <= 0.01:     # on screen from frame 0 (thumbnail), no reveal
+            out.append(f'<span id="{wid}" class="w" style="opacity:1">{letters}</span>')
+            continue
         out.append(f'<span id="{wid}" class="w">{letters}</span>')
         to(f"#{wid}", {"opacity": 1, "filter": "blur(0px)"}, max(0, t - 0.04), 0.22, frm={"opacity": 0, "filter": "blur(10px)"})
         for j in range(len(w)):  # letters assemble from scattered x offsets (deterministic)
@@ -265,11 +280,24 @@ for g in GROUPS:
             to(f"#{gid}-sc", {"opacity": 0, "filter": "blur(8px)"}, sw["script"][0][1] - 0.08, 0.12, "power1.in")
             parts.append(script_el(gid + "-sc2", sw["script"]))
         parts.append("</div>")
-    parts.append(f'<div class="giw" style="top:{gtop}px">{giant_el(gid + "-gi", *g["giant"], drift=0.4 if sw else min(1.6, (g["out"] or DUR) - g["giant"][2] - 0.25))}')
-    if sw:
-        to(f"#{gid}-gi", {"opacity": 0, "scale": 0.92, "filter": "blur(14px)"}, sw["giant"][2] - 0.1, 0.12, "power1.in")
-        parts.append(giant_el(gid + "-gi2", *sw["giant"], drift=0.4))
-    parts.append("</div>")
+    if g.get("chips"):    # glass pills in place of a giant word
+        cps = "".join(f'<div id="{gid}-cp{i}" class="chip gchip" style="top:{top + i * 170}px"><i></i>{n}</div>' for i, (n, _) in enumerate(g["chips"]))
+        parts.append(cps)
+        for i, (_, t) in enumerate(g["chips"]):
+            to(f"#{gid}-cp{i}", {"opacity": 1, "y": 0, "scale": 1, "xPercent": -50, "filter": "blur(0px)"}, t - 0.06, 0.32, "back.out(1.7)",
+               frm={"opacity": 0, "y": 40, "scale": 0.85, "xPercent": -50, "filter": "blur(10px)"})
+    if g.get("tiles"):    # three small glass tiles for "3 kotak"
+        tl3 = "".join(f'<div id="{gid}-tl{i}" class="tile"><span>{i + 1}</span></div>' for i in range(3))
+        parts.append(f'<div class="tiles">{tl3}</div>')
+        for i in range(3):
+            to(f"#{gid}-tl{i}", {"opacity": 1, "y": 0, "scale": 1}, g["tiles"] + 0.09 * i, 0.3, "back.out(2)", frm={"opacity": 0, "y": 30, "scale": 0.6})
+    if g["giant"]:
+        drift = 0.4 if sw else min(1.6, (g["out"] or DUR) - g["giant"][2] - 0.25)
+        parts.append(f'<div class="giw" style="top:{gtop}px">{giant_el(gid + "-gi", *g["giant"], drift=drift)}')
+        if sw:
+            to(f"#{gid}-gi", {"opacity": 0, "scale": 0.92, "filter": "blur(14px)"}, sw["giant"][2] - 0.1, 0.12, "power1.in")
+            parts.append(giant_el(gid + "-gi2", *sw["giant"], drift=0.4))
+        parts.append("</div>")
     if g.get("trail"):
         parts.append(f'<div class="tr" style="top:{gtop + 250}px">{small_words(gid + "t", g["trail"])}</div>')
     if g.get("streak"):
@@ -342,12 +370,13 @@ card_html = ""
 for i, (a, b) in enumerate(CARD_WINDOWS):
     card_html += (f'<div id="cardc{i}" class="clip" data-start="{f(a)}" data-duration="{f(b - a)}" data-track-index="4" data-layout-ignore>'
                   f'<div id="card{i}" class="card"><div class="notch"></div></div></div>')
-    to(f"#card{i}", {"opacity": 1, "y": 0, "filter": "blur(0px)"}, a + 0.05, 0.45, "power3.out", frm={"opacity": 0, "y": -80, "filter": "blur(12px)"})
+    if i:  # the opening card is already there on frame 0
+        to(f"#card{i}", {"opacity": 1, "y": 0, "filter": "blur(0px)"}, a + 0.05, 0.45, "power3.out", frm={"opacity": 0, "y": -80, "filter": "blur(12px)"})
 to("#card0", {"opacity": 0, "filter": "blur(10px)"}, 2.1, 0.15, "power1.in")
 to("#card1", {"scale": 0.27, "y": -760, "opacity": 0}, MORPH - 0.05, 0.42, "power3.inOut")
 to("#icon2", {"opacity": 1, "scale": 1, "y": 0}, 33.78, 0.32, "back.out(1.8)", frm={"opacity": 0, "scale": 0.5, "y": 40})
 to("#bag", {"scale": 1}, 34.46, 0.08, "power1.out", frm={"scale": 0.86})
-to("#cur2", {"x": -330, "y": -160, "opacity": 1}, 33.9, 0.5, "power2.inOut", frm={"x": 0, "y": 0, "opacity": 0})
+to("#cur2", {"x": -200, "y": -220, "opacity": 1}, 33.9, 0.5, "power2.inOut", frm={"x": 0, "y": 0, "opacity": 0})
 to("#cur2", {"scale": 0.85}, 34.4, 0.06, "power1.out")
 to("#cur2", {"scale": 1}, 34.46, 0.1, "power1.out")
 to("#cur2-ring", {"scale": 2.4, "opacity": 0}, 34.42, 0.4, "power2.out", frm={"scale": 0.3, "opacity": 1})
@@ -361,7 +390,7 @@ to("#bar", {"opacity": 0, "y": 40, "filter": "blur(8px)"}, 0.86, 0.14, "power1.i
 
 SP = [("sp1", 120, 420, 64), ("sp2", 880, 600, 96), ("sp3", 160, 1000, 34), ("sp4", 900, 1300, 44)]
 sp_html = ""
-for k, (a, b) in enumerate(TH_WINDOWS):
+for k, (a, b) in enumerate(TH_WINDOWS + [(2.25, 6.12)]):
     for sid, x, y, s in SP:
         el = f"{sid}w{k}"
         sp_html += (f'<div id="{el}" class="clip sp" data-start="{f(a + 0.1)}" data-duration="{f(b - a - 0.1)}" data-track-index="{12 + k}" '
@@ -397,7 +426,7 @@ for t in BLUR_OUTS:
 
 FONT = """
 @font-face { font-family: "InterHeavy"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2") format("woff2"); }
-@font-face { font-family: "InterTight"; font-weight: 300; src: url("assets/fonts/inter-tight-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "InterTight"; font-weight: 400; src: url("assets/fonts/inter-tight-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "GreatVibes"; font-weight: 400; src: url("assets/fonts/great-vibes-latin-400-normal.woff2") format("woff2"); }"""
 
 CSS = f"""{FONT}
@@ -437,11 +466,11 @@ CSS = f"""{FONT}
 #root .grp > .scw {{ position: absolute; left: 0; right: 70px; height: 150px; }}
 #root .grp > .giw {{ position: absolute; left: 0; right: 70px; }}
 #root .grp > .tr {{ position: absolute; left: 0; right: 210px; text-align: right; }}
-#root .sm, #root .tr, #root .scs {{ font-weight: 300; font-size: 66px; letter-spacing: -0.05em; line-height: 1.1;
-                        text-shadow: 0 2px 18px rgba(0,0,0,0.7); }}
+#root .sm, #root .tr, #root .scs {{ font-weight: 400; font-size: 66px; letter-spacing: -0.05em; line-height: 1.1;
+                        text-shadow: 0 2px 6px rgba(0,0,0,0.55), 0 4px 26px rgba(0,0,0,0.75); }}
 #root .w {{ display: inline-block; opacity: 0; }}
 #root .l {{ display: inline-block; }}
-#root .sc {{ position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; line-height: 1.25; font-size: 66px; font-weight: 300; letter-spacing: -0.05em; }}
+#root .sc {{ position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; line-height: 1.25; font-size: 66px; font-weight: 400; letter-spacing: -0.05em; }}
 #root .scp {{ display: inline-block; font-family: "GreatVibes", cursive; font-size: 132px; color: {Y}; opacity: 0; padding: 0 8px 0 4px; margin: 0 10px 0 6px;
              text-shadow: 0 0 22px rgba(248,248,60,0.3), 0 4px 16px rgba(0,0,0,0.6); letter-spacing: -0.01em; }}
 #root .scs {{ display: inline-block; opacity: 0; color: #fff; }}
@@ -480,15 +509,21 @@ CSS = f"""{FONT}
               box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), 0 24px 60px rgba(0,0,0,0.6); }}
 #root .chip i {{ width: 26px; height: 26px; border-radius: 50%; background: {Y}; box-shadow: 0 0 18px rgba(248,248,60,0.8); }}
 #chip1 {{ top: 330px; }}
-#icon2 {{ position: absolute; left: 400px; top: 1180px; width: 280px; height: 250px; border-radius: 52px; opacity: 0;
+#icon2 {{ position: absolute; left: 560px; top: 1220px; width: 330px; height: 290px; border-radius: 52px; opacity: 0;
          background: linear-gradient(170deg, rgba(255,255,255,0.24), rgba(255,255,255,0.07)); display: flex; align-items: center; justify-content: center;
          border: 2px solid rgba(255,255,255,0.32); box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 20px 50px rgba(0,0,0,0.5), 0 0 60px rgba(248,248,60,0.25); }}
-#bag {{ width: 150px; height: 150px; }} #bag svg {{ width: 150px; height: 150px; }}
-#cur2 {{ position: absolute; left: 880px; top: 1500px; width: 54px; height: 54px; }}
+#bag {{ width: 180px; height: 180px; }} #bag svg {{ width: 180px; height: 180px; }}
+#root .gchip {{ position: absolute; left: 540px; }}
+#root .tiles {{ position: absolute; left: 0; right: 70px; top: 1540px; display: flex; justify-content: center; gap: 22px; }}
+#root .tile {{ width: 130px; height: 130px; border-radius: 34px; opacity: 0; display: flex; align-items: center; justify-content: center;
+              background: linear-gradient(170deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05)); border: 2px solid rgba(255,255,255,0.3);
+              box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), 0 20px 50px rgba(0,0,0,0.55); }}
+#root .tile span {{ font-family: "InterHeavy", sans-serif; font-weight: 800; font-size: 64px; color: {Y}; letter-spacing: -0.04em; }}
+#cur2 {{ position: absolute; left: 940px; top: 1620px; width: 54px; height: 54px; }}
 #cur2-ring {{ position: absolute; left: -20px; top: -20px; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; opacity: 0; }}
 #bar2 {{ position: absolute; left: 0; top: 1540px; width: 1080px; display: flex; justify-content: center; gap: 14px; opacity: 0; }}
 #bar2 .q {{ width: 74px; height: 74px; border-radius: 12px; background: rgba(248,248,60,0.18); }}
-#bub2 {{ position: absolute; left: 700px; top: 1090px; width: 300px; height: 120px; }}
+#bub2 {{ position: absolute; left: 840px; top: 1110px; width: 300px; height: 120px; }}
 #bub2 i {{ position: absolute; border: 4px solid rgba(255,255,255,0.85); border-radius: 50%; opacity: 0; }}
 """
 

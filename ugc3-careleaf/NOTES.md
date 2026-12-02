@@ -2,15 +2,18 @@
 
 Same takes and voice as `careleaf-gummies/` (UGC style 2), re-cut in a third look copied from a short reference
 teaser the user sent (an editing-class promo reel): **style only, never its content**.
-Output: `renders/ugc3_careleaf_full.mp4` (35.1 s). MP4s are git-ignored.
+Output: `renders/ugc3_careleaf_full_v2.mp4` (36.6 s: 35.1 s of takes + 1.5 s freeze on the CTA). MP4s are git-ignored.
 
 ## Look
 - Dark grade (contrast up, blacks down, saturation −0.22, vignette 0.55) + a soft top spotlight cone and lamp
-  over every talking-head shot. Blur-to-sharp (backdrop-blur veil) on most cuts; footage blurs away into each black card.
+  over every talking-head shot. B-roll gets a darker, cooler `broll` grade (vignette 0.72) and the same spinning plus signs,
+  so it stays in the same world. Blur-to-sharp (backdrop-blur veil) on most cuts, but **frame 0 is sharp** with "Abang,"
+  and the glass card already on screen (thumbnail). Footage blurs away into each black card.
 - Frosted glass "ID badge" card (white notch pill on top) framing the man in the opening, the middle and the CTA.
   On the product turn (14.36 s) it shrinks into a small glass icon with a tick.
 - Type in three tiers, each word at its spoken time:
-  1. small line: Inter Tight Light 300, 66 px, −0.05 em, letters assemble from scattered x offsets;
+  1. small line: Inter Tight Regular 400 (300 read too thin on a phone), 66 px, −0.05 em, strong soft shadow,
+     letters assemble from scattered x offsets;
   2. middle line: **Great Vibes** script in lemon yellow `#F8F83C` (132 px) **inline** with light sans words
      ("*umur* baru", "nak *bangun* pun"), script written on left to right;
   3. giant word: Inter ExtraBold 800, −0.065 em, white→grey gradient, yellow punctuation; lands with blur + scale 1.28→1.
@@ -24,9 +27,11 @@ Output: `renders/ugc3_careleaf_full.mp4` (35.1 s). MP4s are git-ignored.
 - CTA: glass card returns, "Tekan *beg* **kuning.**" (giant turns white→yellow), glass icon with a yellow bag, cursor click.
 
 ## Sound
-No music (as in the reference). Synthesised kit in `tools/sfx.py`: thin 1 kHz tension tone under the opening (and briefly
-under the ingredients card), ticks, sub impacts on every giant word, risers into big turns, whooshes on blur transitions,
-five "dun" pulses on slide-outs. Voice ≈ −14 LUFS; mix ≈ −11.7 LUFS integrated.
+Synthesised kit in `tools/sfx.py` (all original). The reference has no music, but at 35 s SFX alone felt empty, so there is
+a quiet dark bed (`bed.wav`: low A/E drone, breathing filter, soft 76 BPM sub pulse) that **drops out inside both black cards**
+so they feel silent. Big sub impacts only on the six key words (30-an, semput, kebas, Beetroot, stamina, kuning: `KEY_HITS`);
+every other giant word gets a soft `tap.wav`. Plus: thin 1 kHz tension tone under the opening and the ingredients card,
+ticks, risers into big turns, whooshes on blur transitions, five "dun" pulses on slide-outs.
 
 ## Edit
 | T (s) | Picture | Dialogue |
@@ -42,8 +47,8 @@ five "dun" pulses on slide-outs. Voice ≈ −14 LUFS; mix ≈ −11.7 LUFS inte
 | 20.58–21.97 | blender B&W, strike through "blend" | Tak payah blend juice lagi. |
 | 21.97–23.95 | black card 2, ingredient chips | Ada L-Citrulline dengan Hawthorn, |
 | 23.95–26.50 | th3 + stamina meter | bantu sokong aliran darah dan stamina. |
-| 26.50–33.40 | th4: sedap, / halal. / sehari. / jimat. | Rasa peach, sedap, zero sugar, halal. Kunyah dua biji je sehari. Tengah promo sekarang, ambil 3 kotak lagi jimat. |
-| 33.40–35.10 | th4 + glass card + bag icon + click | Tekan beg kuning. |
+| 26.50–33.40 | th4: sedap, / glass pills Zero sugar + Halal / sehari. / jimat. + tiles 1 2 3 | Rasa peach, sedap, zero sugar, halal. Kunyah dua biji je sehari. Tengah promo sekarang, ambil 3 kotak lagi jimat. |
+| 33.40–36.60 | th4 + glass card + big bag icon + click, freeze from 35.10 (`th4_hold`) | Tekan beg kuning. |
 
 - Dialogue, health wording and spellings as in `careleaf-gummies/NOTES.md` ("Hawthorn" is still a best guess).
 - No price, discount or claims added on screen.

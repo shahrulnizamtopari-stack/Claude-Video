@@ -13,4 +13,8 @@ enc "$SRC"/*Careleaf_Beetroot_Gummies_pyrami*.mp4     br_produk
 enc "$SRC"/*Father_playing_football_with_son*.mp4     br_bola
 enc "$SRC"/*Man_yawning_at_office_desk*.mp4           br_menguap
 enc "$SRC"/*Beetroot_spinning_in_blender*.mp4         br_blender
-echo done
+echo encoded
+# freeze of th4's last frame, to hold the CTA after the take ends
+ffmpeg -v error -y -sseof -0.1 -i assets/footage/th4_cta.mp4 -frames:v 1 /tmp/th4_last.png
+ffmpeg -v error -y -loop 1 -i /tmp/th4_last.png -t 2.5 -vf "fps=30,format=yuv420p" -c:v libx264 -crf 16 -g 12 assets/footage/th4_hold.mp4
+echo hold done
