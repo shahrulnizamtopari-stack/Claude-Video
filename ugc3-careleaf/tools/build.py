@@ -55,8 +55,8 @@ MOVES = [
     (13.94, "#v-b2", dict(scale=1.24, y=44), 0.42, "none"),
     (14.36, "#v-b3", dict(scale=1.0, x=0, y=0), 0, None),
     (14.36, "#v-b3", dict(scale=1.06, y=20), 1.44, "none"),
-    (15.80, "#v-prod", dict(scale=1.2, x=0, y=150), 0, None),
-    (15.80, "#v-prod", dict(scale=1.26, y=170), DUR - 15.8, "none"),
+    (15.80, "#v-prod", dict(scale=1.22, x=0, y=180), 0, None),
+    (15.80, "#v-prod", dict(scale=1.27, y=200), DUR - 15.8, "none"),
 ]
 # blur-to-sharp moments on the footage (a backdrop-blur veil): (t, peak blur px, in-duration, out-duration)
 BLURS = [(0.0, 24, 0, 0.4), (2.25, 14, 0, 0.3), (6.12, 14, 0, 0.3), (BLACK[1], 22, 0, 0.4), (15.80, 16, 0, 0.35)]
@@ -64,19 +64,19 @@ BLURS = [(0.0, 24, 0, 0.4), (2.25, 14, 0, 0.3), (6.12, 14, 0, 0.3), (BLACK[1], 2
 # Caption groups. top = y of the small line. small/trail: [(word, t)], script: (text, t), giant: (text, mark, t).
 GROUPS = [
     dict(id="g1", t0=0.0, out=2.14, top=300, small=[("Abang,", 0.0), ("akak,", .58)],
-         script=("umur baru", .98), giant=("30-an", ",", 1.60)),
-    dict(id="g2", t0=2.25, out=5.02, top=860, small=[("tapi", 2.26), ("main", 2.56), ("bola", 2.78)],
-         script=("dengan anak", 3.06), giant=("5 minit", "", 3.52),
-         swap=dict(script=("je, dah", 4.10), giant=("semput", ".", 4.36))),
+         script=[("umur", .98, "c"), ("baru", 1.36, "s")], giant=("30-an", ",", 1.60)),
+    dict(id="g2", t0=2.25, out=5.02, top=790, small=[("tapi", 2.26), ("main", 2.56), ("bola", 2.78)],
+         script=[("dengan", 3.06, "c"), ("anak,", 3.30, "s")], giant=("5 minit", "", 3.52),
+         swap=dict(script=[("je,", 4.10, "s"), ("dah", 4.36, "c")], giant=("semput", ".", 4.36))),
     dict(id="g3", t0=5.14, out=6.0, top=1080, small=[("Petang", 5.24)], script=None, giant=("sikit", ",", 5.68)),
     dict(id="g4", t0=6.12, out=8.16, top=300, small=[("badan", 6.16), ("dah", 6.52), ("lembik,", 6.64)],
-         script=("nak bangun pun", 7.18), giant=("malas", ".", 7.90), streak=True),
+         script=[("nak", 7.18, "s"), ("bangun", 7.34, "c"), ("pun", 7.76, "s")], giant=("malas", ".", 7.90), streak=True),
     dict(id="g5", t0=BLACK[1], out=12.0, top=300, small=[("Ramai", 11.08), ("tak", 11.44)], script=None,
          giant=("sedar", ",", 11.60)),
     dict(id="g6", t0=12.06, out=14.26, top=300, small=[("ni", 12.10), ("mungkin", 12.36), ("sebab", 12.70)],
-         script=("aliran darah", 13.04), giant=("kurang", "", 13.66), swap=dict(giant=("lancar", ".", 13.94))),
-    dict(id="g7", t0=14.40, out=None, top=270, small=[("Sebab", 14.44), ("tu", 14.78), ("ramai", 14.90), ("amalkan", 15.18)],
-         script=("Careleaf", 15.82), giant=("Beetroot", "", 16.40), trail=[("Gummies", 16.78), ("ni.", 17.18)], circle=16.6),
+         script=[("aliran", 13.04, "c"), ("darah", 13.38, "s")], giant=("kurang", "", 13.66), swap=dict(giant=("lancar", ".", 13.94))),
+    dict(id="g7", t0=14.40, out=None, top=300, small=[("Sebab", 14.44), ("tu", 14.78), ("ramai", 14.90), ("amalkan", 15.18)],
+         script=[("Careleaf", 15.82, "c")], giant=("Beetroot", "", 16.40), trail=[("Gummies", 16.78), ("ni.", 17.18)], circle=16.6),
 ]
 BK_SMALL = [[("Tangan", 8.62), ("kaki", 9.04), ("pula", 9.38)], [("selalu", 9.56), ("sejuk,", 9.88)]]
 BK_GIANT = ("kebas", ".", 10.60)
@@ -150,10 +150,19 @@ def small_words(prefix, words):
     return " ".join(out)
 
 
-def script_el(sid, text, t):
-    to(f"#{sid}", {"clipPath": "inset(0% 0% 0% 0%)", "opacity": 1}, t - 0.05, 0.38, "power2.out",
-       frm={"clipPath": "inset(0% 100% 0% 0%)", "opacity": 1})
-    return f'<div id="{sid}" class="sc">{text}</div>'
+def script_el(sid, tokens):
+    """Middle line: yellow script words (c) mixed with small sans words (s), each revealed at its spoken time."""
+    spans = []
+    for i, (text, t, kind) in enumerate(tokens):
+        tid = f"{sid}k{i}"
+        if kind == "c":   # script: written on left to right
+            to(f"#{tid}", {"clipPath": "inset(-30% -10% -40% 0%)", "opacity": 1}, t - 0.05, 0.4, "power2.out",
+               frm={"clipPath": "inset(-30% 100% -40% 0%)", "opacity": 1})
+            spans.append(f'<span id="{tid}" class="scp">{text}</span>')
+        else:
+            to(f"#{tid}", {"opacity": 1, "filter": "blur(0px)", "x": 0}, t - 0.04, 0.24, frm={"opacity": 0, "filter": "blur(10px)", "x": -14})
+            spans.append(f'<span id="{tid}" class="scs">{text}</span>')
+    return f'<div id="{sid}" class="sc">{" ".join(spans)}</div>'
 
 
 def giant_el(gid, text, mark, t, drift=1.6):
@@ -172,12 +181,12 @@ for g in GROUPS:
     end = g["out"] + 0.2 if g["out"] else DUR
     sw = g.get("swap")
     parts = [f'<div class="sm" style="top:{top}px">{small_words(gid + "s", g["small"])}</div>']
-    gtop = top + (170 if g["script"] else 80)
+    gtop = top + (205 if g["script"] else 80)
     if g["script"]:
-        parts.append(f'<div class="scw" style="top:{top + 52}px">{script_el(gid + "-sc", *g["script"])}')
+        parts.append(f'<div class="scw" style="top:{top + 50}px">{script_el(gid + "-sc", g["script"])}')
         if sw and sw.get("script"):
-            to(f"#{gid}-sc", {"opacity": 0, "filter": "blur(8px)"}, sw["script"][1] - 0.08, 0.12, "power1.in")
-            parts.append(script_el(gid + "-sc2", *sw["script"]))
+            to(f"#{gid}-sc", {"opacity": 0, "filter": "blur(8px)"}, sw["script"][0][1] - 0.08, 0.12, "power1.in")
+            parts.append(script_el(gid + "-sc2", sw["script"]))
         parts.append("</div>")
     parts.append(f'<div class="giw" style="top:{gtop}px">{giant_el(gid + "-gi", *g["giant"], drift=0.4 if sw else min(1.6, (g["out"] or DUR) - g["giant"][2] - 0.25))}')
     if sw:
@@ -269,9 +278,9 @@ to("#veil", {"backdropFilter": "blur(18px)"}, BLACK[0] - 0.26, 0.24, "power2.in"
    frm={"backdropFilter": "blur(0px)", "immediateRender": False}, out=rtw)
 
 FONT = """
-@font-face { font-family: "InterTight"; font-weight: 800; src: url("assets/fonts/inter-tight-latin-800-normal.woff2") format("woff2"); }
-@font-face { font-family: "InterTight"; font-weight: 500; src: url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Yellowtail"; font-weight: 400; src: url("assets/fonts/yellowtail-latin-400-normal.woff2") format("woff2"); }"""
+@font-face { font-family: "InterHeavy"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "InterTight"; font-weight: 300; src: url("assets/fonts/inter-tight-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "GreatVibes"; font-weight: 400; src: url("assets/fonts/great-vibes-latin-400-normal.woff2") format("woff2"); }"""
 
 CSS = f"""{FONT}
 #root {{ position: absolute; inset: 0; overflow: hidden; color: #fff; font-family: "InterTight", sans-serif; }}
@@ -310,13 +319,15 @@ CSS = f"""{FONT}
 #root .grp > .scw {{ position: absolute; left: 0; right: 70px; height: 150px; }}
 #root .grp > .giw {{ position: absolute; left: 0; right: 70px; }}
 #root .grp > .tr {{ position: absolute; left: 0; right: 210px; text-align: right; }}
-#root .sm, #root .tr {{ font-weight: 500; font-size: 64px; letter-spacing: -0.03em; line-height: 1.1;
+#root .sm, #root .tr, #root .scs {{ font-weight: 300; font-size: 66px; letter-spacing: -0.05em; line-height: 1.1;
                         text-shadow: 0 2px 18px rgba(0,0,0,0.7); }}
 #root .w {{ display: inline-block; opacity: 0; }}
 #root .l {{ display: inline-block; }}
-#root .sc {{ position: absolute; left: 0; right: 0; top: 0; font-family: "Yellowtail", cursive; font-size: 124px; line-height: 1.2;
-            color: {Y}; transform: rotate(-4deg); opacity: 0; text-shadow: 0 0 24px rgba(248,248,60,0.35), 0 4px 18px rgba(0,0,0,0.6); white-space: nowrap; }}
-#root .gi {{ position: absolute; left: 0; right: 0; top: 0; font-weight: 800; line-height: 1; letter-spacing: -0.06em;
+#root .sc {{ position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; line-height: 1.25; }}
+#root .scp {{ display: inline-block; font-family: "GreatVibes", cursive; font-size: 132px; color: {Y}; opacity: 0; padding: 0 8px 0 4px; margin: 0 10px 0 6px;
+             text-shadow: 0 0 22px rgba(248,248,60,0.3), 0 4px 16px rgba(0,0,0,0.6); letter-spacing: -0.01em; }}
+#root .scs {{ display: inline-block; opacity: 0; color: #fff; }}
+#root .gi {{ position: absolute; left: 0; right: 0; top: 0; font-family: "InterHeavy", sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.065em;
             white-space: nowrap; opacity: 0; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55)); }}
 #root .gt {{ background: linear-gradient(180deg, #ffffff 25%, #a3a3a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
             padding: 0 0.04em; }}
