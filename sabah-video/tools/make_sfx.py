@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for air-johor-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for sabah-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -51,28 +51,28 @@ put(drone * 0.035, 0, 1)
 def boom(t, g=0.9):
     n = int(1.2 * SR); tt = np.arange(n) / SR
     put(np.sin(2 * np.pi * (110 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.4), t, g); put(impact(.8), t, g * 0.8)
-# hook: water drop, coin, price slam
-put(whoosh(1.2), T["tiga"] - 0.4, 0.35); put(ping(1500), T["tiga"] + 0.6, 0.4); put(tone(1800, .08, .002, .07) * .4 + tone(2400, .08, .002, .07) * .3, T["tiga"] + 1.3, 1)
-put(pop(), T["lima"] - 0.6, 0.8); boom(T["lima"], 0.7)
-for i in range(10): put(tick(), T["y64"] - 0.3 + 0.6 * (1 - (1 - i / 10) ** 2), 1)
-# 1962: two drops and a scroll
-put(impact(.5), T["ikut"] + 0.2, 0.5); put(impact(.5), T["ikut"] + 0.7, 0.5); put(pop(), T["y62"] - 0.2, 0.8)
-# water flow + pipe
-n = int(3.0 * SR); tt = np.arange(n) / SR; put(lp(noise(3.0), 900) * env(n, .5, 1.0) * 0.5, T["n250"] - 0.6, 1)
-for i in range(12): put(tick(), T["n250"] + 0.9 * (1 - (1 - i / 12) ** 2), 1)
-put(whoosh(1.0), T["harganya"] - 0.4, 0.35); put(ping(1320), T["tiga2"], 0.4); put(whoosh(1.0), T["beli2"] - 0.4, 0.35); put(ping(990), T["lima2"], 0.5)
-# plot twist
-boom(T["plot"], 1.0); put(whoosh(1.4), T["sg4"], 0.35); put(pop(), T["sg4"] - 0.1, 0.8)
-put(whoosh(1.4), T["n300"] - 0.6, 0.4); for_ = [put(tick(), T["n300"] + 0.9 * (1 - (1 - i / 12) ** 2), 1) for i in range(12)]
-put(ping(1100), T["linggiu"], 0.5)
-# why no rise
-put(whoosh(1.2), T["kenapa"] - 0.3, 0.35); boom(T["kenapa"], 0.6); put(pop(), T["terlepas"] - 1.4, 0.8); put(pop(), T["masih"] - 1.1, 0.8); put(impact(.5), T["masih"] - 0.6, 0.6)
-put(pop(), T["menurut"] + 0.6, 0.7); put(pop(), T["n60"], 0.7); put(pop(), T["rm625"], 0.7); put(impact(.7), T["semua"], 0.8)
-# dependence
-put(whoosh(1.0), T["pelik"] - 0.6, 0.35); put(impact(.8), T["bergantung"], 0.8)
+# hook: flags, creeping arrow, question
+put(whoosh(1.4), 0.1, 0.35); put(ping(880), 0.6, 0.4); put(ping(660), 1.0, 0.4); put(whoosh(1.2), 1.3, 0.3); boom(T["sabah1"], 0.7); put(ping(1320), T["timbul"], 0.4)
+# 1878: document drop, stamp, bubbles
+put(whoosh(1.0), T["y1878"] - 0.5, 0.35); put(impact(.5), T["y1878"] + 0.05, 0.5); put(ping(990), T["n148"], 0.4); boom(T["pajak"], 0.8)
+put(pop(), T["sewa"] - 0.8, 0.8); put(pop(), T["serah"] - 0.6, 0.8); put(impact(.4), T["serah"] - 0.55, 0.5)
+# RM5,300 coin
+put(impact(.5), T["bayar"] + 0.05, 0.45); put(whoosh(1.0), T["rm5300"] - 0.4, 0.3); put(tone(1800, .08, .002, .07) * .4 + tone(2400, .08, .002, .07) * .3, T["rm5300"] + 1.0, 1); put(pop(), T["rm5300"] - 0.3, 0.8)
+# 1963
+put(whoosh(1.0), T["y1963"] - 0.2, 0.35); put(ping(1320), T["y1963"], 0.5); put(impact(.5), T["cobbold"] - 0.1, 0.45); put(impact(.7), T["rasmi"] - 0.5, 0.7)
+# Lahad Datu
+put(whoosh(1.2), T["y2013"], 0.35); boom(T["darah"], 1.0)
+n = int(3.4 * SR); put(lp(noise(3.4), 400) * env(n, .3, 1.0) * 0.6, T["kira"], 1)
+put(pop(), T["sepuluh"] - 0.4, 0.7); put(impact(.6), T["berhenti"], 0.6)
+# Europe
+put(whoosh(2.2), T["kemudian"], 0.45); put(ping(990), T["eropah"], 0.4); put(ping(1320), T["eropah"] + 0.3, 0.4)
+for i in range(14): put(tick(), T["n149"] - 0.3 + 0.9 * (1 - (1 - i / 14) ** 2), 1)
+put(ping(880), T["belanda"], 0.4); put(ping(880), T["paris"], 0.4); boom(T["batalkan"], 1.0)
+# now
+put(whoosh(2.2), T["tamat"], 0.4); put(impact(.6), T["belum"], 0.6); put(impact(.5), T["senator"] - 0.3, 0.5); put(pop(), T["marcos"] - 0.2, 0.8)
+put(impact(.5), T["jawab"] - 0.6, 0.5); put(pop(), T["jawab"] - 0.2, 0.8); put(impact(.5), T["muktamad"], 0.5)
 # ending
-put(ping(880), T["tamat"], 0.4); put(ping(1320), T["y2061"], 0.5); put(impact(.5), T["jadi4"], 0.5); put(impact(.5), T["jadi4"] + 0.5, 0.5)
-put(pop(), T["berat"] - 0.4, 0.9); put(pop(), T["untung"] - 0.4, 0.9); put(ping(990), T["komen"], 0.5)
+put(whoosh(1.0), T["jadi"], 0.3); put(pop(), T["asas"] - 0.4, 0.9); put(pop(), T["kubur"] - 0.4, 0.9); put(ping(990), T["komen"], 0.5)
 put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
