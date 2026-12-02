@@ -40,6 +40,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
 .kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
 .bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+.ph{position:absolute;left:80px;width:920px;border:3px solid #e9eef3;border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 20px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 22px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.br{position:absolute;left:220px;width:640px;border:3px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(160deg,#243142,#0c1118);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8fa0b2;font:700 22px Mono;letter-spacing:2px;text-align:center;padding:0 40px}
+.br em{font-style:normal;color:#ffcf4a;font-size:20px;letter-spacing:1px}.br i{position:absolute;right:14px;top:14px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px;font-style:normal}
 </style></head><body>
 <style>
 .clock{position:absolute;font:700 150px/1 Mono;letter-spacing:-4px}
@@ -58,6 +64,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
 .kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
 .bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+.ph{position:absolute;left:80px;width:920px;border:3px solid #e9eef3;border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 20px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 22px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.br{position:absolute;left:220px;width:640px;border:3px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(160deg,#243142,#0c1118);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8fa0b2;font:700 22px Mono;letter-spacing:2px;text-align:center;padding:0 40px}
+.br em{font-style:normal;color:#ffcf4a;font-size:20px;letter-spacing:1px}.br i{position:absolute;right:14px;top:14px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px;font-style:normal}
 </style></head><body>
 <div class="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
 <div id="ov"></div>
@@ -71,33 +83,43 @@ const cap = (done, cur, c) => H(`<div class="cap">${done} <span style="color:${C
 const paper = (x, y, s, stamp) => H(`<div class="ico" style="left:${x}px;top:${y}px;transform:rotate(-6deg) scale(${s})"><svg width="300" height="380" viewBox="0 0 300 380"><rect x="6" y="6" width="288" height="368" rx="14" fill="#e9eef3"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="40" y="${90+i*36}" width="${[220,200,180,220,160,210,140][i]}" height="12" rx="6" fill="#b9c2cc"/>`).join("")}<text x="40" y="60" font-family="Mono" font-weight="700" font-size="28" fill="#07090c">SPM 2026</text></svg>${stamp ? `<div class="stamp" style="left:40px;top:150px;font-size:50px;padding:6px 18px">${stamp}</div>` : ""}</div>`);
 const meter = (n) => H(`<div class="meter"><i style="width:${n * 20}%"></i></div><div class="mlab">${["CALON", "MASA", "DUIT", "NEGARA", "PERCAYA"].map((x, i) => `<span style="color:${i < n ? "#ff3b30" : "#6b7785"}">${x}</span>`).join("")}</div>`);
 const kos = (n, t, c) => { meter(n); H(`<div class="kos" style="color:${c}">KOS ${n} / 5</div><div class="kh" style="color:${c}">${t}</div>`); };
+const ph = (src, top, h, cr, lv, pos = "50% 50%", extra = "") => H(`<div class="ph" style="top:${top}px;height:${h}px;${extra}"><img src="../assets/photos/${src}" style="object-position:${pos}">${lv ? `<div class="lv">${lv}</div>` : ""}<div class="cr">${cr}</div></div>`);
+const br = (top, h, txt) => H(`<div class="br" style="top:${top}px;height:${h}px">B-ROLL · FLOW AI<em>${txt}</em><i>ILUSTRASI · AI</i></div>`);
 const FR = {
-  1() { H(`<div class="bg" style="background-image:url(perak-bg.jpg)"></div>`); glow("hot"); hud("SPM 2026 · BILIK KEBAL PERAK", "▲ CETAK SEMULA", "hot");
+  1() { H(`<div class="bg" style="background-image:url(../assets/photos/dewan-bernama.jpg);opacity:.35;filter:grayscale(.3)"></div><div class="bg" style="background:linear-gradient(180deg,rgba(7,9,12,.85),rgba(120,10,10,.35) 50%,rgba(7,9,12,.9))"></div>`); glow("hot"); hud("SPM 2026 · BILIK KEBAL PERAK", "▲ CETAK SEMULA", "hot");
     H(`<div style="position:absolute;left:80px;top:560px;font:700 26px Mono;letter-spacing:3px;color:${C.hot}">SALINAN KERTAS DICETAK SEMULA</div><div style="position:absolute;left:70px;top:610px;font:700 170px/1 Mono;color:${C.hot};text-shadow:0 0 50px rgba(255,59,48,.5)">1,759,734</div><div class="tag" style="position:absolute;left:80px;top:810px;color:${C.warm};font-size:24px">ANGGARAN KIRAAN · CALON × KERTAS</div>`);
+    ph("lp-utusan.jpg", 900, 260, "Foto: Utusan", "BILIK KEBAL · PERAK", "50% 30%");
     cap("Hampir 1.8 juta salinan kertas SPM kena dicetak", "semula.", "hot"); },
   2() { glow("hot"); hud("SIRI SPM BOCOR · PART 3", "● KESAN & KOS", "hot"); meter(0);
-    H(`<div class="title" style="top:420px;font-size:140px">HARGA<br>SATU<br><span style="color:${C.hot}">KEBOCORAN</span></div>`);
+    ph("senyap-thestar.jpg", 360, 520, "Foto: The Star", "", "60% 50%");
+    H(`<div class="title" style="top:900px;font-size:120px">HARGA SATU<br><span style="color:${C.hot}">KEBOCORAN</span></div>`);
     cap("Ni harga sebenar satu", "kebocoran.", "hot"); },
   3() { glow("hot"); hud("KOS 1 · CALON", "● 420,828", "hot"); kos(1, "CALON", C.hot);
-    H(`<div style="position:absolute;left:70px;top:540px;font:700 150px/1 Mono;color:${C.hot}">420,828</div><div style="position:absolute;left:84px;top:700px;font:800 40px Inter">CALON TERKESAN</div>`);
-    H(`<div class="box" style="left:80px;top:800px;width:920px;padding:28px 36px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">SEORANG IBU · HANTARAN AWAM (FMT)</div><div style="font:700 44px/1.25 Inter;margin-top:12px">"Anak dah menangis. Kami suami isteri pun menangis."</div></div>`);
+    br(530, 300, "calon SPM di meja peperiksaan, tunduk & menangis, dari belakang (tiada muka)");
+    H(`<div style="position:absolute;left:80px;top:540px;font:700 110px/1 Mono;color:${C.hot};text-shadow:0 0 40px #000;display:none">420,828</div>`);
+    H(`<div style="position:absolute;left:80px;top:850px;font:700 70px/1 Mono;color:${C.hot}">420,828 <span style="font:800 32px Inter;color:#e9eef3">CALON</span></div>`);
+    H(`<div class="box" style="left:80px;top:940px;width:920px;padding:18px 32px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">SEORANG IBU · HANTARAN AWAM (FMT)</div><div style="font:700 38px/1.25 Inter;margin-top:10px">"Anak dah menangis. Kami suami isteri pun menangis."</div></div>`);
     cap("anak dah menangis, kami suami isteri pun", "menangis.", "hot"); },
-  4() { glow("hot"); hud("REHOOK", "▲ YANG TAK NAMPAK", "hot"); meter(1);
+  4() { H(`<div class="bg" style="background-image:url(../assets/photos/dewan-bernama.jpg);opacity:.18;filter:grayscale(1)"></div>`); glow("hot"); hud("REHOOK", "▲ YANG TAK NAMPAK", "hot"); meter(1);
     H(`<div style="position:absolute;left:80px;top:600px;font:800 96px/1.05 Inter">Tu baru yang<br>nampak.<br><span style="color:${C.hot}">Yang tak nampak…<br>lagi mahal.</span></div>`);
     cap("Yang tak nampak… lagi", "mahal.", "hot"); },
   5() { glow("warm"); hud("KOS 2 · MASA", "● CUTI JADI ULANG KAJI", "warm"); kos(2, "MASA", C.warm);
-    H(`<div class="box" style="left:80px;top:560px;width:920px;padding:30px 36px;position:absolute;display:flex;gap:30px;align-items:center"><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:#6b7785">DISEMBER</div><div style="font:800 52px Inter;margin-top:10px;text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:6px">CUTI · REHAT</div></div><div style="font:800 70px Inter;color:#6b7785">→</div><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:${C.hot}">11–21 JAN</div><div style="font:800 52px Inter;color:${C.warm};margin-top:10px">ULANG KAJI</div></div></div>`);
+    br(540, 380, "calon ulang kaji malam hari di bilik, lampu meja, kalendar Januari di dinding (tiada muka)");
+    H(`<div class="box" style="left:80px;top:960px;width:920px;padding:30px 36px;position:absolute;display:flex;gap:30px;align-items:center"><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:#6b7785">DISEMBER</div><div style="font:800 52px Inter;margin-top:10px;text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:6px">CUTI · REHAT</div></div><div style="font:800 70px Inter;color:#6b7785">→</div><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:${C.hot}">11–21 JAN</div><div style="font:800 52px Inter;color:${C.warm};margin-top:10px">ULANG KAJI</div></div></div>`);
     cap("sekarang jadi musim ulang kaji, sampai", "Januari.", "warm"); },
   6() { glow("warm"); hud("KOS 3 · DUIT KELUARGA", "▲ SIAPA TANGGUNG?", "warm"); kos(3, "DUIT<br>KELUARGA", C.warm);
-    H(`<div class="box" style="left:80px;top:680px;width:920px;padding:24px 40px;position:absolute">${[["🎫", "Dah bayar perjalanan"], ["🚗", "Balik 300+ KM ke sekolah"], ["❓", "Siapa tanggung kos tambahan?"]].map(([i, x]) => `<div class="row" style="padding:16px 0;border-bottom:2px solid #1b222b;font-size:40px"><span style="font-size:46px;width:70px">${i}</span>${x}</div>`).join("")}</div>`);
+    br(640, 270, "tangan ibu bapa kira duit atas meja + tiket bas, jalan raya panjang (tiada muka)");
+    H(`<div class="box" style="left:80px;top:935px;width:920px;padding:24px 40px;position:absolute">${[["🎫", "Dah bayar perjalanan"], ["🚗", "Balik 300+ KM ke sekolah"], ["❓", "Siapa tanggung kos tambahan?"]].map(([i, x]) => `<div class="row" style="padding:8px 0;border-bottom:2px solid #1b222b;font-size:40px"><span style="font-size:46px;width:70px">${i}</span>${x}</div>`).join("")}</div>`);
     cap("siapa tanggung kos tambahan", "ni?", "warm"); },
   7() { glow("hot"); hud("KOS 4 · NEGARA", "▲ BELUM DIUMUMKAN", "hot"); kos(4, "NEGARA", C.hot);
-    H(`<div style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:40px;font:800 34px Inter;text-align:center">${[["🖨", "CETAK"], ["🚚", "ANGKUT"], ["🏫", "AWAS"]].map(([i, x]) => `<div><div style="font-size:90px">${i}</div><div style="margin-top:6px">${x} SEMULA</div></div>`).join("")}</div>`);
-    H(`<div style="position:absolute;left:80px;top:830px;font:700 150px/1 Mono;color:${C.hot}">RM ???</div><div class="stamp" style="left:120px;top:1010px;font-size:46px;white-space:nowrap">BELUM DIUMUMKAN</div>`);
+    br(540, 300, "mesin cetak keluarkan kertas bertimbun + kotak bermeterai dimuat ke lori (tiada tulisan)");
+    H(`<div style="position:absolute;left:0;right:0;top:860px;display:none">${[["🖨", "CETAK"], ["🚚", "ANGKUT"], ["🏫", "AWAS"]].map(([i, x]) => `<div><div style="font-size:90px">${i}</div><div style="margin-top:6px">${x} SEMULA</div></div>`).join("")}</div>`);
+    H(`<div style="position:absolute;left:80px;top:870px;font:700 130px/1 Mono;color:${C.hot}">RM ???</div><div class="stamp" style="left:120px;top:1010px;font-size:46px;white-space:nowrap">BELUM DIUMUMKAN</div>`);
     cap("KPM belum umum berapa ringgit", "kosnya.", "hot"); },
   8() { glow("hot"); hud("KOS 5 · KEPERCAYAAN", "▲ PALING MAHAL", "hot"); kos(5, "KEPERCAYAAN", C.hot);
-    H(`<div class="box" style="left:80px;top:560px;width:920px;padding:26px 36px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">TIMBALAN PERDANA MENTERI · 2 DIS</div><div style="font:700 40px/1.25 Inter;margin-top:12px">"…siasatlah dengan penuh ketelusan serta bawa dan <span style="background:rgba(255,59,48,.35)">heret mereka ke mahkamah</span>"</div></div>`);
-    H(`<div class="box" style="left:80px;top:860px;width:920px;padding:20px 36px;position:absolute">${["Audit penuh bilik kebal", "Kawalan diperketat bersama polis", "Tindakan tatatertib & undang-undang"].map((x) => `<div class="row" style="padding:10px 0;font-size:34px"><span class="mono" style="color:${C.ice}">✔</span>${x}</div>`).join("")}</div>`);
+    ph("zahid-rtm.jpg", 540, 330, "Foto: RTM", "TPM · AHMAD ZAHID HAMIDI", "50% 25%");
+    H(`<div class="box" style="left:80px;top:890px;width:920px;padding:26px 36px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">TIMBALAN PERDANA MENTERI · 2 DIS</div><div style="font:700 40px/1.25 Inter;margin-top:12px">"…siasatlah dengan penuh ketelusan serta bawa dan <span style="background:rgba(255,59,48,.35)">heret mereka ke mahkamah</span>"</div></div>`);
+    H(`<div class="box" style="left:80px;top:1080px;width:920px;padding:4px 36px;position:absolute;display:none">${["Audit penuh bilik kebal", "Kawalan diperketat bersama polis", "Tindakan tatatertib & undang-undang"].map((x) => `<div class="row" style="padding:10px 0;font-size:34px"><span class="mono" style="color:${C.ice}">✔</span>${x}</div>`).join("")}</div>`);
     cap("perketat kawalan bilik", "kebal.", "hot"); },
   9() { glow("ice"); hud("POLL", "● KOMEN ↓", "ice");
     H(`<div class="title" style="font-size:100px">SIAPA PATUT<br><span style="color:${C.ice}">TANGGUNG?</span></div>`);
