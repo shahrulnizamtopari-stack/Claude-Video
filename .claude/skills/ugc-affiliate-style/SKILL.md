@@ -1,6 +1,6 @@
 ---
 name: ugc-affiliate-style
-description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", a TikTok affiliate video, or a re-edit of one. Holds the look in numbers, the process, the reusable code in kitsui-fiber/, and the pitfalls already solved.
+description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", a TikTok affiliate video, or a re-edit of one. For the loud "PUNCH" look use the punch-style skill instead. Holds the look in numbers, the process, the reusable code in kitsui-fiber/, and the pitfalls already solved.
 ---
 
 # UGC affiliate style: the "clean" edit (v2)
@@ -54,6 +54,11 @@ shake, boing) is in git history (commit `93202bf`) for when the user asks for a 
   and make sure something readable is on screen within the first 0.3 s. The Kitsui v2 shows text only from 0.3 s,
   which the user flagged as weaker than v1's stamp; put the first caption on from frame 0 next time.
 - **Safe zone:** words inside y 168–1330 and clear of the right action rail (x > ~960). Decorative strokes may go lower.
+
+## 1b. Louder alternative: "PUNCH"
+
+For a loud, energetic cut ("style PUNCH", "style power tu", "macam video Careleaf tu") use the **`punch-style`** skill
+(`.claude/skills/punch-style/SKILL.md`, reference project `careleaf-gummies/`) instead of this one.
 
 ## 2. Process
 
