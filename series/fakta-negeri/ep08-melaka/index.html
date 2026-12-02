@@ -114,9 +114,9 @@
       <video id="v-city" class="clip bgv" src="assets/maps/city.mp4" muted playsinline data-start="32.5" data-duration="2.5" data-track-index="0"></video>
       <div id="p-city" class="clip plate" data-start="35.0" data-duration="4.2" data-track-index="0"><img src="assets/maps/city-last.jpg" alt="" /></div>
       <div id="p-old" class="clip plate pp" data-start="42.4" data-duration="3.3" data-track-index="0"><img class="bg" src="assets/photos/gate1905.jpg" alt="" /></div>
-      <div id="p-gate" class="clip plate pp" data-start="45.7" data-duration="3.2" data-track-index="0"><img class="bg" src="assets/photos/gate.jpg" alt="" /><div class="fr"><img src="assets/photos/gate.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · HARI INI</span></div></div>
-      <div id="p-draw" class="clip plate pp" data-start="11.6" data-duration="3.4" data-track-index="0"><img class="bg" src="assets/photos/draw1550.jpg" alt="" /><div class="fr"><img src="assets/photos/draw1550.jpg" alt="" /><span class="gs">LUKISAN ASAL · ±1550</span></div></div>
-      <div id="p-gate2" class="clip plate pp" data-start="52.5" data-duration="3.5" data-track-index="0"><img class="bg" src="assets/photos/gate2.jpg" alt="" /><div class="fr"><img src="assets/photos/gate2.jpg" alt="" /><span class="gs">GAMBAR SEBENAR</span></div></div>
+      <div id="p-gate" class="clip plate pp" data-start="45.7" data-duration="3.2" data-track-index="0"><img class="bg" src="assets/photos/gate2.jpg" alt="" /><div class="fr"><img src="assets/photos/gate2.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · HARI INI</span></div></div>
+      <div id="p-draw" class="clip plate" data-start="11.6" data-duration="3.4" data-track-index="0"><img id="drawImg" src="assets/maps/dive-last.jpg" alt="" /></div>
+      <div id="p-gate2" class="clip plate pp" data-start="52.5" data-duration="3.5" data-track-index="0"><img class="bg" src="assets/photos/gate1905.jpg" alt="" /><div class="fr"><img src="assets/photos/gate1905.jpg" alt="" /><span class="gs">GAMBAR SEBENAR · ±1905</span></div></div>
       <div id="p-outro" class="clip plate" data-start="56.0" data-duration="2.6" data-track-index="0"><div id="outroZ" style="position:absolute;inset:0;transform-origin:540px 960px"><img src="assets/maps/outro.jpg" alt="" /><svg id="svg-outro" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
       <video id="v-out" class="clip bgv" src="assets/maps/out.mp4" muted playsinline data-start="58.6" data-duration="1.4" data-track-index="0"></video>
       <!-- Flow B-roll (ILUSTRASI · AI) -->
@@ -139,14 +139,14 @@
         <div id="labels"></div>
         <div id="note"></div>
         <div id="credit"></div>
-        <div id="gatecard"><img src="assets/photos/gate.jpg" alt="" /><i>GAMBAR SEBENAR</i><span>YANG TINGGAL: SEBUAH PINTU</span></div>
+        <div id="gatecard"><img src="assets/photos/gate2.jpg" alt="" /><i>GAMBAR SEBENAR</i><span>YANG TINGGAL: SEBUAH PINTU</span></div>
         <div id="sakit">…dan ceritanya buat <u>sakit hati</u>.</div>
         <div id="quote" class="card"><div class="k">TOMÉ PIRES · PENULIS PORTUGIS</div><b>“Siapa kuasai Melaka, dia cekik leher <em>Venice</em>.”</b><span>Melaka: pelabuhan paling kaya di Timur</span></div>
         <div id="fleet"><div id="fk"><b id="fkn">0</b><span>KAPAL</span></div><div id="ft"><b id="ftn">0</b><span>TENTERA</span></div></div>
         <div id="stamp2"><small>OGOS 1511</small>JATUH</div>
         <div id="stone" class="card"><div class="k">A FAMOSA · DIBINA 1511–1512</div><b>Batu <em>masjid</em> &amp; <em>makam</em></b><span>→ dijadikan dinding kubu</span></div>
         <div id="yrs"><b id="yn">1511</b><span id="ys">PORTUGIS MEMERINTAH</span></div>
-        <div id="raff"><div class="ph"><img id="raffImg" src="assets/photos/raffles.jpg" alt="" /><i>LUKISAN · 1817</i></div><small>BUKAN ORANG KITA…</small><b>Stamford Raffles</b><span>pegawai British · merayu pintu ini diselamatkan</span></div>
+        <div id="raff"><div class="ph"><img id="raffImg" src="assets/photos/gate1905.jpg" alt="" /><i>GAMBAR SEBENAR · ±1905</i></div><small>BUKAN ORANG KITA…</small><b>Stamford Raffles</b><span>pegawai British · merayu pintu ini diselamatkan</span></div>
         <div id="chip"></div>
         <div id="q"><div class="a"><span>A</span>BANGGA 🏛️<br><small style="font-size:22px">sejarah kita</small></div><div class="b"><span>B</span>SEDIH 💔<br><small style="font-size:22px">tanda dijajah</small></div></div>
         <div id="cta"><div>Negeri mana kita <em>bongkar</em> lepas ni? ↓</div></div>
@@ -244,14 +244,14 @@
         [() => RE, "SULTAN BERUNDUR", "ke Pagoh, kemudian Bintan", 24.9, 25.9, -1, 60],
         [() => CP, "TAPAK A FAMOSA", "Bukit St. Paul", 34.0, 39.0, 1],
       ];
-      const CRED = {};
+      const CRED = { gate: "Foto: Gryffindor · Wikimedia Commons · CC BY-SA 3.0", gate2: "Foto: Gryffindor · Wikimedia Commons · CC BY-SA 3.0", g1905: "Foto: C.J. Kleingrothe ±1905 · KITLV · domain awam" };
       const ESRI = "Imej: Esri World Imagery";
-      const CREDITS = [[0, 8.2, ESRI], [15.0, 17.8, ESRI], [22.8, 26.0, ESRI], [32.5, 39.2, ESRI], [11.6, 15.0, "@draw"], [42.4, 45.7, "@raff"], [45.7, 48.9, "@gate"], [52.5, 56.0, "@gate2"], [56.0, 60, ESRI]];
+      const CREDITS = [[0, 8.2, ESRI], [15.0, 17.8, ESRI], [22.8, 26.0, ESRI], [32.5, 39.2, ESRI], [11.6, 15.0, ESRI], [42.4, 45.7, "@g1905"], [45.7, 48.9, "@gate"], [52.5, 56.0, "@g1905"], [56.0, 60, ESRI]];
       const CUTS = [8.2, 11.6, 15.0, 17.8, 20.3, 22.8, 28.5, 32.5, 39.2, 42.4, 45.7, 48.9, 52.5, 56.0];
       const $ = (s) => document.querySelector(s);
       const titleEl = $("#title"), noteEl = $("#note"), labelsEl = $("#labels"), cta = $("#cta"), creditEl = $("#credit"), chip = $("#chip"), era = $("#era");
       const lblEls = LABELS.map(() => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = '<span class="ln"></span><span class="pt"></span><span class="tx"></span>'; labelsEl.appendChild(d); return d; });
-      const CHIPS = [[15.2, 17.7, "📅 <em>1 JULAI 1511</em> · Afonso de Albuquerque"], [37.4, 39.1, "🇳🇱 BELANDA rampas · <em>1641</em>"]];
+      const CHIPS = [[15.2, 17.7, "📅 <em>1 JULAI 1511</em> · Afonso de Albuquerque"]];
       const shk = document.querySelectorAll(".shk");
       function overlay(t) {
         const c = CH.find(([a, b]) => t >= a && t < b);
