@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+:root{--bg:#07090c;--ink:#e9eef3;--dim:#6b7785;--ice:#5ad1ff;--warm:#ff9a3c;--hot:#ff3b30;--line:#2a3440}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter;color:var(--ink)}
+.tex{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/36px 36px}
+.tex::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75))}
+.glow{position:absolute;width:1200px;height:1200px;border-radius:50%;left:-60px;top:200px;filter:blur(60px);opacity:.22}
+.hud{position:absolute;left:80px;right:80px;top:196px;display:flex;justify-content:space-between;font:700 28px Mono;letter-spacing:2px;color:var(--dim)}
+.title{position:absolute;left:80px;right:60px;top:250px;font:800 116px/.94 Inter;letter-spacing:-4px}
+.cap{position:absolute;left:80px;top:1196px;max-width:920px;font:700 46px/1.25 Mono;background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:16px 22px}
+.cap .c{display:inline-block;width:.55em;height:1em;vertical-align:-.12em;margin-left:4px}
+.ph{position:absolute;left:80px;width:920px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;clip-path:inset(0 round 14px)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 22px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 24px Mono;background:var(--hot);padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.tag{display:inline-block;font:700 30px Mono;letter-spacing:3px;padding:10px 18px;border:3px solid currentColor;border-radius:6px}
+.stamp{position:absolute;font:800 84px Inter;letter-spacing:3px;color:var(--hot);border:8px solid var(--hot);padding:10px 30px;border-radius:12px;transform:rotate(-9deg);background:rgba(7,9,12,.6)}
+.big{font:700 260px/1 Mono;letter-spacing:-8px}
+.lbl{position:absolute;font:700 28px Mono;letter-spacing:2px;padding:8px 14px;border-radius:6px;color:#07090c}
+.box{position:absolute;border:2px solid var(--line);border-radius:14px;background:rgba(12,16,21,.9)}
+.row{display:flex;align-items:center;gap:26px;font:800 48px Inter}
+.mono{font-family:Mono;font-weight:700}
+.lab{font:700 26px Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:8px 12px 7px;border-radius:5px;white-space:nowrap}
+.sub{font:700 22px Mono;letter-spacing:1.5px;color:#fff;background:#ff3b30;padding:6px 10px 5px;border-radius:4px;white-space:nowrap}
+.pin{position:absolute;display:flex;align-items:center;transform:translate(-15px,-50%)}
+.dot{width:30px;height:30px;border-radius:50%;background:#fff;border:8px solid #ff3b30;box-shadow:0 0 0 3px #fff,0 0 30px #ff3b30;margin-right:12px;flex:none}
+.bub{position:absolute;background:#fff;color:#111;font:700 34px Inter;padding:18px 26px;border-radius:26px 26px 26px 6px}
+.slot{position:absolute;left:80px;width:920px;border:3px dashed #ff9a3c;border-radius:14px;background:repeating-linear-gradient(45deg,#11151a 0 18px,#0d1115 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 40px}
+.slot b{font:800 34px Inter;color:#ff9a3c}.slot i{font:700 22px Mono;font-style:normal;color:#9aa3ad;letter-spacing:1px}
+.sil{display:inline-block}
+.meter{position:absolute;left:80px;right:80px;top:250px;height:26px;border:2px solid #2a3440;border-radius:14px;overflow:hidden;background:#0d1115}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3c,#ff3b30)}
+.mlab{position:absolute;left:80px;right:80px;top:290px;display:flex;justify-content:space-between;font:700 20px Mono;color:#6b7785;letter-spacing:1px}
+.kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
+.kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
+.bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+</style></head><body>
+<style>
+.clock{position:absolute;font:700 150px/1 Mono;letter-spacing:-4px}
+.ck{font:700 28px Mono;letter-spacing:3px}
+.post{position:absolute;left:110px;width:860px;background:#101418;border:2px solid #2a3440;border-radius:20px;padding:30px}
+.blur{filter:blur(14px)}
+.av{width:70px;height:70px;border-radius:50%;background:#2a3440}
+.line{height:20px;background:#2a3440;border-radius:6px;margin-top:16px}
+.ico{position:absolute}
+.slot{position:absolute;left:80px;width:920px;border:3px dashed #ff9a3c;border-radius:14px;background:repeating-linear-gradient(45deg,#11151a 0 18px,#0d1115 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 40px}
+.slot b{font:800 34px Inter;color:#ff9a3c}.slot i{font:700 22px Mono;font-style:normal;color:#9aa3ad;letter-spacing:1px}
+.sil{display:inline-block}
+.meter{position:absolute;left:80px;right:80px;top:250px;height:26px;border:2px solid #2a3440;border-radius:14px;overflow:hidden;background:#0d1115}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3c,#ff3b30)}
+.mlab{position:absolute;left:80px;right:80px;top:290px;display:flex;justify-content:space-between;font:700 20px Mono;color:#6b7785;letter-spacing:1px}
+.kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
+.kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
+.bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+</style></head><body>
+<div class="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
+<div id="ov"></div>
+<script>
+const F = +(new URLSearchParams(location.search).get("f") || 1);
+const ov = document.getElementById("ov"), H = (s) => ov.insertAdjacentHTML("beforeend", s);
+const C = { ice: "#5ad1ff", warm: "#ff9a3c", hot: "#ff3b30" };
+const glow = (c) => (document.getElementById("glow").style.background = C[c]);
+const hud = (l, r, c) => H(`<div class="hud"><span>${l}</span><span style="color:${C[c]}">${r}</span></div>`);
+const cap = (done, cur, c) => H(`<div class="cap">${done} <span style="color:${C[c]}">${cur}</span><span class="c" style="background:${C[c]}"></span></div>`);
+const paper = (x, y, s, stamp) => H(`<div class="ico" style="left:${x}px;top:${y}px;transform:rotate(-6deg) scale(${s})"><svg width="300" height="380" viewBox="0 0 300 380"><rect x="6" y="6" width="288" height="368" rx="14" fill="#e9eef3"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="40" y="${90+i*36}" width="${[220,200,180,220,160,210,140][i]}" height="12" rx="6" fill="#b9c2cc"/>`).join("")}<text x="40" y="60" font-family="Mono" font-weight="700" font-size="28" fill="#07090c">SPM 2026</text></svg>${stamp ? `<div class="stamp" style="left:40px;top:150px;font-size:50px;padding:6px 18px">${stamp}</div>` : ""}</div>`);
+const meter = (n) => H(`<div class="meter"><i style="width:${n * 20}%"></i></div><div class="mlab">${["CALON", "MASA", "DUIT", "NEGARA", "PERCAYA"].map((x, i) => `<span style="color:${i < n ? "#ff3b30" : "#6b7785"}">${x}</span>`).join("")}</div>`);
+const kos = (n, t, c) => { meter(n); H(`<div class="kos" style="color:${c}">KOS ${n} / 5</div><div class="kh" style="color:${c}">${t}</div>`); };
+const FR = {
+  1() { H(`<div class="bg" style="background-image:url(perak-bg.jpg)"></div>`); glow("hot"); hud("SPM 2026 · BILIK KEBAL PERAK", "▲ CETAK SEMULA", "hot");
+    H(`<div style="position:absolute;left:80px;top:560px;font:700 26px Mono;letter-spacing:3px;color:${C.hot}">SALINAN KERTAS DICETAK SEMULA</div><div style="position:absolute;left:70px;top:610px;font:700 170px/1 Mono;color:${C.hot};text-shadow:0 0 50px rgba(255,59,48,.5)">1,759,734</div><div class="tag" style="position:absolute;left:80px;top:810px;color:${C.warm};font-size:24px">ANGGARAN KIRAAN · CALON × KERTAS</div>`);
+    cap("Hampir 1.8 juta salinan kertas SPM kena dicetak", "semula.", "hot"); },
+  2() { glow("hot"); hud("SIRI SPM BOCOR · PART 3", "● KESAN & KOS", "hot"); meter(0);
+    H(`<div class="title" style="top:420px;font-size:140px">HARGA<br>SATU<br><span style="color:${C.hot}">KEBOCORAN</span></div>`);
+    cap("Ni harga sebenar satu", "kebocoran.", "hot"); },
+  3() { glow("hot"); hud("KOS 1 · CALON", "● 420,828", "hot"); kos(1, "CALON", C.hot);
+    H(`<div style="position:absolute;left:70px;top:540px;font:700 150px/1 Mono;color:${C.hot}">420,828</div><div style="position:absolute;left:84px;top:700px;font:800 40px Inter">CALON TERKESAN</div>`);
+    H(`<div class="box" style="left:80px;top:800px;width:920px;padding:28px 36px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">SEORANG IBU · HANTARAN AWAM (FMT)</div><div style="font:700 44px/1.25 Inter;margin-top:12px">"Anak dah menangis. Kami suami isteri pun menangis."</div></div>`);
+    cap("anak dah menangis, kami suami isteri pun", "menangis.", "hot"); },
+  4() { glow("hot"); hud("REHOOK", "▲ YANG TAK NAMPAK", "hot"); meter(1);
+    H(`<div style="position:absolute;left:80px;top:600px;font:800 96px/1.05 Inter">Tu baru yang<br>nampak.<br><span style="color:${C.hot}">Yang tak nampak…<br>lagi mahal.</span></div>`);
+    cap("Yang tak nampak… lagi", "mahal.", "hot"); },
+  5() { glow("warm"); hud("KOS 2 · MASA", "● CUTI JADI ULANG KAJI", "warm"); kos(2, "MASA", C.warm);
+    H(`<div class="box" style="left:80px;top:560px;width:920px;padding:30px 36px;position:absolute;display:flex;gap:30px;align-items:center"><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:#6b7785">DISEMBER</div><div style="font:800 52px Inter;margin-top:10px;text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:6px">CUTI · REHAT</div></div><div style="font:800 70px Inter;color:#6b7785">→</div><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:${C.hot}">11–21 JAN</div><div style="font:800 52px Inter;color:${C.warm};margin-top:10px">ULANG KAJI</div></div></div>`);
+    cap("sekarang jadi musim ulang kaji, sampai", "Januari.", "warm"); },
+  6() { glow("warm"); hud("KOS 3 · DUIT KELUARGA", "▲ SIAPA TANGGUNG?", "warm"); kos(3, "DUIT<br>KELUARGA", C.warm);
+    H(`<div class="box" style="left:80px;top:680px;width:920px;padding:24px 40px;position:absolute">${[["🎫", "Dah bayar perjalanan"], ["🚗", "Balik 300+ KM ke sekolah"], ["❓", "Siapa tanggung kos tambahan?"]].map(([i, x]) => `<div class="row" style="padding:16px 0;border-bottom:2px solid #1b222b;font-size:40px"><span style="font-size:46px;width:70px">${i}</span>${x}</div>`).join("")}</div>`);
+    cap("siapa tanggung kos tambahan", "ni?", "warm"); },
+  7() { glow("hot"); hud("KOS 4 · NEGARA", "▲ BELUM DIUMUMKAN", "hot"); kos(4, "NEGARA", C.hot);
+    H(`<div style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:40px;font:800 34px Inter;text-align:center">${[["🖨", "CETAK"], ["🚚", "ANGKUT"], ["🏫", "AWAS"]].map(([i, x]) => `<div><div style="font-size:90px">${i}</div><div style="margin-top:6px">${x} SEMULA</div></div>`).join("")}</div>`);
+    H(`<div style="position:absolute;left:80px;top:830px;font:700 150px/1 Mono;color:${C.hot}">RM ???</div><div class="stamp" style="left:120px;top:1010px;font-size:46px;white-space:nowrap">BELUM DIUMUMKAN</div>`);
+    cap("KPM belum umum berapa ringgit", "kosnya.", "hot"); },
+  8() { glow("hot"); hud("KOS 5 · KEPERCAYAAN", "▲ PALING MAHAL", "hot"); kos(5, "KEPERCAYAAN", C.hot);
+    H(`<div class="box" style="left:80px;top:560px;width:920px;padding:26px 36px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">TIMBALAN PERDANA MENTERI · 2 DIS</div><div style="font:700 40px/1.25 Inter;margin-top:12px">"…siasatlah dengan penuh ketelusan serta bawa dan <span style="background:rgba(255,59,48,.35)">heret mereka ke mahkamah</span>"</div></div>`);
+    H(`<div class="box" style="left:80px;top:860px;width:920px;padding:20px 36px;position:absolute">${["Audit penuh bilik kebal", "Kawalan diperketat bersama polis", "Tindakan tatatertib & undang-undang"].map((x) => `<div class="row" style="padding:10px 0;font-size:34px"><span class="mono" style="color:${C.ice}">✔</span>${x}</div>`).join("")}</div>`);
+    cap("perketat kawalan bilik", "kebal.", "hot"); },
+  9() { glow("ice"); hud("POLL", "● KOMEN ↓", "ice");
+    H(`<div class="title" style="font-size:100px">SIAPA PATUT<br><span style="color:${C.ice}">TANGGUNG?</span></div>`);
+    H(`<div class="bub" style="left:80px;top:580px">Sistem keselamatan kena ubah</div><div class="bub" style="left:300px;top:700px;background:${C.ice}">KPM kena tanggung</div><div class="bub" style="left:120px;top:820px">Yang penting anak-anak kuat 💪</div>`);
+    cap("Komen kat", "bawah.", "ice"); },
+};
+FR[F]();
+document.fonts.ready.then(() => (document.body.dataset.ready = "1"));
+</script></body></html>
