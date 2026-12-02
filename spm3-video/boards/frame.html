@@ -86,7 +86,7 @@ const kos = (n, t, c) => { meter(n); H(`<div class="kos" style="color:${c}">KOS 
 const ph = (src, top, h, cr, lv, pos = "50% 50%", extra = "") => H(`<div class="ph" style="top:${top}px;height:${h}px;${extra}"><img src="../assets/photos/${src}" style="object-position:${pos}">${lv ? `<div class="lv">${lv}</div>` : ""}<div class="cr">${cr}</div></div>`);
 const br = (top, h, txt) => H(`<div class="br" style="top:${top}px;height:${h}px">B-ROLL · FLOW AI<em>${txt}</em><i>ILUSTRASI · AI</i></div>`);
 const FR = {
-  1() { H(`<div class="bg" style="background-image:url(../assets/photos/dewan-bernama.jpg);opacity:.35;filter:grayscale(.3)"></div><div class="bg" style="background:linear-gradient(180deg,rgba(7,9,12,.85),rgba(120,10,10,.35) 50%,rgba(7,9,12,.9))"></div>`); glow("hot"); hud("SPM 2026 · BILIK KEBAL PERAK", "▲ CETAK SEMULA", "hot");
+  1() { H(`<div class="bg" style="background-image:url(perak-bg.jpg)"></div>`); glow("hot"); hud("SPM 2026 · BILIK KEBAL PERAK", "▲ CETAK SEMULA", "hot");
     H(`<div style="position:absolute;left:80px;top:560px;font:700 26px Mono;letter-spacing:3px;color:${C.hot}">SALINAN KERTAS DICETAK SEMULA</div><div style="position:absolute;left:70px;top:610px;font:700 170px/1 Mono;color:${C.hot};text-shadow:0 0 50px rgba(255,59,48,.5)">1,759,734</div><div class="tag" style="position:absolute;left:80px;top:810px;color:${C.warm};font-size:24px">ANGGARAN KIRAAN · CALON × KERTAS</div>`);
     ph("lp-utusan.jpg", 900, 260, "Foto: Utusan", "BILIK KEBAL · PERAK", "50% 30%");
     cap("Hampir 1.8 juta salinan kertas SPM kena dicetak", "semula.", "hot"); },
@@ -95,7 +95,7 @@ const FR = {
     H(`<div class="title" style="top:900px;font-size:120px">HARGA SATU<br><span style="color:${C.hot}">KEBOCORAN</span></div>`);
     cap("Ni harga sebenar satu", "kebocoran.", "hot"); },
   3() { glow("hot"); hud("KOS 1 · CALON", "● 420,828", "hot"); kos(1, "CALON", C.hot);
-    br(530, 300, "calon SPM di meja peperiksaan, tunduk & menangis, dari belakang (tiada muka)");
+    ph("dewan-kosmo.jpg", 520, 310, "Foto: Kosmo", "DEWAN SPM", "50% 60%");
     H(`<div style="position:absolute;left:80px;top:540px;font:700 110px/1 Mono;color:${C.hot};text-shadow:0 0 40px #000;display:none">420,828</div>`);
     H(`<div style="position:absolute;left:80px;top:850px;font:700 70px/1 Mono;color:${C.hot}">420,828 <span style="font:800 32px Inter;color:#e9eef3">CALON</span></div>`);
     H(`<div class="box" style="left:80px;top:940px;width:920px;padding:18px 32px;position:absolute"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">SEORANG IBU · HANTARAN AWAM (FMT)</div><div style="font:700 38px/1.25 Inter;margin-top:10px">"Anak dah menangis. Kami suami isteri pun menangis."</div></div>`);
@@ -104,15 +104,15 @@ const FR = {
     H(`<div style="position:absolute;left:80px;top:600px;font:800 96px/1.05 Inter">Tu baru yang<br>nampak.<br><span style="color:${C.hot}">Yang tak nampak…<br>lagi mahal.</span></div>`);
     cap("Yang tak nampak… lagi", "mahal.", "hot"); },
   5() { glow("warm"); hud("KOS 2 · MASA", "● CUTI JADI ULANG KAJI", "warm"); kos(2, "MASA", C.warm);
-    br(540, 380, "calon ulang kaji malam hari di bilik, lampu meja, kalendar Januari di dinding (tiada muka)");
+    ph("dewan-bernama.jpg", 540, 390, "Foto fail: Bernama via FMT", "", "50% 50%", "filter:grayscale(.4)");
     H(`<div class="box" style="left:80px;top:960px;width:920px;padding:30px 36px;position:absolute;display:flex;gap:30px;align-items:center"><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:#6b7785">DISEMBER</div><div style="font:800 52px Inter;margin-top:10px;text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:6px">CUTI · REHAT</div></div><div style="font:800 70px Inter;color:#6b7785">→</div><div style="flex:1;text-align:center"><div class="mono" style="font-size:28px;color:${C.hot}">11–21 JAN</div><div style="font:800 52px Inter;color:${C.warm};margin-top:10px">ULANG KAJI</div></div></div>`);
     cap("sekarang jadi musim ulang kaji, sampai", "Januari.", "warm"); },
   6() { glow("warm"); hud("KOS 3 · DUIT KELUARGA", "▲ SIAPA TANGGUNG?", "warm"); kos(3, "DUIT<br>KELUARGA", C.warm);
-    br(640, 270, "tangan ibu bapa kira duit atas meja + tiket bas, jalan raya panjang (tiada muka)");
+    ph("bapa-anak-bernama.jpg", 640, 280, "Foto: Bernama", "", "50% 35%");
     H(`<div class="box" style="left:80px;top:935px;width:920px;padding:24px 40px;position:absolute">${[["🎫", "Dah bayar perjalanan"], ["🚗", "Balik 300+ KM ke sekolah"], ["❓", "Siapa tanggung kos tambahan?"]].map(([i, x]) => `<div class="row" style="padding:8px 0;border-bottom:2px solid #1b222b;font-size:40px"><span style="font-size:46px;width:70px">${i}</span>${x}</div>`).join("")}</div>`);
     cap("siapa tanggung kos tambahan", "ni?", "warm"); },
   7() { glow("hot"); hud("KOS 4 · NEGARA", "▲ BELUM DIUMUMKAN", "hot"); kos(4, "NEGARA", C.hot);
-    br(540, 300, "mesin cetak keluarkan kertas bertimbun + kotak bermeterai dimuat ke lori (tiada tulisan)");
+    ph("pengarah-lp-kosmo.jpg", 540, 320, "Foto: Kosmo", "PENGARAH PEPERIKSAAN · AB AZIZ MAMAT", "50% 30%");
     H(`<div style="position:absolute;left:0;right:0;top:860px;display:none">${[["🖨", "CETAK"], ["🚚", "ANGKUT"], ["🏫", "AWAS"]].map(([i, x]) => `<div><div style="font-size:90px">${i}</div><div style="margin-top:6px">${x} SEMULA</div></div>`).join("")}</div>`);
     H(`<div style="position:absolute;left:80px;top:870px;font:700 130px/1 Mono;color:${C.hot}">RM ???</div><div class="stamp" style="left:120px;top:1010px;font-size:46px;white-space:nowrap">BELUM DIUMUMKAN</div>`);
     cap("KPM belum umum berapa ringgit", "kosnya.", "hot"); },
