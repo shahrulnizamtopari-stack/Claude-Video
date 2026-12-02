@@ -1,6 +1,6 @@
 ---
 name: ugc-affiliate-style
-description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Has a DARK variant (user's current favourite, careleaf-beetroot/): bottom black gradient, darker grade, dark-glass checklist and CTA cards. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", "macam Careleaf tu", "style gelap", a TikTok affiliate video, a UGC script / Flow video prompts for one, or a re-edit of one. Holds the look in numbers, the process, the reusable code in kitsui-fiber/ and careleaf-beetroot/, and the pitfalls already solved.
+description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Has a DARK variant (user's current favourite, careleaf-beetroot/): bottom black gradient, darker grade, dark-glass checklist and CTA cards. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", "style gelap", "Careleaf gelap", a TikTok affiliate video, a UGC script / Flow video prompts for one, or a re-edit of one. For the loud "PUNCH" look use the punch-style skill instead. Holds the look in numbers, the process, the reusable code in kitsui-fiber/ and careleaf-beetroot/, and the pitfalls already solved.
 ---
 
 # UGC affiliate style: the "clean" edit (v2)
@@ -19,7 +19,8 @@ Other tools: `tools/transcribe.py` (faster-whisper word times), `tools/import_fo
 `NOTES.md` records the edit decisions; write one for every new project.
 
 Second reference: **`careleaf-beetroot/`** (Careleaf Beetroot Gummies, 35.5 s): the **dark variant** (§1b), the user's
-current favourite. Start from it when the user asks for "gelap", "macam Careleaf" or doesn't say which look.
+current favourite. Start from it when the user asks for "style gelap" / "Careleaf gelap" or doesn't say which look.
+"Macam Careleaf" alone is ambiguous: there is also a loud PUNCH Careleaf edit (`careleaf-gummies/`), so ask which one.
 
 Engine: **HyperFrames** (read `/hyperframes` first). The v1 "cheeky" look (thick-outline captions, KANTOI stamp,
 shake, boing) is in git history (commit `93202bf`) for when the user asks for a louder, meme-style cut.
@@ -86,6 +87,11 @@ Everything in §1 applies, with these changes:
   NO₃⁻ callouts, dose card, promo card with three boxes; still in git, commit `ce7c1a3`) and preferred the quieter cut.
   Default to captions + spotlight + checklist + CTA; offer extras only if asked.
 - **Music:** same e-piano bed in D minor (Dm-Bb-F-C), dropping out under the warning punchline.
+
+## 1c. Louder alternative: "PUNCH"
+
+For a loud, energetic cut ("style PUNCH", "style power tu", "Careleaf PUNCH") use the **`punch-style`** skill
+(`.claude/skills/punch-style/SKILL.md`, reference project `careleaf-gummies/`) instead of this one.
 
 ## 2. Process
 
