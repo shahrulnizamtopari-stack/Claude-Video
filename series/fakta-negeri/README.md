@@ -29,6 +29,7 @@ Look: v4 cinematic adapted for history (night navy `#070b14`, fire orange/red ac
 | 5 | Perlis | `ep05-perlis/` | Only state with a Raja, not a Sultan; smallest state; Jamalullail line; 2 Agong (no AI faces of royalty) |
 | 6 | Negeri Sembilan | `ep06-negerisembilan/` | Masjid Sri Sendayan, ±RM100 juta waqf of Tan Sri Abdul Rashid Hussain (not a non-Muslim donor); real CC BY-SA photos; calm sound bed |
 | 7 | Sabah | `ep07-sabah/` | 2015 Kinabalu earthquake: nude-tourist belief (KEPERCAYAAN) vs fault (SAINS); first episode with the map FX kit (shockwave + shake, 3D state lift, red zone, counters); newspaper headline card instead of copyrighted press photos |
+| 8 | Melaka | `ep08-melaka/` | Fall of Melaka 1511 and A Famosa (built with stones of demolished mosques/tombs; only Porta de Santiago left). Script with 2 re-hooks and a proud-or-sad comment question; voyage arrow on the globe, two shockwaves, red→orange era zone |
 
 New episode: copy the newest episode folder, keep `geo.js`, the map code, opener/outro, overlay and tools; replace the
 middle scenes, the state name in the opener, the `SEGMENTS` script and the labels/notes.
@@ -78,3 +79,6 @@ Time each effect to a spoken word (`words.json` cstart) and add a matching sound
 Notes from ep 7: Whisper can drop a phrase the voice skipped or swallowed; check gaps with `silencedetect` before trusting the alignment, and
 remove unspoken words from `SEGMENTS`. Put beats at `warp(real word start)` (not `cstart`, which is phrase-level) for hits that must land
 on a word (shockwave on "bergegar"/"gempa"). The shake is a CSS transform on every `.shk` element (plates + map SVG) so they move together.
+
+Note from ep 8 (script craft): the user wants a re-hook around 20–25 s and another around 40 s, and an emotional comment question
+with no wrong answer (e.g. "bangga atau sedih?"). A re-hook works well as a full black card with one big line and a beat of silence.
