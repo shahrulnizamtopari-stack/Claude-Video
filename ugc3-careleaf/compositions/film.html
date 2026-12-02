@@ -3,378 +3,333 @@
 @font-face { font-family: "InterTight"; font-weight: 800; src: url("assets/fonts/inter-tight-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "InterTight"; font-weight: 500; src: url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Yellowtail"; font-weight: 400; src: url("assets/fonts/yellowtail-latin-400-normal.woff2") format("woff2"); }
-#root { position: absolute; inset: 0; overflow: hidden; background: #030303; color: #fff; font-family: "InterTight", sans-serif; }
+#root { position: absolute; inset: 0; overflow: hidden; color: #fff; font-family: "InterTight", sans-serif; }
 #root .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-/* stage: curtain, spotlight cone, floor pool, product */
-#bg { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 14px, rgba(0,0,0,0) 14px 46px),
-       radial-gradient(ellipse 760px 1300px at 540px 420px, #1b1b1b 0%, #0a0a0a 50%, #030303 100%); }
-#cone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
-        background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.07) 55%, rgba(255,255,255,0.02) 80%);
-        clip-path: polygon(470px 0, 610px 0, 980px 1520px, 100px 1520px); filter: blur(28px); }
-#lamp { position: absolute; left: 430px; top: -40px; width: 220px; height: 90px; border-radius: 50%;
+/* soft darkening at the top so the type reads, plus a top spotlight cone on the talking head */
+#scrim { background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 22%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.45) 100%); }
+#root .lt .cone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: screen;
+        background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 85%);
+        clip-path: polygon(450px 0, 630px 0, 1000px 1700px, 80px 1700px); filter: blur(30px); }
+#root .lt .lamp { position: absolute; left: 420px; top: -50px; width: 240px; height: 100px; border-radius: 50%;
         background: radial-gradient(ellipse at center, #fff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 70%); }
-#pool { position: absolute; left: 90px; top: 1380px; width: 900px; height: 240px; border-radius: 50%;
-        background: radial-gradient(ellipse at center, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.16) 45%, rgba(255,255,255,0) 72%); }
-#stage { transform-origin: 540px 1200px; }
-#shadow { position: absolute; left: 290px; top: 1440px; width: 500px; height: 70px; border-radius: 50%;
-          background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 70%); }
-#box { position: absolute; left: 290px; top: 920px; width: 500px; height: 545px; object-fit: cover; border-radius: 10px;
-       box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
-#boxlit { position: absolute; left: 250px; top: 880px; width: 580px; height: 620px; border-radius: 40px;
-          background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.16), rgba(255,255,255,0) 65%); }
-#shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%); }
 /* glass badge card */
-#card { position: absolute; left: 250px; top: 230px; width: 580px; height: 1230px; border-radius: 72px; transform-origin: 50% 50%;
-        background: linear-gradient(170deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.05));
-        border: 2px solid rgba(255,255,255,0.16);
-        box-shadow: inset 0 2px 0 rgba(255,255,255,0.18), 0 40px 90px rgba(0,0,0,0.45); }
-#notch { position: absolute; left: 230px; top: 46px; width: 120px; height: 22px; border-radius: 11px; background: #fff;
+#root .card { position: absolute; left: 150px; top: 100px; width: 780px; height: 1500px; border-radius: 90px; transform-origin: 50% 50%;
+        background: linear-gradient(170deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.05));
+        border: 2px solid rgba(255,255,255,0.2);
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 40px 90px rgba(0,0,0,0.35); }
+#root .notch { position: absolute; left: 325px; top: 50px; width: 130px; height: 24px; border-radius: 12px; background: #fff;
          box-shadow: 0 0 22px rgba(255,255,255,0.9); }
-#icon { position: absolute; left: 440px; top: 70px; width: 200px; height: 170px; border-radius: 46px;
-        background: linear-gradient(170deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
-        border: 2px solid rgba(255,255,255,0.3); box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 20px 50px rgba(0,0,0,0.5); }
+#icon { position: absolute; left: 440px; top: 60px; width: 200px; height: 170px; border-radius: 46px;
+        background: linear-gradient(170deg, rgba(255,255,255,0.24), rgba(255,255,255,0.07));
+        border: 2px solid rgba(255,255,255,0.32); box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 20px 50px rgba(0,0,0,0.5); }
 #icon-tick { position: absolute; right: 22px; bottom: 20px; width: 50px; height: 50px; }
-/* loading bar */
-#bar { position: absolute; left: 0; top: 520px; width: 1080px; display: flex; justify-content: center; gap: 14px; }
+#bar { position: absolute; left: 0; top: 470px; width: 1080px; display: flex; justify-content: center; gap: 14px; }
 #bar .q { width: 74px; height: 74px; border-radius: 12px; background: rgba(248,248,60,0.18); }
-/* sparkles */
 #root .sp i { position: absolute; left: 50%; top: 50%; width: 100%; height: 26%; margin: -13% 0 0 -50%; border-radius: 99px; background: #F8F83C;
               box-shadow: 0 0 14px rgba(248,248,60,0.55); }
 #root .sp i + i { transform: rotate(90deg); }
-#sw1, #sw2 { position: absolute; top: 400px; left: 0; width: 300px; height: 8px; border-radius: 8px;
+#sw1, #sw2 { position: absolute; top: 330px; left: 0; width: 300px; height: 8px; border-radius: 8px;
              background: linear-gradient(90deg, rgba(255,255,255,0), #fff 70%, rgba(255,255,255,0)); }
-#sw2 { top: 980px; left: 600px; }
-#cur { position: absolute; left: 860px; top: 260px; width: 54px; height: 54px; }
+#sw2 { top: 900px; left: 600px; }
+#cur { position: absolute; left: 880px; top: 180px; width: 54px; height: 54px; }
 #cur-ring { position: absolute; left: -20px; top: -20px; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; opacity: 0; }
-/* captions */
+/* type */
 #root .grp { text-align: center; }
-#root .grp > .sm, #root .grp > .scw, #root .grp > .giw { margin-right: 0; }
-#root .grp > .sm { position: absolute; left: 60px; right: 130px; top: 300px; }
-#root .grp > .scw { position: absolute; left: 0; right: 70px; top: 352px; height: 150px; }
-#root .grp > .giw { position: absolute; left: 0; right: 70px; top: 470px; }
-#root .grp > .tr { position: absolute; left: 0; right: 110px; top: 730px; text-align: right; }
+#root .grp > .sm { position: absolute; left: 60px; right: 130px; }
+#root .grp > .scw { position: absolute; left: 0; right: 70px; height: 150px; }
+#root .grp > .giw { position: absolute; left: 0; right: 70px; }
+#root .grp > .tr { position: absolute; left: 0; right: 210px; text-align: right; }
 #root .sm, #root .tr { font-weight: 500; font-size: 64px; letter-spacing: -0.03em; line-height: 1.1;
-                        text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
+                        text-shadow: 0 2px 18px rgba(0,0,0,0.7); }
 #root .w { display: inline-block; opacity: 0; }
 #root .l { display: inline-block; }
 #root .sc { position: absolute; left: 0; right: 0; top: 0; font-family: "Yellowtail", cursive; font-size: 124px; line-height: 1.2;
-            color: #F8F83C; transform: rotate(-4deg); opacity: 0; text-shadow: 0 0 24px rgba(248,248,60,0.35); white-space: nowrap; }
+            color: #F8F83C; transform: rotate(-4deg); opacity: 0; text-shadow: 0 0 24px rgba(248,248,60,0.35), 0 4px 18px rgba(0,0,0,0.6); white-space: nowrap; }
 #root .gi { position: absolute; left: 0; right: 0; top: 0; font-weight: 800; line-height: 1; letter-spacing: -0.06em;
-            white-space: nowrap; opacity: 0; }
-#root .gt { background: linear-gradient(180deg, #ffffff 25%, #9b9b9b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+            white-space: nowrap; opacity: 0; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55)); }
+#root .gt { background: linear-gradient(180deg, #ffffff 25%, #a3a3a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
             padding: 0 0.04em; }
 #root .mk { color: #F8F83C; }
-#root .stk { position: absolute; left: 0; top: 390px; width: 520px; height: 60px; border-radius: 40px; opacity: 0;
+#root .stk { position: absolute; left: 0; width: 520px; height: 60px; border-radius: 40px; opacity: 0;
              background: linear-gradient(90deg, rgba(248,248,60,0), #F8F83C 70%, rgba(255,255,255,0.9)); filter: blur(10px); }
-#root .circ { position: absolute; left: 30px; top: 440px; overflow: visible; filter: drop-shadow(0 0 10px rgba(248,248,60,0.5)); }
-#bub { position: absolute; left: 200px; top: 190px; width: 300px; height: 120px; }
+#root .circ { position: absolute; left: 30px; overflow: visible; filter: drop-shadow(0 0 10px rgba(248,248,60,0.5)); }
+#bub { position: absolute; left: 680px; top: 70px; width: 300px; height: 120px; }
 #bub i { position: absolute; border: 4px solid rgba(255,255,255,0.85); border-radius: 50%; opacity: 0; }
-/* black re-hook card */
 #bk { background: radial-gradient(ellipse 900px 1300px at 50% 50%, #0d0d0d 0%, #020202 75%); }
 #bk-grid { position: absolute; inset: 0; opacity: 0;
            background-image: radial-gradient(circle, rgba(255,255,255,0.22) 2px, rgba(0,0,0,0) 2.5px); background-size: 64px 64px; }
 #bk-arcs { position: absolute; left: 160px; top: 590px; }
 #bk-txt { position: absolute; left: 0; right: 70px; top: 740px; text-align: center; }
-#bk-txt .sm { position: relative; margin-bottom: 4px; font-size: 54px; }
+#bk-txt .sm { position: relative; margin-bottom: 4px; font-size: 58px; }
 #bk-txt .giw { position: relative; height: 270px; }
 #bk-gi .gt { background: linear-gradient(90deg, #ffffff 15%, #F8F83C 85%); -webkit-background-clip: text; background-clip: text; }
 #bk-gi { filter: drop-shadow(0 0 30px rgba(248,248,60,0.45)); }
 </style>
 <div id="root" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
-  <div id="bg" class="clip" data-start="0" data-duration="18" data-track-index="1" data-layout-ignore>
-    <div id="cone"></div><div id="lamp"></div><div id="pool"></div>
-  </div>
-  <div id="stage" class="clip" data-start="0" data-duration="18" data-track-index="2" data-layout-ignore>
-    <div id="shadow"></div>
-    <img id="box" src="assets/img/box.png" alt="Careleaf Beetroot Gummies">
-    <div id="boxlit"></div>
-    <div id="shade"></div>
-  </div>
-  <div id="cardc" class="clip" data-start="0" data-duration="14.35" data-track-index="3" data-layout-ignore>
-    <div id="card"><div id="notch"></div></div>
-  </div>
-  <div id="iconc" class="clip" data-start="13.85" data-duration="4.15" data-track-index="4" data-layout-ignore>
+  <div id="scrim" class="clip" data-start="0" data-duration="18.4" data-track-index="1" data-layout-ignore></div>
+  <div id="lt0" class="clip lt" data-start="0" data-duration="2.25" data-track-index="3" data-layout-ignore><div class="cone"></div><div class="lamp"></div></div><div id="lt1" class="clip lt" data-start="6.12" data-duration="2.29" data-track-index="3" data-layout-ignore><div class="cone"></div><div class="lamp"></div></div><div id="lt2" class="clip lt" data-start="11.02" data-duration="4.78" data-track-index="3" data-layout-ignore><div class="cone"></div><div class="lamp"></div></div>
+  <div id="cardc0" class="clip" data-start="0" data-duration="2.25" data-track-index="4" data-layout-ignore><div id="card0" class="card"><div class="notch"></div></div></div><div id="cardc1" class="clip" data-start="11.02" data-duration="3.84" data-track-index="4" data-layout-ignore><div id="card1" class="card"><div class="notch"></div></div></div>
+  <div id="iconc" class="clip" data-start="14.36" data-duration="4.04" data-track-index="5" data-layout-ignore>
     <div id="icon"><div id="icon-tick"><svg viewBox="0 0 50 50" width="50" height="50"><circle cx="25" cy="25" r="23" fill="#fff"/><path d="M14 26 L22 33 L36 18" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   </div>
-  <div id="barc" class="clip" data-start="0.1" data-duration="1.2" data-track-index="5"><div id="bar"><div class="q"></div><div class="q"></div><div class="q"></div><div class="q"></div><div class="q"></div></div></div>
-  <div id="swc1" class="clip" data-start="0.1" data-duration="0.6" data-track-index="6" data-layout-ignore><div id="sw1"></div></div>
-  <div id="swc2" class="clip" data-start="11.38" data-duration="0.6" data-track-index="6" data-layout-ignore><div id="sw2"></div></div>
-  <div id="curc" class="clip" data-start="0.88" data-duration="1.4" data-track-index="7" data-layout-ignore><div id="cur"><div id="cur-ring"></div><svg viewBox="0 0 24 24" width="54" height="54"><path d="M4 2 L4 19 L8.5 14.8 L11.6 21.5 L14.4 20.2 L11.3 13.6 L17.5 13.6 Z" fill="#fff" stroke="#000" stroke-width="0.8"/></svg></div></div>
-  <div id="bubc" class="clip" data-start="16.1" data-duration="1.9" data-track-index="8" data-layout-ignore><div id="bub">
+  <div id="barc" class="clip" data-start="0.1" data-duration="0.95" data-track-index="6"><div id="bar"><div class="q"></div><div class="q"></div><div class="q"></div><div class="q"></div><div class="q"></div></div></div>
+  <div id="swc1" class="clip" data-start="0.1" data-duration="0.6" data-track-index="7" data-layout-ignore><div id="sw1"></div></div>
+  <div id="swc2" class="clip" data-start="11.02" data-duration="0.6" data-track-index="7" data-layout-ignore><div id="sw2"></div></div>
+  <div id="curc" class="clip" data-start="0.88" data-duration="1.3" data-track-index="8" data-layout-ignore><div id="cur"><div id="cur-ring"></div><svg viewBox="0 0 24 24" width="54" height="54"><path d="M4 2 L4 19 L8.5 14.8 L11.6 21.5 L14.4 20.2 L11.3 13.6 L17.5 13.6 Z" fill="#fff" stroke="#000" stroke-width="0.8"/></svg></div></div>
+  <div id="bubc" class="clip" data-start="16.9" data-duration="1.5" data-track-index="9" data-layout-ignore><div id="bub">
     <i style="left:0;top:60px;width:46px;height:46px"></i><i style="left:70px;top:30px;width:32px;height:32px"></i><i style="left:124px;top:12px;width:18px;height:18px"></i>
   </div></div>
-  <div id="sp1" class="clip sp" data-start="0.1" data-duration="8.04" data-track-index="12" style="left:160px;top:360px;width:64px;height:64px"><i></i><i></i></div><div id="sp1b" class="clip sp" data-start="11.4" data-duration="2.45" data-track-index="13" style="left:160px;top:360px;width:64px;height:64px"><i></i><i></i></div><div id="sp2" class="clip sp" data-start="0.2" data-duration="7.94" data-track-index="12" style="left:860px;top:540px;width:96px;height:96px"><i></i><i></i></div><div id="sp2b" class="clip sp" data-start="11.4" data-duration="2.45" data-track-index="13" style="left:860px;top:540px;width:96px;height:96px"><i></i><i></i></div><div id="sp3" class="clip sp" data-start="0.35" data-duration="7.79" data-track-index="12" style="left:210px;top:930px;width:34px;height:34px"><i></i><i></i></div><div id="sp3b" class="clip sp" data-start="11.4" data-duration="2.45" data-track-index="13" style="left:210px;top:930px;width:34px;height:34px"><i></i><i></i></div><div id="sp4" class="clip sp" data-start="0.5" data-duration="7.64" data-track-index="12" style="left:880px;top:1210px;width:44px;height:44px"><i></i><i></i></div><div id="sp4b" class="clip sp" data-start="11.4" data-duration="2.45" data-track-index="13" style="left:880px;top:1210px;width:44px;height:44px"><i></i><i></i></div>
-  <div id="g1" class="clip grp" data-start="0" data-duration="2.33" data-track-index="20"><div class="sm"><span id="g1sw0" class="w"><span class="l">A</span><span class="l">b</span><span class="l">a</span><span class="l">n</span><span class="l">g</span></span> <span id="g1sw1" class="w"><span class="l">k</span><span class="l">a</span><span class="l">k</span><span class="l">,</span></span> <span id="g1sw2" class="w"><span class="l">s</span><span class="l">e</span><span class="l">l</span><span class="l">a</span><span class="l">l</span><span class="l">u</span></span></div><div class="scw"><div id="g1-sc" class="sc">pening-pening</div></div><div class="giw"><div id="g1-gi" class="gi" style="font-size:238px"><span class="gt">kepala</span></div></div><div class="tr"><span id="g1tw0" class="w"><span class="l">t</span><span class="l">a</span><span class="l">k</span><span class="l">?</span></span></div></div><div id="g2" class="clip grp" data-start="2.2" data-duration="2.76" data-track-index="20"><div class="sm"><span id="g2sw0" class="w"><span class="l">B</span><span class="l">a</span><span class="l">n</span><span class="l">g</span><span class="l">u</span><span class="l">n</span></span> <span id="g2sw1" class="w"><span class="l">d</span><span class="l">a</span><span class="l">r</span><span class="l">i</span></span> <span id="g2sw2" class="w"><span class="l">d</span><span class="l">u</span><span class="l">d</span><span class="l">u</span><span class="l">k</span></span> <span id="g2sw3" class="w"><span class="l">j</span><span class="l">e</span><span class="l">,</span></span></div><div class="scw"><div id="g2-sc" class="sc">terus rasa nak</div></div><div class="giw"><div id="g2-gi" class="gi" style="font-size:238px"><span class="gt">pitam</span><span class="mk">.</span></div></div></div><div id="g3" class="clip grp" data-start="4.88" data-duration="3.37" data-track-index="20"><div class="sm"><span id="g3sw0" class="w"><span class="l">K</span><span class="l">e</span><span class="l">r</span><span class="l">j</span><span class="l">a</span></span> <span id="g3sw1" class="w"><span class="l">t</span><span class="l">a</span><span class="l">k</span></span> <span id="g3sw2" class="w"><span class="l">b</span><span class="l">e</span><span class="l">r</span><span class="l">a</span><span class="l">t</span></span> <span id="g3sw3" class="w"><span class="l">p</span><span class="l">u</span><span class="l">n</span><span class="l">,</span></span> <span id="g3sw4" class="w"><span class="l">t</span><span class="l">a</span><span class="l">p</span><span class="l">i</span></span></div><div class="scw"><div id="g3-sc" class="sc">cepat sangat</div><div id="g3-sc2" class="sc">cepat</div></div><div class="giw"><div id="g3-gi" class="gi" style="font-size:204px"><span class="gt">mengah</span><span class="mk">,</span></div><div id="g3-gi2" class="gi" style="font-size:238px"><span class="gt">penat</span><span class="mk">.</span></div></div><div id="g3-stk" class="stk"></div></div><div id="g5" class="clip grp" data-start="11.4" data-duration="2.5" data-track-index="20"><div class="sm"><span id="g5sw0" class="w"><span class="l">S</span><span class="l">e</span><span class="l">l</span><span class="l">a</span><span class="l">l</span><span class="l">u</span><span class="l">n</span><span class="l">y</span><span class="l">a</span></span> <span id="g5sw1" class="w"><span class="l">n</span><span class="l">i</span></span> <span id="g5sw2" class="w"><span class="l">s</span><span class="l">e</span><span class="l">b</span><span class="l">a</span><span class="l">b</span></span></div><div class="scw"><div id="g5-sc" class="sc">aliran darah tak</div></div><div class="giw"><div id="g5-gi" class="gi" style="font-size:204px"><span class="gt">lancar</span><span class="mk">.</span></div></div></div><div id="g6" class="clip grp" data-start="13.88" data-duration="4.12" data-track-index="20"><div class="sm"><span id="g6sw0" class="w"><span class="l">S</span><span class="l">e</span><span class="l">b</span><span class="l">a</span><span class="l">b</span></span> <span id="g6sw1" class="w"><span class="l">t</span><span class="l">u</span></span> <span id="g6sw2" class="w"><span class="l">r</span><span class="l">a</span><span class="l">m</span><span class="l">a</span><span class="l">i</span></span> <span id="g6sw3" class="w"><span class="l">d</span><span class="l">a</span><span class="l">h</span></span> <span id="g6sw4" class="w"><span class="l">a</span><span class="l">m</span><span class="l">a</span><span class="l">l</span><span class="l">k</span><span class="l">a</span><span class="l">n</span></span></div><div class="scw"><div id="g6-sc" class="sc">Careleaf</div></div><div class="giw"><div id="g6-gi" class="gi" style="font-size:178px"><span class="gt">Beetroot</span></div></div><div class="tr"><span id="g6tw0" class="w"><span class="l">G</span><span class="l">u</span><span class="l">m</span><span class="l">m</span><span class="l">i</span><span class="l">e</span><span class="l">s</span></span> <span id="g6tw1" class="w"><span class="l">n</span><span class="l">i</span><span class="l">.</span></span></div><svg id="g6-ci" class="circ" width="950" height="370" viewBox="0 0 1080 420">
+  <div id="sp1w0" class="clip sp" data-start="0.1" data-duration="2.15" data-track-index="12" style="left:120px;top:420px;width:64px;height:64px"><i></i><i></i></div><div id="sp2w0" class="clip sp" data-start="0.1" data-duration="2.15" data-track-index="12" style="left:880px;top:600px;width:96px;height:96px"><i></i><i></i></div><div id="sp3w0" class="clip sp" data-start="0.1" data-duration="2.15" data-track-index="12" style="left:160px;top:1000px;width:34px;height:34px"><i></i><i></i></div><div id="sp4w0" class="clip sp" data-start="0.1" data-duration="2.15" data-track-index="12" style="left:900px;top:1300px;width:44px;height:44px"><i></i><i></i></div><div id="sp1w1" class="clip sp" data-start="6.22" data-duration="2.19" data-track-index="13" style="left:120px;top:420px;width:64px;height:64px"><i></i><i></i></div><div id="sp2w1" class="clip sp" data-start="6.22" data-duration="2.19" data-track-index="13" style="left:880px;top:600px;width:96px;height:96px"><i></i><i></i></div><div id="sp3w1" class="clip sp" data-start="6.22" data-duration="2.19" data-track-index="13" style="left:160px;top:1000px;width:34px;height:34px"><i></i><i></i></div><div id="sp4w1" class="clip sp" data-start="6.22" data-duration="2.19" data-track-index="13" style="left:900px;top:1300px;width:44px;height:44px"><i></i><i></i></div><div id="sp1w2" class="clip sp" data-start="11.12" data-duration="4.68" data-track-index="14" style="left:120px;top:420px;width:64px;height:64px"><i></i><i></i></div><div id="sp2w2" class="clip sp" data-start="11.12" data-duration="4.68" data-track-index="14" style="left:880px;top:600px;width:96px;height:96px"><i></i><i></i></div><div id="sp3w2" class="clip sp" data-start="11.12" data-duration="4.68" data-track-index="14" style="left:160px;top:1000px;width:34px;height:34px"><i></i><i></i></div><div id="sp4w2" class="clip sp" data-start="11.12" data-duration="4.68" data-track-index="14" style="left:900px;top:1300px;width:44px;height:44px"><i></i><i></i></div>
+  <div id="g1" class="clip grp" data-start="0" data-duration="2.34" data-track-index="20"><div class="sm" style="top:300px"><span id="g1sw0" class="w"><span class="l">A</span><span class="l">b</span><span class="l">a</span><span class="l">n</span><span class="l">g</span><span class="l">,</span></span> <span id="g1sw1" class="w"><span class="l">a</span><span class="l">k</span><span class="l">a</span><span class="l">k</span><span class="l">,</span></span></div><div class="scw" style="top:352px"><div id="g1-sc" class="sc">umur baru</div></div><div class="giw" style="top:470px"><div id="g1-gi" class="gi" style="font-size:238px"><span class="gt">30-an</span><span class="mk">,</span></div></div></div><div id="g2" class="clip grp" data-start="2.25" data-duration="2.97" data-track-index="20"><div class="sm" style="top:860px"><span id="g2sw0" class="w"><span class="l">t</span><span class="l">a</span><span class="l">p</span><span class="l">i</span></span> <span id="g2sw1" class="w"><span class="l">m</span><span class="l">a</span><span class="l">i</span><span class="l">n</span></span> <span id="g2sw2" class="w"><span class="l">b</span><span class="l">o</span><span class="l">l</span><span class="l">a</span></span></div><div class="scw" style="top:912px"><div id="g2-sc" class="sc">dengan anak</div><div id="g2-sc2" class="sc">je, dah</div></div><div class="giw" style="top:1030px"><div id="g2-gi" class="gi" style="font-size:204px"><span class="gt">5 minit</span></div><div id="g2-gi2" class="gi" style="font-size:204px"><span class="gt">semput</span><span class="mk">.</span></div></div></div><div id="g3" class="clip grp" data-start="5.14" data-duration="1.06" data-track-index="20"><div class="sm" style="top:1080px"><span id="g3sw0" class="w"><span class="l">P</span><span class="l">e</span><span class="l">t</span><span class="l">a</span><span class="l">n</span><span class="l">g</span></span></div><div class="giw" style="top:1160px"><div id="g3-gi" class="gi" style="font-size:238px"><span class="gt">sikit</span><span class="mk">,</span></div></div></div><div id="g4" class="clip grp" data-start="6.12" data-duration="2.24" data-track-index="20"><div class="sm" style="top:300px"><span id="g4sw0" class="w"><span class="l">b</span><span class="l">a</span><span class="l">d</span><span class="l">a</span><span class="l">n</span></span> <span id="g4sw1" class="w"><span class="l">d</span><span class="l">a</span><span class="l">h</span></span> <span id="g4sw2" class="w"><span class="l">l</span><span class="l">e</span><span class="l">m</span><span class="l">b</span><span class="l">i</span><span class="l">k</span><span class="l">,</span></span></div><div class="scw" style="top:352px"><div id="g4-sc" class="sc">nak bangun pun</div></div><div class="giw" style="top:470px"><div id="g4-gi" class="gi" style="font-size:238px"><span class="gt">malas</span><span class="mk">.</span></div></div><div id="g4-stk" class="stk" style="top:390px"></div></div><div id="g5" class="clip grp" data-start="11.02" data-duration="1.18" data-track-index="20"><div class="sm" style="top:300px"><span id="g5sw0" class="w"><span class="l">R</span><span class="l">a</span><span class="l">m</span><span class="l">a</span><span class="l">i</span></span> <span id="g5sw1" class="w"><span class="l">t</span><span class="l">a</span><span class="l">k</span></span></div><div class="giw" style="top:380px"><div id="g5-gi" class="gi" style="font-size:238px"><span class="gt">sedar</span><span class="mk">,</span></div></div></div><div id="g6" class="clip grp" data-start="12.06" data-duration="2.4" data-track-index="20"><div class="sm" style="top:300px"><span id="g6sw0" class="w"><span class="l">n</span><span class="l">i</span></span> <span id="g6sw1" class="w"><span class="l">m</span><span class="l">u</span><span class="l">n</span><span class="l">g</span><span class="l">k</span><span class="l">i</span><span class="l">n</span></span> <span id="g6sw2" class="w"><span class="l">s</span><span class="l">e</span><span class="l">b</span><span class="l">a</span><span class="l">b</span></span></div><div class="scw" style="top:352px"><div id="g6-sc" class="sc">aliran darah</div></div><div class="giw" style="top:470px"><div id="g6-gi" class="gi" style="font-size:238px"><span class="gt">kurang</span></div><div id="g6-gi2" class="gi" style="font-size:204px"><span class="gt">lancar</span><span class="mk">.</span></div></div></div><div id="g7" class="clip grp" data-start="14.4" data-duration="4" data-track-index="20"><div class="sm" style="top:270px"><span id="g7sw0" class="w"><span class="l">S</span><span class="l">e</span><span class="l">b</span><span class="l">a</span><span class="l">b</span></span> <span id="g7sw1" class="w"><span class="l">t</span><span class="l">u</span></span> <span id="g7sw2" class="w"><span class="l">r</span><span class="l">a</span><span class="l">m</span><span class="l">a</span><span class="l">i</span></span> <span id="g7sw3" class="w"><span class="l">a</span><span class="l">m</span><span class="l">a</span><span class="l">l</span><span class="l">k</span><span class="l">a</span><span class="l">n</span></span></div><div class="scw" style="top:322px"><div id="g7-sc" class="sc">Careleaf</div></div><div class="giw" style="top:440px"><div id="g7-gi" class="gi" style="font-size:178px"><span class="gt">Beetroot</span></div></div><div class="tr" style="top:690px"><span id="g7tw0" class="w"><span class="l">G</span><span class="l">u</span><span class="l">m</span><span class="l">m</span><span class="l">i</span><span class="l">e</span><span class="l">s</span></span> <span id="g7tw1" class="w"><span class="l">n</span><span class="l">i</span><span class="l">.</span></span></div><svg id="g7-ci" class="circ" style="top:400px" width="950" height="370" viewBox="0 0 1080 420">
 <path d="M 300 70 C 520 10, 930 40, 990 190 C 1040 320, 760 400, 520 395 C 250 392, 70 330, 85 210 C 98 110, 260 60, 420 50 C 520 44, 600 46, 660 58" fill="none" stroke="#F8F83C" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
-  <div id="bk" class="clip" data-start="8.34" data-duration="3.02" data-track-index="30">
+  <div id="bk" class="clip" data-start="8.41" data-duration="2.61" data-track-index="30">
   <div id="bk-grid"></div>
   <svg id="bk-arcs" width="760" height="760" viewBox="0 0 760 760">
     <circle cx="380" cy="380" r="350" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="14 36"/>
   </svg>
-  <div id="bk-txt"><div class="sm"><span id="bk0w0" class="w"><span class="l">H</span><span class="l">a</span><span class="l">t</span><span class="l">i</span><span class="l">-</span><span class="l">h</span><span class="l">a</span><span class="l">t</span><span class="l">i</span></span> <span id="bk0w1" class="w"><span class="l">t</span><span class="l">a</span><span class="l">u</span><span class="l">,</span></span></div><div class="sm"><span id="bk1w0" class="w"><span class="l">j</span><span class="l">a</span><span class="l">n</span><span class="l">g</span><span class="l">a</span><span class="l">n</span></span> <span id="bk1w1" class="w"><span class="l">t</span><span class="l">u</span><span class="l">n</span><span class="l">g</span><span class="l">g</span><span class="l">u</span></span></div><div class="sm"><span id="bk2w0" class="w"><span class="l">s</span><span class="l">a</span><span class="l">m</span><span class="l">p</span><span class="l">a</span><span class="l">i</span></span> <span id="bk2w1" class="w"><span class="l">j</span><span class="l">a</span><span class="l">t</span><span class="l">u</span><span class="l">h</span></span> <span id="bk2w2" class="w"><span class="l">d</span><span class="l">a</span><span class="l">l</span><span class="l">a</span><span class="l">m</span></span></div><div class="giw"><div id="bk-gi" class="gi" style="font-size:204px"><span class="gt">toilet</span><span class="mk">.</span></div></div></div>
+  <div id="bk-txt"><div class="sm"><span id="bk0w0" class="w"><span class="l">T</span><span class="l">a</span><span class="l">n</span><span class="l">g</span><span class="l">a</span><span class="l">n</span></span> <span id="bk0w1" class="w"><span class="l">k</span><span class="l">a</span><span class="l">k</span><span class="l">i</span></span> <span id="bk0w2" class="w"><span class="l">p</span><span class="l">u</span><span class="l">l</span><span class="l">a</span></span></div><div class="sm"><span id="bk1w0" class="w"><span class="l">s</span><span class="l">e</span><span class="l">l</span><span class="l">a</span><span class="l">l</span><span class="l">u</span></span> <span id="bk1w1" class="w"><span class="l">s</span><span class="l">e</span><span class="l">j</span><span class="l">u</span><span class="l">k</span><span class="l">,</span></span></div><div class="giw"><div id="bk-gi" class="gi" style="font-size:238px"><span class="gt">kebas</span><span class="mk">.</span></div></div></div>
 </div>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#g1sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.02);
-  tl.fromTo("#g1sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.36);
-  tl.fromTo("#g1sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.36);
-  tl.fromTo("#g1sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.36);
-  tl.fromTo("#g1sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.36);
-  tl.fromTo("#g1sw1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.36);
-  tl.fromTo("#g1sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1sw2 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.94);
-  tl.fromTo("#g1-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 1.13);
+    tl.fromTo("#g1sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0);
+  tl.fromTo("#g1sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1sw1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1sw1 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 0.54);
+  tl.fromTo("#g1-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 0.93);
   tl.fromTo("#g1-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 1.54);
-  tl.to("#g1-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 1.8);
-  tl.fromTo("#g1tw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 1.9);
-  tl.fromTo("#g1tw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 1.9);
-  tl.fromTo("#g1tw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 1.9);
-  tl.fromTo("#g1tw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 1.9);
-  tl.fromTo("#g1tw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 1.9);
-  tl.to("#g1", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.16, ease: "power1.in"}, 2.13);
-  tl.fromTo("#g2sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.26);
-  tl.fromTo("#g2sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.56);
-  tl.fromTo("#g2sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.56);
-  tl.fromTo("#g2sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.56);
-  tl.fromTo("#g2sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.56);
-  tl.fromTo("#g2sw1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.56);
-  tl.fromTo("#g2sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.76);
-  tl.fromTo("#g2sw3", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 3.12);
-  tl.fromTo("#g2sw3 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 3.12);
-  tl.fromTo("#g2sw3 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 3.12);
-  tl.fromTo("#g2sw3 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 3.12);
-  tl.fromTo("#g2-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 3.67);
-  tl.fromTo("#g2-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 4.2);
-  tl.to("#g2-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 4.46);
-  tl.to("#g2", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.16, ease: "power1.in"}, 4.76);
-  tl.fromTo("#g3sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 4.9);
-  tl.fromTo("#g3sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 5.14);
-  tl.fromTo("#g3sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.14);
-  tl.fromTo("#g3sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.14);
-  tl.fromTo("#g3sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.14);
-  tl.fromTo("#g3sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.32);
-  tl.fromTo("#g3sw3", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 5.6);
-  tl.fromTo("#g3sw3 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.6);
-  tl.fromTo("#g3sw3 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.6);
-  tl.fromTo("#g3sw3 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.6);
-  tl.fromTo("#g3sw3 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.6);
-  tl.fromTo("#g3sw4", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 6.16);
-  tl.fromTo("#g3sw4 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.16);
-  tl.fromTo("#g3sw4 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.16);
-  tl.fromTo("#g3sw4 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.16);
-  tl.fromTo("#g3sw4 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.16);
-  tl.fromTo("#g3-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 6.37);
-  tl.to("#g3-sc", {opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power1.in"}, 7.6);
-  tl.fromTo("#g3-sc2", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 7.63);
-  tl.fromTo("#g3-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 6.94);
-  tl.to("#g3-gi", {scale: 1.035, duration: 0.6, ease: "none"}, 7.2);
-  tl.to("#g3-gi", {opacity: 0, scale: 0.92, filter: "blur(14px)", duration: 0.12, ease: "power1.in"}, 7.8);
-  tl.fromTo("#g3-gi2", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 7.84);
-  tl.to("#g3-gi2", {scale: 1.035, duration: 1.6, ease: "none"}, 8.1);
-  tl.fromTo("#g3-stk", {x: -500, opacity: 0}, {x: 1300, opacity: 0.95, duration: 0.24, ease: "power2.in"}, 8.03);
-  tl.to("#g3", {x: 760, filter: "blur(12px)", opacity: 0, duration: 0.26, ease: "power3.in"}, 8.05);
-  tl.fromTo("#g5sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(8)", {x: 7}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw0 .l:nth-child(9)", {x: 35}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.48);
-  tl.fromTo("#g5sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 11.8);
-  tl.fromTo("#g5sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.8);
-  tl.fromTo("#g5sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.8);
-  tl.fromTo("#g5sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 12);
-  tl.fromTo("#g5sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 12);
-  tl.fromTo("#g5sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 12);
-  tl.fromTo("#g5sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 12);
-  tl.fromTo("#g5sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 12);
-  tl.fromTo("#g5sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 12);
-  tl.fromTo("#g5-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 12.29);
-  tl.fromTo("#g5-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 13.06);
-  tl.to("#g5-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 13.32);
-  tl.to("#g5", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.16, ease: "power1.in"}, 13.7);
-  tl.fromTo("#g6sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 13.88);
-  tl.fromTo("#g6sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.14);
-  tl.fromTo("#g6sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.14);
-  tl.fromTo("#g6sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.14);
-  tl.fromTo("#g6sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.24);
-  tl.fromTo("#g6sw3", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.56);
-  tl.fromTo("#g6sw3 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.56);
-  tl.fromTo("#g6sw3 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.56);
-  tl.fromTo("#g6sw3 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.56);
-  tl.fromTo("#g6sw4", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6sw4 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.7);
-  tl.fromTo("#g6-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 15.25);
-  tl.fromTo("#g6-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 15.68);
-  tl.to("#g6-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 15.94);
-  tl.fromTo("#g6tw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw0 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.02);
-  tl.fromTo("#g6tw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 16.42);
-  tl.fromTo("#g6tw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.42);
-  tl.fromTo("#g6tw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.42);
-  tl.fromTo("#g6tw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.42);
-  tl.to("#g6-ci path", {strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut"}, 15.95);
-  tl.to("#g6-ci", {opacity: 0.4, duration: 0.6, ease: "power1.out"}, 16.65);
-  tl.fromTo("#bk0w0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(8)", {x: 7}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w0 .l:nth-child(9)", {x: 35}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.32);
-  tl.fromTo("#bk0w1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 8.92);
-  tl.fromTo("#bk0w1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.92);
-  tl.fromTo("#bk0w1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.92);
-  tl.fromTo("#bk0w1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.92);
-  tl.fromTo("#bk0w1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.92);
-  tl.fromTo("#bk1w0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
-  tl.fromTo("#bk1w1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk1w1 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.58);
-  tl.fromTo("#bk2w0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.9);
-  tl.fromTo("#bk2w1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w1 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.16);
-  tl.fromTo("#bk2w2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk2w2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk2w2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk2w2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk2w2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk2w2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 10.44);
-  tl.fromTo("#bk-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 10.66);
-  tl.to("#bk-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 10.92);
-  tl.fromTo("#bk-grid", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power3.out"}, 8.34);
-  tl.fromTo("#bk-arcs", {rotation: 0, opacity: 0, scale: 0.8}, {rotation: 210, opacity: 1, scale: 1, duration: 3.02, ease: "power1.inOut"}, 8.34);
-  tl.fromTo("#bk-txt", {scale: 1}, {scale: 1.06, duration: 3.02, ease: "none"}, 8.34);
-  tl.to("#bk", {opacity: 0, duration: 0.12, ease: "power1.in"}, 11.24);
-  tl.fromTo("#stage", {filter: "blur(22px)", scale: 1.06}, {filter: "blur(0px)", scale: 1, duration: 0.4, ease: "power2.out"}, 0);
-  tl.to("#stage", {scale: 1.03, duration: 7.6, ease: "none"}, 0.4);
-  tl.to("#stage", {filter: "blur(20px)", duration: 0.24, ease: "power2.in"}, 8.1);
-  tl.fromTo("#stage", {filter: "blur(20px)", scale: 1.08, immediateRender: false}, {filter: "blur(0px)", scale: 1.03, duration: 0.4, ease: "power2.out"}, 11.3);
-  tl.to("#stage", {scale: 1.1, duration: 0.5, ease: "power3.out"}, 13.85);
-  tl.to("#stage", {scale: 1.14, duration: 3.65, ease: "none"}, 14.35);
-  tl.fromTo("#boxlit", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "power2.out"}, 13.85);
-  tl.fromTo("#card", {opacity: 0, y: -80, filter: "blur(12px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out"}, 0.05);
-  tl.to("#card", {opacity: 0, duration: 0.2, ease: "power1.in"}, 8.12);
-  tl.to("#card", {opacity: 1, duration: 0.3, ease: "power2.out"}, 11.36);
-  tl.to("#card", {scale: 0.29, y: -690, opacity: 0, duration: 0.42, ease: "power3.inOut"}, 13.8);
-  tl.fromTo("#icon", {opacity: 0, scale: 0.6, y: 40}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)"}, 14.03);
-  tl.fromTo("#icon-tick", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.5)"}, 14.1);
+  tl.to("#g1-gi", {scale: 1.035, duration: 0.29, ease: "none"}, 1.8);
+  tl.to("#g1", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.14, ease: "power1.in"}, 2.14);
+  tl.fromTo("#g2sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.22);
+  tl.fromTo("#g2sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.22);
+  tl.fromTo("#g2sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.22);
+  tl.fromTo("#g2sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.22);
+  tl.fromTo("#g2sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.22);
+  tl.fromTo("#g2sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.52);
+  tl.fromTo("#g2sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.52);
+  tl.fromTo("#g2sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.52);
+  tl.fromTo("#g2sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.52);
+  tl.fromTo("#g2sw1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.52);
+  tl.fromTo("#g2sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 2.74);
+  tl.fromTo("#g2sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.74);
+  tl.fromTo("#g2sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.74);
+  tl.fromTo("#g2sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.74);
+  tl.fromTo("#g2sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 2.74);
+  tl.fromTo("#g2-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 3.01);
+  tl.to("#g2-sc", {opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power1.in"}, 4.02);
+  tl.fromTo("#g2-sc2", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 4.05);
+  tl.fromTo("#g2-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 3.46);
+  tl.to("#g2-gi", {scale: 1.035, duration: 0.4, ease: "none"}, 3.72);
+  tl.to("#g2-gi", {opacity: 0, scale: 0.92, filter: "blur(14px)", duration: 0.12, ease: "power1.in"}, 4.26);
+  tl.fromTo("#g2-gi2", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 4.3);
+  tl.to("#g2-gi2", {scale: 1.035, duration: 0.4, ease: "none"}, 4.56);
+  tl.to("#g2", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.14, ease: "power1.in"}, 5.02);
+  tl.fromTo("#g3sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3sw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 5.2);
+  tl.fromTo("#g3-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 5.62);
+  tl.to("#g3-gi", {scale: 1.035, duration: 0.07, ease: "none"}, 5.88);
+  tl.to("#g3", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.14, ease: "power1.in"}, 6);
+  tl.fromTo("#g4sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.12);
+  tl.fromTo("#g4sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 6.48);
+  tl.fromTo("#g4sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.48);
+  tl.fromTo("#g4sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.48);
+  tl.fromTo("#g4sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.48);
+  tl.fromTo("#g4sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4sw2 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 6.6);
+  tl.fromTo("#g4-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 7.13);
+  tl.fromTo("#g4-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 7.84);
+  tl.to("#g4-gi", {scale: 1.035, duration: 0.01, ease: "none"}, 8.1);
+  tl.fromTo("#g4-stk", {x: -500, opacity: 0}, {x: 1300, opacity: 0.95, duration: 0.24, ease: "power2.in"}, 8.14);
+  tl.to("#g4", {x: 760, filter: "blur(12px)", opacity: 0, duration: 0.24, ease: "power3.in"}, 8.16);
+  tl.fromTo("#g5sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.04);
+  tl.fromTo("#g5sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 11.4);
+  tl.fromTo("#g5sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.4);
+  tl.fromTo("#g5sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.4);
+  tl.fromTo("#g5sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 11.4);
+  tl.fromTo("#g5-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 11.54);
+  tl.to("#g5-gi", {scale: 1.035, duration: 0.15, ease: "none"}, 11.8);
+  tl.to("#g5", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.14, ease: "power1.in"}, 12);
+  tl.fromTo("#g6sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 12.06);
+  tl.fromTo("#g6sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.06);
+  tl.fromTo("#g6sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.06);
+  tl.fromTo("#g6sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw1 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.32);
+  tl.fromTo("#g6sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 12.66);
+  tl.fromTo("#g6-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 12.99);
+  tl.fromTo("#g6-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 13.6);
+  tl.to("#g6-gi", {scale: 1.035, duration: 0.4, ease: "none"}, 13.86);
+  tl.to("#g6-gi", {opacity: 0, scale: 0.92, filter: "blur(14px)", duration: 0.12, ease: "power1.in"}, 13.84);
+  tl.fromTo("#g6-gi2", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 13.88);
+  tl.to("#g6-gi2", {scale: 1.035, duration: 0.4, ease: "none"}, 14.14);
+  tl.to("#g6", {opacity: 0, filter: "blur(14px)", scale: 1.04, duration: 0.14, ease: "power1.in"}, 14.26);
+  tl.fromTo("#g7sw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.4);
+  tl.fromTo("#g7sw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.74);
+  tl.fromTo("#g7sw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.74);
+  tl.fromTo("#g7sw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.74);
+  tl.fromTo("#g7sw2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw2 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 14.86);
+  tl.fromTo("#g7sw3", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7sw3 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 15.14);
+  tl.fromTo("#g7-sc", {clipPath: "inset(0% 100% 0% 0%)", opacity: 1}, {clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.38, ease: "power2.out"}, 15.77);
+  tl.fromTo("#g7-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 16.34);
+  tl.to("#g7-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 16.6);
+  tl.fromTo("#g7tw0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw0 .l:nth-child(7)", {x: -21}, {x: 0, duration: 0.3, ease: "power3.out"}, 16.74);
+  tl.fromTo("#g7tw1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 17.14);
+  tl.fromTo("#g7tw1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 17.14);
+  tl.fromTo("#g7tw1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 17.14);
+  tl.fromTo("#g7tw1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 17.14);
+  tl.to("#g7-ci path", {strokeDashoffset: 0, duration: 0.42, ease: "power2.inOut"}, 16.6);
+  tl.to("#g7-ci", {opacity: 0.45, duration: 0.6, ease: "power1.out"}, 17.3);
+  tl.fromTo("#bk0w0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 8.58);
+  tl.fromTo("#bk0w1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9);
+  tl.fromTo("#bk0w1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9);
+  tl.fromTo("#bk0w1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9);
+  tl.fromTo("#bk0w1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9);
+  tl.fromTo("#bk0w1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9);
+  tl.fromTo("#bk0w2", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.34);
+  tl.fromTo("#bk0w2 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
+  tl.fromTo("#bk0w2 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
+  tl.fromTo("#bk0w2 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
+  tl.fromTo("#bk0w2 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.34);
+  tl.fromTo("#bk1w0", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w0 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.52);
+  tl.fromTo("#bk1w1", {opacity: 0, filter: "blur(10px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(1)", {x: -35}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(2)", {x: -7}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(3)", {x: 21}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(4)", {x: -28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(5)", {x: 0}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk1w1 .l:nth-child(6)", {x: 28}, {x: 0, duration: 0.3, ease: "power3.out"}, 9.84);
+  tl.fromTo("#bk-gi", {opacity: 0, scale: 1.28, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out"}, 10.54);
+  tl.to("#bk-gi", {scale: 1.035, duration: 1.6, ease: "none"}, 10.8);
+  tl.fromTo("#bk-grid", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power3.out"}, 8.41);
+  tl.fromTo("#bk-arcs", {rotation: 0, opacity: 0, scale: 0.8}, {rotation: 210, opacity: 1, scale: 1, duration: 2.61, ease: "power1.inOut"}, 8.41);
+  tl.fromTo("#bk-txt", {scale: 1}, {scale: 1.06, duration: 2.61, ease: "none"}, 8.41);
+  tl.to("#bk", {opacity: 0, duration: 0.12, ease: "power1.in"}, 10.9);
+  tl.fromTo("#card0", {opacity: 0, y: -80, filter: "blur(12px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out"}, 0.05);
+  tl.fromTo("#card1", {opacity: 0, y: -80, filter: "blur(12px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out"}, 11.07);
+  tl.to("#card0", {opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power1.in"}, 2.1);
+  tl.to("#card1", {scale: 0.27, y: -760, opacity: 0, duration: 0.42, ease: "power3.inOut"}, 14.31);
+  tl.fromTo("#icon", {opacity: 0, scale: 0.6, y: 40}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)"}, 14.54);
+  tl.fromTo("#icon-tick", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.5)"}, 14.62);
   tl.fromTo("#bar .q:nth-child(1)", {backgroundColor: "rgba(248,248,60,0.18)", opacity: 1}, {backgroundColor: "#F8F83C", opacity: 1, duration: 0.06, ease: "none"}, 0.2);
   tl.fromTo("#bar .q:nth-child(2)", {backgroundColor: "rgba(248,248,60,0.18)", opacity: 1}, {backgroundColor: "#F8F83C", opacity: 1, duration: 0.06, ease: "none"}, 0.28);
   tl.fromTo("#bar .q:nth-child(3)", {backgroundColor: "rgba(248,248,60,0.18)", opacity: 1}, {backgroundColor: "#F8F83C", opacity: 1, duration: 0.06, ease: "none"}, 0.36);
   tl.fromTo("#bar .q:nth-child(4)", {backgroundColor: "rgba(248,248,60,0.18)", opacity: 1}, {backgroundColor: "#F8F83C", opacity: 1, duration: 0.06, ease: "none"}, 0.44);
   tl.fromTo("#bar .q:nth-child(5)", {backgroundColor: "rgba(248,248,60,0.18)", opacity: 1}, {backgroundColor: "#F8F83C", opacity: 1, duration: 0.06, ease: "none"}, 0.52);
-  tl.to("#bar", {opacity: 0, y: 40, filter: "blur(8px)", duration: 0.16, ease: "power1.in"}, 1);
-  tl.fromTo("#sp1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.1);
-  tl.to("#sp1", {rotation: -361.8, duration: 8.04, ease: "none"}, 0.1);
-  tl.fromTo("#sp1b", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.4);
-  tl.to("#sp1b", {rotation: -110.25, duration: 2.45, ease: "none"}, 11.4);
-  tl.fromTo("#sp2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.2);
-  tl.to("#sp2", {rotation: -357.3, duration: 7.94, ease: "none"}, 0.2);
-  tl.fromTo("#sp2b", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.4);
-  tl.to("#sp2b", {rotation: -110.25, duration: 2.45, ease: "none"}, 11.4);
-  tl.fromTo("#sp3", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.35);
-  tl.to("#sp3", {rotation: -350.55, duration: 7.79, ease: "none"}, 0.35);
-  tl.fromTo("#sp3b", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.4);
-  tl.to("#sp3b", {rotation: -110.25, duration: 2.45, ease: "none"}, 11.4);
-  tl.fromTo("#sp4", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.5);
-  tl.to("#sp4", {rotation: -343.8, duration: 7.64, ease: "none"}, 0.5);
-  tl.fromTo("#sp4b", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.4);
-  tl.to("#sp4b", {rotation: -110.25, duration: 2.45, ease: "none"}, 11.4);
+  tl.to("#bar", {opacity: 0, y: 40, filter: "blur(8px)", duration: 0.14, ease: "power1.in"}, 0.86);
+  tl.fromTo("#sp1w0", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.1);
+  tl.to("#sp1w0", {rotation: -101.25, duration: 2.15, ease: "none"}, 0.1);
+  tl.fromTo("#sp2w0", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.1);
+  tl.to("#sp2w0", {rotation: -101.25, duration: 2.15, ease: "none"}, 0.1);
+  tl.fromTo("#sp3w0", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.1);
+  tl.to("#sp3w0", {rotation: -101.25, duration: 2.15, ease: "none"}, 0.1);
+  tl.fromTo("#sp4w0", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.1);
+  tl.to("#sp4w0", {rotation: -101.25, duration: 2.15, ease: "none"}, 0.1);
+  tl.fromTo("#sp1w1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 6.22);
+  tl.to("#sp1w1", {rotation: -103.05, duration: 2.19, ease: "none"}, 6.22);
+  tl.fromTo("#sp2w1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 6.22);
+  tl.to("#sp2w1", {rotation: -103.05, duration: 2.19, ease: "none"}, 6.22);
+  tl.fromTo("#sp3w1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 6.22);
+  tl.to("#sp3w1", {rotation: -103.05, duration: 2.19, ease: "none"}, 6.22);
+  tl.fromTo("#sp4w1", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 6.22);
+  tl.to("#sp4w1", {rotation: -103.05, duration: 2.19, ease: "none"}, 6.22);
+  tl.fromTo("#sp1w2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.12);
+  tl.to("#sp1w2", {rotation: -215.1, duration: 4.68, ease: "none"}, 11.12);
+  tl.fromTo("#sp2w2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.12);
+  tl.to("#sp2w2", {rotation: -215.1, duration: 4.68, ease: "none"}, 11.12);
+  tl.fromTo("#sp3w2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.12);
+  tl.to("#sp3w2", {rotation: -215.1, duration: 4.68, ease: "none"}, 11.12);
+  tl.fromTo("#sp4w2", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 11.12);
+  tl.to("#sp4w2", {rotation: -215.1, duration: 4.68, ease: "none"}, 11.12);
   tl.fromTo("#sw1", {x: -200, opacity: 1, rotation: -12}, {x: 900, opacity: 0, rotation: -12, duration: 0.5, ease: "power2.out"}, 0.12);
-  tl.fromTo("#sw2", {x: 200, opacity: 1, rotation: -12}, {x: -900, opacity: 0, rotation: -12, duration: 0.5, ease: "power2.out"}, 11.4);
-  tl.fromTo("#cur", {x: 0, y: 0, opacity: 0}, {x: -170, y: 330, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 0.9);
+  tl.fromTo("#sw2", {x: 200, opacity: 1, rotation: -12}, {x: -900, opacity: 0, rotation: -12, duration: 0.5, ease: "power2.out"}, 11.04);
+  tl.fromTo("#cur", {x: 0, y: 0, opacity: 0}, {x: -260, y: 260, opacity: 1, duration: 0.6, ease: "power2.inOut"}, 0.9);
   tl.to("#cur", {scale: 0.85, duration: 0.06, ease: "power1.out"}, 1.56);
   tl.to("#cur", {scale: 1, duration: 0.1, ease: "power1.out"}, 1.62);
   tl.fromTo("#cur-ring", {scale: 0.3, opacity: 1}, {scale: 2.2, opacity: 0, duration: 0.35, ease: "power2.out"}, 1.58);
-  tl.to("#cur", {x: 120, y: 120, opacity: 0, duration: 0.3, ease: "power2.in"}, 1.9);
-  tl.fromTo("#bub i:nth-child(1)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 16.12);
-  tl.to("#bub i:nth-child(1)", {y: -14, duration: 0.5, ease: "sine.inOut"}, 16.5);
-  tl.fromTo("#bub i:nth-child(2)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 16.2);
-  tl.to("#bub i:nth-child(2)", {y: -14, duration: 0.5, ease: "sine.inOut"}, 16.58);
-  tl.fromTo("#bub i:nth-child(3)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 16.28);
-  tl.to("#bub i:nth-child(3)", {y: -14, duration: 0.5, ease: "sine.inOut"}, 16.66);
+  tl.to("#cur", {x: 80, y: 120, opacity: 0, duration: 0.25, ease: "power2.in"}, 1.9);
+  tl.fromTo("#bub i:nth-child(1)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 16.95);
+  tl.to("#bub i:nth-child(1)", {y: -14, duration: 0.6, ease: "sine.inOut"}, 17.3);
+  tl.fromTo("#bub i:nth-child(2)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 17.03);
+  tl.to("#bub i:nth-child(2)", {y: -14, duration: 0.6, ease: "sine.inOut"}, 17.38);
+  tl.fromTo("#bub i:nth-child(3)", {opacity: 0, scale: 0.3, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2)"}, 17.11);
+  tl.to("#bub i:nth-child(3)", {y: -14, duration: 0.6, ease: "sine.inOut"}, 17.46);
   window.__timelines["film"] = tl;
 </script>
 </template>
