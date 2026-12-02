@@ -214,49 +214,49 @@ def crack():
 def quake(big=1.0, d=3.5, seed=11):
     x = rumble(d, seed) * np.minimum(1, tt(d) / 0.05) * np.exp(-tt(d) * 0.6)
     return norm(x + 0.8 * np.pad(impact(big), (0, max(0, len(x) - len(impact(big)))))[:len(x)])
-# 1. hook: space, dive to Sabah, "gunung itu BERGEGAR" -> quake hit
+def heart():
+    t = tt(0.5); x = np.sin(2 * np.pi * 52 * t) * np.exp(-t * 14)
+    t2 = tt(0.5); y = np.sin(2 * np.pi * 48 * t2) * np.exp(-t2 * 16)
+    out = np.zeros(int(0.9 * SR)); out[:len(x)] += x; out[int(0.22 * SR):int(0.22 * SR) + len(y)] += 0.7 * y; return norm(out)
+# 1. hook: space dive, gate card, "sakit hati" heartbeat
 put(fade(drone(8.0, 49), 0.3, 1.2), 0, 0.5)
 put(whoosh(2.4, 200, 4000), 0.6, 0.45, -0.3)
-put(riser(1.6), W("bergegar.") - 1.6, 0.35)
-put(quake(1.0, 2.6), W("bergegar."), 0.95); put(explosion(big=0.7), W("bergegar."), 0.45)
-# 2. Sabah lifts, height counter
-put(whoosh(1.0, 120, 1800), W("Sabah.") - 0.2, 0.5); put(impact(0.6), W("Sabah.") + 0.35, 0.45)
-for tx in np.arange(W("empat"), W("meter.") + 0.2, 0.06): put(tick(2600), tx, 0.12, 0.2)
-put(chime(1320), W("meter.") + 0.2, 0.4)
-# 3. summit photo, viral stamp
-put(fade(wind(U(16.5) - U(10.9), 4), 0.6, 0.6), U(10.9), 0.3)
-put(ping(1760), W("Mei"), 0.25); put(stamp(), W("tular."), 0.7); put(impact(0.7), W("tular."), 0.5)
-for k in range(3): put(ping(2093), W("tular.") + 0.15 + k * 0.12, 0.18, 0.3)
-# 4. 5 Jun 7:15 -> GEMPA (shockwave), 6.0, 30 seconds of shaking
-for k, tx in enumerate(np.arange(W("Pada", 2), W("gempa"), 0.5)): put(tick(1800 if k % 2 else 2400), tx, 0.2, 0.3 if k % 2 else -0.3)
-put(riser(2.2), W("gempa") - 2.2, 0.45)
-put(quake(1.3, 4.5, 12), W("gempa"), 1.0); put(explosion(big=1.0), W("gempa"), 0.55)
-put(fade(rumble(W("Batu-batu") - W("menggegarkan"), 13), 0.3, 0.6), W("menggegarkan"), 0.55)
-put(fade(rockfall(W("Batu-batu") - W("menggegarkan"), 22), 0.5, 0.5), W("menggegarkan"), 0.35)
-for tx in np.arange(W("tiga", 1) if False else W("selama"), W("saat."), 0.06): put(tick(2400), tx, 0.12, -0.2)
-# 5. rocks fall, Donkey's Ears snaps
-put(fade(rockfall(W("Salah") - W("Batu-batu") + 0.4, 23), 0.05, 0.4), W("Batu-batu"), 0.8); put(impact(0.8), W("runtuh."), 0.5)
-put(crack(), W("patah.") - 0.15, 0.7); put(impact(1.0), W("patah."), 0.7); put(fade(rockfall(1.5, 24), 0.02, 0.6), W("patah."), 0.5)
-# 6. 18 dead: everything drops away, low sombre pad
-put(fade(pad(U(29.9) - U(26.2) + 0.5, 110.0), 0.8, 1.0), U(26.2), 0.35); put(gong(73), W("Lapan"), 0.35)
-# 7. belief: mystical pad, wind; angry spirit
-put(fade(pad(U(37.1) - U(29.9), 98.0), 1.0, 0.8), U(29.9), 0.3); put(fade(wind(U(37.1) - U(29.9), 6), 1.0, 0.8), U(29.9), 0.3)
-put(chime(660), W("suci,"), 0.3)
-put(fade(drone(2.0, 41), 0.1, 0.8), W("marah."), 0.55); put(impact(0.6), W("marah."), 0.4)
-# 8. ritual: slow gongs
-for k in range(4): put(gong(98 if k % 2 == 0 else 87), W("bobolian") + k * 1.1, 0.35, -0.3 + 0.2 * k)
-put(fade(pad(U(42.4) - U(37.1), 130.8), 0.8, 0.8), U(37.1), 0.25)
-# 9. sentence: paper whoosh, three hits
-put(whoosh(0.7, 800, 7000), U(42.4) - 0.2, 0.4); put(stamp() * 0.7, U(42.6), 0.45)
-for w_ in ("tiga", "ringgit,", "dihantar"): pass
-put(impact(0.6), W("hari,"), 0.45); put(ping(1320), W("ringgit,"), 0.35); put(whoosh(1.2, 300, 5000), W("dihantar"), 0.4, 0.5)
-# 10. science: clean synthetic tone, fault slip thud
-put(riser(1.0), W("saintis") - 1.0, 0.3); put(ping(1046), W("saintis"), 0.35)
-put(fade(rumble(1.6, 14), 0.05, 0.6), W("sesar"), 0.5); put(impact(0.7), W("sesar"), 0.45)
-# 11. question A / B
-put(stamp() * 0.6, W("Semangat"), 0.4, -0.4); put(stamp() * 0.6, W("sesar", 2), 0.4, 0.4)
-# 12. outro
-for i in range(10): put(ping(880 * 2 ** ((i % 5) / 12 * 2)), U(56.0 + i * 0.22), 0.28, -0.7 + 0.14 * i)
+put(chime(1320), W("pintu."), 0.45); put(impact(0.8), W("pintu."), 0.55)
+put(whoosh(1.0, 120, 1800), W("Dan") - 0.1, 0.4)
+for k in range(3): put(heart(), W("sakit") - 0.2 + k * 0.8, 0.7)
+# 2. rich port: market bed, waves; Venice quote
+put(fade(waves(U(15.0) - U(8.2), calm=True), 0.6, 0.6), U(8.2), 0.25); put(fade(gull(), 0.01, 0.2), U(8.6), 0.2, 0.5)
+put(fade(pad(U(15.0) - U(11.6), 146.8), 0.6, 0.6), U(11.6), 0.3); put(impact(0.5), W("Venice."), 0.4)
+# 3. voyage from Goa, fleet counters, bridge battle
+put(whoosh(2.4, 150, 3500), U(15.0), 0.5); put(ping(1760), W("Julai"), 0.3)
+for k, tx in enumerate(np.arange(U(17.8), U(22.8), 0.5)): put(taiko(0.7 if k % 2 else 1.0), tx, 0.4, 0.2 if k % 2 else -0.2)
+for tx in np.arange(W("lapan"), W("kapal") + 0.1, 0.06): put(tick(2600), tx, 0.12, 0.2)
+for tx in np.arange(W("seribu", 3), W("tentera.") + 0.1, 0.06): put(tick(2400), tx, 0.12, -0.2)
+put(horn(2.0), U(17.9), 0.3)
+for k in range(5): put(explosion(big=0.4), W("serang") + 0.3 + k * 0.45, 0.35, -0.6 + 0.3 * k)
+put(mg_burst(6, rate=6, dist=0.6, seed=2), W("jambatan"), 0.2)
+# 4. Melaka falls: big hit, then the retreat
+put(riser(1.6), W("jatuh.") - 1.6, 0.4); put(explosion(big=1.2), W("jatuh."), 0.8); put(impact(1.2), W("jatuh."), 0.8); put(stamp(), W("jatuh.") + 0.05, 0.5)
+put(whoosh(1.4, 200, 2500), W("berundur."), 0.35, 0.6)
+# 5. re-hook 1: everything stops; low drone
+put(fade(drone(U(28.5) - U(26.0), 41), 0.05, 0.4), U(26.0), 0.6); put(impact(0.5), W("bukan"), 0.35)
+# 6. stones from mosques and tombs: heavy chisel blows
+for k in range(6): put(clunk(), U(28.6) + k * 0.6, 0.35, (k % 2 - 0.5) * 0.6)
+put(impact(0.8), W("masjid"), 0.55); put(impact(0.7), W("makam"), 0.5)
+put(whoosh(1.6, 150, 3500), U(32.5), 0.45)
+# 7. 130 years: ticking clock, Dutch take-over hit
+for tx in np.arange(U(35.7), U(37.3), 0.08): put(tick(2200), tx, 0.14)
+put(impact(0.8), W("Belanda"), 0.55); put(ping(1320), W("seribu", 4), 0.3)
+# 8. explosion + re-hook 2 (silence before Raffles)
+put(riser(1.4), W("letupkan") - 1.4, 0.45); put(explosion(big=1.3), W("letupkan"), 0.9); put(impact(1.2), W("letupkan"), 0.7)
+put(fade(rockfall(1.8, 25), 0.02, 0.6), W("letupkan") + 0.2, 0.45)
+put(chime(990), W("Raffles."), 0.45)
+# 9. today + emotional question
+put(fade(birds(U(48.9) - U(45.7), 7), 0.4, 0.4), U(45.7), 0.15)
+put(fade(pad(U(56.0) - U(48.9), 110.0), 0.8, 0.8), U(48.9), 0.35)
+put(stamp() * 0.6, W("bangga"), 0.4, -0.4); put(stamp() * 0.6, W("sedih"), 0.4, 0.4)
+# 10. outro
+for i in range(10): put(ping(880 * 2 ** ((i % 5) / 12 * 2)), U(56.2 + i * 0.22), 0.28, -0.7 + 0.14 * i)
 put(impact(0.6), W("bongkar"), 0.55)
 put(whoosh(2.6, 150, 5000), U(58.6), 0.5)
 put(fade(drone(DUR - U(58.6), 49), 1.2, 0.0), U(58.6), 0.55)
@@ -271,7 +271,7 @@ def ostinato(t0, t1, bpm, g, roots):
         f = root * [1, 1.5, 2, 1.5, 1, 1.5, 2, 2.5][k % 8]
         put(saw_note(f, e * 1.8), tx, g * (1.0 if k % 2 == 0 else 0.7), 0.25 if k % 2 else -0.25); tx += e; k += 1
 D2, F2, C2, Bb1, G1 = 73.42, 87.31, 65.41, 58.27, 49.0
-ostinato(0.4, U(26.0), 100, 0.09, [D2, Bb1, F2, C2]); ostinato(U(37.1), U(55.7), 100, 0.07, [D2, Bb1, F2, C2])
+ostinato(U(15.0), U(26.0), 110, 0.09, [D2, Bb1, F2, C2]); ostinato(U(28.5), U(42.4), 100, 0.07, [D2, Bb1, F2, C2])
 
 # ---------- master ----------
 mix = np.stack([L, R], 1)[: int(DUR * SR)]
