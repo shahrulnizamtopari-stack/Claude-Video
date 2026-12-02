@@ -5,8 +5,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **House style and process:** use the `explainer-style` skill (`.claude/skills/explainer-style/SKILL.md`) for any new
   video or edit. It covers the look, camera, captions, voiceover handling, sound, the approval stops and reusable code.
 - **TikTok affiliate / UGC product edits** (talking-head + B-roll footage): use the `ugc-affiliate-style` skill
-  (`.claude/skills/ugc-affiliate-style/SKILL.md`). Reference project: `kitsui-fiber/` (v2 "clean" look).
-- **Loud UGC edits, "PUNCH":** when the user says "style PUNCH", "style power tu" or "macam video Careleaf tu", use the
+  (`.claude/skills/ugc-affiliate-style/SKILL.md`). Reference projects: `kitsui-fiber/` (v2 "clean" look) and
+  `careleaf-beetroot/` (dark variant = **"UGC style 1"**, the current favourite; also "style gelap").
+- **Loud UGC edits, "PUNCH" = "UGC style 2":** when the user says "UGC style 2", "style PUNCH" or "style power tu", use the
   `punch-style` skill (`.claude/skills/punch-style/SKILL.md`). Reference project: `careleaf-gummies/`.
   The approval stops below are for explainers; for these edits follow what the user asks (often: render straight to MP4).
 - **Bongkar (teardown) videos:** use the `bongkar-style` skill (`.claude/skills/bongkar-style/SKILL.md`): dark studio, object sliced open
