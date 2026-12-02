@@ -1,6 +1,6 @@
 ---
 name: ugc-affiliate-style
-description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Has a DARK variant = "UGC style 1" (user's current favourite, careleaf-beetroot/): bottom black gradient, darker grade, dark-glass checklist and CTA cards. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", "UGC style 1", "style gelap", a TikTok affiliate video, a UGC script / Flow video prompts for one, or a re-edit of one. For "UGC style 2" (the loud "PUNCH" look) use the punch-style skill instead. Holds the look in numbers, the process, the reusable code in kitsui-fiber/ and careleaf-beetroot/, and the pitfalls already solved.
+description: House style for TikTok affiliate / UGC product edits from talking-head + B-roll footage (Malay dialogue). The "clean" look - cinematic grade, two-tier Inter captions (small white setup line + big yellow key phrase, word-by-word reveal), flat white UI cards for product and CTA, thin glowing highlights, quiet sound. Has a DARK variant = "UGC style 1" (user's current favourite, careleaf-beetroot/): bottom black gradient, darker grade, dark-glass checklist and CTA cards. Use whenever the user sends talking-head / UGC / AI-UGC footage of a product and asks for an edit, "macam style Kitsui tu", "version 2 punya style", "UGC style 1", "style gelap", a TikTok affiliate video, a UGC script / Flow video prompts for one, or a re-edit of one. For "UGC style 2" (the loud "PUNCH" look) use the punch-style skill instead; for "UGC style 3" (dark spotlight + kinetic script type) use the ugc3-style skill. Holds the look in numbers, the process, the reusable code in kitsui-fiber/ and careleaf-beetroot/, and the pitfalls already solved.
 ---
 
 # UGC affiliate style: the "clean" edit (v2)
@@ -20,7 +20,7 @@ Other tools: `tools/transcribe.py` (faster-whisper word times), `tools/import_fo
 
 Second reference: **`careleaf-beetroot/`** (Careleaf Beetroot Gummies, 35.5 s): the **dark variant** (§1b), the user's
 current favourite. Start from it when the user asks for **"UGC style 1"** (or "style gelap") or doesn't say which look.
-The user names the two UGC looks "UGC style 1" (this dark variant) and "UGC style 2" (PUNCH, `punch-style`).
+The user names the UGC looks "UGC style 1" (this dark variant), "UGC style 2" (PUNCH, `punch-style`) and "UGC style 3" (spotlight, `ugc3-style`).
 "Macam Careleaf" alone is ambiguous: both looks have a Careleaf edit, so ask which one.
 
 Engine: **HyperFrames** (read `/hyperframes` first). The v1 "cheeky" look (thick-outline captions, KANTOI stamp,

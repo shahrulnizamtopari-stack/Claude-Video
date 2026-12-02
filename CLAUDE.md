@@ -10,6 +10,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **Loud UGC edits, "PUNCH" = "UGC style 2":** when the user says "UGC style 2", "style PUNCH" or "style power tu", use the
   `punch-style` skill (`.claude/skills/punch-style/SKILL.md`). Reference project: `careleaf-gummies/`.
   The approval stops below are for explainers; for these edits follow what the user asks (often: render straight to MP4).
+- **Spotlight UGC edits = "UGC style 3":** when the user says "UGC style 3" or "style spotlight", use the `ugc3-style`
+  skill (`.claude/skills/ugc3-style/SKILL.md`): dark spotlight look, kinetic three-tier type (sans + yellow script + giant word).
+  Reference project: `ugc3-careleaf/`. Same approval rule as UGC style 2.
 - **Bongkar (teardown) videos:** use the `bongkar-style` skill (`.claude/skills/bongkar-style/SKILL.md`): dark studio, object sliced open
   in real 3D, captions synced to the user's voiceover. Reference project: `lighter-video/`.
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.

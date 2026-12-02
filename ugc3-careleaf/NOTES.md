@@ -59,4 +59,4 @@ tools/import_footage.sh <folder with the 8 original uploads>
 python3 tools/sfx.py && python3 tools/build.py && npx hyperframes check
 npx hyperframes render --quality draft -o renders/ugc3_careleaf_full.mp4      # preview; scale to 540x960 with ffmpeg
 ```
-Fonts (OFL, from Fontsource): Inter 800, Inter Tight 300, Great Vibes 400, in `assets/fonts/`.
+Fonts (OFL, from Fontsource): Inter 800, Inter Tight 400, Great Vibes 400, in `assets/fonts/`.

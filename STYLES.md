@@ -73,12 +73,35 @@ bertindan, timer bulat, produk dalam kad atas latar putih-lime, zoom punch-in ha
 
 **Sesuai untuk:** video **TikTok affiliate** dengan footage orang bercakap (UGC / AI-UGC) yang nak rasa laju dan bertenaga.
 Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`kitsui-fiber/`).
+Versi sinematik dengan tipografi stylish: **UGC style 3** (`ugc3-careleaf/`).
 
 **Contoh projek:** `careleaf-gummies/`
 
 **Cara minta:**
 > "Edit footage ni guna **UGC style 2**."
 > "Edit footage ni guna style **PUNCH**."
+
+---
+
+## 🎬 UGC style 3: spotlight (video affiliate / UGC, gelap + tipografi bergerak)
+
+![UGC style 3: Careleaf spotlight](docs/styles/ugc3-careleaf-spotlight.jpg)
+
+**Rupa:** talking head gelap bawah **satu lampu spotlight** dari atas, B-roll pun digelapkan supaya satu dunia.
+Teks tiga tingkat ikut suara: baris kecil sans nipis, perkataan **tulisan tangan kuning lemon** (Great Vibes) sebaris
+dengan perkataan biasa, dan satu **perkataan gergasi** putih-kelabu dengan titik kuning. Perkataan gergasi boleh
+**bertukar** atas beat ("5 minit" → "semput.", "kurang" → "lancar."). Kad **kaca "ID badge"** bingkai orang tu, kemudian
+mengecil jadi ikon tick masa nama produk. Dua **kad hitam** re-hook (grid titik, bulatan berputar), pil kaca
+(Zero sugar / Halal), jubin 1 2 3, tanda tambah kuning berputar, kursor klik, potongan blur-ke-tajam.
+Bunyi: bed gelap perlahan yang senyap dalam kad hitam, dentuman besar hanya pada 6 perkataan utama.
+
+**Sesuai untuk:** video **TikTok affiliate** yang nak rasa "editor pro", sinematik dan stylish, tak sebising PUNCH.
+
+**Contoh projek:** `ugc3-careleaf/`
+
+**Cara minta:**
+> "Edit footage ni guna **UGC style 3**."
+> "Edit footage ni guna style **spotlight**."
 
 ---
 
