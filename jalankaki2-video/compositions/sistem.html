@@ -1,0 +1,69 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .ice { color:#5ad1ff; } #root .warm { color:#ff9a3c; } #root .hot { color:#ff3b30; } #root .dim { color:#6b7785; }
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:4px; padding:10px 18px; border:3px solid currentColor; border-radius:8px; background:rgba(7,9,12,.8); white-space:nowrap; }
+#root .stamp { display:inline-block; font:900 96px "Inter",sans-serif; letter-spacing:-2px; color:#ff3b30; border:9px solid #ff3b30; border-radius:16px; padding:6px 30px; transform:rotate(-9deg); background:rgba(7,9,12,.85); }
+#root .feed { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .feed img.map { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .feed .fx { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px), radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(7,9,12,.75)); }
+#root .feed .lab { position:absolute; left:18px; top:14px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#e9eef3; background:rgba(7,9,12,.7); padding:4px 12px; border-radius:6px; }
+#root .feed .lab b { color:#ff3b30; }
+#root .feed .cr { position:absolute; width:40px; height:40px; border-color:#e9eef3; border-style:solid; opacity:.7; }
+#root .feed .src { position:absolute; right:14px; bottom:10px; font:500 18px "JetBrains Mono",monospace; color:rgba(233,238,243,.6); }
+#root .pin { position:absolute; width:0; height:0; }
+#root .pin .d { position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; border:5px solid #07090c; }
+#root .pin .r { position:absolute; left:-46px; top:-46px; width:92px; height:92px; border-radius:50%; border:4px solid; opacity:0; }
+#root .pin .t { position:absolute; white-space:nowrap; font:700 28px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.86); padding:6px 12px; border-radius:8px; border:2px solid #2a3440; }
+
+#root .photo { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .photo img.im { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .photo .lab { position:absolute; left:16px; top:14px; font:700 26px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.78); padding:5px 12px; border-radius:6px; }
+#root .photo .cr { position:absolute; right:12px; bottom:10px; font:500 20px "JetBrains Mono",monospace; color:rgba(233,238,243,.85); background:rgba(7,9,12,.6); padding:3px 8px; border-radius:5px; }
+#root .row { display:flex; align-items:center; gap:24px; padding:22px 28px; margin-bottom:18px; border-radius:16px; border:3px solid #2a3440; background:rgba(16,21,30,.94); font:800 46px "Inter",sans-serif; letter-spacing:-1px; }
+#root .row .k { flex:none; width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 38px "JetBrains Mono",monospace; color:#07090c; }
+#root .row small { display:block; font:500 28px "JetBrains Mono",monospace; color:#aab4c0; letter-spacing:0; margin-top:6px; }
+#root .note { font:500 28px "JetBrains Mono",monospace; color:#8a95a3; }
+</style>
+<div id="root" data-composition-id="sistem" data-width="1080" data-height="1920" data-start="0" data-duration="10.7">
+
+<div class="hud"><span>SETAKAT 2 DIS</span><span class="r warm">● STATUS KES</span></div>
+<div class="title" id="t7a" style="top:250px;font-size:104px">STATUS<br><span class="warm">KES</span></div>
+<div class="title" id="t7b" style="top:250px;font-size:92px;opacity:0">YANG KENA<br>BETULKAN: <span class="warm">SISTEM</span></div>
+<div class="photo" id="p7" style="top:520px;height:560px"><img class="im" id="p7i" src="assets/maps/upnm-luas.jpg" alt="" style="object-position:50% 48%">
+ <svg width="920" height="560" style="position:absolute;left:0;top:0">
+  <g stroke-width="4" stroke-dasharray="10 8" fill="none">
+   <path id="l71" d="M 477 278 L 210 112" stroke="#5ad1ff" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+   <path id="l72" d="M 477 278 L 740 112" stroke="#5ad1ff" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+   <path id="l73" d="M 477 278 L 477 440" stroke="#ff3b30" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></g>
+  <circle id="pin7" cx="477" cy="278" r="16" fill="#ff9a3c" stroke="#07090c" stroke-width="5"/>
+  <circle id="pin7r" cx="477" cy="278" r="40" fill="none" stroke="#ff9a3c" stroke-width="4" opacity="0"/></svg>
+ <div class="tag ice" id="c71" style="position:absolute;left:40px;top:72px">✔ SALAH DIAKUI</div>
+ <div class="tag ice" id="c72" style="position:absolute;right:30px;top:72px">✔ HAKIM DIGANTUNG</div>
+ <div class="tag hot" id="c73" style="position:absolute;left:260px;top:440px">✕ KEDUDUKAN SAMA</div>
+ <div class="lab warm">● SAT-FEED · UPNM</div><div class="cr">Satelit: Esri, Maxar</div></div>
+<div id="n7" style="position:absolute;left:80px;top:1100px" class="note">peserta lain pun budak · muka dikabur</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+const ping=(s,t)=>tl.fromTo(s,{scale:.3,opacity:.95},{scale:1.9,opacity:0,duration:.9,ease:"power2.out"},t);const pop=(s,t,o={})=>tl.from(s,Object.assign({opacity:0,y:40,duration:.4,ease:"back.out(1.8)"},o),t);const slam=(s,t)=>tl.from(s,{opacity:0,scale:1.45,duration:.24,ease:"power4.out"},t);
+pop("#t7a",0.15); tl.from("#p7",{opacity:0,y:50,duration:.4,ease:"power3.out"},0.2);
+tl.fromTo("#p7i",{scale:1.3,transformOrigin:"52% 50%"},{scale:1.0,transformOrigin:"52% 50%",duration:1.4,ease:"power2.out"},0.2);
+tl.fromTo("#pin7r",{opacity:.9,scale:.4,svgOrigin:"477 278"},{opacity:0,scale:1.6,svgOrigin:"477 278",duration:.9,repeat:4,ease:"power2.out"},0.9);
+tl.to("#l71",{strokeDashoffset:0,duration:.4},1.14); pop("#c71",1.3399999999999999,{scale:.6,y:0});
+tl.to("#l72",{strokeDashoffset:0,duration:.4},2.34); pop("#c72",2.54,{scale:.6,y:0});
+tl.to("#l73",{strokeDashoffset:0,duration:.4},4.04); slam("#c73",4.34);
+tl.from("#n7",{opacity:0,duration:.3},7.02);
+tl.to("#t7a",{opacity:0,duration:.2},8.89);
+tl.to("#t7b",{opacity:1,duration:.01},9.09); tl.from("#t7b",{scale:1.3,duration:.26,ease:"power4.out"},9.09);
+
+window.__timelines["sistem"] = tl;
+})();
+</script>
+</template>

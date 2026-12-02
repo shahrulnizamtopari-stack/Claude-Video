@@ -1,0 +1,63 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .ice { color:#5ad1ff; } #root .warm { color:#ff9a3c; } #root .hot { color:#ff3b30; } #root .dim { color:#6b7785; }
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:4px; padding:10px 18px; border:3px solid currentColor; border-radius:8px; background:rgba(7,9,12,.8); white-space:nowrap; }
+#root .stamp { display:inline-block; font:900 96px "Inter",sans-serif; letter-spacing:-2px; color:#ff3b30; border:9px solid #ff3b30; border-radius:16px; padding:6px 30px; transform:rotate(-9deg); background:rgba(7,9,12,.85); }
+#root .feed { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .feed img.map { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .feed .fx { position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px), radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(7,9,12,.75)); }
+#root .feed .lab { position:absolute; left:18px; top:14px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#e9eef3; background:rgba(7,9,12,.7); padding:4px 12px; border-radius:6px; }
+#root .feed .lab b { color:#ff3b30; }
+#root .feed .cr { position:absolute; width:40px; height:40px; border-color:#e9eef3; border-style:solid; opacity:.7; }
+#root .feed .src { position:absolute; right:14px; bottom:10px; font:500 18px "JetBrains Mono",monospace; color:rgba(233,238,243,.6); }
+#root .pin { position:absolute; width:0; height:0; }
+#root .pin .d { position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; border:5px solid #07090c; }
+#root .pin .r { position:absolute; left:-46px; top:-46px; width:92px; height:92px; border-radius:50%; border:4px solid; opacity:0; }
+#root .pin .t { position:absolute; white-space:nowrap; font:700 28px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.86); padding:6px 12px; border-radius:8px; border:2px solid #2a3440; }
+
+#root .photo { position:absolute; left:80px; width:920px; border-radius:16px; overflow:hidden; border:2px solid #2a3440; background:#0b0f14; }
+#root .photo img.im { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+#root .photo .lab { position:absolute; left:16px; top:14px; font:700 26px "JetBrains Mono",monospace; letter-spacing:2px; background:rgba(7,9,12,.78); padding:5px 12px; border-radius:6px; }
+#root .photo .cr { position:absolute; right:12px; bottom:10px; font:500 20px "JetBrains Mono",monospace; color:rgba(233,238,243,.85); background:rgba(7,9,12,.6); padding:3px 8px; border-radius:5px; }
+#root .row { display:flex; align-items:center; gap:24px; padding:22px 28px; margin-bottom:18px; border-radius:16px; border:3px solid #2a3440; background:rgba(16,21,30,.94); font:800 46px "Inter",sans-serif; letter-spacing:-1px; }
+#root .row .k { flex:none; width:66px; height:66px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 38px "JetBrains Mono",monospace; color:#07090c; }
+#root .row small { display:block; font:500 28px "JetBrains Mono",monospace; color:#aab4c0; letter-spacing:0; margin-top:6px; }
+#root .note { font:500 28px "JetBrains Mono",monospace; color:#8a95a3; }
+
+#root .btn { width:520px; height:150px; border:4px solid; border-radius:18px; display:flex; align-items:center; justify-content:center; font:800 76px "JetBrains Mono",monospace; background:rgba(16,21,30,.94); }
+</style>
+<div id="root" data-composition-id="poll" data-width="1080" data-height="1920" data-start="0" data-duration="8.55">
+
+<div class="hud"><span>MAAF · KASUT · JAKET</span><span class="r ice">● KOMEN ↓</span></div>
+<div class="title" id="t8" style="top:250px;font-size:104px">CUKUP<br><span class="ice">ATAU TUKAR?</span></div>
+<img id="pst" src="assets/photos/poster-pemenang.jpg" alt="" style="position:absolute;right:80px;top:500px;width:250px;border-radius:12px;border:2px solid #2a3440;transform:rotate(4deg)">
+<div style="position:absolute;left:80px;top:540px;display:flex;flex-direction:column;gap:24px">
+ <div class="btn" id="bc" style="border-color:#5ad1ff;color:#5ad1ff">CUKUP</div>
+ <div class="btn" id="bt" style="border-color:#ff3b30;color:#ff3b30">TUKAR</div></div>
+<div id="cta" style="position:absolute;left:80px;top:930px"><div class="mono" style="font-size:34px;font-weight:700;color:#aab4c0;letter-spacing:2px">TULIS SATU PERKATAAN</div>
+ <div class="mono" id="dn" style="font-size:64px;font-weight:800;margin-top:10px">⬇ KOMEN ⬇</div></div>
+<div style="position:absolute;right:80px;top:880px;font:500 22px 'JetBrains Mono',monospace;color:#9aa5b3">Poster: FB bapa via SAYS</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+const ping=(s,t)=>tl.fromTo(s,{scale:.3,opacity:.95},{scale:1.9,opacity:0,duration:.9,ease:"power2.out"},t);const pop=(s,t,o={})=>tl.from(s,Object.assign({opacity:0,y:40,duration:.4,ease:"back.out(1.8)"},o),t);const slam=(s,t)=>tl.from(s,{opacity:0,scale:1.45,duration:.24,ease:"power4.out"},t);
+pop("#t8",0.15); tl.from("#pst",{opacity:0,rotation:-15,scale:.6,duration:.4,ease:"back.out(1.8)"},0.4);
+pop("#bc",0.9,{scale:.6,y:0});
+tl.to("#bc",{backgroundColor:"#5ad1ff",color:"#07090c",duration:.12},1.05); tl.to("#bc",{backgroundColor:"rgba(16,21,30,.94)",color:"#5ad1ff",duration:.1},1.75);
+pop("#bt",3.5,{scale:.6,y:0});
+tl.to("#bt",{backgroundColor:"#ff3b30",color:"#07090c",duration:.12},4.89); tl.to("#bt",{backgroundColor:"rgba(16,21,30,.94)",color:"#ff3b30",duration:.1},5.59);
+pop("#cta",5.39);
+tl.to("#dn",{y:16,duration:.35,yoyo:true,repeat:5,ease:"sine.inOut"},5.89);
+tl.to("#bc,#bt",{scale:1.05,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut",stagger:.15},6.09);
+
+window.__timelines["poll"] = tl;
+})();
+</script>
+</template>
