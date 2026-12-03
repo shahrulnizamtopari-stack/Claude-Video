@@ -1,26 +1,28 @@
-# Skrip VO: "Rakaman CCTV Bilik Kebal" (draf 1, 3 Dis 2026)
+# Skrip VO: "Kawan Penyelia, Anak Calon SPM" (draf 2, 3 Dis 2026)
 
-Siri SPM bocor, part 4. Gaya **READOUT + MAP** (Perak) + foto berita · klip CCTV tular **tidak ditunjuk**: diganti
-**rekonstruksi grafik** (bingkai CCTV kosong, timestamp, ikon) + cop "BELUM DISAHKAN".
-Struktur: **hook → apa klip tunjuk → rehook → tahu vs belum tahu → 3 suspek → amaran share → soalan**. ~200 patah perkataan, ~70 s.
+Siri SPM bocor, part 4 — sudut **bongkar** (fakta polis/LP sahaja). Gaya **READOUT + MAP** (Perak) + foto berita.
+Struktur: **hook (suspek 2) → 3 suspek → 14 tahun → rehook (16 Nov) → SOP → timeline → "palsu" → NUTP → soalan**.
+~220 patah perkataan, ~75 s.
 
-Prinsip: tiada nama / kaum / muka / "nak bersara" · "didakwa", "belum disahkan" · suspek belum didakwa.
+Prinsip: tiada nama / kaum / muka / "nak bersara" · fakta dipetik "polis kata", "menurut laporan" ·
+soalan tentang masa pengesanan = **soalan**, bukan tuduhan · suspek direman, belum didakwa · klip CCTV tular tidak ditunjuk.
 
 | # | VO | Visual |
 |---|---|---|
-| 01 HOOK | Satu rakaman CCTV tengah tular. Didakwa tunjuk detik soalan SPM dibocorkan… dari dalam bilik kebal. | Bingkai CCTV grafik (REC ●, timestamp berjalan, bilik kosong garis) · glitch · cop **TULAR** |
-| 02 | Dalam klip tu, seorang individu didakwa ambil gambar kertas soalan atas meja. Siap lap kamera telefon dulu. | Rekonstruksi ikon: meja + helaian kertas + ikon telefon + kilat kamera (tiada orang) |
-| 03 REHOOK | Tapi ada satu masalah besar. Rakaman tu… belum disahkan. | Cop besar **BELUM DISAHKAN** |
-| 04 | Ni yang dah disahkan. Lembaga Peperiksaan kata, CCTV rasmi rakam seorang individu masuk bilik kebal seorang diri. Karung keselamatan dipotong, kemudian ditampal semula. Polis pun dah dapat akses rakaman tu. | Dua lajur: **✔ DISAHKAN** (3 baris) vs **? BELUM DISAHKAN** (klip tular) |
-| 05 | Masalahnya, ikut SOP, bilik kebal tak boleh dibuka seorang. Kod keselamatan dan anak kunci dipegang orang berbeza. | Ikon pintu kebal: 🔢 KOD (orang A) + 🔑 KUNCI (orang B) → "2 ORANG WAJIB" |
-| 06 | Polis tahan tiga guru lelaki. Seorang penyelia kawasan yang ada akses kod. Seorang pemegang kunci. Dan seorang lagi, kawan suspek pertama, yang ada anak ambil SPM. Ketiga-tiga direman sampai lima Disember. | MAP Perak · 3 siluet berlabel peranan (KOD · KUNCI · KAWAN, ANAK CALON SPM) · foto sidang media polis (RTM) · **REMAN → 5 DIS** |
-| 07 | Dan untuk korang yang tengah share klip tu, atau simpan gambar soalan: hati-hati. | Ikon telefon dengan butang SHARE dipangkah |
-| 08 | Menurut peguam, ambil gambar dan simpan soalan SPM tanpa kebenaran pun boleh dikenakan tindakan bawah Akta Rahsia Rasmi. Kalau sabit, penjara mandatori satu hingga tujuh tahun. Tiada pilihan denda. | **AKTA RAHSIA RASMI 1972 · SEK. 8** · **1–7 TAHUN PENJARA** · "TIADA DENDA" |
-| 09 | Pada korang, patut ke rakaman macam ni dikongsi orang ramai? Komen kat bawah. | Poll YA / TAK · outro |
+| 01 HOOK | Dia tak kerja kat bilik kebal. Tapi dia kawan penyelia bilik kebal. Dan anak dia… calon SPM. | Siluet tunggal, label **SUSPEK 2** · garis putus-putus ke ikon bilik kebal · tag **ANAK: CALON SPM** |
+| 02 | Ni salah seorang daripada tiga guru yang polis tahan dalam kes SPM bocor. Polis kata, dia tak ada kaitan dengan bilik kebal. Tapi anaknya ambil SPM. | MAP Perak · foto sidang media polis (RTM) · "KETUA POLIS PERAK" |
+| 03 | Dua lagi? Seorang penyelia kawasan, yang pegang kod keselamatan. Dan seorang pemegang anak kunci. | 3 siluet: 🔢 KOD · 🔑 KUNCI · 👤 KAWAN |
+| 04 | Dan menurut laporan, penyelia tu bukan orang baru. Empat belas tahun pengalaman jaga bilik kebal. | Kaunter **14 TAHUN** · cop "PENGALAMAN" |
+| 05 REHOOK | Tapi yang paling pelik… rakaman CCTV bilik kebal tu bertarikh enam belas November. Seminggu sebelum SPM bermula. | Garis masa: **16 NOV CCTV** → **23 NOV SPM MULA** → … → **2 DIS DIUMUM** |
+| 06 | Dalam rakaman tu, seorang penyelia masuk seorang diri. Padahal SOP wajib dua orang. Karung keselamatan dipotong, kemudian ditampal semula. | Bingkai CCTV grafik (16-11 timestamp), 1 ikon masuk, "SOP: 2 ORANG" dipangkah |
+| 07 | Calon pula terus jawab kertas sampai akhir November. Pengumuman ulang, baru keluar dua Disember. Jadi soalannya: bila sebenarnya kebocoran ni dikesan? | Garis masa menyala titik demi titik · tanda **?** besar |
+| 08 | Malah, tiga puluh November, Lembaga Peperiksaan kata poster ulang kertas Sejarah tu palsu. Dua hari lepas tu, Sejarah betul-betul kena ulang. | Cop **PALSU** (30 NOV) → bertukar **DIULANG** (2 DIS) |
+| 09 | Kesatuan guru NUTP pula kata, ni bukan isu SOP. Ni isu integriti individu. | Kad petikan NUTP (HMetro) |
+| 10 | Ketiga-tiga suspek direman sampai lima Disember. Belum ada pertuduhan. Pada korang, salah individu… atau salah sistem? Komen kat bawah. | **REMAN → 5 DIS · BELUM DIDAKWA** · poll INDIVIDU / SISTEM · outro |
 
 ## Versi satu perenggan (untuk rakam VO)
 
-Satu rakaman CCTV tengah tular. Didakwa tunjuk detik soalan SPM dibocorkan… dari dalam bilik kebal. Dalam klip tu, seorang individu didakwa ambil gambar kertas soalan atas meja. Siap lap kamera telefon dulu. Tapi ada satu masalah besar. Rakaman tu… belum disahkan. Ni yang dah disahkan. Lembaga Peperiksaan kata, CCTV rasmi rakam seorang individu masuk bilik kebal seorang diri. Karung keselamatan dipotong, kemudian ditampal semula. Polis pun dah dapat akses rakaman tu. Masalahnya, ikut SOP, bilik kebal tak boleh dibuka seorang. Kod keselamatan dan anak kunci dipegang orang berbeza. Polis tahan tiga guru lelaki. Seorang penyelia kawasan yang ada akses kod. Seorang pemegang kunci. Dan seorang lagi, kawan suspek pertama, yang ada anak ambil SPM. Ketiga-tiga direman sampai lima Disember. Dan untuk korang yang tengah share klip tu, atau simpan gambar soalan: hati-hati. Menurut peguam, ambil gambar dan simpan soalan SPM tanpa kebenaran pun boleh dikenakan tindakan bawah Akta Rahsia Rasmi. Kalau sabit, penjara mandatori satu hingga tujuh tahun. Tiada pilihan denda. Pada korang, patut ke rakaman macam ni dikongsi orang ramai? Komen kat bawah.
+Dia tak kerja kat bilik kebal. Tapi dia kawan penyelia bilik kebal. Dan anak dia… calon SPM. Ni salah seorang daripada tiga guru yang polis tahan dalam kes SPM bocor. Polis kata, dia tak ada kaitan dengan bilik kebal. Tapi anaknya ambil SPM. Dua lagi? Seorang penyelia kawasan, yang pegang kod keselamatan. Dan seorang pemegang anak kunci. Dan menurut laporan, penyelia tu bukan orang baru. Empat belas tahun pengalaman jaga bilik kebal. Tapi yang paling pelik… rakaman CCTV bilik kebal tu bertarikh enam belas November. Seminggu sebelum SPM bermula. Dalam rakaman tu, seorang penyelia masuk seorang diri. Padahal SOP wajib dua orang. Karung keselamatan dipotong, kemudian ditampal semula. Calon pula terus jawab kertas sampai akhir November. Pengumuman ulang, baru keluar dua Disember. Jadi soalannya: bila sebenarnya kebocoran ni dikesan? Malah, tiga puluh November, Lembaga Peperiksaan kata poster ulang kertas Sejarah tu palsu. Dua hari lepas tu, Sejarah betul-betul kena ulang. Kesatuan guru NUTP pula kata, ni bukan isu SOP. Ni isu integriti individu. Ketiga-tiga suspek direman sampai lima Disember. Belum ada pertuduhan. Pada korang, salah individu… atau salah sistem? Komen kat bawah.
 
 ## Semakan fakta
 Penuh dalam `research/spm-bocor-2026-cctv.md`.

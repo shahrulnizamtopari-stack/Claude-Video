@@ -15,10 +15,20 @@ suspek "ditahan / direman", belum didakwa · tiada spekulasi "nak bersara".
 | Suspek 1 penyelia kawasan (akses kombinasi nombor); suspek 3 pemegang anak kunci; suspek 2 kawan suspek 1, tiada kaitan bilik kebal, ada anak calon SPM | ✅ | Sinar 807153 (Ketua Polis Perak), Utusan |
 | Siasatan: Seksyen 8 Akta Rahsia Rasmi 1972, s.203A Kanun Keseksaan, s.233 Akta Komunikasi & Multimedia 1998 | ✅ | Sinar 807153 (subseksyen berbeza antara media) |
 | Peguam: ambil gambar & simpan soalan SPM tanpa kebenaran boleh dikenakan tindakan walaupun tak sebar; s.8 OSA: penjara mandatori 1–7 tahun, tiada denda | ✅ | Sinar 807207 (3 Dis 10.10 pg), peguam (nama tak disebut dalam VO) |
+| CCTV rasmi bertarikh **16 Nov** (penyelia kawasan masuk bersendirian) | ✅ | FMT 2 Dis 19.05; Kosmo |
+| SPM bertulis bermula 23 Nov → CCTV seminggu sebelum SPM | ✅ | KPM via Bernama/The Star (23 Nov–17 Dis) |
+| Penyelia kawasan ada 14 tahun pengalaman jaga bilik kebal | ⚠️ | Kosmo 2 Dis (tajuk). VO: "menurut laporan". |
+| Kertas terjejas diduduki calon sebelum pengumuman 2 Dis (cth Sejarah K1 29/30 Nov) | ✅ | Laporan (tarikh 29 vs 30 Nov bercanggah). VO: "sampai akhir November". |
+| 30 Nov LP: poster "ulang kertas Sejarah" palsu, bukan kenyataan rasmi; 2 Dis: Sejarah K1 diulang | ✅ | Siakap Keli/Newswav 30 Nov; LP 2 Dis |
+| NUTP: "Ini bukan isu SOP bilik kebal, ini isu integriti individu" | ✅ | HMetro 3 Dis (tajuk) |
+| Bila kebocoran dikesan LP | ❌ | Tidak dinyatakan. VO hanya **bertanya**, tidak menuduh LP tahu awal. |
 | Kaum suspek / "nak bersara" | ❌ | Tiada dalam laporan arus perdana. Jangan sebut. |
 | Pertuduhan | ❌ | Belum ada. |
 
 ## Sumber
+- https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/12/02/spm-bocor-8-kertas-dijadual-semula-3-cikgu-ditahan
+- https://www.kosmo.com.my/2026/12/02/spm-bocor-penyelia-kawasan-ada-14-tahun-pengalaman-jaga-bilik-kebal/
+- https://www.hmetro.com.my/mutakhir/2026/12/1444016/ini-bukan-isu-sop-bilik-kebal-ini-isu-integriti-individu-nutp
 - https://www.sinarharian.com.my/article/807190/berita/semasa/rakaman-cctv-individu-didakwa-bocorkan-kertas-soalan-spm-tular
 - https://www.mstar.com.my/lokal/semasa/2026/12/02/cctv-dakwa-rakam-lelaki-ambil-gambar-kertas-spm-dalam-bilik-kebal-karung-keselamatan-dipotong-ditampal-semula
 - https://www.sinarharian.com.my/ampArticle/807153
