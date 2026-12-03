@@ -52,104 +52,132 @@ diluluskan, beritahu sebelum rakam.
 
 | # | ~Masa | VO | Teks atas skrin (besar = **tebal**) | Visual | Sumber | Peralihan keluar |
 |---|---|---|---|---|---|---|
-| 1 | 0.0-3.2 | Perut kau layak dapat lebih, daripada sekadar minuman biasa | DAPAT, LEBIH kecil bertabur → **PERUT KAU** / kemudian SEKADAR + **MINUMAN BIASA.** | Muka wanita halftone tengah atas; gelas jus/botol minuman generik halftone masuk dari tepi | F9 (stil) + F5 | kain satin hijau |
-| 2 | 3.2-7.4 | Selalu rasa kembung, susah nak buang air, perut rasa berat? | SELALU RASA… / **KEMBUNG** → **SEMBELIT** → **BERAT** + senarai kecil terbina | Close-up wanita pegang perut, halftone sepia; bulatan titik magenta atas perut | F8 | glitch |
-| 3 | 7.6-10.0 | Kenalkan, Kitsui Belloss Fiber. | KENALKAN / **BELLOSS** / **FIBER** | Kotak naik ke dalam spotlight, buih kuning naik | cutout gambar kotak (atau F1) | blur |
+| 1 | 0.0-3.2 | Perut kau layak dapat lebih, daripada sekadar minuman biasa | DAPAT, LEBIH kecil bertabur → **PERUT KAU** / kemudian SEKADAR + **MINUMAN BIASA.** | Muka wanita halftone tengah atas; gelas jus/botol minuman generik halftone masuk dari tepi | G2 (gambar) + F5 | kain satin hijau |
+| 2 | 3.2-7.4 | Selalu rasa kembung, susah nak buang air, perut rasa berat? | SELALU RASA… / **KEMBUNG** → **SEMBELIT** → **BERAT** + senarai kecil terbina | Close-up wanita pegang perut, halftone sepia; bulatan titik magenta atas perut | G1 (gambar) | glitch |
+| 3 | 7.6-10.0 | Kenalkan, Kitsui Belloss Fiber. | KENALKAN / **BELLOSS** / **FIBER** | Kotak naik ke dalam spotlight, buih kuning naik | cutout gambar kotak | blur |
 | 4 | 10.1-12.4 | Campuran sembilan buah dan sayur, | CAMPURAN / kaunter **1→9** / **BUAH & SAYUR** | Buah & sayur halftone jatuh berpusing keliling nombor | F5 | zoom-through |
-| 5 | 12.5-14.1 | ditambah kultur probiotik, | **PROBIOTIK** (huruf jatuh tersusun) / K U L T U R | Serbuk dituang ke dalam gelas air, awan hijau-kuning berpusar | F3 | crossfade blur |
+| 5 | 12.5-14.1 | ditambah kultur probiotik, | **PROBIOTIK** (huruf jatuh tersusun) / K U L T U R | Serbuk dituang ke dalam gelas air, awan hijau-kuning berpusar | F3 (bahagian A) | crossfade blur |
 | 6 | 14.2-16.2 | yang bantu fungsi penghadaman, | BANTU FUNGSI / **PENGHADAMAN** | Ilustrasi **usus ukiran vintaj**; bar cahaya menyapu: kelabu → krim bercahaya | gambar domain awam | kain satin |
-| 7 | 16.3-17.8 | buang air lebih lancar, | BUANG AIR / **LANCAR** | Pusaran air kacau dari atas, buih mengorbit | F4 | blur |
+| 7 | 16.3-17.8 | buang air lebih lancar, | BUANG AIR / **LANCAR** | Pusaran dalam gelas (dari F3), buih mengorbit | F3 (bahagian B, pusaran) | blur |
 | 8 | 17.9-19.6 | dan perut rasa lebih selesa. | PERUT RASA / **SELESA** | Usus kecil tengah, **perisai buih probiotik** bergelang-gelang | gambar + grafik | tompok dakwat |
 | 9 | 19.8-21.4 | Tak perlu jus mahal-mahal, | TAK PERLU / **JUS MAHAL** | Botol jus generik halftone berguling masuk, **X putih** dilukis | cutout/grafik | blur |
 | 10 | 21.5-23.6 | tak perlu kupas, potong, blend tiap pagi. | **KUPAS / POTONG / BLEND / BASUH** dicoret satu-satu | Senarai atas latar hijau, pisau/blender ikon garis | grafik | whip vertikal |
-| 11 | 23.7-26.4 | Cuma satu sachet, bancuh dengan air, siap. | CUMA / **SATU SACHET** → **SIAP.** | Sachet dikoyak → dituang → gelas siap; ikon ☀ pagi | F2, F3, F7 | kain satin |
-| 12 | 26.6-29.4 | Bangun pagi rasa ringan, segar, bersemangat. | **RINGAN** / **SEGAR** / & **BERSEMANGAT** | Wanita senyum pegang gelas, halftone, vignet bujur, kilauan | F9 | runtuhan buah |
-| 13 | 29.6-32.6 | Sebab jaga perut bukan soal minum macam-macam benda, | SEBAB JAGA PERUT / BUKAN SOAL MINUM / **MACAM-MACAM** (dicoret) | Botol suplemen & buah generik terapung berlapis | cutout/grafik | blur |
+| 11 | 23.7-26.4 | Cuma satu sachet, bancuh dengan air, siap. | CUMA / **SATU SACHET** → **SIAP.** | Sachet dikoyak → dituang → gelas siap; ikon ☀ pagi | gambar sachet (animasi) + F3 (bahagian C) + F7 | kain satin |
+| 12 | 26.6-29.4 | Bangun pagi rasa ringan, segar, bersemangat. | **RINGAN** / **SEGAR** / & **BERSEMANGAT** | Wanita senyum pegang gelas, halftone, vignet bujur, kilauan | G2 (gambar) | runtuhan buah |
+| 13 | 29.6-32.6 | Sebab jaga perut bukan soal minum macam-macam benda, | SEBAB JAGA PERUT / BUKAN SOAL MINUM / **MACAM-MACAM** (dicoret) | Botol suplemen & buah generik terapung berlapis | F5 + cutout/grafik | blur |
 | 14 | 32.7-34.2 | tapi pilih yang betul. | TAPI / **PILIH** / "YANG BETUL" + anak panah | Kotak Belloss tengah antara bekas generik; **bulatan lukisan tangan** | cutout kotak + grafik | blur |
 | 15 | 34.3-36.2 | Jaga perut, jaga diri. | JAGA PERUT, / **JAGA DIRI.** | Usus ukiran vintaj berputar perlahan, berwarna hijau-krim | gambar | tompok dakwat |
 | 16 | 36.4-40.5 | Kitsui Belloss Fiber. Perut ringan, hari ceria. | **BELLOSS FIBER** / PERUT RINGAN, / *hari ceria.* (italik) | Kotak naik ke spotlight + gelas di sebelah, kilauan, buih | cutout + F7 | tamat (atau CTA) |
 
 ---
 
-## 3. Prompt Flow (Veo)
+## 3. Bahan yang perlu (versi ringan)
 
-Peraturan untuk SEMUA prompt:
-- Muat naik **gambar sebenar** produk/sachet sebagai *ingredient* / frame mula bila produk muncul.
-- Akhiri setiap prompt dengan blok tetap di bawah supaya semua klip sama rupa.
+| Kod | Jenis | Untuk babak |
+|---|---|---|
+| **F3** | Klip Flow 8 s: serbuk tuang → awan → pusaran | 5, 7, 11 (dipotong jadi bahagian A, B, C) |
+| **F5** | Klip Flow 8 s: buah & sayur jatuh | 1, 4, 13 |
+| **F7** | Klip Flow 8 s: gelas siap dalam spotlight | 11, 16 |
+| **G1** | Gambar: wanita pegang perut | 2 |
+| **G2** | Gambar: wanita senyum pegang gelas | 1, 12 |
+| Gambar sebenar | Kotak lurus dari depan + sachet, latar kosong, tanpa tangan | 3, 11, 14, 16 |
 
-**Blok tetap (tampal di hujung setiap prompt):**
-```
-Seamless deep forest-green studio background with a soft radial glow in the centre fading to near-black at the edges,
-no props, no text, no captions, no logos other than the product's own, no people talking, no dialogue,
-static locked-off camera or very slow push-in, soft top spotlight, cinematic product photography, 9:16 vertical,
-keep the top third of the frame empty.
-```
+Tetapan Flow: **9:16 (portrait)**, model kualiti tertinggi yang ada, jana 2-4 versi setiap prompt dan pilih yang paling
+bersih. Setiap prompt di bawah dah lengkap, copy-paste terus.
 
-**F1, kotak naik ke spotlight** (pilihan; utamakan cutout gambar sebenar sebab Veo selalu rosakkan tulisan kotak)
-```
-The product box from the reference image rises slowly from the bottom of the frame and settles in the centre, front
-label facing the camera, perfectly upright, a warm golden spotlight beam falls on it from above, tiny golden dust
-particles float in the beam. Keep every word and graphic on the box exactly as in the reference image.
-```
+---
 
-**F2, koyak sachet (macro)**
-```
-Extreme close-up of two hands tearing open a single slim powder sachet from the reference image, a little fine
-yellow-green powder puffs out of the torn edge, slow motion, shallow depth of field.
-```
+### F3, serbuk tuang → awan → pusaran (Text to Video)
 
-**F3, serbuk dituang ke dalam air**
 ```
-Macro side view of a clear glass of water, fine pale yellow-green powder pours in from the top and blooms into soft
-swirling clouds inside the water, slow motion, backlit so the clouds glow, tiny bubbles rise.
-```
-
-**F4, pusaran kacau (atas)**
-```
-Top-down view of a clear glass with a pale yellow-green fruit drink, a spoon stirs once and leaves a smooth spinning
-vortex, small bubbles orbit the centre, slow motion.
+Vertical 9:16 macro product video, 8 seconds, slow motion.
+A tall, perfectly clear, plain glass filled with still water stands in the centre-lower part of the frame, the glass
+fills about half the frame height, the top third of the frame is empty background.
+Seconds 0-3: a thin stream of fine pale yellow-green powder pours into the water from directly above the glass.
+Seconds 3-5: the powder blooms into soft, glowing, swirling clouds of yellow-green colour that spread through the
+water, tiny air bubbles rise.
+Seconds 5-8: the water starts to spin gently on its own, forming a smooth vortex in the centre of the glass while the
+colour evens out into a pale yellow-green drink, small bubbles orbit the vortex.
+Lighting: strong soft backlight behind the glass so the colour clouds glow, a soft golden spotlight from above,
+gentle rim light on the glass edges.
+Background: seamless deep forest-green studio backdrop with a soft radial glow in the centre fading to near-black at
+the edges.
+Camera: locked-off static camera, eye level with the glass, no camera movement.
+No hands, no spoon, no people, no text, no captions, no labels, no logos, no props on the table, no reflections of a
+room. Cinematic, premium beverage commercial, sharp focus, rich detail.
 ```
 
-**F5, buah & sayur jatuh** (jana 2-3 kali, kita guna untuk babak 1, 4, 13)
+### F5, buah & sayur jatuh (Text to Video)
+
 ```
-Slow-motion fresh ingredients falling and tumbling through empty space: a pineapple chunk, a kiwi slice, a green apple
-slice, a lemon wheel, a pear slice, a passion fruit half, cucumber slices, a celery stick and spinach leaves, each piece
-separate with space between them, crisp edges, gentle rotation, droplets of water flying off.
+Vertical 9:16 product video, 8 seconds, slow motion.
+Fresh fruit and vegetable pieces fall slowly from the top of the frame and tumble down through empty space, gently
+rotating: a pineapple chunk, a kiwi slice, a green apple slice, a pear slice, a lemon wheel, a passion fruit half
+showing its seeds, three cucumber slices, a short celery stick and two spinach leaves.
+Each piece is clearly separated from the others with empty space around it, no overlapping, crisp clean edges, small
+water droplets fly off the pieces. Pieces enter from the top, pass through the middle and exit at the bottom, varied
+sizes to give depth, some closer and slightly out of focus.
+Lighting: soft top spotlight, gentle rim light so every piece has a bright outline against the background.
+Background: seamless deep forest-green studio backdrop with a soft radial glow in the centre fading to near-black at
+the edges.
+Camera: locked-off static camera, no camera movement.
+No table, no bowl, no glass, no hands, no people, no text, no captions, no logos. Cinematic, premium food commercial,
+sharp focus.
 ```
 
-**F6, splash buah (tekstur, pilihan)**
+### F7, gelas siap dalam spotlight (Text to Video)
+
 ```
-Macro slow motion: a kiwi slice and a pineapple chunk drop into a glass of pale yellow-green drink, a clean splash
-crown rises and falls, backlit droplets sparkle.
+Vertical 9:16 product video, 8 seconds.
+A tall, perfectly clear, plain glass filled with a pale yellow-green fruit fibre drink stands alone in the
+centre-lower part of the frame, the glass fills about half the frame height, the top third of the frame is empty
+background. Fine condensation droplets cover the outside of the glass, one droplet slowly runs down, tiny bubbles
+rise steadily inside the drink, the drink glows softly.
+Lighting: a single warm golden spotlight beam falls on the glass from directly above, visible as a soft cone of light
+with tiny golden dust particles floating in it, soft backlight through the drink, gentle rim light on the glass.
+Background: seamless deep forest-green studio backdrop with a soft radial glow in the centre fading to near-black at
+the edges.
+Camera: very slow, smooth push-in toward the glass over the whole 8 seconds, otherwise steady.
+No straw, no fruit garnish, no hands, no people, no text, no captions, no labels, no logos, no other objects.
+Cinematic, premium beverage commercial, sharp focus.
 ```
 
-**F7, gelas siap**
+### G1, wanita pegang perut (gambar, Imagen / Nano Banana dalam Flow)
+
 ```
-A tall clear glass of pale yellow-green fruit fibre drink stands in the centre, condensation on the glass, tiny bubbles
-rising, a warm spotlight from above, the drink glows softly, very slow push-in.
+Vertical 9:16 photograph. Close-up portrait of a Malaysian Malay woman in her late 20s wearing a plain dark green
+hijab and a plain dark top, framed from the top of her head to her waist, she rests one hand on her stomach and looks
+slightly down and to the side with a mildly uncomfortable expression, subtle frown, mouth closed.
+Soft side light from the left, deep shadows on the right, plain dark forest-green background, shallow depth of
+field, natural skin texture, no makeup look, realistic editorial photography, high detail.
+No text, no logos, no jewellery, no busy background.
 ```
 
-**F8, masalah (wanita pegang perut)**
+### G2, wanita senyum pegang gelas (gambar, guna G1 sebagai rujukan wajah)
+
 ```
-Close-up of a Malaysian woman in her late 20s wearing a plain dark top, she places one hand on her stomach and looks
-down, slightly uncomfortable, subtle frown, mouth closed, no speaking, soft side light, shallow depth of field.
+Vertical 9:16 photograph of the same woman as the reference image (same face, same plain dark green hijab), now in a
+plain light cream top, framed from the top of her head to her chest, she smiles naturally with her mouth closed and
+holds a clear glass of pale yellow-green drink near her chin with one hand, relaxed, fresh and happy.
+Warm soft morning key light from the front-left, gentle glow around her, plain dark forest-green background, shallow
+depth of field, natural skin texture, realistic editorial photography, high detail.
+No text, no logos, no straw, no busy background.
 ```
 
-**F9, hasil (wanita senyum dengan gelas)**
-```
-Medium close-up of the same Malaysian woman in her late 20s, plain light top, she smiles naturally and lifts a glass of
-pale yellow-green drink near her face, relaxed and fresh, mouth closed smile, no speaking, warm morning key light.
-```
-(Guna satu gambar wajah yang sama sebagai *ingredient* untuk F8 dan F9 supaya orangnya sama.)
+Nota G1/G2: muka dan tudung akan jadi halftone hitam-putih, jadi warna baju/tudung tak kritikal; yang penting muka
+jelas, latar gelap kosong, dan orangnya sama dalam kedua-dua gambar. Kalau tak nak tudung, buang perkataan hijab.
+
+---
 
 ## 4. Aset yang aku sediakan sendiri
-- Cutout kotak, sachet, gelas: dari gambar sebenar (minta gambar lurus dari depan, latar kosong).
+- Cutout kotak dan sachet dari gambar sebenar; animasi sachet dikoyak + serbuk keluar dalam HyperFrames.
 - Ilustrasi usus ukiran vintaj: gambar anatomi lama domain awam, diwarnakan krim-hijau.
 - Botol/bekas generik, ikon, coretan, bulatan, buih, kilauan, peralihan: dibina dalam HyperFrames.
 - SFX: whoosh, impact, klik, sparkle, ping sedia ada + glitch, kain, buah jatuh (cari baru).
 
 ## 5. Senarai semak sebelum mula bina
 - [ ] VO dirakam (wav, bilik senyap)
-- [ ] F2-F5, F7-F9 dijana (F1 dan F6 pilihan)
-- [ ] Gambar lurus: kotak depan, sachet, (sisi kotak kalau ada)
+- [ ] F3, F5, F7 dijana
+- [ ] G1, G2 dijana
+- [ ] Gambar lurus: kotak depan + sachet, latar kosong, tanpa tangan
 - [ ] Sahkan klaim + nak CTA atau tidak
