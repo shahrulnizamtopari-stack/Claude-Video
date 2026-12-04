@@ -7,9 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"Perpaduan": "perpaduan", "Amno": "UMNO", "Amno,": "UMNO,", "selesaikannya.": "selesaikannya,", "Salah": "salah", "dulu,": "dulu!", "Menet": "minit",
-       "Mesyuarat": "mesyuarat", "Nafi": "nafi", "Kerajaan": "kerajaan"}
-JOIN = {("Hana.", "Yuh!"): "Hannah Yeoh!"}
+FIX = {"je.": "je!", "betul.": "peta.", "Abdur": "Abdul", "Mahadir,": "Mahathir,", "2x": "dua kali", "juara,": "juara!", "On": "Onn", "dulu,": "dulu!", "bawah.": "bawah!"}
+JOIN = {}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
@@ -18,8 +17,9 @@ for w in W:
 W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"pecah", "Najib?", "10", "November,", "tahanan", "rumah", "Langgak", "Duta.", "kemelut", "UMNO", "DAP.", "empat", "pilihan", "bubar", "Parlimen!",
-       "Zahid,", "tarik", "sokongan,", "tunggu", "dulu!", "18", "minit", "tersebar.", "tak", "setuju", "Peguam", "Negara", "Hannah Yeoh!", "nafi", "Parlimen", "dibubar", "Komen"}
+KEY = {"10", "empat", "negeri", "je!", "Kedah,", "Tunku", "pertama.", "Mahathir,", "24", "Pahang,", "juara!", "Razak,", "Najib", "Ismail", "Sabri.", "3",
+       "Johor,", "Hussein", "Onn", "Muhyiddin", "Pulau", "Pinang,", "Pak", "Lah", "Anwar", "tunggu", "dulu!", "Sabah", "Sarawak,", "63", "belum", "Kelantan,",
+       "Terengganu,", "Perak,", "Selangor", "seterusnya?", "Komen"}
 SOFT = set()
 
 words = []
@@ -31,6 +31,7 @@ for i, w in enumerate(W):
     nxt = W[i + 1]["text"] if i + 1 < len(W) else ""
     if words and re.search(r"[.?!]$", words[-1]["t"]) and t[:1].islower(): t = t[:1].upper() + t[1:]
     if not words: t = t[:1].upper() + t[1:]
+    if t == "PM," and words and words[-1]["t"] == "orang": t = "PM!"
     if t == "Najib." and len(words) < 8: t = "Najib?"
     if t == "Parlimen." and nxt == "Presiden": t = "Parlimen!"
     if t == "Menteri" and nxt == "DAP,": t = "menteri"
@@ -86,10 +87,10 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "pecah": at("pecah"), "nov10": at("10"), "tinggi": at("Tinggi"), "langgak": at("Langgak"), "isu": at("Isu"), "kemelut": at("kemelut"), "empat": at("empat"),
-  "salah": at("salah"), "presiden": at("Presiden"), "zahid": at("Zahid"), "anthony": at("Anthony"), "tarik": at("tarik"), "tunggu": at("tunggu"),
-  "n18": at("18"), "minit": at("minit"), "tersebar": at("tersebar"), "dalam2": at("Dalam", 2), "dua": at("dua"), "peguam": at("Peguam"), "hannah": at("Hannah Yeoh"),
-  "anwar": at("Anwar"), "nafi": at("nafi"), "jadi": at("Jadi"), "patut": at("patut"), "komen": at("Komen"),
+  "empat": at("empat"), "jom": at("Jom"), "kedah": at("Kedah"), "tunku": at("Tunku"), "pertama": at("pertama"), "mahathir": at("Mahathir"), "n24": at("24"),
+  "pahang": at("Pahang"), "razak": at("Razak"), "najib": at("Najib"), "ismail": at("Ismail"), "tiga": at("3"), "johor": at("Johor"), "hussein": at("Hussein"),
+  "muhyiddin": at("Muhyiddin"), "pinang": at("Pinang"), "paklah": at("Lah"), "anwar": at("Anwar"), "sekarang": at("sekarang"), "tunggu": at("tunggu"),
+  "sabah": at("Sabah"), "n63": at("63"), "belum": at("belum"), "kelantan": at("Kelantan"), "jadi": at("Jadi", 2), "mana": at("mana"), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
