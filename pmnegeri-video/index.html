@@ -570,6 +570,7 @@ function renderAt(t) {
   fade.style.opacity = clamp((t - (DURATION - 0.45)) / 0.4);
 }
 window.__renderAt = renderAt;
+window.__proj = (la, lo) => g.project(la, lo);
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
 window.__timelines = window.__timelines || {};
 const tl0 = gsap.timeline({ paused: true });
