@@ -20,7 +20,13 @@ pengguna Threads tak dinamakan.
 | 09 | Isnin ni, dia dijangka beri penjelasan di Dewan Rakyat. | Kalendar **ISNIN 7 DIS** · foto Dewan |
 | 10 | Pada korang, patut letak jawatan… atau beri peluang? Tulis YA atau TAK kat komen. | Poll **YA / TAK** · outro |
 
-## Versi ringkas (draf 2, untuk rakam VO, ~120 patah, ~45 s)
+## Versi ringkas (draf 3, untuk rakam VO, ~115 patah, ~45 s)
+
+Patut ke Menteri Pendidikan letak jawatan? Tahun lepas, isu buli memuncak. Pemuda PAS Selangor gelar dia menteri paling mengecewakan dalam kabinet. Ramai ibu bapa pula marah: UPSR dah tak ada, PT3 pun tak ada. Dan dia tetap tak nak kembalikan. Fadhlina jawab: desakan tu bukan tanda gagal, tapi panggilan untuk buat lebih baik. Tapi minggu ni… soalan SPM bocor. Tiga guru ditahan. Dia minta maaf, dan kata: saya bertanggungjawab. Peliknya, ramai cikgu pula pertahankan dia. Jadi bila sistem bocor… siapa patut tanggung? Menteri di atas, atau yang buat salah di bawah? Pada korang, letak jawatan… atau beri peluang? Tulis YA atau TAK.
+
+Nota fakta: UPSR (Apr 2021) dan PT3 (Jun 2022) dimansuhkan oleh Radzi Jidin, bukan Fadhlina. Fadhlina yang tolak kembalikan (Utusan Sep 2024, TRP Nov 2024). Ranking/nombor dalam kelas: tiada sumber sahih dia mansuhkan, tak masuk.
+
+## Versi ringkas (draf 2, tak guna, untuk rakam VO, ~120 patah, ~45 s)
 
 Patut ke Menteri Pendidikan letak jawatan? Tahun lepas, isu buli memuncak. Pemuda PAS Selangor gelar dia menteri paling mengecewakan dalam kabinet. Fadhlina jawab: desakan tu bukan tanda gagal, tapi panggilan untuk buat lebih baik. Tapi minggu ni… kertas SPM bocor. Sejarah kena ulang. Tiga guru ditahan. Dia minta maaf, dan kata: sebagai Menteri Pendidikan, saya bertanggungjawab. Peliknya, ramai cikgu pula pertahankan dia. Kerja dipermudah. Tak ada lagi keputusan mengejut. Jadi bila sistem bocor… siapa patut tanggung? Menteri di atas, atau yang buat salah di bawah? Isnin ni, dia dijangka jawab di Dewan Rakyat. Pada korang, letak jawatan… atau beri peluang? Tulis YA atau TAK.
 
