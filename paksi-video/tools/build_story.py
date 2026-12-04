@@ -7,10 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"dollar,": "dolar…", "dollar": "dolar", "860": "RM860", "Nadir": "nadir", "Bumi.": "bumi.", "Bumi": "bumi", "Size": "Saiz?", "linas": "Lynas", "dikwantan,": "di Kuantan,",
-       "ributan.": "ribu tan.", "karun.": "karun…", "gimmick.": "gimik?", "komen": "Komen", "kabarwa!": "kat bawah.", "tunggu,": "tunggu.", "lokasi": "Lokasi?", "kuncinya,": "kuncinya:",
-       "tulis": "tulis:", "rasa,": "rasa:", "lagi,": "lagi:", "Masalahnya,": "Masalahnya…", "tahu,": "tahu…"}
-JOIN = {}
+FIX = {"nuclear": "nuklear", "Jong-un": "Jong Un", "december,": "Disember:", "penting.": "\u201cpenting\u201d.", "perarahkan": "perarakan", "Abang": "abang", "Tirikim": "tiri Kim",
+       "Saraw": "saraf", "Comment": "Komen", "dua.": "dua…", "sekarang.": "sekarang:", "risau,": "risau…", "Ingat,": "Ingat:", "menarik,": "menarik:", "kata,": "kata:"}
+JOIN = {("tanda", "tangan"): "tandatangan", ("di", "hantar"): "dihantar"}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
@@ -22,8 +21,8 @@ for k in range(len(W) - 1):
     if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
 DROP = set()
 DISPLAY = {}
-KEY = {"harta", "karun", "200", "RM860", "mana.", "nadir", "bumi.", "telefon", "elektrik,", "pejuang.", "China.", "90%", "panik.", "sebulan,", "300", "didedahkan.", "Saiz?",
-       "tiada", "butiran.", "Malaysia", "16", "juta", "800", "Lynas", "kaya-kaya?", "275", "ribu tan.", "hutan.", "karun…", "gimik?", "lombong", "hutan?"}
+KEY = {"nuklear", "rapat.", "China,", "Rusia,", "Utara.", "kereta", "api", "Beijing.", "\u201cpenting\u201d.", "kedaulatan", "keselamatan.", "disebut?", "rasmi.", "sebaris",
+       "pertahanan", "11", "ribu", "satu", "sekutu", "Pakistan.", "KLIA2", "VX.", "putuskan", "hubungan", "paksi", "baru", "Amerika?", "terbahagi", "dua…", "lakonan", "politik?"}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -79,11 +78,12 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "harta": at("harta"), "n200": at("200"), "rm860": at("RM860"), "masalah": at("Masalahnya"), "nadir1": at("nadir"), "telefon": at("telefon"), "motor": at("motor"),
-  "jet": at("jet"), "satu": at("satu"), "china1": at("China"), "p90": at("90%"), "ketatkan": at("ketatkan"), "panik": at("panik"), "prabowo": at("Prabowo"),
-  "sebulan": at("sebulan"), "tembaga": at("tembaga"), "n300": at("300"), "tunggu": at("tunggu"), "lokasi": at("Lokasi"), "saiz": at("Saiz"), "cara": at("cara"),
-  "media": at("Media"), "tiada": at("tiada"), "malaysia": at("Malaysia"), "n16": at("16"), "n800": at("800"), "lynas": at("Lynas"), "kenapa": at("kenapa"),
-  "n275": at("275"), "hutan": at("hutan"), "jadi": at("jadi", 2), "gimik": at("gimik"), "lombong": at("lombong"), "hutan2": at("hutan", 2), "komen": at("Komen"),
+  "nuklear": at("nuklear"), "rapat": at("rapat"), "china": at("China"), "rusia": at("Rusia"), "korut": at("Korea"), "minggu": at("minggu"), "kereta": at("kereta"),
+  "beijing": at("Beijing"), "satu": at("Satu"), "xi1": at("Xi"), "penting": at("penting"), "korut2": at("Korea", 2), "kedaulatan": at("kedaulatan"), "tapi": at("Tapi"),
+  "disebut": at("disebut"), "nuklear2": at("nuklear", 2), "ingat": at("Ingat"), "xi3": at("Xi", 3), "putin": at("Putin"), "sebaris": at("sebaris"),
+  "perjanjian": at("perjanjian"), "malah": at("Malah"), "n11": at("11"), "lebih": at("Lebih"), "satu2": at("satu", 2), "bukan1": at("Bukan"), "pakistan": at("Pakistan"),
+  "korut6": at("Korea", 6), "malaysia": at("Malaysia"), "y2017": at("2017"), "klia": at("KLIA2"), "vx": at("VX"), "y2021": at("2021"), "putuskan": at("putuskan"),
+  "persoalan": at("Persoalannya"), "paksi": at("paksi"), "amerika": at("Amerika"), "korang": at("Korang"), "terbahagi": at("terbahagi"), "lakonan": at("lakonan"), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
