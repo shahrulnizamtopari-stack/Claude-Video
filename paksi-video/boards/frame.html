@@ -363,12 +363,17 @@ const FR = {
     { const r = g.project(56, 100), p = g.project(30, 69), k = g.project(40.2, 127); html(`<div class="ico" style="left:${r.x - 50}px;top:${r.y - 60}px;font-size:100px">❌</div><div class="ico" style="left:${p.x - 50}px;top:${p.y - 60}px;font-size:100px">❌</div><div class="ico" style="left:${k.x - 50}px;top:${k.y - 60}px;font-size:100px">✅</div>`); }
     gcard(920, `<div class="no">SEKUTU RASMI CHINA DALAM DUNIA</div><div class="num">1<span class="un"> SAHAJA</span></div><div class="ex"><b>KOREA UTARA · <i>PERJANJIAN 1961</i></b></div>`);
     capB(`China cuma ada <span class="r">satu sekutu rasmi</span> dalam dunia`); },
-  8() { const R8 = { lon0: 95, lon1: 132, lat0: -2, lat1: 44, ppd: 20 }; tint("my", MYf, R8, "rgba(40,110,255,.6)"); kpFlag(0.8);
-    arcL("cut1", R8, [[101.70, 2.74], [112, 20], [119, 30]], "#ff2d46", 6, [16, 12]); arcL("cut2", R8, [[121.5, 33], [124, 37], [125.75, 39.03]], "#ff2d46", 6, [16, 12]);
-    g.setView({ lat: 20, lon: 112, dist: 2.6, tilt: 8, yShift: 0.22 }); g.render(); locPin(2.74, 101.70, "KLIA2", "13 FEB 2017", true); locPin(...PY, "PYONGYANG", "", true);
-    { const p = g.project(31.5, 120.2); html(`<div class="ico" style="left:${p.x - 50}px;top:${p.y - 60}px;font-size:100px">✂️</div><div class="bq r" style="left:${p.x + 40}px;top:${p.y - 30}px;font-size:32px">HUBUNGAN PUTUS · 2021</div>`); }
-    gcard(950, `<div class="no">KLIA2 · 2017</div><div class="num" style="font-size:96px">☠️ VX<span class="un"> RACUN SARAF</span></div><div class="ex"><b>ABANG TIRI KIM <i>DIBUNUH</i> DI MALAYSIA</b></div>`);
+  8() { const R8 = { lon0: 95, lon1: 132, lat0: -2, lat1: 44, ppd: 20 }; tint("my", MYf, R8, "rgba(40,110,255,.45)");
+    g.setView({ lat: 2.85, lon: 101.70, dist: 0.14, tilt: 14, yShift: 0.25 }); g.render(); locPin(2.745, 101.70, "KLIA2 · SEPANG", "13 FEB 2017", true);
+    html(`<div style="position:absolute;left:90px;top:300px;width:900px;height:600px;border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:rotate(-2deg)"><img src="../assets/archive/klia2.jpg" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;left:12px;bottom:12px;font:700 18px Mono;color:#fff;background:rgba(0,0,0,.65);padding:6px 10px;border-radius:4px;letter-spacing:2px">DEWAN BERLEPAS KLIA2 · FOTO: MORIO / WIKIMEDIA CC BY-SA 4.0</div></div>`);
+    html(`<div style="position:absolute;left:640px;top:700px;width:330px;height:410px;border:4px solid #fff;border-radius:14px;background:linear-gradient(#2a2f38,#11141a);box-shadow:0 20px 60px rgba(0,0,0,.7);transform:rotate(3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9aa3ad;font:800 26px Inter;text-align:center"><div style="font-size:150px;opacity:.5">👤</div>[ FOTO KIM JONG-NAM ]<div style="font:700 16px Mono;margin-top:6px">dari kau / sumber berlesen</div></div>`);
+    gcard(1130, `<div class="no">KIM JONG-NAM · ABANG TIRI KIM JONG UN</div><div class="num" style="font-size:90px">☠️ VX<span class="un"> RACUN SARAF</span></div>`);
     capB(`abang tiri Kim dibunuh di KLIA2 <span class="r">dengan racun saraf VX</span>`); },
+  10() { const R8 = { lon0: 95, lon1: 132, lat0: -2, lat1: 44, ppd: 20 }; tint("my", MYf, R8, "rgba(40,110,255,.6)"); kpFlag(0.8);
+    arcL("cut1", R8, [[101.70, 2.74], [112, 20], [119, 30]], "#ff2d46", 6, [16, 12]); arcL("cut2", R8, [[121.5, 33], [124, 37], [125.75, 39.03]], "#ff2d46", 6, [16, 12]);
+    g.setView({ lat: 20, lon: 112, dist: 2.6, tilt: 8, yShift: 0.22 }); g.render(); locPin(2.74, 101.70, "KUALA LUMPUR", "", true); locPin(...PY, "PYONGYANG", "", true);
+    { const p = g.project(31.5, 120.2); html(`<div class="ico" style="left:${p.x - 50}px;top:${p.y - 60}px;font-size:100px">✂️</div><div class="bq r" style="left:${p.x + 40}px;top:${p.y - 30}px;font-size:32px">HUBUNGAN PUTUS · 2021</div>`); }
+    capB(`Tahun 2021, Korea Utara <span class="r">putuskan hubungan dengan Malaysia</span>`); },
   9() { tint("cn", CNx, CNR, "rgba(222,41,16,.6)"); tint("ru", RUf, RUR, "rgba(213,43,30,.5)"); kpFlag(0.8); const ALL = { lon0: 20, lon1: 140, lat0: 20, lat1: 70, ppd: 10 }; arcL("tri", ALL, [[MO[1], MO[0]], [BJ[1], BJ[0]], [PY[1], PY[0]], [MO[1], MO[0]]], "#ffde00", 5);
     g.setView({ lat: 48, lon: 95, dist: 4.4, tilt: 8, yShift: 0.18 }); g.render();
     html(`<div class="title" style="top:280px"><div class="c" style="font-size:54px">PAKSI BARU CABAR AMERIKA?</div></div>`);
