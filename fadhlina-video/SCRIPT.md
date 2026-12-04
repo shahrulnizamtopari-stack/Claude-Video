@@ -20,7 +20,11 @@ pengguna Threads tak dinamakan.
 | 09 | Isnin ni, dia dijangka beri penjelasan di Dewan Rakyat. | Kalendar **ISNIN 7 DIS** · foto Dewan |
 | 10 | Pada korang, patut letak jawatan… atau beri peluang? Tulis YA atau TAK kat komen. | Poll **YA / TAK** · outro |
 
-## Versi satu perenggan (untuk rakam VO)
+## Versi ringkas (draf 2, untuk rakam VO, ~120 patah, ~45 s)
+
+Patut ke Menteri Pendidikan letak jawatan? Tahun lepas, isu buli memuncak. Pemuda PAS Selangor gelar dia menteri paling mengecewakan dalam kabinet. Fadhlina jawab: desakan tu bukan tanda gagal, tapi panggilan untuk buat lebih baik. Tapi minggu ni… kertas SPM bocor. Sejarah kena ulang. Tiga guru ditahan. Dia minta maaf, dan kata: sebagai Menteri Pendidikan, saya bertanggungjawab. Peliknya, ramai cikgu pula pertahankan dia. Kerja dipermudah. Tak ada lagi keputusan mengejut. Jadi bila sistem bocor… siapa patut tanggung? Menteri di atas, atau yang buat salah di bawah? Isnin ni, dia dijangka jawab di Dewan Rakyat. Pada korang, letak jawatan… atau beri peluang? Tulis YA atau TAK.
+
+## Versi panjang (draf 1, tak guna)
 
 Patut ke Menteri Pendidikan letak jawatan? Ramai kata ya. Tapi ramai cikgu pula kata… dia menteri terbaik setakat ni. Fadhlina Sidek. Menteri Pendidikan sejak Disember 2022. Wanita pertama pegang jawatan ni dalam sejarah Malaysia. Ogos 2025, ketika isu buli memuncak, Pemuda PAS Selangor desak dia letak jawatan. Malah gelar dia menteri paling mengecewakan dalam kabinet. Oktober, memorandum pula diserahkan di luar Parlimen. Jawapan dia? Desakan letak jawatan tu bukan tanda gagal. Tapi panggilan untuk buat lebih baik. Tapi minggu ni… kertas SPM bocor. Sejarah kena ulang. Tiga guru ditahan. Fadhlina minta maaf. Dia sebut kebocoran tu satu pengkhianatan. Tiada individu akan dilindungi. Dan katanya, sebagai Menteri Pendidikan, dia bertanggungjawab. Tapi buka Threads, ramai cikgu pertahankan dia. Rancangan mengajar dipermudah. Internet sekolah ditambah. Tak ada lagi keputusan mengejut. Ada yang tulis: dia tak sempurna, tapi jauh lebih baik dari sebelum ni. Jadi persoalannya: bila sistem bocor, siapa patut tanggung? Menteri di atas… atau yang buat salah di bawah? Isnin ni, dia dijangka beri penjelasan di Dewan Rakyat. Pada korang, patut letak jawatan… atau beri peluang? Tulis YA atau TAK kat komen.
 
