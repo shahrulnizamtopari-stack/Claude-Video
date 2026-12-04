@@ -153,6 +153,9 @@ AI pour clip + animated hook), `nuklear-video/` (top 5 countdown with caricature
   animated diagrams, not just cards over the map. Ask before speeding the VO up (recent videos kept it as recorded).
 - **Caricature pairs must face each other** (user caught Prabowo/Anwar facing away on a cover). Check each figure's
   facing direction and mirror with `transform:scaleX(-1)` when needed, in the film and on the cover.
+- **Faster final render (user choice, Dec 2026):** the user does NOT use the transparent captions .mov. Render the full film
+  in ONE pass (`render --quality delivery --variables '{"previewScale":1,"layer":0}'`), then `tools/remix_audio.sh` for the
+  loud VO mix. No separate captions layer, no overlay step. (This overrides the two-layer rule for map videos.)
 - **No local server?** If starting `python3 -m http.server` is refused, take stills with Playwright `page.route`
   serving files from disk (a small `snapr.cjs`), and `addStyleTag` to hide captions for the cover background.
 - **AI stills as B-roll** work: show them in the window with a slow push (Ken Burns) and, for gold, a light sweep.
