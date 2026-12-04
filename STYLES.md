@@ -62,6 +62,44 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ---
 
+## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
+
+![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)
+
+**Rupa:** talking head + B-roll dalam bilik malap. Gradient hitam dari bawah, grade gelap, warna merah kekal kaya.
+Kapsyen dua tingkat: baris kecil putih + frasa utama **kuning**, keluar ikut suara. Grafik minimum: spotlight dan
+highlight nipis pada kotak masa nama produk disebut, kad **kaca gelap** untuk checklist (di tengah) dan CTA beg kuning.
+
+**Sesuai untuk:** video **TikTok affiliate** yang nak rasa premium dan tenang. Datang sekali dengan skrip tiruan dan
+prompt Google Flow 4 × 10 saat.
+
+**Contoh projek:** `careleaf-beetroot/`, `careleaf-beetroot-2/`
+
+**Cara minta:**
+> "Edit footage ni guna **UGC style 1**."
+
+---
+
+## 🔥 UGC style 2: PUNCH (video affiliate / UGC yang "power")
+
+![PUNCH: Careleaf](docs/styles/punch-careleaf.jpg)
+
+**Rupa:** talking head + B-roll. Kapsyen italic tebal huruf besar, keluar satu perkataan satu masa ikut suara.
+Perkataan penting **hijau lime bercahaya**, perkataan "masalah" **merah**. Babak masalah jadi **hitam putih** lalu
+flash cahaya oren balik ke warna. Jubin nombor lime (2 = 5, 1-2-3 jadi PEACH / ZERO SUGAR / HALAL), kad putih
+bertindan, timer bulat, produk dalam kad atas latar putih-lime, zoom punch-in hampir setiap ayat, butang beg kuning di hujung.
+
+**Sesuai untuk:** video **TikTok affiliate** dengan footage orang bercakap (UGC / AI-UGC) yang nak rasa laju dan bertenaga.
+Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`kitsui-fiber/`).
+
+**Contoh projek:** `careleaf-gummies/`
+
+**Cara minta:**
+> "Edit footage ni guna **UGC style 2**."
+> "Edit footage ni guna style **PUNCH**."
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
