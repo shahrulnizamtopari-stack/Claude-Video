@@ -53,6 +53,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .tl3{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between}
 .tl3 div{text-align:center;width:200px}.tl3 b{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 10px;border:5px solid #9aa3ad;background:#0b0d12}
 .tl3 i{display:block;font:700 28px Mono;font-style:normal}.tl3 u{display:block;font:700 18px Mono;text-decoration:none;color:#9aa3ad;margin-top:4px}
+.sq{position:absolute;background:#f4f1ea;padding:14px 14px 56px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.sq img{display:block;object-fit:cover}
+.sq .cap2{position:absolute;left:16px;right:16px;bottom:14px;font:700 20px Mono;color:#3a3f47;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.sq .lv{position:absolute;left:26px;top:26px;font:700 20px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
 </style></head><body>
 <style>
 .clock{position:absolute;font:700 150px/1 Mono;letter-spacing:-4px}
@@ -84,6 +88,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .tl3{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between}
 .tl3 div{text-align:center;width:200px}.tl3 b{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 10px;border:5px solid #9aa3ad;background:#0b0d12}
 .tl3 i{display:block;font:700 28px Mono;font-style:normal}.tl3 u{display:block;font:700 18px Mono;text-decoration:none;color:#9aa3ad;margin-top:4px}
+.sq{position:absolute;background:#f4f1ea;padding:14px 14px 56px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.sq img{display:block;object-fit:cover}
+.sq .cap2{position:absolute;left:16px;right:16px;bottom:14px;font:700 20px Mono;color:#3a3f47;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.sq .lv{position:absolute;left:26px;top:26px;font:700 20px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
 </style></head><body>
 <div class="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
 <div id="ov"></div>
@@ -96,6 +104,7 @@ const hud = (l, r, c) => H(`<div class="hud"><span>${l}</span><span style="color
 const cap = (done, cur, c) => H(`<div class="cap">${done} <span style="color:${C[c]}">${cur}</span><span class="c" style="background:${C[c]}"></span></div>`);
 const paper = (x, y, s, stamp) => H(`<div class="ico" style="left:${x}px;top:${y}px;transform:rotate(-6deg) scale(${s})"><svg width="300" height="380" viewBox="0 0 300 380"><rect x="6" y="6" width="288" height="368" rx="14" fill="#e9eef3"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="40" y="${90+i*36}" width="${[220,200,180,220,160,210,140][i]}" height="12" rx="6" fill="#b9c2cc"/>`).join("")}<text x="40" y="60" font-family="Mono" font-weight="700" font-size="28" fill="#07090c">SPM 2026</text></svg>${stamp ? `<div class="stamp" style="left:40px;top:150px;font-size:50px;padding:6px 18px">${stamp}</div>` : ""}</div>`);
 const ph = (src, top, h, cr, lv, pos = "50% 50%", extra = "") => H(`<div class="ph" style="top:${top}px;height:${h}px;${extra}"><img src="../assets/photos/${src}" style="object-position:${pos}">${lv ? `<div class="lv">${lv}</div>` : ""}<div class="cr">${cr}</div></div>`);
+const sq = (src, left, top, size, cr, lv, rot = -2, pos = "50% 50%") => H(`<div class="sq" style="left:${left}px;top:${top}px;transform:rotate(${rot}deg)"><img src="../assets/photos/${src}" style="width:${size}px;height:${size}px;object-position:${pos}">${lv ? `<div class="lv">${lv}</div>` : ""}<div class="cap2">${cr}</div></div>`);
 const sil = (c, lab, sub) => `<div style="text-align:center;width:250px"><svg width="140" height="185" viewBox="0 0 44 58"><circle cx="22" cy="14" r="11" fill="${c}"/><path d="M2 58 Q2 30 22 30 Q42 30 42 58Z" fill="${c}"/></svg><div style="font:800 34px Inter;margin-top:8px">${lab}</div><div class="mono" style="font-size:18px;color:#9aa3ad;margin-top:4px">${sub}</div></div>`;
 const cctv = (top, h, ts, inner) => H(`<div class="cctv" style="top:${top}px;height:${h}px">${inner}<div class="grain"></div><div class="ts">CAM 02 · ${ts}</div><div class="rec">● REC</div></div>`);
 const FR = {
@@ -105,32 +114,33 @@ const FR = {
     H(`<div class="stamp" style="left:180px;top:780px;font-size:62px">ANAK: CALON SPM</div>`);
     cap("Dan anak dia… calon", "SPM.", "hot"); },
   2() { H(`<div class="bg" style="background-image:url(perak-bg.jpg)"></div>`); glow("hot"); hud("POLIS PERAK · 2 DIS", "▲ 3 GURU DITAHAN", "hot");
-    ph("polis-rtm.jpg", 520, 380, "Foto: RTM", "KETUA POLIS PERAK · SIDANG MEDIA", "50% 30%");
-    H(`<div style="position:absolute;left:80px;top:940px;font:800 54px/1.15 Inter">"Tiada kaitan dengan bilik kebal… <span style="color:${C.hot}">hanya kawan</span> kepada suspek pertama."</div>`);
+    sq("polis-rtm.jpg", 210, 300, 620, "FOTO: RTM · KETUA POLIS PERAK", "", -2, "62% 40%");
+    H(`<div style="position:absolute;left:80px;top:1010px;font:800 44px/1.15 Inter">"Tiada kaitan dengan bilik kebal… <span style="color:${C.hot}">hanya kawan</span> kepada suspek pertama."</div>`);
     cap("Tapi anaknya ambil", "SPM.", "hot"); },
   3() { H(`<div class="bg" style="background-image:url(perak-bg.jpg);opacity:.45"></div>`); glow("hot"); hud("3 SUSPEK · PERANAN", "▲ REMAN 2–5 DIS", "hot");
     H(`<div style="position:absolute;left:0;right:0;top:360px;display:flex;justify-content:center;gap:10px">${sil("#e9eef3", "🔢 KOD", "PENYELIA KAWASAN")}${sil("#e9eef3", "🔑 KUNCI", "PEMEGANG ANAK KUNCI")}${sil("#ff3b30", "👤 KAWAN", "ANAK CALON SPM")}</div>`);
     H(`<div class="tag" style="position:absolute;left:80px;top:820px;color:${C.warm}">3 GURU LELAKI · 47–59 TAHUN</div>`);
     cap("Dan seorang pemegang anak", "kunci.", "hot"); },
   4() { glow("warm"); hud("MENURUT LAPORAN · KOSMO", "● PENYELIA KAWASAN", "warm");
-    H(`<div style="position:absolute;left:70px;top:330px;font:700 300px/1 Mono;color:${C.warm};text-shadow:0 0 60px rgba(255,154,60,.4)">14</div><div style="position:absolute;left:84px;top:650px;font:800 56px Inter">TAHUN PENGALAMAN<br><span style="color:${C.warm}">JAGA BILIK KEBAL</span></div>`);
-    ph("lp-utusan.jpg", 820, 300, "Foto: Utusan", "SIDANG MEDIA LP & POLIS", "50% 30%");
+    H(`<div style="position:absolute;left:70px;top:330px;font:700 300px/1 Mono;color:${C.warm};text-shadow:0 0 60px rgba(255,154,60,.4)">14</div><div style="position:absolute;left:84px;top:640px;font:800 44px/1.15 Inter">TAHUN<br>PENGALAMAN<br><span style="color:${C.warm}">JAGA BILIK<br>KEBAL</span></div>`);
+    sq("lp-utusan.jpg", 470, 640, 440, "FOTO: UTUSAN · SIDANG MEDIA", "", 3, "55% 40%");
     cap("Empat belas tahun pengalaman jaga bilik", "kebal.", "warm"); },
   5() { glow("hot"); hud("REHOOK", "▲ SEMINGGU SEBELUM SPM", "hot");
     cctv(330, 520, "16-11-2026 · BILIK KEBAL", `<svg width="920" height="520"><rect x="320" y="120" width="280" height="360" fill="none" stroke="#2f3a33" stroke-width="6"/><circle cx="560" cy="300" r="10" fill="#2f3a33"/></svg>`);
     H(`<div class="tl3" style="top:920px">${[["16 NOV", "CCTV", C.hot], ["23 NOV", "SPM MULA", "#e9eef3"], ["2 DIS", "DIUMUM", "#e9eef3"]].map(([d, s, c]) => `<div><b style="border-color:${c};background:${c === C.hot ? c : "#0b0d12"}"></b><i style="color:${c}">${d}</i><u>${s}</u></div>`).join("")}</div>`);
     cap("Seminggu sebelum SPM", "bermula.", "hot"); },
-  6() { glow("hot"); hud("CCTV RASMI · LP", "▲ LANGGAR SOP", "hot");
-    cctv(330, 460, "16-11-2026 · 1 ORANG MASUK", `<svg width="920" height="460"><rect x="320" y="100" width="280" height="330" fill="none" stroke="#2f3a33" stroke-width="6"/><g transform="translate(460,280)"><circle cy="-80" r="28" fill="#ff3b30"/><path d="M-50 60 Q-50 -40 0 -40 Q50 -40 50 60Z" fill="#ff3b30"/></g></svg>`);
-    H(`<div style="position:absolute;left:80px;top:830px;font:800 50px Inter">SOP: <span style="text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:8px">2 ORANG</span> <span style="color:${C.hot}">→ 1 ORANG</span></div><div class="mono" style="position:absolute;left:80px;top:910px;font-size:28px;color:#9aa3ad">✂ KARUNG KESELAMATAN DIPOTONG & DITAMPAL</div>`);
-    cap("Padahal SOP wajib dua", "orang.", "hot"); },
+  6() { glow("hot"); hud("KLIP CCTV TULAR", "▲ BELUM DISAHKAN", "hot");
+    sq("cctv-tular-sinar.jpg", 200, 290, 640, "KLIP TULAR · SINAR HARIAN · MUKA DIKABUR", "● DIDAKWA", -2);
+    H(`<div class="stamp" style="left:420px;top:830px;font-size:52px">BELUM DISAHKAN</div>`);
+    H(`<div style="position:absolute;left:80px;top:1060px;font:800 40px Inter">SOP: <span style="text-decoration:line-through;text-decoration-color:${C.hot};text-decoration-thickness:7px">2 ORANG</span> <span style="color:${C.hot}">→ 1 ORANG MASUK</span></div>`);
+    cap("Tapi klip tu belum", "disahkan.", "hot"); },
   7() { glow("warm"); hud("GARIS MASA", "? BILA DIKESAN", "warm");
     H(`<div class="tl3" style="top:420px">${[["16 NOV", "CCTV"], ["23 NOV", "SPM MULA"], ["29–30 NOV", "KERTAS DIJAWAB"], ["2 DIS", "DIUMUM ULANG"]].map(([d, s], i) => `<div style="width:220px"><b style="border-color:${C.warm};background:${C.warm}"></b><i style="color:#e9eef3;font-size:26px">${d}</i><u>${s}</u></div>`).join("")}</div>`);
     H(`<div style="position:absolute;left:0;right:0;top:620px;text-align:center;font:italic 700 340px/1 Georgia,serif;color:${C.warm}">?</div><div style="position:absolute;left:0;right:0;top:980px;text-align:center;font:800 56px Inter">BILA SEBENARNYA DIKESAN?</div>`);
     cap("bila sebenarnya kebocoran ni", "dikesan?", "warm"); },
   8() { glow("hot"); hud("LEMBAGA PEPERIKSAAN", "▲ PALSU → DIULANG", "hot");
-    ph("senyap-thestar.jpg", 330, 420, "Foto: The Star", "", "60% 50%");
-    H(`<div class="stamp" style="left:110px;top:800px;font-size:56px;color:#9aa3ad;border-color:#9aa3ad">30 NOV: "PALSU"</div><div class="stamp" style="left:480px;top:930px;font-size:62px">2 DIS: DIULANG</div>`);
+    sq("senyap-thestar.jpg", 230, 300, 600, "FOTO: THE STAR", "", 2, "62% 50%");
+    H(`<div class="stamp" style="left:90px;top:860px;font-size:50px;color:#9aa3ad;border-color:#9aa3ad">30 NOV: "PALSU"</div><div class="stamp" style="left:470px;top:990px;font-size:56px">2 DIS: DIULANG</div>`);
     cap("Sejarah betul-betul kena", "ulang.", "hot"); },
   9() { glow("hot"); hud("HARIAN METRO · DIDAKWA", "▲ RM500 / SET", "hot");
     H(`<div style="position:absolute;left:70px;top:300px;font:700 220px/1 Mono;color:${C.hot};text-shadow:0 0 60px rgba(255,59,48,.5)">RM500</div><div style="position:absolute;left:84px;top:520px;font:800 52px Inter">SATU SET <span style="color:${C.warm}">· "BAYAR SEPARUH KALAU TAK YAKIN"</span></div>`);
