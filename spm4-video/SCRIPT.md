@@ -1,8 +1,8 @@
-# Skrip VO: "Kawan Penyelia, Anak Calon SPM" (draf 2, 3 Dis 2026)
+# Skrip VO: "Kawan Penyelia, Anak Calon SPM" (draf 3, 4 Dis 2026: tambah dakwaan dijual RM500)
 
 Siri SPM bocor, part 4 — sudut **bongkar** (fakta polis/LP sahaja). Gaya **READOUT + MAP** (Perak) + foto berita.
 Struktur: **hook (suspek 2) → 3 suspek → 14 tahun → rehook (16 Nov) → SOP → timeline → "palsu" → NUTP → soalan**.
-~220 patah perkataan, ~75 s.
+~240 patah perkataan, ~80 s.
 
 Prinsip: tiada nama / kaum / muka / "nak bersara" · fakta dipetik "polis kata", "menurut laporan" ·
 soalan tentang masa pengesanan = **soalan**, bukan tuduhan · suspek direman, belum didakwa · klip CCTV tular tidak ditunjuk.
@@ -17,12 +17,12 @@ soalan tentang masa pengesanan = **soalan**, bukan tuduhan · suspek direman, be
 | 06 | Dalam rakaman tu, seorang penyelia masuk seorang diri. Padahal SOP wajib dua orang. Karung keselamatan dipotong, kemudian ditampal semula. | Bingkai CCTV grafik (16-11 timestamp), 1 ikon masuk, "SOP: 2 ORANG" dipangkah |
 | 07 | Calon pula terus jawab kertas sampai akhir November. Pengumuman ulang, baru keluar dua Disember. Jadi soalannya: bila sebenarnya kebocoran ni dikesan? | Garis masa menyala titik demi titik · tanda **?** besar |
 | 08 | Malah, tiga puluh November, Lembaga Peperiksaan kata poster ulang kertas Sejarah tu palsu. Dua hari lepas tu, Sejarah betul-betul kena ulang. | Cop **PALSU** (30 NOV) → bertukar **DIULANG** (2 DIS) |
-| 09 | Kesatuan guru NUTP pula kata, ni bukan isu SOP. Ni isu integriti individu. | Kad petikan NUTP (HMetro) |
+| 09 REHOOK 2 | Dan sekarang, Harian Metro lapor: soalan bocor tu didakwa dijual. Lima ratus ringgit satu set. Dalam kumpulan Telegram yang ada lebih dua puluh lapan ribu pengguna. Siap tawar bayar separuh kalau tak yakin. Polis Perak kata, mereka tak menolak kemungkinan jual beli. | Kaunter **RM500 / SET** · ikon Telegram kabur + "28,600+ PENGGUNA" · tag **"BAYAR SEPARUH"** · cop **DIDAKWA** · petikan Ketua Polis Perak |
 | 10 | Ketiga-tiga suspek direman sampai lima Disember. Belum ada pertuduhan. Pada korang, salah individu… atau salah sistem? Komen kat bawah. | **REMAN → 5 DIS · BELUM DIDAKWA** · poll INDIVIDU / SISTEM · outro |
 
 ## Versi satu perenggan (untuk rakam VO)
 
-Dia tak kerja kat bilik kebal. Tapi dia kawan penyelia bilik kebal. Dan anak dia… calon SPM. Ni salah seorang daripada tiga guru yang polis tahan dalam kes SPM bocor. Polis kata, dia tak ada kaitan dengan bilik kebal. Tapi anaknya ambil SPM. Dua lagi? Seorang penyelia kawasan, yang pegang kod keselamatan. Dan seorang pemegang anak kunci. Dan menurut laporan, penyelia tu bukan orang baru. Empat belas tahun pengalaman jaga bilik kebal. Tapi yang paling pelik… rakaman CCTV bilik kebal tu bertarikh enam belas November. Seminggu sebelum SPM bermula. Dalam rakaman tu, seorang penyelia masuk seorang diri. Padahal SOP wajib dua orang. Karung keselamatan dipotong, kemudian ditampal semula. Calon pula terus jawab kertas sampai akhir November. Pengumuman ulang, baru keluar dua Disember. Jadi soalannya: bila sebenarnya kebocoran ni dikesan? Malah, tiga puluh November, Lembaga Peperiksaan kata poster ulang kertas Sejarah tu palsu. Dua hari lepas tu, Sejarah betul-betul kena ulang. Kesatuan guru NUTP pula kata, ni bukan isu SOP. Ni isu integriti individu. Ketiga-tiga suspek direman sampai lima Disember. Belum ada pertuduhan. Pada korang, salah individu… atau salah sistem? Komen kat bawah.
+Dia tak kerja kat bilik kebal. Tapi dia kawan penyelia bilik kebal. Dan anak dia… calon SPM. Ni salah seorang daripada tiga guru yang polis tahan dalam kes SPM bocor. Polis kata, dia tak ada kaitan dengan bilik kebal. Tapi anaknya ambil SPM. Dua lagi? Seorang penyelia kawasan, yang pegang kod keselamatan. Dan seorang pemegang anak kunci. Dan menurut laporan, penyelia tu bukan orang baru. Empat belas tahun pengalaman jaga bilik kebal. Tapi yang paling pelik… rakaman CCTV bilik kebal tu bertarikh enam belas November. Seminggu sebelum SPM bermula. Dalam rakaman tu, seorang penyelia masuk seorang diri. Padahal SOP wajib dua orang. Karung keselamatan dipotong, kemudian ditampal semula. Calon pula terus jawab kertas sampai akhir November. Pengumuman ulang, baru keluar dua Disember. Jadi soalannya: bila sebenarnya kebocoran ni dikesan? Malah, tiga puluh November, Lembaga Peperiksaan kata poster ulang kertas Sejarah tu palsu. Dua hari lepas tu, Sejarah betul-betul kena ulang. Dan sekarang, Harian Metro lapor: soalan bocor tu didakwa dijual. Lima ratus ringgit satu set. Dalam kumpulan Telegram yang ada lebih dua puluh lapan ribu pengguna. Siap tawar bayar separuh kalau tak yakin. Polis Perak kata, mereka tak menolak kemungkinan jual beli. Ketiga-tiga suspek direman sampai lima Disember. Belum ada pertuduhan. Pada korang, salah individu… atau salah sistem? Komen kat bawah.
 
 ## Semakan fakta
 Penuh dalam `research/spm-bocor-2026-cctv.md`.

@@ -22,10 +22,18 @@ suspek "ditahan / direman", belum didakwa · tiada spekulasi "nak bersara".
 | 30 Nov LP: poster "ulang kertas Sejarah" palsu, bukan kenyataan rasmi; 2 Dis: Sejarah K1 diulang | ✅ | Siakap Keli/Newswav 30 Nov; LP 2 Dis |
 | NUTP: "Ini bukan isu SOP bilik kebal, ini isu integriti individu" | ✅ | HMetro 3 Dis (tajuk) |
 | Bila kebocoran dikesan LP | ❌ | Tidak dinyatakan. VO hanya **bertanya**, tidak menuduh LP tahu awal. |
+| Soalan bocor **didakwa dijual RM500 setiap set**, tawar "bayar separuh kalau tak yakin" | ⚠️ | HMetro 2–3 Dis (tajuk); BH "Kertas SPM 2026 bocor dijual RM500 satu set?" (tajuk). VO: "didakwa". |
+| Tangkap layar dari kumpulan Telegram >28,600 pengguna | ⚠️ | BH/HMetro via ringkasan carian. VO: "lebih 28 ribu pengguna", "menurut laporan". |
+| Ketua Polis Perak: "Memang kita tidak menolak (kemungkinan jual beli), tetapi siasatan akan dibuat secara menyeluruh" | ✅ | UtusanMelayu+ 3 Dis |
+| Tiada tangkapan baharu selain 3 guru (3 Dis) | ✅ | UtusanMelayu+ 3 Dis |
+| Dakwaan tular suspek ahli PKR — dinafikan (Fahmi) | ⚠️ | HMetro tajuk sahaja. Tak guna dalam VO (politik). |
 | Kaum suspek / "nak bersara" | ❌ | Tiada dalam laporan arus perdana. Jangan sebut. |
 | Pertuduhan | ❌ | Belum ada. |
 
 ## Sumber
+- https://www.hmetro.com.my/mutakhir/2026/12/1443964/soalan-bocor-spm-2026-didakwa-dijual-rm500-setiap-set-siap-tawar-bayar
+- https://www.bharian.com.my/berita/nasional/2026/12/1741637/kertas-spm-2026-bocor-dijual-rm500-satu-set
+- https://utusanmelayuplus.com/soalan-spm-bocor-polis-siasat-kemungkinan-berlaku-jual-beli/
 - https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/12/02/spm-bocor-8-kertas-dijadual-semula-3-cikgu-ditahan
 - https://www.kosmo.com.my/2026/12/02/spm-bocor-penyelia-kawasan-ada-14-tahun-pengalaman-jaga-bilik-kebal/
 - https://www.hmetro.com.my/mutakhir/2026/12/1444016/ini-bukan-isu-sop-bilik-kebal-ini-isu-integriti-individu-nutp
