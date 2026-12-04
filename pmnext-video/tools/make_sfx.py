@@ -49,17 +49,20 @@ lvl = np.full(n, 0.04)
 lvl *= 1 - 0.95 * np.clip(1 - np.abs(tt - (T["tunggu"] + 1.2)) / 1.8, 0, 1)
 lvl *= np.clip((T["jadi"] - 0.5 - tt) / 1.0, 0, 1) * 0.5 + 0.5
 put(drone * lvl, 0, 1)
-for t in (T["jom"], T["pahang"] - 0.4, T["johor"] - 0.4, T["pinang"] - 0.4, T["tunggu"] + 0.3, T["kelantan"] - 0.4, T["jadi"] - 0.3):
+for t in (T["sabah"] - 0.3, T["y1963"], T["pm10"] - 0.3, T["paling"], T["tunggu"] + 0.3, T["suara"] - 0.4, T["jadi"] - 0.3):
     put(whoosh(.9), t, 0.35)
-put(impact(.6), 0.1, 0.6)
-for i in range(10): put(tick(), 0.2 + i * 0.12, 1)
-put(impact(.7), T["empat"] - 0.1, 0.85)
-for k in ("tunku", "mahathir", "razak", "najib", "ismail", "hussein", "muhyiddin", "anwar"): put(pop(), T[k] - 0.1, 0.8)
-put(pop(), T["paklah"] - 0.2, 0.8)
-put(impact(.6), T["n24"] - 0.05, 0.75); put(ping(990), T["pahang"] + 0.4, 0.5); put(impact(.5), T["tiga"], 0.6)
-put(impact(1.1), T["tunggu"], 1.1); put(pop(), T["sabah"], 0.7); put(pop(), T["sabah"] + 0.5, 0.7); put(impact(.8), T["n63"] + 0.3, 0.9)
-for i in range(4): put(pop(), T["kelantan"] + i * 0.55, 0.6)
-put(ping(990), T["komen"], 0.6)
+put(impact(.6), 0.05, 0.7); put(impact(.6), T["n10"], 0.6); put(impact(1.0), T["sabah"], 1.0)
+put(impact(.6), T["padahal"] + 0.45, 0.7); put(impact(.7), T["sama"], 0.8)
+for i in range(8): put(tick(), T["p60"] - 0.1 + i * 0.08, 0.8)
+for i in range(6): put(tick(), T["n56"] - 0.1 + i * 0.1, 0.8)
+put(impact(.8), T["perempat"], 0.9)
+for k in ("kedah", "pahang", "johor", "pinang"): put(pop(), T[k] - 0.1, 0.8)
+put(pop(), T["fadillah"] - 0.1, 0.8); put(ping(990), T["tpm"], 0.5); put(impact(.6), T["borneo"], 0.7)
+put(impact(1.1), T["tunggu"], 1.1); put(ping(880), T["kabinet"] - 0.2, 0.4)
+for i in range(8): put(tick(), T["pertiga"] - 0.1 + i * 0.08, 0.8)
+for i in range(16): put(tick(), T["sebab"] + 0.1 + i * 0.1, 0.6)
+put(impact(.8), T["sekat"], 0.9); put(impact(.7), T["suara"], 0.8); put(ping(990), T["pru"], 0.5)
+put(pop(), T["bila"], 0.8); put(impact(.7), T["atau2"], 0.8); put(ping(990), T["komen"], 0.6)
 
 pk = np.max(np.abs(out)); out = np.tanh(out / pk * 2.4); out = out / np.max(np.abs(out)) * 0.9  # soft-clip so ticks/whooshes are not buried under the big hits
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:

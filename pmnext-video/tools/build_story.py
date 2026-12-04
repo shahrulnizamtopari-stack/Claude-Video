@@ -7,8 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"je.": "je!", "betul.": "peta.", "Abdur": "Abdul", "Mahadir,": "Mahathir,", "2x": "dua kali", "juara,": "juara!", "On": "Onn", "dulu,": "dulu!", "bawah.": "bawah!"}
-JOIN = {}
+FIX = {"kursi":"kerusi","ini,":"ni,","10pm":"10 PM","1":"Satu","Fadilah":"Fadillah","timbalan":"Timbalan","kabinet":"Kabinet","dasarnya.":"dasarnya,","Tambah":"tambah","perlembagaan.":"Perlembagaan.","dulu.":"dulu!","16,":"16","bawah.":"bawah!"}
+JOIN = {("per","empat"):"perempat",("perempat","je."):"perempat je!",("per","tiga."):"pertiga.",("per","tiga,"):"pertiga,"}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
@@ -17,9 +17,7 @@ for w in W:
 W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"10", "empat", "negeri", "je!", "Kedah,", "Tunku", "pertama.", "Mahathir,", "24", "Pahang,", "juara!", "Razak,", "Najib", "Ismail", "Sabri.", "3",
-       "Johor,", "Hussein", "Onn", "Muhyiddin", "Pulau", "Pinang,", "Pak", "Lah", "Anwar", "tunggu", "dulu!", "Sabah", "Sarawak,", "63", "belum", "Kelantan,",
-       "Terengganu,", "Perak,", "Selangor", "seterusnya?", "Komen"}
+KEY = {"63","10","Sabah","Sarawak.","Sarawak?","sama-sama","60%","56","perempat je!","empat","Kedah,","Pahang,","Johor,","Pulau","Pinang.","Fadillah","Yusof,","pertama","Borneo","tunggu","dulu!","setuju","pertiga.","pertiga,","sekat","Borneo","takkan","pernah?","Komen"}
 SOFT = set()
 
 words = []
@@ -31,15 +29,8 @@ for i, w in enumerate(W):
     nxt = W[i + 1]["text"] if i + 1 < len(W) else ""
     if words and re.search(r"[.?!]$", words[-1]["t"]) and t[:1].islower(): t = t[:1].upper() + t[1:]
     if not words: t = t[:1].upper() + t[1:]
-    if t == "PM," and words and words[-1]["t"] == "orang": t = "PM!"
-    if t == "Najib." and len(words) < 8: t = "Najib?"
-    if t == "Parlimen." and nxt == "Presiden": t = "Parlimen!"
-    if t == "Menteri" and nxt == "DAP,": t = "menteri"
-    if t == "Ketua" and nxt in ("Agensi", "sebuah"): t = "ketua"
-    if t == "strategik" and nxt == "dari": t = "strategik."
-    if t == "AKPS" and nxt == "yang": t = "AKPS,"
-    if t == "Sekretariat." and words and words[-1]["t"] == "di": t = "sekretariat."
-    if t == "kerusi." and nxt == "Hari": t = "kerusi!"
+    if t == "tak" and nxt == "bawah!": t = "kat"
+    if t == "tak" and nxt == "bawah.": t = "kat"
     words.append({"t": t, "s": round(w["start"], 3), "e": round(w["end"], 3), "i": i})
 
 def key(w):
@@ -57,7 +48,7 @@ for w in words:
     if re.search(r"[.…?!]$", w["t"]) or (w["t"].endswith(",") and len(" ".join(x["t"] for x in cur)) > 12): flush()
 flush()
 # never end a group on a weak word
-WEAK = {"Perdana", "Timbalan", "di", "Ketua", "Abang", "Premier", "Istana", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
+WEAK = {"tahun", "Perdana", "Timbalan", "di", "Ketua", "Abang", "Premier", "Istana", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
 for k in range(len(groups) - 1):
     while groups[k] and groups[k][-1]["t"] in WEAK and len(groups[k]) > 1:
         groups[k + 1].insert(0, groups[k].pop())
@@ -87,10 +78,12 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "empat": at("empat"), "jom": at("Jom"), "kedah": at("Kedah"), "tunku": at("Tunku"), "pertama": at("pertama"), "mahathir": at("Mahathir"), "n24": at("24"),
-  "pahang": at("Pahang"), "razak": at("Razak"), "najib": at("Najib"), "ismail": at("Ismail"), "tiga": at("3"), "johor": at("Johor"), "hussein": at("Hussein"),
-  "muhyiddin": at("Muhyiddin"), "pinang": at("Pinang"), "paklah": at("Lah"), "anwar": at("Anwar"), "sekarang": at("sekarang"), "tunggu": at("tunggu"),
-  "sabah": at("Sabah"), "n63": at("63"), "belum": at("belum"), "kelantan": at("Kelantan"), "jadi": at("Jadi", 2), "mana": at("mana"), "komen": at("Komen"),
+  "n63": at("63"), "n10": at("10"), "tak": at("tak"), "sabah": at("Sabah"), "padahal": at("Padahal"), "y1963": at("1963"), "sama": at("sama-sama"),
+  "dua": at("Dua"), "p60": at("60%"), "tapi": at("Tapi"), "n56": at("56"), "n222": at("daripada"), "perempat": at("Satu"),
+  "pm10": at("10 PM"), "empat": at("empat"), "kedah": at("Kedah"), "pahang": at("Pahang"), "johor": at("Johor"), "pinang": at("Pulau"),
+  "paling": at("Paling"), "fadillah": at("Fadillah"), "tpm": at("Timbalan"), "borneo": at("Borneo"), "y2022": at("2022."),
+  "tunggu": at("tunggu"), "september": at("September"), "kabinet": at("Kabinet"), "tambah": at("tambah"), "tuntutan": at("Tuntutan"), "pertiga": at("pertiga."),
+  "sebab": at("Sebab"), "sekat": at("sekat"), "suara": at("Suara"), "pru": at("PRU"), "jadi": at("Jadi"), "bila": at("bila"), "atau2": at("Atau", 3), "komen": at("Komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
