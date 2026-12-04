@@ -151,6 +151,8 @@ AI pour clip + animated hook), `nuklear-video/` (top 5 countdown with caricature
   plot-twist + 3 re-hooks), `rohingya-video/` (ICJ ruling, camera flies Asia → Africa → Asia via a high midpoint key),
   `myid-gaduh-video/` (user's own script, Sukarno vs Tunku). The user likes extra visual life: flags, caricatures, simple
   animated diagrams, not just cards over the map. Ask before speeding the VO up (recent videos kept it as recorded).
+- **Caricature pairs must face each other** (user caught Prabowo/Anwar facing away on a cover). Check each figure's
+  facing direction and mirror with `transform:scaleX(-1)` when needed, in the film and on the cover.
 - **No local server?** If starting `python3 -m http.server` is refused, take stills with Playwright `page.route`
   serving files from disk (a small `snapr.cjs`), and `addStyleTag` to hide captions for the cover background.
 - **AI stills as B-roll** work: show them in the window with a slow push (Ken Burns) and, for gold, a light sweep.
