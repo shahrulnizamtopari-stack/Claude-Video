@@ -1,0 +1,270 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"DM Serif";src:url(../assets/fonts/DMSerifDisplay.woff2)}
+@font-face{font-family:"Marker";src:url(../assets/fonts/PermanentMarker.woff2)}
+@font-face{font-family:"Courier Prime";src:url(../assets/fonts/CourierPrime.woff2)}
+@font-face{font-family:"Special Elite";src:url(../assets/fonts/SpecialElite.woff2)}
+:root{
+  --paper:#ece3cf; --paper2:#e3d8bf; --ink:#1e1b17; --dim:#6d6455;
+  --hl:#ffd84a; --red:#d9412b; --teal:#2f6f73; --grey:#b9b2a4; --white:#fbf8f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1a18;font-family:"Inter",sans-serif;color:#ece6da;padding:40px;width:1350px}
+h1{font-family:"DM Serif";font-weight:400;font-size:40px;letter-spacing:-.3px}
+.sub{color:#a59d8f;margin:6px 0 14px;font-size:15px;line-height:1.5}
+.kit{display:flex;gap:10px;align-items:center;margin-bottom:28px;font-size:13px;color:#a59d8f}
+.kit i{display:inline-block;width:26px;height:26px;border-radius:4px;border:1px solid #0004}
+.grid{display:grid;grid-template-columns:repeat(3,405px);gap:36px 32px}
+.cell .no{font:700 13px "Courier Prime";color:#bdb4a4;margin:12px 0 4px;letter-spacing:.5px}
+.cell .vo{font-size:14px;line-height:1.45;color:#e2dbcd}
+.cell .fx{font-size:12px;line-height:1.45;color:#958c7d;margin-top:5px}
+
+/* ---- the frame: paper ---- */
+.f{width:405px;height:720px;position:relative;overflow:hidden;border-radius:6px;background:var(--paper);color:var(--ink)}
+.f::before{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.f::after{content:"";position:absolute;inset:0;z-index:51;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,40,15,.28) 100%)}
+.f.cool{background:#dfe0da}
+.f.grey{background:#d9d5cc;filter:saturate(.35)}
+
+.serif{font-family:"DM Serif";font-weight:400;line-height:.98;letter-spacing:-.5px}
+.type{font-family:"Courier Prime"}
+.mk{font-family:"Marker";color:var(--red)}
+.hl{background:linear-gradient(176deg,transparent 12%,var(--hl) 14%,var(--hl) 86%,transparent 90%);padding:0 .12em;margin:0 -.04em}
+.hl.pink{background:linear-gradient(176deg,transparent 12%,#ff9fb0 14%,#ff9fb0 86%,transparent 90%)}
+.cut{position:absolute;background:var(--white);box-shadow:0 10px 22px rgba(50,35,15,.35),0 2px 4px rgba(50,35,15,.25)}
+.tape{position:absolute;width:78px;height:24px;background:rgba(236,224,190,.78);box-shadow:0 1px 2px #0002;z-index:5}
+.stamp{position:absolute;font:700 20px "Special Elite";color:var(--red);border:3px solid var(--red);padding:4px 10px;border-radius:4px;opacity:.85;letter-spacing:2px;mix-blend-mode:multiply}
+.half{background:radial-gradient(circle,#2a2723 38%,transparent 41%) 0 0/5px 5px,#bdb6a8}
+.abs{position:absolute}
+/* caption: small torn strip near lower third */
+.cap{position:absolute;left:34px;right:34px;bottom:118px;z-index:40;text-align:center}
+.cap span{display:inline;background:var(--white);font:700 15px/1.75 "Inter";padding:4px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 2px 6px #0003}
+.cap b{background:var(--hl);font-weight:800}
+.tag{position:absolute;left:22px;top:22px;font:700 10px "Courier Prime";letter-spacing:2px;color:var(--dim);z-index:40}
+svg{overflow:visible}
+</style></head><body>
+<h1>STORYBOARD: "Atas Kertas" (Gaji Singapura vs Malaysia)</h1>
+<div class="sub">Style baru <b>KOLAJ</b> (gaya explainer kertas): 1080×1920 · ±62 s (170 patah perkataan) · semua benda "atas kertas": slip gaji, resit, kalendar, peta, nota.<br>
+Kamera 2.5D: tolak masuk perlahan, lapisan kertas parallax, setiap babak "diletak" atas meja. Highlighter dan pen marker dilukis live ikut VO.</div>
+<div class="kit"><span>Palet:</span><i style="background:#ece3cf"></i>kertas <i style="background:#1e1b17"></i>dakwat <i style="background:#ffd84a"></i>highlighter <i style="background:#d9412b"></i>marker <i style="background:#2f6f73"></i>Malaysia
+ &nbsp;·&nbsp; Fon: <span style="font-family:'DM Serif';font-size:16px;color:#ece6da">DM Serif</span> tajuk, <span style="font-family:'Courier Prime';color:#ece6da">Courier</span> dokumen, <span style="font-family:Marker;color:#ff7a62">Marker</span> contengan, Inter caption</div>
+<div class="grid" id="g"></div>
+
+<script>
+const S=[];
+// ---------- helpers ----------
+const ring=(x,y,w,h,c="var(--red)",sw=3.2,rot=-4)=>`<svg class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:30;transform:rotate(${rot}deg)" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M14,36 C8,15 40,4 63,6 C87,8 99,23 94,39 C89,55 57,59 35,55 C14,51 3,40 13,25 C20,15 35,10 50,9" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+const arrow=(x,y,w,h,d,c="var(--red)")=>`<svg class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:30" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const tape=(x,y,r)=>`<div class="tape" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"></div>`;
+const cap=(t)=>`<div class="cap"><span>${t}</span></div>`;
+const person=(x,y,s=1,c="#2a2723")=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><circle cx="0" cy="-58" r="15"/><path d="M-24,0 C-24,-30 -18,-40 0,-40 C18,-40 24,-30 24,0 Z"/></g>`;
+const slip=(x,y,r,amt,where,w=250,big=46)=>`<div class="cut" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);padding:16px 18px 18px">
+  <div class="type" style="font-size:11px;letter-spacing:2px;color:var(--dim);border-bottom:1.5px dashed #9b927f;padding-bottom:6px">SLIP GAJI · ${where}</div>
+  <div class="type" style="font-size:11px;display:flex;justify-content:space-between;margin-top:8px;color:#5b5346"><span>Gaji pokok</span><span>....</span></div>
+  <div class="type" style="font-size:11px;display:flex;justify-content:space-between;color:#5b5346"><span>Elaun</span><span>....</span></div>
+  <div class="type" style="font-size:10px;margin-top:10px;color:var(--dim)">JUMLAH / BULAN</div>
+  <div class="serif" style="font-size:${big}px;margin-top:2px"><span class="hl">${amt}</span></div></div>`;
+
+// 1 HOOK
+S.push({t:"01 · 0:00–0:04 · HOOK", vo:"“Gaji RM10,000 sebulan kerja kat Singapura…”",
+fx:"Slip gaji 'dihempas' atas meja, kertas bergoyang sikit. Highlighter sapu RM10,000 ikut sebutan. Cop merah SINGAPURA 'tap' masuk dengan bunyi cop. Duit kertas SGD (ilustrasi, bukan duit sebenar) di belakang.",
+html:`<div class="f">
+ <div class="tag">EP · ATAS KERTAS</div>
+ <div class="cut half" style="left:190px;top:120px;width:170px;height:96px;transform:rotate(9deg);opacity:.9"></div>
+ <div class="abs type" style="left:236px;top:152px;transform:rotate(9deg);font-size:22px;font-weight:700;color:#f3eee2;z-index:2">S$ 3,000</div>
+ ${slip(62,200,-4,"RM10,000","SINGAPURA",280,54)}
+ <div class="stamp" style="left:200px;top:390px;transform:rotate(-12deg)">SINGAPURA</div>
+ <div class="serif abs" style="left:34px;top:62px;font-size:44px">Gaji<br>sebulan.</div>
+ ${cap("<b>Gaji RM10,000</b> sebulan kerja kat Singapura…")}
+</div>`});
+
+// 2 WHY QUIT
+S.push({t:"02 · 0:04–0:10 · KENAPA BALIK?", vo:"“…tapi kenapa makin ramai yang sanggup berhenti dan balik Malaysia, sanggup ambil gaji RM3,500 je?”",
+fx:"Kamera tarik ke belakang. Slip kedua RM3,500 meluncur masuk dari bawah. Anak panah marker dilukis dari 10K ke 3.5K, lepas tu tulisan tangan 'kenapa?!'. Cop BERHENTI.",
+html:`<div class="f">
+ ${slip(26,70,-6,"RM10,000","SINGAPURA",220,40)}
+ <div class="stamp" style="left:120px;top:236px;transform:rotate(-10deg);font-size:16px">BERHENTI</div>
+ ${slip(150,330,5,"RM3,500","MALAYSIA",225,44)}
+ ${arrow(40,230,140,200,"M60,30 C20,80 30,150 105,175 M88,160 L106,176 L84,184")}
+ <div class="mk abs" style="left:26px;top:500px;font-size:34px;transform:rotate(-8deg);z-index:31">kenapa?!</div>
+ ${cap("…sanggup ambil gaji <b>RM3,500</b> je?")}
+</div>`});
+
+// 3 ON PAPER
+S.push({t:"03 · 0:10–0:14 · ATAS KERTAS", vo:"“Atas kertas, memang nampak syurga. Gaji besar, tukaran duit tinggi.”",
+fx:"Main kata: tajuk 'Atas kertas' ditaip mesin taip atas sehelai kertas. Kad kadar tukaran dengan anak panah naik. Dua tanda ✓ marker. (Kadar SGD→RM disemak masa build.)",
+html:`<div class="f">
+ <div class="cut" style="left:40px;top:70px;width:325px;height:250px;transform:rotate(-2deg);padding:26px">
+  <div class="type" style="font-size:12px;letter-spacing:2px;color:var(--dim)">NOTA · 01</div>
+  <div class="serif" style="font-size:52px;margin-top:14px">Atas <span class="hl">kertas</span>…</div>
+  <div class="serif" style="font-size:30px;margin-top:14px;color:#5b5346">memang nampak syurga.</div></div>
+ ${tape(170,58,-3)}
+ <div class="cut" style="left:62px;top:356px;width:280px;padding:14px 18px;transform:rotate(3deg);background:#20302f;color:#f2ecdf">
+  <div class="type" style="font-size:11px;letter-spacing:2px;opacity:.7">KADAR TUKARAN</div>
+  <div class="type" style="font-size:30px;font-weight:700;margin-top:4px">S$1 ≈ RM3.3 <span style="color:#7fe08a">▲</span></div></div>
+ <div class="abs" style="left:62px;top:478px;font:700 16px Inter">Gaji besar <span class="mk" style="font-size:24px">✓</span> &nbsp; Tukaran tinggi <span class="mk" style="font-size:24px">✓</span></div>
+ ${cap("Atas kertas, memang nampak <b>syurga</b>.")}
+</div>`});
+
+// 4 WHAT THE MONEY BUYS
+S.push({t:"04 · 0:14–0:19 · DUIT BOLEH BUAT APA", vo:"“Sekejap je boleh kumpul deposit rumah, bagi mak ayah lebih, simpanan pun laju.”",
+fx:"Kertas buku nota bergaris dikoyak masuk. Tiga baris, setiap satu ditanda ✓ marker ikut sebutan. Potongan gambar rumah dengan pita. Bar simpanan dilukis penuh dengan laju.",
+html:`<div class="f">
+ <div class="cut" style="left:36px;top:84px;width:300px;height:330px;transform:rotate(-3deg);background:repeating-linear-gradient(#fbf8f1 0 33px,#a9c3d8 33px 34px);padding:44px 18px 0 44px;border-left:2px solid #e39a9a">
+  <div class="type" style="font-size:19px;line-height:34px">Deposit rumah <span class="mk" style="font-size:26px">✓</span><br>Bagi mak ayah lebih <span class="mk" style="font-size:26px">✓</span><br>Simpanan laju <span class="mk" style="font-size:26px">✓</span></div></div>
+ <svg class="cut abs" style="left:240px;top:330px;width:132px;height:112px;transform:rotate(7deg);padding:8px" viewBox="0 0 116 96"><rect width="116" height="96" fill="#c9d6d4"/><path d="M18,92 V50 L58,20 L98,50 V92 Z" fill="#2f6f73"/><rect x="48" y="62" width="20" height="30" fill="#ece3cf"/></svg>
+ ${tape(270,320,12)}
+ <div class="abs type" style="left:44px;top:470px;font-size:11px;letter-spacing:2px;color:var(--dim)">SIMPANAN</div>
+ <div class="abs" style="left:44px;top:488px;width:200px;height:16px;border:2px solid var(--ink)"><div style="width:88%;height:100%;background:var(--teal)"></div></div>
+ ${cap("Sekejap je boleh kumpul <b>deposit rumah</b>…")}
+</div>`});
+
+// 5 THE PRICE
+S.push({t:"05 · 0:19–0:25 · ADA 'HARGA'", vo:"“Tapi… ada satu ‘harga’ yang orang luar tak pernah nampak. Dan harga tu, tak boleh dibayar dengan duit.”",
+fx:"Senyap sekejap. Warna kertas pudar ke kelabu. Tanda harga tergantung pada tali, berayun. Ruang harga diconteng '???'. Duit kertas dipangkah dan jatuh keluar frame.",
+html:`<div class="f grey">
+ <svg class="abs" style="left:0;top:0;width:405px;height:300px;z-index:3" viewBox="0 0 405 300"><path d="M200,0 C205,60 196,110 210,150" stroke="#3a352d" stroke-width="2" fill="none"/></svg>
+ <div class="cut" style="left:110px;top:150px;width:200px;height:250px;transform:rotate(8deg);clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);padding:70px 20px 0;text-align:center;background:#f0ead8">
+  <div style="position:absolute;left:88px;top:28px;width:22px;height:22px;border-radius:50%;background:#d9d5cc;border:2px solid #3a352d"></div>
+  <div class="type" style="font-size:14px;letter-spacing:3px">HARGA</div>
+  <div class="mk" style="font-size:54px;margin-top:10px">???</div>
+  <div class="type" style="font-size:11px;margin-top:22px;color:var(--dim)">tak boleh dibayar<br>dengan duit</div></div>
+ <div class="cut half abs" style="left:30px;top:450px;width:130px;height:70px;transform:rotate(-14deg)"></div>
+ ${arrow(30,445,140,80,"M10,10 L125,70 M125,10 L10,70")}
+ <div class="serif abs" style="left:34px;top:50px;font-size:38px">Tapi…</div>
+ ${cap("ada satu <b>'harga'</b> yang orang luar tak pernah nampak.")}
+</div>`});
+
+// 6 CAUSEWAY 4AM
+S.push({t:"06 · 0:25–0:31 · 4 PAGI, TAMBAK", vo:"“Pukul 4 pagi dah keluar rumah, redah sesak Tambak Johor hujan panas.”",
+fx:"Peta kertas rata Selat Tebrau. Titik kereta merah merayap atas Tambak, makin padat. Pelekat jam 4:00 PAGI. Garis hujan nipis condong, kemudian cahaya panas kuning. Marker bulatkan Tambak.",
+html:`<div class="f cool">
+ <svg class="abs" style="left:0;top:60px;width:405px;height:460px" viewBox="0 0 405 460">
+  <rect width="405" height="460" fill="#b9cfd2"/>
+  <path d="M0,0 H405 V170 C330,185 290,160 230,178 C170,195 120,170 60,190 C30,198 10,190 0,196 Z" fill="#e7dfc8"/>
+  <path d="M0,300 C60,286 120,292 170,282 C230,270 300,290 405,276 V460 H0 Z" fill="#d6cdb4"/>
+  <text x="24" y="60" font-family="Special Elite" font-size="18" fill="#5b5346">JOHOR BAHRU</text>
+  <text x="250" y="420" font-family="Special Elite" font-size="18" fill="#5b5346">SINGAPURA</text>
+  <rect x="190" y="178" width="16" height="112" fill="#8b8270"/>
+  ${Array.from({length:14},(_,i)=>`<rect x="${193+(i%2)*6}" y="${184+i*7.5}" width="5" height="5" fill="#d9412b"/>`).join("")}
+  ${Array.from({length:18},(_,i)=>`<line x1="${i*26-30}" y1="0" x2="${i*26+10}" y2="120" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>`).join("")}
+ </svg>
+ ${ring(140,226,120,90)}
+ <div class="mk abs" style="left:250px;top:250px;font-size:20px;transform:rotate(-6deg);z-index:31">Tambak Johor</div>
+ <div class="cut" style="left:28px;top:20px;width:150px;padding:10px 14px;transform:rotate(-5deg);background:#1e1b17;color:#fbf8f1;text-align:center">
+  <div class="type" style="font-size:38px;font-weight:700">4:00</div><div class="type" style="font-size:11px;letter-spacing:3px">PAGI</div></div>
+ ${cap("Pukul <b>4 pagi</b> dah keluar rumah, redah sesak Tambak Johor…")}
+</div>`});
+
+// 7 CALENDAR
+S.push({t:"07 · 0:31–0:37 · JUMPA HUJUNG MINGGU", vo:"“Balik pukul 9 malam, anak dah pun tidur. Hari-hari jumpa keluarga cuma hujung minggu.”",
+fx:"Pelekat jam 9:00 MALAM. Kalendar meja: Isnin–Jumaat dipangkah X marker satu-satu (bunyi pen), Sabtu & Ahad dibulatkan. Potongan gambar katil budak, bayang separuh gelap.",
+html:`<div class="f">
+ <div class="cut" style="left:220px;top:36px;width:150px;padding:10px 14px;transform:rotate(5deg);background:#1e1b17;color:#fbf8f1;text-align:center">
+  <div class="type" style="font-size:38px;font-weight:700">9:00</div><div class="type" style="font-size:11px;letter-spacing:3px">MALAM</div></div>
+ <div class="cut" style="left:30px;top:180px;width:345px;padding:14px;transform:rotate(-2deg)">
+  <div class="type" style="font-size:12px;letter-spacing:2px;color:var(--dim);margin-bottom:8px">MINGGU INI · JUMPA ANAK</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+   ${["ISN","SEL","RAB","KHA","JUM","SAB","AHD"].map((d,i)=>`<div style="height:84px;border:1.5px solid #9b927f;position:relative;font:700 11px 'Courier Prime';padding:3px;${i>4?'background:#fff6c9':''}">${d}${i<5?`<svg style="position:absolute;inset:16px 4px 4px" viewBox="0 0 40 60" preserveAspectRatio="none"><path d="M4,6 L36,54 M36,8 L5,52" stroke="#d9412b" stroke-width="4" stroke-linecap="round"/></svg>`:''}</div>`).join("")}
+  </div></div>
+ ${ring(255,224,124,110,"var(--red)",3,3)}
+ <svg class="cut abs half" style="left:60px;top:420px;width:170px;height:110px;transform:rotate(-6deg)" viewBox="0 0 170 110"><rect x="20" y="62" width="130" height="30" fill="#2a2723"/><circle cx="48" cy="56" r="14" fill="#2a2723"/></svg>
+ <div class="mk abs" style="left:240px;top:470px;font-size:20px;transform:rotate(-5deg)">anak dah tidur</div>
+ ${cap("Balik pukul <b>9 malam</b>, anak dah pun tidur.")}
+</div>`});
+
+// 8 FULL BANK, EMPTY SOUL
+S.push({t:"08 · 0:37–0:41 · PENUH vs KOSONG", vo:"“Duit penuh dalam bank, tapi badan dengan jiwa makin kosong.”",
+fx:"Tiga tolok kertas. BANK naik penuh (bunyi syiling). BADAN dan JIWA turun serentak sampai hampir kosong. Highlighter merah jambu pada 'kosong'.",
+html:`<div class="f">
+ <div class="serif abs" style="left:34px;top:64px;font-size:46px">Penuh…<br>tapi <span class="hl pink">kosong</span>.</div>
+ ${[["BANK",94,"var(--teal)"],["BADAN",14,"var(--red)"],["JIWA",8,"var(--red)"]].map(([n,p,c],i)=>`
+  <div class="cut" style="left:${40+i*112}px;top:205px;width:96px;height:280px;transform:rotate(${[-3,2,-1][i]}deg);padding:12px">
+   <div class="type" style="font-size:13px;font-weight:700;letter-spacing:2px;text-align:center">${n}</div>
+   <div style="position:absolute;left:24px;right:24px;bottom:40px;top:44px;border:2px solid var(--ink)"><div style="position:absolute;left:0;right:0;bottom:0;height:${p}%;background:${c}"></div></div>
+   <div class="type" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;color:${c}">${p}%</div></div>`).join("")}
+ ${cap("Duit <b>penuh</b> dalam bank, tapi badan dengan jiwa makin <b>kosong</b>.")}
+</div>`});
+
+// 9 MALAYSIA SIDE
+S.push({t:"09 · 0:41–0:47 · REALITI MALAYSIA", vo:"“Tapi cuba tengok realiti kat Malaysia pula. Gaji RM3,500 memang dekat dengan keluarga, tak payah redah tambak.”",
+fx:"Kertas kelabu dikoyak, di bawahnya kertas hangat. Gambar keluarga (potongan, halftone) ditampal dengan pita. Slip RM3,500. Dua tanda ✓.",
+html:`<div class="f">
+ <div class="abs" style="left:0;right:0;top:0;height:60px;background:#d9d5cc;clip-path:polygon(0 0,100% 0,100% 70%,92% 88%,84% 64%,72% 92%,60% 70%,48% 96%,36% 72%,24% 90%,12% 66%,0 86%)"></div>
+ <svg class="cut abs half" style="left:40px;top:96px;width:250px;height:200px;transform:rotate(-4deg);border:10px solid #fbf8f1" viewBox="0 0 230 180">${person(70,175,1.1)}${person(150,175,1.25)}${person(112,178,.7)}</svg>
+ ${tape(120,84,-6)}
+ ${slip(170,300,6,"RM3,500","MALAYSIA",200,38)}
+ <div class="abs" style="left:40px;top:470px;font:700 16px/1.7 Inter">Dekat keluarga <span class="mk" style="font-size:22px">✓</span><br>Tak payah redah tambak <span class="mk" style="font-size:22px">✓</span></div>
+ ${cap("Gaji RM3,500 memang <b>dekat dengan keluarga</b>…")}
+</div>`});
+
+// 10 END OF MONTH
+S.push({t:"10 · 0:47–0:51 · HUJUNG BULAN", vo:"“Cuma bila hujung bulan, nak bayar komitmen pun termenung.”",
+fx:"Resit panjang tercetak dari atas (bunyi mesin resit). Setiap baris tolak muncul satu-satu, baki makin kecil. Marker bulatkan baki. Nota kecil 'angka contoh'.",
+html:`<div class="f">
+ <div class="cut type" style="left:84px;top:0;width:240px;padding:26px 20px 22px;transform:rotate(-2deg);font-size:14px;line-height:1.75;clip-path:polygon(0 0,100% 0,100% 97%,94% 100%,88% 97%,82% 100%,76% 97%,70% 100%,64% 97%,58% 100%,52% 97%,46% 100%,40% 97%,34% 100%,28% 97%,22% 100%,16% 97%,10% 100%,4% 97%,0 100%)">
+  <div style="text-align:center;letter-spacing:3px;font-size:12px;color:var(--dim)">HUJUNG BULAN</div>
+  <div style="border-top:1.5px dashed #9b927f;margin:8px 0"></div>
+  ${[["Gaji","3,500"],["Rumah","-1,100"],["Kereta","-750"],["Makan","-900"],["Bil","-300"],["Hutang lain","-400"]].map(([a,b])=>`<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`).join("")}
+  <div style="border-top:1.5px dashed #9b927f;margin:8px 0"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:700;font-size:18px"><span>BAKI</span><span style="color:var(--red)">RM50</span></div>
+ </div>
+ ${ring(228,214,100,56)}
+ <div class="mk abs" style="left:40px;top:470px;font-size:18px;transform:rotate(-4deg);color:var(--dim)">*angka contoh</div>
+ ${cap("Hujung bulan, nak bayar komitmen pun <b>termenung</b>.")}
+</div>`});
+
+// 11 TOY
+S.push({t:"11 · 0:51–0:55 · 'BULAN DEPAN YA'", vo:"“Anak minta mainan pun terpaksa cakap, ‘tunggu gaji bulan depan ya.’”",
+fx:"Potongan kereta mainan dengan tanda harga, tangan kecil mencapai. Nota lekat kuning ditampar masuk, ayat ditulis tangan perkataan demi perkataan.",
+html:`<div class="f">
+ <svg class="cut abs" style="left:150px;top:80px;width:220px;height:150px;transform:rotate(6deg);padding:10px" viewBox="0 0 200 130"><rect width="200" height="130" fill="#e5d5b0"/><path d="M30,86 L46,56 H130 L160,86 H178 V104 H22 V86 Z" fill="#d9412b"/><circle cx="60" cy="106" r="14" fill="#1e1b17"/><circle cx="146" cy="106" r="14" fill="#1e1b17"/></svg>
+ <div class="cut type" style="left:290px;top:208px;padding:4px 8px;transform:rotate(-8deg);font-size:13px;font-weight:700">RM39</div>
+ <svg class="abs" style="left:20px;top:160px;width:150px;height:110px" viewBox="0 0 150 110"><path d="M0,90 C40,84 80,70 110,52 C120,46 132,44 138,50 C142,56 134,62 124,66" fill="#2a2723" stroke="#2a2723" stroke-width="16" stroke-linecap="round"/></svg>
+ <div class="abs" style="left:46px;top:300px;width:300px;height:220px;background:#ffe36b;transform:rotate(-3deg);box-shadow:0 12px 20px rgba(50,35,15,.3);padding:30px 26px">
+  <div class="mk" style="font-size:31px;line-height:1.25;color:#1e1b17">“Tunggu gaji bulan depan ya.”</div></div>
+ ${cap("Anak minta mainan pun terpaksa cakap…")}
+</div>`});
+
+// 12 WHICH IS CRUELER
+S.push({t:"12 · 0:55–1:01 · MANA LAGI KEJAM?", vo:"“Jadi sebenarnya mana lagi kejam? Penat badan cari duit jauh dari keluarga, atau penat otak fikir duit tak cukup depan mata keluarga?”",
+fx:"Skrin terbelah dua kertas: kiri kelabu sejuk (Singapura, PENAT BADAN), kanan hangat (Malaysia, PENAT OTAK). Koyakan di tengah. Kamera berayun kiri ke kanan ikut VO.",
+html:`<div class="f">
+ <div class="abs" style="left:0;top:0;width:212px;height:720px;background:#cfd2cf;clip-path:polygon(0 0,100% 0,94% 12%,100% 24%,93% 37%,99% 50%,92% 63%,100% 76%,94% 88%,100% 100%,0 100%)"></div>
+ <div class="serif abs" style="left:0;right:0;top:56px;text-align:center;font-size:42px;z-index:5">Mana lagi<br><span class="hl">kejam?</span></div>
+ <div class="abs" style="left:22px;top:220px;width:170px;text-align:center">
+  <svg style="width:110px;height:120px" viewBox="0 0 110 120">${person(55,118,1.5,"#4a4f52")}</svg>
+  <div class="type" style="font-size:12px;letter-spacing:2px;color:var(--dim);margin-top:6px">SINGAPURA</div>
+  <div class="serif" style="font-size:32px;margin-top:6px">Penat<br>badan</div>
+  <div style="font:500 12px/1.4 Inter;margin-top:8px;color:#5b5346">jauh dari keluarga</div></div>
+ <div class="abs" style="left:222px;top:220px;width:165px;text-align:center">
+  <svg style="width:110px;height:120px" viewBox="0 0 110 120">${person(55,118,1.5,"#2f6f73")}<path d="M55,22 m-8,0 a8,8 0 1,1 16,0 a12,12 0 1,1 -24,0 a16,16 0 1,1 32,0" fill="none" stroke="#d9412b" stroke-width="2.5" transform="translate(0,-20)"/></svg>
+  <div class="type" style="font-size:12px;letter-spacing:2px;color:var(--dim);margin-top:6px">MALAYSIA</div>
+  <div class="serif" style="font-size:32px;margin-top:6px">Penat<br>otak</div>
+  <div style="font:500 12px/1.4 Inter;margin-top:8px;color:#5b5346">depan mata keluarga</div></div>
+ ${cap("Penat <b>badan</b>… atau penat <b>otak</b>?")}
+</div>`});
+
+// 13 CTA
+S.push({t:"13 · 1:01–1:05 · KORANG PILIH MANA?", vo:"“Kalau korang diberi pilihan hari ni, korang pilih mana? Cuba luah kat komen.”",
+fx:"Dua kad undi A / B dilempar atas meja. Kotak pilihan kosong, pen marker berlegar antara dua (tak pilih). Gelembung komen kertas pop dengan anak panah ke bawah. Gelung: kamera kembali ke slip gaji pertama.",
+html:`<div class="f">
+ <div class="serif abs" style="left:34px;top:60px;font-size:44px">Korang<br>pilih <span class="hl">mana</span>?</div>
+ ${[["A","Singapura","RM10,000","jauh"],["B","Malaysia","RM3,500","dekat"]].map(([k,n,a,d],i)=>`
+  <div class="cut" style="left:${34+i*178}px;top:${220+i*24}px;width:160px;padding:14px;transform:rotate(${i?4:-4}deg)">
+   <div style="display:flex;align-items:center;gap:8px"><div style="width:24px;height:24px;border:2.5px solid var(--ink)"></div><span class="serif" style="font-size:30px">${k}</span></div>
+   <div class="type" style="font-size:12px;letter-spacing:2px;color:var(--dim);margin-top:10px">${n.toUpperCase()}</div>
+   <div class="serif" style="font-size:28px;margin-top:2px">${a}</div>
+   <div style="font:500 12px Inter;color:#5b5346;margin-top:4px">keluarga ${d}</div></div>`).join("")}
+ <div class="cut" style="left:96px;top:420px;width:220px;padding:14px 18px;border-radius:18px;transform:rotate(-2deg);text-align:center">
+  <div class="mk" style="font-size:24px;color:var(--ink)">Luah kat komen ↓</div></div>
+ ${cap("Cuba <b>luah kat komen</b>.")}
+</div>`});
+
+document.getElementById("g").innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join("");
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script>
+</body></html>
