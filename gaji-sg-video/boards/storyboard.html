@@ -6,8 +6,8 @@
 @font-face{font-family:"Courier Prime";src:url(../assets/fonts/CourierPrime.woff2)}
 @font-face{font-family:"Special Elite";src:url(../assets/fonts/SpecialElite.woff2)}
 :root{
-  --paper:#ece3cf; --paper2:#e3d8bf; --ink:#1e1b17; --dim:#6d6455;
-  --hl:#ffd84a; --red:#d9412b; --teal:#2f6f73; --grey:#b9b2a4; --white:#fbf8f1;
+  --paper:#0d0e13; --paper2:#14151b; --ink:#16171c; --dim:#8a929b;
+  --hl:#ff2d46; --red:#ff2d46; --gold:#ffcf4a; --teal:#e0a800; --grey:#9aa3ad; --white:#f4f3ef;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#1b1a18;font-family:"Inter",sans-serif;color:#ece6da;padding:40px;width:1350px}
@@ -21,36 +21,37 @@ h1{font-family:"DM Serif";font-weight:400;font-size:40px;letter-spacing:-.3px}
 .cell .fx{font-size:12px;line-height:1.45;color:#958c7d;margin-top:5px}
 
 /* ---- the frame: paper ---- */
-.f{width:405px;height:720px;position:relative;overflow:hidden;border-radius:6px;background:var(--paper);color:var(--ink)}
-.f::before{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+.f{width:405px;height:720px;position:relative;overflow:hidden;border-radius:6px;background:radial-gradient(ellipse 120% 70% at 50% 0%,#4f0d16 0,#1a080c 48%,#07080c 100%);color:#fff}
+.f::before{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:screen;opacity:.18;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .f::after{content:"";position:absolute;inset:0;z-index:51;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,40,15,.28) 100%)}
+  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%)}
 .f.cool{background:#dfe0da}
 .f.grey{background:#d9d5cc;filter:saturate(.35)}
 
-.serif{font-family:"DM Serif";font-weight:400;line-height:.98;letter-spacing:-.5px}
+.serif{font-family:"Inter Display";font-weight:900;line-height:.95;letter-spacing:-.5px;text-transform:uppercase}
 .type{font-family:"Courier Prime"}
 .mk{font-family:"Marker";color:var(--red)}
-.hl{background:linear-gradient(176deg,transparent 12%,var(--hl) 14%,var(--hl) 86%,transparent 90%);padding:0 .12em;margin:0 -.04em}
-.hl.pink{background:linear-gradient(176deg,transparent 12%,#ff9fb0 14%,#ff9fb0 86%,transparent 90%)}
-.cut{position:absolute;background:var(--white);box-shadow:0 10px 22px rgba(50,35,15,.35),0 2px 4px rgba(50,35,15,.25)}
-.tape{position:absolute;width:78px;height:24px;background:rgba(236,224,190,.78);box-shadow:0 1px 2px #0002;z-index:5}
-.stamp{position:absolute;font:700 20px "Special Elite";color:var(--red);border:3px solid var(--red);padding:4px 10px;border-radius:4px;opacity:.85;letter-spacing:2px;mix-blend-mode:multiply}
+.hl{color:var(--red)!important}
+.hl.pink{color:var(--gold)!important}
+.cut{position:absolute;background:var(--white);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4)}
+.tape{position:absolute;width:78px;height:24px;background:rgba(255,207,74,.55);box-shadow:0 1px 2px #0002;z-index:5}
+.stamp{position:absolute;font:700 20px "Special Elite";color:var(--red);border:3px solid var(--red);padding:4px 10px;border-radius:4px;letter-spacing:2px;background:rgba(10,10,14,.55)}
 .half{background:radial-gradient(circle,#2a2723 38%,transparent 41%) 0 0/5px 5px,#bdb6a8}
 .abs{position:absolute}
 /* caption: small torn strip near lower third */
 .cap{position:absolute;left:34px;right:34px;bottom:118px;z-index:40;text-align:center}
-.cap span{display:inline;background:var(--white);font:700 15px/1.75 "Inter";padding:4px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 2px 6px #0003}
-.cap b{background:var(--hl);font-weight:800}
-.tag{position:absolute;left:22px;top:22px;font:700 10px "Courier Prime";letter-spacing:2px;color:var(--dim);z-index:40}
+.cap span{display:inline;font:800 17px/1.5 "Inter";color:#fff;background:rgba(5,6,10,.62);padding:2px 7px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:0 2px 0 #000a}
+.cap b{color:var(--red);font-weight:900}
+.hud{position:absolute;left:20px;right:20px;top:16px;display:flex;justify-content:space-between;font:700 9px "JetBrains Mono";letter-spacing:1.5px;color:#c9d0d8;z-index:45;text-shadow:0 1px 4px #000}.hud b{color:var(--red)}
+.chips{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:6px;z-index:45}.chips span{font:800 9px Inter;color:#fff;background:var(--red);padding:4px 7px;border-radius:4px}
 svg{overflow:visible}
 </style></head><body>
-<h1>STORYBOARD v2: "Atas Kertas" (kertas → realiti)</h1>
+<h1>STORYBOARD v3: "Atas Kertas" · tema brand (gelap + merah)</h1>
 <div class="sub"><b>Babak 1–4 &amp; 13 = KERTAS</b> (janji), <b>babak 5–12 = FOOTAGE</b> (realiti) dengan tampalan kertas di atas. Footage: Mixkit, lesen percuma: 1080×1920 · ±62 s (170 patah perkataan) · semua benda "atas kertas": slip gaji, resit, kalendar, peta, nota.<br>
 Kamera 2.5D: tolak masuk perlahan, lapisan kertas parallax, setiap babak "diletak" atas meja. Highlighter dan pen marker dilukis live ikut VO.</div>
-<div class="kit"><span>Palet:</span><i style="background:#ece3cf"></i>kertas <i style="background:#1e1b17"></i>dakwat <i style="background:#ffd84a"></i>highlighter <i style="background:#d9412b"></i>marker <i style="background:#2f6f73"></i>Malaysia
- &nbsp;·&nbsp; Fon: <span style="font-family:'DM Serif';font-size:16px;color:#ece6da">DM Serif</span> tajuk, <span style="font-family:'Courier Prime';color:#ece6da">Courier</span> dokumen, <span style="font-family:Marker;color:#ff7a62">Marker</span> contengan, Inter caption</div>
+<div class="kit"><span>Palet:</span><i style="background:#07080c"></i>hitam <i style="background:#4f0d16"></i>cahaya maroon <i style="background:#ff2d46"></i>merah brand <i style="background:#ffcf4a"></i>emas <i style="background:#f4f3ef"></i>kad / polaroid
+ &nbsp;·&nbsp; Fon: <span style="font-family:'Inter Display';font-weight:900;color:#ece6da">INTER BLACK</span> tajuk, <span style="font-family:'JetBrains Mono';color:#ece6da">mono</span> label, <span style="font-family:'Courier Prime';color:#ece6da">Courier</span> dokumen, <span style="font-family:Marker;color:#ff7a62">Marker</span> contengan, Inter caption</div>
 <div class="grid" id="g"></div>
 
 <script>
@@ -72,7 +73,7 @@ const slip=(x,y,r,amt,where,w=250,big=46)=>`<div class="cut" style="left:${x}px;
 S.push({t:"01 · 0:00–0:04 · HOOK", vo:"“Gaji RM10,000 sebulan kerja kat Singapura…”",
 fx:"Slip gaji 'dihempas' atas meja, kertas bergoyang sikit. Highlighter sapu RM10,000 ikut sebutan. Cop merah SINGAPURA 'tap' masuk dengan bunyi cop. Duit kertas SGD (ilustrasi, bukan duit sebenar) di belakang.",
 html:`<div class="f">
- <div class="tag">EP · ATAS KERTAS</div>
+ 
  <div class="cut half" style="left:190px;top:120px;width:170px;height:96px;transform:rotate(9deg);opacity:.9"></div>
  <div class="abs type" style="left:236px;top:152px;transform:rotate(9deg);font-size:22px;font-weight:700;color:#f3eee2;z-index:2">S$ 3,000</div>
  ${slip(62,200,-4,"RM10,000","SINGAPURA",280,54)}
@@ -102,7 +103,7 @@ html:`<div class="f">
   <div class="serif" style="font-size:52px;margin-top:14px">Atas <span class="hl">kertas</span>…</div>
   <div class="serif" style="font-size:30px;margin-top:14px;color:#5b5346">memang nampak syurga.</div></div>
  ${tape(170,58,-3)}
- <div class="cut" style="left:62px;top:356px;width:280px;padding:14px 18px;transform:rotate(3deg);background:#20302f;color:#f2ecdf">
+ <div class="cut" style="left:62px;top:356px;width:280px;padding:14px 18px;transform:rotate(3deg);background:#15171d;color:#f2ecdf;border:2px solid var(--red)">
   <div class="type" style="font-size:11px;letter-spacing:2px;opacity:.7">KADAR TUKARAN</div>
   <div class="type" style="font-size:30px;font-weight:700;margin-top:4px">S$1 ≈ RM3.3 <span style="color:#7fe08a">▲</span></div></div>
  <div class="abs" style="left:62px;top:478px;font:700 16px Inter">Gaji besar <span class="mk" style="font-size:24px">✓</span> &nbsp; Tukaran tinggi <span class="mk" style="font-size:24px">✓</span></div>
@@ -114,11 +115,11 @@ S.push({t:"04 · 0:14–0:19 · DUIT BOLEH BUAT APA", vo:"“Sekejap je boleh ku
 fx:"Kertas buku nota bergaris dikoyak masuk. Tiga baris, setiap satu ditanda ✓ marker ikut sebutan. Potongan gambar rumah dengan pita. Bar simpanan dilukis penuh dengan laju.",
 html:`<div class="f">
  <div class="cut" style="left:36px;top:84px;width:300px;height:330px;transform:rotate(-3deg);background:repeating-linear-gradient(#fbf8f1 0 33px,#a9c3d8 33px 34px);padding:44px 18px 0 44px;border-left:2px solid #e39a9a">
-  <div class="type" style="font-size:19px;line-height:34px">Deposit rumah <span class="mk" style="font-size:26px">✓</span><br>Bagi mak ayah lebih <span class="mk" style="font-size:26px">✓</span><br>Simpanan laju <span class="mk" style="font-size:26px">✓</span></div></div>
- <svg class="cut abs" style="left:240px;top:330px;width:132px;height:112px;transform:rotate(7deg);padding:8px" viewBox="0 0 116 96"><rect width="116" height="96" fill="#c9d6d4"/><path d="M18,92 V50 L58,20 L98,50 V92 Z" fill="#2f6f73"/><rect x="48" y="62" width="20" height="30" fill="#ece3cf"/></svg>
+  <div class="type" style="font-size:17px;line-height:34px">Deposit rumah <span class="mk" style="font-size:26px">✓</span><br>Bagi mak ayah lebih <span class="mk" style="font-size:26px">✓</span><br>Simpanan laju <span class="mk" style="font-size:26px">✓</span></div></div>
+ <svg class="cut abs" style="left:240px;top:330px;width:132px;height:112px;transform:rotate(7deg);padding:8px" viewBox="0 0 116 96"><rect width="116" height="96" fill="#c9d6d4"/><path d="M18,92 V50 L58,20 L98,50 V92 Z" fill="#ff2d46"/><rect x="48" y="62" width="20" height="30" fill="#ece3cf"/></svg>
  ${tape(270,320,12)}
  <div class="abs type" style="left:44px;top:470px;font-size:11px;letter-spacing:2px;color:var(--dim)">SIMPANAN</div>
- <div class="abs" style="left:44px;top:488px;width:200px;height:16px;border:2px solid var(--ink)"><div style="width:88%;height:100%;background:var(--teal)"></div></div>
+ <div class="abs" style="left:44px;top:488px;width:200px;height:16px;border:2px solid #fff"><div style="width:88%;height:100%;background:var(--teal)"></div></div>
  ${cap("Sekejap je boleh kumpul <b>deposit rumah</b>…")}
 </div>`});
 
@@ -196,14 +197,14 @@ S.push({t:"10 · 0:47–0:51 · HUJUNG BULAN", vo:"“Cuma bila hujung bulan, na
 fx:"Tangan buka dompet, hampir kosong (duit asing dikaburkan / dipotong keluar). Resit hujung bulan tercetak dari atas, baki RM50 dibulatkan. Nota 'angka contoh'.",
 html:`<div class="f">
  ${ft("empty-wallet","brightness(.8) contrast(1.1) saturate(.6)","50% 30%")}
- <div class="cut type" style="left:150px;top:0;width:220px;padding:22px 18px 20px;transform:rotate(-3deg);font-size:13px;line-height:1.7;z-index:20;clip-path:polygon(0 0,100% 0,100% 97%,94% 100%,88% 97%,82% 100%,76% 97%,70% 100%,64% 97%,58% 100%,52% 97%,46% 100%,40% 97%,34% 100%,28% 97%,22% 100%,16% 97%,10% 100%,4% 97%,0 100%)">
+ <div class="cut type" style="left:150px;top:40px;width:220px;padding:22px 18px 20px;transform:rotate(-3deg);font-size:13px;line-height:1.7;z-index:20;clip-path:polygon(0 0,100% 0,100% 97%,94% 100%,88% 97%,82% 100%,76% 97%,70% 100%,64% 97%,58% 100%,52% 97%,46% 100%,40% 97%,34% 100%,28% 97%,22% 100%,16% 97%,10% 100%,4% 97%,0 100%)">
   <div style="text-align:center;letter-spacing:3px;font-size:11px;color:var(--dim)">HUJUNG BULAN</div>
   <div style="border-top:1.5px dashed #9b927f;margin:6px 0"></div>
   ${[["Gaji","3,500"],["Rumah","-1,100"],["Kereta","-750"],["Makan","-900"],["Bil","-300"],["Hutang lain","-400"]].map(([a,b])=>`<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`).join("")}
   <div style="border-top:1.5px dashed #9b927f;margin:6px 0"></div>
   <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px"><span>BAKI</span><span style="color:var(--red)">RM50</span></div></div>
- ${ring(282,184,84,46)}
- <div class="mk abs" style="left:220px;top:250px;font-size:15px;transform:rotate(-4deg);color:#fbf8f1;z-index:21">*angka contoh</div>
+ ${ring(282,224,84,46)}
+ <div class="mk abs" style="left:220px;top:290px;font-size:15px;transform:rotate(-4deg);color:#fbf8f1;z-index:21">*angka contoh</div>
  ${cap("Hujung bulan, nak bayar komitmen pun <b>termenung</b>.")}
 </div>`});
 
@@ -223,7 +224,7 @@ fx:"Skrin terbelah dengan koyakan kertas di tengah. Kiri: kereta dalam sesak, gr
 html:`<div class="f" style="background:#111">
  <div class="abs" style="left:0;top:0;width:205px;height:720px;overflow:hidden">${ft("car-night-traffic","brightness(.7) saturate(.5) hue-rotate(-10deg)","50% 50%")}</div>
  <div class="abs" style="left:200px;top:0;width:205px;height:720px;overflow:hidden">${ft("man-head-down","brightness(.8) saturate(.7) sepia(.2)","65% 50%")}</div>
- <div class="abs" style="left:192px;top:0;width:22px;height:720px;background:var(--paper);z-index:10;clip-path:polygon(30% 0,80% 0,60% 8%,90% 18%,55% 30%,85% 42%,50% 55%,90% 66%,55% 78%,85% 90%,60% 100%,20% 100%,40% 90%,10% 78%,45% 66%,5% 55%,40% 42%,10% 30%,45% 18%,15% 8%)"></div>
+ <div class="abs" style="left:192px;top:0;width:22px;height:720px;background:var(--red);z-index:10;clip-path:polygon(30% 0,80% 0,60% 8%,90% 18%,55% 30%,85% 42%,50% 55%,90% 66%,55% 78%,85% 90%,60% 100%,20% 100%,40% 90%,10% 78%,45% 66%,5% 55%,40% 42%,10% 30%,45% 18%,15% 8%)"></div>
  <div class="cut" style="left:70px;top:44px;width:265px;padding:12px;text-align:center;transform:rotate(-2deg);z-index:20"><div class="serif" style="font-size:36px">Mana lagi <span class="hl">kejam?</span></div></div>
  <div class="cut" style="left:16px;top:400px;width:160px;padding:10px;transform:rotate(-4deg);z-index:20;text-align:center"><div class="type" style="font-size:10px;letter-spacing:2px;color:var(--dim)">SINGAPURA</div><div class="serif" style="font-size:28px">Penat badan</div></div>
  <div class="cut" style="left:226px;top:420px;width:160px;padding:10px;transform:rotate(4deg);z-index:20;text-align:center"><div class="type" style="font-size:10px;letter-spacing:2px;color:var(--teal)">MALAYSIA</div><div class="serif" style="font-size:28px">Penat otak</div></div>
@@ -246,7 +247,8 @@ html:`<div class="f">
  ${cap("Cuba <b>luah kat komen</b>.")}
 </div>`});
 
-document.getElementById("g").innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join("");
+const hud=s=>`<div class="hud"><span>ISU GAJI · SG vs MY</span><b>▲ ${s.t.split(" · ").pop()}</b></div>`;
+document.getElementById("g").innerHTML=S.map(s=>`<div class="cell">${s.html.replace(/^(<div class="f[^>]*>)/,m=>m+hud(s))}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join("");
 document.fonts.ready.then(()=>document.body.dataset.ready=1);
 </script>
 </body></html>

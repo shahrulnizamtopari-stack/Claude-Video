@@ -38,3 +38,9 @@ Gaji RM10,000 sebulan kerja kat Singapura... tapi kenapa makin ramai yang sanggu
 Mixkit (https://mixkit.co/license/): percuma termasuk komersial, tak perlu kredit. Fail mp4 tak masuk git;
 muat turun semula dengan `tools/get_broll.sh` (senarai ID dan babak ada dalam skrip tu).
 Duit dolar AS dalam `empty-wallet` perlu dipotong atau dikaburkan.
+
+## Tema v3: brand channel
+Latar hitam (#07080c) dengan cahaya maroon dari atas (#4f0d16), merah brand #ff2d46, emas #ffcf4a, tajuk Inter Black
+huruf besar, label mono (JetBrains Mono) di atas, caption putih tebal dengan kata kunci merah, kad / polaroid putih.
+Storyboard lama: `boards/storyboard-v1-kolaj.png` (krim penuh), `boards/storyboard-v2-krim.png` (krim + footage).
+Cover: `cover.jpg` (dari `boards/cover.html`, `node tools/shoot_cover.cjs`).
