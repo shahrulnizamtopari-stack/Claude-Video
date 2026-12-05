@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+:root{--bg:#07090c;--ink:#e9eef3;--dim:#6b7785;--ice:#5ad1ff;--warm:#ff9a3c;--hot:#ff3b30;--line:#2a3440}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter;color:var(--ink)}
+.tex{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px) 0 0/36px 36px}
+.tex::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75))}
+.glow{position:absolute;width:1200px;height:1200px;border-radius:50%;left:-60px;top:200px;filter:blur(60px);opacity:.22}
+.hud{position:absolute;left:80px;right:80px;top:196px;display:flex;justify-content:space-between;font:700 28px Mono;letter-spacing:2px;color:var(--dim)}
+.title{position:absolute;left:80px;right:60px;top:250px;font:800 116px/.94 Inter;letter-spacing:-4px}
+.cap{position:absolute;left:80px;top:1196px;max-width:920px;font:700 46px/1.25 Mono;background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:16px 22px}
+.cap .c{display:inline-block;width:.55em;height:1em;vertical-align:-.12em;margin-left:4px}
+.ph{position:absolute;left:80px;width:920px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;clip-path:inset(0 round 14px)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 22px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 24px Mono;background:var(--hot);padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.tag{display:inline-block;font:700 30px Mono;letter-spacing:3px;padding:10px 18px;border:3px solid currentColor;border-radius:6px}
+.stamp{position:absolute;font:800 84px Inter;letter-spacing:3px;color:var(--hot);border:8px solid var(--hot);padding:10px 30px;border-radius:12px;transform:rotate(-9deg);background:rgba(7,9,12,.6)}
+.big{font:700 260px/1 Mono;letter-spacing:-8px}
+.lbl{position:absolute;font:700 28px Mono;letter-spacing:2px;padding:8px 14px;border-radius:6px;color:#07090c}
+.box{position:absolute;border:2px solid var(--line);border-radius:14px;background:rgba(12,16,21,.9)}
+.row{display:flex;align-items:center;gap:26px;font:800 48px Inter}
+.mono{font-family:Mono;font-weight:700}
+.lab{font:700 26px Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:8px 12px 7px;border-radius:5px;white-space:nowrap}
+.sub{font:700 22px Mono;letter-spacing:1.5px;color:#fff;background:#ff3b30;padding:6px 10px 5px;border-radius:4px;white-space:nowrap}
+.pin{position:absolute;display:flex;align-items:center;transform:translate(-15px,-50%)}
+.dot{width:30px;height:30px;border-radius:50%;background:#fff;border:8px solid #ff3b30;box-shadow:0 0 0 3px #fff,0 0 30px #ff3b30;margin-right:12px;flex:none}
+.bub{position:absolute;background:#fff;color:#111;font:700 34px Inter;padding:18px 26px;border-radius:26px 26px 26px 6px}
+.slot{position:absolute;left:80px;width:920px;border:3px dashed #ff9a3c;border-radius:14px;background:repeating-linear-gradient(45deg,#11151a 0 18px,#0d1115 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 40px}
+.slot b{font:800 34px Inter;color:#ff9a3c}.slot i{font:700 22px Mono;font-style:normal;color:#9aa3ad;letter-spacing:1px}
+.sil{display:inline-block}
+.meter{position:absolute;left:80px;right:80px;top:250px;height:26px;border:2px solid #2a3440;border-radius:14px;overflow:hidden;background:#0d1115}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3c,#ff3b30)}
+.mlab{position:absolute;left:80px;right:80px;top:290px;display:flex;justify-content:space-between;font:700 20px Mono;color:#6b7785;letter-spacing:1px}
+.kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
+.kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
+.bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+.ph{position:absolute;left:80px;width:920px;border:3px solid #e9eef3;border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 20px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 22px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.br{position:absolute;left:220px;width:640px;border:3px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(160deg,#243142,#0c1118);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8fa0b2;font:700 22px Mono;letter-spacing:2px;text-align:center;padding:0 40px}
+.br em{font-style:normal;color:#ffcf4a;font-size:20px;letter-spacing:1px}.br i{position:absolute;right:14px;top:14px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px;font-style:normal}
+.cctv{position:absolute;left:80px;width:920px;border:3px solid #3a404b;border-radius:10px;background:#0b0f0c;overflow:hidden}
+.cctv .ts{position:absolute;left:16px;top:14px;font:700 26px Mono;color:#e9eef3;letter-spacing:2px}
+.cctv .rec{position:absolute;right:16px;top:14px;font:700 26px Mono;color:#ff3b30}
+.cctv .grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.tl3{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between}
+.tl3 div{text-align:center;width:200px}.tl3 b{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 10px;border:5px solid #9aa3ad;background:#0b0d12}
+.tl3 i{display:block;font:700 28px Mono;font-style:normal}.tl3 u{display:block;font:700 18px Mono;text-decoration:none;color:#9aa3ad;margin-top:4px}
+.sq{position:absolute;background:#f4f1ea;padding:14px 14px 56px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.sq img{display:block;object-fit:cover}
+.sq .cap2{position:absolute;left:16px;right:16px;bottom:14px;font:700 20px Mono;color:#3a3f47;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.sq .lv{position:absolute;left:26px;top:26px;font:700 20px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+</style></head><body>
+<style>
+.clock{position:absolute;font:700 150px/1 Mono;letter-spacing:-4px}
+.ck{font:700 28px Mono;letter-spacing:3px}
+.post{position:absolute;left:110px;width:860px;background:#101418;border:2px solid #2a3440;border-radius:20px;padding:30px}
+.blur{filter:blur(14px)}
+.av{width:70px;height:70px;border-radius:50%;background:#2a3440}
+.line{height:20px;background:#2a3440;border-radius:6px;margin-top:16px}
+.ico{position:absolute}
+.slot{position:absolute;left:80px;width:920px;border:3px dashed #ff9a3c;border-radius:14px;background:repeating-linear-gradient(45deg,#11151a 0 18px,#0d1115 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 40px}
+.slot b{font:800 34px Inter;color:#ff9a3c}.slot i{font:700 22px Mono;font-style:normal;color:#9aa3ad;letter-spacing:1px}
+.sil{display:inline-block}
+.meter{position:absolute;left:80px;right:80px;top:250px;height:26px;border:2px solid #2a3440;border-radius:14px;overflow:hidden;background:#0d1115}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3c,#ff3b30)}
+.mlab{position:absolute;left:80px;right:80px;top:290px;display:flex;justify-content:space-between;font:700 20px Mono;color:#6b7785;letter-spacing:1px}
+.kos{position:absolute;left:80px;top:350px;font:700 30px Mono;letter-spacing:4px}
+.kh{position:absolute;left:80px;top:400px;font:800 110px/.95 Inter;letter-spacing:-4px}
+.bg{position:absolute;inset:0;background-size:cover;opacity:.55}
+.ph{position:absolute;left:80px;width:920px;border:3px solid #e9eef3;border-radius:14px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cr{position:absolute;right:12px;bottom:12px;font:700 20px Mono;background:rgba(0,0,0,.65);padding:6px 12px;border-radius:4px;color:#fff}
+.ph .lv{position:absolute;left:12px;top:12px;font:700 22px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+.br{position:absolute;left:220px;width:640px;border:3px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(160deg,#243142,#0c1118);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8fa0b2;font:700 22px Mono;letter-spacing:2px;text-align:center;padding:0 40px}
+.br em{font-style:normal;color:#ffcf4a;font-size:20px;letter-spacing:1px}.br i{position:absolute;right:14px;top:14px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px;font-style:normal}
+.cctv{position:absolute;left:80px;width:920px;border:3px solid #3a404b;border-radius:10px;background:#0b0f0c;overflow:hidden}
+.cctv .ts{position:absolute;left:16px;top:14px;font:700 26px Mono;color:#e9eef3;letter-spacing:2px}
+.cctv .rec{position:absolute;right:16px;top:14px;font:700 26px Mono;color:#ff3b30}
+.cctv .grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.tl3{position:absolute;left:80px;right:80px;display:flex;justify-content:space-between}
+.tl3 div{text-align:center;width:200px}.tl3 b{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 10px;border:5px solid #9aa3ad;background:#0b0d12}
+.tl3 i{display:block;font:700 28px Mono;font-style:normal}.tl3 u{display:block;font:700 18px Mono;text-decoration:none;color:#9aa3ad;margin-top:4px}
+.sq{position:absolute;background:#f4f1ea;padding:14px 14px 56px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.sq img{display:block;object-fit:cover}
+.sq .cap2{position:absolute;left:16px;right:16px;bottom:14px;font:700 20px Mono;color:#3a3f47;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.sq .lv{position:absolute;left:26px;top:26px;font:700 20px Mono;background:#ff3b30;padding:6px 12px;border-radius:4px;color:#fff;letter-spacing:2px}
+</style></head><body>
+<div class="tex"></div><div class="glow" id="glow"></div><div class="vig"></div>
+<div id="ov"></div>
+<script>
+const F = +(new URLSearchParams(location.search).get("f") || 1);
+const ov = document.getElementById("ov"), H = (s) => ov.insertAdjacentHTML("beforeend", s);
+const C = { ice: "#5ad1ff", warm: "#ff9a3c", hot: "#ff3b30" };
+const glow = (c) => (document.getElementById("glow").style.background = C[c]);
+const hud = (l, r, c) => H(`<div class="hud"><span>${l}</span><span style="color:${C[c]}">${r}</span></div>`);
+const cap = (done, cur, c) => H(`<div class="cap">${done} <span style="color:${C[c]}">${cur}</span><span class="c" style="background:${C[c]}"></span></div>`);
+const sq = (src, left, top, size, cr, lv, rot = -2, pos = "50% 50%") => H(`<div class="sq" style="left:${left}px;top:${top}px;transform:rotate(${rot}deg)"><img src="../assets/photos/${src}" style="width:${size}px;height:${size}px;object-position:${pos}">${lv ? `<div class="lv">${lv}</div>` : ""}<div class="cap2">${cr}</div></div>`);
+const paper = (x, y, s, title, stamp, sc) => H(`<div class="ico" style="left:${x}px;top:${y}px;transform:rotate(${s}deg)"><svg width="300" height="380" viewBox="0 0 300 380"><rect x="6" y="6" width="288" height="368" rx="14" fill="#e9eef3"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="40" y="${110+i*36}" width="${[220,200,180,220,160,210,140][i]}" height="12" rx="6" fill="#b9c2cc"/>`).join("")}<text x="40" y="72" font-family="Mono" font-weight="700" font-size="40" fill="#07090c">${title}</text></svg>${stamp ? `<div class="stamp" style="left:20px;top:150px;font-size:46px;padding:6px 18px;color:${sc};border-color:${sc}">${stamp}</div>` : ""}</div>`);
+const quote = (top, who, txt) => H(`<div class="box" style="left:80px;top:${top}px;width:920px;padding:22px 30px"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">${who}</div><div style="font:700 44px/1.22 Inter;margin-top:10px">${txt}</div></div>`);
+const FR = {
+  1() { H(`<div class="bg" style="background-image:url(../assets/photos/dewan-bernama.jpg);opacity:.18;filter:grayscale(.7)"></div>`); glow("hot"); hud("MENTERI PENDIDIKAN", "▲ DESAKAN", "hot");
+    sq("menteri-fmt.jpg", 190, 300, 640, "FOTO: FMT · FADHLINA SIDEK", "", -2, "50% 30%");
+    H(`<div class="stamp" style="left:150px;top:880px;font-size:76px">LETAK JAWATAN?</div>`);
+    H(`<div style="position:absolute;left:80px;top:1060px;display:flex;gap:24px"><div class="tag" style="color:${C.hot};font-size:40px">YA</div><div class="tag" style="color:${C.ice};font-size:40px">TAK</div></div>`);
+    cap("Patut ke Menteri Pendidikan letak", "jawatan?", "hot"); },
+  2() { glow("warm"); hud("OGOS 2025 · ISU BULI", "● #JUSTICE4ZARA", "warm");
+    H(`<div class="box" style="left:80px;top:290px;width:920px;padding:26px 30px"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">SINAR HARIAN · 20 OGOS 2025</div><div style="font:800 52px/1.12 Inter;margin-top:12px">Gagal tangani isu buli, Pemuda PAS Selangor desak Fadhlina <span style="background:rgba(255,154,60,.35)">letak jawatan</span></div></div>`);
+    quote(640, "KATA PEMUDA PAS SELANGOR", `"…layak digelar <span style="color:${C.hot}">Menteri paling mengecewakan</span> dalam kabinet."`);
+    H(`<div class="tag" style="position:absolute;left:80px;top:960px;color:#9aa3ad;font-size:24px">PENDAPAT · BUKAN KEPUTUSAN RASMI</div>`);
+    cap("menteri paling mengecewakan dalam", "kabinet.", "warm"); },
+  3() { glow("warm"); hud("IBU BAPA MARAH", "▲ TAK DIKEMBALIKAN", "warm");
+    paper(110, 300, -6, "UPSR", "MANSUH 2021", C.hot); paper(560, 320, 5, "PT3", "MANSUH 2022", C.hot);
+    H(`<div class="box" style="left:80px;top:760px;width:920px;padding:22px 30px"><div class="mono" style="font-size:22px;color:#6b7785;letter-spacing:2px">FADHLINA · 2024</div><div style="font:800 50px/1.15 Inter;margin-top:8px">"Tak relevan" untuk <span style="color:${C.warm}">dikembalikan</span></div></div>`);
+    H(`<div class="mono" style="position:absolute;left:80px;top:1010px;font-size:20px;color:#6b7785;letter-spacing:1px">* DIMANSUH ZAMAN MENTERI TERDAHULU (2021–22)</div>`);
+    cap("Dan dia tetap tak nak", "kembalikan.", "warm"); },
+  4() { glow("ice"); hud("JAWAPAN DIA · OKT 2025", "● RESPON", "ice");
+    sq("menteri-sinar.jpg", 230, 290, 580, "FOTO: SINAR HARIAN", "", 2, "60% 35%");
+    H(`<div style="position:absolute;left:80px;top:950px;font:800 52px/1.15 Inter">"Bukan tanda gagal… <span style="color:${C.ice}">panggilan untuk buat lebih baik.</span>"</div>`);
+    cap("panggilan untuk buat lebih", "baik.", "ice"); },
+  5() { H(`<div class="bg" style="background-image:url(../assets/photos/dewan-kosmo.jpg);opacity:.22;filter:grayscale(.5)"></div>`); glow("hot"); hud("REHOOK · DIS 2026", "▲ SPM BOCOR", "hot");
+    paper(130, 300, -5, "SPM 2026", "", ""); sq("polis-rtm.jpg", 520, 360, 400, "FOTO: RTM · POLIS PERAK", "", 4, "62% 40%");
+    H(`<div class="stamp" style="left:100px;top:620px;font-size:96px">SPM BOCOR</div>`);
+    H(`<div style="position:absolute;left:80px;top:900px;font:700 150px/1 Mono;color:${C.hot}">3</div><div style="position:absolute;left:200px;top:925px;font:800 54px/1.05 Inter">GURU<br>DITAHAN</div>`);
+    cap("soalan SPM bocor. Tiga guru", "ditahan.", "hot"); },
+  6() { glow("hot"); hud("2 DIS 2026 · KENYATAAN", "● MINTA MAAF", "hot");
+    sq("menteri-utusan.jpg", 200, 290, 640, "FOTO: UTUSAN", "", -2, "50% 30%");
+    H(`<div style="position:absolute;left:80px;top:1000px;font:800 72px/1.05 Inter">"SAYA <span style="color:${C.hot}">BERTANGGUNG<br>JAWAB.</span>"</div>`);
+    cap("Dia minta maaf, dan kata: saya", "bertanggungjawab.", "hot"); },
+  7() { glow("ice"); hud("THREADS · CIKGU", "● PERTAHAN", "ice");
+    const post = (top, t) => `<div class="post" style="top:${top}px;left:80px;width:920px;padding:24px"><div style="display:flex;gap:16px;align-items:center"><div class="av blur"></div><div class="line blur" style="width:220px;margin:0"></div><div class="mono" style="margin-left:auto;font-size:20px;color:#6b7785">CIKGU</div></div><div style="font:700 38px/1.25 Inter;margin-top:16px">${t}</div></div>`;
+    H(post(290, `"Menteri terbaik setakat ni."`) + post(520, `✓ Rancangan mengajar dipermudah<br>✓ Internet sekolah ditambah`) + post(800, `"Tak sempurna, tapi <span style="color:${C.ice}">jauh lebih baik</span> dari sebelum ni."`));
+    cap("ramai cikgu pula pertahankan", "dia.", "ice"); },
+  8() { glow("warm"); hud("SIAPA PATUT TANGGUNG?", "? ATAS / BAWAH", "warm");
+    const lv = [["MENTERI", C.warm], ["KPM", "#e9eef3"], ["LEMBAGA PEPERIKSAAN", "#e9eef3"], ["BILIK KEBAL · 3 SUSPEK", C.hot]];
+    H(lv.map(([t, c], i) => `<div class="tag" style="position:absolute;left:80px;top:${300 + i * 170}px;color:${c};font-size:38px;width:740px;text-align:center">${t}</div>${i < 3 ? `<div style="position:absolute;left:430px;top:${378 + i * 170}px;font-size:56px;color:#6b7785">↓</div>` : ""}`).join(""));
+    H(`<div style="position:absolute;left:850px;top:430px;font:italic 700 280px/1 Georgia,serif;color:${C.warm}">?</div>`);
+    cap("Menteri di atas, atau yang buat salah di", "bawah?", "warm"); },
+  9() { glow("ice"); hud("POLL", "● KOMEN ↓", "ice");
+    H(`<div class="title" style="top:330px;font-size:100px">LETAK JAWATAN<br><span style="color:${C.ice}">ATAU BERI PELUANG?</span></div>`);
+    H(`<div style="position:absolute;left:80px;top:640px;display:flex;gap:30px"><div class="tag" style="color:${C.hot};font-size:64px;padding:18px 56px">YA</div><div class="tag" style="color:${C.ice};font-size:64px;padding:18px 56px">TAK</div></div>`);
+    H(`<div class="bub" style="left:80px;top:840px">Sistem yang kena baiki</div><div class="bub" style="left:320px;top:960px;background:${C.ice}">Bagi dia peluang</div>`);
+    cap("Tulis YA atau", "TAK.", "ice"); },
+};
+FR[F]();
+document.fonts.ready.then(() => (document.body.dataset.ready = "1"));
+</script></body></html>
