@@ -60,6 +60,20 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 > "Buat video [topik] guna style **map animation**."
 > "Macam video **Laut China Selatan** tu."
 
+### 🚄 PETA v2 ("next level"): foto sebenar + efek wow
+
+![Whoosh vs ECRL](docs/styles/peta-v2-whoosh-ecrl.jpg)
+
+Sama macam PETA, tapi lebih hidup: **foto sebenar** (portal berita) dengan objek **dipotong keluar dari frame**,
+hook **skrin terbelah serong VS** (merah lawan biru, meter laju berpusing), satelit tajam Sentinel-2, jejak cahaya atas
+laluan, *whip-pan* dengan *motion blur*, **dinding duit 3D** atas peta, ikon yang bergabung (79 lori → 1 keretapi), skrin
+terbelah "dua falsafah" dan poll A/B dengan cutout. Caption di bawah dengan warna ikut pihak.
+
+**Contoh projek:** `ecrl-video/` ("Whoosh vs ECRL")
+
+**Cara minta:**
+> "Buat video [topik] guna style **PETA v2**" / "macam video **ECRL** tu."
+
 ---
 
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)

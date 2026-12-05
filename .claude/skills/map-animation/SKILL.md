@@ -178,3 +178,32 @@ ducked under the voice, final −13 LUFS, TP −1). The remix only touches audio
 - Several SVGs with the same gradient `id` break when the first one is hidden: give each a unique id.
 - Killing a shell that runs a render chain also cancels the running render ("render_cancelled_parent_exited").
 - `at()` must strip the punctuation used in FIX (`.,?:`), or words like "Maphilindo:" are not found.
+
+## 10. PETA v2 (Dec 2026, `ecrl-video/`, "Whoosh vs ECRL"): the user called it "next level"
+
+Use this when the user asks for "PETA v2", "macam video ECRL", or wants a map video with real photos / more wow.
+- **Real photos instead of AI B-roll.** The user said licences don't matter as long as it looks good; credit the outlets in
+  `TIKTOK.txt`. Grab `og:image` from news articles (curl the page, read `<meta property="og:image">`, Chrome UA). Malay Mail,
+  RTM, Business Today, Jakarta Post and Asia Daily worked; The Diplomat and NST returned 403/empty. Wikimedia Commons API and
+  upload.wikimedia.org both returned 429 for this container: don't count on Commons video. Label photos "FOTO SEBENAR",
+  never "footage".
+- **Cutouts:** `pip install "rembg[cpu]"`, model `isnet-general-use`. Front 3/4 shots cut cleanly; busy side shots
+  (a locomotive in a yard) fail. A cutout sliding inside its own photo shows a cut edge; pan the whole photo instead
+  (`scale(1.35)` + translateX within the margin) plus moving speed lines.
+- **Sharper satellite for any region:** EOX WMS, plate carrée straight into a globe patch:
+  `https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=LON0,LAT0,LON1,LAT1&width=W&height=H&format=image/jpeg`
+  then `patches: [{ url, lon0, lon1, lat0, lat1, feather }]` in `createGlobe`.
+- **Effects in `ecrl-video/index.html`:** diagonal split hook (two `clip-path` panels, blurred photo + colour tint + moving
+  `repeating-linear-gradient` speed lines, cutouts sliding in, glowing seam, "VS" slam, SVG speed gauges `gaugeSVG()`);
+  white `#flash` cuts between scenes; CSS `blur()` on `#gl` during camera whip-pans; glowing light trail on the 2D `#fx`
+  canvas along projected route points (`trail()`); 3D "money walls" standing on a route with height = cost per km (`wall()`);
+  79 lorry icons appear one by one then converge into one train; containers moving along the route (`along()`); split
+  "two philosophies" halves with a wiping `clip-path` and a balance beam; poll cards with cutouts breaking out of the card.
+- **Ribbons:** a `g.ribbon()` created after `setView` keeps its creation width until the next `setView`; call `g.setView({})`
+  after creating ribbons in static frames, or lines come out huge at close zoom.
+- **Captions** bottom band, word colour by side: `k` 1 red (rival), 2 blue (Malaysia), 3 yellow (key idea).
+- **Malaysia flag fill:** drop the crescent/star painter at regional zoom (it paints a huge yellow blob over Terengganu).
+- **Fairness:** when the script calls the rival "expensive", show Malaysia's own cost too and compare per km, with an
+  "ANGGARAN" note. Convert foreign costs at the current rate (search it), not the rate from older articles.
+- The user said "Proceed final" with the VO: skip the 540×960 preview, check ~30 stills yourself, render the final in one pass.
+
