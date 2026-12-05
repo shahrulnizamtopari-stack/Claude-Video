@@ -17,11 +17,13 @@ Gaya MAP ANIMATION. Fakta: `../research/hijrah-negeri-2024.md` (DOSM, Survei Mig
 
 Tag kecil di skrin sepanjang video: **ANGGARAN SURVEI · DOSM 2024**.
 
-## Versi RINGKAS (draf 2, pilihan pengguna: "buat simple") — untuk rakam VO
+## Versi RINGKAS + KOS HIDUP (draf 3) — untuk rakam VO
 
-Kuala Lumpur tengah "bocor". Ikut data DOSM, dalam setahun lebih ramai orang keluar dari KL daripada yang masuk. Jadi diorang pergi mana? Kebanyakannya… ke Selangor. Hampir empat belas ribu orang pindah dari KL ke Selangor. Sebab tu, Selangor jadi negeri paling ramai orang masuk. Yang peliknya, dalam survei sebelum ni, Selangor pula yang hilang orang. Sekarang dah terbalik! Nombor dua paling ramai orang masuk? Johor. Yang paling ramai keluar pula: KL, lepas tu Pulau Pinang. Ramai orang Penang pindah seberang ke Kedah. Sebab paling biasa orang pindah? Ikut keluarga. Korang pula, kalau boleh pilih, nak pindah negeri mana? Komen kat bawah.
+Kuala Lumpur tengah "bocor". Ikut data DOSM, dalam setahun lebih ramai orang keluar dari KL daripada yang masuk. Jadi diorang pergi mana? Kebanyakannya… ke Selangor. Hampir empat belas ribu orang pindah dari KL ke Selangor. Sebab tu, Selangor jadi negeri paling ramai orang masuk. Yang peliknya, dalam survei sebelum ni, Selangor pula yang hilang orang. Sekarang dah terbalik! Nombor dua paling ramai orang masuk? Johor. Yang paling ramai keluar pula: KL, lepas tu Pulau Pinang. Ramai orang Penang pindah seberang ke Kedah. Persoalannya… diorang keluar sebab kos hidup dah terlalu mahal ke? Sewa rumah, harga rumah, semua naik. DOSM tak sebut sebab ikut negeri, tapi korang yang pernah pindah mesti tahu jawapannya. Kenapa korang keluar? Komen kat bawah.
 
-Babak: 01 KL bocor · 03 KL → Selangor · 04 Selangor #1 · 05 plot twist · 06 Johor #2 · 07 KL & Pinang keluar, Pinang → Kedah · 08 ikut keluarga (satu kad) · 09 undian. Babak 02 (90 ribu) digugurkan.
+Nota fakta: kos hidup disebut sebagai SOALAN, bukan fakta. Survei DOSM cuma beri sebab migrasi peringkat nasional (ikut keluarga 46.2%, persekitaran 26.1%, kerjaya 17.2%), bukan ikut negeri.
+Jangan kata "Selangor lebih murah": Laporan Sosioekonomi Negeri 2025 tunjuk PAKW (perbelanjaan asas kehidupan wajar) Selangor RM6,010, lebih tinggi daripada KL RM5,639.
+Babak 08 jadi: ikon 🏠💸 "KOS HIDUP?" dengan tanda soal besar, chip "SEWA ↑ · HARGA RUMAH ↑", tag "DOSM TIDAK PECAHKAN SEBAB IKUT NEGERI". Babak 09: undian 💸 KOS HIDUP / 👨‍👩‍👧 KELUARGA / 💼 KERJA + KOMEN ↓.
 
 ## Versi panjang (draf 1, tak dipakai)
 
