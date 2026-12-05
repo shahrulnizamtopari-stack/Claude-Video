@@ -27,3 +27,14 @@ Gaji RM10,000 sebulan kerja kat Singapura... tapi kenapa makin ramai yang sanggu
 ## Nota
 - Kadar SGD→RM disemak masa build; angka resit babak 10 ialah contoh dan ditanda begitu dalam video.
 - "Makin ramai yang balik" ialah sudut cerita, bukan statistik; tiada nombor dipaparkan untuk dakwaan ini.
+
+## Arah visual v2: "Kertas lawan Realiti"
+- Babak 1–4 dan 13: kolaj kertas (janji "atas kertas").
+- Babak 5: kertas dikoyak, footage di belakang (titik pusing).
+- Babak 6–12: footage gelap dan sinematik, dengan tampalan kertas di atas (jam, kalendar, resit, nota lekat).
+- Storyboard v2: `boards/storyboard.png`. Versi kolaj penuh: `boards/storyboard-v1-kolaj.png`.
+
+## Footage
+Mixkit (https://mixkit.co/license/): percuma termasuk komersial, tak perlu kredit. Fail mp4 tak masuk git;
+muat turun semula dengan `tools/get_broll.sh` (senarai ID dan babak ada dalam skrip tu).
+Duit dolar AS dalam `empty-wallet` perlu dipotong atau dikaburkan.
