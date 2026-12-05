@@ -22,6 +22,6 @@ Panjang: ~55 saat (VO ~165 patah perkataan).
 Indonesia dah ada kereta api laju, tiga ratus lima puluh kilometer sejam. Malaysia? ECRL yang mula beroperasi dua belas Disember ni, lajunya cuma separuh. Malaysia ketinggalan… atau sebenarnya lagi bijak? Whoosh memang gempak. Jakarta ke Bandung, lebih kurang empat puluh lima minit. Tapi harganya, tujuh bilion dolar. Dalam tiga puluh bilion ringgit. Dan hutangnya sekarang jadi beban kerajaan Indonesia. ECRL pula? Kos binaan, lima puluh bilion ringgit. Lagi mahal? Tunggu dulu. Whoosh cuma seratus empat puluh dua kilometer. ECRL, enam ratus enam puluh lima kilometer, dari Kota Bharu sampai Pelabuhan Klang. Kira sekilometer, Whoosh dua hingga tiga kali ganda lebih mahal. Kenapa ECRL cuma seratus enam puluh kilometer sejam? Sebab ia bukan sekadar angkut orang. Ia direka untuk angkut kargo juga. Satu kereta api kargo nanti boleh ganti tujuh puluh sembilan lori atas jalan raya. Indonesia kejar prestij dan kelajuan. Malaysia kejar ekonomi, sambung Pantai Timur dengan Pantai Barat. Kalau guna duit rakyat, korang pilih yang laju tapi mahal, atau sederhana tapi jana ekonomi? Buktikan hujah korang kat komen.
 
 ## Media sebenar
-- Foto ECRL: Malay Mail (EMU di stesen, EMU sisi), The Star / Business Today (lokomotif kargo), RTM.
-- Foto Whoosh: Jakarta Post (KCIC400AF di stesen Halim). Video Whoosh: Wikimedia Commons (KCIC400AF, beberapa klip).
+- Foto ECRL: Malay Mail (EMU hadapan & sisi), RTM (EMU), Business Today (lokomotif kargo).
+- Foto Whoosh: Jakarta Post (stesen, platform), Asia Daily (atas landasan). Video Commons tak dapat dimuat turun (disekat), jadi guna foto bergerak.
 - Cutout (rembg): Whoosh, ECRL hadapan, ECRL EMU. Untuk efek "keluar dari frame" dan butang poll.
