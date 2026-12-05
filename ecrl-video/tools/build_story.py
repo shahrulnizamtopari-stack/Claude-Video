@@ -7,9 +7,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"Boco": "\u201cbocor\u201d.", "Tengah": "tengah", "dosem,": "DOSM,", "Dosem": "DOSM", "Nombo": "Nombor", "survey": "survei", "pulau": "Pulau", "pinang.": "Pinang.", "pinang": "Penang",
-       "kedah.": "Kedah.", "Comment": "Komen", "terbalik.": "terbalik!", "Johor.": "Johor!", "Kebanyakannya": "Kebanyakannya\u2026", "Persoalannya,": "Persoalannya\u2026", "rumah.": "rumah\u2026", "masuk,": "masuk?"}
-JOIN = {("di", "orang"): "diorang"}
+FIX = {"Dizember": "Disember", "ketinggalan.": "ketinggalan\u2026", "Wush": "Whoosh", "menit.": "minit.", "billion": "bilion", "dollar.": "dolar.",
+       "pelabuhan": "Pelabuhan", "prestige": "prestij", "pantai": "Pantai", "timur": "Timur", "barat.": "Barat.", "kejar,": "kejar"}
+JOIN = {("kota", "baru"): "Kota Bharu", ("1", "km,"): "sekilometer,"}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
@@ -18,7 +18,9 @@ for w in W:
 W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"\u201cbocor\u201d.", "keluar", "Selangor.", "14", "ribu", "hilang", "terbalik!", "Johor!", "KL.", "Pinang.", "seberang", "Kedah.", "kos", "hidup", "mahal", "jawapannya.", "keluar?"}
+# 1 = red (Whoosh / cost), 2 = blue (ECRL), 3 = yellow (key idea)
+KEY = {"350": 1, "separuh.": 2, "bijak?": 3, "gempak.": 1, "45": 1, "minit.": 1, "7": 1, "30": 1, "beban": 1, "kerajaan": 1, "50": 2, "mahal?": 1,
+       "142": 1, "665": 2, "ganda": 1, "2": 1, "3": 1, "sekilometer,": 3, "160": 2, "kargo": 3, "juga.": 3, "79": 3, "lori": 3, "prestij": 1, "kelajuan.": 1, "ekonomi": 2, "Timur": 2, "Barat.": 2, "komen.": 3}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -30,7 +32,7 @@ for i, w in enumerate(W):
     words.append({"t": t, "s": round(w["start"], 3), "e": round(w["end"], 3), "i": i})
 
 def key(w):
-    return w["t"] in KEY
+    return KEY.get(w["t"], 0)
 
 # group: split at sentence ends, then commas, max ~24 chars per group
 groups, cur = [], []
@@ -44,7 +46,7 @@ for w in words:
     if re.search(r"[.…?!”]$", w["t"]) or (w["t"].endswith(",") and len(" ".join(x["t"] for x in cur)) > 12): flush()
 flush()
 # never end a group on a weak word
-WEAK = {"RM18", "RM145", "Nombor", "Kuala", "kat", "atas", "lebih", "Kalau", "Istana", "Menteri", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
+WEAK = {"Whoosh", "ECRL", "Kos", "Kira", "lebih", "Satu", "kereta", "Sebab", "RM18", "RM145", "Nombor", "Kuala", "kat", "atas", "lebih", "Kalau", "Istana", "Menteri", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
 for k in range(len(groups) - 1):
     while groups[k] and groups[k][-1]["t"] in WEAK and len(groups[k]) > 1:
         groups[k + 1].insert(0, groups[k].pop())
@@ -63,7 +65,7 @@ for k, g in enumerate(groups):
     a = g[0]["s"] - 0.08
     b = groups[k + 1][0]["s"] - 0.08 if k + 1 < len(groups) else g[-1]["e"] + 1.2
     caps.append({"a": round(a, 3), "b": round(b, 3), "w": [{"t": w["t"].replace(",", "").replace(".", "") if False else w["t"],
-                 "at": w["s"], "k": 1 if key(w) else 0} for w in g]})
+                 "at": w["s"], "k": key(w)} for w in g]})
 
 def at(text, n=1):
     c = 0
@@ -74,11 +76,13 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "bocor": at("bocor"), "ikut": at("Ikut"), "keluar1": at("keluar"), "masuk1": at("masuk"), "jadi": at("Jadi"), "mana": at("mana"), "keba": at("Kebanyakannya"), "sel1": at("Selangor"),
-  "hampir": at("Hampir"), "n14": at("14"), "sebab": at("Sebab"), "paling1": at("paling"), "pelik": at("peliknya"), "survei": at("survei"), "hilang": at("hilang"), "terbalik": at("terbalik"),
-  "nombor": at("Nombor"), "johor": at("Johor"), "keluar2": at("keluar", 2), "kl3": at("KL", 3), "pinang": at("Pulau"), "seberang": at("seberang"), "kedah": at("Kedah"),
-  "persoalan": at("Persoalannya"), "kos": at("kos"), "mahal": at("mahal"), "sewa": at("Sewa"), "harga": at("harga"), "korang1": at("Korang"), "dosm2": at("DOSM", 2), "tapi": at("Tapi"),
-  "jawapan": at("jawapannya"), "kenapa": at("Kenapa"), "komen": at("Komen"),
+  "indo1": at("Indonesia"), "n350": at("350"), "mal1": at("Malaysia"), "ecrl1": at("ECRL"), "n12": at("12"), "separuh": at("separuh"), "ketinggalan": at("ketinggalan"),
+  "atau": at("Atau"), "bijak": at("bijak"), "whoosh1": at("Whoosh"), "jakarta": at("Jakarta"), "n45": at("45"), "tapi": at("Tapi"), "n7": at("7"), "n30": at("30"),
+  "hutang": at("hutangnya"), "beban": at("beban"), "ecrl2": at("ECRL", 2), "kos": at("Kos"), "n50": at("50"), "lagi": at("Lagi", 2), "tunggu": at("Tunggu"),
+  "whoosh2": at("Whoosh", 2), "n142": at("142"), "ecrl3": at("ECRL", 3), "n665": at("665"), "kota": at("Kota Bharu"), "pelabuhan": at("Pelabuhan"), "kira": at("Kira"),
+  "whoosh3": at("Whoosh", 3), "ganda": at("ganda"), "kenapa": at("Kenapa"), "n160": at("160"), "sebab": at("Sebab"), "kargo1": at("kargo"), "satu": at("Satu"), "n79": at("79"),
+  "lori": at("lori"), "indo3": at("Indonesia", 3), "prestij": at("prestij"), "mal3": at("Malaysia", 3), "ekonomi": at("ekonomi"), "timur": at("Timur"), "barat": at("Barat"),
+  "kalau": at("Kalau"), "laju2": at("laju", 2), "atau2": at("Atau", 2), "sederhana": at("sederhana"), "buktikan": at("Buktikan"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
