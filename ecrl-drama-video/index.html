@@ -273,6 +273,9 @@ const EAST = [[102.24, 6.13], [102.40, 5.83], [102.49, 5.74], [103.14, 5.33], [1
 const NORTH = [[102.42, 3.45], [101.91, 3.52], [101.66, 3.25], [101.60, 3.37], [101.44, 3.23], [101.37, 3.00]];
 const SOUTH = [[102.42, 3.45], [102.25, 3.15], [102.07, 2.94], [101.9, 2.83], [101.75, 2.88], [101.6, 2.92], [101.45, 2.97], [101.37, 3.00]];
 const TUN = [[101.91, 3.52], [101.66, 3.25]];
+const TRIP = [...NORTH.slice(0, 3)].reverse().concat([...EAST].reverse().slice(1));
+const STA = [["GOMBAK", [101.66, 3.25], "l"], ["BENTONG", [101.91, 3.52], 0], ["MENTAKAB", [102.42, 3.45], 0], ["KUANTAN", [103.25, 3.84], "l"], ["KEMAMAN", [103.42, 4.23], 0],
+  ["DUNGUN", [103.42, 4.77], 0], ["K. TERENGGANU", [103.14, 5.33], "r"], ["KOTA BHARU 🏁", [102.24, 6.13], "r"]];
 const BJ = [39.9, 116.4], KL = [3.14, 101.69];
 const ARC = Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [BJ[1] + (KL[1] - BJ[1]) * u + 9 * Math.sin(Math.PI * u), BJ[0] + (KL[0] - BJ[0]) * u]; });
 
@@ -281,7 +284,7 @@ const VPW = [4.2, 102.7], VWEST = [3.45, 101.95];
 const K = [
   [0, ...VPW, 0.6, 10, 0.02], [T.siapa - 0.4, ...VPW, 0.62, 10, 0.02], [T.siapa + 0.3, 22, 110, 1.55, 6, 0.04], [T.y2018 - 0.4, 20, 109, 1.45, 6, 0.04],
   [T.y2018 + 0.3, 3.9, 102.3, 0.5, 16, 0.0], [T.mahathir, 3.9, 102.3, 0.46, 16, 0.0], [T.selatan - 0.3, ...VWEST, 0.26, 20, 0.0], [T.utara - 0.2, ...VWEST, 0.25, 20, 0.0], [T.utara + 0.8, 3.38, 101.78, 0.15, 22, 0.0], [T.bab - 0.3, 3.38, 101.78, 0.14, 22, 0.0],
-  [T.hari - 0.2, ...VWEST, 0.3, 20, 0.0], [T.hari + 0.5, ...VPW, 0.6, 12, 0.0], [T.jadi, ...VPW, 0.62, 12, 0.0], [DURATION, ...VPW, 0.7, 12, 0.0],
+  [T.hari - 0.2, ...VWEST, 0.3, 20, 0.0], [T.hari + 0.5, ...VPW, 0.6, 12, 0.0], [T.tambang - 0.4, ...VPW, 0.6, 12, 0.0], [T.tambang + 0.5, 4.69, 102.55, 0.23, 8, -0.045], [T.lima - 0.4, 4.75, 102.55, 0.22, 8, -0.045], [T.lima + 0.4, ...VPW, 0.6, 12, 0.0], [T.jadi, ...VPW, 0.62, 12, 0.0], [DURATION, ...VPW, 0.7, 12, 0.0],
 ];
 const ZP = [[T.n12, -0.06, 0.4], [T.n55, -0.08, 0.5], [T.n85, -0.06, 0.4], [T.n81, -0.1, 0.5], [T.gantung, -0.06, 0.4], [T.n44, -0.06, 0.4], [T.utara, -0.06, 0.4], [T.n50, -0.06, 0.4],
   [T.selangor, -0.08, 0.5], [T.mdb, -0.1, 0.5], [T.n75, -0.08, 0.5], [T.n125, -0.06, 0.4], [T.lima, -0.06, 0.4]];
@@ -477,7 +480,7 @@ function renderAt(t) {
     const col = susp ? "#7d848e" : BLU; trail(SE, col, t > T.hari ? 1 : pe, routeK, 0.9);
     const nOn = t < T.selatan - 0.2 ? clamp((t - T.y2018 - 1.2) / 0.8) : t < T.utara - 0.2 ? 1 - clamp((t - T.selatan + 0.2) / 0.4) : clamp((t - T.utara + 0.1) / 0.8);
     const nA = t < T.selatan - 0.2 ? 1 : t < T.utara - 0.2 ? 1 - clamp((t - T.selatan + 0.2) / 0.4) : 1;
-    if (nOn > 0 && nA > 0) trail(SN, col, t > T.hari ? 1 : (t < T.utara - 0.2 ? Math.min(nOn, 1) : nOn), routeK * nA, 0.9);
+    if (nOn > 0 && nA > 0) trail(t > T.hari ? proj(NORTH.slice(0, 3)) : SN, col, t > T.hari ? 1 : (t < T.utara - 0.2 ? Math.min(nOn, 1) : nOn), routeK * nA, 0.9);
     const sOn = t < T.selatan - 0.2 || t > T.hari ? 0 : clamp((t - T.selatan + 0.2) / 0.9), sA = 1 - clamp((t - T.utara + 0.2) / 0.4);
     if (sOn > 0 && sA > 0) trail(SS, YEL, sOn, routeK * sA, 0.9);
     // Genting tunnel glow
@@ -485,6 +488,36 @@ function renderAt(t) {
     // Selangor water catchment
     const zk = win(t, T.selangor - 0.1, T.bab - 0.1, 0.3, 0.3); if (zk > 0) { const c = g.project(3.5, 101.62), r = 70 + 10 * Math.sin(t * 6); fx.save(); fx.globalAlpha = zk * 0.35; fx.fillStyle = RED; fx.beginPath(); fx.arc(c.x, c.y, r, 0, 7); fx.fill();
       fx.globalAlpha = zk; fx.strokeStyle = RED; fx.lineWidth = 5; fx.setLineDash([12, 8]); fx.stroke(); fx.setLineDash([]); fx.font = "40px Inter"; fx.textAlign = "center"; fx.fillText("💧", c.x, c.y + 14); fx.restore(); } }
+  // ===== ECRL train runs Gombak -> Kota Bharu, end to end
+  { const t0 = T.tambang - 0.1, t1 = T.lima - 0.5, k = win(t, t0 - 0.3, T.lima + 0.2, 0.3, 0.35);
+    if (k > 0) { const S = proj(TRIP), cum = [0]; for (let i = 1; i < S.length; i++) cum.push(cum[i - 1] + Math.hypot(S[i].x - S[i - 1].x, S[i].y - S[i - 1].y));
+      const Ltot = cum[cum.length - 1], u = clamp((t - t0) / (t1 - t0)), fe = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+      const posAt = (d) => { d = clamp(d, 0, Ltot); let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const a = S[i - 1], b = S[i], r = (d - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]);
+        return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r, ang: Math.atan2(b.y - a.y, b.x - a.x) }; };
+      const head = fe * Ltot;
+      // lit track behind the train
+      fx.save(); fx.globalAlpha = k; fx.lineCap = "round"; fx.lineJoin = "round"; fx.shadowColor = "#bfe3ff"; fx.shadowBlur = 30;
+      for (const [w, al] of [[22, .25], [8, .9]]) { fx.globalAlpha = k * al; fx.strokeStyle = "#dff1ff"; fx.lineWidth = w; fx.beginPath(); fx.moveTo(S[0].x, S[0].y);
+        for (let i = 1; i < S.length && cum[i] < head; i++) fx.lineTo(S[i].x, S[i].y); const hp = posAt(head); fx.lineTo(hp.x, hp.y); fx.stroke(); }
+      fx.restore();
+      // stations
+      STA.forEach(([nm, ll, big], j) => { const q = g.project(ll[1], ll[0]); let dd = 1e9, best = 0; S.forEach((p, i) => { const d2 = Math.hypot(p.x - q.x, p.y - q.y); if (d2 < dd) { dd = d2; best = i; } });
+        const passed = head >= cum[best] - 2, fl = passed ? Math.exp(-4 * Math.max(0, t - t0 - (cum[best] / Ltot) * (t1 - t0))) : 0;
+        glowDot(q.x, q.y, (big ? 11 : 7) + 10 * fl, passed ? "#fff" : BLU, k);
+        if (big) { fx.save(); fx.globalAlpha = k * (passed ? 1 : 0.55); fx.font = "700 24px Mono"; fx.fillStyle = passed ? "#fff" : "#9fc8ff"; fx.shadowColor = "#000"; fx.shadowBlur = 8;
+          fx.textAlign = big === "r" ? "left" : "right"; fx.fillText(nm, q.x + (big === "r" ? 24 : -24), q.y + 8); fx.restore(); } });
+      // the train: 4 cars following the track
+      const CAR = 54, GAP = 3;
+      for (let c = 3; c >= 0; c--) { const d = head - c * (CAR + GAP); if (d < -CAR) continue; const m = posAt(d - CAR / 2);
+        fx.save(); fx.globalAlpha = k; fx.translate(m.x, m.y); fx.rotate(m.ang); fx.shadowColor = "#7cc4ff"; fx.shadowBlur = 22;
+        fx.fillStyle = "#fff"; fx.beginPath(); if (c === 0) { fx.moveTo(-CAR / 2, -14); fx.lineTo(CAR / 2 - 16, -14); fx.quadraticCurveTo(CAR / 2 + 10, 0, CAR / 2 - 16, 14); fx.lineTo(-CAR / 2, 14); } else fx.roundRect(-CAR / 2, -14, CAR, 28, 8); fx.fill();
+        fx.shadowBlur = 0; fx.fillStyle = "#1f6fff"; fx.fillRect(-CAR / 2 + 3, -3.5, CAR - (c === 0 ? 16 : 6), 7); if (c === 0) { fx.fillStyle = "#0b1830"; fx.fillRect(CAR / 2 - 15, -9, 6, 18); } fx.restore(); }
+      { const hp2 = posAt(head); fx.save(); fx.globalAlpha = k; fx.font = "800 26px Inter"; fx.textAlign = "left"; fx.fillStyle = "#fff"; fx.shadowColor = "#000"; fx.shadowBlur = 10; fx.fillText("🚄 ECRL", hp2.x - 150, hp2.y - 34); fx.restore(); }
+      const hp = posAt(head); fx.save(); fx.globalAlpha = k * 0.9; const gr = fx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, 60); gr.addColorStop(0, "rgba(255,255,255,.9)"); gr.addColorStop(1, "rgba(120,190,255,0)");
+      fx.fillStyle = gr; fx.beginPath(); fx.arc(hp.x, hp.y, 60, 0, 7); fx.fill(); fx.restore();
+      // arrival burst at Kota Bharu
+      const ar = t - t1; if (ar > -0.05 && ar < 1.2) { const q = S[S.length - 1]; fx.save(); fx.globalAlpha = k * (1 - ar / 1.2); fx.strokeStyle = YEL; fx.lineWidth = 6; fx.shadowColor = YEL; fx.shadowBlur = 30;
+        fx.beginPath(); fx.arc(q.x, q.y, 20 + 160 * eout(ar / 1.2), 0, 7); fx.stroke(); fx.restore(); } } }
   // govt flip
   { let cur = null; for (const F of FLIPS) if (t >= F[0] - 0.1 && t < F[6] + 0.25) cur = F;
     if (vis(flip, cur ? win(t, cur[0] - 0.1, cur[6], 0.2, 0.25) : 0, "flex")) { const [a, o, n, nm, sub, col] = cur; at(flip, 90, 1100);
@@ -510,9 +543,9 @@ function renderAt(t) {
   { const u = pop(stB, t, T.dibuktikan - 0.1, s5b); if (u) { at(stB, 110, 1300); stB.style.transform = `rotate(-5deg) scale(${2 - clamp(u)})`; } }
   // ===== S6 today
   const s6b = T.jadi - 0.15;
-  if (show(tix, t, T.tambang - 0.15, T.unjuran + 0.1, 560) > 0) { const pr = Math.round(125 * eout((t - T.n125 + 0.7) / 0.8));
+  if (show(tix, t, T.tambang - 0.15, T.unjuran + 0.1, 130) > 0) { const pr = Math.round(125 * eout((t - T.n125 + 0.7) / 0.8));
     tixPr.innerHTML = `${pr < 1 ? "RM ???" : "RM" + pr}<small>PROMO BULAN PERTAMA: RM88</small>`; tix.style.clipPath = `inset(0 0 ${100 - 100 * eout((t - T.tambang + 0.15) / 0.5)}% 0)`; }
-  if (show(vb, t, T.unjuran - 0.15, T.lima - 0.2, 560) > 0) { vbA.style.width = 100 * eout((t - T.unjuran) / 0.6) + "%"; vbB.style.width = (192 / 75000) * 100 * eout((t - T.n190) / 0.4) + "%"; }
+  if (show(vb, t, T.unjuran - 0.15, T.lima - 0.2, 130) > 0) { vbA.style.width = 100 * eout((t - T.unjuran) / 0.6) + "%"; vbB.style.width = (192 / 75000) * 100 * eout((t - T.n190) / 0.4) + "%"; }
   show(k6, t, T.lima - 0.2, s6b, 520);
   if (vis(line5, win(t, T.lima - 0.2, s6b, 0.2, 0.2))) { at(line5, 0, 640); l5p.forEach((p, i) => { const u = eback((t - T.lima + 0.1 - i * 0.12) / 0.35); p.style.opacity = clamp(u * 2); p.style.transform = `scale(${Math.max(0.01, u)})`; });
     l5r.style.clipPath = `inset(0 ${100 - 100 * eout((t - T.landasan + 0.3) / 0.6)}% 0 0)`; }
