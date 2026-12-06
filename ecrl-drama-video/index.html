@@ -205,11 +205,11 @@ html.clean #cap{display:none!important}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="75.78" data-width="1080" data-height="1920" data-fps="30">
-  <div id="world" class="clip" data-start="0" data-duration="75.78" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.52" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="85.52" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
     <canvas id="gl" width="1080" height="1920"></canvas>
   </div>
-  <div id="ui" class="clip" data-start="0" data-duration="75.78" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+  <div id="ui" class="clip" data-start="0" data-duration="85.52" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
     <canvas id="fx" width="1080" height="1920"></canvas>
     <div class="vig"></div>
     <div id="tint" class="full"></div>
@@ -221,8 +221,8 @@ html.clean #cap{display:none!important}
     <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">FAKTA DUNIA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
     <div id="fade"></div>
   </div>
-  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="73.1" data-track-index="5" data-volume="1"></audio>
-  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="75.78" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="82.56" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="85.52" data-track-index="6" data-volume="0.5"></audio>
 </div>
 
 <script>
@@ -361,10 +361,10 @@ const tixPr = tix.querySelector(".pr");
 const vb = C("vsbar", `<div class="k">BERBALOI?</div><div class="nm"><span>💸 KOS PENUH ECRL</span><b style="color:#ff2d46">~RM75,000 JUTA</b></div><div class="tr"><i style="background:linear-gradient(90deg,#b40d22,#ff2d46)"></i></div>
   <div class="nm"><span>🎫 HASIL TAMBANG 2027*</span><b style="color:#4fa3ff">~RM192 JUTA</b></div><div class="tr"><i style="background:#4fa3ff;min-width:6px;box-shadow:0 0 20px #4fa3ff"></i></div><div class="s">*UNJURAN KEMENTERIAN PENGANGKUTAN · KOS: MOT DIS 2022 (RM74.96 BIL)</div></div>`);
 const [vbA, vbB] = [...vb.querySelectorAll(".tr i")];
-const PMS = [["najib", "NAJIB", "2016", BN], ["mahathir", "MAHATHIR", "2018", PH], ["muhyiddin", "MUHYIDDIN", "2020", PN], ["ismail", "ISMAIL SABRI", "2021", BN], ["anwar", "ANWAR", "2022", PP]];
+const PMS = [["najib", "NAJIB", "BN · 2016", BN], ["mahathir", "MAHATHIR", "PH · 2018", PH], ["muhyiddin", "MUHYIDDIN", "PN · 2020", PN], ["ismail", "ISMAIL SABRI", "PN+BN · 2021", PN], ["anwar", "ANWAR", "PERPADUAN · 2022", PP]];
 const line5 = C("line5", `${PMS.map(([a, n, y, c], i) => `<div class="p" style="left:${15 + i * 210}px"><img src="${AV(a)}" style="border-color:${c}"><b>${n}</b><small>${y}</small></div>`).join("")}<div class="rail"></div>`);
 const l5p = [...line5.querySelectorAll(".p")], l5r = line5.querySelector(".rail");
-const k6 = C("kick", "5 PERDANA MENTERI · 1 LANDASAN");
+const k6 = C("kick", "4 KERAJAAN · 5 PERDANA MENTERI · 1 LANDASAN");
 const train6 = C("cut", `<img src="${P("ecrl-emu-cut.png")}" style="transform:scaleX(-1)">`); train6.style.width = "560px";
 // ===== S7 CTA
 const hA = C("half", `<img src="${P("ecrl-viaduct.jpg")}" style="object-position:50% 50%"><div class="tint" style="background:linear-gradient(90deg,rgba(10,50,170,.88),rgba(10,50,170,.2))"></div><div class="lbl" style="top:330px"><small>🚄 ECRL NI…</small>PELABURAN<br>MASA DEPAN?</div>`);
@@ -510,8 +510,8 @@ function renderAt(t) {
   { const u = pop(stB, t, T.dibuktikan - 0.1, s5b); if (u) { at(stB, 110, 1300); stB.style.transform = `rotate(-5deg) scale(${2 - clamp(u)})`; } }
   // ===== S6 today
   const s6b = T.jadi - 0.15;
-  if (show(tix, t, T.tambang - 0.15, T.unjuran + 0.1, 560) > 0) { const pr = 125 * eout((t - T.n125 + 0.3) / 0.6);
-    tixPr.innerHTML = `RM${Math.round(pr)}<small>PROMO BULAN PERTAMA: RM88</small>`; tix.style.clipPath = `inset(0 0 ${100 - 100 * eout((t - T.tambang + 0.15) / 0.5)}% 0)`; }
+  if (show(tix, t, T.tambang - 0.15, T.unjuran + 0.1, 560) > 0) { const pr = Math.round(125 * eout((t - T.n125 + 0.7) / 0.8));
+    tixPr.innerHTML = `${pr < 1 ? "RM ???" : "RM" + pr}<small>PROMO BULAN PERTAMA: RM88</small>`; tix.style.clipPath = `inset(0 0 ${100 - 100 * eout((t - T.tambang + 0.15) / 0.5)}% 0)`; }
   if (show(vb, t, T.unjuran - 0.15, T.lima - 0.2, 560) > 0) { vbA.style.width = 100 * eout((t - T.unjuran) / 0.6) + "%"; vbB.style.width = (192 / 75000) * 100 * eout((t - T.n190) / 0.4) + "%"; }
   show(k6, t, T.lima - 0.2, s6b, 520);
   if (vis(line5, win(t, T.lima - 0.2, s6b, 0.2, 0.2))) { at(line5, 0, 640); l5p.forEach((p, i) => { const u = eback((t - T.lima + 0.1 - i * 0.12) / 0.35); p.style.opacity = clamp(u * 2); p.style.transform = `scale(${Math.max(0.01, u)})`; });
