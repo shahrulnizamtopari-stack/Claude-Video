@@ -46,7 +46,7 @@ def tick(): return tone(2400, .025, .001, .02) * .25
 n = N; tt = np.arange(n) / SR
 drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([55, 110, 165, 220], 1))
 drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
-drone[int(T["siapa2"] * SR):] = 0  # dead stop on the final question
+drone[int(T["jadi"] * SR):] = 0  # dead stop on the final question
 put(drone * 0.035, 0, 1)
 
 def boom(t, g=0.9):
@@ -64,64 +64,56 @@ def engine(t, d, g=0.5):
     put(s * env(n, .2, d * .5), t, g)
 def drip(t, g=0.5):
     n = int(.25 * SR); tt = np.arange(n) / SR; put(np.sin(2 * np.pi * (900 + 1400 * tt / .25) * tt) * env(n, .002, .2) * .5, t, g)
-# HOOK: train, board, slam
-put(whoosh(1.4), 0.0, 0.5); engine(0.1, 2.2, 0.35); put(pop(), T["n12"] - 0.25, 0.8)
-put(impact(.4), T["tapi1"] - 0.1, 0.7); scratch(T["tapi1"] - 0.15, 0.4)
-for i in range(5): put(impact(.25), T["tapi1"] + i * 0.3 + 0.3, 0.45); put(pop(), T["tapi1"] + i * 0.3 + 0.32, 0.4)
-for i in range(5): put(tick(), T["tapi1"] + 1.0 + i * 0.18, 1)
-boom(T["drama"] - 0.1, 0.9); glass(T["drama"], 0.35)
-# 2016: China arc
-put(whoosh(1.6), T["siapa"] - 0.45, 0.9); put(pop(), T["siapa"] - 0.1, 0.6)
-put(whoosh(1.0), T["y2016"] - 0.2, 0.5); put(ping(990), T["y2016"], 0.35)
-put(pop(), T["cccc"] - 0.2, 0.7); put(whoosh(0.8), T["harga"] - 0.2, 0.4)
-put(impact(.5), T["n55"] - 0.05, 0.8); put(ping(1320), T["n55"], 0.4)
-for i in range(14): put(tick(), T["n85"] - 0.1 + 0.8 * (1 - (1 - i / 14) ** 2), 1)
-put(impact(.4), T["n85"] + 0.7, 0.5)
-for i in range(6): put(pop(), T["n85"] + 0.2 + i * 0.3, 0.25)
-# 2018: govt change, RM81, suspended
-put(whoosh(1.6), T["y2018"] - 0.45, 0.9); engine(T["y2018"], 1.4, 0.25)
-put(whoosh(0.9), T["bertukar1"] - 0.3, 0.6); put(impact(.4), T["bertukar1"] + 0.3, 0.6)
-put(pop(), T["lim"] - 0.2, 0.6)
-for i in range(16): put(tick(), T["n81"] - 0.9 + 0.9 * (1 - (1 - i / 16) ** 2), 1)
-boom(T["n81"] - 0.05, 0.85)
-put(impact(.6), T["gantung"] - 0.05, 1.0); scratch(T["gantung"], 0.5)
-# 2019: renegotiate, south
-put(whoosh(1.0), T["mahathir"] - 0.2, 0.6); put(pop(), T["n44"] - 0.1, 0.7)
-n_ = int(0.9 * SR); tt_ = np.arange(n_) / SR; put(np.sin(2 * np.pi * (900 * np.exp(-tt_ * 1.8) + 140) * tt_) * env(n_, .01, .5) * .4, T["n44"] - 0.3, 0.5)
-put(whoosh(1.2), T["selatan"] - 0.2, 0.6); put(pop(), T["selatan"] - 0.1, 0.6)
-# 2020-21: north, Genting, Selangor
-put(whoosh(1.0), T["tapi2"] - 0.2, 0.6); put(whoosh(0.9), T["bertukar2"] - 0.3, 0.6); put(impact(.4), T["bertukar2"] + 0.3, 0.6)
-put(whoosh(1.4), T["utara"] - 0.2, 0.7); put(pop(), T["utara"] - 0.1, 0.6); engine(T["utara"] + 0.3, 1.6, 0.35)
-put(impact(.5), T["n50"] - 0.05, 0.7); put(ping(1180), T["n50"], 0.35)
-zap(T["selangor"] - 0.1, 0.6); put(pop(), T["selangor"] - 0.1, 0.7); drip(T["tadahan"], 0.6); drip(T["tadahan"] + 0.4, 0.4)
-# 1MDB
-boom(T["bab"] - 0.1, 0.9); glass(T["bab"] - 0.05, 0.3)
-put(whoosh(1.0), T["mahkamah"] - 0.2, 0.6); put(pop(), T["mahkamah"], 0.5)
-put(impact(.6), T["dakwa"] - 0.05, 0.9)
-put(ping(700), T["mdb"] - 0.2, 0.4); put(impact(.4), T["mdb"], 0.6)
-put(pop(), T["najib3"] - 0.15, 0.7); put(impact(.6), T["dibuktikan"] - 0.1, 0.9)
-# today: flip, coaster, train, bars
-put(whoosh(1.4), T["hari"] - 0.3, 0.8); put(impact(.4), T["hari"] + 0.2, 0.5)
-put(impact(.5), T["n75"] - 0.1, 0.8); put(ping(1320), T["n75"], 0.4)
-put(whoosh(1.0), T["tambang"] - 0.3, 0.6); put(pop(), T["tambang"] - 0.1, 0.6)
-t0, t1 = T["tambang"] - 0.1, T["lima"] - 0.5
-engine(t0, t1 - t0 + 0.3, 0.45)
-k = 0
-while t0 + k * 0.24 < t1:
-    tk = t0 + k * 0.24; put(tone(180, .05, .002, .04) * .5, tk, 0.7); put(tone(2200, .02, .001, .015) * .15, tk, 0.7); k += 1
-for i in range(12): put(tick(), T["n125"] - 0.7 + 0.8 * (1 - (1 - i / 12) ** 2), 1)
-put(ping(990), T["n125"], 0.5)
-put(whoosh(0.8), T["unjuran"] - 0.2, 0.5); put(impact(.4), T["unjuran"] + 0.2, 0.4)
-put(ping(600), T["n190"], 0.5); put(ping(1600), t1, 0.5); boom(t1, 0.5)
-# 4 governments, CTA
-for i in range(5): put(pop(), T["lima"] - 0.1 + i * 0.12, 0.7)
-put(whoosh(1.2), T["landasan"] - 0.1, 0.5)
-put(whoosh(1.0), T["jadi"] - 0.15, 0.6); put(ping(1100), T["pelaburan"], 0.4)
-put(whoosh(1.0), T["beban"] - 0.45, 0.7); boom(T["beban"] - 0.05, 0.7)
-boom(T["siapa2"] - 0.2, 0.5)
-for i in range(5): put(pop(), T["siapa2"] + 0.1 + i * 0.1, 0.6)
-for i in range(8): put(pop(), T["siapa2"] + 0.7 + i * 0.14, 0.35)
-put(ping(990), T["tulis"], 0.5); put(whoosh(1.0), T["end_vo"] + 0.3, 0.4); put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
+# HOOK: photo, map, closure
+put(whoosh(1.4), 0.0, 0.4); put(pop(), 0.15, 0.4)
+put(whoosh(1.2), T["malaysia1"] - 0.25, 0.6); put(pop(), T["malaysia1"] - 0.1, 0.7); put(pop(), T["malaysia1"] + 0.6, 0.7)
+boom(T["tutup"] - 0.08, 1.0); put(impact(.6), T["tutup"], 0.9); glass(T["tutup"], 0.4); zap(T["tutup"] + 0.1, 0.4)
+put(pop(), T["tujuh"] - 0.15, 0.8)
+for i in range(7): put(tick(), T["tujuh"] + 0.1 + i * 0.12, 1)
+# artery
+put(whoosh(1.8), T["ramai"] + 0.1, 0.8); put(pop(), T["ramai"] + 1.0, 0.6)
+for i in range(4): put(tone(70, .18, .005, .15) * .9, T["urat"] - 0.1 + i * 0.8, 0.9); put(tone(65, .14, .005, .12) * .7, T["urat"] + 0.2 + i * 0.8, 0.8)
+boom(T["urat"] - 0.1, 0.6)
+# count
+put(whoosh(1.4), T["tahun"] - 0.45, 0.8)
+for i in range(20): put(tick(), T["n102"] - 0.2 + 1.3 * (1 - (1 - i / 20) ** 2), 1)
+put(impact(.5), T["n102"] + 1.1, 0.8); put(ping(1320), T["n102"] + 1.15, 0.4)
+put(pop(), T["n300"] - 0.15, 0.8); put(whoosh(0.8), T["n300"] + 0.05, 0.4)
+# oil
+put(whoosh(1.5), T["hampir2"] - 0.45, 0.8)
+for i in range(12): put(tick(), T["pertiga"] - 0.2 + 0.8 * (1 - (1 - i / 12) ** 2), 1)
+put(ping(990), T["pertiga"] + 0.6, 0.4); put(whoosh(0.8), T["laut"] - 0.2, 0.4)
+put(impact(.5), T["separuh"] - 0.05, 0.8)
+for i in range(12): put(tick(), T["separuh"] - 0.1 + 0.8 * (1 - (1 - i / 12) ** 2), 1)
+# reroute
+put(whoosh(1.6), T["kalau2"] - 0.45, 0.8); put(impact(.6), T["kalau2"] + 0.2, 0.9)
+engine(T["pusing"] - 0.2, 2.6, 0.4); put(pop(), T["pusing"] - 0.1, 0.6)
+put(ping(880), T["sunda"], 0.5); put(ping(1100), T["lombok"], 0.5)
+boom(T["milik"] - 0.1, 0.7); put(pop(), T["milik"] - 0.1, 0.7)
+# costs
+put(whoosh(1.0), T["tambang"] - 0.3, 0.6)
+for k in ["tambang", "insurans", "harga"]:
+    n_ = int(0.6 * SR); tt_ = np.arange(n_) / SR; put(np.sin(2 * np.pi * (300 + 700 * tt_ / 0.6) * tt_) * env(n_, .01, .2) * .35, T[k], 0.6)
+put(impact(.5), T["mendadak"] - 0.05, 0.8)
+for i in range(4): put(pop(), T["barang"] - 0.1 + i * 0.2, 0.7)
+for i in range(4): put(ping(1000 + 150 * i), T["naik2"] + i * 0.12, 0.35)
+# why not
+put(whoosh(1.4), T["tapi"] - 0.4, 0.7); scratch(T["tapi"] - 0.05, 0.5)
+boom(T["senjata"] - 0.6, 0.7); glass(T["senjata"] - 0.5, 0.3); zap(T["senjata"], 0.4)
+# law
+put(whoosh(1.0), T["undang"] - 0.3, 0.6); put(pop(), T["undang"] - 0.1, 0.5)
+put(pop(), T["transit"] - 0.15, 0.7); put(ping(990), T["transit"] + 1.2, 0.4)
+put(impact(.6), T["digantung"] - 0.05, 1.0); glass(T["digantung"], 0.6)
+# warship, ports
+put(whoosh(1.6), T["perang"] - 0.45, 0.9); boom(T["perang"] - 0.35, 0.9); engine(T["perang"] - 0.3, 2.4, 0.5)
+put(whoosh(1.2), T["pelabuhan"] - 0.2, 0.6); put(pop(), T["klang"] - 0.1, 0.7); put(pop(), T["klang"] + 0.7, 0.7)
+boom(T["rugi"] - 0.1, 0.8); put(impact(.5), T["rugi"], 0.7)
+for i in range(8): put(pop(), T["rugi"] + 0.2 + i * 0.15, 0.25)
+# CTA
+put(whoosh(1.0), T["jadi"] - 0.15, 0.6); put(ping(1100), T["rahsia"], 0.4)
+put(whoosh(1.0), T["atau2"] - 0.45, 0.7); boom(T["atau2"] - 0.05, 0.6)
+put(pop(), T["cuba"] - 0.1, 0.9); put(pop(), T["cuba"] + 0.15, 0.9)
+put(ping(990), T["cuba"] + 0.3, 0.5); put(whoosh(1.0), T["end_vo"] + 0.3, 0.4); put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:
