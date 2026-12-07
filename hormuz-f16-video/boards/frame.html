@@ -249,8 +249,8 @@ const KWC = [29.37, 47.98];
 
 const FR = {
   1() { g.setView({ lat: 26.2, lon: 56.4, dist: 0.62, tilt: 28, yShift: 0.02 }); g.render();
-    full("f16-vertical.jpg", "RAKAMAN FAIL · <b>F-16 USAF</b> · CENTCOM, SEP 2026"); tint();
-    html(`<div class="slam2" style="top:520px"><div class="a">F-16 AMERIKA</div><div class="b">JATUH DI<br><span>HORMUZ</span></div></div>`);
+    full("f16-vertical.jpg", "RAKAMAN FAIL · <b>F-16 USAF</b> · CENTCOM, SEP 2026"); html(`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,0) 45%,rgba(90,0,12,.75) 75%,rgba(5,7,11,.9))"></div>`);
+    html(`<div class="slam2" style="top:1000px"><div class="a">F-16 AMERIKA</div><div class="b">JATUH DI<br><span>HORMUZ</span></div></div>`);
     capB(`Jet pejuang F-16 Amerika <span class="r">jatuh dekat Selat Hormuz</span>`); },
   2() { g.setView({ lat: 26.2, lon: 56.4, dist: 0.62, tilt: 28, yShift: 0.02 }); g.render();
     locPin(HZ[0], HZ[1], "SELAT HORMUZ");
@@ -265,7 +265,7 @@ const FR = {
     html(`<div class="chipT" style="top:250px">4 DIS 2026 · WAKTU MALAM</div>`);
     capB(`Empat Disember, waktu malam. Juruterbang <span class="r">terpaksa eject</span>`); },
   4() { g.setView({ lat: 25.7, lon: 56.7, dist: 0.42, tilt: 30, yShift: 0.04 }); g.render(); const e = P(EJ[0], EJ[1]); chute(e.x - 10, e.y - 150); ripple(e.x - 10, e.y + 10);
-    win("usv.jpg", "CONTOH BOT TANPA PEMANDU (USV) · <b>BUKAN BOT SEBENAR</b> · US NAVY 2025", 380, 640);
+    win("usv.jpg", "CONTOH USV US NAVY · TELUK PARSI, 2023 · <b>BUKAN BOT SEBENAR</b>", 380, 640);
     html(`<div class="chipT" style="top:1060px;font-size:34px"><span class="clock" style="width:38px;height:38px;border-width:4px"></span>≈1 JAM DALAM AIR</div>`);
     capB(`sebelum diselamatkan oleh <span class="r">bot tanpa pemandu</span>`); },
   5() { iranRed(); g.setView({ lat: 26.5, lon: 54.5, dist: 1.25, tilt: 12, yShift: 0.05 }); g.render(); locPin(HZ[0], HZ[1], "SELAT HORMUZ");
