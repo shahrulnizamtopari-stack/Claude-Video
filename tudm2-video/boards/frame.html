@@ -1,0 +1,252 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-family:Inter}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.92) 7%,rgba(5,7,11,.15) 22%,rgba(5,7,11,0) 40%,rgba(5,7,11,0) 70%,rgba(5,7,11,.55) 90%,#05070b 100%)}
+#ov{position:absolute;inset:0}
+.cap{position:absolute;top:168px;left:0;right:0;text-align:center;font:700 46px/1.15 Inter;color:#fff;letter-spacing:-.5px;padding:0 70px}
+.cap .r{color:#ff2d46}.cap .g{color:rgba(255,255,255,.38)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.lab{font:700 20px/1 Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:7px 10px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 17px/1 Mono;letter-spacing:1.5px;color:#0b0d12;background:#fff;padding:5px 8px 4px;border-radius:3px;white-space:nowrap;margin-top:-4px}
+.sub.red{background:#ff2d46;color:#fff}
+.flag{width:56px;height:38px;border-radius:4px;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);overflow:hidden}
+.flag svg{width:100%;height:100%;display:block}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff}
+.card{position:absolute;left:50%;transform:translateX(-50%);width:760px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.hd b{font:800 26px Inter;letter-spacing:.5px}.hd b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 18px Mono;letter-spacing:2px;color:#9aa3ad;font-style:normal}
+.bd{background:#fff;color:#111;padding:22px 28px 16px;font:400 46px/1.16 Serif}
+.bd mark{background:rgba(255,64,110,.42);color:#111;padding:0 2px}
+.ft{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+.media{height:330px;background:linear-gradient(135deg,#1b2633,#0d131b);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#7f8c99;font:700 20px Mono;letter-spacing:2px;text-align:center;border-top:1px solid #222}
+.media em{font-style:normal;color:#ffcf4a;font-size:17px}
+.stat{position:absolute;left:50%;transform:translateX(-50%);width:760px;background:rgba(10,12,17,.94);border-radius:16px;padding:34px 40px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stat .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}
+.stat .n{font:italic 700 190px/1 Serif;color:#ff2d46;margin:14px 0 6px}
+.stat .u{font:800 40px Inter;color:#fff;letter-spacing:.5px}
+.stat .bar{height:4px;background:#2a2f38;margin-top:24px;border-radius:2px}.stat .bar div{height:100%;background:#ff2d46;width:70%}
+.title{position:absolute;top:250px;left:0;right:0;text-align:center;color:#fff}
+.title .a{font:800 54px Inter;letter-spacing:3px}
+.title .b{font:800 150px/1 Inter;letter-spacing:-5px}.title .b span{color:#ff2d46}
+.title .c{font:800 50px Inter;letter-spacing:6px;margin-top:18px}
+.title .ln{width:520px;height:5px;background:#ff2d46;margin:22px auto 0}
+.person{position:absolute;width:250px;border-radius:12px;overflow:hidden;background:#0e1015;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.person .ph{height:260px;background:linear-gradient(160deg,#3a4552,#151b22);display:flex;align-items:center;justify-content:center;font:700 16px Mono;color:#8996a3;letter-spacing:1px;text-align:center;padding:10px}
+.person .nm{font:800 24px Inter;color:#fff;padding:12px 14px 2px}.person .rl{font:700 14px Mono;color:#9aa3ad;padding:0 14px 14px;letter-spacing:1.5px}
+.win{position:absolute;left:220px;top:380px;width:640px;height:800px;border:3px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(160deg,#243142,#0c1118);box-shadow:0 30px 80px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8fa0b2;font:700 22px Mono;letter-spacing:2px;text-align:center;padding:0 40px}.win em{font-style:normal;color:#ffcf4a;font-size:19px;letter-spacing:1px}.win i{position:absolute;right:14px;top:14px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:4px;font-style:normal}
+.stamp{position:absolute;font:800 46px Inter;color:#ff2d46;border:5px solid #ff2d46;padding:4px 18px;border-radius:8px;transform:rotate(-8deg);letter-spacing:2px;background:rgba(10,12,17,.6)}
+.wm{position:absolute;right:40px;bottom:330px;font:800 26px Inter;color:#fff;text-align:right;opacity:.9}
+.cap{top:255px!important}
+.title .b{font:800 230px/1 Inter!important}
+.tl{position:absolute;left:60px;right:60px;bottom:120px;display:flex;justify-content:space-between}
+.tn{position:relative;z-index:1;width:220px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.45}
+.tn b{width:26px;height:26px;border-radius:50%;background:#0b0d12;border:5px solid #9aa3ad}
+.tn i{font:700 22px Mono;font-style:normal;color:#fff;letter-spacing:2px}
+.tn u{font:700 14px Mono;text-decoration:none;color:#9aa3ad;letter-spacing:1px;text-align:center}
+.tn.done{opacity:1}.tn.done b{border-color:#fff;background:#fff}.tn.now b{background:#ff2d46;border-color:#ff2d46;box-shadow:0 0 0 8px rgba(255,45,70,.3)}.tn.now u{color:#ff2d46}
+.tbar{position:absolute;left:110px;right:110px;top:13px;height:4px;background:#3a404b}.tbar div{height:100%;background:#fff}
+.seats{position:absolute;left:160px;width:760px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 0 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.seats .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8;margin-bottom:6px}
+.seats .maj{font:800 34px Inter;color:#fff;margin-top:-4px}.seats .maj b{color:#ff2d46;font-size:44px}
+.leg{color:#fff;display:flex;justify-content:center;gap:36px;margin-top:14px;font:800 28px Inter}.leg i{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:10px;vertical-align:-2px}
+.letter{position:absolute;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));transform:rotate(-4deg)}
+.ncard{position:absolute;width:760px;display:flex;gap:26px;align-items:center;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 30px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.ncard .ini{width:120px;height:120px;border-radius:50%;background:#2a2f38;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font:800 48px Inter;color:#fff;flex:none}
+.ncard .nm{font:800 54px Inter;color:#fff}.ncard .rl{font:700 20px Mono;color:#ffce00;letter-spacing:2px;margin-top:8px}
+.ncard .ini img{width:100%;height:100%;object-fit:cover;border-radius:50%}.ncard .ini{overflow:hidden}
+.duo{position:absolute;top:600px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px}
+.pt{width:300px;background:rgba(10,12,17,.94);border-radius:14px;padding:12px 12px 16px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.pt img{width:276px;height:330px;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;border:3px solid #fff}
+.pt.royal img{border-color:#ffce00}
+.pt b{display:block;font:800 26px Inter;color:#fff;margin-top:12px}.pt i{display:block;font:700 15px Mono;font-style:normal;color:#ffce00;letter-spacing:1.5px;margin-top:6px}
+.duo .arrow{font:800 70px Inter;color:#fff;opacity:.7}
+.bags,.ppl{position:absolute;left:140px;width:800px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+.bags .k,.ppl .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8;margin-bottom:18px}
+.bags .row{display:flex;justify-content:center;gap:24px}
+.bags .scan{position:absolute;left:62%;top:60px;width:10px;height:150px;background:#7fdcff;box-shadow:0 0 30px 12px rgba(127,220,255,.7)}
+.nost{margin-top:16px;font:700 20px Mono;letter-spacing:2px;color:#9aa3ad}.nost .x{color:#ff2d46;margin-left:14px}
+.ppl .row{display:flex;justify-content:center;gap:40px;align-items:flex-end}.ppl .ic{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:300px}
+.ppl .gl{font:800 26px Inter;margin-top:12px}.ppl .ft2{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:16px}
+.stat .n{font-size:200px}
+#tintS{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.45) 100%)}
+</style></head><body>
+<style>
+.tagp{position:absolute;top:120px;left:50%;transform:translateX(-50%);font:700 22px Mono;letter-spacing:4px;color:#fff;background:#ff2d46;padding:9px 16px 8px;border-radius:5px;white-space:nowrap}
+.sil{position:absolute;width:300px;background:rgba(10,12,17,.95);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);text-align:center}
+.sil .ph{height:300px;background:linear-gradient(160deg,#2a313b,#10141a);position:relative;display:flex;align-items:flex-end;justify-content:center}
+.sil .q{position:absolute;top:58px;left:0;right:0;font:italic 700 120px/1 Serif;color:rgba(255,255,255,.85)}
+.sil .nm{font:800 28px Inter;color:#fff;padding:14px 12px 4px}.sil .rl{font:700 16px Mono;color:#ff2d46;letter-spacing:1.5px;padding:0 12px 16px}
+.sil.big{width:340px}.sil.big .ph{height:340px}.sil.big .ph{border-bottom:4px solid #ff2d46}
+.sil.sm{width:230px}.sil.sm .ph{height:230px}.sil.sm .q{top:40px;font-size:96px}.sil.sm .nm{font-size:24px}
+.link{position:absolute;height:4px;background:repeating-linear-gradient(90deg,#ffce00 0 14px,transparent 14px 24px)}
+.linklab{position:absolute;font:700 18px Mono;letter-spacing:2px;color:#0b0d12;background:#ffce00;padding:6px 10px 5px;border-radius:4px;transform:translateX(-50%)}
+.mini{position:absolute;left:50%;transform:translateX(-50%);width:600px;background:rgba(10,12,17,.94);border-radius:14px;padding:22px 30px;display:flex;align-items:center;gap:28px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mini .n{font:italic 700 110px/1 Serif;color:#ff2d46}.mini .k{font:700 18px Mono;letter-spacing:3px;color:#9aa3ad}.mini .u{font:800 30px Inter;color:#fff;margin-top:6px}
+.mini .p1{font:700 15px Mono;letter-spacing:2px;color:#0b0d12;background:#fff;padding:5px 9px 4px;border-radius:3px;display:inline-block;margin-bottom:8px}
+.ppl26 .ic{max-width:none}.ppl26 .icg{display:grid;grid-template-columns:repeat(9,52px);gap:10px 12px;justify-content:center}
+.lg{display:flex;justify-content:center;gap:26px;margin-top:18px;font:800 22px Inter;color:#fff;flex-wrap:wrap}.lg i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.chip{display:inline-block;font:700 20px Mono;letter-spacing:2px;color:#fff;background:#ff2d46;padding:8px 14px 7px;border-radius:5px;margin-top:18px}
+.scale{position:absolute;left:90px;right:90px;top:640px;height:420px}
+.bub{position:absolute;background:#fff;color:#111;font:700 26px Inter;padding:14px 20px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.bub:after{content:"";position:absolute;left:26px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub small{display:block;font:700 15px Mono;color:#8a929b;margin-bottom:4px}
+</style>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="vig"></div>
+<div id="ov"></div>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script type="module">
+import { createGlobe } from "../assets/globe.js";
+const F = +(new URLSearchParams(location.search).get("f") || 1);
+const g = await createGlobe(document.getElementById("gl"), { W: 1080, H: 1920, base: "../assets/" });
+const topo = await (await fetch("../assets/geo/countries-10m.json")).json();
+const countries = topojson.feature(topo, topo.objects.countries).features;
+const byId = (id) => countries.find((c) => +c.id === id);
+const MY = byId(458), ID = byId(360), PH = byId(608), MM = byId(104), TH = byId(764), LA = byId(418);
+const ST = (await (await fetch("../assets/geo/my-states.json")).json()).features;
+const SABAH = ST.find((f) => f.properties.name === "Sabah");
+
+// ---------- overlay layers ----------
+const borders = g.layer("borders", 0, { lon0: 90, lon1: 142, lat0: -11, lat1: 28, ppd: 60 });
+const red = g.layer("rival", 1, { lon0: 92, lon1: 142, lat0: -11, lat1: 22, ppd: 40 });
+const myl = g.layer("malaysia", 2, { lon0: 99, lon1: 120, lat0: 0, lat1: 8, ppd: 160 });
+const gt = g.layer("gt", 3, { lon0: 92, lon1: 108, lat0: 14, lat1: 28, ppd: 60 });
+{ const L = borders, c = L.ctx; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.lineJoin = "round";
+  for (const f of countries) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+function redFill(f) {
+  const L = red, c = L.ctx; c.save(); L.path(f.geometry); c.clip("evenodd");
+  c.fillStyle = "rgba(190,18,40,.55)"; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(60,0,8,.35)"; for (let y = 0; y < L.OH; y += 6) c.fillRect(0, y, L.OW, 2.5);
+  c.restore(); c.strokeStyle = "#ff3d55"; c.lineWidth = 2; L.path(f.geometry); c.stroke(); L.tex.needsUpdate = true;
+}
+function malaysiaFlag(a = 1) {
+  const L = myl, c = L.ctx; c.save(); c.globalAlpha = a; L.path(MY.geometry); c.clip("evenodd");
+  const x0 = L.ox(99.5), x1 = L.ox(119.4), y0 = L.oy(7.5), y1 = L.oy(0.8), sh = (y1 - y0) / 14;
+  for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "rgba(255,255,255,.62)" : "rgba(204,0,1,.7)"; c.fillRect(x0, y0 + i * sh, x1 - x0, sh + 1); }
+  c.fillStyle = "rgba(1,0,102,.78)"; c.fillRect(x0, y0, (x1 - x0) * 0.5, sh * 8);
+  c.fillStyle = "#ffcc00"; const cx = L.ox(103.6), cy = L.oy(5.0), r = sh * 2.6;
+  c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "rgb(1,0,102)"; c.beginPath(); c.arc(cx + r * 0.32, cy, r * 0.82, 0, 7); c.fill();
+  c.restore(); c.strokeStyle = "#fff"; c.lineWidth = 4; L.path(MY.geometry); c.stroke(); L.tex.needsUpdate = true;
+}
+function sabahGlow() {
+  const L = myl, c = L.ctx; c.save(); L.path(SABAH.geometry); c.clip("evenodd");
+  c.fillStyle = "rgba(255,45,70,.35)"; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(255,45,70,.18)"; for (let y = 0; y < L.OH; y += 8) c.fillRect(0, y, L.OW, 3); c.restore();
+  c.shadowColor = "#ff2d46"; c.shadowBlur = 26; c.strokeStyle = "#ff5a6e"; c.lineWidth = 5; L.path(SABAH.geometry); c.stroke(); c.shadowBlur = 0; L.tex.needsUpdate = true;
+}
+// Golden Triangle: soft gold glow where Myanmar, Thailand and Laos meet, plus the three borders brightened
+function goldenTriangle() {
+  const L = gt, c = L.ctx; c.strokeStyle = "rgba(255,206,0,.75)"; c.lineWidth = 2.5; for (const f of [MM, TH, LA]) { L.path(f.geometry); c.stroke(); }
+  const x = L.ox(100.08), y = L.oy(20.35), r = (L.ox(103) - L.ox(100));
+  const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(255,206,0,.75)"); gr.addColorStop(.45, "rgba(255,170,0,.35)"); gr.addColorStop(1, "rgba(255,170,0,0)");
+  c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); L.tex.needsUpdate = true;
+}
+
+// ---------- HTML helpers ----------
+const ov = document.getElementById("ov");
+const html = (s) => ov.insertAdjacentHTML("beforeend", s);
+const cap = (s) => html(`<div class="cap">${s}</div>`);
+const FL = {
+  ID: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/></svg>',
+  PH: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0L14 10L0 20Z" fill="#fff"/><circle cx="5" cy="10" r="2" fill="#fcd116"/></svg>',
+};
+function flagPin(lat, lon, code, label, sub) {
+  const p = g.project(lat, lon); html(`<div class="pin" style="left:${p.x}px;top:${p.y}px"><div class="flag">${FL[code]}</div><div class="lab">${label}</div>${sub ? `<div class="sub red">${sub}</div>` : ""}</div>`);
+}
+function locPin(lat, lon, label, sub, redSub) {
+  const p = g.project(lat, lon);
+  html(`<div class="pin" style="flex-direction:row;align-items:center;transform:translate(-13px,-50%);left:${p.x}px;top:${p.y}px"><div class="dot"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">${label}</div>${sub ? `<div class="sub ${redSub ? "red" : ""}">${sub}</div>` : ""}</div></div>`);
+}
+const tag = (lat, lon, t, dx = 0, dy = 0) => { const p = g.project(lat, lon); html(`<div class="sub red" style="position:absolute;left:${p.x + dx}px;top:${p.y + dy}px;transform:translate(-50%,-50%)">${t}</div>`); };
+const card = (top, outlet, date, head, foot) => html(`<div class="card" style="top:${top}px"><div class="hd"><b>${outlet}</b><i>${date}</i></div><div class="bd">${head}<div class="ft">${foot}</div></div></div>`);
+const stat = (top, k, n, u, extra = "") => html(`<div class="stat" style="top:${top}px"><div class="k">${k}</div><div class="n">${n}</div><div class="u">${u}</div>${extra}<div class="bar"><div></div></div></div>`);
+const stamp = (x, y, t, fs = 46, rot = -8) => html(`<div class="stamp" style="left:${x}px;top:${y}px;font-size:${fs}px;transform:rotate(${rot}deg)">${t}</div>`);
+// flight arc on screen between two projected points: glow + white dashes + small plane at the head
+function flight(a, b, prog = 1, lift = 0.35) {
+  const A = g.project(a[0], a[1]), B = g.project(b[0], b[1]), d = Math.hypot(B.x - A.x, B.y - A.y);
+  const C = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 - d * lift };
+  const q = (t) => ({ x: (1 - t) ** 2 * A.x + 2 * (1 - t) * t * C.x + t * t * B.x, y: (1 - t) ** 2 * A.y + 2 * (1 - t) * t * C.y + t * t * B.y });
+  const pts = Array.from({ length: 40 }, (_, i) => q(i / 39 * prog)), h = pts[pts.length - 1], h0 = pts[pts.length - 2];
+  const path = "M" + pts.map((o) => `${o.x.toFixed(1)} ${o.y.toFixed(1)}`).join(" L"), ang = Math.atan2(h.y - h0.y, h.x - h0.x) * 57.3;
+  html(`<svg style="position:absolute;inset:0" width="1080" height="1920"><defs><filter id="gw${A.x | 0}"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <path d="${path}" stroke="#ff2d46" stroke-width="12" fill="none" opacity=".5" filter="url(#gw${A.x | 0})"/>
+    <path d="${path}" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="14 10" stroke-linecap="round"/>
+    <g transform="translate(${h.x} ${h.y}) rotate(${ang})"><path d="M18 0 L4 -3 L-2 -16 L-7 -16 L-4 -3 L-12 -3 L-16 -9 L-19 -9 L-17 0 L-19 9 L-16 9 L-12 3 L-4 3 L-7 16 L-2 16 L4 3 Z" fill="#fff" stroke="#0b0d12" stroke-width="1.5" transform="scale(1.6)"/></g></svg>`);
+}
+function radar(lat, lon, rs) { const p = g.project(lat, lon);
+  html(`<svg style="position:absolute;inset:0" width="1080" height="1920">${rs.map(([r, a]) => `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="#ff2d46" stroke-width="5" opacity="${a}" stroke-dasharray="${r > 300 ? "18 12" : "none"}"/>`).join("")}<circle cx="${p.x}" cy="${p.y}" r="16" fill="#ff2d46"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="#fff"/></svg>`); }
+const head = (c) => `<svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet"><circle cx="150" cy="120" r="62" fill="${c}"/><path d="M30 300 Q30 196 150 196 Q270 196 270 300Z" fill="${c}"/></svg>`;
+const sil = (x, y, cls, nm, rl) => html(`<div class="sil ${cls}" style="left:${x}px;top:${y}px"><div class="ph">${head("#56606d")}<div class="q">?</div></div><div class="nm">${nm}</div><div class="rl">${rl}</div></div>`);
+const bagSvg = `<svg width="64" height="76" viewBox="0 0 110 130"><rect x="38" y="4" width="34" height="18" rx="6" fill="none" stroke="#9aa3ad" stroke-width="6"/><rect x="6" y="20" width="98" height="104" rx="12" fill="#14171d" stroke="#ff9a3c" stroke-width="5"/><rect x="24" y="44" width="62" height="30" rx="4" fill="#ff9a3c"/><rect x="24" y="80" width="62" height="30" rx="4" fill="#ff9a3c" opacity=".8"/></svg>`;
+const person = (c) => `<svg width="52" height="66" viewBox="0 0 44 58"><circle cx="22" cy="14" r="11" fill="${c}"/><path d="M2 58 Q2 30 22 30 Q42 30 42 58Z" fill="${c}"/></svg>`;
+
+const SUBANG = [3.13, 101.55], LABUAN = [5.28, 115.24], TAWAU = [4.24, 117.89], SABAH_C = [5.4, 117.0], GT = [20.35, 100.08];
+const FR = {
+  1() { g.setView({ lat: 6.5, lon: 110, dist: 2.3, tilt: 6, yShift: -0.05 }); malaysiaFlag(.8); sabahGlow();
+    html(`<div class="tagp">KES DADAH TUDM · PART 2</div>`);
+    html(`<div class="title" style="top:330px"><div class="a">DALANGNYA</div><div class="b" style="font-size:150px!important;letter-spacing:-4px"><span>AHLI</span></div><div class="b" style="font-size:150px!important;letter-spacing:-4px"><span>POLITIK</span></div><div class="ln"></div></div>`);
+    stamp(250, 1180, "DIPERCAYAI LARI", 64);
+    html(`<div id="tintS"></div>`); },
+  2() { g.setView({ lat: 3.13, lon: 101.6, dist: 0.13, tilt: 20, yShift: 0.2 });
+    cap(`<span class="r">sembilan puluh enam kilo</span> syabu dijumpai`);
+    locPin(SUBANG[0], SUBANG[1], "PANGKALAN UDARA SUBANG", "17 NOV · PART 1", true);
+    html(`<div class="mini" style="top:1150px">${bagSvg.replace('width="64" height="76"', 'width="110" height="130"')}<div><span class="p1">↺ PART 1</span><div class="k">SYABU DIRAMPAS</div><div class="n">96.6<span style="font-size:44px"> KG</span></div><div class="u">≈ RM4.83 JUTA</div></div></div>`); },
+  3() { g.setView({ lat: 3.13, lon: 101.6, dist: 0.2, tilt: 18, yShift: 0.16 });
+    cap(`kira-kira <span class="r">dua puluh satu penghantaran</span>`);
+    locPin(SUBANG[0], SUBANG[1], "PANGKALAN UDARA SUBANG", "SIDANG MEDIA KPN · 7 DIS", true);
+    stat(780, "SINDIKET AKTIF SEJAK 2024", "21", "PENGHANTARAN · MELALUI PENERBANGAN");
+    card(1300, "KOSMO", "7 DIS 2026", `<mark>21 penghantaran dadah</mark> guna aset TUDM sejak 2024`, "Tajuk asal · kosmo.com.my"); },
+  4() { g.setView({ lat: 6.0, lon: 112.0, dist: 1.75, tilt: 8, yShift: 0.16 }); malaysiaFlag(.7); redFill(ID); redFill(PH);
+    cap(`sebelum diedar ke <span class="r">Indonesia dan Filipina</span>`);
+    flight(SUBANG, LABUAN, 1, .32); flight(SUBANG, TAWAU, .86, .5);
+    locPin(SUBANG[0], SUBANG[1], "SUBANG", ""); locPin(LABUAN[0], LABUAN[1], "LABUAN", ""); locPin(TAWAU[0], TAWAU[1], "TAWAU", "");
+    flagPin(11.0, 123.0, "PH", "FILIPINA", "DESTINASI"); flagPin(-2.5, 118.5, "ID", "INDONESIA", "DESTINASI");
+    tag(7.2, 108.0, "LALUAN ANGGARAN");
+    html(`<div class="stat" style="top:1340px;padding:22px 30px"><div class="k" style="letter-spacing:2px">MENURUT POLIS · DESTINASI</div><div class="u" style="font-size:34px;margin-top:10px">LABUAN · TAWAU · INDONESIA · FILIPINA</div></div>`); },
+  5() { g.setView({ lat: 12.5, lon: 106.5, dist: 1.55, tilt: 6, yShift: 0.1 }); malaysiaFlag(.5); goldenTriangle();
+    cap(`Upahnya? <span class="r">Lima ribu ringgit</span>`);
+    locPin(GT[0], GT[1], "SEGI TIGA EMAS", "DIPERCAYAI SUMBER UTAMA", true);
+    stat(1020, "UPAH · MENURUT KPN", "RM5,000", "SEBEG", `<div style="display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px">${bagSvg}<span style="font:800 34px Inter;color:#ffb45a">90–100 KG</span></div>`);
+    html(`<style>.stat .n{font-size:170px!important}</style>`); },
+  6() { g.setView({ lat: 5.2, lon: 116.9, dist: 0.5, tilt: 12, yShift: 0.26 }); malaysiaFlag(.4); sabahGlow();
+    cap(`Polis kata ada <span class="r">tiga dalang</span>`);
+    sil(370, 760, "big", "AHLI POLITIK", "+ AHLI PERNIAGAAN · SABAH");
+    sil(150, 1230, "sm", "SUAMI", "PENYELARAS"); sil(700, 1230, "sm", "ISTERI", "PENYELARAS");
+    html(`<div class="link" style="left:380px;top:1345px;width:320px"></div><div class="linklab" style="left:540px;top:1365px">PASANGAN</div>`);
+    html(`<div class="sub" style="position:absolute;left:50%;top:1590px;transform:translateX(-50%);font-size:20px">MENURUT KPN · NAMA TIDAK DISIARKAN</div>`); },
+  7() { g.setView({ lat: 5.0, lon: 116.5, dist: 1.25, tilt: 8, yShift: 0.12 }); malaysiaFlag(.5); sabahGlow();
+    cap(`dipercayai <span class="r">lari ke luar negara</span>`);
+    radar(SABAH_C[0], SABAH_C[1], [[90, .9], [190, .55], [320, .3], [460, .16]]);
+    tag(SABAH_C[0], SABAH_C[1], "LOKASI: TIDAK DIDEDAHKAN", 0, -70);
+    sil(370, 1020, "big", "AHLI POLITIK", "DIPERCAYAI LARI");
+    stamp(280, 1210, "DIBURU · BELUM DIDAKWA", 44, -10); },
+  8() { g.setView({ lat: 4.3, lon: 109.5, dist: 1.0, tilt: 8, yShift: 0.2 }); malaysiaFlag(.6);
+    cap(`<span class="r">dua puluh enam orang</span> ditahan`);
+    const G = [[9, "#ff2d46"], [2, "#ff9a3c"], [1, "#ffce00"], [14, "#9aa3ad"]];
+    const icons = G.flatMap(([n, c]) => Array(n).fill(person(c))).join("");
+    html(`<div class="ppl ppl26" style="top:620px"><div class="k">DITAHAN SETAKAT 7 DIS · 26</div><div class="icg">${icons}</div>
+      <div class="lg"><span><i style="background:#ff2d46"></i>9 TUDM</span><span><i style="background:#ff9a3c"></i>2 PENJARA</span><span><i style="background:#ffce00"></i>1 KASTAM</span><span><i style="background:#9aa3ad"></i>14 AWAM</span></div>
+      <div class="chip">8 DITUDUH · SEKSYEN 39B ADB 1952</div></div>`);
+    card(1180, "KOSMO", "7 DIS 2026", `<mark>SPRM masuk TUDM</mark> siasat kes rasuah dadah`, "Tajuk asal · kosmo.com.my"); },
+  9() { g.setView({ lat: 3.13, lon: 101.6, dist: 0.3, tilt: 14, yShift: 0.05 });
+    cap(`Lima ribu ringgit sebeg. <span class="r">Berbaloi ke?</span>`);
+    html(`<div class="stat" style="top:560px;display:flex;align-items:center;justify-content:space-around;padding:34px 20px"><div><div class="k">UPAH</div><div style="font:italic 700 110px/1 Serif;color:#ff2d46;margin-top:8px">RM5K</div><div style="font:800 26px Inter;color:#fff">SEBEG</div></div><div style="font:italic 700 64px Serif;color:#9aa3ad">vs</div><div><div class="k">RISIKO</div><div style="font:800 34px/1.3 Inter;color:#fff;margin-top:12px">PANGKAT<br>KERJAYA<br>MASA DEPAN</div></div></div>`);
+    card(1100, "BERITA HARIAN", "7 DIS 2026", `Anggota terbabit berdepan <mark>tindakan buang kerja</mark>, meskipun tak didakwa`, "Tajuk asal · bharian.com.my · Panglima ATM");
+    html(`<div class="bub" style="left:90px;top:1480px"><small>@penonton</small>Tak berbaloi langsung</div><div class="bub" style="left:560px;top:1520px"><small>@penonton</small>Siapa lagi terlibat?</div>`);
+    html(`<div style="position:absolute;left:0;right:0;top:1660px;text-align:center;font:800 40px Inter;color:#fff">KOMEN ↓ &nbsp;<span style="background:#ff2d46;padding:8px 18px;border-radius:8px;font-size:26px">Follow</span> <span style="background:#ff2d46;padding:8px 18px;border-radius:8px;font-size:26px">Subscribe</span></div>`); },
+};
+FR[F]();
+g.render();
+document.body.dataset.ready = "1";
+</script></body></html>
