@@ -23,8 +23,13 @@ Jet pejuang F-16 Amerika jatuh dekat Selat Hormuz. Yang paling mengejutkan… te
 - Posting Threads betul pada teras, tapi CENTCOM guna "penilaian awal" dan "another U.S. aircraft" (jenis tak dinyatakan). "F-16 lain" ialah versi Iran, jadi VO letak dalam mulut Iran.
 - Dakwaan "Iran tak langgar gencatan senjata" dalam posting tu **tak dapat disahkan**: tak digunakan.
 
-## B-roll FLOW (pilihan, 9:16, 4-6 s, tiada teks/logo/bendera boleh baca/muka sebenar)
-1. Jet pejuang satu enjin terbang rendah atas laut gelap waktu senja, kamera ikut dari sisi.
-2. Payung terjun putih turun perlahan ke laut gelap waktu malam, cahaya bulan.
-3. Bot kecil tanpa pemandu (kelabu, rendah) meluncur laju atas ombak malam, percikan air.
-Kalau tak sempat, semua babak boleh jalan dengan animasi atas peta sahaja.
+## Gambar sebenar (tiada klip video, pilihan pengguna 7 Dis)
+Semua dari Wikimedia Commons, domain awam (kerajaan AS). Dipapar sebagai gambar dengan zoom perlahan (Ken Burns), berlabel "GAMBAR FAIL" + sumber + tarikh. Senarai penuh: `assets/CREDITS.md`.
+| Babak | Gambar |
+|---|---|
+| Hook | F-16 USAF bersenjata, isi minyak udara (CENTCOM, Sep 2026), penuh skrin |
+| Eject | F-16 berlepas malam, afterburner (CENTCOM, Okt 2026) |
+| Diselamatkan | USV T-38 Devil Ray, Task Force 59, Teluk Parsi (Okt 2023): "BUKAN BOT SEBENAR" |
+| Re-hook 2 | Gambar rasmi Sean Parnell (DoD) |
+| Konteks | Bot IRGC kepung kapal tangki Niovi, Hormuz (NAVCENT, Mei 2023) |
+| Kuwait | F-15E Strike Eagle (USAF, Mac 2025) |
