@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for tudm-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for spm-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -48,36 +48,64 @@ drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([55, 110, 1
 drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
 put(drone * 0.035, 0, 1)
 
+def clank(d=.7):  # metal bars
+    n2 = int(d * SR); tt2 = np.arange(n2) / SR
+    s = sum(np.sin(2 * np.pi * f * tt2) * np.exp(-tt2 * k) for f, k in ((310, 7), (587, 9), (1130, 12), (1720, 16)))
+    return (s * .35 + lp(noise(d), 3000) * np.exp(-tt2 * 30) * .6) * env(n2, .001, d * .5)
+def knock(d=.5):  # gavel on wood
+    n2 = int(d * SR); tt2 = np.arange(n2) / SR
+    body = np.sin(2 * np.pi * (180 * np.exp(-tt2 * 12) + 90) * tt2) * np.exp(-tt2 * 14)
+    return body * 1.2 + lp(noise(d), 2500) * np.exp(-tt2 * 60) * .9
+def paper(): return lp(noise(.08), 4000) * env(int(.08 * SR), .002, .07) * .5
+def beep(f=1500): return tone(f, .12, .002, .08) * .35
+
 # camera flights (as K in index.html)
-for t in (0.0, T["ni"] - 0.4, T["polis"], T["panglima"], T["tawau"], T["tudm3"]):
+for t in (0.0, T["guru"] - 0.6, T["ini"] - 0.4, T["pada2"], T["kau"]):
     put(whoosh(1.4), t, 0.35)
 # zoom punches (as ZP)
-for k in ("k96", "subang", "pelekat", "bungkusan", "k97", "s11", "s7", "juruterbang", "direman", "kompromi", "tentera2", "didakwa"):
-    put(whoosh(.55), T[k] - 0.2, 0.3)
-# B-roll windows (starts as the <video> tags)
-for t in (3.97, 10.88, 44.13):
-    put(whoosh(.7), t - 0.35, 0.45); put(impact(.4), t, 0.35)
-# hook slam
-put(impact(.8), T["k96"], 0.9)
+for k in ("menangis", "ipoh", "p24", "bersalah", "batu", "reman", "d27", "maaf", "k400", "cctv", "cukup"):
+    put(whoosh(.55), T[k] - 0.2, 0.28)
+# windows popping in (clips + photos)
+for t in (T["menangis"] - 0.5, T["ketiga"] - 0.1, T["walaupun"] - 0.15, T["menteri"] - 0.2, 39.55, 42.95):
+    put(whoosh(.6), t - 0.3, 0.4); put(pop(), t, 0.8)
+# hook: IKAT JAMIN slam, gavel on DITOLAK
+put(impact(.6), T["ikat1"], 0.55)
+put(knock(.6), T["ditolak"], 1.0); put(impact(.9), T["ditolak"], 0.9)
+put(impact(.5), T["menangis"], 0.35)
 # pins
-for k in ("subang", "lembah", "labuan", "tawau"): put(ping(660), T[k] + 0.05, 0.45)
-# bags pop in, sticker X, X-ray sweep hum and package pings
-for i in range(5): put(pop(), T["bagasi"] + 0.3 + i * 0.1, 0.7)
-put(impact(.35), T["pelekat"], 0.5)
-n = int(1.1 * SR); tt = np.arange(n) / SR
-put(np.sin(2 * np.pi * (300 + 500 * tt) * tt) * env(n, .05, .2) * .25, T["diimbas"], 1)
-for i in range(5): put(ping(1100), T["diimbas"] + 1.1 * (77 + 55 + i * 134) / 800, 0.4)
-put(impact(.6), T["bungkusan"], 0.6)
-# stat count-up ticks
-for i in range(12): put(tick(), T["k97"] - 0.3 + 0.9 * (1 - (1 - i / 12) ** 2), 1)
-put(impact(.6), T["syabu2"], 0.6)
-# people icons
-for i in range(11): put(pop() * .7, T["s11"] - 0.2 + i * 0.07, 0.6)
-for i in range(7): put(pop() * .7, T["s7"] - 0.2 + i * 0.09, 0.6)
-# cards in
-for t in (T["syabu2"] - 0.1, T["laporan"] - 0.1, T["direman"] - 0.4, T["tudm3"] - 0.1): put(pop(), t, 0.8)
-# stamp
-put(impact(.8), T["didakwa"], 0.95)
+for k in ("menangis", "mahkamah3", "batu", "parlimen"): put(ping(660), T[k] + 0.05, 0.45)
+# date chip
+put(pop(), T["d7"] - 0.15, 0.9); put(impact(.4), T["d7"], 0.35)
+# 24 papers drop + counter
+a = T["p24"] - 0.25
+for i in range(24): put(paper(), a + i * 0.045, 0.8); put(tick(), a + i * 0.045, 0.6)
+put(ping(990), T["akta"], 0.35)
+put(impact(.5), 0.12, 0.5); put(impact(.6), 0.3, 0.6)
+# 7 years: count ticks + bars slam
+for i in range(7): put(tick(), T["t7"] - 0.35 + 0.6 * (1 - (1 - i / 7) ** 2), 1)
+put(clank(.9), T["penjara1"] + 0.3, 0.9); put(impact(.6), T["penjara1"] + 0.3, 0.5)
+# white stamp
+put(impact(.8), T["tidak"] - 0.1, 0.9)
+# BH card, line to prison, timeline
+put(pop(), T["hakim"] - 0.05, 0.8)
+n = int(.9 * SR); tt = np.arange(n) / SR
+put(np.sin(2 * np.pi * (400 + 300 * tt) * tt) * env(n, .05, .3) * .2, T["dihantar"], 1)
+put(pop(), T["sebutan"] - 0.2, 0.7); put(ping(880), T["d27"], 0.5); put(impact(.5), T["reman"], 0.45)
+# minister card, 400,000 count
+put(pop(), T["menteri"] + 0.1, 0.7)
+put(pop(), T["lebih"] - 0.2, 0.8)
+for i in range(14): put(tick(), T["k400"] - 0.1 + 0.9 * (1 - (1 - i / 14) ** 2), 1)
+put(impact(.5), T["k400"] + 0.8, 0.4)
+# vault ticks: biometric beep, time-lock clicks, CCTV beep
+put(pop(), T["dinaik"] - 0.2, 0.7)
+put(beep(1800), T["biometrik"], 1); put(beep(2400), T["biometrik"] + 0.12, 1)
+for i in range(4): put(tick() * 2, T["kunci"] + i * 0.08, 1)
+put(beep(1200), T["cctv"], 1); put(impact(.4), T["cctv"], 0.35)
+# poll + comment bubbles + KOMEN
+put(pop(), T["kau"] - 0.1, 0.8)
+put(pop(), T["cukup"] - 0.1, 0.8); put(pop(), T["cukup"] + 0.2, 0.8)
+for i in range(3): put(pop(), T["berulang"] - 0.6 + i * 0.35, 0.8)
+put(impact(.5), T["komen"] - 0.1, 0.5)
 # outro clicks
 put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
