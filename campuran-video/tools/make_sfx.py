@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for paksi-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for campuran-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -51,32 +51,35 @@ put(drone * 0.035, 0, 1)
 def boom(t, g=0.9):
     n = int(1.2 * SR); tt = np.arange(n) / SR
     put(np.sin(2 * np.pi * (110 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.4), t, g); put(impact(.8), t, g * 0.8)
-# hook: three flags + nuclear pulses + alliance line
-put(whoosh(1.8), 0.0, 0.4)
-for k in ("china", "rusia", "korut"): put(impact(.5), T[k], 0.55)
-put(tone(80, 1.5, .2, 1.0) * .6, T["nuklear"], 1); put(whoosh(1.2), T["rapat"] - 0.4, 0.3)
-# train
-put(whoosh(1.4), T["minggu"] - 0.2, 0.35)
-for i in range(16): put(lp(noise(.08), 900) * env(int(.08 * SR), .002, .07) * .6, T["kereta"] - 0.4 + i * 0.11, 1)
-put(tone(330, .6, .02, .4) * .4 + tone(415, .6, .02, .4) * .3, T["kereta"] + 0.2, 1)
-# Xi & Kim
-put(impact(.5), T["xi1"] + 0.05, 0.5); put(impact(.5), T["satu"] + 1.45, 0.5); put(pop(), T["penting"] - 0.6, 0.8); boom(T["penting"] - 0.2, 0.6); put(pop(), T["korut2"] - 0.1, 0.8)
-# nothing said about nukes
-put(whoosh(0.8), T["tapi"] - 0.2, 0.3); n = int(2.2 * SR); put(tone(1200, 2.2, .1, .3) * .08, T["disebut"] - 0.6, 1); put(pop(), T["nuklear2"] - 0.1, 0.8); boom(T["nuklear2"] + 0.7, 0.8)
-# three in a row
-put(whoosh(1.4), T["ingat"], 0.35)
-for k, d in (("xi3", -0.3), ("putin", -0.2), ("sebaris", -1.2)): put(impact(.5), T[k] + d + 0.35, 0.5)
-# troops to Kursk
-put(whoosh(1.4), T["perjanjian"] - 0.5, 0.35); put(whoosh(2.0), T["malah"], 0.35)
-for i in range(14): put(tick(), T["n11"] - 0.3 + 1.0 * (1 - (1 - i / 14) ** 2), 1)
-# allies
-put(whoosh(1.0), T["lebih"], 0.3); put(impact(.4), T["bukan1"], 0.5); put(impact(.4), T["pakistan"], 0.5); put(ping(1320), T["korut6"], 0.6); put(pop(), T["satu2"] - 0.4, 0.7)
-# KLIA2
-put(whoosh(2.2), T["malaysia"] - 0.2, 0.45); put(ping(880), T["y2017"] + 0.3, 0.4); put(impact(.6), T["y2017"] + 0.95, 0.5); put(pop(), T["klia"] - 0.6, 0.8); boom(T["vx"], 0.9)
-# cut ties
-put(whoosh(1.4), T["y2021"], 0.35); put(lp(noise(.25), 3000) * env(int(.25 * SR), .002, .2) * 1.0, T["putuskan"], 1)
+# hook: fly-in, title slam, crack
+put(whoosh(1.8), 0.0, 0.4); boom(T["tamat"], 0.8); put(lp(noise(.3), 4000) * env(int(.3 * SR), .001, .25), T["tamat"], 0.7)
+put(pop(), T["matang"] - 0.5, 0.9); put(pop(), T["lambat"] - 0.5, 0.9)
+# 61 years
+put(whoosh(1.2), T["ikut"], 0.35); put(impact(.5), T["ikut"] + 0.55, 0.5)
+for i in range(16): put(tick(), T["n61"] - 0.2 + 1.3 * (1 - (1 - i / 16) ** 2), 1)
+for k in ("stabil", "dasar"): put(ping(990), T[k] - 0.3, 0.5)
+put(tone(220, .4, .002, .35) * .5, T["lemah"] - 0.3, 1)
+# PRU14 tumbang
+put(impact(.5), T["pru14"] - 0.4 + 0.45, 0.5); put(pop(), T["y2018"] - 0.3, 0.8); put(lp(noise(.6), 5000) * env(int(.6 * SR), .001, .5), T["dominasi"], 0.5); boom(T["tumbang"], 1.0)
+# Sheraton: fly in + three PMs
+put(whoosh(2.0), T["dua"], 0.5); put(ping(880), T["sheraton"] - 0.3, 0.5)
+for k, d in (("sheraton", 0.2), ("n3", -0.1), ("menteri", -0.1)): put(impact(.5), T[k] + d + 0.45, 0.5)
+put(pop(), T["penggal"] - 0.4, 0.9)
+# PRU15 hung
+put(whoosh(1.8), T["kemuncak"], 0.45); put(pop(), T["pru15"] - 0.3, 0.8)
+for i in range(30): put(tick(), T["pertama"] - 0.2 + 1.6 * (1 - (1 - i / 30) ** 2), 0.8)
+boom(T["tergantung"], 0.9); put(ping(660), T["n112"], 0.6)
+# unity government
+put(whoosh(1.2), T["akhirnya"], 0.35); put(impact(.4), T["musuh"], 0.5)
+for k in ("ph", "bn", "gps", "grs"): put(pop(), T[k] - 0.15, 0.8)
+put(tone(523, .5, .01, .4) * .3 + tone(659, .5, .01, .4) * .25, T["bergabung"], 1); put(impact(.5), T["bentuk"] + 0.05, 0.5); put(ping(1320), T["bentuk"] + 0.3, 0.4)
+# PN
+put(whoosh(1.4), T["manakala"], 0.4); put(impact(.5), T["pas"] + 0.15, 0.5); put(impact(.5), T["bersatu"] + 0.15, 0.5); put(pop(), T["pn"] - 0.2, 0.9); put(ping(880), T["pembangkang2"] - 0.6, 0.4)
+# scale
+put(whoosh(1.4), T["tapi2"] + 0.3, 0.35); put(tone(180, .5, .01, .4) * .5, T["semak"], 1); put(tone(150, .5, .01, .4) * .5, T["main"], 1)
+put(pop(), T["takut"] - 0.2, 0.9); boom(T["merajuk"] - 0.1, 0.6)
 # ending
-put(whoosh(1.6), T["persoalan"] - 0.2, 0.35); put(impact(.6), T["amerika"], 0.6); put(pop(), T["terbahagi"] - 0.4, 0.9); put(pop(), T["lakonan"] - 0.3, 0.9); put(ping(990), T["komen"], 0.5)
+put(whoosh(1.4), T["korang"], 0.35); put(pop(), T["gabungan2"] - 0.4, 0.9); put(pop(), T["campuran"] - 0.5, 0.9); put(ping(990), T["cuba"], 0.5)
 put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85

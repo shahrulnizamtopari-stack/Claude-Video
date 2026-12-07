@@ -7,22 +7,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"nuclear": "nuklear", "Jong-un": "Jong Un", "december,": "Disember:", "penting.": "\u201cpenting\u201d.", "perarahkan": "perarakan", "Abang": "abang", "Tirikim": "tiri Kim",
-       "Saraw": "saraf", "Comment": "Komen", "dua.": "dua…", "sekarang.": "sekarang:", "risau,": "risau…", "Ingat,": "Ingat:", "menarik,": "menarik:", "kata,": "kata:"}
-JOIN = {("tanda", "tangan"): "tandatangan", ("di", "hantar"): "dihantar"}
+FIX = {"amno": "UMNO", "barisan": "Barisan", "nasional": "Nasional", "Kerjaan": "Kerajaan", "merdeka,": "Merdeka,", "langkah,": "Langkah", "Parliament": "Parlimen",
+       "pas": "PAS", "bersatu": "Bersatu", "kongsikkuasa,": "kongsi kuasa,", "sekutum": "sekutu", "rajo.": "merajuk.", "Coba": "Cuba", "bergerak.": "bergerak?",
+       "sekarang.": "sekarang?", "kali,": "kali,", "pulak": "pula", "tamat.": "tamat.", "satu,": "satu"}
+JOIN = {("PRU", "14"): "PRU14", ("PRU", "15"): "PRU15"}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
         _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
     _W.append(dict(w))
 W = _W
-# "Singapura." before "Dan" is a question
-for k in range(len(W) - 1):
-    if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
 DROP = set()
 DISPLAY = {}
-KEY = {"nuklear", "rapat.", "China,", "Rusia,", "Utara.", "kereta", "api", "Beijing.", "\u201cpenting\u201d.", "kedaulatan", "keselamatan.", "disebut?", "rasmi.", "sebaris",
-       "pertahanan", "11", "ribu", "satu", "sekutu", "Pakistan.", "KLIA2", "VX.", "putuskan", "hubungan", "paksi", "baru", "Amerika?", "terbahagi", "dua…", "lakonan", "politik?"}
+KEY = {"tamat.", "matang", "lambat", "61", "UMNO", "Barisan", "Nasional", "stabil,", "lemah.", "PRU14", "2018", "tumbang.", "Sheraton", "3", "Perdana", "Menteri",
+       "PRU15", "tergantung.", "112", "kerusi.", "PH", "BN", "GPS", "GRS", "PAS", "Bersatu", "PN.", "semak", "imbang.", "main", "selamat", "merajuk.", "kuat", "campuran", "komen."}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -78,12 +76,15 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "nuklear": at("nuklear"), "rapat": at("rapat"), "china": at("China"), "rusia": at("Rusia"), "korut": at("Korea"), "minggu": at("minggu"), "kereta": at("kereta"),
-  "beijing": at("Beijing"), "satu": at("Satu"), "xi1": at("Xi"), "penting": at("penting"), "korut2": at("Korea", 2), "kedaulatan": at("kedaulatan"), "tapi": at("Tapi"),
-  "disebut": at("disebut"), "nuklear2": at("nuklear", 2), "ingat": at("Ingat"), "xi3": at("Xi", 3), "putin": at("Putin"), "sebaris": at("sebaris"),
-  "perjanjian": at("perjanjian"), "malah": at("Malah"), "n11": at("11"), "lebih": at("Lebih"), "satu2": at("satu", 2), "bukan1": at("Bukan"), "pakistan": at("Pakistan"),
-  "korut6": at("Korea", 6), "malaysia": at("Malaysia"), "y2017": at("2017"), "klia": at("KLIA2"), "vx": at("VX"), "y2021": at("2021"), "putuskan": at("putuskan"),
-  "persoalan": at("Persoalannya"), "paksi": at("paksi"), "amerika": at("Amerika"), "korang": at("Korang"), "terbahagi": at("terbahagi"), "lakonan": at("lakonan"), "komen": at("Komen"),
+  "tamat": at("tamat"), "demokrasi": at("demokrasi"), "matang": at("matang"), "lambat": at("lambat"), "ikut": at("Ikut"), "n61": at("61"), "merdeka": at("Merdeka"),
+  "umno": at("UMNO"), "barisan": at("Barisan"), "pegang": at("pegang"), "kerajaan": at("Kerajaan"), "stabil": at("stabil"), "dasar": at("dasar"), "lemah": at("lemah"),
+  "semuanya": at("Semuanya"), "pru14": at("PRU14"), "y2018": at("2018"), "dominasi": at("dominasi"), "tumbang": at("tumbang"), "dua": at("Dua"), "langkah": at("Langkah"),
+  "sheraton": at("Sheraton"), "n3": at("3"), "perdana": at("Perdana"), "menteri": at("Menteri"), "penggal": at("penggal"), "kemuncak": at("Kemuncaknya"), "pru15": at("PRU15"),
+  "y2022": at("2022"), "pertama": at("pertama"), "tergantung": at("tergantung"), "tak": at("Tak"), "n112": at("112"), "akhirnya": at("Akhirnya"), "musuh": at("musuh"),
+  "ph": at("PH"), "bn": at("BN"), "bergabung": at("bergabung"), "gps": at("GPS"), "grs": at("GRS"), "bentuk": at("bentuk"), "manakala": at("manakala"), "pas": at("PAS"),
+  "bersatu": at("Bersatu"), "pembangkang2": at("pembangkang", 2), "pn": at("PN"), "tapi2": at("Tapi", 3), "kongsi": at("kongsi kuasa"), "pihak1": at("pihak"),
+  "semak": at("semak"), "imbang": at("imbang"), "pihak2": at("Pihak", 2), "main": at("main"), "selamat": at("selamat"), "takut": at("takut"), "merajuk": at("merajuk"), "korang": at("Korang"),
+  "gabungan2": at("gabungan", 2), "campuran": at("campuran"), "cuba": at("Cuba"), "komen": at("komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
