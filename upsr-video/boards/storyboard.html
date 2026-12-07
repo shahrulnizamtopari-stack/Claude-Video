@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#07090c;--ink:#e9eef3;--dim:#6b7785;--ice:#5ad1ff;--warm:#ff9a3c;--hot:#ff3b30;--line:#2a3440}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111418;font-family:"Inter",sans-serif;color:var(--ink);padding:40px}
+h1{font-family:"Inter Display";font-weight:800;font-size:34px;letter-spacing:-.5px}
+.sub{color:#8b96a3;margin:6px 0 28px;font-size:15px;max-width:2100px}
+.grid{display:grid;grid-template-columns:repeat(5,405px);gap:36px 32px}
+.cell .no{font:700 13px "DejaVu Sans Mono";color:#8b96a3;margin:12px 0 4px}
+.cell .vo{font-size:14px;line-height:1.45;color:#d6dde4}
+.cell .fx{font-size:12px;line-height:1.4;color:#7f8b98;margin-top:5px}
+.f{width:405px;height:720px;background:var(--bg);position:relative;overflow:hidden;border-radius:6px}
+.f::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;z-index:9}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.disp{font-family:"Inter Display";font-weight:800;letter-spacing:-1.5px;line-height:.95}
+.hud{position:absolute;left:30px;right:30px;top:74px;display:flex;justify-content:space-between;font:11px "DejaVu Sans Mono";color:var(--dim);letter-spacing:1px;z-index:5}
+.tag{display:inline-block;font:700 11px "DejaVu Sans Mono";letter-spacing:2px;padding:5px 9px;border:1px solid currentColor;border-radius:3px}
+.stamp{position:absolute;font:800 24px "Inter Display";letter-spacing:2px;color:var(--hot);border:4px solid var(--hot);padding:6px 12px;border-radius:6px;transform:rotate(-9deg);z-index:6;background:rgba(7,9,12,.6)}
+.at{position:absolute;left:30px;right:30px}
+.ctr{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.big{font:700 150px "DejaVu Sans Mono";letter-spacing:-6px;line-height:1}
+.cap{position:absolute;left:30px;top:449px;font:700 17px "DejaVu Sans Mono";background:rgba(7,9,12,.84);border:1px solid var(--line);border-radius:5px;padding:7px 10px;z-index:7}
+.cap b{color:var(--c,#5ad1ff)}
+.cap i{font-style:normal;color:var(--c,#5ad1ff)}
+.safe{position:absolute;left:0;right:0;top:498px;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 6px,transparent 6px 12px);z-index:1}
+.ex{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.ex .n{font:800 26px "Inter Display";letter-spacing:.5px}
+.ex .s{font:11px "DejaVu Sans Mono";color:var(--dim);text-align:right;line-height:1.5}
+.x{position:relative}
+.x::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;background:var(--hot);transform:rotate(-6deg);box-shadow:0 0 10px rgba(255,59,48,.7)}
+.photo{position:absolute;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#000;z-index:3}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .cr{position:absolute;left:0;right:0;bottom:0;font:9px "DejaVu Sans Mono";color:#c9d1d9;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);padding:14px 8px 5px;letter-spacing:.5px}
+.chip{display:inline-block;font:700 10px "DejaVu Sans Mono";letter-spacing:1px;padding:3px 7px;border-radius:3px;background:var(--hot);color:#07090c}
+svg text{font-family:"DejaVu Sans Mono"}
+</style></head><body>
+<h1>STORYBOARD — "Mansuh. Lepas Tu?" (UPSR · PMR · PT3)</h1>
+<div class="sub">Gaya READOUT · 1080×1920 · ±60 s · benang cerita = <b>KAUNTER</b> "peperiksaan awam sebelum SPM": 2 ➜ 1 ➜ 0 ➜ <span style="color:#ff3b30">1?</span> · biru ais = dulu, merah = mansuh, oren = Matriks 2026 · foto menteri dalam bingkai berita dengan kredit · kawasan berjalur = zon butang TikTok (kosong)</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[];
+const counter=(v,c,label="PEPERIKSAAN AWAM SEBELUM SPM",top=118,size=150)=>`<div class="ctr" style="top:${top}px"><div class="tag" style="color:${c}">${label}</div>
+<div class="big" style="font-size:${size}px;color:${c};margin-top:6px;text-shadow:0 0 44px ${c}88">${v}</div></div>`;
+const cap=(html,c="#5ad1ff")=>`<div class="cap" style="--c:${c}">${html}<span style="color:${c}">▌</span></div>`;
+
+// 1 HOOK
+S.push({t:"01 · 0:00–0:05 · HOOK",vo:"“Diorang mansuhkan UPSR, PMR, PT3… sebab nak kurangkan tekanan. Lima tahun lepas tu, kertas soalan pusat datang balik. Cuma nama je lain.”",
+fx:"Frame 0 dah penuh: tiga nama exam dipalang merah satu-satu (slam + glitch). Kaunter 0 berkelip jadi “1?” oren-merah. Bunyi stamp.",
+html:`<div class="f" style="background:radial-gradient(circle at 50% 40%,#2a0a08,#07090c 70%)"><div class="hud"><span>FAIL KPM · 2010–2026</span><span style="color:var(--hot)">▲ FLIP-FLOP?</span></div>
+<div class="at" style="top:112px"><div class="disp" style="font-size:44px"><span class="x">UPSR.</span> <span class="x">PMR.</span><br><span class="x">PT3.</span></div>
+<div class="disp" style="font-size:52px;margin-top:20px;color:var(--warm)">LEPAS TU…<br>BAWA BALIK?</div></div>
+<div class="mono" style="position:absolute;right:28px;top:300px;font-size:110px;font-weight:700;color:var(--hot);letter-spacing:-6px;text-shadow:0 0 40px rgba(255,59,48,.6)">1?</div>
+${cap("Cuma <b>nama</b> je lain.","#ff3b30")}<div class="safe"></div></div>`});
+
+// 2 DULU
+S.push({t:"02 · 0:05–0:11 · DULU: 2",vo:"“Dulu, sebelum SPM, setiap budak kena lalu dua peperiksaan awam. UPSR masa Darjah 6. PMR masa Tingkatan 3.”",
+fx:"Skrin jadi biru ais. Kaunter kira 0 ➜ 2. Dua kad exam jatuh masuk (back.out) atas garis masa umur 12 ➜ 15 ➜ 17. Kad SPM kelabu di hujung.",
+html:`<div class="f"><div class="hud"><span>SISTEM LAMA</span><span style="color:var(--ice)">● 2 EXAM AWAM</span></div>
+${counter("2","#5ad1ff")}
+<div class="at" style="top:318px;display:grid;gap:8px">
+<div class="ex" style="border-color:var(--ice)"><span class="n">UPSR</span><span class="s">DARJAH 6<br>UMUR 12</span></div>
+<div class="ex" style="border-color:var(--ice)"><span class="n">PMR</span><span class="s">TINGKATAN 3<br>UMUR 15</span></div></div>
+${cap("<i>UPSR</i> masa Darjah 6.")}<div class="safe"></div></div>`});
+
+// 3 2014
+S.push({t:"03 · 0:11–0:17 · 2014: PMR HILANG",vo:"“2014, PMR dimansuhkan. Diganti PT3: dinilai di sekolah, bukan lagi peperiksaan berpusat.”",
+fx:"Tahun 2014 taip masuk di HUD. Kad PMR dipalang (slash merah), kaunter 2 ➜ 1 dengan getar. Kad PT3 tergelincir masuk dengan tag ‘DI SEKOLAH’.",
+html:`<div class="f"><div class="hud"><span>2014</span><span style="color:var(--hot)">▼ PMR DIMANSUH</span></div>
+${counter("1","#e9eef3")}
+<div class="at" style="top:318px;display:grid;gap:8px">
+<div class="ex" style="border-color:var(--ice)"><span class="n">UPSR</span><span class="s">DARJAH 6<br>PUSAT</span></div>
+<div class="ex" style="border-color:var(--hot);background:rgba(255,59,48,.08)"><span class="n x" style="color:var(--dim)">PMR</span><span class="s">➜ <b style="color:var(--warm);font-size:13px">PT3</b><br>DI SEKOLAH</span></div></div>
+${cap("bukan lagi <b>berpusat</b>.")}<div class="safe"></div></div>`});
+
+// 4 2021 RADZI
+S.push({t:"04 · 0:17–0:27 · 2021: UPSR HILANG",vo:"“2021, giliran UPSR. Kata menteri masa tu: guru kejar habis silibus semata-mata nak latih tubi. Ibu bapa susah tertekan, tak mampu hantar anak tuisyen.”",
+fx:"Kaunter 1 ➜ 0 SLAM merah, glitch. Foto Radzi Jidin masuk dalam bingkai berita (kredit The Star). Dua kotak sebab rasmi menaip masuk ikut VO, nombor 01/02.",
+html:`<div class="f" style="background:radial-gradient(circle at 70% 20%,#2a0a08,#07090c 60%)"><div class="hud"><span>28 APR 2021</span><span style="color:var(--hot)">▼ UPSR DIMANSUH</span></div>
+<div class="mono" style="position:absolute;left:30px;top:100px;font-size:120px;font-weight:700;color:var(--hot);letter-spacing:-6px;text-shadow:0 0 40px rgba(255,59,48,.6)">0</div>
+<div class="photo" style="left:150px;top:104px;width:225px;height:150px"><img src="../assets/photos/radzi-star-crop.jpg" style="object-position:50% 30%"><div class="cr">FOTO: THE STAR</div></div>
+<div class="at" style="top:262px"><div class="mono" style="font-size:11px;color:var(--dim);letter-spacing:1px">MENTERI PENDIDIKAN (2020–2022)</div><div style="font:800 20px 'Inter Display'">RADZI JIDIN</div></div>
+<div class="at" style="top:318px;display:grid;gap:8px">
+<div class="ex" style="border-color:var(--warm);padding:8px 10px"><span class="mono" style="font-size:11px;color:var(--warm)">01</span><span style="font:700 13px Inter;flex:1;margin-left:10px">Guru kejar habis silibus<br>untuk latih tubi exam</span></div>
+<div class="ex" style="border-color:var(--warm);padding:8px 10px"><span class="mono" style="font-size:11px;color:var(--warm)">02</span><span style="font:700 13px Inter;flex:1;margin-left:10px">Ibu bapa susah tertekan,<br>tak mampu tuisyen</span></div></div>
+${cap("tak mampu <b>tuisyen</b>.","#ff9a3c")}<div class="safe"></div></div>`});
+
+// 5 2022 PT3
+S.push({t:"05 · 0:27–0:33 · 2022: PT3 PUN HILANG",vo:"“Setahun lepas tu, PT3 pun dimansuhkan. Maknanya, ada budak yang peperiksaan awam pertama dalam hidup dia… terus SPM.”",
+fx:"Kaunter 0 kekal merah, berdenyut. Garis masa umur 12 ➜ 15 ➜ 17: dua titik pertama pecah jadi kosong, satu-satunya titik menyala = SPM. Bunyi jantung perlahan.",
+html:`<div class="f"><div class="hud"><span>2 JUN 2022</span><span style="color:var(--hot)">▼ PT3 DIMANSUH</span></div>
+${counter("0","#ff3b30")}
+<svg style="position:absolute;left:30px;top:330px" width="345" height="110">
+<line x1="10" y1="40" x2="335" y2="40" stroke="#2a3440" stroke-width="3"/>
+<circle cx="40" cy="40" r="11" fill="none" stroke="#ff3b30" stroke-width="2.5" stroke-dasharray="4 4"/><text x="40" y="78" fill="#6b7785" font-size="11" text-anchor="middle">UPSR</text><text x="40" y="94" fill="#ff3b30" font-size="11" text-anchor="middle" font-weight="700">✕</text>
+<circle cx="170" cy="40" r="11" fill="none" stroke="#ff3b30" stroke-width="2.5" stroke-dasharray="4 4"/><text x="170" y="78" fill="#6b7785" font-size="11" text-anchor="middle">PMR/PT3</text><text x="170" y="94" fill="#ff3b30" font-size="11" text-anchor="middle" font-weight="700">✕</text>
+<circle cx="305" cy="40" r="14" fill="#e9eef3"/><circle cx="305" cy="40" r="26" fill="none" stroke="#e9eef3" opacity=".3"/><text x="305" y="80" fill="#e9eef3" font-size="13" text-anchor="middle" font-weight="700">SPM</text>
+<text x="40" y="16" fill="#6b7785" font-size="10" text-anchor="middle">12 THN</text><text x="170" y="16" fill="#6b7785" font-size="10" text-anchor="middle">15 THN</text><text x="305" y="12" fill="#6b7785" font-size="10" text-anchor="middle">17 THN</text></svg>
+${cap("terus <b>SPM</b>.","#ff3b30")}<div class="safe"></div></div>`});
+
+// 6 FADHLINA 2024 + POLL
+S.push({t:"06 · 0:33–0:41 · “BUKAN TIKUS MAKMAL”",vo:"“Ramai ibu bapa minta UPSR dibawa balik. Jawapan Menteri Pendidikan, 2024: ‘Anak-anak kita bukan tikus makmal.’ Tapi satu undian awal tahun ni: 76.8% masih nak UPSR balik.”",
+fx:"Foto Fadhlina Sidek (kredit The Star) dengan petikan besar menaip masuk, tag SEP 2024. Lepas tu bar undian memanjang 0 ➜ 76.8% (merah), label kecil ‘UNDIAN BH · TIDAK SAINTIFIK’.",
+html:`<div class="f"><div class="hud"><span>23 SEP 2024</span><span style="color:var(--ice)">● MENTERI PENDIDIKAN</span></div>
+<div class="photo" style="left:30px;top:100px;width:345px;height:150px"><img src="../assets/photos/fadhlina-star-2024.jpg" style="object-position:30% 25%"><div class="cr">FOTO: THE STAR · FADHLINA SIDEK</div></div>
+<div class="at" style="top:258px"><div class="disp" style="font-size:30px;letter-spacing:-1px">“ANAK-ANAK KITA<br><span style="color:var(--ice)">BUKAN TIKUS MAKMAL.”</span></div></div>
+<div class="at" style="top:362px"><div class="mono" style="font-size:10px;color:var(--dim);letter-spacing:1px;display:flex;justify-content:space-between"><span>MAHU UPSR BALIK · JAN 2026</span><span>UNDIAN BH*</span></div>
+<div style="height:30px;background:#1b222b;border-radius:4px;margin-top:6px;overflow:hidden"><div style="width:76.8%;height:100%;background:var(--hot);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:700 16px 'DejaVu Sans Mono';color:#07090c">76.8%</div></div></div>
+${cap("<b>76.8%</b> masih nak","#ff3b30")}<div class="safe"></div></div>`});
+
+// 7 TWIST
+S.push({t:"07 · 0:41–0:49 · TWIST: “1?”",vo:"“Tapi Oktober lepas, kira-kira empat ratus ribu murid Tahun 4 duduk ujian serentak. Soalan dari Lembaga Peperiksaan. Namanya: Matriks Pembelajaran. Tingkatan 3 pula, tahun depan.”",
+fx:"Glitch besar. Kaunter 0 berpusing ➜ “1?” oren. Kad MATRIKS PEMBELAJARAN slam masuk, dua baris info menaip. 400,000 kira naik dengan tick. Warna ke oren.",
+html:`<div class="f" style="background:radial-gradient(circle at 50% 30%,#2b1606,#07090c 65%)"><div class="hud"><span>6–8 OKT 2026</span><span style="color:var(--warm)">▲ UJIAN PUSAT</span></div>
+${counter("1?","#ff9a3c","PEPERIKSAAN AWAM SEBELUM SPM",104,120)}
+<div class="at" style="top:280px;border:2px solid var(--warm);border-radius:10px;padding:12px 14px;background:rgba(255,154,60,.07)">
+<div style="font:800 22px 'Inter Display';letter-spacing:.5px;color:var(--warm)">MATRIKS PEMBELAJARAN</div>
+<div class="mono" style="font-size:12px;line-height:1.75;margin-top:6px">TAHUN 4 · OKT 2026 · <b style="color:var(--warm)">~400,000</b> murid<br>TINGKATAN 3 · mulai 2027<br><span style="color:var(--dim)">soalan: LEMBAGA PEPERIKSAAN</span></div></div>
+${cap("Namanya: <b>Matriks</b>","#ff9a3c")}<div class="safe"></div></div>`});
+
+// 8 KPM SAYS
+S.push({t:"08 · 0:49–0:55 · KPM: “BUKAN UPSR”",vo:"“KPM kata, ini bukan UPSR. Tak banding sekolah. Tak guna untuk masuk asrama penuh. Cuma nak kesan murid yang tercicir awal.”",
+fx:"Foto Fadhlina kedua (kredit Bernama) mengecil ke kiri. Tiga ✓ jatuh masuk satu-satu ikut VO (pop). Satu “?” besar kelabu di belakang, berdenyut perlahan: penonton yang menilai.",
+html:`<div class="f"><div class="hud"><span>KENYATAAN KPM</span><span style="color:var(--warm)">● RASMI</span></div>
+<div class="disp" style="position:absolute;right:-6px;top:150px;font-size:300px;color:#151b22;line-height:.8;z-index:0">?</div>
+<div class="photo" style="left:30px;top:100px;width:150px;height:150px"><img src="../assets/photos/fadhlina-bernama.jpg" style="object-position:50% 20%"><div class="cr">FOTO: BERNAMA</div></div>
+<div class="at" style="top:118px;left:196px;z-index:2"><div class="tag" style="color:var(--warm)">KPM</div><div class="disp" style="font-size:32px;margin-top:8px">“BUKAN<br><span style="color:var(--warm)">UPSR.”</span></div></div>
+<div class="at mono" style="top:285px;font-size:13px;line-height:2.1;z-index:2">
+<div><span style="color:var(--ice)">✓</span> tak banding murid / sekolah</div>
+<div><span style="color:var(--ice)">✓</span> tak guna untuk SBP / MRSM</div>
+<div><span style="color:var(--ice)">✓</span> kesan murid tercicir awal</div></div>
+${cap("tercicir <b>awal</b>.","#ff9a3c")}<div class="safe"></div></div>`});
+
+// 9 CLOSE
+S.push({t:"09 · 0:55–1:02 · PENUTUP + KOMEN",vo:"“Jadi… mansuh tu keputusan betul? Atau cuma tukar nama? Kau team mana? Komen.”",
+fx:"Skrin belah dua: kiri merah ‘UPSR PATUT BALIK’, kanan oren ‘MATRIKS DAH CUKUP’, garis tengah berkelip. Anak panah ‘KOMEN ↓’ melantun. Kaunter kecil ‘1?’ di atas. Frame akhir pegun ≥2 s.",
+html:`<div class="f"><div class="hud"><span>KEPUTUSAN?</span><span style="color:var(--hot)">● UNDI DI KOMEN</span></div>
+<div class="ctr" style="top:100px"><div class="disp" style="font-size:40px">MANSUH<br>ATAU <span style="color:var(--warm)">TUKAR NAMA?</span></div></div>
+<div style="position:absolute;left:30px;right:30px;top:230px;height:150px;display:flex;gap:10px">
+<div style="flex:1;border:2px solid var(--hot);border-radius:10px;background:rgba(255,59,48,.08);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div class="mono" style="font-size:30px;font-weight:700;color:var(--hot)">A</div><div style="font:800 17px 'Inter Display';margin-top:6px">UPSR<br>PATUT BALIK</div></div>
+<div style="flex:1;border:2px solid var(--warm);border-radius:10px;background:rgba(255,154,60,.08);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div class="mono" style="font-size:30px;font-weight:700;color:var(--warm)">B</div><div style="font:800 17px 'Inter Display';margin-top:6px">MATRIKS<br>DAH CUKUP</div></div></div>
+<div class="ctr" style="top:392px"><div class="tag" style="color:var(--ink)">KOMEN A ATAU B ↓</div></div>
+${cap("Kau <b>team</b> mana?","#ff3b30")}<div class="safe"></div></div>`});
+
+document.getElementById('g').innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join('');
+</script>
+</body></html>
