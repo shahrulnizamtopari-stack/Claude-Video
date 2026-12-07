@@ -100,6 +100,9 @@ html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-fam
 .scale{position:absolute;left:90px;right:90px;top:640px;height:420px}
 .bub{position:absolute;background:#fff;color:#111;font:700 26px Inter;padding:14px 20px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .bub:after{content:"";position:absolute;left:26px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.pc{position:absolute;left:50%;transform:translateX(-50%);width:800px;border-radius:14px;overflow:hidden;background:#0e1015;box-shadow:0 30px 80px rgba(0,0,0,.7);border:3px solid rgba(255,255,255,.9)}
+.pc img{display:block;width:100%;height:auto}
+.pcf{display:flex;justify-content:space-between;padding:12px 20px;font:700 16px Mono;letter-spacing:1px;color:#c9d0d8}
 .bub small{display:block;font:700 15px Mono;color:#8a929b;margin-bottom:4px}
 </style>
 <canvas id="gl" width="1080" height="1920"></canvas>
@@ -203,10 +206,10 @@ const FR = {
     locPin(SUBANG[0], SUBANG[1], "PANGKALAN UDARA SUBANG", "17 NOV · PART 1", true);
     html(`<div class="mini" style="top:1150px">${bagSvg.replace('width="64" height="76"', 'width="110" height="130"')}<div><span class="p1">↺ PART 1</span><div class="k">SYABU DIRAMPAS</div><div class="n">96.6<span style="font-size:44px"> KG</span></div><div class="u">≈ RM4.83 JUTA</div></div></div>`); },
   3() { g.setView({ lat: 3.13, lon: 101.6, dist: 0.2, tilt: 18, yShift: 0.16 });
-    cap(`kira-kira <span class="r">dua puluh satu penghantaran</span>`);
-    locPin(SUBANG[0], SUBANG[1], "PANGKALAN UDARA SUBANG", "SIDANG MEDIA KPN · 7 DIS", true);
-    stat(780, "SINDIKET AKTIF SEJAK 2024", "21", "PENGHANTARAN · MELALUI PENERBANGAN");
-    card(1300, "KOSMO", "7 DIS 2026", `<mark>21 penghantaran dadah</mark> guna aset TUDM sejak 2024`, "Tajuk asal · kosmo.com.my"); },
+    cap(`Hari ni, <span class="r">Ketua Polis Negara</span> dedah`);
+    html(`<div class="pc" style="top:400px"><div class="hd"><b>SIDANG MEDIA · PU SUBANG</b><i>7 DIS 2026</i></div><img src="../assets/photos/pc-subang-kosmo.jpg"><div class="pcf"><span>KPN Khalid Ismail (kiri)</span><span>Foto: Kosmo / Fariz Rusadio</span></div></div>`);
+    stat(1090, "SINDIKET AKTIF SEJAK 2024", "21", "PENGHANTARAN · MELALUI PENERBANGAN");
+    html(`<style>.stat .n{font-size:150px!important}</style>`); },
   4() { g.setView({ lat: 6.0, lon: 112.0, dist: 1.75, tilt: 8, yShift: 0.16 }); malaysiaFlag(.7); redFill(ID); redFill(PH);
     cap(`sebelum diedar ke <span class="r">Indonesia dan Filipina</span>`);
     flight(SUBANG, LABUAN, 1, .32); flight(SUBANG, TAWAU, .86, .5);
