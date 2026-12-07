@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for campuran-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for sheraton-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -51,35 +51,48 @@ put(drone * 0.035, 0, 1)
 def boom(t, g=0.9):
     n = int(1.2 * SR); tt = np.arange(n) / SR
     put(np.sin(2 * np.pi * (110 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.4), t, g); put(impact(.8), t, g * 0.8)
-# hook: fly-in, title slam, crack
-put(whoosh(1.8), 0.0, 0.4); boom(T["tamat"], 0.8); put(lp(noise(.3), 4000) * env(int(.3 * SR), .001, .25), T["tamat"], 0.7)
-put(pop(), T["matang"] - 0.5, 0.9); put(pop(), T["lambat"] - 0.5, 0.9)
-# 61 years
-put(whoosh(1.2), T["ikut"], 0.35); put(impact(.5), T["ikut"] + 0.55, 0.5)
-for i in range(16): put(tick(), T["n61"] - 0.2 + 1.3 * (1 - (1 - i / 16) ** 2), 1)
-for k in ("stabil", "dasar"): put(ping(990), T[k] - 0.3, 0.5)
-put(tone(220, .4, .002, .35) * .5, T["lemah"] - 0.3, 1)
-# PRU14 tumbang
-put(impact(.5), T["pru14"] - 0.4 + 0.45, 0.5); put(pop(), T["y2018"] - 0.3, 0.8); put(lp(noise(.6), 5000) * env(int(.6 * SR), .001, .5), T["dominasi"], 0.5); boom(T["tumbang"], 1.0)
-# Sheraton: fly in + three PMs
-put(whoosh(2.0), T["dua"], 0.5); put(ping(880), T["sheraton"] - 0.3, 0.5)
-for k, d in (("sheraton", 0.2), ("n3", -0.1), ("menteri", -0.1)): put(impact(.5), T[k] + d + 0.45, 0.5)
-put(pop(), T["penggal"] - 0.4, 0.9)
-# PRU15 hung
-put(whoosh(1.8), T["kemuncak"], 0.45); put(pop(), T["pru15"] - 0.3, 0.8)
-for i in range(30): put(tick(), T["pertama"] - 0.2 + 1.6 * (1 - (1 - i / 30) ** 2), 0.8)
-boom(T["tergantung"], 0.9); put(ping(660), T["n112"], 0.6)
-# unity government
-put(whoosh(1.2), T["akhirnya"], 0.35); put(impact(.4), T["musuh"], 0.5)
-for k in ("ph", "bn", "gps", "grs"): put(pop(), T[k] - 0.15, 0.8)
-put(tone(523, .5, .01, .4) * .3 + tone(659, .5, .01, .4) * .25, T["bergabung"], 1); put(impact(.5), T["bentuk"] + 0.05, 0.5); put(ping(1320), T["bentuk"] + 0.3, 0.4)
-# PN
-put(whoosh(1.4), T["manakala"], 0.4); put(impact(.5), T["pas"] + 0.15, 0.5); put(impact(.5), T["bersatu"] + 0.15, 0.5); put(pop(), T["pn"] - 0.2, 0.9); put(ping(880), T["pembangkang2"] - 0.6, 0.4)
-# scale
-put(whoosh(1.4), T["tapi2"] + 0.3, 0.35); put(tone(180, .5, .01, .4) * .5, T["semak"], 1); put(tone(150, .5, .01, .4) * .5, T["main"], 1)
-put(pop(), T["takut"] - 0.2, 0.9); boom(T["merajuk"] - 0.1, 0.6)
+# hook
+put(whoosh(2.0), 0.0, 0.45); put(ping(880), T["hotel"] - 0.3, 0.5); put(impact(.5), T["hotel"], 0.45)
+boom(T["runtuh"], 0.9); put(lp(noise(.4), 4000) * env(int(.4 * SR), .001, .35), T["runtuh"], 0.6)
+for i in range(8): put(tick(), T["tujuh"] - 0.1 + 2.2 * i / 8, 1.2)
+put(impact(.6), T["tujuh"], 0.6); put(pop(), T["tanpa"] + 0.7 - 0.2, 0.9)
+# 2018
+put(whoosh(1.4), T["ingat"] - 0.2, 0.4); put(impact(.4), T["tunm"] + 0.15, 0.5); put(impact(.4), T["janji"] + 0.15, 0.5); put(pop(), T["janji"] + 0.3, 0.8)
+put(impact(.5), T["tapi"], 0.5); put(ping(660), T["tiga"], 0.5)
+# punca 1-3
+for k in ("p1", "p2", "p3"): put(pop(), T[k] - 0.2, 0.9); put(tone(330, .35, .005, .3) * .35, T[k] - 0.2, 1)
+put(pop(), T["tarikh"] - 0.2, 0.8); put(lp(noise(.25), 3000) * env(int(.25 * SR), .002, .2), T["ditetapkan"], 0.6); put(pop(), T["duahari"] - 0.2, 0.7)
+put(lp(noise(.5), 5000) * env(int(.5 * SR), .001, .45), T["terpulang"] - 0.2, 0.4)
+boom(T["berpecah"], 0.7); put(impact(.4), T["kemanwar"] + 0.15, 0.5); put(impact(.4), T["azmin"] + 0.05, 0.5); put(pop(), T["lawan"] - 0.1, 0.9)
+put(whoosh(1.6), T["melayu"], 0.4); put(ping(880), T["piai"] - 0.3, 0.5)
+for i in range(20): put(tick(), T["piai"] - 0.1 + 1.2 * (1 - (1 - i / 20) ** 2), 0.8)
+for k in ("umno", "bergabung", "muafakat"): put(pop(), T[k] - 0.2, 0.8)
+put(pop(), T["bersatu"] - 0.2, 0.7)
+# hari 1
+put(whoosh(1.6), T["ahad"] - 0.2, 0.45); put(impact(.5), T["ahad"], 0.5); put(impact(.4), T["pemimpin"] - 0.4, 0.4)
+for d in (0.6, 1.3, 1.8, 2.4): put(pop(), T["pemimpin"] + d, 0.8)
+put(ping(990), T["sheraton"], 0.4); boom(T["langkah"] - 0.1, 0.6)
+# hari 2
+put(whoosh(1.2), T["esok"] - 0.2, 0.4); boom(T["runtuh2"], 0.9); put(lp(noise(.4), 4000) * env(int(.4 * SR), .001, .35), T["runtuh2"], 0.6)
+for k in ("letak", "bersatu2", "azmin2"): put(impact(.4), T[k] - 0.4, 0.55); put(tone(220, .3, .003, .25) * .4, T[k] - 0.4, 1)
+put(tone(196, 1.0, .02, .9) * .4, T["hilang"] - 0.3, 1); boom(T["majoriti"], 0.8)
+# hari 3-4
+put(whoosh(1.6), T["lepas"], 0.4); put(ping(1320), T["sejarah"], 0.4); put(impact(.5), T["agong"] - 0.3, 0.5)
+for i in range(24): put(tick(), T["n221"] - 0.6 + 1.0 * (1 - (1 - i / 24) ** 2), 0.8)
+put(ping(880), T["n221"] + 0.4, 0.4)
+# hari 6-7
+put(whoosh(1.4), T["sabtu"] - 0.2, 0.4); put(pop(), T["umumkan"], 0.8); put(impact(.5), T["muhyiddin"] - 0.3 + 0.45, 0.6)
+put(pop(), T["esok2"], 0.8); put(pop(), T["angkat"] - 0.3, 0.8); put(tone(523, .6, .01, .5) * .3 + tone(784, .6, .01, .5) * .2, T["kelapan"], 1)
+# domino
+put(whoosh(1.2), T["tapi2"] - 0.2, 0.4)
+for i in range(12): put(tick(), T["n18"] - 0.6 + 0.7 * i / 12, 0.9)
+put(impact(.4), T["umno2"] - 0.3 + 0.4, 0.5); boom(T["tarik"], 0.6); put(impact(.5), T["ismail"] + 0.4, 0.55); put(pop(), T["ke9"] - 0.3, 0.9)
+# twist
+put(whoosh(1.6), T["hasil"] - 0.2, 0.45); put(impact(.5), T["y2022"] - 0.2, 0.5)
+for i in range(26): put(tick(), T["anti"] - 0.5 + 1.2 * (1 - (1 - i / 26) ** 2), 0.8)
+put(impact(.5), T["bantah"], 0.6); put(ping(990), T["bantah"] + 0.1, 0.5); boom(T["hilangk"], 0.8)
 # ending
-put(whoosh(1.4), T["korang"], 0.35); put(pop(), T["gabungan2"] - 0.4, 0.9); put(pop(), T["campuran"] - 0.5, 0.9); put(ping(990), T["cuba"], 0.5)
+put(whoosh(1.6), T["jadi"] - 0.2, 0.45); put(pop(), T["sah"] - 0.3, 0.9); put(pop(), T["khianat"] - 0.3, 0.9); put(ping(990), T["komen"], 0.5)
 put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
