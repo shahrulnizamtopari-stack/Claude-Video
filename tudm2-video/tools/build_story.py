@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Transcript -> assets/story.js: caption groups (spelling fixed, key words marked) and named beat times.
+VO is NOT sped up for this film (user: "takyah lajukan VO"), so transcript times are used as they are.
 Run after every new voiceover: python3 tools/build_story.py"""
 import json, os, re
 
@@ -7,35 +8,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"shabu": "syabu.", "shabu.": "syabu.", "Ini": "Ni", "berlaku?": "berlaku.", "2DM": "TUDM", "3DM": "TUDM", "bag": "beg",
-       "perlekat": "pelekat", "kira": "kira-kira", "lembah": "Lembah", "kelang": "Klang", "labuan.": "Labuan.",
-       "Ditawaw": "Di Tawau", "berkompromis.": "berkompromi.", "didakua": "didakwa", "siasatan": "Siasatan", "awal,": "awal:"}
-# ASR split words: join "di"+"tahan." -> "ditahan.", "di"+"reman" -> "direman", "jurur"+"terbang." -> "juruterbang."
-JOIN = {("di", "tahan."): "ditahan.", ("di", "reman"): "direman", ("jurur", "terbang."): "juruterbang."}
-_W = []
-for w in W:
-    if _W and (_W[-1]["text"], w["text"]) in JOIN:
-        _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
-    _W.append(dict(w))
-W = _W
-DROP = set()
-DISPLAY = {}
-KEY = {"96", "syabu", "tentera.", "Di Tawau", "Subang,", "lima", "beg", "pelekat", "mencurigakan.", "syabu.", "97", "4.8", "11",
-       "7", "pegawai,", "juruterbang.", "Tawau", "direman", "berkompromi.", "tentera?", "belum", "didakwa"}
-SOFT = {"China"}  # only key inside specific beats (handled below by index)
+FIX = {"Shabu": "syabu", "ketua": "Ketua", "polis": "polis", "negara": "Negara", "syndikat": "sindiket", "kelabuan": "ke Labuan",
+       "semenanjung": "Semenanjung", "tawau,": "Tawau,", "segi": "Segi", "emas.": "Emas.", "Upahnya,": "Upahnya?",
+       "dipercayai,": "dipercayai", "bag": "beg", "istri": "isteri", "didawa.": "didakwa.", "raswah.": "rasuah.",
+       "seback.": "sebeg.", "Comment": "Komen", "keluar": "ke luar", "lagi,": "lagi?", "pangkalan": "Pangkalan",
+       "udara": "Udara", "5000": "5,000", "Lapan": "Lapan", "mahkamah,": "mahkamah.", "kilo": "kilo", "besar,": "besar.",
+       "17": "17", "Kira-kira": "Kira-kira"}
+KEY = {"politik", "lari", "96", "21", "penerbangan.", "ke Labuan", "Tawau,", "Indonesia", "Filipina.", "Tiga", "Emas.",
+       "5,000", "dalang.", "Sabah", "suami", "isteri", "diburu", "belum", "didakwa.", "26", "9", "Lapan", "dituduh",
+       "SPRM", "rasuah.", "dibuang", "kerja,", "Berbaloi", "ke?", "syabu"}
 
 words = []
 for i, w in enumerate(W):
-    t = w["text"]
-    if t in DROP:
-        words[-1]["e"] = w["end"]; continue
-    t = FIX.get(t, t); t = DISPLAY.get(t, t)
-    words.append({"t": t, "s": round(w["start"], 3), "e": round(w["end"], 3), "i": i})
+    o = w["text"]; t = FIX.get(o, o)
+    if o == "3": t = "Tiga" if i + 1 < len(W) and W[i + 1]["text"] == "emas." else "tiga"
+    if o == "polis" and i + 1 < len(W) and W[i + 1]["text"] == "negara": t = "Polis"
+    if o == "negara" and i and W[i - 1]["text"] == "polis": t = "Negara"
+    elif o == "negara": t = "negara"
+    if words and re.search(r"[.?]$", words[-1]["t"]) and t[:1].islower(): t = t[0].upper() + t[1:]
+    words.append({"t": t, "o": o, "s": round(w["start"], 3), "e": round(w["end"], 3)})
+# "ahli politik" in the hook and both later mentions, and "tiga dalang" read as key phrases
+for k, w in enumerate(words):
+    if w["o"] == "ahli" and k + 1 < len(words) and words[k + 1]["o"] == "politik": w["key"] = 1
+    if w["t"] == "tiga" and k + 1 < len(words) and words[k + 1]["o"] == "dalang.": w["key"] = 1
 
-def key(w):
-    return w["t"] in KEY
+def key(w): return 1 if (w.get("key") or w["t"] in KEY) else 0
 
-# group: split at sentence ends, then commas, max ~24 chars per group
+# group: split at sentence ends, then commas, max ~26 chars per group
 groups, cur = [], []
 def flush():
     global cur
@@ -46,17 +45,14 @@ for w in words:
     cur.append(w)
     if re.search(r"[.…?]$", w["t"]) or (w["t"].endswith(",") and len(" ".join(x["t"] for x in cur)) > 12): flush()
 flush()
-# never end a group on a weak word
-WEAK = {"Istana", "Menteri", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
+WEAK = {"di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "salah", "ahli", "Segi", "sebelum", "masih", "boleh", "selepas", "Pangkalan", "Polis"}
 for k in range(len(groups) - 1):
     while groups[k] and groups[k][-1]["t"] in WEAK and len(groups[k]) > 1:
         groups[k + 1].insert(0, groups[k].pop())
-
-# merge tiny groups (one short word) into the previous group when it still fits
 k = 1
+txt = lambda g: " ".join(x["t"] for x in g)
 while k < len(groups):
-    txt = lambda g: " ".join(x["t"] for x in g)
-    if (len(groups[k]) == 1 or len(txt(groups[k])) <= 8) and len(txt(groups[k - 1] + groups[k])) <= 30:
+    if (len(groups[k]) == 1 or len(txt(groups[k])) <= 8) and len(txt(groups[k - 1] + groups[k])) <= (44 if groups[k][-1]["t"].endswith(".") else 30):
         groups[k - 1] += groups.pop(k)
     else:
         k += 1
@@ -65,36 +61,37 @@ caps = []
 for k, g in enumerate(groups):
     a = g[0]["s"] - 0.08
     b = groups[k + 1][0]["s"] - 0.08 if k + 1 < len(groups) else g[-1]["e"] + 1.2
-    caps.append({"a": round(a, 3), "b": round(b, 3), "w": [{"t": w["t"].replace(",", "").replace(".", "") if False else w["t"],
-                 "at": w["s"], "k": 1 if key(w) else 0} for w in g]})
+    caps.append({"a": round(a, 3), "b": round(b, 3), "w": [{"t": w["t"], "at": w["s"], "k": key(w)} for w in g]})
 
-def at(text, n=1):
+def at(orig, n=1):
     c = 0
     for w in words:
-        if w["t"].lower().strip(".,?") == text.lower().strip(".,?"):
+        if w["o"].lower().strip(".,?:") == orig.lower().strip(".,?:"):
             c += 1
             if c == n: return w["s"]
-    raise SystemExit(f"word not found: {text} #{n}")
+    raise SystemExit(f"word not found: {orig} #{n}")
 
 T = {
-  "k96": at("96"), "syabu1": at("syabu"), "dijumpai": at("Dijumpai"), "tentera1": at("tentera"), "ni": at("Ni"),
-  "selasa": at("Selasa"), "subang": at("Subang"), "anggota1": at("anggota"), "rondaan": at("rondaan"), "lima": at("lima"),
-  "beg": at("beg"), "plastik": at("plastik"), "bagasi": at("bagasi"), "tak1": at("Tak"), "pelekat": at("pelekat"),
-  "bila": at("Bila"), "diimbas": at("diimbas"), "bungkusan": at("bungkusan"), "ujian": at("Ujian"), "syabu2": at("syabu", 2),
-  "hampir": at("Hampir"), "k97": at("97"), "rm": at("4.8"), "polis": at("Polis"), "s11": at("11"), "lembah": at("Lembah"),
-  "labuan": at("Labuan"), "panglima": at("Panglima"), "s7": at("7"), "pegawai": at("pegawai"), "lain": at("lain-lain"),
-  "laporan": at("Laporan"), "juruterbang": at("juruterbang"), "tawau": at("Di Tawau"), "direman": at("direman"),
-  "tudm3": at("TUDM", 3), "kompromi": at("berkompromi"), "soalan": at("Soalannya"), "macam": at("macam"),
-  "tentera2": at("tentera", 2), "siasatan": at("Siasatan"), "mereka": at("Mereka"), "belum": at("belum"), "didakwa": at("didakwa"),
+  "kes": at("Kes"), "dalang": at("dalangnya"), "ahli1": at("ahli"), "politik1": at("politik"), "lari1": at("lari"),
+  "ingat": at("Ingat"), "nov": at("November"), "k96": at("96"), "subang": at("Subang"), "harini": at("Hari"),
+  "ketua": at("ketua"), "aktif": at("aktif"), "k2024": at("2024"), "kira": at("Kira-kira"), "k21": at("21"),
+  "penerbangan": at("penerbangan"), "dari": at("Dari"), "labuan": at("kelabuan"), "tawau": at("tawau"),
+  "indonesia": at("Indonesia"), "filipina": at("Filipina"), "bekalan": at("Bekalan"), "segi": at("segi"),
+  "upah": at("Upahnya"), "lima1": at("5000"), "k90": at("90"), "tiga": at("3", 2), "politik2": at("politik", 2),
+  "suami": at("suami"), "isteri": at("istri"), "penyelaras": at("penyelaras"), "politik3": at("politik", 3),
+  "lari2": at("lari", 2), "luar2": at("keluar", 2), "ketiga": at("Ketiga-tiga"), "diburu": at("diburu"), "belum": at("belum"),
+  "setakat": at("Setakat"), "k26": at("26"), "sembilan": at("9"), "lapan": at("Lapan"), "sprm": at("SPRM"),
+  "rasuah": at("raswah"), "panglima": at("Panglima"), "buang": at("dibuang"), "lima2": at("5000", 2),
+  "berbaloi": at("Berbaloi"), "komen": at("Comment"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
-DUR = round(END_VO + 3.0, 2)
+DUR = round(END_VO + 3.2, 2)
 
 js = "// generated by tools/build_story.py — do not edit by hand\n"
-js += f"export const DURATION = {DUR};\nexport const VO_LEN = {d.get('duration', END_VO) if isinstance(d, dict) else END_VO};\n"
+js += f"export const DURATION = {DUR};\n"
 js += "export const T = " + json.dumps(T) + ";\n"
 js += "export const CAPS = " + json.dumps(caps, ensure_ascii=False) + ";\n"
 open(os.path.join(ROOT, "assets", "story.js"), "w").write(js)
 for c in caps: print(f'{c["a"]:6.2f}-{c["b"]:6.2f}  ' + " ".join(("*" if w["k"] else "") + w["t"] for w in c["w"]))
-print("DURATION", DUR)
+print("DURATION", DUR, "END_VO", END_VO)
