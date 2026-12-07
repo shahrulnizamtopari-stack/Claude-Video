@@ -164,6 +164,11 @@ html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-fam
 .qt p{font:italic 400 44px/1.2 Serif;color:#fff}.qt i{display:block;margin-top:14px;font:700 18px Mono;color:#9aa3ad;letter-spacing:2px;font-style:normal}
 .dim{position:absolute;inset:0;background:rgba(5,7,11,.6)}
 .xx{position:absolute;font:800 90px Inter;color:#ff2d46;text-shadow:0 0 20px rgba(255,45,70,.8);margin:-60px 0 0 -30px}
+.wl{position:absolute;left:14px;bottom:14px;font:700 17px Mono;color:#fff;background:rgba(0,0,0,.68);padding:6px 10px;border-radius:5px;letter-spacing:1px;max-width:600px}
+.wl b{color:#ffce00;font-weight:700}
+.full{position:absolute;inset:0;overflow:hidden}.full img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05)}
+.full .wl{bottom:auto;top:330px;left:40px;font-size:20px}
+.qt .ph2{float:left;width:120px;height:140px;object-fit:cover;object-position:50% 15%;border-radius:8px;border:3px solid #fff;margin:0 22px 6px 0}
 .clock{display:inline-block;width:46px;height:46px;border:5px solid #fff;border-radius:50%;position:relative;vertical-align:-6px;margin-right:12px}
 .clock::before,.clock::after{content:"";position:absolute;left:50%;top:50%;width:4px;background:#fff;transform-origin:50% 0}
 .clock::before{height:14px;transform:translate(-50%,0) rotate(180deg)}.clock::after{height:12px;transform:translate(-50%,0) rotate(-90deg)}
@@ -234,6 +239,8 @@ const missile = (x0, y0, cx, cy, x1, y1) => html(`<svg class="mis" width="1080" 
 const drone = (x, y, deg) => html(`<svg style="position:absolute;left:${x - 22}px;top:${y - 22}px;transform:rotate(${deg}deg)" width="44" height="44" viewBox="0 0 44 44"><path d="M22 2 L42 36 L22 28 L2 36Z" fill="#ff2d46" stroke="#fff" stroke-width="2"/></svg>`);
 const arrowLine = (pts, col = "#ff2d46") => html(`<svg class="mis" width="1080" height="1920"><defs><marker id="ah${pts[0][0]|0}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="${col}"/></marker></defs><polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="6" stroke-dasharray="16 12" marker-end="url(#ah${pts[0][0]|0})" style="filter:drop-shadow(0 0 8px ${col})"/></svg>`);
 const tanker = (x, y, deg) => html(`<svg style="position:absolute;left:${x - 30}px;top:${y - 12}px;transform:rotate(${deg}deg)" width="60" height="24" viewBox="0 0 60 24"><path d="M2 4 L48 4 L58 12 L48 20 L2 20Z" fill="#ffcf4a" stroke="#0b0d12" stroke-width="2"/><rect x="6" y="8" width="8" height="8" fill="#0b0d12"/></svg>`);
+const win = (src, lbl, top = 380, h = 800, extra = "") => html(`<div class="win img" style="top:${top}px;height:${h}px;clip-path:inset(0 round 18px);${extra}"><img src="../assets/footage/${src}"><div class="wl">${lbl}</div></div>`);
+const full = (src, lbl) => html(`<div class="full"><img src="../assets/footage/${src}"><div class="wl">${lbl}</div></div>`);
 const twist = (n, sm) => html(`<div class="twist ${sm ? "sm" : ""}"><div class="k">PLOT TWIST</div><div class="dots">${[1, 2, 3].map((i) => `<b class="${i <= n ? "on" : ""}">${i}</b>`).join("")}</div></div>`);
 
 const HZ = [26.55, 56.45];          // Strait of Hormuz narrows
@@ -242,6 +249,10 @@ const KWC = [29.37, 47.98];
 
 const FR = {
   1() { g.setView({ lat: 26.2, lon: 56.4, dist: 0.62, tilt: 28, yShift: 0.02 }); g.render();
+    full("f16-vertical.jpg", "RAKAMAN FAIL · <b>F-16 USAF</b> · CENTCOM, SEP 2026"); tint();
+    html(`<div class="slam2" style="top:520px"><div class="a">F-16 AMERIKA</div><div class="b">JATUH DI<br><span>HORMUZ</span></div></div>`);
+    capB(`Jet pejuang F-16 Amerika <span class="r">jatuh dekat Selat Hormuz</span>`); },
+  2() { g.setView({ lat: 26.2, lon: 56.4, dist: 0.62, tilt: 28, yShift: 0.02 }); g.render();
     locPin(HZ[0], HZ[1], "SELAT HORMUZ");
     jet(300, 1180, 38, "#c9d0d8", F16, "scale:1.5"); missile(350, 1110, 380, 880, 640, 850); jet(720, 720, 38, "#e8edf2", F16, "scale:1.9");
     html(`<div class="boom" style="left:655px;top:830px;width:300px;height:300px;margin:-150px 0 0 -150px"></div>`);
@@ -249,44 +260,46 @@ const FR = {
     for (const [dx, dy] of [[-150, 40], [120, 90], [-60, 150], [170, -60]]) html(`<div style="position:absolute;left:${655 + dx}px;top:${830 + dy}px;width:12px;height:12px;background:#ffcf4a;border-radius:2px;box-shadow:0 0 14px #ff8a1e;transform:rotate(${dx}deg)"></div>`);
     tint(); html(`<div class="slam2"><div class="a">F-16 AMERIKA</div><div class="b">DITEMBAK<br><span>JET SENDIRI?</span></div></div>`);
     capB(`tentera Amerika sendiri mengaku: <span class="r">kena tembak pesawat Amerika</span>`); },
-  2() { g.setView({ lat: 25.7, lon: 56.7, dist: 0.42, tilt: 30, yShift: 0.04 }); g.render();
-    locPin(EJ[0], EJ[1], "DEKAT PANTAI OMAN", "ANGGARAN", true); flagPin(23.6, 57.6, "OM", "OMAN");
-    const e = P(EJ[0], EJ[1]); chute(e.x - 10, e.y - 150); ripple(e.x - 10, e.y + 10); boat(e.x - 260, e.y + 120, -22);
+  3() { g.setView({ lat: 25.7, lon: 56.7, dist: 0.42, tilt: 30, yShift: 0.04 }); g.render(); locPin(EJ[0], EJ[1], "DEKAT PANTAI OMAN", "ANGGARAN", true);
+    win("f16-night.jpg", "RAKAMAN FAIL · <b>F-16 BERLEPAS MALAM</b> · CENTCOM, OKT 2026");
     html(`<div class="chipT" style="top:250px">4 DIS 2026 · WAKTU MALAM</div>`);
-    stat(1030, "JURUTERBANG DALAM AIR", `<span class="clock"></span>≈1 JAM`, "SEBELUM DISELAMATKAN BOT TANPA PEMANDU", 120);
+    capB(`Empat Disember, waktu malam. Juruterbang <span class="r">terpaksa eject</span>`); },
+  4() { g.setView({ lat: 25.7, lon: 56.7, dist: 0.42, tilt: 30, yShift: 0.04 }); g.render(); const e = P(EJ[0], EJ[1]); chute(e.x - 10, e.y - 150); ripple(e.x - 10, e.y + 10);
+    win("usv.jpg", "CONTOH BOT TANPA PEMANDU (USV) · <b>BUKAN BOT SEBENAR</b> · US NAVY 2025", 380, 640);
+    html(`<div class="chipT" style="top:1060px;font-size:34px"><span class="clock" style="width:38px;height:38px;border-width:4px"></span>≈1 JAM DALAM AIR</div>`);
     capB(`sebelum diselamatkan oleh <span class="r">bot tanpa pemandu</span>`); },
-  3() { iranRed(); g.setView({ lat: 26.5, lon: 54.5, dist: 1.25, tilt: 12, yShift: 0.05 }); g.render(); locPin(HZ[0], HZ[1], "SELAT HORMUZ");
+  5() { iranRed(); g.setView({ lat: 26.5, lon: 54.5, dist: 1.25, tilt: 12, yShift: 0.05 }); g.render(); locPin(HZ[0], HZ[1], "SELAT HORMUZ");
     twist(1); tint(); capB(`Tapi cerita ni <span class="r">berpusing tiga kali</span>`); },
-  4() { iranRed(); g.setView({ lat: 29.5, lon: 54, dist: 1.6, tilt: 10, yShift: 0.12 }); g.render(); flagPin(32.4, 53.7, "IR", "IRAN");
+  6() { iranRed(); g.setView({ lat: 29.5, lon: 54, dist: 1.6, tilt: 10, yShift: 0.12 }); g.render(); flagPin(32.4, 53.7, "IR", "IRAN");
     twist(2, true);
     card(830, "MEDIA IRAN", "4 DIS 2026", `<s>Pertahanan udara Iran tembak jatuh F-16 Amerika</s>`, "Ringkasan dakwaan awal · Mehr (separa rasmi)");
     html(`<div class="stamp" style="left:560px;top:1040px">DITARIK BALIK</div>`);
     html(`<div class="bq r" style="left:150px;top:640px;font-size:34px">"BUKAN KAMI. F-16 AMERIKA LAIN YANG TEMBAK."</div>`);
     capB(`Iran tarik balik: <span class="r">bukan kami</span>`); },
-  5() { g.setView({ lat: 26.0, lon: 56.5, dist: 0.8, tilt: 20, yShift: 0.12 }); g.render(); flagPin(25.5, 57.2, "US", "F-16 · 4 DIS");
+  7() { g.setView({ lat: 26.0, lon: 56.5, dist: 0.8, tilt: 20, yShift: 0.12 }); g.render(); flagPin(25.5, 57.2, "US", "F-16 · 4 DIS");
     twist(3, true);
     card(780, "CENTCOM", "6 DIS 2026", `…conducted an emergency ejection on Dec. 4 due to <mark>incorrect targeting by another U.S. aircraft</mark>.`, "Kenyataan asal · CENTCOM · penilaian awal");
     capB(`jatuh sebab sasaran salah… <span class="r">oleh pesawat Amerika sendiri</span>`); },
-  6() { g.setView({ lat: 26.5, lon: 55, dist: 1.1, tilt: 10, yShift: 0 }); g.render(); html(`<div class="dim"></div>`);
+  8() { g.setView({ lat: 26.5, lon: 55, dist: 1.1, tilt: 10, yShift: 0 }); g.render(); html(`<div class="dim"></div>`);
     html(`<div class="term" style="top:380px"><div class="old">FRIENDLY FIRE</div><div class="arr">↓</div><div class="new">INCORRECT TARGETING</div></div>`);
-    html(`<div class="qt" style="top:960px"><p>"There is nothing 'friendly' about so-called friendly fire."</p><i>SEAN PARNELL · JURUCAKAP PENTAGON · 6 DIS</i></div>`);
+    html(`<div class="qt" style="top:960px"><img class="ph2" src="../assets/footage/parnell.jpg"><p>"There is nothing 'friendly' about so-called friendly fire."</p><i>SEAN PARNELL · JURUCAKAP PENTAGON · 6 DIS</i></div>`);
     capB(`istilah <span class="r">friendly fire</span> terus dibuang`); },
-  7() { iranRed(); kuwaitGlow(); g.setView({ lat: 27.3, lon: 52.2, dist: 1.45, tilt: 12, yShift: 0.1 }); g.render();
-    const h = P(HZ[0], HZ[1]); const src = [P(27.2, 56.3), P(27.0, 55.2), P(27.6, 57.0)];
-    src.forEach((s, i) => { arrowLine([[s.x, s.y - 40], [h.x + (i - 1) * 40, h.y + 30]]); drone(s.x, s.y - 40, 160); });
-    for (const [la, lo, d] of [[26.35, 56.6, -30], [26.1, 56.85, -40], [26.6, 56.15, -20]]) { const p = P(la, lo); tanker(p.x, p.y, d); }
-    flagPin(KWC[0], KWC[1], "KW", "KUWAIT", -10); const k = P(KWC[0], KWC[1]);
-    [[-130, 200], [0, 230], [130, 200]].forEach(([dx, dy]) => { jet(k.x + dx, k.y + dy, 0, "#c9d0d8", F15); html(`<div class="xx" style="left:${k.x + dx}px;top:${k.y + dy}px">✕</div>`); });
-    stat(1010, "MAC 2026 · PERTAHANAN UDARA KUWAIT", "3", "F-15 AMERIKA DITEMBAK SILAP", 160);
+  9() { iranRed(); g.setView({ lat: 26.6, lon: 56.2, dist: 0.9, tilt: 18, yShift: 0.04 }); g.render();
+    win("niovi.jpg", "RAKAMAN FAIL · <b>BOT IRGC KEPUNG KAPAL TANGKI</b> · HORMUZ, MEI 2023 · NAVCENT");
+    html(`<div class="chipT" style="top:250px">HORMUZ TENGAH PANAS</div>`);
+    capB(`dron dan misil IRGC dilancar ke arah <span class="r">kapal dagang</span>`); },
+  10() { kuwaitGlow(); g.setView({ lat: 29.2, lon: 48.2, dist: 0.7, tilt: 15, yShift: 0.04 }); g.render(); flagPin(KWC[0], KWC[1], "KW", "KUWAIT", -10);
+    win("f15e.jpg", "RAKAMAN FAIL · <b>F-15E STRIKE EAGLE</b> · CENTCOM, MAC 2025", 380, 700);
+    html(`<div class="stamp" style="left:190px;top:1120px;font-size:40px">3 F-15 DITEMBAK SILAP · MAC 2026</div>`);
     capB(`tiga F-15 ditembak pertahanan udara Kuwait… <span class="r">secara silap</span>`); },
-  8() { malaysiaFlag(); iranRed(); g.setView({ lat: 16, lon: 80, dist: 3.6, tilt: 6, yShift: 0.1 }); 
+  11() { malaysiaFlag(); iranRed(); g.setView({ lat: 16, lon: 80, dist: 3.6, tilt: 6, yShift: 0.1 }); 
     const lane = g.ribbon([[56.4, 26.5], [58.5, 23.5], [62, 21.5], [72, 12], [79, 6.2], [86, 5.8], [95.5, 5.9], [98.5, 4.6], [100.5, 3.3]], { color: 0xffcf4a, width: 5, dash: 60, seg: 12 }); lane.u.op.value = 1;
     g.setView({ lat: 16, lon: 80, dist: 3.6, tilt: 6, yShift: 0.1 }); g.render();
     locPin(HZ[0], HZ[1], "HORMUZ", "≈1/5 MINYAK DUNIA", true); flagPin(4.2, 102, "MY", "MALAYSIA");
     for (const [la, lo, d] of [[22.6, 60, 30], [12, 72, 40], [5.9, 88, 0]]) { const p = P(la, lo); tanker(p.x, p.y, d); }
     stat(1020, "MINYAK DUNIA LALU HORMUZ · EIA", "≈1/5", "HORMUZ BERGOLAK, HARGA IKUT BERGOYANG", 170);
     capB(`Lebih kurang <span class="r">satu perlima minyak dunia</span> lalu selat ni`); },
-  9() { iranRed(); g.setView({ lat: 26.3, lon: 55.5, dist: 1.05, tilt: 14, yShift: 0.06 }); g.render(); html(`<div class="dim" style="background:rgba(5,7,11,.45)"></div>`);
+  12() { iranRed(); g.setView({ lat: 26.3, lon: 55.5, dist: 1.05, tilt: 14, yShift: 0.06 }); g.render(); html(`<div class="dim" style="background:rgba(5,7,11,.45)"></div>`);
     html(`<div class="stamp" style="left:250px;top:300px;transform:rotate(-5deg)">SIASATAN MASIH BERJALAN</div>`);
     html(`<div class="vs" style="top:560px"><div class="opt a">🎯<b style="font-size:44px">SILAP SASARAN</b></div><div class="opt b" style="background:#4a3a8c">🤫<b style="font-size:40px;text-align:center;line-height:1.05">ADA YANG<br>DISOROK</b></div></div><div class="komen" style="top:960px">KOMEN ↓</div>`);
     capB(`memang silap sasaran… <span class="r">atau ada benda yang disorok?</span>`); },
