@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#05070b;font-family:Inter;position:relative;color:#fff}
+.bg{position:absolute;left:0;top:0;width:1080px;height:1120px;object-fit:cover;object-position:50% 60%}
+.bg2{position:absolute;left:0;top:1080px;width:1080px;height:840px;object-fit:cover;filter:grayscale(1) brightness(.45)}
+.v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.85),rgba(5,7,11,.05) 26%,rgba(5,7,11,0) 44%,rgba(5,7,11,.55) 56%,rgba(5,7,11,.85) 64%,rgba(5,7,11,.97) 86%)}
+.top{position:absolute;left:0;right:0;top:110px;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.9)}
+.top .k{font:700 30px Mono;letter-spacing:6px;color:#ffcf4a}
+.top .b{font:800 140px/0.95 Inter;letter-spacing:-5px;margin-top:18px}.top .b span{color:#ffcf4a}
+.conf i{position:absolute;width:22px;height:12px;border-radius:2px}
+.stamp{position:absolute;left:50%;top:800px;transform:translateX(-50%) rotate(-5deg);white-space:nowrap;font:800 54px Inter;color:#ff2d46;border:8px solid #ff2d46;padding:10px 28px;border-radius:14px;background:rgba(5,7,11,.8);box-shadow:0 0 50px rgba(255,45,70,.5)}
+.cmp{position:absolute;left:70px;right:70px;top:1010px;display:flex;gap:30px}
+.cmp .c{flex:1;background:rgba(10,12,17,.92);border-radius:22px;padding:26px 20px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.cmp .c small{display:block;font:700 22px Mono;letter-spacing:3px;color:#c9d0d8}
+.cmp .c b{display:block;font:italic 700 104px/1.05 Serif;margin-top:10px}
+.cmp .c u{display:block;text-decoration:none;font:800 30px Inter;margin-top:4px}
+.vs{position:absolute;left:50%;top:1150px;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;background:#fff;color:#111;font:800 46px/110px Inter;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.h{position:absolute;left:0;right:0;top:1400px;text-align:center}
+.h .big{font:800 76px/1.05 Inter;letter-spacing:-2px}.h .big span{color:#ff2d46}
+.h .s{font:700 26px Mono;letter-spacing:4px;color:#c9d0d8;margin-top:22px}
+</style></head><body>
+<img class="bg" src="../assets/photos/to1.jpg"><img class="bg2" src="../assets/photos/star.jpg"><div class="v"></div>
+<div class="conf" id="cf"></div>
+<div class="top"><div class="k">🌍 INDEKS 2026 · 192 NEGARA</div><div class="b">MALAYSIA<br><span>#1 DUNIA 🏆</span></div></div>
+<div class="stamp">…TAPI BUKAN UNTUK KITA? 😅</div>
+<div class="cmp"><div class="c"><small>😎 SYARAT NOMAD</small><b style="color:#ffcf4a">RM12K</b><u>SEBULAN</u></div><div class="c"><small>🥲 GAJI MEDIAN KITA</small><b style="color:#ff2d46">RM2,940</b><u>SEBULAN</u></div></div>
+<div class="vs">VS</div>
+<div class="h"><div class="big">SYURGA… UNTUK<br><span>ORANG LUAR JE?</span></div><div class="s">GAJI DOLAR · BELANJA RINGGIT</div></div>
+<script>const cf=document.getElementById('cf'),C=['#ffcf4a','#ff2d46','#4fa3ff','#fff','#22c55e'];for(let i=0;i<70;i++){const r=k=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};const e=document.createElement('i');e.style.left=(r(1)*1080)+'px';e.style.top=(r(2)*700+30)+'px';e.style.background=C[i%5];e.style.transform=`rotate(${r(3)*360}deg)`;e.style.opacity=.85;cf.appendChild(e)}</script>
+</body></html>
