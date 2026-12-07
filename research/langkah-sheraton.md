@@ -13,3 +13,12 @@
 | PRN mengejut Sabah (Sep 2020), Melaka (Nov 2021), Johor (Mac 2022) | ✅ | rekod umum (punca berbeza-beza: sebut "bergoyang", jangan kata semua sebab Sheraton) |
 | Akta anti lompat parti lulus Dewan Rakyat 28 Jul 2022: 209 setuju, 0 bantah, 11 tak hadir; berkuat kuasa 5 Okt 2022 | ✅ | Yahoo/Malay Mail; ConstitutionNet; The Edge |
 | Kelemahan akta: tak terpakai bila seluruh parti tukar gabungan | ✅ | Fulcrum (ISEAS) |
+
+## Punca (ditambah 7 Dis 2026)
+| Dakwaan | Status | Sumber |
+|---|---|---|
+| Tarikh serah kuasa Tun M → Anwar tak pernah ditetapkan; 21 Feb 2020 Majlis Presiden PH serahkan tarikh kepada Tun M (beliau sebut selepas APEC Nov 2020) | ✅ | Malay Mail 22 Feb 2020; The Edge "The all-important meeting of Feb 21"; Al Jazeera 29 Feb 2020 |
+| PKR berpecah: kem Anwar lawan kem Azmin | ✅ | rekod umum (pemilihan PKR 2018, krisis 2019–20) |
+| PRK Tanjung Piai 16 Nov 2019: BN menang majoriti 15,086 (25,466 lawan 10,380 PH) | ✅ | SPR via Bernama; Wikipedia |
+| UMNO–PAS meterai Piagam Muafakat Nasional, Sep 2019 | ✅ | rekod umum (14 Sep 2019) |
+| "Sebahagian dalam Bersatu rasa PH hilang sokongan Melayu" | ⚠️ | tafsiran penganalisis; dalam VO dilembutkan dengan "ada yang rasa" |
