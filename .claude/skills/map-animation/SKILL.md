@@ -178,3 +178,11 @@ ducked under the voice, final −13 LUFS, TP −1). The remix only touches audio
 - Several SVGs with the same gradient `id` break when the first one is hidden: give each a unique id.
 - Killing a shell that runs a render chain also cancels the running render ("render_cancelled_parent_exited").
 - `at()` must strip the punctuation used in FIX (`.,?:`), or words like "Maphilindo:" are not found.
+- `lampu-merah-video/` (Dec 2026, fatal red-light crash in Ayer Keroh): local crime/traffic case. Animated top-down **junction
+  diagram** (SVG, labelled ILUSTRASI: car creeps up on red, runs it, burst, rider shown only as a dot on a dashed arc),
+  user-supplied **press photos in a framed window** with the outlet credit, a 6-vehicle grid, a profile checklist,
+  a penalty stat card shown only after the charge ("JIKA SABIT KESALAHAN"), and "DIDAKWA" / "MENGAKU TIDAK BERSALAH" stamps.
+  Check for news after the storyboard: the driver was charged between the storyboard and the VO. The user asked for
+  "rich kid, no remorse in court"; there was no source for either, so the film shows only sourced facts (Lexus, MM2H visa,
+  supported by parents "menurut peguamnya") and the court photos with no comment on her demeanour (case is sub judice).
+
