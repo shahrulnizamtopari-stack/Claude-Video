@@ -7,23 +7,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"ini": "ni", "sabah": "Sabah", "Pajak.": "\u201cPajak\u201d.", "5300": "RM5,300", "Kobol": "Cobbold", "lahat": "Lahad", "Tara": "tara", "Raiwan": "rayuan",
-       "geser": "gesa", "President": "Presiden", "jawab.": "jawab:", "muktamat.": "muktamad.", "Comment": "Komen", "dikuburkan.": "dikuburkan?", "sewa.": "sewa.", "serah.": "serah."}
-JOIN = {("tanda", "tangan"): "tandatangan", ("serta", "i"): "sertai", ("Suruhan", "Jaya"): "Suruhanjaya", ("di", "arah"): "diarah", ("14", "perpuluhan"): "14.", ("14.", "9"): "14.9",
-        ("Tara", "nya"): "taranya"}
+FIX = {"serawak": "Sarawak", "Serawak": "Sarawak", "sabah": "Sabah", "royalty": "royalti", "modern,": "moden,", "kemenara": "ke menara",
+       "disemenanjung.": "di Semenanjung.", "tertanggung.": "tertangguh.", "Coba": "Cuba", "Sekarang,": "Sekarang…", "Jadi,": "Jadi"}
+SPLITW = {"ke menara": ["ke", "menara"], "di Semenanjung.": ["di", "Semenanjung."]}
 _W = []
 for w in W:
-    if _W and (_W[-1]["text"], w["text"]) in JOIN:
-        _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
-    _W.append(dict(w))
+    t = FIX.get(w["text"], w["text"])
+    if t in SPLITW:
+        parts = SPLITW[t]; d = (w["end"] - w["start"]) * 0.3
+        _W.append({**w, "text": parts[0], "end": w["start"] + d}); _W.append({**w, "text": parts[1], "start": w["start"] + d}); continue
+    _W.append({**w, "text": t})
 W = _W
-# "Singapura." before "Dan" is a question
-for k in range(len(W) - 1):
-    if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
 DROP = set()
 DISPLAY = {}
-KEY = {"Sabah", "milik", "timbul", "1878.", "148", "\u201cPajak\u201d.", "sewa.", "serah.", "RM5,300", "setahun.", "1963,", "rasmi.", "2013,", "darah.", "200", "Lahad", "Datu.",
-       "sepuluh", "berhenti", "mahal.", "Eropah.", "14.9", "bilion", "60", "batalkan", "kuasa", "Belum.", "hidupkan", "muktamad.", "asas", "dikuburkan?"}
+KEY = {"minyak", "gas.", "5%", "je?", "1974,", "Borneo", "lebuh", "raya", "menara", "pencakar", "langit", "berlubang,", "air,", "elektrik.", "angin", "berubah.",
+       "kawalan", "Petros,", "40%", "MA63.", "tamak,", "hak", "tertangguh.", "Petronas", "mengecil,", "terkesan.", "pihak", "mana?", "kawal", "sepenuhnya,", "kekalkan", "keseimbangan", "komen."}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -79,13 +77,14 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "sabah1": at("Sabah"), "timbul": at("timbul"), "semua": at("Semuanya"), "y1878": at("1878"), "sultan": at("Sultan"), "british": at("British"),
-  "perkataan": at("perkataan"), "n148": at("148"), "pajak": at("Pajak"), "sewa": at("sewa"), "serah": at("serah"), "bayar": at("bayar"), "rm5300": at("RM5,300"),
-  "y1963": at("1963"), "cobbold": at("Cobbold"), "tapi": at("Tapi"), "rasmi": at("rasmi"), "y2013": at("2013"), "darah": at("darah"), "kira": at("Kira-kira"),
-  "lahad": at("Lahad"), "puluhan": at("Puluhan"), "sepuluh": at("sepuluh"), "berhenti": at("berhenti"), "kemudian": at("Kemudian"), "eropah": at("Eropah"),
-  "y2022": at("2022"), "n149": at("14.9"), "lebih60": at("Lebih"), "tapi2": at("Tapi", 2), "belanda": at("Belanda"), "paris": at("Paris"), "batalkan": at("batalkan"),
-  "penimbang": at("Penimbang"), "tamat": at("Tamat"), "belum": at("Belum"), "senator": at("senator"), "marcos": at("Marcos"), "jawab": at("jawab"),
-  "muktamad": at("muktamad"), "jadi": at("jadi", 3), "asas": at("asas"), "kubur": at("dikuburkan"), "komen": at("Komen"),
+  "sabah1": at("Sabah"), "minyak": at("minyak"), "kenapa": at("kenapa"), "royalti": at("royalti"), "p5": at("5%"), "sejak": at("Sejak"), "y1974": at("1974"),
+  "hasil": at("hasil"), "borneo": at("Borneo"), "bangunkan": at("bangunkan"), "lebuh": at("lebuh"), "menara": at("menara"), "semenanjung": at("Semenanjung"),
+  "tapi2": at("Tapi", 2), "kawasan": at("kawasan"), "jalan": at("jalan"), "air": at("air"), "elektrik": at("elektrik"), "sekarang": at("Sekarang"),
+  "angin": at("angin"), "berubah": at("berubah"), "sarawak2": at("Sarawak", 3), "kawalan": at("kawalan"), "petros": at("Petros"), "manakala": at("manakala"),
+  "sabah3": at("Sabah", 3), "p40": at("40%"), "bersih": at("bersih"), "ma63": at("MA63"), "bagi": at("Bagi"), "tamak": at("tamak"), "ambil": at("ambil"),
+  "tertangguh": at("tertangguh"), "cuma2": at("Cuma", 2), "penganalisis": at("penganalisis"), "petronas": at("Petronas"), "mengecil": at("mengecil"),
+  "dana": at("dana"), "seluruh": at("seluruh"), "terkesan": at("terkesan"), "jadi": at("Jadi"), "pihak": at("pihak"), "dah2": at("Dah", 3), "kawal": at("kawal"),
+  "atau": at("atau"), "kekalkan": at("kekalkan"), "cuba": at("Cuba"), "komen": at("komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
