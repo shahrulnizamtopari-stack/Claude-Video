@@ -7,24 +7,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"nuclear": "nuklear", "Jong-un": "Jong Un", "december,": "Disember:", "penting.": "\u201cpenting\u201d.", "perarahkan": "perarakan", "Abang": "abang", "Tirikim": "tiri Kim",
-       "Saraw": "saraf", "Comment": "Komen", "dua.": "dua…", "sekarang.": "sekarang:", "risau,": "risau…", "Ingat,": "Ingat:", "menarik,": "menarik:", "kata,": "kata:"}
-JOIN = {("tanda", "tangan"): "tandatangan", ("di", "hantar"): "dihantar"}
+FIX = {"berbillion": "berbilion", "gaib": "‘ghaib’", "Cuma": "Cuba", "Tapi": "Tapi…"}
+JOIN = {}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
         _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
     _W.append(dict(w))
 W = _W
-# "Singapura." before "Dan" is a question
-for k in range(len(W) - 1):
-    if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
+# only the second "Tapi" (re-hook) gets an ellipsis
+_n = 0
+for w in W:
+    if w["text"] == "Tapi":
+        _n += 1
+        if _n != 2: w["text"] = "Tapi_"
+FIX["Tapi_"] = "Tapi"
 DROP = set()
 DISPLAY = {}
-KEY = {"nuklear", "rapat.", "China,", "Rusia,", "Utara.", "kereta", "api", "Beijing.", "\u201cpenting\u201d.", "kedaulatan", "keselamatan.", "disebut?", "rasmi.", "sebaris",
-       "pertahanan", "11", "ribu", "satu", "sekutu", "Pakistan.", "KLIA2", "VX.", "putuskan", "hubungan", "paksi", "baru", "Amerika?", "terbahagi", "dua…", "lakonan", "politik?"}
-SOFT = {"China"}  # only key inside specific beats (handled below by index)
-
+KEY = {"subur,", "import", "berbilion", "ringgit", "60", "65%", "India,", "Vietnam", "Thailand.", "sekat", "eksport,", "‘ghaib’", "melambung.", "dipersalahkan?",
+       "subsidi,", "kartel", "perumahan", "sawit.", "berusia.", "sanggup", "penat", "untung", "dasar", "lemah", "memilih", "kerja.", "komen."}
 words = []
 for i, w in enumerate(W):
     t = w["text"]
@@ -48,7 +49,7 @@ for w in words:
     if re.search(r"[.…?!”]$", w["t"]) or (w["t"].endswith(",") and len(" ".join(x["t"] for x in cur)) > 12): flush()
 flush()
 # never end a group on a weak word
-WEAK = {"Kalau", "Istana", "Menteri", "Pulau", "di", "ke", "dan", "yang", "dari", "untuk", "satu", "ada", "tak", "kod", "supaya", "salah"}
+WEAK = {"di", "ke", "dan", "yang", "dari", "untuk", "ada", "tak", "pada", "sebab", "atau", "kita", "dah", "Di"}
 for k in range(len(groups) - 1):
     while groups[k] and groups[k][-1]["t"] in WEAK and len(groups[k]) > 1:
         groups[k + 1].insert(0, groups[k].pop())
@@ -57,11 +58,16 @@ for k in range(len(groups) - 1):
 k = 1
 while k < len(groups):
     txt = lambda g: " ".join(x["t"] for x in g)
-    if (len(groups[k]) == 1 or len(txt(groups[k])) <= 8) and len(txt(groups[k - 1] + groups[k])) <= 30:
+    if (len(groups[k]) == 1 or len(txt(groups[k])) <= 8) and len(txt(groups[k - 1] + groups[k])) <= 32 and not re.search(r"[.?!…]$", groups[k - 1][-1]["t"]):
         groups[k - 1] += groups.pop(k)
     else:
         k += 1
 
+# a lone lead-in word ("Tapi…") joins the next group instead of flashing alone
+k = 0
+while k < len(groups) - 1:
+    if len(groups[k]) == 1 and groups[k][0]["t"].endswith("…"): lead = groups.pop(k); groups[k] = lead + groups[k]
+    else: k += 1
 caps = []
 for k, g in enumerate(groups):
     a = g[0]["s"] - 0.08
@@ -78,12 +84,13 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "nuklear": at("nuklear"), "rapat": at("rapat"), "china": at("China"), "rusia": at("Rusia"), "korut": at("Korea"), "minggu": at("minggu"), "kereta": at("kereta"),
-  "beijing": at("Beijing"), "satu": at("Satu"), "xi1": at("Xi"), "penting": at("penting"), "korut2": at("Korea", 2), "kedaulatan": at("kedaulatan"), "tapi": at("Tapi"),
-  "disebut": at("disebut"), "nuklear2": at("nuklear", 2), "ingat": at("Ingat"), "xi3": at("Xi", 3), "putin": at("Putin"), "sebaris": at("sebaris"),
-  "perjanjian": at("perjanjian"), "malah": at("Malah"), "n11": at("11"), "lebih": at("Lebih"), "satu2": at("satu", 2), "bukan1": at("Bukan"), "pakistan": at("Pakistan"),
-  "korut6": at("Korea", 6), "malaysia": at("Malaysia"), "y2017": at("2017"), "klia": at("KLIA2"), "vx": at("VX"), "y2021": at("2021"), "putuskan": at("putuskan"),
-  "persoalan": at("Persoalannya"), "paksi": at("paksi"), "amerika": at("Amerika"), "korang": at("Korang"), "terbahagi": at("terbahagi"), "lakonan": at("lakonan"), "komen": at("Komen"),
+  "subur": at("subur"), "tapi1": at("Tapi"), "import": at("import"), "berbilion": at("berbilion"), "makanan": at("makanan"), "hakikat": at("Hakikatnya"),
+  "beras2": at("beras", 2), "n60": at("60"), "n65": at("65%"), "rakyat1": at("rakyat"), "selebih": at("Selebihnya"), "india": at("India"), "vietnam": at("Vietnam"),
+  "thailand": at("Thailand"), "sekali": at("Sekali"), "sekat": at("sekat"), "eksport": at("eksport"), "ghaib": at("‘ghaib’"), "rak": at("rak"), "harga": at("harga"),
+  "melambung": at("melambung"), "tapi2": at("Tapi", 2), "siapa": at("siapa"), "salah": at("dipersalahkan"), "ada": at("Ada"), "subsidi": at("subsidi"), "kartel": at("kartel"),
+  "tanah2": at("tanah", 2), "sawah": at("sawah"), "perumahan": at("perumahan"), "sawit": at("sawit"), "di": at("Di"), "petani": at("petani"), "berusia": at("berusia"),
+  "tapi3": at("Tapi", 3), "anak": at("anak"), "sanggup": at("sanggup"), "penat": at("penat"), "untung": at("untung"), "jadi2": at("Jadi", 2), "cukup": at("cukup"),
+  "dasar": at("dasar"), "lemah": at("lemah"), "atau2": at("atau", 2), "memilih": at("memilih"), "cuba": at("Cuba"), "komen": at("komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
