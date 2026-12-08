@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterX";font-weight:900;src:url("fonts/900-normal-c0e4725e31dc.woff2")}
+@font-face{font-family:"MonoX";font-weight:700;src:url("fonts/700-normal-6ee500ede480.woff2")}
+@font-face{font-family:"MonoX";font-weight:500;src:url("fonts/500-normal-6ee500ede480.woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#07090c;overflow:hidden}
+#f{position:relative;width:1080px;height:1920px;overflow:hidden;color:#e9eef3;font-family:"InterX";
+ background:radial-gradient(ellipse 80% 40% at 50% 46%,rgba(255,59,48,.28),transparent 70%),#07090c}
+#f::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(220,235,255,.07) 1.6px,transparent 2px);background-size:36px 36px}
+#f::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px),radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.75))}
+.hud{position:absolute;left:80px;right:80px;top:300px;display:flex;justify-content:space-between;font:500 30px "MonoX";letter-spacing:3px;color:#6b7785}
+.hud b{font-weight:700;color:#ff9a3c;font-size:38px}
+h1{position:absolute;left:80px;right:60px;top:370px;font-weight:900;font-size:132px;letter-spacing:-5px;line-height:.92}
+h1 span{color:#ff3b30;text-shadow:0 0 60px rgba(255,59,48,.5)}
+.slip{position:absolute;width:420px;height:520px;background:#ebe6da;border-radius:12px;color:#1c1a16;padding:30px 32px;box-shadow:0 30px 80px rgba(0,0,0,.8);filter:grayscale(.3) brightness(.8)}
+.sh{font:700 22px "MonoX";letter-spacing:3px;color:#7a7262}
+.st{font:900 96px "InterX";letter-spacing:-3px;margin:8px 0 18px}
+.sr{display:flex;justify-content:space-between;font:500 26px "MonoX";border-bottom:2px dashed #b9b1a0;padding:9px 0}
+.stamp{position:absolute;left:105px;top:1110px;font:900 92px "InterX";letter-spacing:4px;color:#ff3b30;border:12px solid #ff3b30;border-radius:18px;padding:8px 34px;transform:rotate(-9deg);background:rgba(7,9,12,.55);box-shadow:0 0 70px rgba(255,59,48,.45)}
+.ab{position:absolute;left:80px;right:80px;top:1440px;display:flex;gap:24px}
+.ab div{flex:1;height:150px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:22px;font:900 44px "InterX";line-height:1}
+.ab i{font:700 96px "MonoX";font-style:normal}
+.q{position:absolute;left:0;right:0;top:1620px;text-align:center;font:700 40px "MonoX";letter-spacing:4px}
+</style></head><body><div id="f">
+<div class="hud"><span>FAIL KPM · 2010–2026</span><span>EXAM AWAM: <b>0</b></span></div>
+<h1>KENAPA UPSR<br>&amp; PMR<br><span>DIMANSUH?</span></h1>
+<div class="slip" style="left:70px;top:820px;transform:rotate(-8deg)"><div class="sh">LEMBAGA PEPERIKSAAN</div><div class="st">UPSR</div>
+<div class="sr"><span>BAHASA MELAYU</span><b>A</b></div><div class="sr"><span>BAHASA INGGERIS</span><b>A</b></div><div class="sr"><span>MATEMATIK</span><b>A</b></div><div class="sr"><span>SAINS</span><b>A</b></div></div>
+<div class="slip" style="left:590px;top:860px;transform:rotate(7deg)"><div class="sh">LEMBAGA PEPERIKSAAN</div><div class="st">PMR</div>
+<div class="sr"><span>SEJARAH</span><b>A</b></div><div class="sr"><span>GEOGRAFI</span><b>A</b></div><div class="sr"><span>SAINS</span><b>A</b></div><div class="sr"><span>MATEMATIK</span><b>A</b></div></div>
+<div class="stamp">DIMANSUHKAN</div>
+<div class="ab"><div style="border:5px solid #5ad1ff;background:rgba(90,209,255,.08)"><i style="color:#5ad1ff">A</i>TANPA<br>EXAM</div>
+<div style="border:5px solid #ff3b30;background:rgba(255,59,48,.08)"><i style="color:#ff3b30">B</i>PERLU<br>EXAM</div></div>
+<div class="q">KAU TEAM MANA? ↓</div>
+</div></body></html>
