@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transcript -> assets/story.js: caption groups (spelling fixed, key words marked) and named beat times.
+"""(imigresen-video) Transcript -> assets/story.js: caption groups (spelling fixed, key words marked) and named beat times.
 Run after every new voiceover: python3 tools/build_story.py"""
 import json, os, re
 
@@ -7,25 +7,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
 W = d if isinstance(d, list) else d["words"]
 
-FIX = {"ini": "ni", "sabah": "Sabah", "Pajak.": "\u201cPajak\u201d.", "5300": "RM5,300", "Kobol": "Cobbold", "lahat": "Lahad", "Tara": "tara", "Raiwan": "rayuan",
-       "geser": "gesa", "President": "Presiden", "jawab.": "jawab:", "muktamat.": "muktamad.", "Comment": "Komen", "dikuburkan.": "dikuburkan?", "sewa.": "sewa.", "serah.": "serah."}
-JOIN = {("tanda", "tangan"): "tandatangan", ("serta", "i"): "sertai", ("Suruhan", "Jaya"): "Suruhanjaya", ("di", "arah"): "diarah", ("14", "perpuluhan"): "14.", ("14.", "9"): "14.9",
-        ("Tara", "nya"): "taranya"}
+FIX = {"Semenanjong": "Semenanjung", "Semenanjong,": "Semenanjung,", "Serawak": "Sarawak", "Serawak.": "Sarawak.", "counter": "kaunter", "immigration,": "imigresen,", "immigration": "imigresen",
+       "Ini": "Ni", "yaitu": "iaitu", "benting": "benteng", "tim": "team", "Comment": "Komen", "kekal": "KEKAL", "buka": "BUKA", "Kawalan": "kawalan", "Sempadan": "sempadan", "Baru": "baru",
+       "perjanjian": "Perjanjian", "perkara": "Perkara", "1963": "1963,", "kerja?": "kerja?", "masuk.": "masuk."}
+JOIN = {}
 _W = []
 for w in W:
     if _W and (_W[-1]["text"], w["text"]) in JOIN:
         _W[-1] = {**_W[-1], "text": JOIN[(_W[-1]["text"], w["text"])], "end": w["end"]}; continue
     _W.append(dict(w))
 W = _W
-# "Singapura." before "Dan" is a question
-for k in range(len(W) - 1):
-    if W[k]["text"] == "Singapura." and W[k + 1]["text"] == "Dan": W[k]["text"] = "Singapura?"
+# split "paslawatan" -> "pas lawatan"
+_W = []
+for w in W:
+    m = re.match(r"^paslawatan(\W*)$", w["text"])
+    if m:
+        mid = (w["start"] + w["end"]) / 2
+        _W += [{**w, "text": "pas", "end": mid}, {**w, "text": "lawatan" + m.group(1), "start": mid}]
+    else: _W.append(w)
+W = _W
 DROP = set()
 DISPLAY = {}
-KEY = {"Sabah", "milik", "timbul", "1878.", "148", "\u201cPajak\u201d.", "sewa.", "serah.", "RM5,300", "setahun.", "1963,", "rasmi.", "2013,", "darah.", "200", "Lahad", "Datu.",
-       "sepuluh", "berhenti", "mahal.", "Eropah.", "14.9", "bilion", "60", "batalkan", "kuasa", "Belum.", "hidupkan", "muktamad.", "asas", "dikuburkan?"}
-SOFT = {"China"}  # only key inside specific beats (handled below by index)
-
+KEY = {"masuk.", "imigresen,", "lain.", "autonomi", "1963,", "20", "18", "sebelum", "kertas", "halang", "30", "90", "permit.", "bila-bila", "masa.", "pelancong",
+       "Borneo.", "benteng", "terakhir", "tanah,", "identiti", "kerja", "tangguhkan", "terhakis.", "mana?", "KEKAL", "BUKA", "pengalaman"}
+SOFT = set()
 words = []
 for i, w in enumerate(W):
     t = w["text"]
@@ -79,13 +84,13 @@ def at(text, n=1):
     raise SystemExit(f"word not found: {text} #{n}")
 
 T = {
-  "sabah1": at("Sabah"), "timbul": at("timbul"), "semua": at("Semuanya"), "y1878": at("1878"), "sultan": at("Sultan"), "british": at("British"),
-  "perkataan": at("perkataan"), "n148": at("148"), "pajak": at("Pajak"), "sewa": at("sewa"), "serah": at("serah"), "bayar": at("bayar"), "rm5300": at("RM5,300"),
-  "y1963": at("1963"), "cobbold": at("Cobbold"), "tapi": at("Tapi"), "rasmi": at("rasmi"), "y2013": at("2013"), "darah": at("darah"), "kira": at("Kira-kira"),
-  "lahad": at("Lahad"), "puluhan": at("Puluhan"), "sepuluh": at("sepuluh"), "berhenti": at("berhenti"), "kemudian": at("Kemudian"), "eropah": at("Eropah"),
-  "y2022": at("2022"), "n149": at("14.9"), "lebih60": at("Lebih"), "tapi2": at("Tapi", 2), "belanda": at("Belanda"), "paris": at("Paris"), "batalkan": at("batalkan"),
-  "penimbang": at("Penimbang"), "tamat": at("Tamat"), "belum": at("Belum"), "senator": at("senator"), "marcos": at("Marcos"), "jawab": at("jawab"),
-  "muktamad": at("muktamad"), "jadi": at("jadi", 3), "asas": at("asas"), "kubur": at("dikuburkan"), "komen": at("Komen"),
+  "kau": at("Kau"), "dua": at("dua"), "masuk1": at("masuk", 1), "orang": at("Orang"), "sabah1": at("Sabah"), "sarawak1": at("Sarawak"), "kaunter": at("kaunter"), "tunjuk": at("tunjuk"),
+  "ic": at("IC"), "pas1": at("pas"), "macam": at("Macam"), "ni_bukan": at("Ni"), "kuasa1": at("Kuasa"), "perjanjian": at("perjanjian"), "y1963": at("1963"), "n20": at("20"), "n18": at("18"),
+  "syarat2": at("Syarat", 2), "sebelum": at("sebelum"), "dan_kuasa": at("Dan", 3), "kertas": at("kertas"), "sarawak_halang": at("Sarawak", 3), "halang": at("halang"), "n30": at("30"),
+  "ahli": at("ahli"), "aktivis": at("aktivis"), "yang_ramai": at("Yang", 3), "pas2": at("pas", 2), "n90": at("90"), "nak": at("Nak"), "permit": at("permit"), "tapi_orang": at("Tapi", 2),
+  "bila": at("bila-bila"), "bagi1": at("Bagi", 2), "pelancong": at("pelancong"), "tapi_cuba": at("Tapi", 3), "borneo": at("Borneo"), "bagi2": at("Bagi", 3), "benteng": at("benteng"),
+  "tanah": at("tanah"), "identiti": at("identiti"), "peluang": at("peluang"), "sebab1": at("Sebab"), "tahun": at("tahun"), "tangguhkan": at("tangguhkan"), "agensi": at("agensi"),
+  "risau": at("risau"), "terhakis": at("terhakis"), "jadi": at("Jadi"), "mana": at("mana"), "kekal": at("KEKAL"), "buka": at("BUKA"), "orang_sabah": at("Orang", 4), "pengalaman": at("pengalaman"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO

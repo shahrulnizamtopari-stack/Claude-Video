@@ -1,6 +1,6 @@
 # Skrip VO: "Kenapa Kena Pas Masuk Sabah & Sarawak?" (8 Dis 2026)
 
-Gaya MAP ANIMATION. Skrip pengguna (disemak fakta). VO Cartesia speed 1.2, 74.7 s mentah, **belum dilajukan**.
+Gaya MAP ANIMATION. Skrip pengguna (disemak fakta). VO Cartesia speed 1.2, 74.7 s, **tidak dilajukan** (pilihan pengguna). Filem 77.7 s.
 Fakta: `research/imigresen-sabah-sarawak.md`. Masa di bawah ikut VO mentah.
 
 | # | Masa | Babak | VO | Visual |
@@ -10,13 +10,13 @@ Fakta: `research/imigresen-sabah-sarawak.md`. Masa di bawah ikut VO mentah.
 | 03 | 0:12 | MA63 | Ni bukan peraturan baru… 20 Perkara Sabah dan 18 Perkara Sarawak… sebelum mereka setuju bentuk Malaysia. | Dokumen **PERJANJIAN MALAYSIA 1963** · dua cip **20 PERKARA · SABAH** / **18 PERKARA · SARAWAK** · baris **PERKARA 6: IMIGRESEN** diserlah |
 | 04 | 0:26 | [A] BUKAN ATAS KERTAS | Sarawak pernah halang lebih 30 ahli politik dan aktivis… | Pin Kuching · grid 30+ ikon orang (tanpa muka/nama), cop **DISENARAIHITAM** · "senarai tak pernah didedahkan" |
 | 05 | 0:33 | TWIST | …pas lawatan tu cuma 90 hari je… Nak kerja? Kena mohon permit. Tapi orang Sabah dan Sarawak… bila-bila masa. | Kad stat **90 HARI** kira naik · anak panah merah Semenanjung → Borneo "PERMIT KERJA" vs anak panah hijau Borneo → Semenanjung "BEBAS" |
-| 06 | 0:44 | SISI SEMENANJUNG | Bagi sesetengah orang Semenanjung, rasa macam pelancong kat negara sendiri. | Tetingkap B-roll AI (pelancong dengan bagasi di kaunter) · belon "Aku pelancong ke kat negara sendiri?" |
+| 06 | 0:44 | SISI SEMENANJUNG | Bagi sesetengah orang Semenanjung, rasa macam pelancong kat negara sendiri. | Foto sebenar kaunter imigresen KKIA (Wikimedia, CC0) dengan tolakan perlahan · belon "Aku pelancong ke kat negara sendiri?" |
 | 07 | 0:48 | SISI BORNEO | …benteng terakhir untuk jaga tanah, identiti dan peluang kerja anak tempatan. | Kamera ke Borneo · perisai emas atas Sabah & Sarawak · 3 ikon **TANAH · IDENTITI · KERJA** |
 | 08 | 0:57 | [B] SEMASA | Sebab tu tahun ni pun, Sabah tangguhkan agensi kawalan sempadan baru… | Kad berita Malay Mail 13 Mei 2026, sorotan merah jambu "immigration autonomy" · cop **AKPS DITANGGUH** |
 | 09 | 1:04 | ENDING | Jadi kau team mana? Komen KEKAL… atau BUKA… cerita sikit pengalaman korang. | Undian **🔒 KEKAL / 🔓 BUKA** · belon komen · **KOMEN ↓** |
 
-## B-roll FLOW (satu klip)
-- **06 · pelancong:** 9:16, 5 s, lelaki Asia Tenggara berbaju kasual dengan beg galas & bagasi beratur di kaunter imigresen lapangan terbang, pegawai di belakang kaca (muka tidak jelas), cahaya terminal hangat, tiada teks, tiada logo, tiada bendera.
+## Gambar (tiada FLOW, pengguna pilih foto sebenar)
+Semua foto dari Wikimedia Commons, kredit dalam `assets/archive/CREDITS.txt` dan caption TikTok.
 
 ## Versi untuk rakam VO (dah dirakam)
 

@@ -12,7 +12,7 @@ Nada: neutral, bagi dua-dua sisi (Semenanjung vs Borneo) ruang yang sama. Tiada 
 | Pas lawatan 90 hari / 3 bulan setiap kali masuk | ✅ | JIM (Bahagian VII: tidak melebihi 3 bulan). Lebih lama: Dokumen Perjalanan Terhad. Skrin: "90 HARI". |
 | Nak kerja kena permit | ✅ | The Vibes, Nov 2024 (Sarawak kuatkuasa permit kerja). |
 | Orang Sabah/Sarawak bebas masuk & kerja di Semenanjung | ✅ | Tiada sekatan imigresen arah sebaliknya. |
-| Sabah tangguh AKPS (Mei 2026) kerana risau kuasa imigresen MA63 terhakis | ✅ | Malay Mail 13 Mei 2026; kenyataan Ketua Menteri Sabah. **Semak tajuk asal Malay Mail sebelum render akhir.** |
+| Sabah tangguh AKPS (Mei 2026) kerana risau kuasa imigresen MA63 terhakis | ✅ | Malay Mail 13 Mei 2026; kenyataan Ketua Menteri Sabah. Tajuk asal disahkan (8 Dis 2026). |
 
 Sumber:
 - https://www.imi.gov.my/index.php/en/main-services/travel-documents/document-in-lieu-of-internal-travel-document-2/
