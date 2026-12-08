@@ -1,0 +1,62 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#f2-p { left:80px; top:440px; width:400px; height:460px; }
+#f2-r { position:absolute; left:520px; top:450px; width:480px; }
+#f2-n { position:absolute; left:516px; top:640px; font-size:150px; color:#5ad1ff; text-shadow:0 0 60px rgba(90,209,255,.5); }
+#f2-u { position:absolute; left:522px; top:800px; }
+#f2-s1 { left:90px; top:950px; font-size:52px; transform:rotate(-7deg); }
+#f2-s2 { left:560px; top:975px; font-size:52px; transform:rotate(5deg); }
+</style>
+<div id="root" data-composition-id="fasa2" data-width="1080" data-height="1920" data-start="0" data-duration="12.06">
+<div class="hud"><span class="l">FASA 2 · 2021–2022</span><span class="r" id="fasa2-hr" style="color:#e9eef3">EXAM AWAM: <b class="cn" id="fasa2-c0" style="color:#e9eef3;display:inline">1</b><b class="cn" id="fasa2-c1" style="color:#ff3b30;display:none">0</b></span></div><svg id="fasa2-tl" style="position:absolute;left:80px;top:290px;overflow:visible" width="920" height="100" viewBox="0 0 920 100"><line x1="14" y1="26" x2="906" y2="26" stroke="#2a3440" stroke-width="4"/><circle cx="14" cy="26" r="14" fill="#5ad1ff" id="fasa2-tn0"/><circle cx="14" cy="26" r="28" fill="none" stroke="#5ad1ff" stroke-width="3" opacity="0" id="fasa2-tr0"/><text x="14" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="start" id="fasa2-ty0">2010</text><circle cx="237" cy="26" r="14" fill="#5ad1ff" id="fasa2-tn1"/><circle cx="237" cy="26" r="28" fill="none" stroke="#5ad1ff" stroke-width="3" opacity="0" id="fasa2-tr1"/><text x="237" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fasa2-ty1">2014</text><circle cx="460" cy="26" r="9" fill="#2a3440" id="fasa2-tn2"/><circle cx="460" cy="26" r="28" fill="none" stroke="#ff3b30" stroke-width="3" opacity="0" id="fasa2-tr2"/><text x="460" y="86" fill="#4a5562" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fasa2-ty2">2021</text><circle cx="683" cy="26" r="9" fill="#2a3440" id="fasa2-tn3"/><circle cx="683" cy="26" r="28" fill="none" stroke="#ff3b30" stroke-width="3" opacity="0" id="fasa2-tr3"/><text x="683" y="86" fill="#4a5562" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fasa2-ty3">2022</text><circle cx="906" cy="26" r="9" fill="#2a3440" id="fasa2-tn4"/><circle cx="906" cy="26" r="28" fill="none" stroke="#ff9a3c" stroke-width="3" opacity="0" id="fasa2-tr4"/><text x="906" y="86" fill="#4a5562" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="end" id="fasa2-ty4">2026</text></svg>
+<div class="photo" id="f2-p" style="opacity:0"><img src="assets/photos/radzi-star-crop.jpg" style="object-position:42% 30%"><div class="cr">FOTO: THE STAR</div></div>
+<div id="f2-r" style="opacity:0"><div class="role">MENTERI KANAN<br>PENDIDIKAN</div><div class="name">RADZI JIDIN</div></div>
+<div id="f2-n" class="big" style="opacity:0">0</div>
+<div id="f2-u" class="src" style="opacity:0">PESERTA LIBAT URUS</div>
+<div class="stamp" id="f2-s1" style="opacity:0">UPSR · 2021</div>
+<div class="stamp" id="f2-s2" style="opacity:0">PT3 · 2022</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#fasa2-tn2",{attr:{r:14},fill:"#ff3b30",duration:.2},0.42);tl.to("#fasa2-ty2",{fill:"#e9eef3",duration:.2},0.42);tl.fromTo("#fasa2-tr2",{opacity:1,attr:{r:14}},{opacity:0,attr:{r:60},duration:.8,ease:"power2.out"},0.42);tl.to("#fasa2-tn3",{attr:{r:14},fill:"#ff3b30",duration:.2},10.86);tl.to("#fasa2-ty3",{fill:"#e9eef3",duration:.2},10.86);tl.fromTo("#fasa2-tr3",{opacity:1,attr:{r:14}},{opacity:0,attr:{r:60},duration:.8,ease:"power2.out"},10.86);
+tl.fromTo("#f2-p",{opacity:0,x:-60},{opacity:1,x:0,duration:.4,ease:"power3.out"},1.64);
+tl.fromTo("#f2-r",{opacity:0,x:40},{opacity:1,x:0,duration:.35,ease:"power3.out"},2.04);
+tl.fromTo("#f2-s1",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.16,ease:"power4.in"},4.72);
+tl.to("#f2-s1",{y:6,duration:.05,yoyo:true,repeat:3},4.88);
+const n2=document.getElementById("f2-n"), N2={v:0};
+tl.fromTo("#f2-n",{opacity:0},{opacity:1,duration:.15},6.84);
+tl.fromTo(N2,{v:0},{v:1700,duration:1.0,ease:"power2.out",onUpdate:()=>{n2.textContent=Math.round(N2.v).toLocaleString("en")+(N2.v>1699?"+":"");}},6.84);
+tl.fromTo("#f2-u",{opacity:0},{opacity:1,duration:.3},7.74);
+tl.fromTo("#f2-s2",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.16,ease:"power4.in"},9.69);
+tl.to("#f2-s2",{y:6,duration:.05,yoyo:true,repeat:3},9.85);
+tl.set("#fasa2-c0",{display:"none"},4.77);tl.set("#fasa2-c1",{display:"inline"},4.77);tl.set("#fasa2-hr",{color:"#ff3b30"},4.77);tl.fromTo("#fasa2-c1",{scale:1.8},{scale:1,duration:.25,ease:"power4.out"},4.77);
+window.__timelines["fasa2"] = tl;
+})();
+</script>
+</template>

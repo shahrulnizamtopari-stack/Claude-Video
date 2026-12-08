@@ -1,0 +1,48 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#sb-tags { position:absolute; left:80px; top:270px; display:flex; gap:20px; }
+#sb-t { top:370px; }
+</style>
+<div id="root" data-composition-id="sebab" data-width="1080" data-height="1920" data-start="0" data-duration="9.79">
+<div class="hud"><span class="l">SEBAB RASMI</span><span class="r" id="sebab-hr" style="color:#ff3b30">EXAM AWAM: <b class="cn" id="sebab-c0" style="color:#ff3b30;display:inline">0</b></span></div>
+<div id="sb-tags"><span class="tag ice" id="sb-g1" style="opacity:0">KPM</span><span class="tag ice" id="sb-g2" style="opacity:0">NUTP</span></div>
+<div class="title" id="sb-t">TUJUANNYA<span class="ice">?</span></div>
+<div class="tile" id="sb-t0" style="top:560px;opacity:0"><svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5" stroke-linejoin="round"><rect x="14" y="66" width="74" height="18" rx="3"/><rect x="20" y="46" width="68" height="18" rx="3"/><rect x="10" y="26" width="72" height="18" rx="3"/><path d="M6 6l96 96" stroke="#ff3b30" stroke-width="8" stroke-linecap="round" class="xl" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="tl">KURANGKAN TEKANAN</div><div class="ts">latih tubi</div><div class="tk" id="sb-k0" style="color:#ff3b30;opacity:0">✕</div></div><div class="tile" id="sb-t1" style="top:744px;opacity:0"><svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5" stroke-linejoin="round"><text x="6" y="70" font-size="46" font-weight="900" fill="#e9eef3" stroke="none" font-family="Inter">AAA</text><path d="M6 6l96 96" stroke="#ff3b30" stroke-width="8" stroke-linecap="round" class="xl" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="tl">ELAK BUDAYA</div><div class="ts">mengejar gred A</div><div class="tk" id="sb-k1" style="color:#ff3b30;opacity:0">✕</div></div><div class="tile" id="sb-t2" style="top:928px;opacity:0;border-color:#5ad1ff"><svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5" stroke-linejoin="round"><path d="M10 44L54 16l44 28"/><rect x="20" y="44" width="68" height="46"/><rect x="44" y="62" width="20" height="28"/><path d="M54 16V4h18"/></svg><div class="tl">PENTAKSIRAN</div><div class="ts">berasaskan sekolah (PBS)</div><div class="tk" id="sb-k2" style="color:#5ad1ff;opacity:0">✓</div></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#sb-t",{opacity:0,y:20},{opacity:1,y:0,duration:.3},0.05);
+tl.fromTo("#sb-g1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.2},0.84);
+tl.fromTo("#sb-g2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.2},1.57);
+tl.fromTo("#sb-t0",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"back.out(1.8)"},2.92);tl.fromTo("#sb-k0",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.2},3.52);tl.fromTo("#sb-t0 .xl",{strokeDashoffset:1},{strokeDashoffset:0,duration:.25},3.47);tl.fromTo("#sb-t1",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"back.out(1.8)"},4.89);tl.fromTo("#sb-k1",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.2},5.49);tl.fromTo("#sb-t1 .xl",{strokeDashoffset:1},{strokeDashoffset:0,duration:.25},5.44);tl.fromTo("#sb-t2",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"back.out(1.8)"},7.04);tl.fromTo("#sb-k2",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.2},7.64);
+window.__timelines["sebab"] = tl;
+})();
+</script>
+</template>

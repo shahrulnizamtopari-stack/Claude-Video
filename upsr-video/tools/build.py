@@ -1,408 +1,333 @@
 #!/usr/bin/env python3
-"""Build index.html + compositions/*.html for jerebu-video ("IPU 519"), READOUT style.
-All beat times come from assets/transcript.json (VO time). Local scene time = abs - scene start."""
-import json, os, re, math
+"""Build index.html + compositions/*.html for upsr-video ("Kenapa UPSR & PMR Dimansuhkan?"), READOUT style.
+Beat times come from assets/transcript.json (VO time, not sped up). Local scene time = abs - scene start.
+Run: python3 tools/build.py && python3 tools/make_sfx.py"""
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOTAL = 82.6
-SCENES = [
-    ("hook", 0.0, 6.3), ("ipu", 6.3, 7.15), ("map", 13.45, 7.85), ("kon", 21.3, 6.55), ("kita", 27.85, 5.9),
-    ("mereka", 33.75, 9.25), ("mati", 43.0, 6.3), ("dua", 49.3, 7.3), ("maut", 56.6, 7.1), ("bayar", 63.7, 9.5),
-    ("end", 73.2, 9.4),
-]
-C = dict(bg="#0a0908", ink="#ece6df", dim="#8a8178", line="#2e2823", baik="#3aa0ff", sed="#3ccf6e", ts="#ffd23f",
-         sts="#ff8a1f", bhy="#ff2d2d", ember="#ff6a1f")
+ICE, WARM, HOT, INK, DIM = "#5ad1ff", "#ff9a3c", "#ff3b30", "#e9eef3", "#6b7785"
+
+# ------------------------------------------------------------------ transcript + word times
+raw = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
+raw = raw.get("words", raw) if isinstance(raw, dict) else raw
+W = [dict(text=w["text"].strip(), start=w["start"], end=w["end"]) for w in raw]
+def at(t, n=1):
+    c = 0
+    for w in W:
+        if w["text"].lower().strip(".,?!") == t.lower().strip(".,?!"):
+            c += 1
+            if c == n: return w["start"]
+    raise SystemExit(f"word not found: {t} #{n}")
+A = dict(
+    dimansuh=at("dimansuhkan?"), berdebat=at("berdebat."), dua=at("dua"),
+    k2010=at("2010"), muh=at("Muhyiddin"), k2014=at("2014,"), pmr=at("PMR", 2), diganti=at("diganti"), pt3a=at("PT-3"),
+    terlalu=at("terlalu"),
+    k2021=at("2021,"), razi=at("Razi"), upsr=at("UPSR", 2), k1700=at("1,700"), pt3b=at("PT-3", 2), henti=at("dihentikan"), k2022=at("2022."),
+    kpm=at("KPM"), nutp=at("NUTP,"), kurang=at("kurangkan"), elak=at("elak"), beralih=at("beralih"),
+    kontro=at("kontroversinya."), ibu=at("Ibu"), pibg=at("PIBG"), motivasi=at("hilang"), m3=at("3M"), nilai=at("penilaian"),
+    jan=at("Januari"), menteri=at("Menteri"), fad=at("Fadlina"), takakan=at("tak", 2), fokus=at("fokus"),
+    okt=at("Oktober"), k400=at("400"), murid=at("murid", 2), serentak=at("serentak."),
+    jadi=at("Jadi,"), tanpa=at("tanpa"), atau=at("atau", 1), komen=at("Comment!"),
+)
+END_VO = W[-1]["end"]
+TOTAL = round(END_VO + 3.0, 2)
+
+S0 = [("hook", 0.0), ("fasa1", at("Idea") - 0.15), ("fasa2", at("Pada", 2) - 0.15), ("sebab", at("Menurut") - 0.15),
+      ("kontro", at("Tapi") - 0.12), ("fad", A["jan"] - 0.12), ("twist", A["okt"] - 0.25),
+      ("end", A["jadi"] - 0.15)]
+SCENES = [(sid, round(st, 2), round((S0[i + 1][1] if i + 1 < len(S0) else TOTAL) - st, 2)) for i, (sid, st) in enumerate(S0)]
+START = {sid: st for sid, st, _ in SCENES}
+def L(sid, key, d=0.0): return round(A[key] - START[sid] + d, 2)   # local time of a word
 
 BASE_CSS = r"""
-#root { position:absolute; inset:0; color:#ece6df; font-family:"Inter",sans-serif; }
-#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#8a8178; }
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
 #root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
 #root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
 #root .mono { font-family:"JetBrains Mono",monospace; }
-#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-10px; line-height:1; }
-#root .baik{color:#3aa0ff} #root .sed{color:#3ccf6e} #root .ts{color:#ffd23f} #root .sts{color:#ff8a1f} #root .bhy{color:#ff2d2d} #root .ember{color:#ff6a1f} #root .dim{color:#8a8178}
-#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; }
-#root .stamp { display:inline-block; font:900 70px "Inter"; letter-spacing:4px; border:9px solid currentColor; border-radius:14px; padding:12px 28px; }
-#root .src { font:500 28px "JetBrains Mono"; color:#8a8178; letter-spacing:1px; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
 """
+def hud(left, n_spans, color0):
+    """n_spans: list of (text, color, t_on) for the EXAM AWAM counter; first one shown at 0."""
+    spans = "".join(f'<b class="cn" id="__S__-c{i}" style="color:{c};display:{"inline" if i == 0 else "none"}">{t}</b>' for i, (t, c, _) in enumerate(n_spans))
+    return f'<div class="hud"><span class="l">{left}</span><span class="r" id="__S__-hr" style="color:{color0}">EXAM AWAM: {spans}</span></div>'
+def hud_js(sid, n_spans):
+    js = ""
+    for i, (t, c, ton) in enumerate(n_spans[1:], 1):
+        js += (f'tl.set("#{sid}-c{i-1}",{{display:"none"}},{ton:.2f});tl.set("#{sid}-c{i}",{{display:"inline"}},{ton:.2f});'
+               f'tl.set("#{sid}-hr",{{color:"{c}"}},{ton:.2f});tl.fromTo("#{sid}-c{i}",{{scale:1.8}},{{scale:1,duration:.25,ease:"power4.out"}},{ton:.2f});')
+    return js
+YEARS = [("2010", ICE), ("2014", ICE), ("2021", HOT), ("2022", HOT), ("2026", WARM)]
+def timeline(sid, lit_before, light):
+    """lit_before: indices dim-lit from the start; light: [(index, local t)] that ignite."""
+    g = ""
+    for i, (y, c) in enumerate(YEARS):
+        x = 14 + i * 223
+        on = i in lit_before
+        g += (f'<circle cx="{x}" cy="26" r="{14 if on else 9}" fill="{c if on else "#2a3440"}" id="{sid}-tn{i}"/>'
+              f'<circle cx="{x}" cy="26" r="28" fill="none" stroke="{c}" stroke-width="3" opacity="0" id="{sid}-tr{i}"/>'
+              f'<text x="{x}" y="86" fill="{INK if on else "#4a5562"}" font-size="28" font-weight="700" font-family="JetBrains Mono" '
+              f'text-anchor="{"start" if i == 0 else "end" if i == 4 else "middle"}" id="{sid}-ty{i}">{y}</text>')
+    svg = (f'<svg id="{sid}-tl" style="position:absolute;left:80px;top:290px;overflow:visible" width="920" height="100" viewBox="0 0 920 100">'
+           f'<line x1="14" y1="26" x2="906" y2="26" stroke="#2a3440" stroke-width="4"/>{g}</svg>')
+    js = ""
+    for i, t in light:
+        c = YEARS[i][1]
+        js += (f'tl.to("#{sid}-tn{i}",{{attr:{{r:14}},fill:"{c}",duration:.2}},{t:.2f});tl.to("#{sid}-ty{i}",{{fill:"{INK}",duration:.2}},{t:.2f});'
+               f'tl.fromTo("#{sid}-tr{i}",{{opacity:1,attr:{{r:14}}}},{{opacity:0,attr:{{r:60}},duration:.8,ease:"power2.out"}},{t:.2f});')
+    return svg, js
+
 S = {}
-def fx(sel, frm, to, t, **kw):  # helper for simple fromTo strings
-    return f'tl.fromTo("{sel}",{frm},{to},{t:.2f});'
-
 # ------------------------------------------------------------------ 01 HOOK
+def slip(title, subs):
+    rows = "".join(f'<div class="sr"><span>{s}</span><b>A</b></div>' for s in subs)
+    return f'<div class="sh">LEMBAGA PEPERIKSAAN</div><div class="st">{title}</div>{rows}<div class="sf">KEPUTUSAN · CEMERLANG</div>'
+CN = [("2", ICE, 0)]
 S["hook"] = dict(css=r"""
-#hook-q { position:absolute; left:80px; top:300px; font:700 220px "JetBrains Mono"; color:#3a322b; line-height:.6; }
-#hook-a { top:430px; font-size:108px; }
-#hook-b { top:690px; font-size:122px; color:#3aa0ff; text-shadow:0 0 60px rgba(58,160,255,.55); }
-#hook-src { position:absolute; left:80px; top:1030px; }
-#hook-pk { position:absolute; left:80px; top:1110px; }
-""", html=r"""
-<div class="hud"><span class="l">KENYATAAN · OKT 2026</span><span class="r baik">● UDARA BERSIH</span></div>
-<div id="hook-q" data-layout-ignore>“</div>
-<div class="title" id="hook-a">KAMI BUKAN<br>HANTAR ASAP.</div>
-<div class="title" id="hook-b" style="opacity:0">KAMI HANTAR<br>OKSIGEN.</div>
-<div id="hook-src" style="opacity:0"><span class="tag dim">— PEGAWAI INDONESIA · KOMPAS</span></div>
-<div id="hook-pk" class="src" style="opacity:0">▲ diperli netizen Malaysia &amp; Singapura</div>
-""", js=r"""
-tl.fromTo("#hook-b",{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.3,ease:"power4.out",transformOrigin:"0% 50%"},3.45);
-tl.fromTo("#hook-b",{textShadow:"0 0 60px rgba(58,160,255,.55)"},{textShadow:"0 0 110px rgba(58,160,255,.9)",duration:.35,yoyo:true,repeat:3},3.8);
-tl.fromTo("#hook-src",{opacity:0,y:16},{opacity:1,y:0,duration:.3},4.2);
-tl.fromTo("#hook-pk",{opacity:0},{opacity:1,duration:.3},4.9);
-""")
+#hook-t { top:250px; }
+#root .slip { position:absolute; width:440px; height:540px; background:#ebe6da; border-radius:10px; color:#1c1a16; padding:30px 32px; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+#root .slip .sh { font:800 22px "JetBrains Mono"; letter-spacing:3px; color:#7a7262; }
+#root .slip .st { font:900 92px "Inter"; letter-spacing:-3px; margin:10px 0 20px; }
+#root .slip .sr { display:flex; justify-content:space-between; font:500 26px "JetBrains Mono"; border-bottom:2px dashed #b9b1a0; padding:9px 0; }
+#root .slip .sr b { font-weight:700; }
+#root .slip .sf { position:absolute; left:32px; bottom:26px; font:700 20px "JetBrains Mono"; letter-spacing:2px; color:#7a7262; }
+#hook-s1 { left:80px; top:560px; transform:rotate(-8deg); }
+#hook-s2 { left:540px; top:600px; transform:rotate(6deg); }
+#hook-st { left:190px; top:760px; font-size:84px; transform:rotate(-9deg); }
+#hook-f { position:absolute; left:80px; top:1090px; display:flex; gap:20px; }
+""", html=hud("FAIL KPM · 2010–2026", CN, ICE) + f"""
+<div class="title" id="hook-t">KENAPA<br><span class="hot">DIMANSUHKAN?</span></div>
+<div class="slip" id="hook-s1" data-layout-allow-overlap>{slip("UPSR", ["BAHASA MELAYU", "BAHASA INGGERIS", "MATEMATIK", "SAINS"])}</div>
+<div class="slip" id="hook-s2" data-layout-allow-overlap>{slip("PMR", ["SEJARAH", "GEOGRAFI", "SAINS", "MATEMATIK"])}</div>
+<div class="stamp" id="hook-st" style="opacity:0" data-layout-allow-overlap>DIMANSUHKAN</div>
+<div id="hook-f"><span class="tag ice" id="hook-f1" style="opacity:0">FASA 1</span><span class="tag hot" id="hook-f2" style="opacity:0">FASA 2</span></div>
+""", js=f"""
+tl.fromTo("#hook-t",{{opacity:.0,y:20}},{{opacity:1,y:0,duration:.25,ease:"power3.out"}},0);
+tl.fromTo("#hook-s1",{{y:-60,rotation:-14}},{{y:0,rotation:-8,duration:.5,ease:"back.out(1.6)"}},0);
+tl.fromTo("#hook-s2",{{y:-80,rotation:12}},{{y:0,rotation:6,duration:.55,ease:"back.out(1.6)"}},0.1);
+tl.fromTo("#hook-st",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.16,ease:"power4.in"}},{L("hook","dimansuh",-0.05)});
+tl.to(["#hook-s1","#hook-s2","#hook-st"],{{y:"+=8",duration:.05,yoyo:true,repeat:3}},{L("hook","dimansuh",0.11)});
+tl.to(["#hook-s1","#hook-s2"],{{filter:"grayscale(1) brightness(.55)",duration:.6}},{L("hook","dimansuh",0.3)});
+tl.to("#hook-st",{{x:8,duration:.04,yoyo:true,repeat:7,ease:"none"}},{L("hook","berdebat",-0.6)});
+tl.fromTo("#hook-f1",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.22,ease:"power4.out"}},{L("hook","dua",-0.35)});
+tl.fromTo("#hook-f2",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.22,ease:"power4.out"}},{L("hook","dua",-0.1)});
+""" + hud_js("hook", CN))
 
-# ------------------------------------------------------------------ 02 IPU 519
-SEG = [("#3aa0ff", 50), ("#3ccf6e", 50), ("#ffd23f", 100), ("#ff8a1f", 100), ("#ff2d2d", 220)]
-segs = "".join(f'<div style="flex:{w};background:{c}"></div>' for c, w in SEG)
-S["ipu"] = dict(css=r"""
-#ipu-tag { position:absolute; left:0; right:0; top:300px; text-align:center; }
-#ipu-num { position:absolute; left:0; right:0; top:380px; text-align:center; font-size:300px; color:#3aa0ff; }
-#ipu-cat { position:absolute; left:0; right:0; top:690px; text-align:center; font:900 52px "Inter"; letter-spacing:2px; color:#3aa0ff; }
-#ipu-bar { position:absolute; left:80px; width:920px; top:790px; height:26px; border-radius:13px; overflow:hidden; display:flex; }
-#ipu-ndl { position:absolute; left:80px; top:772px; width:8px; height:62px; margin-left:-4px; background:#fff; border-radius:4px; box-shadow:0 0 20px #fff; }
-#ipu-sc { position:absolute; left:80px; width:920px; top:838px; height:36px; }
-#ipu-sc span { position:absolute; top:0; font:500 28px "JetBrains Mono"; color:#8a8178; }
-#ipu-st { position:absolute; left:0; right:0; top:900px; text-align:center; color:#ff2d2d; }
-#ipu-97 { position:absolute; left:0; right:0; top:1080px; text-align:center; }
-""", html=r"""
-<div class="hud"><span class="l">SERIAN · SARAWAK</span><span class="r bhy" id="ipu-hs" style="opacity:0">▲ BERBAHAYA</span></div>
-<div id="ipu-tag"><span class="tag dim">INDEKS PENCEMAR UDARA</span></div>
-<div id="ipu-num" class="big">30</div>
-<div id="ipu-cat">BAIK</div>
-<div id="ipu-bar">__SEGS__</div>
-<div id="ipu-ndl"></div>
-<div id="ipu-sc"><span style="left:0">0</span><span style="left:84px">50</span><span style="left:166px">100</span><span style="left:334px">200</span><span style="left:500px">300</span><span style="right:0">500+</span></div>
-<div id="ipu-st" style="opacity:0"><span class="stamp" id="ipu-sti">DARURAT</span></div>
-<div id="ipu-97" class="src" style="opacity:0">darurat jerebu terakhir di Sarawak: 1997</div>
-""".replace("__SEGS__", segs), js=r"""
-const num=document.getElementById("ipu-num"), cat=document.getElementById("ipu-cat"), V={v:30};
-const band=v=>v<=50?["BAIK","#3aa0ff"]:v<=100?["SEDERHANA","#3ccf6e"]:v<=200?["TIDAK SIHAT","#ffd23f"]:v<=300?["SANGAT TIDAK SIHAT","#ff8a1f"]:["BERBAHAYA","#ff2d2d"];
-const paint=()=>{const v=Math.round(V.v);num.textContent=v;const [n,c]=band(v);cat.textContent=n;cat.style.color=c;num.style.color=c;
-  num.style.textShadow=`0 0 ${40+v/5}px ${c}88`;};
-tl.fromTo(V,{v:30},{v:519,duration:2.4,ease:"power2.in",onUpdate:paint},1.7);
-tl.fromTo("#ipu-ndl",{x:28},{x:920,duration:2.4,ease:"power2.in"},1.7);
-tl.to("#ipu-num",{x:10,duration:.04,yoyo:true,repeat:9,ease:"none"},4.1);
-tl.fromTo("#ipu-hs",{opacity:0},{opacity:1,duration:.15},3.6);
-tl.fromTo("#ipu-st",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.16,ease:"power4.in"},5.3);
-tl.to("#ipu-st",{y:6,duration:.05,yoyo:true,repeat:3},5.46);
-tl.fromTo("#ipu-97",{opacity:0},{opacity:1,duration:.3},5.35);
-""")
+# ------------------------------------------------------------------ 02 FASA 1
+CN = [("2", ICE, 0), ("1", INK, L("fasa1", "diganti"))]
+tl_svg, tl_js = timeline("fasa1", [], [(0, L("fasa1", "k2010")), (1, L("fasa1", "k2014"))])
+S["fasa1"] = dict(css=r"""
+#f1-p { left:80px; top:440px; width:400px; height:460px; }
+#f1-r { position:absolute; left:520px; top:450px; width:480px; }
+#f1-sw { position:absolute; left:520px; top:690px; font:900 80px "Inter"; letter-spacing:-2px; }
+#f1-pmr { position:relative; color:#6b7785; }
+#f1-x { position:absolute; left:-8px; right:-8px; top:44px; height:10px; background:#ff3b30; transform-origin:0 50%; box-shadow:0 0 18px rgba(255,59,48,.8); }
+#f1-ar { color:#6b7785; margin:0 14px; font-family:"JetBrains Mono"; }
+#f1-sub { position:absolute; left:522px; top:790px; }
+#f1-m { position:absolute; left:80px; top:960px; width:920px; }
+#f1-ml { display:flex; justify-content:space-between; font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#6b7785; }
+#f1-mb { height:44px; background:#1b222b; border-radius:8px; margin-top:16px; overflow:hidden; }
+#f1-mf { height:100%; width:93%; background:linear-gradient(90deg,#5ad1ff,#ff9a3c 60%,#ff3b30); transform-origin:0 50%; }
+""", html=hud("FASA 1 · 2010–2014", CN, ICE) + tl_svg + f"""
+<div class="photo" id="f1-p" style="opacity:0"><img src="assets/photos/muhyiddin-edge.jpg" style="object-position:50% 12%"><div class="cr">FOTO: THE EDGE</div></div>
+<div id="f1-r" style="opacity:0"><div class="role">TPM &amp; MENTERI<br>PELAJARAN (2010)</div><div class="name">MUHYIDDIN<br>YASSIN</div></div>
+<div id="f1-sw" style="opacity:0"><span id="f1-pmr">PMR<i id="f1-x"></i></span><span id="f1-ar" style="opacity:0">➜</span><span class="ice" id="f1-pt3" style="opacity:0">PT3</span></div>
+<div id="f1-sub" class="src" style="opacity:0">dinilai DI SEKOLAH</div>
+<div id="f1-m" style="opacity:0"><div id="f1-ml"><span>BERORIENTASIKAN PEPERIKSAAN</span><span class="hot" id="f1-mt" style="opacity:0">▲ TERLALU</span></div><div id="f1-mb"><div id="f1-mf"></div></div></div>
+""", js=tl_js + f"""
+tl.fromTo("#fasa1-tl",{{opacity:0}},{{opacity:1,duration:.3}},0);
+tl.fromTo("#f1-p",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{L("fasa1","muh",-0.9)});
+tl.fromTo("#f1-r",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.35,ease:"power3.out"}},{L("fasa1","muh",-0.4)});
+tl.fromTo("#f1-sw",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.3}},{L("fasa1","pmr",-0.1)});
+tl.fromTo("#f1-x",{{scaleX:0}},{{scaleX:1,duration:.22,ease:"power3.out"}},{L("fasa1","diganti")});
+tl.fromTo("#f1-ar",{{opacity:0}},{{opacity:1,duration:.2}},{L("fasa1","diganti",0.3)});
+tl.fromTo("#f1-pt3",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.25,ease:"power4.out"}},{L("fasa1","pt3a",-0.05)});
+tl.fromTo("#f1-sub",{{opacity:0}},{{opacity:1,duration:.3}},{L("fasa1","pt3a",0.3)});
+tl.fromTo("#f1-m",{{opacity:0}},{{opacity:1,duration:.25}},{L("fasa1","terlalu",-0.6)});
+tl.fromTo("#f1-mf",{{scaleX:0}},{{scaleX:1,duration:1.3,ease:"power2.in"}},{L("fasa1","terlalu",-0.3)});
+tl.fromTo("#f1-mt",{{opacity:0}},{{opacity:1,duration:.15}},{L("fasa1","terlalu",0.95)});
+tl.to("#f1-mb",{{x:8,duration:.04,yoyo:true,repeat:7,ease:"none"}},{L("fasa1","terlalu",1.0)});
+""" + hud_js("fasa1", CN))
 
-# ------------------------------------------------------------------ 03 MAP
-ML0, ML1, MA0, MA1, MW, MH = 94.5, 119.5, -10.3, 7.5, 920, 655
-def mp(lo, la): return ((lo - ML0) / (ML1 - ML0) * MW, (MA1 - la) / (MA1 - MA0) * MH)
-POLY = {
- "sum": [[95.2,5.6],[95.6,5.6],[97.5,5.25],[98.3,4.2],[99.8,3.1],[100.4,2.3],[101.4,2.0],[102.5,1.4],[103.4,0.6],[103.8,-0.6],[104.4,-1.0],[104.9,-2.3],[105.8,-3.0],[106.0,-4.0],[105.8,-5.8],[104.6,-5.9],[103.6,-4.9],[102.3,-4.0],[101.2,-2.6],[100.4,-1.0],[99.6,0.1],[98.8,1.6],[97.8,2.4],[96.9,3.6],[96.0,4.3]],
- "bor": [[109.0,1.8],[109.6,2.0],[110.3,1.7],[111.2,1.5],[111.8,2.5],[113.0,3.2],[114.0,4.6],[115.4,5.0],[116.0,6.0],[117.0,7.0],[117.7,6.4],[119.2,5.2],[118.3,4.4],[117.6,4.2],[117.9,2.0],[118.9,1.0],[117.6,0.5],[117.4,-0.8],[116.6,-1.5],[116.5,-2.6],[116.0,-3.6],[114.6,-4.1],[113.0,-3.2],[111.6,-3.4],[110.2,-2.9],[110.0,-1.6],[109.2,-0.8],[109.0,0.3]],
- "pen": [[100.2,6.5],[101.6,5.9],[102.3,6.2],[103.4,4.8],[103.5,3.6],[103.4,2.6],[104.3,1.5],[103.5,1.3],[102.4,2.1],[101.3,2.8],[100.7,3.8],[100.3,5.0]],
- "jav": [[105.2,-6.0],[106.5,-5.9],[108.3,-6.3],[110.5,-6.5],[112.6,-6.9],[114.4,-7.7],[114.4,-8.6],[112,-8.4],[110,-8.1],[108,-7.8],[106.5,-7.4],[105.3,-6.8]],
+# ------------------------------------------------------------------ 03 FASA 2
+CN = [("1", INK, 0), ("0", HOT, L("fasa2", "upsr"))]
+tl_svg, tl_js = timeline("fasa2", [0, 1], [(2, L("fasa2", "k2021")), (3, L("fasa2", "k2022"))])
+S["fasa2"] = dict(css=r"""
+#f2-p { left:80px; top:440px; width:400px; height:460px; }
+#f2-r { position:absolute; left:520px; top:450px; width:480px; }
+#f2-n { position:absolute; left:516px; top:640px; font-size:150px; color:#5ad1ff; text-shadow:0 0 60px rgba(90,209,255,.5); }
+#f2-u { position:absolute; left:522px; top:800px; }
+#f2-s1 { left:90px; top:950px; font-size:52px; transform:rotate(-7deg); }
+#f2-s2 { left:560px; top:975px; font-size:52px; transform:rotate(5deg); }
+""", html=hud("FASA 2 · 2021–2022", CN, INK) + tl_svg + """
+<div class="photo" id="f2-p" style="opacity:0"><img src="assets/photos/radzi-star-crop.jpg" style="object-position:42% 30%"><div class="cr">FOTO: THE STAR</div></div>
+<div id="f2-r" style="opacity:0"><div class="role">MENTERI KANAN<br>PENDIDIKAN</div><div class="name">RADZI JIDIN</div></div>
+<div id="f2-n" class="big" style="opacity:0">0</div>
+<div id="f2-u" class="src" style="opacity:0">PESERTA LIBAT URUS</div>
+<div class="stamp" id="f2-s1" style="opacity:0">UPSR · 2021</div>
+<div class="stamp" id="f2-s2" style="opacity:0">PT3 · 2022</div>
+""", js=tl_js + f"""
+tl.fromTo("#f2-p",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{L("fasa2","razi",-0.8)});
+tl.fromTo("#f2-r",{{opacity:0,x:40}},{{opacity:1,x:0,duration:.35,ease:"power3.out"}},{L("fasa2","razi",-0.4)});
+tl.fromTo("#f2-s1",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.16,ease:"power4.in"}},{L("fasa2","upsr",-0.05)});
+tl.to("#f2-s1",{{y:6,duration:.05,yoyo:true,repeat:3}},{L("fasa2","upsr",0.11)});
+const n2=document.getElementById("f2-n"), N2={{v:0}};
+tl.fromTo("#f2-n",{{opacity:0}},{{opacity:1,duration:.15}},{L("fasa2","k1700",-0.3)});
+tl.fromTo(N2,{{v:0}},{{v:1700,duration:1.0,ease:"power2.out",onUpdate:()=>{{n2.textContent=Math.round(N2.v).toLocaleString("en")+(N2.v>1699?"+":"");}}}},{L("fasa2","k1700",-0.3)});
+tl.fromTo("#f2-u",{{opacity:0}},{{opacity:1,duration:.3}},{L("fasa2","k1700",0.6)});
+tl.fromTo("#f2-s2",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.16,ease:"power4.in"}},{L("fasa2","henti",-0.05)});
+tl.to("#f2-s2",{{y:6,duration:.05,yoyo:true,repeat:3}},{L("fasa2","henti",0.11)});
+""" + hud_js("fasa2", CN))
+
+# ------------------------------------------------------------------ 04 SEBAB
+CN = [("0", HOT, 0)]
+X = '<path d="M6 6l96 96" stroke="#ff3b30" stroke-width="8" stroke-linecap="round" class="xl" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>'
+ICON = {
+ "buku": '<rect x="14" y="66" width="74" height="18" rx="3"/><rect x="20" y="46" width="68" height="18" rx="3"/><rect x="10" y="26" width="72" height="18" rx="3"/>' + X,
+ "a": '<text x="6" y="70" font-size="46" font-weight="900" fill="#e9eef3" stroke="none" font-family="Inter">AAA</text>' + X,
+ "sek": '<path d="M10 44L54 16l44 28"/><rect x="20" y="44" width="68" height="46"/><rect x="44" y="62" width="20" height="28"/><path d="M54 16V4h18"/>',
 }
-def inside(p, poly):
-    c = False; j = len(poly) - 1
-    for i in range(len(poly)):
-        a, b = poly[i]; x, y = poly[j]
-        if (b > p[1]) != (y > p[1]) and p[0] < (x - a) * (p[1] - b) / (y - b) + a: c = not c
-        j = i
-    return c
-HS = [(101.6,0.4,1.25),(103.2,-1.7,1.0),(104.6,-3.1,1.3),(110.4,-1.7,1.2),(109.6,-0.3,0.7),(113.6,-2.4,1.55),(115.1,-3.1,0.9)]
-base, hot = [], []
-step = 0.36
-lo = ML0
-k = 0
-while lo <= ML1:
-    la = MA0
-    while la <= MA1:
-        if any(inside((lo, la), p) for p in POLY.values()):
-            x, y = mp(lo, la)
-            base.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4"/>')
-            for (a, b, r) in HS:
-                if math.hypot(lo - a, la - b) < r:
-                    k += 1
-                    hot.append((x, y, (k * 7919) % 997 / 997))
-                    break
-        la += step
-    lo += step
-hot_svg = "".join(f'<circle class="hd" data-o="{o:.3f}" cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#ff6a1f" opacity="0"/>' for x, y, o in hot)
-glow_svg = "".join(f'<circle cx="{mp(a,b)[0]:.1f}" cy="{mp(a,b)[1]:.1f}" r="{r*70:.0f}" fill="url(#map-em)" class="mg" opacity="0"/>' for a, b, r in HS)
-LAB = [("SUMATERA", 98.6, -3.4, "end"), ("KALIMANTAN", 116.2, -0.4, "middle"), ("SERIAN", 110.65, 1.15, "start"), ("SINGAPURA", 103.82, 1.32, "end"), ("KL", 101.7, 3.14, "end")]
-lab_svg = ""
-for t, a, b, an in LAB:
-    x, y = mp(a, b)
-    dot = t in ("SERIAN", "SINGAPURA", "KL")
-    dx = 14 if an == "start" else -14 if an == "end" else 0
-    lab_svg += (f'<g class="ml" opacity="0">' + (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="#fff"/>' if dot else "") +
-                f'<text x="{x+dx:.1f}" y="{y+(10 if dot else 0):.1f}" text-anchor="{an}" font-family="JetBrains Mono" font-weight="700" font-size="28" fill="#ece6df" paint-order="stroke" stroke="#0a0908" stroke-width="8">{t}</text></g>')
-# haze drift arrows: Sumatra -> Peninsula/Singapore, Kalimantan -> Serian
-arr = []
-for (a0, b0, a1, b1) in [(102.6, -0.6, 102.2, 2.7), (111.8, -1.2, 110.9, 0.9)]:
-    x0, y0 = mp(a0, b0); x1, y1 = mp(a1, b1)
-    arr.append(f'<path class="ma" d="M{x0:.1f},{y0:.1f} Q{(x0+x1)/2+40:.1f},{(y0+y1)/2:.1f} {x1:.1f},{y1:.1f}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke="#cbb79c" stroke-width="5" fill="none" stroke-linecap="butt"/>')
-MAP_SVG = (f'<svg id="map-svg" width="{MW}" height="{MH}" viewBox="0 0 {MW} {MH}"><defs><radialGradient id="map-em"><stop offset="0" stop-color="#ff6a1f" stop-opacity=".5"/>'
-           f'<stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></radialGradient></defs>{glow_svg}<g id="map-base" fill="#5a4e44">{"".join(base)}</g>{hot_svg}{"".join(arr)}{lab_svg}</svg>')
-S["map"] = dict(css=r"""
-#map-svg { position:absolute; left:80px; top:470px; overflow:visible; }
-#map-n { position:absolute; left:80px; top:222px; font-size:190px; color:#ff6a1f; text-shadow:0 0 70px rgba(255,106,31,.45); }
-#map-u { position:absolute; left:80px; top:410px; font:900 46px "Inter"; letter-spacing:1px; }
-#map-c1 { position:absolute; right:80px; top:236px; text-align:right; }
-#map-c2 { position:absolute; right:80px; top:316px; text-align:right; }
-""", html=r"""
-<div class="hud"><span class="l">JAN–SEP 2026</span><span class="r ember">▲ TITIK API</span></div>
-<div id="map-n" class="big">0.00</div>
-<div id="map-u" style="opacity:0">JUTA HEKTAR TERBAKAR</div>
-<div id="map-c1" style="opacity:0"><span class="tag ember">+38% VS 2019</span></div>
-<div id="map-c2" style="opacity:0"><span class="tag dim">≈ 12× LONDON</span></div>
-__MAP__
-""".replace("__MAP__", MAP_SVG), js=r"""
-tl.fromTo("#map-base",{opacity:0},{opacity:1,duration:.5},0);
-tl.fromTo("#map-svg .ml",{opacity:0},{opacity:1,duration:.3,stagger:.08},0.3);
-const n=document.getElementById("map-n"), H={v:0};
-tl.fromTo(H,{v:0},{v:1.92,duration:1.4,ease:"power2.out",onUpdate:()=>{n.textContent=H.v.toFixed(2);}},1.17);
-tl.fromTo("#map-u",{opacity:0,y:16},{opacity:1,y:0,duration:.3},1.6);
-document.querySelectorAll("#map-svg .hd").forEach(el=>{const o=+el.dataset.o;
-  tl.fromTo(el,{opacity:0,scale:2,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.25},1.2+o*2.0);});
-tl.fromTo("#map-svg .mg",{opacity:0},{opacity:1,duration:1.2,stagger:.25},1.4);
-tl.fromTo("#map-c1",{opacity:0,x:30},{opacity:1,x:0,duration:.3,ease:"back.out(2)"},4.0);
-tl.fromTo("#map-c2",{opacity:0,x:30},{opacity:1,x:0,duration:.3,ease:"back.out(2)"},6.8);
-tl.fromTo("#map-svg .ma",{strokeDashoffset:1},{strokeDashoffset:0,duration:1.0,ease:"power1.inOut",stagger:.3},4.6);
+TILES = [("buku", "KURANGKAN TEKANAN", "latih tubi", "kurang", "✕", HOT), ("a", "ELAK BUDAYA", "mengejar gred A", "elak", "✕", HOT),
+         ("sek", "PENTAKSIRAN", "berasaskan sekolah (PBS)", "beralih", "✓", ICE)]
+tiles = "".join(f'<div class="tile" id="sb-t{i}" style="top:{560+i*184}px;opacity:0{";border-color:#5ad1ff" if i == 2 else ""}">'
+                f'<svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5" stroke-linejoin="round">{ICON[k]}</svg>'
+                f'<div class="tl">{n}</div><div class="ts">{s}</div><div class="tk" id="sb-k{i}" style="color:{c};opacity:0">{mk}</div></div>'
+                for i, (k, n, s, key, mk, c) in enumerate(TILES))
+tiles_js = "".join(f'tl.fromTo("#sb-t{i}",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.3,ease:"back.out(1.8)"}},{L("sebab", key, -0.1)});'
+                   f'tl.fromTo("#sb-k{i}",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:.2}},{L("sebab", key, 0.5)});'
+                   + (f'tl.fromTo("#sb-t{i} .xl",{{strokeDashoffset:1}},{{strokeDashoffset:0,duration:.25}},{L("sebab", key, 0.45)});' if mk == "✕" else "")
+                   for i, (k, n, s, key, mk, c) in enumerate(TILES))
+S["sebab"] = dict(css=r"""
+#sb-tags { position:absolute; left:80px; top:270px; display:flex; gap:20px; }
+#sb-t { top:370px; }
+""", html=hud("SEBAB RASMI", CN, HOT) + f"""
+<div id="sb-tags"><span class="tag ice" id="sb-g1" style="opacity:0">KPM</span><span class="tag ice" id="sb-g2" style="opacity:0">NUTP</span></div>
+<div class="title" id="sb-t">TUJUANNYA<span class="ice">?</span></div>
+{tiles}
+""", js=f"""
+tl.fromTo("#sb-t",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.3}},0.05);
+tl.fromTo("#sb-g1",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.2}},{L("sebab","kpm",-0.05)});
+tl.fromTo("#sb-g2",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.2}},{L("sebab","nutp",-0.05)});
+""" + tiles_js + hud_js("sebab", CN))
+
+# ------------------------------------------------------------------ 05 KONTROVERSI
+KT = [("MOTIVASI MURID", "hilang sasaran", "motivasi"), ("MASALAH 3M", "sukar dikesan awal", "m3"), ("PENILAIAN", "tak seragam antara sekolah", "nilai")]
+kic = [
+ '<svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5"><rect x="8" y="32" width="80" height="44" rx="7"/><rect x="88" y="44" width="10" height="20" rx="2"/>'
+ '<rect id="ko-bat" x="16" y="40" width="64" height="28" fill="#5ad1ff" stroke="none"/></svg>',
+ '<div class="ic" style="font:900 34px \'JetBrains Mono\';line-height:1.25;text-align:center;padding-top:14px">ABC<br>123<span class="hot" id="ko-q">?</span></div>',
+ '<div class="ic" style="font:900 46px \'JetBrains Mono\';text-align:center;padding-top:26px;letter-spacing:4px">A<span class="hot">C</span><span class="warm">B</span></div>',
+]
+ktiles = "".join(f'<div class="tile" id="ko-t{i}" style="top:{560+i*184}px;opacity:0;border-color:rgba(255,59,48,.65)">{kic[i]}'
+                 f'<div class="tl">{n}</div><div class="ts">{s}</div><div class="tk hot">⚠</div></div>' for i, (n, s, k) in enumerate(KT))
+ktiles_js = "".join(f'tl.fromTo("#ko-t{i}",{{opacity:0,x:-50}},{{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"}},{L("kontro", k, -0.25)});' for i, (n, s, k) in enumerate(KT))
+S["kontro"] = dict(css=r"""
+#ko-tags { position:absolute; left:80px; top:270px; display:flex; gap:20px; }
+#ko-t { top:370px; color:#ff3b30; }
+""", html=hud("KEBIMBANGAN", [("0", HOT, 0)], HOT) + f"""
+<div id="ko-tags"><span class="tag hot" id="ko-g1" style="opacity:0">IBU BAPA</span><span class="tag hot" id="ko-g2" style="opacity:0">PIBG NASIONAL</span></div>
+<div class="title" id="ko-t" style="opacity:0">KONTROVERSI.</div>
+{ktiles}
+""", js=f"""
+tl.fromTo("#ko-t",{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:.22,ease:"power4.out",transformOrigin:"0% 50%"}},{L("kontro","kontro",-0.05)});
+tl.to("#ko-t",{{x:10,duration:.04,yoyo:true,repeat:9,ease:"none"}},{L("kontro","kontro",0.2)});
+tl.fromTo("#ko-g1",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.2}},{L("kontro","ibu",-0.05)});
+tl.fromTo("#ko-g2",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.2}},{L("kontro","pibg",-0.05)});
+""" + ktiles_js + f"""
+tl.fromTo("#ko-bat",{{attr:{{width:64}},fill:"#5ad1ff"}},{{attr:{{width:12}},fill:"#ff3b30",duration:1.0,ease:"power2.in"}},{L("kontro","motivasi",0.1)});
+tl.fromTo("#ko-q",{{opacity:1}},{{opacity:0,duration:.25,yoyo:true,repeat:7}},{L("kontro","m3",0.2)});
 """)
 
-# ------------------------------------------------------------------ 04 KONSESI
-BARS = [("SAWIT", 10739, "#ff8a1f", 4.0), ("LOMBONG", 7880, "#ffd23f", 4.45), ("BALAK", 6905, "#c9a27a", 4.9)]
-bars_html = "".join(f'<div class="kb" id="kon-r{i}" style="top:{700+i*140}px;opacity:0"><div class="mono kl">{n}</div>'
-                    f'<div class="kbar" id="kon-b{i}" style="width:{int(v/10739*900)}px;background:{c}"><span>{v:,}</span></div></div>' for i, (n, v, c, _) in enumerate(BARS))
-bars_js = "".join(f'tl.fromTo("#kon-r{i}",{{opacity:0}},{{opacity:1,duration:.2}},{t:.2f});tl.fromTo("#kon-b{i}",{{scaleX:0}},{{scaleX:1,duration:.5,ease:"power3.out"}},{t:.2f});'
-                  for i, (n, v, c, t) in enumerate(BARS))
-S["kon"] = dict(css=r"""
-#kon-n { position:absolute; left:80px; top:230px; font-size:250px; color:#ff8a1f; text-shadow:0 0 80px rgba(255,138,31,.4); }
-#kon-t { top:490px; font-size:66px; letter-spacing:-2px; }
-#root .kb { position:absolute; left:80px; width:920px; height:120px; }
-#root .kl { font:700 28px "JetBrains Mono"; letter-spacing:4px; color:#8a8178; }
-#root .kbar { position:absolute; left:0; top:44px; height:64px; border-radius:10px; transform-origin:0 50%; }
-#root .kbar span { position:absolute; left:20px; top:12px; font:700 36px "JetBrains Mono"; color:#0a0908; }
-#kon-src { position:absolute; left:80px; top:1110px; }
-""", html=r"""
-<div class="hud"><span class="l">KALIMANTAN · TITIK API</span><span class="r sts">DATA WALHI</span></div>
-<div id="kon-n" class="big">0%</div>
-<div class="title" id="kon-t" style="opacity:0">DALAM KAWASAN<br><span class="sts">KONSESI SYARIKAT.</span></div>
-__BARS__
-""".replace("__BARS__", bars_html), js=r"""
-const kn=document.getElementById("kon-n"), K={v:0};
-tl.fromTo(K,{v:0},{v:74,duration:.6,ease:"power3.out",onUpdate:()=>{kn.textContent=Math.round(K.v)+"%";}},1.65);
-tl.fromTo("#kon-n",{scale:1.25},{scale:1,duration:.3,ease:"power4.out",transformOrigin:"0% 50%"},2.25);
-tl.fromTo("#kon-t",{opacity:0,y:20},{opacity:1,y:0,duration:.3},3.0);
-""" + bars_js)
-
-# ------------------------------------------------------------------ 05 KITA
-ICO = {
- "sekolah": '<path d="M6 26h40M10 26V14l16-8 16 8v12"/><rect x="21" y="16" width="10" height="10"/><path d="M8 32h36"/>',
- "topeng": '<path d="M8 18c6-4 30-4 36 0v10c-4 8-32 8-36 0z"/><path d="M4 18l4 2M48 18l-4 2M14 24h24"/>',
- "rumah": '<path d="M6 24L26 8l20 16"/><path d="M11 21v17h30V21"/><rect x="22" y="28" width="8" height="10"/>',
-}
-ROWS = [("sekolah", "SEKOLAH DITUTUP", "4 negeri + KL & Putrajaya", 0.25), ("topeng", "PAKAI TOPENG", "bila IPU tinggi", 1.95), ("rumah", "DUDUK DALAM RUMAH", "aktiviti luar dihentikan", 3.3)]
-rows_html = "".join(f'<div class="kr" id="kita-r{i}" style="top:{250+i*175}px;opacity:0"><svg width="104" height="88" viewBox="0 0 52 44" fill="none" stroke="#ece6df" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">{ICO[k]}</svg>'
-                    f'<div class="kt"><div class="kn">{n}</div><div class="ks">{s}</div></div><div class="kc" id="kita-c{i}" style="opacity:0">✓</div></div>' for i, (k, n, s, t) in enumerate(ROWS))
-rows_js = "".join(f'tl.fromTo("#kita-r{i}",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.3,ease:"power3.out"}},{t:.2f});tl.fromTo("#kita-c{i}",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:.2}},{t+.3:.2f});' for i, (k, n, s, t) in enumerate(ROWS))
-S["kita"] = dict(css=r"""
-#root .kr { position:absolute; left:80px; width:920px; height:150px; border:3px solid #2e2823; border-radius:16px; background:#12100e; }
-#root .kr svg { position:absolute; left:30px; top:31px; }
-#root .kt { position:absolute; left:170px; top:32px; }
-#root .kn { font:900 46px "Inter"; letter-spacing:.5px; }
-#root .ks { font:500 28px "JetBrains Mono"; color:#8a8178; margin-top:8px; }
-#root .kc { position:absolute; right:34px; top:44px; font:700 52px "JetBrains Mono"; color:#3aa0ff; }
-#kita-t { top:830px; font-size:130px; }
-""", html=r"""
-<div class="hud"><span class="l">MANUSIA</span><span class="r baik">● ADA PILIHAN</span></div>
-__ROWS__
-<div class="title" id="kita-t" style="opacity:0">KITA<br><span class="baik">BOLEH LARI.</span></div>
-""".replace("__ROWS__", rows_html), js=rows_js + r"""
-tl.fromTo("#kita-t",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"power3.out"},4.7);
+# ------------------------------------------------------------------ 06 FADHLINA
+tl_svg, tl_js = timeline("fad", [0, 1, 2, 3], [(4, L("fad", "jan", 0.05))])
+S["fad"] = dict(css=r"""
+#fd-p { left:80px; top:440px; width:920px; height:420px; }
+#fd-st { left:300px; top:810px; font-size:44px; transform:rotate(-7deg); }
+#fd-c { position:absolute; left:80px; top:985px; width:920px; height:180px; }
+#fd-ar { position:absolute; left:0; top:50px; font:700 64px "JetBrains Mono"; color:#ff9a3c; }
+#fd-cb { position:absolute; left:100px; right:0; top:0; height:auto; border:4px solid #ff9a3c; border-radius:18px; background:rgba(255,154,60,.08); padding:14px 30px; }
+#fd-cb .k { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:3px; }
+#fd-cb .v { font:900 44px "Inter"; color:#ff9a3c; letter-spacing:-.5px; margin-top:6px; line-height:1.05; }
+""", html=hud("20 JAN 2026", [("0", HOT, 0)], HOT) + tl_svg + """
+<div class="photo" id="fd-p" style="opacity:0"><img src="assets/photos/fadhlina-bernama.jpg" style="object-position:50% 22%"><div class="cr">FOTO: BERNAMA · FADHLINA SIDEK</div></div>
+<div class="stamp" id="fd-st" style="opacity:0" data-layout-allow-overlap>UPSR · PT3<br>TAK AKAN KEMBALI</div>
+<div id="fd-c" style="opacity:0"><div id="fd-ar">➜</div><div id="fd-cb"><div class="k">FOKUS KINI</div><div class="v">MATRIKS PEMBELAJARAN<br>MALAYSIA</div></div></div>
+""", js=tl_js + f"""
+tl.fromTo("#fd-p",{{opacity:0,scale:1.06}},{{opacity:1,scale:1,duration:.5,ease:"power3.out"}},{L("fad","menteri",-0.3)});
+tl.fromTo("#fd-st",{{opacity:0,scale:2.4}},{{opacity:1,scale:1,duration:.16,ease:"power4.in"}},{L("fad","takakan",-0.05)});
+tl.to("#fd-st",{{y:6,duration:.05,yoyo:true,repeat:3}},{L("fad","takakan",0.11)});
+tl.fromTo("#fd-c",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"}},{L("fad","fokus",-0.1)});
+tl.to("#fd-ar",{{x:14,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"}},{L("fad","fokus",0.4)});
 """)
 
-# ------------------------------------------------------------------ 06 MEREKA
-ORAN = lambda c, w: (f'<svg width="{w}" height="{int(w*170/130)}" viewBox="0 0 130 170" fill="none" stroke="{c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">'
-                     '<circle cx="65" cy="34" r="22"/><path d="M55 45c5-3 15-3 20 0"/><path d="M51 28l10-4M79 28l-10-4"/>'
-                     f'<circle cx="57" cy="31" r="2.2" fill="{c}"/><circle cx="73" cy="31" r="2.2" fill="{c}"/>'
-                     '<path d="M44 60c-6 30-4 60 6 80M86 60c6 30 4 60-6 80"/><path d="M48 58c-20 10-30 40-34 80M82 58c20 10 30 40 34 80"/><path d="M50 140h30"/></svg>')
-S["mereka"] = dict(css=r"""
-#mer-t { top:240px; font-size:120px; }
-#mer-o { position:absolute; left:400px; top:500px; }
-#mer-n1 { position:absolute; left:80px; top:880px; }
-#mer-n2 { position:absolute; left:560px; top:880px; }
-#root .mn { font-size:150px; letter-spacing:-8px; }
-#root .ml2 { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#8a8178; margin-top:6px; }
-#mer-src { position:absolute; left:80px; top:1130px; }
-#mer-ember { position:absolute; left:-200px; right:-200px; top:900px; height:1100px; background:radial-gradient(ellipse 50% 40% at 50% 60%,rgba(255,106,31,.32),transparent 70%); }
-""", html=r"""
-<div id="mer-ember" data-layout-ignore style="opacity:0"></div>
-<div class="hud"><span class="l">HAIWAN LIAR</span><span class="r ember">▲ TIADA PILIHAN</span></div>
-<div class="title" id="mer-t"><span id="mer-t1" style="opacity:0">TAPI MEREKA…</span><br><span class="ember" id="mer-t2" style="opacity:0">TAK BOLEH.</span></div>
-<div id="mer-o" style="opacity:0">__ORAN__</div>
-<div id="mer-n1" style="opacity:0"><div class="big mn ember" id="mer-v1">0</div><div class="ml2">HAIWAN DISELAMATKAN</div></div>
-<div id="mer-n2" style="opacity:0"><div class="big mn" id="mer-v2">0</div><div class="ml2">ORANGUTAN</div></div>
-""".replace("__ORAN__", ORAN("#ece6df", 280)), js=r"""
-tl.fromTo("#mer-t1",{opacity:0},{opacity:1,duration:.4},0.13);
-tl.fromTo("#mer-t2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:"power4.out"},1.63);
-tl.fromTo("#mer-o",{opacity:0,y:30},{opacity:1,y:0,duration:1.2,ease:"power2.out"},0.9);
-tl.to("#mer-o",{y:-8,duration:1.6,yoyo:true,repeat:3,ease:"sine.inOut"},2.1);
-tl.fromTo("#mer-ember",{opacity:0},{opacity:1,duration:2},0.5);
-const a=document.getElementById("mer-v1"), b=document.getElementById("mer-v2"), A={v:0}, B={v:0};
-tl.fromTo("#mer-n1",{opacity:0},{opacity:1,duration:.2},3.4);
-tl.fromTo(A,{v:0},{v:290,duration:.9,ease:"power2.out",onUpdate:()=>{a.textContent=Math.round(A.v);}},3.43);
-tl.fromTo("#mer-n2",{opacity:0},{opacity:1,duration:.2},6.7);
-tl.fromTo(B,{v:0},{v:96,duration:.7,ease:"power2.out",onUpdate:()=>{b.textContent=Math.round(B.v);}},6.76);
-""")
+# ------------------------------------------------------------------ 07 TWIST 400,000
+dots = "".join(f'<circle class="sd" cx="{c*42+20}" cy="{r*36+18}" r="10" fill="#1f2731"/>' for r in range(12) for c in range(22))
+CN = [("0", HOT, 0), ("?", WARM, L("twist", "okt"))]
+S["twist"] = dict(css=r"""
+#tw-tag { position:absolute; left:80px; top:270px; }
+#tw-n { position:absolute; left:80px; top:350px; font-size:220px; color:#ff9a3c; text-shadow:0 0 80px rgba(255,154,60,.5); }
+#tw-svg { position:absolute; left:80px; top:620px; }
+#tw-src { position:absolute; left:80px; top:1080px; }
+""", html=hud("6–8 OKT 2026", CN, HOT) + f"""
+<div id="tw-tag" style="opacity:0"><span class="tag warm">MURID TAHUN 4 · SERENTAK</span></div>
+<div id="tw-n" class="big">0</div>
+<svg id="tw-svg" width="920" height="432" viewBox="0 0 920 432">{dots}</svg>
+<div id="tw-src" class="src" style="opacity:0">soalan: <span style="color:#e9eef3">LEMBAGA PEPERIKSAAN</span> · BM · BI · MAT · SAINS</div>
+""", js=f"""
+const tn=document.getElementById("tw-n"), TN={{v:0}};
+tl.fromTo(TN,{{v:0}},{{v:400000,duration:1.3,ease:"power2.out",onUpdate:()=>{{tn.textContent=Math.round(TN.v/1000)*1000>0?Math.round(TN.v).toLocaleString("en"):"0";}}}},{L("twist","k400",-0.1)});
+tl.fromTo("#tw-n",{{scale:1}},{{scale:1.06,duration:.12,yoyo:true,repeat:1,transformOrigin:"0% 50%"}},{L("twist","k400",1.2)});
+tl.fromTo("#tw-tag",{{opacity:0,y:-14}},{{opacity:1,y:0,duration:.3}},{L("twist","murid",-0.3)});
+tl.to("#tw-svg .sd",{{fill:"#ff9a3c",duration:.12,stagger:{{each:.009,from:"start"}}}},{L("twist","k400",0)});
+tl.fromTo("#tw-src",{{opacity:0}},{{opacity:1,duration:.3}},{L("twist","murid",0.4)});
+""" + hud_js("twist", CN))
 
-# ------------------------------------------------------------------ 07 MATI (dead animals)
-ANI = {
- "bekantan": '<circle cx="40" cy="30" r="16"/><path d="M40 36c-6 4-6 14 2 14s6-10 0-14"/><circle cx="34" cy="26" r="1.8" fill="currentColor"/><circle cx="46" cy="26" r="1.8" fill="currentColor"/><path d="M28 48c-6 10-6 22 0 30M52 48c6 10 6 22 0 30M30 78h20"/>',
- "sawa": '<path d="M8 60c10-16 22 16 32 0s22 16 32 0"/><circle cx="72" cy="58" r="3"/><path d="M76 58l6-2"/>',
- "kobra": '<path d="M40 74c-14 0-20-8-10-14s20-6 10-16"/><path d="M40 44c-10-2-14-14-10-24 4-10 16-10 20 0 4 10 0 22-10 24z"/><circle cx="36" cy="26" r="1.8" fill="currentColor"/><circle cx="44" cy="26" r="1.8" fill="currentColor"/>',
-}
-CARDS = [("bekantan", "BEKANTAN", "×12", 1.52), ("sawa", "ULAR SAWA", "×1", 2.48), ("kobra", "KING KOBRA", "×1", 3.56)]
-cards_html = "".join(f'<div class="ac" id="mati-c{i}" style="top:{480+i*190}px;opacity:0"><svg class="ai" width="120" height="100" viewBox="0 0 80 84" fill="none" stroke="#ece6df" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="color:#ece6df">{ANI[k]}</svg>'
-                     f'<div class="an">{n}</div><div class="aq big">{q}</div><div class="ax" id="mati-x{i}">✕</div></div>' for i, (k, n, q, t) in enumerate(CARDS))
-cards_js = "".join(f'tl.fromTo("#mati-c{i}",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.3,ease:"power3.out"}},{t-.05:.2f});' for i, (k, n, q, t) in enumerate(CARDS))
-S["mati"] = dict(css=r"""
-#mati-t { top:240px; font-size:120px; }
-#root .ac { position:absolute; left:80px; width:920px; height:160px; border:3px solid #2e2823; border-radius:16px; background:#12100e; }
-#root .ac .ai { position:absolute; left:30px; top:30px; }
-#root .ac .an { position:absolute; left:180px; top:52px; font:900 50px "Inter"; letter-spacing:1px; }
-#root .ac .aq { position:absolute; right:140px; top:40px; font-size:72px; letter-spacing:-3px; color:#ff6a1f; }
-#root .ac .ax { position:absolute; right:40px; top:34px; font:700 76px "JetBrains Mono"; color:#ff2d2d; opacity:0; }
-#mati-l { position:absolute; left:80px; top:1070px; }
-""", html=r"""
-<div class="hud"><span class="l">KALIMANTAN SELATAN</span><span class="r bhy">▲ TAK SEMPAT</span></div>
-<div class="title" id="mati-t">ADA YANG<br><span class="ember">TAK SEMPAT.</span></div>
-__CARDS__
-<div id="mati-l" style="opacity:0"><span class="tag bhy">DITEMUI MATI TERBAKAR</span></div>
-""".replace("__CARDS__", cards_html), js=r"""
-tl.fromTo("#mati-t",{opacity:0,y:24},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.1);
-""" + cards_js + r"""
-tl.fromTo("#mati-l",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.25,ease:"power4.out",transformOrigin:"0% 50%"},4.68);
-[0,1,2].forEach(i=>{
-  tl.to(`#mati-c${i}`,{filter:"grayscale(1)",opacity:.55,duration:.5},4.9+i*.12);
-  tl.fromTo(`#mati-x${i}`,{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.18},4.9+i*.12);});
-""")
-
-# ------------------------------------------------------------------ 08 DUA RATUS
-dots = "".join(f'<circle class="od" data-k="{(c+ (r*3))/40:.3f}" cx="{c*46+23}" cy="{r*44+22}" r="14" fill="#ff6a1f"/>' for r in range(10) for c in range(20) if c < 20)
-S["dua"] = dict(css=r"""
-#dua-n { position:absolute; left:80px; top:222px; font-size:200px; }
-#dua-u { position:absolute; left:84px; top:430px; font:700 30px "JetBrains Mono"; letter-spacing:3px; color:#8a8178; }
-#dua-svg { position:absolute; left:80px; top:500px; }
-#dua-q { position:absolute; right:60px; top:560px; font:900 520px "Inter"; line-height:1; color:#ff6a1f; text-shadow:0 0 80px rgba(255,106,31,.45); }
-#dua-t { top:990px; font-size:84px; letter-spacing:-2px; }
-""", html=r"""
-<div class="hud"><span class="l">KAWASAN PEMULIHARAAN · 2,330 HA</span><span class="r">KALBAR</span></div>
-<div id="dua-n" class="big">0</div>
-<div id="dua-u" style="opacity:0">ORANGUTAN · DIANGGARKAN</div>
-<svg id="dua-svg" width="920" height="440" viewBox="0 0 920 440" style="opacity:0">__DOTS__</svg>
-<div id="dua-q" style="opacity:0" data-layout-ignore>?</div>
-<div class="title" id="dua-t" style="opacity:0">BERAPA YANG<br><span class="ember">TINGGAL?</span></div>
-""".replace("__DOTS__", dots), js=r"""
-const dn=document.getElementById("dua-n"), D={v:0};
-tl.fromTo("#dua-svg",{opacity:0},{opacity:1,duration:.3},1.5);
-document.querySelectorAll("#dua-svg .od").forEach((el,i)=>{const k=+el.dataset.k;
-  tl.fromTo(el,{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.2},1.55+ (i%20)*0.03 + Math.floor(i/20)*0.04);
-  tl.fromTo(el,{fill:"#ff6a1f"},{fill:"#2e2823",duration:.25},4.2+k*1.6);});
-tl.fromTo(D,{v:0},{v:200,duration:.9,ease:"power2.out",onUpdate:()=>{dn.textContent=Math.round(D.v);}},1.5);
-tl.fromTo("#dua-u",{opacity:0},{opacity:1,duration:.3},1.9);
-tl.fromTo("#dua-q",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},5.85);
-tl.fromTo("#dua-t",{opacity:0,y:20},{opacity:1,y:0,duration:.3},5.3);
-""")
-
-# ------------------------------------------------------------------ 09 MAUT
-S["maut"] = dict(css=r"""
-#maut-tag { position:absolute; left:0; right:0; top:330px; text-align:center; }
-#maut-n { position:absolute; left:0; right:0; top:440px; text-align:center; font-size:250px; }
-#maut-u { top:720px; text-align:center; font-size:110px; }
-#maut-s { position:absolute; left:0; right:0; top:880px; text-align:center; font:900 52px "Inter"; color:#8a8178; letter-spacing:1px; }
-#maut-src { position:absolute; left:0; right:0; top:1040px; text-align:center; }
-""", html=r"""
-<div class="hud"><span class="l">INDONESIA · SEPT 2026</span><span class="r bhy">ANGGARAN</span></div>
-<div id="maut-tag" style="opacity:0"><span class="tag ts">SATU KAJIAN MENGANGGARKAN</span></div>
-<div id="maut-n" class="big">0</div>
-<div class="title" id="maut-u" style="opacity:0">KEMATIAN.</div>
-<div id="maut-s" style="opacity:0">DALAM SEBULAN · DI INDONESIA</div>
-<div id="maut-src" class="src" style="opacity:0">ANGGARAN KAJIAN · CREA</div>
-""", js=r"""
-tl.fromTo("#maut-tag",{opacity:0,y:-14},{opacity:1,y:0,duration:.3},0.3);
-const mn=document.getElementById("maut-n"), M={v:0};
-tl.fromTo(M,{v:0},{v:3560,duration:1.3,ease:"power1.out",onUpdate:()=>{mn.textContent=Math.round(M.v).toLocaleString("en");}},3.1);
-tl.fromTo("#maut-u",{opacity:0,y:20},{opacity:1,y:0,duration:.4},3.94);
-tl.fromTo("#maut-s",{opacity:0},{opacity:1,duration:.4},5.4);
-tl.fromTo("#maut-src",{opacity:0},{opacity:1,duration:.4},4.4);
-""")
-
-# ------------------------------------------------------------------ 10 BAYAR
-notes = "".join(f'<div class="nt" data-layout-allow-overlap id="bay-n{i}" style="left:{i*18}px;top:{i*12}px;opacity:0">NOTIS #{i+1:02d}</div>' for i in range(10))
-notes_js = "".join(f'tl.fromTo("#bay-n{i}",{{opacity:0,y:-50}},{{opacity:1,y:0,duration:.18,ease:"power3.out"}},{1.8+i*0.08:.2f});' for i in range(10))
-S["bayar"] = dict(css=r"""
-#bay-t { top:236px; }
-#bay-stack { position:absolute; left:80px; top:500px; width:480px; height:260px; }
-#root .nt { position:absolute; width:300px; height:140px; border:3px solid #4a423b; border-radius:12px; background:#15130f; font:700 28px "JetBrains Mono"; color:#8a8178; padding:18px 20px; }
-#bay-10 { position:absolute; left:620px; top:500px; }
-#bay-10 .big { font-size:160px; letter-spacing:-6px; }
-#bay-fine { position:absolute; left:80px; top:780px; }
-#bay-fine .big { font-size:110px; letter-spacing:-4px; color:#ffd23f; }
-#bay-zero { position:absolute; left:80px; top:960px; }
-#bay-zero .big { font-size:150px; letter-spacing:-4px; }
-#bay-st { position:absolute; left:380px; top:990px; color:#ff2d2d; }
-""", html=r"""
-<div class="hud"><span class="l">FAIL UNDANG-UNDANG · THPA</span><span class="r">SINGAPURA</span></div>
-<div class="title" id="bay-t">SIAPA<br><span class="ts">BAYAR?</span></div>
-<div id="bay-stack">__NOTES__</div>
-<div id="bay-10" style="opacity:0"><div class="big">10</div><div class="src">SYARIKAT</div></div>
-<div id="bay-fine" style="opacity:0"><div class="src">DENDA SEHINGGA</div><div class="big">S$100K<span style="font-size:48px;letter-spacing:0">/hari</span></div></div>
-<div id="bay-zero" style="opacity:0"><div class="src">DIDENDA SEJAK 2014</div><div class="big">0</div></div>
-<div id="bay-st" style="opacity:0"><span class="stamp">BELUM ADA</span></div>
-""".replace("__NOTES__", notes), js=r"""
-tl.fromTo("#bay-t",{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:"power3.out"},0.1);
-""" + notes_js + r"""
-tl.fromTo("#bay-10",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.25,ease:"power4.out",transformOrigin:"0% 50%"},2.45);
-tl.fromTo("#bay-fine",{opacity:0,y:20},{opacity:1,y:0,duration:.3},3.95);
-tl.fromTo("#bay-zero",{opacity:0,y:20},{opacity:1,y:0,duration:.3},6.4);
-tl.fromTo("#bay-st",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.16,ease:"power4.in"},8.75);
-tl.to("#bay-st",{y:6,duration:.05,yoyo:true,repeat:3},8.91);
-""")
-
-# ------------------------------------------------------------------ 11 END
-embers = "".join(f'<div class="emb" id="end-e{i}" style="left:{x}px;top:{y}px"></div>' for i, (x, y) in enumerate([(120,600),(300,660),(470,590),(640,680),(820,620),(220,720),(560,730),(900,700)]))
-embers_js = "".join(f'tl.fromTo("#end-e{i}",{{opacity:0,scale:.6}},{{opacity:1,scale:1,duration:.5}},{1.9+i*0.12:.2f});tl.to("#end-e{i}",{{opacity:.45,duration:{0.5+(i%3)*0.17:.2f},yoyo:true,repeat:{6+i%3},ease:"sine.inOut"}},{2.5+i*0.12:.2f});' for i in range(8))
+# ------------------------------------------------------------------ 08 END
 S["end"] = dict(css=r"""
-#end-t { top:236px; }
-#end-ipu { position:absolute; left:80px; top:476px; }
-#end-g { position:absolute; left:0; right:0; top:520px; height:4px; background:#5a5048; }
-#end-gl { position:absolute; left:80px; top:536px; }
-#end-soil { position:absolute; left:0; right:0; top:524px; height:260px; background:repeating-linear-gradient(0deg,#1a1410 0 10px,#221a14 10px 20px); }
-#root .emb { position:absolute; width:110px; height:44px; border-radius:50%; background:radial-gradient(#ffd0a0,#ff6a1f 35%,rgba(255,106,31,0) 70%); opacity:0; }
-#end-a { top:810px; font-size:74px; letter-spacing:-2px; }
-#end-b { top:905px; font-size:112px; letter-spacing:-4px; color:#ff6a1f; }
-#end-o { position:absolute; left:770px; top:860px; }
-""", html=r"""
-<div class="hud"><span class="l">HARI INI</span><span class="r baik">● SARAWAK 3 NOV: KEBANYAKAN BAIK</span></div>
-<div class="title" id="end-t" style="opacity:0">LANGIT<br><span class="baik">DAH CERAH.</span></div>
-<div id="end-soil" style="opacity:0" data-layout-ignore></div>
-<div id="end-g" style="opacity:0"></div>
-<div id="end-gl" class="src" style="opacity:0">PERMUKAAN ↓ GAMBUT MASIH MEMBARA</div>
-__EMB__
-<div class="title" id="end-a" style="opacity:0">KITA BOLEH LARI.</div>
-<div class="title" id="end-b" style="opacity:0">MEREKA<br>TAK BOLEH.</div>
-<div id="end-o" style="opacity:0">__ORANE__</div>
-""".replace("__EMB__", embers).replace("__ORANE__", ORAN("#ff6a1f", 170)), js=r"""
-tl.fromTo("#end-t",{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:"power2.out"},0.5);
-tl.fromTo(["#end-soil","#end-g"],{opacity:0},{opacity:1,duration:.6},1.7);
-tl.fromTo("#end-gl",{opacity:0},{opacity:1,duration:.4},2.2);
-""" + embers_js + r"""
-tl.fromTo("#end-a",{opacity:0,y:20},{opacity:1,y:0,duration:.35},5.33);
-tl.fromTo("#end-b",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:"power4.out",transformOrigin:"0% 50%"},6.2);
-tl.fromTo("#end-o",{opacity:0,y:20},{opacity:1,y:0,duration:1.0,ease:"power2.out"},6.5);
+#en-t { top:260px; text-align:center; }
+#root .vc { position:absolute; top:540px; width:445px; height:470px; border-radius:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+#root .vc .l { font:700 150px "JetBrains Mono"; line-height:1; }
+#root .vc .d { font:900 46px "Inter"; letter-spacing:.5px; line-height:1.08; margin-top:24px; }
+#en-a { left:80px; border:5px solid #5ad1ff; background:rgba(90,209,255,.07); }
+#en-b { left:555px; border:5px solid #ff3b30; background:rgba(255,59,48,.07); }
+#en-k { position:absolute; left:0; right:0; top:1060px; text-align:center; }
+#en-k .tag { color:#e9eef3; font-size:34px; }
+""", html=hud("KEPUTUSAN ANDA", [("?", WARM, 0)], WARM) + """
+<div class="title" id="en-t" style="opacity:0">MANA LEBIH<br><span class="warm">BAIK?</span></div>
+<div class="vc" id="en-a" style="opacity:0"><div class="l ice">A</div><div class="d">TANPA<br>PEPERIKSAAN<br>BESAR</div></div>
+<div class="vc" id="en-b" style="opacity:0"><div class="l hot">B</div><div class="d">PEPERIKSAAN<br>BERPUSAT<br>DIPERLUKAN</div></div>
+<div id="en-k" style="opacity:0"><span class="tag">KOMEN A ATAU B ↓</span></div>
+""", js=f"""
+tl.fromTo("#en-t",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.3,ease:"power3.out"}},0.1);
+tl.fromTo("#en-a",{{opacity:0,x:-80}},{{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"}},{L("end","tanpa",-0.1)});
+tl.fromTo("#en-b",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"}},{L("end","atau",-0.1)});
+tl.fromTo("#en-k",{{opacity:0,scale:1.4}},{{opacity:1,scale:1,duration:.25,ease:"power4.out"}},{L("end","komen",-0.05)});
+tl.to("#en-k",{{y:16,duration:.35,yoyo:true,repeat:5,ease:"sine.inOut"}},{L("end","komen",0.35)});
+tl.to(["#en-a","#en-b"],{{boxShadow:"0 0 60px rgba(255,255,255,.12)",duration:.6,yoyo:true,repeat:3}},{L("end","komen",0.2)});
 """)
 
 def scene_file(sid, dur, d):
     return f"""<template>
 <style>{BASE_CSS}{d['css']}</style>
 <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920" data-start="0" data-duration="{dur}">
-{d['html']}
+{d['html'].replace("__S__", sid)}
 </div>
 <script>
 (function(){{
@@ -415,52 +340,30 @@ window.__timelines["{sid}"] = tl;
 """
 
 # ------------------------------------------------------------------ CAPTIONS
-words = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))
-words = words.get("words", words) if isinstance(words, dict) else words
-W = [dict(text=w["text"].strip(), start=w["start"], end=w["end"]) for w in words]
-def merge(i, text):  # merge W[i] and W[i+1]
-    W[i] = dict(text=text, start=W[i]["start"], end=W[i+1]["end"]); del W[i+1]
-def split(i, a, b):
-    w = W[i]; m = w["start"] + (w["end"] - w["start"]) * len(a) / (len(a) + len(b))
-    W[i:i+1] = [dict(text=a, start=w["start"], end=m), dict(text=b, start=m, end=w["end"])]
-def find(t, after=0.0):
-    for i, w in enumerate(W):
-        if w["text"] == t and w["start"] >= after: return i
-    raise KeyError(t)
-REPL = {"tu": "tu,", "serawak": "Sarawak…", "C519": "519.", "2019": "2019.", "dan": "Dan", "haywan": "haiwan", "sawah,": "sawa,",
-        "kinkobra,": "king kobra…", "3500": "3,500", "bayar,": "bayar?", "$100,000": "S$100,000", "lari.": "lari."}
-i = find("diserian"); split(i, "di", "Serian,")
-i = find("di", 12.0); merge(i, "diisytiharkan.")
-i = find("Punca"); merge(i, "Puncanya?")
-i = find("orang", 41.0); merge(i, "orangutan.")
-i = find("orang", 51.0); merge(i, "orangutan")
-i = find("di", 72.0); merge(i, "didenda.")
+FIX = {"perpreksaan": "peperiksaan", "perpreksaan.": "peperiksaan.", "PT-3": "PT3", "grade": "gred", "Razi": "Radzi", "National": "Nasional",
+       "Fadlina": "Fadhlina", "Siddet": "Sidek", "metrik": "Matriks", "Ibu": "ibu", "Bapa": "bapa", "tahun": "Tahun", "Comment!": "Komen!",
+       "berdebat.": "berdebat.", "kembali,": "kembali.", "fokus": "Fokus", "pembelajaran": "Pembelajaran"}
 for w in W:
-    if w["text"] in REPL: w["text"] = REPL[w["text"]]
-W[find("Kita")]["text"] = "Kita?"
-W[find("syarikat", 66.0)]["text"] = "syarikat."
-W[find("Indonesia", 61.0)]["text"] = "Indonesia."
-W[find("dalam", 62.0)]["text"] = "Dalam"
-W[find("2")]["text"] = "2"
-for t, after, new in [("sekolah", 27.0, "Sekolah"), ("hampir", 13.0, "Hampir"), ("darurat", 11.0, "Darurat"), ("denda", 66.5, "Denda")]:
-    W[find(t, after)]["text"] = new
+    if w["text"] in FIX: w["text"] = FIX[w["text"]]
 def accent(t):
-    for t0, c in [(73.2, "#3aa0ff"), (63.7, "#ffd23f"), (56.6, "#ff2d2d"), (33.75, "#ff6a1f"), (27.85, "#3aa0ff"), (13.45, "#ff8a1f"), (6.3, "#ff2d2d"), (0, "#3aa0ff")]:
-        if t >= t0: return "#ff6a1f" if t >= 77.5 else c
+    for sid, st, _ in reversed(SCENES):
+        if t >= st - 0.01:
+            return {"hook": HOT, "fasa1": ICE, "fasa2": HOT, "sebab": ICE, "kontro": HOT, "fad": WARM, "twist": WARM, "end": WARM}[sid]
 MAXC = 24
-def L(ws): return len(" ".join(x["text"] for x in ws))
+def Ln(ws): return len(" ".join(x["text"] for x in ws))
+WEAK = ("di", "ke", "dan", "yang", "dengan", "kepada", "pada", "untuk", "oleh", "tak", "lebih")
 def split_bal(ws):
-    if L(ws) <= MAXC or len(ws) == 1: return [ws]
-    best = min(range(1, len(ws)), key=lambda k: max(L(ws[:k]), L(ws[k:])) + (8 if ws[k-1]["text"].lower() in ("di","ke","dan","yang","dengan","kepada") else 0))
+    if Ln(ws) <= MAXC or len(ws) == 1: return [ws]
+    best = min(range(1, len(ws)), key=lambda k: max(Ln(ws[:k]), Ln(ws[k:])) + (8 if ws[k-1]["text"].lower() in WEAK else 0))
     return split_bal(ws[:best]) + split_bal(ws[best:])
 sents, cur = [], []
 for i, w in enumerate(W):
     cur.append(w); nxt = W[i+1] if i + 1 < len(W) else None
-    if nxt is None or re.search(r"[.?…]$", w["text"]) or nxt["start"] - w["end"] > 0.35:
+    if nxt is None or re.search(r"[.?!…]$", w["text"]) or nxt["start"] - w["end"] > 0.35:
         sents.append(cur); cur = []
 groups = []
 for snt in sents:
-    if L(snt) <= MAXC: groups.append(snt); continue
+    if Ln(snt) <= MAXC: groups.append(snt); continue
     clauses, c = [], []
     for w in snt:
         c.append(w)
@@ -468,14 +371,14 @@ for snt in sents:
     if c: clauses.append(c)
     pack = []
     for cl in clauses:
-        if pack and L(pack + cl) <= MAXC: pack = pack + cl
+        if pack and Ln(pack + cl) <= MAXC: pack = pack + cl
         else:
             if pack: groups.extend(split_bal(pack))
             pack = cl
     if pack: groups.extend(split_bal(pack))
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
-    g0 = max(0.15, g[0]["start"] - 0.05)
+    g0 = max(0.1, g[0]["start"] - 0.05)
     nxt0 = groups[gi+1][0]["start"] - 0.05 if gi + 1 < len(groups) else TOTAL - 0.1
     g1 = min(g[-1]["end"] + 0.45, nxt0)
     if gi + 1 == len(groups): g1 = TOTAL - 0.1
@@ -484,7 +387,7 @@ for gi, g in enumerate(groups):
     js = [f'tl.set("#cap-{gi}",{{opacity:1,visibility:"visible"}},{g0:.3f});']
     for wi, w in enumerate(g):
         js.append(f'tl.set("#cap-{gi}-{wi}",{{display:"inline",color:"{accent(w["start"])}"}},{max(g0, w["start"]-0.03):.3f});')
-        if wi + 1 < len(g): js.append(f'tl.set("#cap-{gi}-{wi}",{{color:"#ece6df"}},{g[wi+1]["start"]-0.03:.3f});')
+        if wi + 1 < len(g): js.append(f'tl.set("#cap-{gi}-{wi}",{{color:"{INK}"}},{g[wi+1]["start"]-0.03:.3f});')
     js.append(f'tl.set("#cap-{gi}-c",{{color:"{accent(g[0]["start"])}"}},{g0:.3f});')
     k, on = g0 + 0.4, False
     while k < g1 - 0.1:
@@ -495,7 +398,7 @@ CAP = f"""<template>
 <style>
 #root {{ position:absolute; inset:0; }}
 #root .grp {{ position:absolute; left:80px; right:80px; top:1196px; text-align:left; opacity:0; visibility:hidden; }}
-#root .box {{ display:inline-block; white-space:pre; font:700 46px "JetBrains Mono",monospace; color:#ece6df; background:rgba(10,9,8,.86); border:2px solid #2e2823; border-radius:12px; padding:16px 26px; line-height:1.15; }}
+#root .box {{ display:inline-block; white-space:pre; font:700 46px "JetBrains Mono",monospace; color:{INK}; background:rgba(7,9,12,.86); border:2px solid #2a3440; border-radius:12px; padding:16px 26px; line-height:1.15; }}
 #root .w {{ display:none; }}
 #root .cur {{ margin-left:2px; }}
 </style>
@@ -516,14 +419,13 @@ window.__timelines["captions"] = tl;
 CUTS = [s for _, s, _ in SCENES[1:]]
 hosts = "\n".join(f'  <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{du}" '
                   f'data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>' for sid, st, du in SCENES)
-HAZE_KEYS = [(0, 0), (6.3, .12), (8.0, .25), (10.4, .75), (13.45, .45), (21.3, .35), (27.85, .4), (33.75, .3), (49.3, .3), (56.6, .55), (63.7, .3), (73.4, .3), (75.6, 0)]
-GLOW = [  # (time, layer) crossfades
-    (0, "blue"), (6.3, "red"), (13.45, "ember"), (27.85, "blue"), (33.75, "ember"), (56.6, "red"), (63.7, "yellow"), (73.2, "blue"), (78.4, "ember")]
-glow_js = []
-prev = "blue"
+GLOW = [(0, "red"), (START["fasa1"], "blue"), (START["fasa2"], "red"), (START["sebab"], "blue"), (START["kontro"], "red"),
+        (START["fad"], "warm"), (START["end"], "warm")]
+glow_js, prev = [], "red"
 for t, g in GLOW[1:]:
-    glow_js.append(f'tl.to("#g-{prev}",{{opacity:0,duration:.5}},{t:.2f});tl.to("#g-{g}",{{opacity:1,duration:.5}},{t:.2f});'); prev = g
-haze_js = "".join(f'tl.to("#haze",{{opacity:{o},duration:{t1-t0:.2f},ease:"sine.inOut"}},{t0:.2f});' for (t0, _), (t1, o) in zip(HAZE_KEYS, HAZE_KEYS[1:]))
+    if g != prev:
+        glow_js.append(f'tl.to("#g-{prev}",{{opacity:0,duration:.5}},{t:.2f});tl.to("#g-{g}",{{opacity:1,duration:.5}},{t:.2f});'); prev = g
+VO_DUR = 73.52
 INDEX = f"""<!doctype html>
 <html lang="ms">
 <head>
@@ -532,18 +434,14 @@ INDEX = f"""<!doctype html>
 <script src="assets/lib/gsap.min.js"></script>
 <style>
 * {{ margin:0; padding:0; box-sizing:border-box; }}
-html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0a0908; }}
+html, body {{ width:1080px; height:1920px; overflow:hidden; background:#07090c; }}
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; }}
-#bg {{ position:absolute; inset:0; background:#0a0908; }}
-#dots {{ position:absolute; inset:0; background-image:radial-gradient(circle,rgba(255,240,220,.06) 1.6px,transparent 2px); background-size:36px 36px; }}
+#bg {{ position:absolute; inset:0; background:#07090c; }}
+#dots {{ position:absolute; inset:0; background-image:radial-gradient(circle,rgba(220,235,255,.06) 1.6px,transparent 2px); background-size:36px 36px; }}
 .glow {{ position:absolute; inset:0; opacity:0; }}
-#g-blue {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(58,160,255,.16),transparent 70%); }}
-#g-red {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,45,45,.24),transparent 70%); }}
-#g-ember {{ background:radial-gradient(ellipse 80% 45% at 50% 45%,rgba(255,106,31,.2),transparent 70%); }}
-#g-yellow {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,210,63,.14),transparent 70%); }}
-#haze {{ position:absolute; inset:0; opacity:0; }}
-#haze i {{ position:absolute; display:block; border-radius:50%; }}
-#veil {{ position:absolute; inset:0; z-index:12; opacity:0; background:linear-gradient(180deg,rgba(150,120,90,.10),rgba(150,120,90,.22) 60%,rgba(150,120,90,.06)); }}
+#g-blue {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(90,209,255,.16),transparent 70%); }}
+#g-red {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,59,48,.22),transparent 70%); }}
+#g-warm {{ background:radial-gradient(ellipse 80% 45% at 50% 38%,rgba(255,154,60,.18),transparent 70%); }}
 #scan {{ position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px); z-index:20; }}
 #vig {{ position:absolute; inset:0; background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.7)); z-index:21; }}
 #glitch {{ position:absolute; inset:0; z-index:22; opacity:0; }}
@@ -557,36 +455,19 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0a0908; 
   <div id="dots" data-layout-ignore></div>
   <div class="glow" id="g-blue" data-layout-ignore></div>
   <div class="glow" id="g-red" data-layout-ignore></div>
-  <div class="glow" id="g-ember" data-layout-ignore></div>
-  <div class="glow" id="g-yellow" data-layout-ignore></div>
-  <div id="haze" data-layout-ignore>
-    <i id="hz1" style="left:-600px;top:200px;width:2000px;height:1100px;background:radial-gradient(closest-side,rgba(176,146,110,.55),rgba(176,146,110,0))"></i>
-    <i id="hz2" style="left:-300px;top:700px;width:1800px;height:1200px;background:radial-gradient(closest-side,rgba(150,118,84,.5),rgba(150,118,84,0))"></i>
-    <i id="hz3" style="left:-900px;top:-100px;width:2200px;height:900px;background:radial-gradient(closest-side,rgba(190,165,130,.4),rgba(190,165,130,0))"></i>
-  </div>
+  <div class="glow" id="g-warm" data-layout-ignore></div>
 {hosts}
-  <div id="veil" data-layout-ignore></div>
   <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{TOTAL}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
   <div id="scan" data-layout-ignore></div>
   <div id="vig" data-layout-ignore></div>
-  <div id="glitch" data-layout-ignore><i style="top:420px;height:26px;background:rgba(255,106,31,.5)"></i><i style="top:760px;height:10px;background:rgba(58,160,255,.45)"></i><i style="top:1010px;height:40px;background:rgba(255,255,255,.15)"></i><i style="top:1240px;height:8px;background:rgba(255,45,45,.55)"></i></div>
-  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="80.3" data-track-index="4" data-volume="1"></audio>
+  <div id="glitch" data-layout-ignore><i style="top:420px;height:26px;background:rgba(255,59,48,.5)"></i><i style="top:760px;height:10px;background:rgba(90,209,255,.45)"></i><i style="top:1010px;height:40px;background:rgba(255,255,255,.15)"></i><i style="top:1240px;height:8px;background:rgba(255,154,60,.55)"></i></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="{VO_DUR}" data-track-index="4" data-volume="1"></audio>
   <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-volume="0.5"></audio>
 </div>
 <script>
 const tl = gsap.timeline({{ paused: true }});
 tl.set("#glitch",{{opacity:0,x:0}},0);
-tl.set("#haze",{{opacity:0}},0);
-tl.set("#veil",{{opacity:0}},0);
-tl.fromTo("#g-blue",{{opacity:0}},{{opacity:1,duration:.4}},0);
-{haze_js}
-tl.fromTo("#veil",{{opacity:0}},{{opacity:1,duration:1.6}},9.0);
-tl.to("#veil",{{opacity:.35,duration:1.2}},13.45);
-tl.to("#veil",{{opacity:.8,duration:1.2}},56.6);
-tl.to("#veil",{{opacity:0,duration:2}},73.4);
-tl.fromTo("#hz1",{{x:-200}},{{x:500,duration:{TOTAL},ease:"none"}},0);
-tl.fromTo("#hz2",{{x:300}},{{x:-400,duration:{TOTAL},ease:"none"}},0);
-tl.fromTo("#hz3",{{x:-100}},{{x:400,y:120,duration:{TOTAL},ease:"none"}},0);
+tl.fromTo("#g-red",{{opacity:0}},{{opacity:1,duration:.4}},0);
 {"".join(glow_js)}
 {json.dumps(CUTS)}.forEach(t => {{
   tl.to("#glitch",{{opacity:1,duration:.03}},t-0.05);
@@ -601,8 +482,12 @@ window.__timelines["main"] = tl;
 """
 
 os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
+for f in os.listdir(os.path.join(ROOT, "compositions")):
+    os.remove(os.path.join(ROOT, "compositions", f))
 for sid, st, du in SCENES:
     open(os.path.join(ROOT, "compositions", f"{sid}.html"), "w").write(scene_file(sid, du, S[sid]))
 open(os.path.join(ROOT, "compositions", "captions.html"), "w").write(CAP)
 open(os.path.join(ROOT, "index.html"), "w").write(INDEX)
-print("hot dots", len(hot), "groups", len(groups)); print(" | ".join(" ".join(w["text"] for w in g) for g in groups))
+json.dump(dict(A=A, START=START, TOTAL=TOTAL, CUTS=CUTS), open(os.path.join(ROOT, "assets", "times.json"), "w"), indent=1)
+print("SCENES", SCENES, "TOTAL", TOTAL)
+print(" | ".join(" ".join(w["text"] for w in g) for g in groups))

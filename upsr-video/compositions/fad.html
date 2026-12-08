@@ -1,0 +1,55 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#fd-p { left:80px; top:440px; width:920px; height:420px; }
+#fd-st { left:300px; top:810px; font-size:44px; transform:rotate(-7deg); }
+#fd-c { position:absolute; left:80px; top:985px; width:920px; height:180px; }
+#fd-ar { position:absolute; left:0; top:50px; font:700 64px "JetBrains Mono"; color:#ff9a3c; }
+#fd-cb { position:absolute; left:100px; right:0; top:0; height:auto; border:4px solid #ff9a3c; border-radius:18px; background:rgba(255,154,60,.08); padding:14px 30px; }
+#fd-cb .k { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:3px; }
+#fd-cb .v { font:900 44px "Inter"; color:#ff9a3c; letter-spacing:-.5px; margin-top:6px; line-height:1.05; }
+</style>
+<div id="root" data-composition-id="fad" data-width="1080" data-height="1920" data-start="0" data-duration="9.73">
+<div class="hud"><span class="l">20 JAN 2026</span><span class="r" id="fad-hr" style="color:#ff3b30">EXAM AWAM: <b class="cn" id="fad-c0" style="color:#ff3b30;display:inline">0</b></span></div><svg id="fad-tl" style="position:absolute;left:80px;top:290px;overflow:visible" width="920" height="100" viewBox="0 0 920 100"><line x1="14" y1="26" x2="906" y2="26" stroke="#2a3440" stroke-width="4"/><circle cx="14" cy="26" r="14" fill="#5ad1ff" id="fad-tn0"/><circle cx="14" cy="26" r="28" fill="none" stroke="#5ad1ff" stroke-width="3" opacity="0" id="fad-tr0"/><text x="14" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="start" id="fad-ty0">2010</text><circle cx="237" cy="26" r="14" fill="#5ad1ff" id="fad-tn1"/><circle cx="237" cy="26" r="28" fill="none" stroke="#5ad1ff" stroke-width="3" opacity="0" id="fad-tr1"/><text x="237" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fad-ty1">2014</text><circle cx="460" cy="26" r="14" fill="#ff3b30" id="fad-tn2"/><circle cx="460" cy="26" r="28" fill="none" stroke="#ff3b30" stroke-width="3" opacity="0" id="fad-tr2"/><text x="460" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fad-ty2">2021</text><circle cx="683" cy="26" r="14" fill="#ff3b30" id="fad-tn3"/><circle cx="683" cy="26" r="28" fill="none" stroke="#ff3b30" stroke-width="3" opacity="0" id="fad-tr3"/><text x="683" y="86" fill="#e9eef3" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="middle" id="fad-ty3">2022</text><circle cx="906" cy="26" r="9" fill="#2a3440" id="fad-tn4"/><circle cx="906" cy="26" r="28" fill="none" stroke="#ff9a3c" stroke-width="3" opacity="0" id="fad-tr4"/><text x="906" y="86" fill="#4a5562" font-size="28" font-weight="700" font-family="JetBrains Mono" text-anchor="end" id="fad-ty4">2026</text></svg>
+<div class="photo" id="fd-p" style="opacity:0"><img src="assets/photos/fadhlina-bernama.jpg" style="object-position:50% 22%"><div class="cr">FOTO: BERNAMA · FADHLINA SIDEK</div></div>
+<div class="stamp" id="fd-st" style="opacity:0" data-layout-allow-overlap>UPSR · PT3<br>TAK AKAN KEMBALI</div>
+<div id="fd-c" style="opacity:0"><div id="fd-ar">➜</div><div id="fd-cb"><div class="k">FOKUS KINI</div><div class="v">MATRIKS PEMBELAJARAN<br>MALAYSIA</div></div></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#fad-tn4",{attr:{r:14},fill:"#ff9a3c",duration:.2},0.17);tl.to("#fad-ty4",{fill:"#e9eef3",duration:.2},0.17);tl.fromTo("#fad-tr4",{opacity:1,attr:{r:14}},{opacity:0,attr:{r:60},duration:.8,ease:"power2.out"},0.17);
+tl.fromTo("#fd-p",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.5,ease:"power3.out"},1.39);
+tl.fromTo("#fd-st",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.16,ease:"power4.in"},5.56);
+tl.to("#fd-st",{y:6,duration:.05,yoyo:true,repeat:3},5.72);
+tl.fromTo("#fd-c",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"},6.9);
+tl.to("#fd-ar",{x:14,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},7.4);
+
+window.__timelines["fad"] = tl;
+})();
+</script>
+</template>

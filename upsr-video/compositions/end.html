@@ -1,0 +1,58 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#en-t { top:260px; text-align:center; }
+#root .vc { position:absolute; top:540px; width:445px; height:470px; border-radius:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+#root .vc .l { font:700 150px "JetBrains Mono"; line-height:1; }
+#root .vc .d { font:900 46px "Inter"; letter-spacing:.5px; line-height:1.08; margin-top:24px; }
+#en-a { left:80px; border:5px solid #5ad1ff; background:rgba(90,209,255,.07); }
+#en-b { left:555px; border:5px solid #ff3b30; background:rgba(255,59,48,.07); }
+#en-k { position:absolute; left:0; right:0; top:1060px; text-align:center; }
+#en-k .tag { color:#e9eef3; font-size:34px; }
+</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-start="0" data-duration="9.16">
+<div class="hud"><span class="l">KEPUTUSAN ANDA</span><span class="r" id="end-hr" style="color:#ff9a3c">EXAM AWAM: <b class="cn" id="end-c0" style="color:#ff9a3c;display:inline">?</b></span></div>
+<div class="title" id="en-t" style="opacity:0">MANA LEBIH<br><span class="warm">BAIK?</span></div>
+<div class="vc" id="en-a" style="opacity:0"><div class="l ice">A</div><div class="d">TANPA<br>PEPERIKSAAN<br>BESAR</div></div>
+<div class="vc" id="en-b" style="opacity:0"><div class="l hot">B</div><div class="d">PEPERIKSAAN<br>BERPUSAT<br>DIPERLUKAN</div></div>
+<div id="en-k" style="opacity:0"><span class="tag">KOMEN A ATAU B ↓</span></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#en-t",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power3.out"},0.1);
+tl.fromTo("#en-a",{opacity:0,x:-80},{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"},0.46);
+tl.fromTo("#en-b",{opacity:0,x:80},{opacity:1,x:0,duration:.35,ease:"back.out(1.6)"},2.92);
+tl.fromTo("#en-k",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.25,ease:"power4.out"},5.62);
+tl.to("#en-k",{y:16,duration:.35,yoyo:true,repeat:5,ease:"sine.inOut"},6.02);
+tl.to(["#en-a","#en-b"],{boxShadow:"0 0 60px rgba(255,255,255,.12)",duration:.6,yoyo:true,repeat:3},5.87);
+
+window.__timelines["end"] = tl;
+})();
+</script>
+</template>

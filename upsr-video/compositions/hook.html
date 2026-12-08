@@ -1,0 +1,65 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#hook-t { top:250px; }
+#root .slip { position:absolute; width:440px; height:540px; background:#ebe6da; border-radius:10px; color:#1c1a16; padding:30px 32px; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+#root .slip .sh { font:800 22px "JetBrains Mono"; letter-spacing:3px; color:#7a7262; }
+#root .slip .st { font:900 92px "Inter"; letter-spacing:-3px; margin:10px 0 20px; }
+#root .slip .sr { display:flex; justify-content:space-between; font:500 26px "JetBrains Mono"; border-bottom:2px dashed #b9b1a0; padding:9px 0; }
+#root .slip .sr b { font-weight:700; }
+#root .slip .sf { position:absolute; left:32px; bottom:26px; font:700 20px "JetBrains Mono"; letter-spacing:2px; color:#7a7262; }
+#hook-s1 { left:80px; top:560px; transform:rotate(-8deg); }
+#hook-s2 { left:540px; top:600px; transform:rotate(6deg); }
+#hook-st { left:190px; top:760px; font-size:84px; transform:rotate(-9deg); }
+#hook-f { position:absolute; left:80px; top:1090px; display:flex; gap:20px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="7.16">
+<div class="hud"><span class="l">FAIL KPM · 2010–2026</span><span class="r" id="hook-hr" style="color:#5ad1ff">EXAM AWAM: <b class="cn" id="hook-c0" style="color:#5ad1ff;display:inline">2</b></span></div>
+<div class="title" id="hook-t">KENAPA<br><span class="hot">DIMANSUHKAN?</span></div>
+<div class="slip" id="hook-s1" data-layout-allow-overlap><div class="sh">LEMBAGA PEPERIKSAAN</div><div class="st">UPSR</div><div class="sr"><span>BAHASA MELAYU</span><b>A</b></div><div class="sr"><span>BAHASA INGGERIS</span><b>A</b></div><div class="sr"><span>MATEMATIK</span><b>A</b></div><div class="sr"><span>SAINS</span><b>A</b></div><div class="sf">KEPUTUSAN · CEMERLANG</div></div>
+<div class="slip" id="hook-s2" data-layout-allow-overlap><div class="sh">LEMBAGA PEPERIKSAAN</div><div class="st">PMR</div><div class="sr"><span>SEJARAH</span><b>A</b></div><div class="sr"><span>GEOGRAFI</span><b>A</b></div><div class="sr"><span>SAINS</span><b>A</b></div><div class="sr"><span>MATEMATIK</span><b>A</b></div><div class="sf">KEPUTUSAN · CEMERLANG</div></div>
+<div class="stamp" id="hook-st" style="opacity:0" data-layout-allow-overlap>DIMANSUHKAN</div>
+<div id="hook-f"><span class="tag ice" id="hook-f1" style="opacity:0">FASA 1</span><span class="tag hot" id="hook-f2" style="opacity:0">FASA 2</span></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#hook-t",{opacity:.0,y:20},{opacity:1,y:0,duration:.25,ease:"power3.out"},0);
+tl.fromTo("#hook-s1",{y:-60,rotation:-14},{y:0,rotation:-8,duration:.5,ease:"back.out(1.6)"},0);
+tl.fromTo("#hook-s2",{y:-80,rotation:12},{y:0,rotation:6,duration:.55,ease:"back.out(1.6)"},0.1);
+tl.fromTo("#hook-st",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.16,ease:"power4.in"},1.43);
+tl.to(["#hook-s1","#hook-s2","#hook-st"],{y:"+=8",duration:.05,yoyo:true,repeat:3},1.59);
+tl.to(["#hook-s1","#hook-s2"],{filter:"grayscale(1) brightness(.55)",duration:.6},1.78);
+tl.to("#hook-st",{x:8,duration:.04,yoyo:true,repeat:7,ease:"none"},4.27);
+tl.fromTo("#hook-f1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},6.25);
+tl.fromTo("#hook-f2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},6.5);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

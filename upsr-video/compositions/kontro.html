@@ -1,0 +1,52 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#e9eef3; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:80px; right:80px; top:196px; height:36px; font:500 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#6b7785; }
+#root .hud .l { position:absolute; left:0; top:0; } #root .hud .r { position:absolute; right:0; top:0; text-align:right; }
+#root .hud .r b { font-weight:700; font-size:34px; }
+#root .title { position:absolute; left:80px; right:80px; font-family:"Inter",sans-serif; font-weight:900; font-size:116px; letter-spacing:-4px; line-height:.94; }
+#root .mono { font-family:"JetBrains Mono",monospace; }
+#root .big { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:-8px; line-height:1; }
+#root .ice{color:#5ad1ff} #root .warm{color:#ff9a3c} #root .hot{color:#ff3b30} #root .dim{color:#6b7785}
+#root .tag { display:inline-block; font:700 28px "JetBrains Mono",monospace; letter-spacing:5px; padding:12px 22px; border:3px solid currentColor; border-radius:8px; background:#07090c; }
+#root .stamp { position:absolute; display:inline-block; font:900 58px "Inter"; letter-spacing:4px; color:#ff3b30; border:9px solid #ff3b30; border-radius:14px; padding:10px 26px;
+  background:rgba(7,9,12,.6); box-shadow:0 0 50px rgba(255,59,48,.35); white-space:nowrap; text-align:center; line-height:1.05; }
+#root .src { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:1px; }
+#root .photo { position:absolute; border:4px solid #2a3440; border-radius:18px; overflow:hidden; background:#000; }
+#root .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+#root .photo .cr { position:absolute; left:0; right:0; bottom:0; font:500 28px "JetBrains Mono"; color:#d4dbe2; letter-spacing:1px;
+  background:linear-gradient(0deg,rgba(0,0,0,.88),transparent); padding:40px 22px 14px; }
+#root .role { font:500 28px "JetBrains Mono"; color:#6b7785; letter-spacing:2px; }
+#root .name { font:900 64px "Inter"; letter-spacing:-1px; line-height:.98; margin-top:8px; }
+#root .tile { position:absolute; left:80px; width:920px; height:156px; border:3px solid #2a3440; border-radius:18px; background:rgba(255,255,255,.02); }
+#root .tile .ic { position:absolute; left:30px; top:24px; width:108px; height:108px; }
+#root .tile .tl { position:absolute; left:168px; top:30px; font:900 48px "Inter"; letter-spacing:.5px; }
+#root .tile .ts { position:absolute; left:170px; top:94px; font:500 28px "JetBrains Mono"; color:#6b7785; }
+#root .tile .tk { position:absolute; right:34px; top:36px; font:700 64px "JetBrains Mono"; }
+
+#ko-tags { position:absolute; left:80px; top:270px; display:flex; gap:20px; }
+#ko-t { top:370px; color:#ff3b30; }
+</style>
+<div id="root" data-composition-id="kontro" data-width="1080" data-height="1920" data-start="0" data-duration="11.12">
+<div class="hud"><span class="l">KEBIMBANGAN</span><span class="r" id="kontro-hr" style="color:#ff3b30">EXAM AWAM: <b class="cn" id="kontro-c0" style="color:#ff3b30;display:inline">0</b></span></div>
+<div id="ko-tags"><span class="tag hot" id="ko-g1" style="opacity:0">IBU BAPA</span><span class="tag hot" id="ko-g2" style="opacity:0">PIBG NASIONAL</span></div>
+<div class="title" id="ko-t" style="opacity:0">KONTROVERSI.</div>
+<div class="tile" id="ko-t0" style="top:560px;opacity:0;border-color:rgba(255,59,48,.65)"><svg class="ic" viewBox="0 0 108 108" fill="none" stroke="#e9eef3" stroke-width="5"><rect x="8" y="32" width="80" height="44" rx="7"/><rect x="88" y="44" width="10" height="20" rx="2"/><rect id="ko-bat" x="16" y="40" width="64" height="28" fill="#5ad1ff" stroke="none"/></svg><div class="tl">MOTIVASI MURID</div><div class="ts">hilang sasaran</div><div class="tk hot">⚠</div></div><div class="tile" id="ko-t1" style="top:744px;opacity:0;border-color:rgba(255,59,48,.65)"><div class="ic" style="font:900 34px 'JetBrains Mono';line-height:1.25;text-align:center;padding-top:14px">ABC<br>123<span class="hot" id="ko-q">?</span></div><div class="tl">MASALAH 3M</div><div class="ts">sukar dikesan awal</div><div class="tk hot">⚠</div></div><div class="tile" id="ko-t2" style="top:928px;opacity:0;border-color:rgba(255,59,48,.65)"><div class="ic" style="font:900 46px 'JetBrains Mono';text-align:center;padding-top:26px;letter-spacing:4px">A<span class="hot">C</span><span class="warm">B</span></div><div class="tl">PENILAIAN</div><div class="ts">tak seragam antara sekolah</div><div class="tk hot">⚠</div></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#ko-t",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.22,ease:"power4.out",transformOrigin:"0% 50%"},0.87);
+tl.to("#ko-t",{x:10,duration:.04,yoyo:true,repeat:9,ease:"none"},1.12);
+tl.fromTo("#ko-g1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.2},2.62);
+tl.fromTo("#ko-g2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.2},3.36);
+tl.fromTo("#ko-t0",{opacity:0,x:-50},{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"},5.03);tl.fromTo("#ko-t1",{opacity:0,x:-50},{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"},6.82);tl.fromTo("#ko-t2",{opacity:0,x:-50},{opacity:1,x:0,duration:.3,ease:"back.out(1.8)"},8.74);
+tl.fromTo("#ko-bat",{attr:{width:64},fill:"#5ad1ff"},{attr:{width:12},fill:"#ff3b30",duration:1.0,ease:"power2.in"},5.38);
+tl.fromTo("#ko-q",{opacity:1},{opacity:0,duration:.25,yoyo:true,repeat:7},7.27);
+
+window.__timelines["kontro"] = tl;
+})();
+</script>
+</template>
