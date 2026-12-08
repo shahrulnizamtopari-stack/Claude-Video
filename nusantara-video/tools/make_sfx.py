@@ -52,34 +52,34 @@ def boom(t, g=0.9):
     n = int(1.2 * SR); tt = np.arange(n) / SR
     put(np.sin(2 * np.pi * (110 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.4), t, g); put(impact(.8), t, g * 0.8)
 # hook: globe flies in, flag + title slam, window pops, wipe to the port
-put(whoosh(1.8), 0.0, 0.45); boom(0.15, 0.6); put(ping(660), 0.5, 0.4)
-put(whoosh(0.8), T["subur"] - 0.35, 0.35); put(pop(), T["subur"] - 0.3, 0.8)
-put(whoosh(0.9), T["tapi1"] + 0.05, 0.45); put(impact(.5), T["import"], 0.45); put(pop(), T["berbilion"] - 0.2, 0.7); boom(T["berbilion"], 0.45)
-# SSR card: count-up ticks, strike, 54% slam + stamp
-put(whoosh(1.6), T["hakikat"] - 0.2, 0.4); put(pop(), T["beras2"] - 0.3, 0.8)
-for i in range(16): put(tick(), T["n60"] - 0.2 + 0.6 * (1 - (1 - i / 16) ** 2), 1)
-put(impact(.4), T["n65"] - 0.1, 0.45); put(lp(noise(.2), 4000) * env(int(.2 * SR), .002, .18) * .8, T["n65"] + 0.7, 1); boom(T["n65"] + 1.0, 0.8); put(impact(.4), T["n65"] + 1.2, 0.5)
-# suppliers: pull out, flags, arrows, port
-put(whoosh(1.8), T["selebih"] - 0.3, 0.45)
-for k, f in (("india", 880), ("vietnam", 990), ("thailand", 1100)): put(ping(f), T[k], 0.5); put(whoosh(0.9), T[k], 0.2)
-put(pop(), T["thailand"] + 0.3, 0.6)
-# export ban: stamp slam, cut, window, news card, price jump
-boom(T["sekat"] - 0.05, 0.9); put(lp(noise(.25), 3000) * env(int(.25 * SR), .002, .2) * 1.0, T["eksport"], 1)
-put(whoosh(0.8), T["ghaib"] - 0.5, 0.4); boom(T["ghaib"] - 0.4, 0.45); put(pop(), T["rak"] - 0.1, 0.8); put(impact(.6), T["melambung"], 0.7)
-# who is to blame: ? slam, three suspects
-put(whoosh(1.2), T["tapi2"], 0.35); boom(T["siapa"] - 0.1, 0.8)
-for k in ("subsidi", "kartel", "tanah2"): put(impact(.4), T[k] - 0.1, 0.5); put(pop(), T[k] - 0.1, 0.7)
-# land: fly to Kedah, window, wipe, count
-put(whoosh(2.0), T["tanah2"] + 0.1, 0.45); put(ping(990), T["tanah2"] + 1.0, 0.4); put(pop(), T["tanah2"] + 0.7, 0.8); put(whoosh(0.8), T["perumahan"] - 0.3, 0.4)
-for i in range(16): put(tick(), T["perumahan"] + 1.1 * (1 - (1 - i / 16) ** 2), 1)
-# farmer
-put(whoosh(0.9), T["di"] + 0.05, 0.35); put(pop(), T["di"] + 0.1, 0.8); put(pop(), T["petani"] - 0.3, 0.7)
-for i in range(16): put(tick(), T["petani"] + 1.2 * (1 - (1 - i / 16) ** 2), 1)
-# youth: scale drops, heavy pan, light pan
-put(whoosh(1.2), T["tapi3"], 0.35); put(pop(), T["anak"] - 0.2, 0.7); boom(T["sanggup"] - 0.1, 0.6); put(impact(.6), T["penat"], 0.6); put(ping(1320), T["untung"], 0.4)
-# ending: poll, komen, outro clicks
-put(whoosh(1.6), T["jadi2"] - 0.1, 0.4); put(pop(), T["jadi2"] + 0.2, 0.7); put(impact(.4), T["dasar"] - 0.4, 0.5); put(pop(), T["dasar"] - 0.4, 0.9)
-put(impact(.4), T["memilih"] - 0.4, 0.5); put(pop(), T["memilih"] - 0.4, 0.9); put(ping(990), T["komen"] - 0.2, 0.5)
+# hook: globe flies in to Borneo, flags fill, IKN pin + rings, cost struck and corrected
+put(whoosh(1.8), 0.0, 0.45); boom(0.2, 0.5); put(ping(660), 0.5, 0.35)
+put(pop(), T["ibu"] - 0.1, 0.8); put(ping(880), T["ibu"], 0.35); put(pop(), T["beratus"] - 0.2, 0.7)
+put(lp(noise(.25), 3000) * env(int(.25 * SR), .002, .2) * 0.9, T["ringgit"] + 0.5, 1); boom(T["ringgit"] + 0.85, 0.7)
+put(whoosh(0.8), T["sebelah"] - 0.1, 0.35); put(tick(), T["sebelah"] + 0.1, 1); put(pop(), T["sabah"] - 0.1, 0.6); put(pop(), T["sarawak"] - 0.1, 0.6)
+# options
+put(whoosh(1.0), T["nusantara"] - 0.3, 0.35); put(pop(), T["lubuk"] - 0.3, 0.9); put(ping(990), T["lubuk"], 0.35)
+boom(T["ancaman"] - 0.1, 0.7); put(pop(), T["ancaman"] - 0.2, 0.9)
+# Jakarta -> IKN
+put(whoosh(1.6), T["atas"], 0.45); put(whoosh(1.4), T["pentadbiran"], 0.35); put(pop(), T["pentadbiran"], 0.7); put(impact(.5), T["pindah"], 0.5); put(ping(880), T["kalimantan"], 0.35)
+# spillover
+put(whoosh(1.4), T["limpahan"] - 0.3, 0.4)
+for k, f in (("pelaburan", 880), ("perdagangan", 990), ("pelancongan", 1100)): put(pop(), T[k] - 0.1, 0.8); put(ping(f), T[k], 0.3)
+put(pop(), T["sabah2"] - 0.3, 0.5); boom(T["meletup"] - 0.1, 0.7)
+for i in range(4): put(pop(), T["meletup"] - 0.2 + i * 0.08, 0.5)
+# ASEAN pull-out
+put(whoosh(1.8), T["malah"] - 0.1, 0.45); put(impact(.5), T["ramal"] + 0.2, 0.55); put(ping(1320), T["pertumbuhan"], 0.35)
+# dark side
+put(whoosh(1.2), T["tapi2"], 0.4); boom(T["tunggu"] - 0.05, 0.9); put(impact(.6), T["sisi"], 0.55)
+put(whoosh(1.2), T["bila2"], 0.35); put(pop(), T["gergasi"], 0.6)
+for i in range(3): put(whoosh(0.7), T["pekerja"] + i * 0.2, 0.25)
+put(pop(), T["profesional"] - 0.2, 0.7); put(impact(.6), T["disedut"], 0.6); boom(T["disedut"], 0.4); put(pop(), T["gaji"] - 0.2, 0.6)
+# risks
+put(whoosh(1.2), T["belum2"], 0.35)
+for k in ("sempadan", "kos", "alam"): put(impact(.4), T[k] - 0.15, 0.5); put(pop(), T[k] - 0.15, 0.8)
+# ending
+put(whoosh(1.4), T["jadi"], 0.4); put(pop(), T["peluang"] - 0.3, 0.9); put(ping(990), T["keemasan"], 0.35); put(pop(), T["penonton"] - 0.3, 0.9)
+put(ping(990), T["komen"] - 0.2, 0.5)
 put(whoosh(1.0), T["end_vo"] + 0.3, 0.35); put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
