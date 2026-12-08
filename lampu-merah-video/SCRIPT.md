@@ -19,6 +19,8 @@ Prinsip: praduga tak bersalah (ditahan / direman, **belum didakwa**) · tiada na
 | 08 | Keluarga mangsa cuma mahu satu perkara: keadilan. | Kad BH "Saya hanya mahu **keadilan** untuk abang" · zoom balik ke simpang |
 | 09 | Siasatan masih berjalan, dan dia belum didakwa. Pada korang, pemandu lesen P patut dikawal lebih ketat? Komen kat bawah. | Cop **BELUM DIDAKWA** · lampu isyarat kembali merah · gelembung komen + Follow / Subscribe |
 
+Keputusan user (8 Dis): storyboard OK · **kekalkan nama mangsa** · **VO tidak dilajukan** (guna transkrip seperti asal).
+
 ## Versi satu perenggan (untuk rakam VO)
 
 Satu lampu merah. Satu nyawa melayang. Sabtu lepas, kira-kira pukul empat petang, di simpang lampu isyarat dekat Hospital Pantai, Ayer Keroh, Melaka. Sebuah Lexus RX300, dipandu seorang pelajar warga Bangladesh berusia lapan belas tahun, dipercayai langgar lampu merah. Ia merempuh seorang penunggang motosikal yang baru mula melintas. Mangsa tercampak ke atas sebuah Myvi, dan meninggal dunia di tempat kejadian. Motosikalnya terpelanting, rempuh sebuah Vios dan dua lagi motosikal. Enam kenderaan terlibat. Dua lagi cedera. Pemandu itu ada lesen P yang sah, tiada rekod saman. Ujian dadah dan alkohol, negatif. Dia ditahan, dan direman dua hari, untuk siasatan bawah Seksyen empat puluh satu, Akta Pengangkutan Jalan. Keluarga mangsa cuma mahu satu perkara: keadilan. Siasatan masih berjalan, dan dia belum didakwa. Pada korang, pemandu lesen P patut dikawal lebih ketat? Komen kat bawah.
