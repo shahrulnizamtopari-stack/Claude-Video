@@ -1,37 +1,34 @@
-# Skrip VO: "Satu Lampu Merah" (draf 1, 8 Dis 2026)
+# Skrip VO: "Satu Lampu Merah" (draf 2, 8 Dis 2026)
 
-Gaya: **MAP ANIMATION** (skill `map-animation`), kes jenayah / trafik: glob junam ke Ayer Keroh, Melaka, lampu isyarat
-sebagai simbol utama (merah ➜ hentaman ➜ merah di akhir), rajah simpang animasi (ILUSTRASI), grid 6 kenderaan,
-checklist lesen P, foto media dalam tetingkap kecil. Nada: pembaca berita, neutral. ~165 patah perkataan, ~60 s.
+Gaya: **MAP ANIMATION** (skill `map-animation`). Nada: pembaca berita, tegas tapi neutral. ~185 patah perkataan, ~65 s.
+VO **tidak dilajukan**. Nama mangsa dikekalkan.
 
-Prinsip: praduga tak bersalah (ditahan / direman, **belum didakwa**) · tiada nama suspek · muka kekal kabur ·
-"dipercayai" langgar lampu merah · tiada hukuman disebut · tiada detik hentaman sebenar (dashcam panel kiri sahaja).
+Draf 2 (permintaan user): buang sudut lesen P, fokus pada **kesalahan / pertuduhan** dan **latar pemandu**.
+Kemaskini fakta: dia **dah didakwa 7 Dis** dan **mengaku tidak bersalah** → cop "BELUM DIDAKWA" diganti.
+
+Prinsip: praduga tak bersalah (kes di mahkamah) · tiada nama tertuduh di skrin · muka kekal kabur · latar pemandu guna
+fakta bersumber sahaja (Lexus, MM2H, ditanggung ibu bapa, "menurut peguamnya") · tiada ulasan sikap tertuduh di mahkamah.
 
 | # | VO | Visual |
 |---|---|---|
-| 01 | Satu lampu merah. Satu nyawa melayang. | Glob junam ke Melaka · ikon lampu isyarat menyala merah · tajuk **LANGGAR / LAMPU MERAH / 1 MAUT · 6 KENDERAAN** |
-| 02 | Sabtu lepas, kira-kira pukul empat petang, di simpang lampu isyarat dekat Hospital Pantai, Ayer Keroh, Melaka. | Zoom Melaka, pin **AYER KEROH · 5 DIS · 4 PTG** · pin Hospital Pantai |
-| 03 | Sebuah Lexus RX300, dipandu seorang pelajar warga Bangladesh berusia lapan belas tahun, dipercayai langgar lampu merah. | Rajah simpang (atas ke bawah): lampu merah untuk Lexus, Lexus meluncur masuk · tetingkap dashcam (panel kiri, kereta dibulatkan) |
-| 04 | Ia merempuh seorang penunggang motosikal yang baru mula melintas. Mangsa tercampak ke atas sebuah Myvi, dan meninggal dunia di tempat kejadian. | Rajah: motosikal masuk simpang, kilat hentaman (tiada badan) · kad mangsa **44 TAHUN · PENGAWAL KESELAMATAN** · kad BH |
-| 05 | Motosikalnya terpelanting, rempuh sebuah Vios dan dua lagi motosikal. Enam kenderaan terlibat. Dua lagi cedera. | Grid 6 ikon kenderaan menyala satu-satu · stat **6** count-up · "1 MAUT · 2 CEDERA" |
-| 06 | Pemandu itu ada lesen P yang sah, tiada rekod saman. Ujian dadah dan alkohol, negatif. | Checklist: LESEN P (DA) ✓ SAH · SAMAN 0 · DADAH ✕ NEGATIF · ALKOHOL ✕ NEGATIF |
-| 07 | Dia ditahan, dan direman dua hari, untuk siasatan bawah Seksyen empat puluh satu, Akta Pengangkutan Jalan. | Tetingkap foto (Bernama, mahkamah) · cop **REMAN 2 HARI** · kad Sinar Harian tajuk asal |
-| 08 | Keluarga mangsa cuma mahu satu perkara: keadilan. | Kad BH "Saya hanya mahu **keadilan** untuk abang" · zoom balik ke simpang |
-| 09 | Siasatan masih berjalan, dan dia belum didakwa. Pada korang, pemandu lesen P patut dikawal lebih ketat? Komen kat bawah. | Cop **BELUM DIDAKWA** · lampu isyarat kembali merah · gelembung komen + Follow / Subscribe |
-
-Keputusan user (8 Dis): storyboard OK · **kekalkan nama mangsa** · **VO tidak dilajukan** (guna transkrip seperti asal).
+| 01 | Satu lampu merah. Satu nyawa melayang. | Glob junam ke Melaka · lampu isyarat hijau ➜ kuning ➜ MERAH · tajuk **LANGGAR LAMPU MERAH / 1 MAUT · 6 KENDERAAN** |
+| 02 | Sabtu lepas, kira-kira pukul empat petang, di simpang lampu isyarat dekat Hospital Pantai, Ayer Keroh, Melaka. | Zoom Melaka, pin **AYER KEROH · 5 DIS · 4 PTG** · kad BH |
+| 03 | Sebuah Lexus RX300, dipandu seorang pelajar warga Bangladesh berusia lapan belas tahun, dipercayai langgar lampu merah. | Tetingkap dashcam (panel kiri) · rajah simpang fasa 1 (lampu merah, Lexus masuk) |
+| 04 | Ia merempuh penunggang motosikal, Muhammad Helmi, empat puluh empat tahun, seorang pengawal keselamatan. Dia meninggal dunia di tempat kejadian. | Rajah hentaman (ILUSTRASI) · kad **Allahyarham Muhammad Helmi Md Nor, 44** |
+| 05 | Enam kenderaan terlibat. Dua lagi cedera. | Grid 6 kenderaan · "1 MAUT · 2 CEDERA" |
+| 06 | Siapa pemandu ni? Menurut peguamnya, dia ditanggung ibu bapa, dah dua tahun di Malaysia, dan pemegang visa Malaysia Rumah Keduaku, MM2H. | Kad profil **PEMANDU · 18 THN**: LEXUS RX300 · VISA MM2H · DITANGGUNG IBU BAPA · 2 TAHUN DI MALAYSIA (sumber: peguam, Utusan) · foto Sinar Harian (kereta) |
+| 07 | Isnin, dia didakwa di Mahkamah Majistret Ayer Keroh: memandu dengan laju sehingga menyebabkan kematian, bawah Seksyen empat puluh satu, Akta Pengangkutan Jalan. | Foto Bernama (mahkamah) · cop **DIDAKWA** · kad FMT tajuk asal, highlight "pandu laju sebabkan kematian" |
+| 08 | Kalau sabit kesalahan: penjara lima hingga sepuluh tahun, denda sehingga lima puluh ribu ringgit, dan hilang lesen sekurang-kurangnya lima tahun. | Kad stat: **5–10 TAHUN** count-up · RM20K–RM50K · LESEN ✕ 5 TAHUN · label "JIKA SABIT KESALAHAN" |
+| 09 | Dia mengaku tidak bersalah. Diikat jamin lima belas ribu ringgit, pasport diserahkan, lesen digantung. Kes disebut semula dua belas Januari. | Cop **MENGAKU TIDAK BERSALAH** · checklist jamin: RM15,000 · PASPORT ➜ MAHKAMAH · LESEN DIGANTUNG · 12 JAN 2027 |
+| 10 | Keluarga mangsa cuma mahu satu perkara: keadilan. Pada korang, hukuman bawah seksyen ni cukup berat? Komen kat bawah. | Kad BH "Saya hanya mahu **keadilan** untuk abang" · lampu kembali merah · gelembung komen + Follow / Subscribe |
 
 ## Versi satu perenggan (untuk rakam VO)
 
-Satu lampu merah. Satu nyawa melayang. Sabtu lepas, kira-kira pukul empat petang, di simpang lampu isyarat dekat Hospital Pantai, Ayer Keroh, Melaka. Sebuah Lexus RX300, dipandu seorang pelajar warga Bangladesh berusia lapan belas tahun, dipercayai langgar lampu merah. Ia merempuh seorang penunggang motosikal yang baru mula melintas. Mangsa tercampak ke atas sebuah Myvi, dan meninggal dunia di tempat kejadian. Motosikalnya terpelanting, rempuh sebuah Vios dan dua lagi motosikal. Enam kenderaan terlibat. Dua lagi cedera. Pemandu itu ada lesen P yang sah, tiada rekod saman. Ujian dadah dan alkohol, negatif. Dia ditahan, dan direman dua hari, untuk siasatan bawah Seksyen empat puluh satu, Akta Pengangkutan Jalan. Keluarga mangsa cuma mahu satu perkara: keadilan. Siasatan masih berjalan, dan dia belum didakwa. Pada korang, pemandu lesen P patut dikawal lebih ketat? Komen kat bawah.
+Satu lampu merah. Satu nyawa melayang. Sabtu lepas, kira-kira pukul empat petang, di simpang lampu isyarat dekat Hospital Pantai, Ayer Keroh, Melaka. Sebuah Lexus RX300, dipandu seorang pelajar warga Bangladesh berusia lapan belas tahun, dipercayai langgar lampu merah. Ia merempuh penunggang motosikal, Muhammad Helmi, empat puluh empat tahun, seorang pengawal keselamatan. Dia meninggal dunia di tempat kejadian. Enam kenderaan terlibat. Dua lagi cedera. Siapa pemandu ni? Menurut peguamnya, dia ditanggung ibu bapa, dah dua tahun di Malaysia, dan pemegang visa Malaysia Rumah Keduaku, MM2H. Isnin, dia didakwa di Mahkamah Majistret Ayer Keroh: memandu dengan laju sehingga menyebabkan kematian, bawah Seksyen empat puluh satu, Akta Pengangkutan Jalan. Kalau sabit kesalahan: penjara lima hingga sepuluh tahun, denda sehingga lima puluh ribu ringgit, dan hilang lesen sekurang-kurangnya lima tahun. Dia mengaku tidak bersalah. Diikat jamin lima belas ribu ringgit, pasport diserahkan, lesen digantung. Kes disebut semula dua belas Januari. Keluarga mangsa cuma mahu satu perkara: keadilan. Pada korang, hukuman bawah seksyen ni cukup berat? Komen kat bawah.
 
 ## Semakan fakta
 Penuh dalam `research/lampu-merah-ayer-keroh-2026.md`.
 
 ## Gambar
-- Dari user: 3 foto Sinar Harian (400×268, agak kecil), 1 foto Bernama (mahkamah, 1110×694), 1 frame dashcam
-  (guna panel kiri sahaja; panel kanan tunjuk mangsa di udara, tidak guna). Muka suspek dah dikaburkan oleh media.
-
-## B-roll dari FLOW AI (pilihan, dilabel "ILUSTRASI · AI")
-1. Lampu isyarat bertukar merah di simpang bandar waktu petang, kamera rendah, tiada teks / plat nombor.
-2. Lampu biru-merah kereta polis berkelip di tepi jalan petang, kabur, tiada orang dikenali.
+- Dari user: 3 foto Sinar Harian (400×268), 1 foto Bernama (mahkamah, 1110×694), frame dashcam (panel kiri sahaja).
+  Muka tertuduh dah dikaburkan oleh media. Foto mahkamah ditunjuk tanpa ulasan sikap.

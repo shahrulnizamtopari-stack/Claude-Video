@@ -2,8 +2,9 @@
 
 ✅ = disokong sumber kukuh · ⚠️ = betul tapi perlu hedge / label · ❌ = jangan guna
 
-Kes masih disiasat. **Praduga tak bersalah**: pemandu "ditahan" / "direman", **belum didakwa** (sehingga 8 Dis 2026,
-tiada laporan pertuduhan). Tiada nama suspek. Muka suspek dalam foto media dah dikaburkan oleh media; kekalkan.
+**KEMASKINI 8 Dis:** pemandu **didakwa 7 Dis** dan **mengaku tidak bersalah**. Kes di mahkamah (sub judice):
+**praduga tak bersalah**. Tiada nama tertuduh di skrin (media dah siarkan, tapi kekal gaya kita). Muka kekal kabur.
+Jangan komen sikap / riak / "rasa bersalah" tertuduh, dan jangan kata "anak orang kaya" sebagai fakta (tiada sumber).
 
 | Dakwaan | Status | Nota / sumber |
 |---|---|---|
@@ -29,7 +30,24 @@ tiada laporan pertuduhan). Tiada nama suspek. Muka suspek dalam foto media dah d
 | Video dashcam tular | ⚠️ | Tajuk "[VIDEO]" Sinar Harian / Lumi. Frame yang user beri: **guna panel kiri sahaja** (kereta dibulatkan). Panel kanan (mangsa di udara) **tidak guna** – detik maut mangsa. |
 | Foto suspek dibawa ke mahkamah (Sinar Harian, Bernama) | ✅ | Dari user. Muka dah dikaburkan oleh media; kredit di skrin. |
 
+## Pertuduhan (7 Dis 2026, Isnin)
+
+| Dakwaan | Status | Nota / sumber |
+|---|---|---|
+| Didakwa di Mahkamah Majistret Ayer Keroh, depan Majistret Nur Afiqah Radhiah Zainurin | ✅ | FMT (Bernama), Utusan |
+| Pertuduhan: "memandu kereta jenis Lexus dengan kelajuan yang menyebabkan kematian Muhammad Helmi Md Nor", Seksyen 41(1) APJ 1987 | ✅ | FMT. Utusan: "dengan laju sehingga menyebabkan kematian". |
+| Mengaku tidak bersalah | ✅ | Kedua-dua. **Mesti disebut.** |
+| Hukuman jika sabit: penjara 5–10 tahun, denda RM20,000–RM50,000, hilang kelayakan lesen sekurang-kurangnya 5 tahun | ✅ | FMT. Sebut "kalau sabit kesalahan". |
+| Jamin RM15,000, dua penjamin warganegara Malaysia; pasport diserah ke mahkamah; lapor diri balai polis setiap dua minggu; semua lesen digantung sehingga kes selesai | ✅ | FMT, Utusan |
+| Pendakwaan minta tiada jamin: warga asing, risiko larikan diri | ✅ | FMT, Utusan |
+| Peguam: muda, "ditanggung ibu bapanya", mahu sambung belajar di Malaysia, tinggal 2 tahun di Malaysia bersama keluarga di Durian Tunggal, pemegang visa **MM2H** (Malaysia Rumah Keduaku) | ✅ (sebut "menurut peguamnya") | Utusan |
+| "Anak orang kaya" | ❌ | Tiada sumber. Guna fakta sahaja: Lexus RX300, MM2H, ditanggung ibu bapa. Penonton buat kesimpulan sendiri. |
+| Datang mahkamah "rileks, tak rasa bersalah" | ❌ | Tiada sumber; komen sikap tertuduh semasa kes berjalan = prejudis / sub judice. Foto mahkamah ditunjuk tanpa ulasan. |
+| Sebutan semula 12 Januari 2027 (serahan dokumen) | ✅ | FMT, Utusan |
+
 ## Sumber
+- https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/12/07/pelajar-bangladesh-didakwa-pandu-laju-sebabkan-kematian
+- https://utusanmelayuplus.com/pelajar-warga-bangladesh-didakwa-pandu-laju-hingga-mautkan-pengawal-keselamatan/
 - https://www.bharian.com.my/amp/berita/kes/2026/12/1745888/pengawal-keselamatan-maut-dirempuh-suv-dipandu-remaja-bangladesh-langgar
 - https://mediaselangor.com/ms/2026/12/411206 (Bernama)
 - https://klbroadcastmedia.com/2026/12/05/pengawal-keselamatan-maut-dirempuh-suv-dipandu-remaja-bangladesh-langgar-lampu-isyarat/
