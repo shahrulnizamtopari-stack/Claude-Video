@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Montserrat", sans-serif; }
+    #root .g { position: absolute; left: 0; top: 0; }
+    #root svg { overflow: visible; }
+    #root .it { font-style: italic; font-weight: 900; }
+
+    /* light leak (bad-news black-and-white back to colour) */
+    #root .leak { width: 1080px; height: 1920px; mix-blend-mode: screen;
+      background: radial-gradient(60% 45% at 78% 28%, rgba(255,170,60,1) 0%, rgba(255,110,30,0.75) 35%, rgba(255,70,0,0) 75%),
+                  radial-gradient(70% 50% at 15% 80%, rgba(255,120,40,0.8) 0%, rgba(255,60,0,0) 70%); }
+
+    /* stacked white cards */
+    #root .stack { left: 0; width: 1080px; text-align: center; }
+    #root .card { display: inline-flex; align-items: center; gap: 22px; height: 100px; padding: 0 40px 0 24px; margin: 7px 0;
+      background: #FFFFFF; border-radius: 26px; box-shadow: 0 24px 50px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.15);
+      font-size: 50px; color: #161616; white-space: nowrap; }
+    #root .card .ic { width: 56px; height: 56px; border-radius: 50%; flex: none; position: relative; }
+    #root .card .ic.bad { background: #FF3B3B; }
+    #root .card .ic.bad::after { content: ""; position: absolute; left: 14px; right: 14px; top: 25px; height: 7px; border-radius: 4px; background: #fff; }
+    #root .card .ic.beet { background: radial-gradient(circle at 40% 35%, #E2416B, #8E1238 70%); }
+    #root .row1 { display: block; }
+    #g-symp { top: 1000px; }
+    #g-cause { top: 1110px; }
+    #root .stack .t { font-size: 52px; color: #fff; margin-bottom: 6px; text-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 6px 22px rgba(0,0,0,0.6); }
+    #root .card .ic.warn { background: radial-gradient(circle at 40% 35%, #FFB347, #E86A00 70%); }
+    #root .card + .card { margin-left: 16px; }
+
+    /* lime tiles */
+    #root .tile { position: absolute; background: #DFFF4F; border-radius: 34px; color: #141414; text-align: center;
+      box-shadow: 0 0 34px rgba(223,255,79,0.45), 0 24px 50px rgba(0,0,0,0.35); }
+    #root .tile .big { position: absolute; left: 0; width: 100%; line-height: 1; }
+    #root .tile .lab { position: absolute; left: 0; width: 100%; font-size: 40px; line-height: 1; }
+    /* right column, clear of the bottle he holds on the left */
+    #g-feat { left: 600px; top: 980px; width: 380px; height: 350px; }
+    #g-feat .tile { left: 0; width: 360px; height: 104px; border-radius: 28px; }
+    #g-f1 { top: 0; } #g-f2 { top: 118px; } #g-f3 { top: 236px; }
+    #g-feat .num { top: 12px; font-size: 82px; }
+    #g-feat .lab { top: 50px; font-size: 30px; color: #3B4410; }
+    #g-feat .val { position: absolute; left: 0; width: 100%; top: 9px; font-size: 40px; line-height: 1.08; }
+    /* step badge */
+    #root .step { left: 0; top: 250px; width: 1080px; height: 200px; }
+    #root .badge { position: absolute; left: 70px; top: 82px; width: 150px; height: 150px; border-radius: 50%; background: #DFFF4F;
+      color: #141414; text-align: center; font-size: 104px; line-height: 150px;
+      box-shadow: 0 0 34px rgba(223,255,79,0.55), 0 18px 40px rgba(0,0,0,0.4); }
+    #root .step .tt { position: absolute; left: 244px; top: 104px; font-size: 92px; color: #fff; white-space: nowrap; line-height: 1;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 6px 22px rgba(0,0,0,0.6); }
+    #root .step .tt .c { display: inline-block; }
+
+    /* red X over the bar of soap */
+    #g-x { left: 230px; top: 1000px; width: 620px; height: 620px; }
+    #g-x path { filter: drop-shadow(0 0 16px rgba(255,59,59,0.85)); }
+
+    /* CTA */
+    #g-cta { left: 320px; top: 1130px; width: 700px; text-align: left; }
+    #g-cta-in { display: inline-flex; align-items: center; gap: 24px; background: #FFFFFF; border-radius: 40px;
+      padding: 22px 36px 22px 22px; box-shadow: 0 34px 70px rgba(0,0,0,0.4), 0 0 40px rgba(223,255,79,0.25); text-align: left; }
+    #g-cta-icon { width: 120px; height: 120px; border-radius: 30px; background: #F5C518; position: relative; flex: none; }
+    #g-cta-icon svg { position: absolute; left: 20px; top: 16px; }
+    #g-cta .a { font-size: 36px; color: #6B6B6B; line-height: 1.1; }
+    #g-cta .b { font-size: 60px; color: #141414; line-height: 1.0; white-space: nowrap; }
+    #g-cta .b .c { display: inline-block; }
+    #g-tap { left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-layout-allow-overflow>
+
+    <!-- light leaks: black-and-white back to colour -->
+    <div id="g-leak1" class="clip g leak" data-start="6.75" data-duration="0.6" data-track-index="2" data-layout-ignore></div>
+    <div id="g-leak2" class="clip g leak" data-start="12.04" data-duration="0.6" data-track-index="2" data-layout-ignore></div>
+
+    <!-- symptoms (B&W scratching): stacked white cards, red minus dots -->
+    <div id="g-symp" class="clip g stack it" data-start="3.96" data-duration="2.99" data-track-index="1">
+      <div class="t" id="g-symp-t">BADAN SELALU</div>
+      <div class="row1"><div class="card" id="g-s1"><div class="ic bad"></div>GATAL</div></div>
+      <div class="row1"><div class="card" id="g-s2"><div class="ic bad"></div>BERMINYAK</div></div>
+      <div class="row1"><div class="card" id="g-s3"><div class="ic bad"></div>NAIK BINTIK KECIL</div></div>
+    </div>
+
+    <!-- causes: peluh / minyak / sel kulit mati -->
+    <div id="g-cause" class="clip g stack it" data-start="6.95" data-duration="2.25" data-track-index="1">
+      <div class="row1"><div class="card" id="g-c1"><div class="ic warn"></div>PELUH</div><div class="card" id="g-c2"><div class="ic warn"></div>MINYAK</div></div>
+      <div class="row1"><div class="card" id="g-c3"><div class="ic warn"></div>SEL KULIT MATI</div></div>
+    </div>
+
+    <!-- sabun biasa tak cukup: red X over the bar of soap -->
+    <div id="g-x" class="clip g" data-start="11.68" data-duration="0.56" data-track-index="1" data-layout-ignore>
+      <svg width="620" height="620" viewBox="0 0 620 620">
+        <path id="g-x1" d="M80 80 L540 540" stroke="#FF3B3B" stroke-width="36" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        <path id="g-x2" d="M540 80 L80 540" stroke="#FF3B3B" stroke-width="36" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      </svg>
+    </div>
+
+    <!-- 3 dalam 1: tiles 1 2 3 that turn into the three label claims -->
+    <div id="g-feat" class="clip g it" data-start="16.83" data-duration="3.09" data-track-index="1">
+      <div class="tile" id="g-f1"><div class="big num" id="g-f1n">1</div><div class="val" id="g-f1v">BERSIHKAN<br>HAMA</div></div>
+      <div class="tile" id="g-f2"><div class="big num" id="g-f2n">2</div><div class="val" id="g-f2v">KAWAL<br>MINYAK</div></div>
+      <div class="tile" id="g-f3"><div class="big num" id="g-f3n">3</div><div class="val" id="g-f3v">KURANG<br>GATAL</div></div>
+    </div>
+
+    <!-- steps on the shower B-roll: badge + typed title -->
+    <div id="g-st1" class="clip g step it" data-start="19.92" data-duration="0.72" data-track-index="1">
+      <div class="badge" id="g-b1">1</div><div class="tt" id="g-t1">PAM SIKIT</div>
+    </div>
+    <div id="g-st2" class="clip g step it" data-start="20.64" data-duration="0.77" data-track-index="1">
+      <div class="badge" id="g-b2">2</div><div class="tt" id="g-t2">BUIH LEMBUT</div>
+    </div>
+    <div id="g-st3" class="clip g step it" data-start="21.41" data-duration="0.62" data-track-index="1">
+      <div class="badge" id="g-b3">3</div><div class="tt" id="g-t3">BILAS</div>
+    </div>
+
+    <!-- CTA -->
+    <div id="g-cta" class="clip g it" data-start="28.65" data-duration="2.95" data-track-index="1">
+      <div id="g-cta-in">
+        <div id="g-cta-icon">
+          <svg width="80" height="88" viewBox="0 0 80 88">
+            <path d="M24 30 C 24 8, 56 8, 56 30" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round" />
+            <path d="M8 28 L72 28 L77 80 Q 77 85 72 85 L8 85 Q 3 85 3 80 Z" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round" />
+          </svg>
+          <svg id="g-tap" width="120" height="120" viewBox="-60 -60 120 120" style="position:absolute;left:0;top:0">
+            <circle id="g-tap1" r="44" fill="none" stroke="#fff" stroke-width="6" />
+          </svg>
+        </div>
+        <div>
+          <div class="a" id="g-cta-a">TEKAN</div>
+          <div class="b" id="g-cta-b"><span class="c">B</span><span class="c">E</span><span class="c">G</span><span class="c">&nbsp;</span><span class="c">K</span><span class="c">U</span><span class="c">N</span><span class="c">I</span><span class="c">N</span><span class="c">G</span></div>
+          <div class="a" id="g-cta-d">KAT BAWAH NI &#8595;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const POP = (sel, t, from) => tl.fromTo(sel, { scale: 0, opacity: 0, ...(from || {}) }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "back.out(2.2)" }, t);
+
+    for (const [id, t] of [["#g-x1", 11.72], ["#g-x2", 11.86]]) {
+      tl.set(id, { opacity: 0 }, 0); tl.set(id, { opacity: 1 }, t);
+    }
+
+    // light leaks: flare up over the cut, sweep, fade
+    for (const [id, t] of [["#g-leak1", 6.75], ["#g-leak2", 12.04]]) {
+      tl.fromTo(id, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, t);
+      tl.to(id, { opacity: 0, x: -160, duration: 0.38, ease: "power2.in" }, t + 0.2);
+    }
+
+    // symptoms: title, then one card per spoken word
+    tl.fromTo("#g-symp-t", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 4.04);
+    POP("#g-s1", 4.70, { y: 20 }); POP("#g-s2", 5.48, { y: 20 }); POP("#g-s3", 6.12, { y: 20 });
+    tl.to("#g-symp", { opacity: 0, y: -20, duration: 0.12, ease: "power2.in" }, 6.8);
+
+    // causes
+    POP("#g-c1", 7.02, { y: 20 }); POP("#g-c2", 7.68, { y: 20 }); POP("#g-c3", 8.34, { y: 20 });
+    tl.to("#g-cause", { opacity: 0, y: -20, duration: 0.1, ease: "power2.in" }, 9.08);
+
+    // red X on "tak cukup"
+    tl.fromTo("#g-x1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.16, ease: "power2.out" }, 11.72);
+    tl.fromTo("#g-x2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.16, ease: "power2.out" }, 11.86);
+    tl.fromTo("#g-x", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 11.86);
+
+    // tiles: numbers pop on "bantu", then each turns into its word
+    POP("#g-f1", 16.87); POP("#g-f2", 16.93); POP("#g-f3", 16.99);
+    for (const [n, v, t] of [["#g-f1n", "#g-f1v", 17.2], ["#g-f2n", "#g-f2v", 18.06], ["#g-f3n", "#g-f3v", 18.84]]) {
+      tl.set(v, { opacity: 0 }, 0);
+      tl.to(n, { scale: 0.3, opacity: 0, duration: 0.08, ease: "power2.in" }, t);
+      tl.fromTo(v, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.6)" }, t + 0.06);
+    }
+    tl.to("#g-feat", { opacity: 0, scale: 0.95, duration: 0.1, ease: "power2.in" }, 19.8);
+
+    // step badges: badge pops, title types in
+    for (const [b, tt, t] of [["#g-b1", "#g-t1", 19.96], ["#g-b2", "#g-t2", 20.68], ["#g-b3", "#g-t3", 21.47]]) {
+      POP(b, t, { rotation: -30 });
+      tl.fromTo(tt, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.18, ease: "power3.out" }, t + 0.08);
+    }
+
+    // CTA
+    tl.fromTo("#g-cta-in", { y: 50, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 28.65);
+    tl.fromTo("#g-cta-a", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 28.7);
+    tl.fromTo("#g-cta-b .c", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.16, ease: "back.out(2)", stagger: 0.02 }, 28.98);
+    tl.fromTo("#g-cta-d", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18 }, 29.46);
+    for (const t of [29.02, 30.70]) {
+      tl.fromTo("#g-cta-icon", { scale: 1 }, { scale: 0.88, duration: 0.07, ease: "power2.in" }, t);
+      tl.to("#g-cta-icon", { scale: 1, duration: 0.22, ease: "back.out(2.5)" }, t + 0.07);
+      tl.fromTo("#g-tap1", { scale: 0.5, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 0.42, ease: "power2.out" }, t);
+    }
+
+    window.__timelines["gfx"] = tl;
+  </script>
+</template>
