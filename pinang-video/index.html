@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25},{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions)","default":0,"min":0,"max":1,"step":1}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#world,#ui{position:absolute;inset:0}
+#ui{z-index:2}
+html.clean #cap{display:none!important}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.92) 7%,rgba(5,7,11,.15) 20%,rgba(5,7,11,0) 36%,rgba(5,7,11,0) 70%,rgba(5,7,11,.55) 88%,#05070b 100%)}
+#tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.55) 100%);opacity:0}
+#arcs{position:absolute;inset:0}
+.el{position:absolute;display:none}
+/* captions: bottom band */
+#cap{position:absolute;top:1490px;left:60px;right:60px;text-align:center;font:700 48px/1.15 Inter;letter-spacing:-.5px;z-index:5;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#cap span{white-space:pre}
+#cap::before{content:"";position:absolute;left:-20px;right:-20px;top:-18px;bottom:-18px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.55) 30%,rgba(5,7,11,.55) 70%,rgba(5,7,11,0));z-index:-1;border-radius:20px}
+/* pins */
+.pin{transform:translate(-13px,-50%);flex-direction:row;align-items:center}
+.lab{font:700 21px/1 Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:7px 10px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 17px/1 Mono;letter-spacing:1.5px;color:#0b0d12;background:#fff;padding:5px 8px 4px;border-radius:3px;white-space:nowrap}
+.sub.red{background:#ff2d46;color:#fff}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff;margin-right:10px;flex:none}
+.dot.red{border-color:#ff2d46}
+.gate{font:700 20px Mono;letter-spacing:2px;color:#fff;background:#d01e33;padding:7px 12px;border-radius:5px;box-shadow:0 6px 18px rgba(0,0,0,.6);white-space:nowrap}
+.ico{font-size:110px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6));transform-origin:50% 50%}
+/* title */
+.title{left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.title .a{font:800 50px Inter;letter-spacing:3px}.title .b{font:800 160px/1 Inter;letter-spacing:-5px;color:#ff2d46;white-space:nowrap}
+.title .c{font:800 52px Inter;letter-spacing:5px;margin-top:16px}.title .ln{width:540px;height:6px;background:#ff2d46;margin:22px auto 0;transform-origin:center}
+.hypo{left:0;right:0;top:240px;text-align:center;font:700 30px Mono;letter-spacing:4px;color:#ffcf4a;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+/* photo */
+.photo{border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);background:#222}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.photo .src{position:absolute;left:12px;bottom:12px;right:12px;font:700 15px Mono;color:#fff;background:rgba(0,0,0,.65);padding:5px 9px;border-radius:4px;letter-spacing:1px}
+/* news card */
+.card{left:160px;width:760px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.hd b{font:800 26px Inter;letter-spacing:.5px}.hd b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 18px Mono;letter-spacing:2px;color:#9aa3ad;font-style:normal}
+.bd{position:relative;background:#fff;color:#111;padding:22px 28px 16px;font:400 46px/1.18 Serif}
+mark{color:#111;background:linear-gradient(rgba(255,64,110,.45),rgba(255,64,110,.45)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.ft{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+.nchip{left:110px;right:110px;background:#fff;color:#111;border-radius:12px;padding:14px 20px;font:400 30px/1.2 Serif;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.nchip b{display:block;font:700 16px Mono;color:#d01e33;letter-spacing:2px;margin-bottom:6px}
+/* stat */
+.stat{left:160px;width:760px;background:rgba(10,12,17,.94);border-radius:16px;padding:30px 40px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stat .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}
+.stat .n{font:italic 700 200px/1 Serif;color:#ff2d46;margin:10px 0 4px}
+.stat .u{font:800 40px Inter;color:#fff;letter-spacing:.5px}
+.stat .bar{height:5px;background:#2a2f38;margin-top:22px;border-radius:3px;overflow:hidden}.stat .bar div{height:100%;background:#ff2d46;width:0}
+.stamp{font:800 46px Inter;letter-spacing:3px;color:#ff2d46;border:6px solid #ff2d46;border-radius:8px;padding:6px 18px;background:rgba(10,12,17,.75);white-space:nowrap}
+.scene{left:60px;width:960px;background:rgba(10,12,17,.92);border-radius:18px;padding:16px 30px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.scene .sl{display:flex;justify-content:space-between;font:700 18px Mono;color:#ffcf4a;letter-spacing:1.5px;padding:0 10px}
+.arrowtag{font:800 30px Inter;color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);white-space:nowrap}.arrowtag.r{background:#d01e33}
+.bubl{font:800 34px Inter;color:#111;background:#fff;padding:14px 22px;border-radius:26px 26px 26px 6px;box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap}
+.vs{left:60px;right:60px;display:flex;align-items:center;justify-content:center;gap:24px}
+.optx{width:400px;height:330px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:110px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.optx b{font:800 56px Inter;color:#fff}.optx i{font:700 20px Mono;font-style:normal;color:rgba(255,255,255,.85);letter-spacing:1.5px;margin-top:8px}
+.optx.a{background:linear-gradient(160deg,#d9a21a,#8a5a00)}.optx.b{background:linear-gradient(160deg,#1f7ae0,#0b3d7a)}
+.komen{left:0;right:0;text-align:center;font:800 60px Inter;color:#ffce00;letter-spacing:4px;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+.flag{width:78px;height:52px;border-radius:4px;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);overflow:hidden}.flag svg{width:100%;height:100%;display:block}
+.fpin{flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-100%)}
+.tl3{position:absolute;display:flex;justify-content:space-between;align-items:flex-start}.tl3 .d{position:relative;z-index:1;text-align:center}.tl3 .d b{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;background:#3a404b;box-shadow:0 0 0 8px rgba(255,255,255,.08)}.tl3 .d.on b{background:#ffcf4a;box-shadow:0 0 0 8px rgba(255,207,74,.3)}.tl3 .d.r b{background:#ff2d46;box-shadow:0 0 0 8px rgba(255,45,70,.3)}.tl3 .d i{display:block;font:800 40px Inter;font-style:normal;color:#fff}.tl3 .d u{display:block;font:700 20px Mono;text-decoration:none;color:#ffcf4a;letter-spacing:2px;margin-top:6px}.tl3 .d.r u{color:#ff2d46}
+.tl3 .ln{position:absolute;left:120px;right:120px;top:15px;height:6px;background:#3a404b}.tl3 .ln div{height:100%;background:linear-gradient(90deg,#ffcf4a,#ff2d46);width:0}
+/* ---- pinang-video additions ---- */
+.yr{position:absolute;left:0;right:0;text-align:center;font:italic 700 210px/1 Serif;color:#ffcf4a;text-shadow:0 10px 40px rgba(0,0,0,.85)}
+.yr small{display:block;font:700 24px Mono;font-style:normal;letter-spacing:5px;color:#fff;margin-top:6px}
+.tok{position:absolute;width:330px;background:rgba(10,12,17,.95);border-radius:16px;padding:12px 12px 16px;box-shadow:0 24px 60px rgba(0,0,0,.7);transform:rotate(-3deg)}
+.tok img{width:306px;height:360px;object-fit:cover;border-radius:10px;display:block;border:3px solid #fff}
+.tok b{display:block;font:800 30px Inter;color:#fff;margin-top:12px;line-height:1.05}.tok i{display:block;font:700 16px Mono;font-style:normal;color:#ffcf4a;letter-spacing:1.5px;margin-top:8px;line-height:1.35}
+.tok .cr{font:700 11px Mono;color:#8a929b;letter-spacing:.5px;margin-top:8px}
+.parch{position:absolute;left:110px;width:700px;background:linear-gradient(160deg,#f3e7c9,#e2cfa1);border-radius:10px;padding:30px 36px 26px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:rotate(-2deg);color:#3b2a14}
+.parch .dk{font:700 17px Mono;letter-spacing:4px;color:#7a5a2c;text-align:center}.parch .dt{font:700 58px/1 Serif;text-align:center;margin:10px 0 6px}
+.parch .dy{font:italic 700 30px Serif;text-align:center;color:#8a1a12}
+.parch .ls div{font:400 28px/1.55 Serif;color:#5a4428;border-bottom:1px dashed #b89c66}.parch .ls div.hl{color:#2a1a08;font-weight:700;background:rgba(255,64,110,.4);padding:0 8px;border-radius:4px}
+.parch .sig{display:flex;justify-content:space-between;margin-top:16px;font:italic 400 30px Serif;color:#3b2a14}.parch .seal{position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(#c8312a,#7d140f);box-shadow:0 10px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font:800 22px Inter;color:#f3d2b0}
+.coin{position:absolute;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.ctr{position:absolute;left:110px;right:110px;background:rgba(10,12,17,.94);border-radius:16px;padding:20px 26px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;gap:24px}
+.ctr .o{font:800 64px Inter;color:#9aa3ad;text-decoration:line-through;text-decoration-color:#ff2d46;text-decoration-thickness:6px}.ctr .ar{font:800 54px Inter;color:#fff}.ctr .n2{font:italic 700 110px/1 Serif;color:#ffcf4a}
+.ctr .lb2{position:absolute;top:-16px;left:26px;font:700 16px Mono;letter-spacing:2px;color:#111;background:#ffcf4a;padding:4px 10px;border-radius:4px}
+.big2{position:absolute;left:60px;right:60px;background:rgba(10,12,17,.95);border-radius:18px;padding:24px 20px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);border:3px solid #ffcf4a}
+.big2 .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}.big2 .from{font:800 52px Inter;color:#9aa3ad;margin-top:10px;text-decoration:line-through;text-decoration-color:#ff2d46;text-decoration-thickness:5px}
+.big2 .to{font:italic 700 132px/1.05 Serif;color:#ffcf4a;text-shadow:0 0 40px rgba(255,200,60,.35)}.big2 .x{display:inline-block;font:800 34px Inter;color:#fff;background:#ff2d46;padding:6px 16px;border-radius:8px;margin-top:6px}
+.flow{position:absolute;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.flow div{width:270px;background:rgba(10,12,17,.94);border-radius:16px;padding:16px 8px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);border-top:5px solid #ffcf4a}
+.flow div i{display:block;font-size:72px;font-style:normal}.flow div b{display:block;font:800 26px Inter;color:#fff;margin-top:6px}.flow div.no{border-top-color:#ff2d46;opacity:.9}.flow div.no b{text-decoration:line-through;text-decoration-color:#ff2d46;text-decoration-thickness:4px}
+.flow span{font:800 50px Inter;color:#ffcf4a}
+.vbar{position:absolute;left:90px;right:90px;background:rgba(10,12,17,.94);border-radius:16px;padding:20px 30px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vbar .k{font:700 20px Mono;letter-spacing:3px;color:#c9d0d8;text-align:center;margin-bottom:10px}
+.vbar .cols{display:flex;align-items:flex-end;justify-content:space-around;height:330px;border-bottom:3px solid #3a404b}
+.vbar .c{width:170px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.vbar .c u{text-decoration:none;font:800 34px Inter;color:#fff;margin-bottom:8px}
+.vbar .c div{width:120px;border-radius:8px 8px 0 0;background:#5b6573}.vbar .c.hot div{background:linear-gradient(#ff2d46,#a5101f);box-shadow:0 0 30px rgba(255,45,70,.5)}.vbar .c.hot u{color:#ff2d46;font-size:44px}
+.vbar .yrs{display:flex;justify-content:space-around;font:700 22px Mono;color:#9aa3ad;letter-spacing:2px;margin-top:10px}
+.art{position:absolute;left:0;right:0;text-align:center}.art span{display:inline-block;font:800 34px Inter;color:#111;background:#fff;padding:10px 20px;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.6)}.art span b{color:#d01e33}
+/* outro */
+#outro{inset:0;background:rgba(5,7,11,.7)}
+#outro .box{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;color:#fff;margin-left:-40px}
+#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .fol .h{font:800 30px Inter}
+#outro .fol .btn{font:800 28px Inter;background:#ff2d46;border-radius:10px;padding:14px 28px;min-width:190px;text-align:center}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="87.71" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="87.71" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="87.71" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="vig"></div>
+    <div id="tint"></div>
+    <svg id="arcs" width="1080" height="1920"><defs><filter id="gw"><feGaussianBlur stdDeviation="5"/></filter><filter id="ds"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#000" flood-opacity=".6"/></filter></defs><g id="arcg"></g></svg>
+    <div id="pins"></div>
+    <div id="cards"></div>
+    <div id="cap"></div>
+    <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">FAKTA DUNIA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="84.72" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="87.71" data-track-index="6" data-volume="0.5"></audio>
+</div>
+
+<script>
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld;
+  window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, T, CAPS } from "./assets/story.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const LAYER = Number(vars.layer) || 0;
+if (LAYER === 1) document.documentElement.classList.add("clean");
+const scale = Number(vars.previewScale) || 1;
+await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px Serif", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
+const IMGS = ["light-statue.jpg", "pen1810.jpg", "dollar.png", "merdeka1957.jpg", "sanusi.jpg", "chow.jpg"];
+await Promise.all(IMGS.map((s) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = "assets/archive/" + s; })));
+const W = 1080, H = 1920;
+const g = await createGlobe(document.getElementById("gl"), { W, H, base: "assets/", scale, patches: [
+  { url: "tex/s2-pen.png", lon0: 99, lon1: 106, lat0: -1, lat1: 7, feather: 0.1 },
+  { url: "tex/s2-pg.jpg", lon0: 99.85, lon1: 100.85, lat0: 4.95, lat1: 5.95, feather: 0.14 }] });
+const topo = await (await fetch("assets/geo/countries-10m.json")).json();
+const countries = topojson.feature(topo, topo.objects.countries).features;
+const TH = countries.find((c) => +c.id === 764);
+const ST = (await (await fetch("assets/geo/my-states.json")).json()).features;
+const S_ = (n) => ST.find((f) => f.properties.name === n);
+const KEDAH = S_("Kedah"), PG = S_("Pulau Pinang");
+const ISLAND = { type: "Polygon", coordinates: PG.geometry.coordinates.find((p) => Math.max(...p[0].map((c) => c[0])) < 100.35) };
+const SPERAI = { type: "Polygon", coordinates: PG.geometry.coordinates.find((p) => Math.max(...p[0].map((c) => c[0])) > 100.35) };
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eback = (x) => { const c1 = 1.70158, c3 = c1 + 1; x = clamp(x); return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = 0.35, fo = 0.35) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+
+// ---------------- globe layers ----------------
+const borders = g.layer("borders", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 80, ppd: 12 }), bordersF = g.layer("bordersF", 1, { lon0: 92, lon1: 112, lat0: -2, lat1: 16, ppd: 90 });
+for (const L of [borders, bordersF]) { const c = L.ctx; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = L === borders ? 1 : 1.6; c.lineJoin = "round";
+  for (const f of countries) { const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [];
+    c.beginPath(); for (const poly of polys) for (const ring of poly) ring.forEach(([lo, la], i) => { (i && Math.abs(lo - ring[i - 1][0]) < 180) ? c.lineTo(L.ox(lo), L.oy(la)) : c.moveTo(L.ox(lo), L.oy(la)); }); c.stroke(); }
+  L.tex.needsUpdate = true; }
+const RW = { lon0: 98.8, lon1: 104.4, lat0: 1.6, lat1: 7.4, ppd: 220 }, RK = { lon0: 99.5, lon1: 101.3, lat0: 4.9, lat1: 6.8, ppd: 600 }, RP = { lon0: 99.9, lon1: 100.8, lat0: 4.95, lat1: 5.95, ppd: 1500 };
+const Lst = g.layer("stl", 2, RW); { const L = Lst, c = L.ctx; c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 2; c.lineJoin = "round"; for (const f of ST) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const Lth = g.layer("th", 3, { lon0: 97, lon1: 106, lat0: 5.4, lat1: 14.5, ppd: 90 }); { const L = Lth, c = L.ctx; c.save(); L.path(TH.geometry); c.clip("evenodd");
+  c.fillStyle = "rgba(190,18,40,.55)"; c.fillRect(0, 0, L.OW, L.OH); c.fillStyle = "rgba(60,0,8,.35)"; for (let y = 0; y < L.OH; y += 6) c.fillRect(0, y, L.OW, 2.5);
+  c.restore(); c.strokeStyle = "#ff3d55"; c.lineWidth = 3; L.path(TH.geometry); c.stroke(); L.tex.needsUpdate = true; }
+const Lkd = g.layer("kd", 4, RK); { const L = Lkd, c = L.ctx; c.save(); L.path(KEDAH.geometry); c.clip("evenodd"); c.globalAlpha = 0.62; c.fillStyle = "#d4001f"; c.fillRect(0, 0, L.OW, L.OH);
+  c.restore(); c.shadowColor = "#ff5d70"; c.shadowBlur = 20; c.strokeStyle = "#ff5d70"; c.lineWidth = 5; L.path(KEDAH.geometry); c.stroke(); c.shadowBlur = 0; L.tex.needsUpdate = true; }
+function pgLayer(name, z, parts, mode) { const L = g.layer(name, z, RP), c = L.ctx; c.lineJoin = "round";
+  for (const geo of parts) { c.save(); L.path(geo); c.clip("evenodd");
+    if (mode === "flag") { const x0 = L.ox(100.17), x1 = L.ox(100.57), w = (x1 - x0) / 3; [["#41b6e6", 0], ["#ffffff", 1], ["#ffd200", 2]].forEach(([col, i]) => { c.fillStyle = col; c.globalAlpha = .62; c.fillRect(x0 + i * w, 0, w + 1, L.OH); }); }
+    else { c.fillStyle = "rgba(255,196,40,.5)"; c.fillRect(0, 0, L.OW, L.OH); c.fillStyle = "rgba(255,230,150,.12)"; for (let y = 0; y < L.OH; y += 10) c.fillRect(0, y, L.OW, 4); }
+    c.restore(); }
+  const col = mode === "flag" ? "#ffffff" : "#ffe08a"; c.globalAlpha = 1; c.shadowColor = col; c.shadowBlur = 24; c.strokeStyle = col; c.lineWidth = 6; for (const geo of parts) { L.path(geo); c.stroke(); } c.shadowBlur = 0; L.tex.needsUpdate = true; return L; }
+const Lpi = pgLayer("pi", 5, [ISLAND], "gold"), Lsp = pgLayer("sp", 6, [SPERAI], "gold"), Lpf = pgLayer("pf", 7, [ISLAND, SPERAI], "flag");
+for (const L of [Lst, Lth, Lkd, Lpi, Lsp, Lpf]) L.mesh.material.opacity = 0;
+
+// ---------------- camera ----------------
+const V_N = [4.9, 100.95, 0.32, 8, 0.17], V_KP = [5.75, 100.55, 0.13, 10, 0.2], V_PG = [5.42, 100.37, 0.05, 10, 0.15], V_SI = [8.6, 100.9, 0.8, 6, 0.1], V_BT = [5.65, 100.45, 0.1, 10, 0.2];
+const K = [
+  [0, 7, 104, 4.2, 6, 0.12], [1.4, ...V_N], [T.n240 - 0.2, 4.95, 100.9, 0.3, 8, 0.17], [T.y1786 + 0.2, ...V_PG], [T.harapan - 0.4, 5.42, 100.37, 0.047, 10, 0.15],
+  [T.siam - 0.3, ...V_SI], [T.datang + 0.3, 8.5, 100.9, 0.76, 6, 0.1], [T.y1791 + 0.5, ...V_BT], [T.lepas - 0.2, 5.65, 100.45, 0.094, 10, 0.2],
+  [T.perjanjian + 0.4, ...V_PG], [T.malaysia - 0.3, 5.42, 100.38, 0.052, 10, 0.15], [T.merdeka + 0.6, ...V_N], [T.tapi_kedah - 0.2, 4.95, 100.9, 0.3, 8, 0.17],
+  [T.tapi_kedah + 0.9, ...V_KP], [T.pg_jawab - 0.3, 5.75, 100.55, 0.122, 10, 0.2], [T.pg_jawab + 0.8, ...V_PG], [T.jadi - 0.2, 5.42, 100.37, 0.047, 10, 0.15],
+  [T.jadi + 1.0, ...V_KP], [DURATION, 5.75, 100.6, 0.15, 10, 0.2],
+];
+const ZP = [[T.juta1, -0.1, 0.5], [T.n240, -0.08, 0.4], [T.francis, -0.06, 0.5], [T.siam, -0.08, 0.4], [T.datang, -0.08, 0.4], [T.gagal, -0.12, 0.4], [T.d6000, -0.06, 0.4],
+  [T.d10000, -0.08, 0.4], [T.berhenti, -0.06, 0.4], [T.r10000, -0.08, 0.4], [T.juta10, -0.12, 0.5], [T.bukan1, -0.08, 0.4], [T.cukup, -0.08, 0.4], [T.n300, -0.12, 0.5],
+  [T.mahkamah1, -0.08, 0.4], [T.sewa, -0.08, 0.4], [T.mahkamah2, -0.08, 0.4], [T.dihentikan, 0.06, 0.4]];
+function zoomMod(t) { let m = 0; for (const [a, amt, hold] of ZP) { const x = t - a + 0.08; if (x < 0 || x > hold + 1.6) continue;
+  m += amt * ease(clamp(x / 0.3)) * (1 - ease(clamp((x - 0.3 - hold) / 1.3))); } return (1 + m) * (1 - 0.03 * Math.sin(t * 0.9)); }
+function cam(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const A = K[i], B = K[i + 1], u = ease(clamp((t - A[0]) / (B[0] - A[0]))), L = (k) => A[k] + (B[k] - A[k]) * u;
+  const d = Math.exp(Math.log(A[3]) + (Math.log(B[3]) - Math.log(A[3])) * u);
+  return { lat: L(1), lon: L(2), dist: d * zoomMod(t), tilt: L(4), yShift: L(5) };
+}
+
+// ---------------- HTML helpers ----------------
+const pinWrap = document.getElementById("pins"), cardWrap = document.getElementById("cards"), arcg = document.getElementById("arcg");
+const mk = (parent, cls, html) => { const e = document.createElement("div"); e.className = "el " + cls; e.innerHTML = html; parent.appendChild(e); return e; };
+const at = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+const show = (el, t, a, b, top, disp = "block") => { const k = win(t, a, b, 0.3, 0.25); if (k <= 0) { el.style.display = "none"; return 0; }
+  el.style.display = disp; el.style.opacity = k; if (top != null) el.style.top = top + 50 * (1 - eout((t - a) / 0.4)) + "px"; return k; };
+const pop = (el, t, a, b, disp = "block") => { const k = win(t, a, b, 0.15, 0.25); if (k <= 0) { el.style.display = "none"; return 0; } el.style.display = disp; el.style.opacity = k; return eback((t - a) / 0.35); };
+const dropIn = (el, t, a, b, x, y, rot = -2) => { const k = win(t, a, b, 0.15, 0.3); if (k <= 0) { el.style.display = "none"; return 0; } const u = eback((t - a) / 0.5);
+  el.style.display = "block"; el.style.opacity = k; at(el, x, y - 700 * (1 - u)); el.style.transform = `rotate(${rot + 6 * (1 - clamp(u))}deg)`; return k; };
+const stampAt = (el, t, a, b, x, y, rot = -8) => { const u = pop(el, t, a, b); if (u) { at(el, x, y); el.style.transform = `rotate(${rot}deg) scale(${1.8 - 0.8 * clamp(u)})`; } return u; };
+const sweep = (m, t, a, d = 0.6) => { m.style.backgroundSize = `${100 * eout((t - a) / d)}% 100%`; };
+const loc = (txt, sub, red) => `<div class="dot ${red ? "red" : ""}"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">${txt}</div>${sub ? `<div class="sub ${red ? "red" : ""}">${sub}</div>` : ""}</div>`;
+const EIC = `<svg viewBox="0 0 39 26">${Array.from({ length: 13 }, (_, i) => `<rect y="${i * 2}" width="39" height="2" fill="${i % 2 ? "#fff" : "#c8102e"}"/>`).join("")}<g><rect width="16" height="12" fill="#012169"/><path d="M0 0L16 12M16 0L0 12" stroke="#fff" stroke-width="2.4"/><path d="M8 0V12M0 6H16" stroke="#fff" stroke-width="3.4"/><path d="M8 0V12M0 6H16" stroke="#c8102e" stroke-width="1.8"/></g></svg>`;
+function mkPhoto(src, label, w, h) { const e = mk(cardWrap, "photo", `<img src="assets/archive/${src}"><div class="src">${label}</div>`); e.style.width = w + "px"; e.style.height = h + "px"; return e; }
+const mkTok = (src, nm, rl, cr, pos) => mk(cardWrap, "tok", `<img src="assets/archive/${src}" style="object-position:${pos}"><b>${nm}</b><i>${rl}</i><div class="cr">${cr}</div>`);
+const mkCard = (outlet, date, head, foot) => mk(cardWrap, "card", `<div class="hd"><b>${outlet}</b><i>${date}</i></div><div class="bd">${head}<div class="ft">${foot}</div></div>`);
+const ALOR = [6.12, 100.37], PUTRA = [2.93, 101.69], GT = [5.414, 100.335], BKK = [13.75, 100.5], PRAI = [5.37, 100.4], KKEDAH = [6.1, 100.29];
+const PINS = [
+  { ll: PUTRA, txt: "PUTRAJAYA", sub: "DUIT PERSEKUTUAN", a: T.persekutuan1 - 0.2, b: T.n240 + 0.6 },
+  { ll: ALOR, txt: "ALOR SETAR", sub: "KERAJAAN KEDAH", red: 1, a: T.kedah1 - 0.3, b: T.n240 + 0.6 },
+  { ll: GT, txt: "PULAU PINANG", sub: "?", red: 1, flip: 1, a: T.pulau1 - 0.2, b: T.n240 + 0.6 },
+  { ll: [5.38, 100.47], txt: "SEBERANG PERAI", sub: "+1800", red: 1, a: T.seberang - 0.2, b: T.malaysia - 0.3 },
+  { ll: PUTRA, txt: "PUTRAJAYA", sub: "PERSEKUTUAN", a: T.y2018 + 0.2, b: T.tapi_kedah },
+  { ll: ALOR, txt: "ALOR SETAR", sub: "KEDAH", red: 1, a: T.y2018 + 0.2, b: T.tapi_kedah },
+  { ll: ALOR, txt: "ALOR SETAR", sub: "KERAJAAN KEDAH", red: 1, a: T.tapi_kedah + 0.9, b: T.pg_jawab - 0.3 },
+  { ll: GT, txt: "GEORGE TOWN", sub: "NEGERI PULAU PINANG", flip: 1, a: T.pg_jawab + 0.8, b: T.jadi - 0.2 },
+].map((p) => { const el = mk(pinWrap, "pin", loc(p.txt, p.sub, p.red)); if (p.flip) { el.style.flexDirection = "row-reverse"; el.firstElementChild.style.margin = "0 0 0 10px"; el.lastElementChild.style.alignItems = "flex-end"; } return { ...p, el }; });
+const ringEl = mk(pinWrap, "", ""); ringEl.style.cssText += "width:120px;height:120px;border-radius:50%;border:6px solid #ffcf4a;box-shadow:0 0 30px 8px rgba(255,207,74,.55)";
+
+// S1 hook
+const t1 = mk(cardWrap, "title", `<div class="a" style="font-size:44px">SETIAP TAHUN</div><div class="b" style="font-size:190px;color:#ffcf4a">RM10<span style="color:#ff2d46"> JUTA</span></div><div class="c" style="font-size:42px">SEBAB SATU PULAU?</div><div class="ln"></div>`), [t1a, t1b, t1c, t1l] = t1.children;
+// S2 1786
+const yr2 = mk(cardWrap, "yr", `1786<small style="font-size:18px">SYARIKAT HINDIA<br>TIMUR INGGERIS</small>`); yr2.style.cssText += "left:560px;right:20px;font-size:150px";
+const fpin = mk(pinWrap, "pin fpin", `<div class="flag">${EIC}</div><div class="lab">TANJUNG PENAGA</div><div class="sub">17 OGOS 1786</div>`);
+const tokL = mkTok("light-statue.jpg", "FRANCIS LIGHT", "PEDAGANG · WAKIL SYARIKAT<br>HINDIA TIMUR INGGERIS", "FOTO PATUNG: SHANKAR S. / CC BY 2.0", "45% 8%");
+const p1810 = mkPhoto("pen1810.jpg", "LUKISAN 1810 · 'PULO PENANG' · DOMAIN AWAM", 610, 370);
+const st2 = mk(cardWrap, "stamp", "DISERAHKAN");
+// S3 Siam / 1791
+const siamTag = mk(pinWrap, "arrowtag r", "⚔️ ANCAMAN SIAM"); siamTag.style.fontSize = "40px";
+const shield = mk(pinWrap, "", `<div style="position:absolute;left:0;top:0;font-size:120px;filter:drop-shadow(0 0 20px rgba(255,200,60,.7))">🛡️</div><div class="sx" style="position:absolute;left:25px;top:0;font:800 140px Inter;color:#ff2d46;text-shadow:0 6px 20px #000">✕</div>`), shX = shield.querySelector(".sx");
+const hy3 = mk(cardWrap, "hypo", "JANJI BRITISH?");
+const yr3 = mk(cardWrap, "yr", `1791<small>SULTAN KEDAH CUBA AMBIL BALIK</small>`); yr3.style.cssText += "font-size:170px";
+const battle = mk(cardWrap, "scene", `<svg width="900" height="330" viewBox="0 0 900 330">
+  <rect x="0" y="230" width="900" height="100" fill="#123049"/><path id="bw" d="M0 240 Q60 230 120 240 T240 240 T360 240 T480 240 T600 240 T720 240 T840 240 T960 240" stroke="#3a7bd5" stroke-width="3" fill="none"/>
+  <path d="M560 230 L900 230 L900 150 Q760 110 640 150Z" fill="#2c4a2a"/><g transform="translate(700,110)"><rect x="0" y="40" width="150" height="80" fill="#8a7a5a" stroke="#f3e7c9" stroke-width="3"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="${i * 32}" y="26" width="20" height="16" fill="#8a7a5a" stroke="#f3e7c9" stroke-width="2"/>`).join("")}<rect x="70" y="-40" width="4" height="70" fill="#f3e7c9"/><g transform="translate(74,-40)">${EIC.replace('<svg viewBox="0 0 39 26">', "").replace("</svg>", "")}</g><circle cx="-6" cy="86" r="12" fill="#222"/><rect x="-40" y="80" width="40" height="12" fill="#222"/></g>
+  <g id="boats">${[60, 190, 320].map((x, i) => `<g class="bt" data-x="${x}" data-y="${190 + i * 8}"><path d="M-50 30 L60 30 L45 50 L-40 50Z" fill="#6b3f1a" stroke="#f3e7c9" stroke-width="2"/><rect x="2" y="-40" width="4" height="70" fill="#f3e7c9"/><path d="M6 -36 L44 -10 L6 14Z" fill="#d4001f"/>${[0, 1, 2].map((k) => `<circle cx="${-30 + k * 22}" cy="20" r="8" fill="#e9eef3"/>`).join("")}</g>`).join("")}</g>
+  <circle id="ball" r="9" fill="#111" stroke="#ffb347" stroke-width="3" opacity="0"/>
+  <text id="boom1" x="600" y="110" font-size="80" opacity="0">💥</text><text id="boom2" x="300" y="200" font-size="70" opacity="0">💥</text><text id="smoke" x="640" y="160" font-size="54" opacity="0">💨</text>
+  </svg><div class="sl"><span>KEDAH · 1791</span><span>CUBA AMBIL BALIK</span><span>KUBU BRITISH</span></div>`);
+const boats = [...battle.querySelectorAll(".bt")], ball = battle.querySelector("#ball"), boom1 = battle.querySelector("#boom1"), boom2 = battle.querySelector("#boom2"), smoke = battle.querySelector("#smoke");
+const st3 = mk(cardWrap, "stamp", "GAGAL"); st3.style.fontSize = "100px";
+// S4 perjanjian
+const ctr = mk(cardWrap, "ctr", `<div class="lb2">BAYARAN SETAHUN · DOLAR SEPANYOL</div><div class="o">$6,000</div><div class="ar">→</div><div class="n2">$10,000</div>`), [, ctrO, ctrA, ctrN] = ctr.children;
+const parch = mk(cardWrap, "parch", `<div class="dk">PULAU PINANG · 1 MEI 1791</div><div class="dt">PERJANJIAN</div><div class="dy">Syarikat Hindia Timur Inggeris ⇄ Sultan Kedah</div>
+  <div class="ls" style="margin-top:14px"><div>Pulau Pinang kekal di tangan Syarikat</div><div><mark>Bayar 6,000 dolar Sepanyol setahun</mark></div><div><mark>1800 · Seberang Perai · naik ke 10,000</mark></div></div>
+  <div class="sig"><span>~ Sultan Kedah</span><span>~ Syarikat</span></div><div class="seal">KEDAH</div>`), [pm1, pm2] = parch.querySelectorAll("mark"), seal = parch.querySelector(".seal");
+const coin = mk(cardWrap, "coin", `<img src="assets/archive/dollar.png" style="width:240px;display:block">`);
+// S5 merdeka
+const tl5 = mk(cardWrap, "tl3", `<div class="ln"><div></div></div>${[["1786", "PULAU"], ["1800", "S. PERAI"], ["1957", "MERDEKA"], ["2018", "?"]].map(([d, u]) => `<div class="d" style="width:240px"><b></b><i>${d}</i><u>${u}</u></div>`).join("")}`);
+tl5.style.cssText += "top:270px;left:40px;right:40px"; const tlN = [...tl5.querySelectorAll(".d")], tlL = tl5.querySelector(".ln div");
+const pMer = mkPhoto("merdeka1957.jpg", "PEMASYHURAN KEMERDEKAAN 1957 · ORHANGHAZI / CC BY-SA 4.0", 440, 590);
+const s5 = mk(cardWrap, "stat", `<div class="k">BAYARAN SETAHUN</div><div class="n" style="font-size:120px">RM10,000</div><div class="u" style="font-size:34px">⏳ SELAMA <span>0</span> TAHUN</div><div class="bar"><div></div></div>`);
+s5.style.cssText += "left:auto;right:50px;width:500px;padding:26px 20px 24px"; const s5n = s5.querySelector(".n"), s5y = s5.querySelector(".u span"), s5u = s5.querySelector(".u"), s5b = s5.querySelector(".bar div");
+const art5 = mk(cardWrap, "art", `<span>PERLEMBAGAAN · <b>PERKARA 167(7)</b></span>`); art5.style.cssText += "left:520px;right:40px";
+const st5 = mk(cardWrap, "stamp", "TAK BERHENTI"); st5.style.fontSize = "54px";
+// S6 twist
+const big2 = mk(cardWrap, "big2", `<div class="k">2018 · KABINET NAIKKAN</div><div class="from">RM10,000</div><div class="to">RM10,000</div><div class="x">×1,000 · SETAHUN</div>`), [, b2f, b2t, b2x] = big2.children;
+const flow = mk(cardWrap, "flow", `<div><i>👥</i><b>DUIT RAKYAT</b></div><span>→</span><div><i>🏛️</i><b>PERSEKUTUAN</b></div><span>→</span><div><i>🌾</i><b>KEDAH</b></div>`), flowK = [...flow.children];
+const st6 = mk(cardWrap, "stamp", "BUKAN PULAU PINANG"); st6.style.fontSize = "40px";
+// S7 Kedah
+const tokS = mkTok("sanusi.jpg", "MUHAMMAD SANUSI MD NOR", "MENTERI BESAR KEDAH", "FOTO: THEGREATREBELLION / CC BY-SA 4.0", "50% 30%");
+const vbar = mk(cardWrap, "vbar", `<div class="k">TUNTUTAN KEDAH · SETAHUN</div><div class="cols"><div class="c"><u>RM10J</u><div></div></div><div class="c"><u>RM100J</u><div></div></div><div class="c hot"><u>RM300J</u><div></div></div></div><div class="yrs"><span>2018</span><span>2021</span><span>2026</span></div>`);
+vbar.style.cssText += "left:400px;right:40px"; const vC = [...vbar.querySelectorAll(".c")];
+const n7 = mkCard("THE STAR", "29 JUL 2026", `Kedah ready to demand <mark>RM300mil</mark> Penang lease review, says Sanusi`, "TAJUK ASAL · THESTAR.COM.MY"), m7 = n7.querySelector("mark");
+const st7a = mk(cardWrap, "stamp", "TAK CUKUP!"); st7a.style.fontSize = "56px";
+const st7 = mk(cardWrap, "stamp", "MAHKAMAH? ⚖️"); st7.style.fontSize = "52px";
+// S8 Penang
+const tokC = mkTok("chow.jpg", "CHOW KON YEOW", "KETUA MENTERI<br>PULAU PINANG", "FOTO: KEDUTAAN AS KL / DOMAIN AWAM", "50% 25%");
+const art8 = mk(cardWrap, "art", `<span>PERLEMBAGAAN · <b>PERKARA 1(2)</b></span>`); art8.style.cssText += "left:40px;right:400px";
+const st8 = mk(cardWrap, "stamp", "BUKAN TANAH SEWA"); st8.style.fontSize = "50px";
+const n8 = mkCard("MALAY MAIL", "12 NOV 2025", `After Kedah’s Sanusi renews claim on Penang, Kon Yeow says <mark>‘see you in court’</mark>`, "TAJUK ASAL · MALAYMAIL.COM"), m8 = n8.querySelector("mark");
+// S9 ending
+const t9 = mk(cardWrap, "title", `<div class="c" style="font-size:44px">BAYARAN UNTUK PULAU PINANG…</div>`);
+const vs = mk(cardWrap, "vs", `<div class="optx a">💰<b>NAIKKAN</b><i>KEDAH PATUT DAPAT LEBIH</i></div><div class="optx b">✋<b>HENTIKAN</b><i>DAH 240 TAHUN, CUKUP</i></div>`), opts = [...vs.children];
+const bubs9 = [["Orang Kedah sini 🙋‍♂️", 70, 1180], ["Team Penang 🏝️", 620, 1200]].map(([s, x, y]) => ({ x, y, el: mk(cardWrap, "bubl", s) }));
+const komen = mk(cardWrap, "komen", "KOMEN ↓");
+
+const capEl = document.getElementById("cap");
+const capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+const outro = document.getElementById("outro"), fade = document.getElementById("fade"), tint = document.getElementById("tint");
+const fbtn = document.getElementById("fbtn"), sbtn = document.getElementById("sbtn"), glEl = document.getElementById("gl");
+
+const P = (ll) => g.project(ll[0], ll[1]);
+// side-bent quadratic between two projected points (lift > 0 bends to the right of travel)
+function arcPts(A, B, lift) { const a = P(A), b = P(B); return [a, { x: (a.x + b.x) / 2 - (b.y - a.y) * lift, y: (a.y + b.y) / 2 + (b.x - a.x) * lift }, b]; }
+const qb = ([a, c, b], u) => ({ x: (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * c.x + u * u * b.x, y: (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * c.y + u * u * b.y });
+function arcSvg(pts, u, col, w, dash, head, glow, off = 0) { if (u <= 0) return ""; const ps = Array.from({ length: 41 }, (_, i) => qb(pts, (i / 40) * u)); const d = "M" + ps.map((o) => `${o.x.toFixed(1)} ${o.y.toFixed(1)}`).join(" L");
+  let s = glow ? `<path d="${d}" stroke="${col}" stroke-width="${w * 2.2}" fill="none" opacity=".45" filter="url(#gw)"/>` : "";
+  s += `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}" stroke-dashoffset="${off}"` : ""} filter="url(#ds)"/>`;
+  if (head) { const h = ps[40], p0 = ps[37], ang = Math.atan2(h.y - p0.y, h.x - p0.x), S = 18 + w * 2; s += `<path d="M${h.x + 6 * Math.cos(ang)} ${h.y + 6 * Math.sin(ang)} L${h.x - S * Math.cos(ang - 0.5)} ${h.y - S * Math.sin(ang - 0.5)} L${h.x - S * Math.cos(ang + 0.5)} ${h.y - S * Math.sin(ang + 0.5)}Z" fill="${col}"/>`; }
+  return s; }
+const coinSvg = (x, y, s = 1, a = 1) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s})" opacity="${a}"><circle r="26" fill="#f2b51a" stroke="#ffe27a" stroke-width="4"/><circle r="18" fill="none" stroke="#b07a00" stroke-width="2"/><text y="8" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#5a3b00">RM</text></g>`;
+function coinFlow(t, k, n, speed, sz) { const A = arcPts(PUTRA, ALOR, 0.2); let s = `<g opacity="${k}">` + arcSvg(A, 1, "rgba(255,207,74,.55)", 6, "4 12", false, false, -t * 40);
+  for (let i = 0; i < n; i++) { const u = (i / n + t * speed) % 1, o = qb(A, u); s += coinSvg(o.x, o.y, sz * (0.8 + 0.2 * Math.sin(u * Math.PI)), clamp(u * 8) * clamp((1 - u) * 8)); } return s + "</g>"; }
+const shipSvg = (x, y, s, bob) => `<g transform="translate(${x.toFixed(1)},${(y + bob).toFixed(1)}) rotate(${(bob * 0.8).toFixed(2)}) scale(${s})"><path d="M-70 20 L70 20 L52 44 L-56 44Z" fill="#3b2a14" stroke="#f3e7c9" stroke-width="3"/><rect x="-4" y="-90" width="6" height="110" fill="#f3e7c9"/><rect x="-40" y="-70" width="6" height="90" fill="#f3e7c9"/><rect x="30" y="-60" width="6" height="80" fill="#f3e7c9"/>
+  <path d="M-36 -64 Q-12 -40 -36 -10Z M2 -84 Q34 -50 2 -6Z M36 -54 Q60 -30 36 0Z" fill="#f8f2e2"/><g transform="translate(4,-104) scale(.9)">${EIC.replace('<svg viewBox="0 0 39 26">', "").replace("</svg>", "")}</g></g>`;
+
+function renderAt(t) {
+  const v = cam(t); g.setView(v);
+  { const f = clamp((v.dist - 1.6) / 0.8); borders.mesh.material.opacity = f; bordersF.mesh.material.opacity = 1 - f; }
+  const kick = (a, amp, k = 6) => (t > a ? amp * Math.exp(-k * (t - a)) : 0);
+  const sh = kick(T.juta1, 8) + kick(T.gagal, 10) + kick(T.juta10, 8) + kick(T.n300, 10) + kick(T.mahkamah2, 5);
+  glEl.style.transform = sh > 0.3 ? `translate(${sh * Math.sin(t * 90)}px,${sh * Math.cos(t * 77)}px)` : "";
+  // map fills
+  Lst.mesh.material.opacity = clamp((t - 0.8) / 0.8) * 0.9;
+  const inSiam = win(t, T.harapan - 0.2, T.y1791 + 0.3, 0.6, 0.6);
+  Lth.mesh.material.opacity = inSiam * (0.85 + 0.15 * Math.sin(t * 5));
+  const kd = clamp((t - T.kedah1 + 0.3) / 0.5), kdHot = win(t, T.tapi_kedah, T.pg_jawab - 0.3, 0.5, 0.5);
+  const nearPG = Math.max(win(t, T.y1786 - 0.5, T.harapan - 0.3, 0.5, 0.5), win(t, T.lepas, T.malaysia - 0.2, 0.5, 0.5));
+  Lkd.mesh.material.opacity = kd * (0.75 - 0.55 * nearPG - 0.3 * win(t, T.malaysia, T.y2018, 0.5, 0.5) + 0.25 * kdHot * (0.6 + 0.4 * Math.sin(t * 6)) - 0.5 * win(t, T.pg_jawab, T.jadi, 0.5, 0.5));
+  const pgGold = clamp((t - T.pulau1 + 0.3) / 0.4) * (1 - win(t, T.pg_jawab + 0.2, T.jadi + 0.5, 0.5, 0.5));
+  Lpi.mesh.material.opacity = pgGold * (0.8 + 0.2 * Math.sin(t * 4)) * (1 - 0.6 * win(t, T.seberang, T.malaysia, 0.5, 0.5));
+  Lsp.mesh.material.opacity = (win(t, T.pulau1 - 0.3, T.y1786 - 0.4, 0.4, 0.4) + win(t, T.seberang - 0.2, T.y1786 + 1e9, 0.6, 0.5)) * (1 - win(t, T.pg_jawab + 0.2, T.jadi + 0.5, 0.5, 0.5)) * 0.95;
+  Lpf.mesh.material.opacity = win(t, T.pg_jawab + 0.2, T.jadi + 0.5, 0.6, 0.5);
+  g.render();
+  // pins
+  for (const p of PINS) { const k = win(t, p.a, p.b, 0.25, 0.25); if (k <= 0) { p.el.style.display = "none"; continue; }
+    const s = P(p.ll); p.el.style.display = "flex"; at(p.el, s.x, s.y); p.el.style.opacity = k; p.el.style.transform = `translate(${p.flip ? "calc(-100% + 13px)" : "-13px"},-50%) scale(${0.7 + 0.3 * eout((t - p.a) / 0.25)})`; p.el.style.transformOrigin = p.flip ? "100% 50%" : "0 50%"; }
+  { const k = win(t, T.pulau1 - 0.2, T.n240 + 0.6, 0.2, 0.3); if (k > 0) { const s = P(GT), r = 60 + 10 * Math.sin(t * 6); ringEl.style.display = "block"; ringEl.style.opacity = k; ringEl.style.width = ringEl.style.height = 2 * r + "px"; at(ringEl, s.x - r, s.y - r); } else ringEl.style.display = "none"; }
+  // arcs & map 2D
+  let svg = "";
+  { const k = win(t, T.persekutuan1 - 0.3, T.n240 + 0.6, 0.4, 0.3); if (k > 0) svg += coinFlow(t, k, 8, 0.16, 1); }
+  { const k = win(t, T.y2018 + 0.2, T.tapi_kedah, 0.4, 0.3); if (k > 0) svg += coinFlow(t, k, t > T.juta10 ? 16 : 6, t > T.juta10 ? 0.3 : 0.12, t > T.juta10 ? 1.25 : 0.9); }
+  { const k = win(t, T.y1786 - 0.3, T.harapan - 0.4, 0.3, 0.3); if (k > 0) { const a = P([5.72, 100.05]), b = P([5.52, 100.27]), u = eout((t - T.y1786 + 0.3) / 3.6);
+      const c = { x: a.x + 160, y: (a.y + b.y) / 2 }, pts = [a, c, b], h = qb(pts, u);
+      svg += `<g opacity="${k}">` + arcSvg(pts, u, "#ffffff", 5, "14 12", false, false, -t * 20) + shipSvg(h.x - 10, h.y - 30, 1.1, 4 * Math.sin(t * 2.4)) + "</g>"; } }
+  { const k = win(t, T.harapan - 0.1, T.y1791 - 0.1, 0.3, 0.3); if (k > 0) svg += `<g opacity="${k}">` + arcSvg(arcPts(BKK, [7.0, 100.6], 0.12), eout((t - T.british1) / 1.6), "#ff2d46", 16, "", true, true) + "</g>"; }
+  { const k = win(t, T.y1791 + 0.4, T.lepas - 0.2, 0.3, 0.3); if (k > 0) svg += `<g opacity="${k}">` + arcSvg(arcPts(KKEDAH, PRAI, -0.18), eout((t - T.y1791 - 0.4) / 1.2), "#ff2d46", 10, "18 12", true, false, -t * 30) +
+      arcSvg(arcPts(PRAI, [5.42, 100.34], 0.3), eout((t - T.ambil) / 0.8) * 0.75, "#ff2d46", 8, "", false, false) + "</g>"; }
+  arcg.innerHTML = svg;
+  { const u = pop(siamTag, t, T.siam - 0.3, T.y1791 - 0.1); if (u) { const p = P([11.3, 100.2]); at(siamTag, p.x - 330, p.y - 30); siamTag.style.transform = `scale(${u})`; } }
+  { const k = win(t, T.british1, T.y1791 - 0.1, 0.25, 0.3); if (k > 0) { const p = P([5.6, 100.3]); shield.style.display = "block"; shield.style.opacity = k; at(shield, p.x - 175, p.y - 210);
+      shield.style.transform = `scale(${0.6 + 0.4 * eback((t - T.british1) / 0.4)})`; shX.style.opacity = clamp((t - T.pernah + 0.1) / 0.15); shX.style.transform = `scale(${1.8 - 0.8 * eout((t - T.pernah + 0.1) / 0.25)})`; } else shield.style.display = "none"; }
+  { const u = pop(fpin, t, T.mendarat - 0.2, T.harapan - 0.4, "flex"); if (u) { const p = P([5.418, 100.343]); at(fpin, p.x, p.y); fpin.style.transform = `translate(-50%,-100%) scale(${u})`; fpin.style.transformOrigin = "50% 100%"; } }
+
+  // ---- S1 hook
+  if (show(t1, t, 0.2, T.n240 + 0.5, 1070) > 0) { t1a.style.opacity = 1; t1b.style.opacity = clamp((t - T.juta1 + 1.0) / 0.2); t1b.style.transform = `scale(${1.4 - 0.4 * eout((t - T.juta1 + 1.0) / 0.35)})`;
+    t1c.style.opacity = clamp((t - T.satu1 + 0.3) / 0.25); t1c.textContent = t > T.n240 - 0.1 ? "240 TAHUN DULU" : "SEBAB SATU PULAU?"; t1l.style.transform = `scaleX(${eout((t - T.satu1) / 0.5)})`; }
+  // ---- S2 1786
+  { const u = pop(yr2, t, T.y1786 - 0.2, T.harapan - 0.4); if (u) { yr2.style.top = "200px"; yr2.style.transform = `scale(${1.5 - 0.5 * clamp(u)})`; } }
+  dropIn(tokL, t, T.francis - 0.3, T.harapan - 0.4, 50, 900, -3);
+  if (dropIn(p1810, t, T.syarikat - 0.2, T.harapan - 0.4, 420, 980, 2.5) > 0) p1810.querySelector("img").style.transform = `scale(${1.05 + 0.08 * clamp((t - T.syarikat) / 5)})`;
+  stampAt(st2, t, T.serahkan, T.harapan - 0.4, 330, 720, -6);
+  // ---- S3 Siam + 1791
+  show(hy3, t, T.harapan, T.y1791 - 0.1, null); hy3.style.top = "240px"; hy3.textContent = t > T.tapi1 - 0.1 ? "BANTUAN TAK DATANG" : "JANJI BRITISH?";
+  { const u = pop(yr3, t, T.y1791 - 0.2, T.lepas - 0.2); if (u) { yr3.style.top = "200px"; yr3.style.transform = `scale(${1.5 - 0.5 * clamp(u)})`; } }
+  if (show(battle, t, T.y1791 + 0.3, T.lepas - 0.2, 1010) > 0) {
+    const bu = eout((t - T.sultan2) / 2.6), stop = t > T.gagal - 0.3 ? -eout((t - T.gagal + 0.3) / 0.8) * 120 : 0;
+    boats.forEach((b, i) => { const x0 = +b.dataset.x, y0 = +b.dataset.y; b.setAttribute("transform", `translate(${x0 - 160 + 200 * bu + stop},${y0 + 4 * Math.sin(t * 3 + i)})`); });
+    const fire = (t - T.ambil) % 1.1, fk = t > T.ambil ? 1 : 0; ball.setAttribute("opacity", fk * (fire < 0.6 ? 1 : 0)); ball.setAttribute("cx", 660 - 320 * clamp(fire / 0.6)); ball.setAttribute("cy", 196 - 80 * Math.sin(Math.PI * clamp(fire / 0.6)));
+    boom1.setAttribute("opacity", fk * clamp(1 - fire / 0.3)); smoke.setAttribute("opacity", fk * clamp(1 - fire / 0.8) * 0.9); boom2.setAttribute("opacity", fk * win(fire, 0.55, 0.75, 0.05, 0.2)); }
+  stampAt(st3, t, T.gagal - 0.1, T.lepas - 0.2, 560, 1040, -10);
+  tint.style.opacity = Math.max(0.35 * win(t, T.juta1, T.juta1 + 0.6, 0.08, 0.5), 0.45 * win(t, T.datang, T.datang + 0.6, 0.08, 0.6), 0.55 * win(t, T.gagal, T.gagal + 0.7, 0.08, 0.6),
+    0.5 * win(t, T.n300, T.n300 + 0.7, 0.08, 0.6), 0.35 * win(t, T.mahkamah1, T.mahkamah1 + 0.6, 0.08, 0.5), 0.3 * win(t, T.mahkamah2, T.mahkamah2 + 0.6, 0.08, 0.5));
+  // ---- S4 perjanjian
+  if (show(ctr, t, T.d6000 - 0.2, T.malaysia - 0.3, 250, "flex") > 0) { const v2 = t > T.naik1 ? Math.round(6000 + 4000 * eout((t - T.naik1) / 0.6)) : 6000;
+    ctrO.style.display = ctrA.style.display = t > T.naik1 ? "block" : "none"; ctrN.textContent = "$" + (t > T.naik1 ? v2 : 6000).toLocaleString("en-US");
+    ctrN.style.transform = `scale(${1 + 0.25 * win(t, T.d10000, T.d10000 + 0.3, 0.1, 0.3)})`; }
+  if (dropIn(parch, t, T.perjanjian - 0.2, T.malaysia - 0.3, 110, 900, -2) > 0) { sweep(pm1, t, T.british2, 0.9); sweep(pm2, t, T.y1800, 1.0); seal.style.transform = `scale(${t > T.setahun1 ? eback((t - T.setahun1) / 0.35) : 0})`; }
+  { const u = pop(coin, t, T.d6000 - 0.2, T.malaysia - 0.3); if (u) { at(coin, 790, 440); coin.style.transform = `rotate(14deg) scale(${u}) scaleX(${Math.cos(t * 2.2).toFixed(3)})`; } }
+  // ---- S5 merdeka
+  if (show(tl5, t, T.malaysia - 0.3, T.y2018 - 0.2, 270, "flex") > 0) { const lit = [T.malaysia - 0.3, T.malaysia - 0.1, T.merdeka, 1e9];
+    tlN.forEach((n, i) => { n.className = "d" + (t > lit[i] ? (i === 2 ? " on r" : " on") : ""); n.style.opacity = t > lit[i] ? 1 : 0.4; }); tlL.style.width = 66 * eout((t - T.malaysia + 0.3) / 1.2) + "%"; }
+  dropIn(pMer, t, T.merdeka - 0.2, T.y2018 - 0.2, 60, 560, -3);
+  stampAt(st5, t, T.berhenti - 0.1, T.y2018 - 0.2, 560, 1180, -6);
+  if (show(art5, t, T.perlembagaan1 - 0.2, T.y2018 - 0.2, 1040) > 0) art5.style.transform = `scale(${eback((t - T.perlembagaan1 + 0.2) / 0.35)})`;
+  if (show(s5, t, T.cuma - 0.2, T.y2018 - 0.2, 640) > 0) { s5n.style.transform = `scale(${1 + 0.2 * win(t, T.r10000, T.r10000 + 0.3, 0.1, 0.3)})`; s5u.style.opacity = clamp((t - T.selama + 0.1) / 0.2);
+    const yu = eout((t - T.selama) / 1.0); s5y.textContent = Math.round(60 * yu); s5b.style.width = 100 * yu + "%"; }
+  // ---- S6 twist
+  if (show(big2, t, T.y2018 - 0.2, T.tapi_kedah - 0.1, 800) > 0) { const u = eout((t - T.naikkan) / (T.juta10 + 0.5 - T.naikkan)), v2 = Math.round(10000 + (10000000 - 10000) * u * u);
+    b2t.textContent = "RM" + (t > T.naikkan ? v2 : 10000).toLocaleString("en-US"); b2t.style.fontSize = "112px"; b2f.style.opacity = clamp((t - T.naikkan) / 0.3);
+    b2t.style.transform = `scale(${1 + 0.15 * win(t, T.juta10 + 0.4, T.juta10 + 0.8, 0.1, 0.3)})`; b2x.style.opacity = clamp((t - T.setahun2 + 0.1) / 0.2); b2x.style.transform = `scale(${eback((t - T.setahun2 + 0.1) / 0.35)})`; }
+  if (show(flow, t, T.duit2 - 0.3, T.tapi_kedah - 0.1, 1250, "flex") > 0) { const ta = [T.kita, null, T.duit2 + 0.1, null, T.semua];
+    flowK.forEach((e, i) => { const a = ta[i] ?? (ta[i - 1] + 0.15); const u = eback((t - a + 0.2) / 0.35); e.style.opacity = clamp(u * 3); e.style.transform = `scale(${0.5 + 0.5 * u})`; }); }
+  stampAt(st6, t, T.bukan1 - 0.1, T.tapi_kedah - 0.1, 470, 640, -7);
+  // ---- S7 Kedah
+  stampAt(st7a, t, T.cukup - 0.1, T.menteri - 0.2, 560, 470, -7);
+  dropIn(tokS, t, T.menteri - 0.3, T.pg_jawab - 0.3, 40, 600, -3);
+  if (show(vbar, t, T.y2021 - 0.3, T.pg_jawab - 0.3, 640) > 0) { const hs = [[14, T.y2021 - 0.2], [90, T.n100 - 0.1], [250, T.n300 - 0.1]];
+    vC.forEach((c, i) => { const [hh, a] = hs[i], u = eout((t - a) / (i === 2 ? 0.7 : 0.45)); c.lastElementChild.style.height = hh * u + "px"; c.firstElementChild.style.opacity = clamp(u * 2); }); }
+  if (show(n7, t, T.setahun3 - 0.2, T.pg_jawab - 0.3, 1150) > 0) sweep(m7, t, T.dan_kedah, 0.6);
+  stampAt(st7, t, T.mahkamah1 - 0.1, T.pg_jawab - 0.3, 560, 1070, -7);
+  // ---- S8 Penang
+  dropIn(tokC, t, T.pg_jawab + 0.2, T.jadi - 0.2, 700, 640, 3);
+  if (show(art8, t, T.ikut - 0.2, T.jadi - 0.2, 900) > 0) art8.style.transform = `scale(${eback((t - T.ikut + 0.2) / 0.35)})`;
+  if (show(n8, t, T.negeri - 0.3, T.jadi - 0.2, 1160) > 0) sweep(m8, t, T.jumpa - 0.1, 0.7);
+  stampAt(st8, t, T.bukan2 - 0.1, T.jadi - 0.2, 70, 990, -6);
+  // ---- S9 ending
+  show(t9, t, T.jadi - 0.1, T.end_vo + 0.6, 270);
+  if (show(vs, t, T.dinaikkan - 0.6, T.end_vo + 0.6, null, "flex") > 0) { vs.style.top = "820px"; opts.forEach((o, i) => { const u = eback((t - (i ? T.dihentikan : T.dinaikkan) + 0.3) / 0.4); o.style.opacity = clamp(u * 3);
+    o.style.transform = `scale(${0.4 + 0.6 * u}) rotate(${(i ? 3 : -3) * Math.sin(t * 3)}deg)`; }); }
+  bubs9.forEach((b, i) => { const u = pop(b.el, t, (i ? T.penang : T.orang1) - 0.2, T.end_vo + 0.6); if (u) { at(b.el, b.x, b.y - 30 * clamp((t - T.orang1) / 3)); b.el.style.transform = `scale(${u})`; } });
+  if (show(komen, t, T.komen - 0.3, T.end_vo + 0.6, null) > 0) komen.style.top = 1300 + 12 * Math.abs(Math.sin(t * 5)) + "px";
+
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > T.end_vo + 0.6) capEl.style.display = "none";
+  else { capEl.style.display = "block";
+    if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capSpans[ci].forEach((s) => capEl.appendChild(s)); capEl.dataset.i = ci; }
+    CAPS[ci].w.forEach((w, j) => { const s = capSpans[ci][j]; s.style.color = t >= w.at - 0.03 ? (w.k ? "#ff2d46" : "#fff") : "rgba(255,255,255,.36)"; }); }
+  // outro
+  const ot = T.end_vo + 0.4, ok = win(t, ot, DURATION + 1, 0.4, 0.1);
+  outro.style.display = ok > 0 ? "block" : "none"; outro.style.opacity = ok;
+  outro.firstElementChild.style.transform = `translateY(${40 * (1 - eout((t - ot) / 0.5))}px)`;
+  const followed = t > ot + 1.2; fbtn.textContent = followed ? "Following" : "Follow"; fbtn.style.background = followed ? "#2a2f38" : "#ff2d46";
+  const subbed = t > ot + 1.7; sbtn.textContent = subbed ? "Subscribed" : "Subscribe"; sbtn.style.background = subbed ? "#2a2f38" : "#ff2d46";
+  fade.style.opacity = clamp((t - (DURATION - 0.45)) / 0.4);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DURATION }, 0);
+window.__timelines["main"] = tl;
+renderAt(0);
+resolveWorld();
+</script>
+</body>
+</html>
