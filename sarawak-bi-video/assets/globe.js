@@ -36,12 +36,13 @@ export async function createGlobe(canvas, { W, H, base = "assets/", scale = 1, p
   }));
   scene.add(hiMesh);
   // extra sharper patches (e.g. Sentinel-2 cloudless crops for city-scale close-ups), each feathered at the edge
+  const patchMeshes = [];
   for (const [i, P] of patches.entries()) { const tx = await loadTex(base + P.url); tx.minFilter = THREE.LinearMipmapLinearFilter;
     const m = new THREE.Mesh(patchGeo(1.00035 + i * 0.00003, P.lon0, P.lon1, P.lat0, P.lat1, 96), new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, uniforms: { map: { value: tx }, f: { value: P.feather || 0.08 } },
+      transparent: true, depthWrite: false, uniforms: { map: { value: tx }, f: { value: P.feather || 0.08 }, op: { value: 1 } },
       vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
-      fragmentShader: "uniform sampler2D map; uniform float f; varying vec2 vUv; void main(){ vec2 e=min(vUv,1.-vUv); float a=smoothstep(0.,f,e.x)*smoothstep(0.,f,e.y); vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb,a*c.a);\n#include <colorspace_fragment>\n}",
-    })); m.renderOrder = 1 + i; scene.add(m); }
+      fragmentShader: "uniform sampler2D map; uniform float f; uniform float op; varying vec2 vUv; void main(){ vec2 e=min(vUv,1.-vUv); float a=smoothstep(0.,f,e.x)*smoothstep(0.,f,e.y); vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb,a*c.a*op);\n#include <colorspace_fragment>\n}",
+    })); m.renderOrder = 1 + i; scene.add(m); patchMeshes.push(m); }
 
   // Soft blue rim (atmosphere)
   const atm = new THREE.Mesh(new THREE.SphereGeometry(1.06, 96, 96), new THREE.ShaderMaterial({
@@ -140,6 +141,6 @@ export async function createGlobe(canvas, { W, H, base = "assets/", scale = 1, p
     return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, visible: facing };
   }
 
-  return { THREE, renderer, scene, camera, setView, project, layer, layers, hiMesh, ribbon, camState,
+  return { THREE, renderer, scene, camera, setView, project, layer, layers, hiMesh, patchMeshes, ribbon, camState,
     render: () => renderer.render(scene, camera) };
 }
