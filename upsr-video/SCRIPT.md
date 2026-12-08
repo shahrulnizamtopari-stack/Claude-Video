@@ -1,21 +1,18 @@
-# Mansuh. Lepas Tu? (UPSR · PMR · PT3) · skrip VO (versi ringkas)
+# Kenapa PMR & UPSR dimansuhkan? · skrip VO (versi user, diringkaskan ±60 s)
 
-Gaya READOUT · ±45 s · VO tidak dilajukan.
+Gaya READOUT · VO tidak dilajukan. Fakta disemak: research/upsr-pmr-mansuh-2026-12.md.
 
 | # | Babak | VO |
 |---|---|---|
-| 01 | Hook | Diorang mansuhkan UPSR, PMR, PT3. Lima tahun lepas UPSR hilang, kertas soalan pusat datang balik. Cuma nama je lain. |
-| 02 | Dulu: 2 | Dulu, sebelum SPM, ada dua peperiksaan awam: UPSR dan PMR. |
-| 03 | 2014 | 2014, PMR hilang, diganti PT3 di sekolah. |
-| 04 | 2021 · Radzi | 2021, UPSR pula. Kata menteri masa tu, guru sibuk latih tubi, ibu bapa susah tak mampu tuisyen. |
-| 05 | 2022 | 2022, PT3 pun hilang. Ada budak, exam awam pertama dia… terus SPM. |
-| 06 | Fadhlina 2024 | Ibu bapa minta UPSR balik. Jawapan menteri: "Anak-anak kita bukan tikus makmal." |
-| 07 | Twist 1? | Tapi Oktober lepas, empat ratus ribu murid Tahun 4 duduk ujian serentak. Soalan dari Lembaga Peperiksaan. Namanya, Matriks Pembelajaran. |
-| 08 | KPM | KPM kata, ini bukan UPSR. |
-| 09 | Penutup | Jadi, mansuh tu betul? Atau cuma tukar nama? Komen A atau B. |
-
-Perubahan visual dari storyboard: bar undian 76.8% dibuang (babak 06). Senarai ✓ KPM (babak 08) kekal sebagai teks skrin.
+| 01 | Hook | Kenapa PMR dan UPSR dimansuhkan, sedangkan sampai hari ini ramai masih berdebat? Ia berlaku dalam dua fasa. |
+| 02 | Fasa 1 · Muhyiddin | Idea ini dicadangkan sejak 2010 oleh Tan Sri Muhyiddin Yassin, dan pada 2014, PMR diganti PT3 kerana sistem pendidikan dianggap terlalu berorientasikan peperiksaan. |
+| 03 | Fasa 2 · Radzi | Pada 2021, Datuk Dr Radzi Jidin mengumumkan pemansuhan UPSR selepas libat urus dengan lebih 1,700 peserta, dan PT3 pula dihentikan pada 2022. |
+| 04 | Sebab (KPM · NUTP) | Menurut KPM dan NUTP, tujuannya untuk kurangkan tekanan latih tubi, elak budaya mengejar gred A, dan beralih kepada pentaksiran berasaskan sekolah. |
+| 05 | Kontroversi (PIBGN) | Tapi di sinilah kontroversinya. Sebahagian ibu bapa dan PIBG Nasional bimbang murid hilang motivasi, masalah 3M sukar dikesan, dan penilaian tak seragam antara sekolah. |
+| 06 | 2026 · Fadhlina | Januari 2026, Menteri Pendidikan Fadhlina Sidek sahkan UPSR dan PT3 tak akan kembali. Fokus kini pada Matriks Pembelajaran Malaysia. |
+| 07 | Twist | Dan Oktober lepas, empat ratus ribu murid Tahun 4 dah pun duduk ujian ini serentak. |
+| 08 | Penutup | Jadi, tanpa peperiksaan besar lebih baik, atau peperiksaan berpusat masih diperlukan? Komen. |
 
 ## Satu perenggan (untuk ElevenLabs)
 
-Diorang mansuhkan UPSR, PMR, PT3. Lima tahun lepas UPSR hilang, kertas soalan pusat datang balik. Cuma nama je lain. Dulu, sebelum SPM, ada dua peperiksaan awam: UPSR dan PMR. 2014, PMR hilang, diganti PT3 di sekolah. 2021, UPSR pula. Kata menteri masa tu, guru sibuk latih tubi, ibu bapa susah tak mampu tuisyen. 2022, PT3 pun hilang. Ada budak, exam awam pertama dia… terus SPM. Ibu bapa minta UPSR balik. Jawapan menteri: "Anak-anak kita bukan tikus makmal." Tapi Oktober lepas, empat ratus ribu murid Tahun 4 duduk ujian serentak. Soalan dari Lembaga Peperiksaan. Namanya, Matriks Pembelajaran. KPM kata, ini bukan UPSR. Jadi, mansuh tu betul? Atau cuma tukar nama? Komen A atau B.
+Kenapa PMR dan UPSR dimansuhkan, sedangkan sampai hari ini ramai masih berdebat? Ia berlaku dalam dua fasa. Idea ini dicadangkan sejak 2010 oleh Tan Sri Muhyiddin Yassin, dan pada 2014, PMR diganti PT3 kerana sistem pendidikan dianggap terlalu berorientasikan peperiksaan. Pada 2021, Datuk Dr Radzi Jidin mengumumkan pemansuhan UPSR selepas libat urus dengan lebih 1,700 peserta, dan PT3 pula dihentikan pada 2022. Menurut KPM dan NUTP, tujuannya untuk kurangkan tekanan latih tubi, elak budaya mengejar gred A, dan beralih kepada pentaksiran berasaskan sekolah. Tapi di sinilah kontroversinya. Sebahagian ibu bapa dan PIBG Nasional bimbang murid hilang motivasi, masalah 3M sukar dikesan, dan penilaian tak seragam antara sekolah. Januari 2026, Menteri Pendidikan Fadhlina Sidek sahkan UPSR dan PT3 tak akan kembali. Fokus kini pada Matriks Pembelajaran Malaysia. Dan Oktober lepas, empat ratus ribu murid Tahun 4 dah pun duduk ujian ini serentak. Jadi, tanpa peperiksaan besar lebih baik, atau peperiksaan berpusat masih diperlukan? Komen.
