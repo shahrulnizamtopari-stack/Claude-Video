@@ -1,52 +1,65 @@
 // Story beats (seconds). PLACEHOLDER timing for the storyboard: retime from the real voiceover word times later.
-export const DURATION = 58;
+export const DURATION = 71;
 export const HANDLE = "animoro studio";
 export const T = {
-  hookHeat: [3.2, 6.4],         // "boleh bakar rumah kau": the lead and plug glow, a puff of smoke
-  cut: [6.9, 8.0],              // "bongkar": the sheet slices the bar and its lead
-  toBars: [7.9, 9.3],
-  flow: [12.0, 15.4],           // "semua soket kongsi satu wayar": current runs up the lead into the three strips
-  uncut: [15.5, 16.4],
-  toFront: [15.8, 17.4],
-  kettle: 19.6,                 // "cerek": plug slides into socket 1
-  iron: 23.4,                   // "seterika": plug slides into socket 2, meter goes red
-  toSpec: [26.3, 27.8],         // pan to the two cable samples
-  cutSpec: [27.5, 28.6],        // "belah wayar"
-  specHeat: [33.4, 36.8],       // "cepat panas": the thin copper glows
-  toHeat: [36.9, 38.3],
-  cutLead: [37.4, 38.3],        // the lead is sliced again: glowing cores, smoke
-  spark: 38.6,                  // "percikan"
-  flame: [39.6, 41.0],          // "api"
-  uncutLead: [41.0, 41.8],
-  daisy: [41.4, 42.8],          // a second extension plugs into socket 3
-  toTips: [45.0, 46.6],
-  unplug: [50.4, 51.8],         // every plug leaves, the bar is clean for the end
-  toEnd: [50.6, 52.6],
-  fadeOut: 57.3,
+  hookHeat: [3.4, 6.9],         // room at night: the extension behind the sofa glows, smoke
+  roomOut: [6.8, 8.2],          // "bongkar": the room folds down into the floor
+  cut: [7.6, 8.6],              // the sheet slices the bar and its lead
+  toBars: [8.4, 9.7],
+  flow: [12.2, 15.6],           // "semua soket kongsi satu wayar"
+  uncut: [15.7, 16.6],
+  toFront: [16.0, 17.6],
+  kettle: 20.0,                 // a hand pushes the kettle plug into socket 1
+  iron: 23.6,                   // ... the iron plug into socket 2: meter red
+  toSpec: [26.4, 27.8],         // pan to the two cable samples
+  cutSpec: [27.6, 28.6],
+  specHeat: [33.4, 36.8],
+  toDaisy: [36.7, 38.2],
+  daisy2: 38.5,                 // a hand plugs extension 2 into socket 3
+  daisy3: 40.0,                 // ... extension 3 into extension 2
+  loads: [40.7, 41.2, 41.7],    // more plugs pop in
+  cutLead: [44.8, 45.6],        // lead sliced: cores glow
+  spark: 46.0,                  // "percikan"
+  melt: [45.2, 49.4],           // the shell sags and chars round socket 1
+  fire: 47.8,                   // "api"
+  uncutLead: [48.8, 49.6],
+  roomIn: [49.3, 51.2],         // "tersorok bawah langsir": the room builds up round the fire
+  curtain: [51.6, 55.4],        // the fire climbs the curtain
+  rewind: [55.4, 56.8],         // "jangan sampai jadi macam ni": everything runs back
+  toTips: [56.2, 57.6],
+  unKettle: 58.1,               // tip 1: the hand pulls the kettle plug
+  sirim: [59.3, 61.2],          // tip 2: the bar turns to show its ST-SIRIM label
+  unIron: 61.9,                 // tip 3: the hand pulls the iron plug
+  toEnd: [63.0, 64.9],
+  fadeOut: 70.3,
 };
 // Watt meter card (top). Windows when it shows, and the loads that add to it.
-export const METER = { limit: 3000, max: 5000, show: [[16.6, 26.3]],
-  loads: [[19.75, 2200, "cerek"], [23.55, 1500, "seterika"]] };
-// Tip chips (top), shown in turn during [45.4, 50.5].
-export const TIPS = [[45.6, "Watt tinggi: terus ke dinding"], [47.3, "Cari label ST-SIRIM"], [49.0, "Plug panas? Cabut!"]];
-export const TIPS_WIN = [45.4, 50.5];
+export const METER = { limit: 3000, max: 7500, show: [[16.6, 26.3], [39.7, 44.6]],
+  loads: [[20.1, 2200, "cerek"], [23.7, 1500, "seterika"], [40.75, 1200, "microwave"], [41.25, 700, "periuk nasi"], [41.75, 1500, "air fryer"]] };
+// Tip chips (top), shown in turn.
+export const TIPS = [[57.6, "Watt tinggi: terus ke dinding"], [59.4, "Cari label ST-SIRIM"], [61.2, "Plug panas? Cabut!"]];
+export const TIPS_WIN = [57.3, 63.0];
+export const REWIND = [55.3, 56.9];
 // End card (no voice): top title + bottom line.
-export const END_TITLE = [55.0, 57.4, "BAHAYA DALAM RUMAH *#1*"];
-export const END_LINE = [55.6, 57.4, "*Follow* untuk episod seterusnya!"];
+export const END_TITLE = [67.6, 70.4, "BAHAYA DALAM RUMAH *#1*"];
+export const END_LINE = [68.2, 70.4, "*Follow* untuk episod seterusnya!"];
 // Labels: [anchor in world.js, text, show, hide, text offset px from anchor (1080x1920), highlight window or null]
 export const LABELS = [
-  ["barL", "live", 9.2, 15.4, [230, -60], [9.9, 10.5]],
-  ["barN", "neutral", 9.6, 15.4, [-250, -60], [10.5, 11.1]],
-  ["barE", "earth", 10.0, 15.4, [150, -90], [11.1, 11.8]],
+  ["barL", "live", 9.6, 15.6, [230, -60], [10.3, 10.9]],
+  ["barN", "neutral", 10.0, 15.6, [-250, -60], [10.9, 11.5]],
+  ["barE", "earth", 10.4, 15.6, [150, -90], [11.5, 12.2]],
   ["plug", "plug 13A", 16.8, 19.3, [40, -200], [16.8, 18.0]],
-  ["kettle", "cerek 2,200W", 20.0, 26.2, [-190, 100], [20.0, 21.0]],
-  ["iron", "seterika 1,500W", 23.8, 26.2, [-200, -70], [23.8, 24.8]],
-  ["ori", "ORI", 29.0, 36.8, [0, -260], null],
-  ["murah", "MURAH", 29.0, 36.8, [0, -260], [30.8, 33.2]],
-  ["oriCu", "tembaga tebal", 29.6, 33.2, [-40, 230], null],
-  ["murahCu", "tembaga nipis", 31.4, 36.8, [60, 230], [31.4, 33.2]],
-  ["fuse", "fius", 38.4, 40.9, [190, -170], null],
-  ["hot", "panas!", 37.6, 40.9, [-230, -60], [37.6, 41.0]],
-  ["bar2", "extension kedua", 42.6, 45.0, [210, -60], [42.6, 43.6]],
-  ["lead", "semua arus lalu sini", 43.3, 45.0, [-260, -60], [43.3, 45.0]],
+  ["kettle", "cerek 2,200W", 20.3, 26.2, [-190, 100], [20.3, 21.3]],
+  ["iron", "seterika 1,500W", 23.9, 26.2, [-200, -70], [23.9, 24.9]],
+  ["ori", "ORI", 28.8, 36.6, [0, -260], null],
+  ["murah", "MURAH", 28.8, 36.6, [0, -260], [30.6, 33.2]],
+  ["oriCu", "tembaga tebal", 29.4, 33.2, [-40, 230], null],
+  ["murahCu", "tembaga nipis", 31.2, 36.6, [60, 230], [31.2, 33.2]],
+  ["lapis1", "lapis 1", 38.2, 44.4, [0, -110], null],
+  ["lapis2", "lapis 2", 38.9, 44.4, [0, -110], [38.9, 39.6]],
+  ["lapis3", "lapis 3", 40.4, 44.4, [0, -110], [40.4, 41.1]],
+  ["lead", "semua arus lalu sini", 42.5, 44.6, [-60, 190], [42.5, 44.6]],
+  ["hot", "panas!", 45.6, 48.8, [-230, -60], [45.6, 48.8]],
+  ["curtain", "langsir", 51.0, 53.4, [160, -120], [51.0, 52.0]],
+  ["sirim", "label ST-SIRIM", 59.8, 61.3, [220, -160], [59.8, 61.3]],
 ];

@@ -39,21 +39,24 @@
       #tips { position: absolute; left: 150px; right: 150px; top: 150px; }
       .tip { display: flex; align-items: center; gap: 22px; margin-bottom: 16px; padding: 14px 24px; border-radius: 22px; background: rgba(14,14,18,0.72); border: 1.5px solid rgba(255,255,255,0.14); font-weight: 600; font-size: 34px; line-height: 1.15; opacity: 0; }
       .tip i { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #ff7a1a; color: #16161a; font-style: normal; font-weight: 700; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+      #rw { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-weight: 700; font-size: 64px; letter-spacing: 4px; color: #fff; text-shadow: 0 0 24px rgba(120,180,255,0.9), 0 3px 10px rgba(0,0,0,0.7); opacity: 0; }
+      #rwv { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(80,140,255,0) 45%, rgba(60,110,255,0.35) 100%); opacity: 0; }
       #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="58" data-width="1080" data-height="1920" data-fps="30">
-      <div id="world" class="clip" data-start="0" data-duration="58" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="71" data-width="1080" data-height="1920" data-fps="30">
+      <div id="world" class="clip" data-start="0" data-duration="71" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
         <canvas id="world-canvas" width="1080" height="1920"></canvas>
       </div>
-      <div id="ui" class="clip" data-start="0" data-duration="58" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+      <div id="ui" class="clip" data-start="0" data-duration="71" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
         <svg id="lines" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
         <div id="labels"></div>
         <div id="caps"></div>
         <div id="pill"><i id="pill-i"></i><span id="pill-t"></span></div>
         <div id="meter"><div class="top"><span>HAD SOKET 13A</span><b id="mload"></b></div><div class="num" id="mnum"></div><div class="bar"><div class="fill" id="mfill"></div><div class="lim" id="mlim"></div><div class="limt" id="mlimt">had 3,000W</div></div></div>
         <div id="tips"></div>
+        <div id="rwv"></div><div id="rw">&#9664;&#9664; REWIND</div>
         <div id="fade"></div>
       </div>
     </div>
@@ -67,7 +70,7 @@
     <script type="module">
       import { createWorld } from "./assets/world.js";
       import { LINES } from "./assets/story.js";
-      import { LABELS, HANDLE, DURATION, END_TITLE, END_LINE, METER, TIPS, TIPS_WIN } from "./assets/beats.js";
+      import { LABELS, HANDLE, DURATION, END_TITLE, END_LINE, METER, TIPS, TIPS_WIN, REWIND } from "./assets/beats.js";
       const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
       const scale = Number(vars.previewScale) || 1;
       await Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 40px "Lexend"`)));
@@ -137,9 +140,11 @@
         const out = clamp((t - TIPS_WIN[1] + 0.3) / 0.3);
         for (const [at, el] of tipEls) { const u = clamp((t - at) / 0.3) * (1 - out); el.style.opacity = u; el.style.transform = `translateX(${(1 - u) * -40}px)`; }
       }
+      const rwEl = document.getElementById("rw"), rwv = document.getElementById("rwv");
+      function drawRewind(t) { const k = clamp((t - REWIND[0]) / 0.2) * (1 - clamp((t - REWIND[1] + 0.25) / 0.25)); rwEl.style.opacity = k * (0.75 + 0.25 * Math.sin(t * 20)); rwv.style.opacity = k; }
       const fade = document.getElementById("fade");
       function renderAt(t) {
-        world.render(t); drawCaps(t); drawLabels(t); drawMeter(t); drawTips(t);
+        world.render(t); drawCaps(t); drawLabels(t); drawMeter(t); drawTips(t); drawRewind(t);
         fade.style.opacity = clamp((t - (DURATION - 0.7)) / 0.55);
       }
       window.__renderAt = renderAt;
