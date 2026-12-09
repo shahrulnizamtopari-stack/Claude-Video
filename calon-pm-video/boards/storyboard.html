@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{
+  --bg:#07090c; --ink:#e9eef3; --dim:#6b7785; --ice:#5ad1ff; --warm:#ff9a3c; --hot:#ff3b30; --line:#1b222b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111418;font-family:"Inter",sans-serif;color:var(--ink);padding:40px}
+h1{font-family:"Inter Display";font-weight:800;font-size:34px;letter-spacing:-.5px}
+.sub{color:#8b96a3;margin:6px 0 28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,405px);gap:36px 32px}
+.cell .no{font:700 13px "DejaVu Sans Mono";color:#8b96a3;margin:12px 0 4px}
+.cell .vo{font-size:14px;line-height:1.45;color:#d6dde4}
+.cell .fx{font-size:12px;line-height:1.4;color:#7f8b98;margin-top:5px}
+.f{width:405px;height:720px;background:var(--bg);position:relative;overflow:hidden;border-radius:6px}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.disp{font-family:"Inter Display";font-weight:800;letter-spacing:-1.5px;line-height:.95}
+.hud{position:absolute;left:22px;right:22px;top:22px;display:flex;justify-content:space-between;font:11px "DejaVu Sans Mono";color:var(--dim);letter-spacing:1px}
+.scan::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tag{display:inline-block;font:700 11px "DejaVu Sans Mono";letter-spacing:2px;padding:5px 9px;border:1px solid currentColor;border-radius:3px}
+.stamp{position:absolute;font:800 30px "Inter Display";letter-spacing:2px;color:var(--hot);border:4px solid var(--hot);padding:8px 14px;border-radius:6px;transform:rotate(-9deg);opacity:.92;mix-blend-mode:screen}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0}
+.glitch::before{color:#00e5ff;transform:translate(-5px,2px);clip-path:inset(10% 0 55% 0);opacity:.8}
+.glitch::after{color:#ff2a6d;transform:translate(6px,-2px);clip-path:inset(58% 0 12% 0);opacity:.8}
+.bar{height:34px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font:700 15px "DejaVu Sans Mono";color:#07090c}
+svg text{font-family:"DejaVu Sans Mono"}
+.tk{position:absolute;left:28px;right:28px;height:54px;border:1.5px solid #2a3440;border-radius:7px;display:flex;align-items:center;padding:0 14px;gap:12px;font-family:"DejaVu Sans Mono"}
+.tk .n{font-size:12px;color:var(--dim)} .tk .nm{font:800 19px "Inter Display";letter-spacing:.3px;flex:1} .tk .ch{font-size:15px;font-weight:700}
+.cap{position:absolute;left:28px;top:598px;max-width:340px;background:rgba(7,9,12,.84);border:1px solid #2a3440;border-radius:6px;padding:7px 10px;font:700 15px "DejaVu Sans Mono";line-height:1.3}
+.big{font:800 46px "Inter Display";letter-spacing:-1.5px;line-height:.95}
+.quote{position:absolute;left:28px;right:28px;border-left:3px solid var(--warm);padding:10px 14px;background:rgba(255,154,60,.08);font:800 22px "Inter Display";line-height:1.15}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+</style></head><body>
+<h1>STORYBOARD — "Bursa Calon PM"</h1>
+<div class="sub">Calon PM dari blok BN (PRU16) · 1080×1920 · ±65 s · READOUT: papan saham gelap, satu ticker setiap calon, satu cop merah setiap kontroversi · biru ➜ merah ➜ oren ➜ biru</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[];
+const hud=(l,r,c)=>`<div class="hud"><span>${l}</span><span style="color:var(--${c})">${r}</span></div>`;
+const cap=(w,hi,c)=>`<div class="cap">${w} <span style="color:var(--${c})">${hi}</span><span style="color:var(--${c})">▌</span></div>`;
+const tick=(top,n,nm,ch,c,extra='')=>`<div class="tk" style="top:${top}px;${extra}"><span class="n">${n}</span><span class="nm">${nm}</span><span class="ch" style="color:var(--${c})">${ch}</span></div>`;
+
+S.push({t:"01 · 0:00–0:05 · HOOK",vo:"“Kalau PRU16 esok, siapa Perdana Menteri dari BN? Lima nama. Dan satu daripadanya… tak boleh pun bertanding.”",
+fx:"Tajuk slam-in. 5 ticker kosong berkelip ‘??’ satu-satu (beep). Pada ‘tak boleh’, ticker 05 glitch merah + dentum.",
+html:`<div class="f scan">${hud("BURSA CALON PM · PRU16","● LIVE","ice")}
+<div style="position:absolute;left:28px;top:70px" class="big">BURSA<br><span style="color:var(--ice)">CALON PM</span></div>
+${[1,2,3,4].map(i=>tick(200+i*62-62,"0"+i,"? ? ? ? ?","—","dim")).join('')}
+${tick(448,"05",`<span class="glitch" data-t="? ? ? ? ?" style="color:var(--hot)">? ? ? ? ?</span>`,"✕","hot","border-color:var(--hot);background:rgba(255,59,48,.12)")}
+${cap("satu daripadanya… tak boleh","bertanding","hot")}</div>`});
+
+S.push({t:"02 · 0:05–0:11 · GELOMBANG BIRU",vo:"“BN belum umum calon rasmi. Tapi lepas sapu 48 daripada 56 kerusi di Johor, saham BN tengah naik.”",
+fx:"Tag ‘CALON RASMI: BELUM’. Kiraan 0 → 48/56, bar biru penuh 86%. Garis saham naik dilukis kiri ke kanan.",
+html:`<div class="f scan" style="background:radial-gradient(circle at 50% 45%,#06283a 0,#07090c 70%)">${hud("PRN JOHOR · 11.07.2026","▲ BN","ice")}
+<div style="position:absolute;left:28px;top:70px"><span class="tag" style="color:var(--dim)">CALON RASMI: BELUM</span></div>
+<div style="position:absolute;left:28px;top:130px" class="mono"><span style="font-size:110px;font-weight:700;color:var(--ice);text-shadow:0 0 40px rgba(90,209,255,.5)">48</span><span style="font-size:40px;color:var(--dim)">/56</span></div>
+<div style="position:absolute;left:28px;right:28px;top:290px"><div class="meter" style="height:16px"><div style="width:86%;height:100%;background:var(--ice)"></div></div>
+<div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px">KERUSI DUN JOHOR · BN 48 · PH 8 · PN 0</div></div>
+<svg style="position:absolute;left:28px;top:360px" width="350" height="200"><path d="M0 180 L50 165 L90 172 L140 130 L180 140 L230 90 L270 100 L350 20" fill="none" stroke="#5ad1ff" stroke-width="3"/><path d="M0 180 L50 165 L90 172 L140 130 L180 140 L230 90 L270 100 L350 20 L350 200 L0 200Z" fill="rgba(90,209,255,.08)"/></svg>
+${cap("saham BN tengah","naik.","ice")}</div>`});
+
+S.push({t:"03 · 0:11–0:24 · 01 ZAHID",vo:"“Nombor satu. Zahid Hamidi. Presiden UMNO, Pengerusi BN… 47 pertuduhan Yayasan Akalbudi, dilepas tanpa dibebaskan. Peguam Negara kata kes dah tutup. Badan Peguam? Masih cabar di mahkamah.”",
+fx:"Ticker ▲ hijau-biru dulu. Pada ‘Tapi ingat’ skrin jadi merah: kiraan 47, cop DNAA hentak (thunk). Dua tag berdepan: AG ↔ BADAN PEGUAM, garis ‘VS’ berkelip.",
+html:`<div class="f scan" style="background:radial-gradient(circle at 50% 55%,#2a0705 0,#07090c 70%)">${hud("CALON 01 · PRESIDEN UMNO","▲ PELUANG TINGGI","ice")}
+${tick(62,"01","ZAHID HAMIDI","▲ 01","ice","border-color:var(--ice)")}
+<div style="position:absolute;left:28px;top:150px" class="mono"><span style="font-size:120px;font-weight:700;color:var(--hot);text-shadow:0 0 40px rgba(255,59,48,.6)">47</span></div>
+<div style="position:absolute;left:30px;top:285px;font:800 18px 'Inter Display'">PERTUDUHAN · YAYASAN AKALBUDI</div>
+<div class="stamp" style="left:210px;top:170px;font-size:34px">DNAA</div>
+<div style="position:absolute;left:28px;right:28px;top:340px;display:flex;gap:10px;align-items:center">
+<div style="flex:1;border:1.5px solid var(--ice);border-radius:6px;padding:10px"><div class="mono" style="font-size:10px;color:var(--dim)">PEGUAM NEGARA · JAN 2026</div><div style="font:800 17px 'Inter Display';color:var(--ice);margin-top:4px">KES DITUTUP</div></div>
+<div class="mono" style="color:var(--hot);font-weight:700">VS</div>
+<div style="flex:1;border:1.5px solid var(--hot);border-radius:6px;padding:10px"><div class="mono" style="font-size:10px;color:var(--dim)">BADAN PEGUAM</div><div style="font:800 17px 'Inter Display';color:var(--hot);margin-top:4px">MASIH CABAR</div></div></div>
+<div class="mono" style="position:absolute;left:28px;top:450px;font-size:10px;color:var(--dim)">DNAA = dilepas tanpa dibebaskan (4.9.2023)</div>
+${cap("Badan Peguam? Masih cabar di","mahkamah.","hot")}</div>`});
+
+S.push({t:"04 · 0:24–0:33 · 02 TOK MAT",vo:"“Nombor dua. Tok Mat. Timbalan Presiden, Menteri Luar. Tenang, diplomatik. Tapi dia sendiri cakap: era kerajaan satu parti dah tamat. Nak memimpin… atau nak berkongsi?”",
+fx:"Ticker 02 slide masuk. Petikan ditaip huruf demi huruf (keys). Dua butang ‘MEMIMPIN / BERKONGSI’ dengan kursor berulang-alik.",
+html:`<div class="f scan" style="background:radial-gradient(circle at 50% 50%,#2a1704 0,#07090c 70%)">${hud("CALON 02 · TIMB. PRESIDEN","▲ STABIL","warm")}
+${tick(62,"02","MOHAMAD HASAN","▲ 02","warm","border-color:var(--warm)")}
+<div style="position:absolute;left:30px;top:140px" class="mono"><span style="font-size:11px;color:var(--dim)">MENTERI LUAR · “TOK MAT”</span></div>
+<div class="quote" style="top:180px">“ERA KERAJAAN<br>SATU PARTI<br><span style="color:var(--warm)">DAH TAMAT.”</span><div class="mono" style="font:11px 'DejaVu Sans Mono';color:var(--dim);margin-top:8px">— NST, SEP 2026</div></div>
+<div style="position:absolute;left:28px;right:28px;top:380px;display:flex;gap:10px">
+<div style="flex:1;text-align:center;padding:14px;border:1.5px solid #2a3440;border-radius:6px;font:800 18px 'Inter Display'">MEMIMPIN?</div>
+<div style="flex:1;text-align:center;padding:14px;border:1.5px solid var(--warm);border-radius:6px;font:800 18px 'Inter Display';color:var(--warm)">BERKONGSI?</div></div>
+${cap("Nak memimpin… atau nak","berkongsi?","warm")}</div>`});
+
+S.push({t:"05 · 0:33–0:40 · 03 JOHARI",vo:"“Nombor tiga. Johari Abdul Ghani. Ramai tak kenal. Tapi ada penganalisis sebut: kalau Zahid berundur, nama dia yang naik. Bukan Tok Mat.”",
+fx:"‘?’ gergasi pudar di belakang. Carta laluan: ZAHID → (potong TOK MAT) → JOHARI, anak panah dilukis. Tag kecil ‘SATU ANALISIS’.",
+html:`<div class="f scan">${hud("CALON 03 · NAIB PRESIDEN","— KUDA HITAM","warm")}
+<div class="center"><div class="disp" style="font-size:330px;color:#161d26;line-height:.8">?</div></div>
+${tick(62,"03","JOHARI ABDUL GHANI","— 03","warm")}
+<div style="position:absolute;left:28px;right:28px;top:170px;font:800 22px 'Inter Display'">KALAU ZAHID <span style="color:var(--warm)">BERUNDUR…</span></div>
+<div style="position:absolute;left:40px;top:230px;border:1.5px solid #2a3440;border-radius:6px;padding:8px 12px;font:800 16px 'Inter Display'">ZAHID</div>
+<div style="position:absolute;left:210px;top:300px;border:1.5px solid #2a3440;border-radius:6px;padding:8px 12px;font:800 16px 'Inter Display';color:var(--dim)"><s>TOK MAT</s></div>
+<div style="position:absolute;left:40px;top:400px;border:1.5px solid var(--warm);border-radius:6px;padding:8px 12px;font:800 18px 'Inter Display';color:var(--warm);box-shadow:0 0 24px rgba(255,154,60,.4)">JOHARI ▲</div>
+<svg style="position:absolute;left:0;top:0" width="405" height="720"><path d="M75 268 L75 396" stroke="#ff9a3c" stroke-width="2" stroke-dasharray="6 5"/><path d="M110 250 C190 260 220 280 230 298" stroke="#3a4654" stroke-width="2" fill="none"/></svg>
+<div style="position:absolute;left:210px;top:470px"><span class="tag" style="color:var(--dim)">SATU ANALISIS</span></div>
+${cap("nama dia yang naik. Bukan","Tok Mat.","warm")}</div>`});
+
+S.push({t:"06 · 0:40–0:48 · 04 KHAIRY",vo:"“Nombor empat. Khairy. Dipecat 2023, balik April tadi, tanpa syarat. Budak muda suka. Tapi dalam parti, tak ada jawatan tertinggi. Popular di TikTok, cukup ke untuk Putrajaya?”",
+fx:"Garis masa 2023 (merah, DIPECAT) → 04.2026 (biru, KEMBALI). Dua meter: POPULAR naik penuh, JAWATAN PARTI kekal kosong (beep rendah).",
+html:`<div class="f scan">${hud("CALON 04 · KEMBALI 04.2026","▲▼ VOLATIL","ice")}
+${tick(62,"04","KHAIRY JAMALUDDIN","▲▼ 04","ice")}
+<div style="position:absolute;left:28px;right:28px;top:160px">
+<div style="height:2px;background:#2a3440;position:relative;top:14px"></div>
+<div style="display:flex;justify-content:space-between;position:relative">
+<div><div style="width:14px;height:14px;border-radius:7px;background:var(--hot);margin:7px 0"></div><div class="mono" style="font-size:12px;color:var(--hot);font-weight:700">2023</div><div style="font:800 16px 'Inter Display'">DIPECAT</div></div>
+<div style="text-align:right"><div style="width:14px;height:14px;border-radius:7px;background:var(--ice);margin:7px 0 7px auto"></div><div class="mono" style="font-size:12px;color:var(--ice);font-weight:700">04.2026</div><div style="font:800 16px 'Inter Display'">KEMBALI · TANPA SYARAT</div></div></div></div>
+<div style="position:absolute;left:28px;right:28px;top:300px">
+<div class="mono" style="font-size:12px;color:var(--ice)">POPULAR (ORANG MUDA)</div><div class="meter" style="height:18px"><div style="width:92%;height:100%;background:var(--ice)"></div></div>
+<div class="mono" style="font-size:12px;color:var(--warm);margin-top:22px">JAWATAN TERTINGGI PARTI</div><div class="meter" style="height:18px"><div style="width:3%;height:100%;background:var(--warm)"></div></div></div>
+<div style="position:absolute;left:28px;top:460px;font:800 24px 'Inter Display'">CUKUP KE UNTUK<br><span style="color:var(--warm)">PUTRAJAYA?</span></div>
+${cap("cukup ke untuk","Putrajaya?","warm")}</div>`});
+
+S.push({t:"07 · 0:48–0:56 · 05 BOSSKU",vo:"“Nombor lima. Bossku. Penyokong masih laung nama dia. Tapi realitinya, disabit bersalah 1MDB, lima belas tahun penjara. Selagi menjalani hukuman, tak boleh bertanding.”",
+fx:"Ticker 05 dari frame 1 kini terbuka: ‘BOSSKU’ dengan sorakan halus. Lepas tu glitch kuat, kiraan 15 TAHUN, cop TIDAK LAYAK BERTANDING (thunk + getar).",
+html:`<div class="f scan" style="background:radial-gradient(circle at 50% 50%,#330806 0,#07090c 70%)">${hud("CALON 05 · KAD LIAR","✕ DIGANTUNG","hot")}
+${tick(62,"05",`<span class="glitch" data-t="NAJIB RAZAK">NAJIB RAZAK</span>`,"✕ 05","hot","border-color:var(--hot);background:rgba(255,59,48,.12)")}
+<div style="position:absolute;left:28px;top:140px;font:800 20px 'Inter Display';color:var(--dim)">“BOSSKU!”</div>
+<div style="position:absolute;left:28px;top:180px" class="mono"><span style="font-size:120px;font-weight:700;color:var(--hot);text-shadow:0 0 40px rgba(255,59,48,.6)">15</span><span style="font-size:30px;color:var(--hot)"> TAHUN</span></div>
+<div style="position:absolute;left:30px;top:320px;font:800 17px 'Inter Display'">DISABIT BERSALAH · 1MDB · 26.12.2025</div>
+<div class="stamp" style="left:26px;top:380px;font-size:20px">TIDAK LAYAK BERTANDING</div>
+<div class="mono" style="position:absolute;left:28px;top:500px;font-size:10px;color:var(--dim)">selagi menjalani hukuman · rayuan masih boleh dibuat</div>
+${cap("selagi menjalani hukuman, tak boleh","bertanding.","hot")}</div>`});
+
+// dot map Malaysia
+function dots(){let o='';const inPen=(x,y)=>{const t=(y-60)/240;return y>60&&y<300&&Math.abs(x-(70+t*55))<(14+t*28)*(y>250?(300-y)/50:1)};
+const inBor=(x,y)=>((x-255)/105)**2+((y-215)/70)**2<1&&!(x>320&&y<175);
+for(let y=40;y<320;y+=9)for(let x=20;x<390;x+=9){const p=inPen(x,y),b=inBor(x,y);if(!p&&!b)continue;const sab=b&&x>300&&y<215,sar=b&&x<=300&&y<205&&y>150;
+const c=sab||sar?'#5ad1ff':p?'#2a3440':'#1b222b';o+=`<circle cx="${x}" cy="${y}" r="3" fill="${c}"${sab||sar?' opacity=".95"':''}/>`;}return o;}
+S.push({t:"08 · 0:56–1:01 · PENENTU SEBENAR",vo:"“Dan satu lagi. Kunci sebenar bukan di Semenanjung. Sabah dan Sarawak yang tentukan siapa duduk di Putrajaya.”",
+fx:"Peta titik Malaysia. Semenanjung malap, Sabah & Sarawak menyala biru satu-satu (ping). Garis putus-putus dari Borneo ke pin PUTRAJAYA.",
+html:`<div class="f scan">${hud("PETA KUASA · PRU16","◆ PENENTU","ice")}
+<div style="position:absolute;left:28px;top:60px" class="big" >KUNCI<br><span style="color:var(--ice)">SEBENAR.</span></div>
+<svg style="position:absolute;left:0;top:170px" width="405" height="340">${dots()}
+<circle cx="88" cy="190" r="6" fill="#ff9a3c"/><text x="40" y="214" font-size="11" fill="#ff9a3c" font-weight="700">PUTRAJAYA</text>
+<path d="M240 200 C190 150 130 160 94 186" stroke="#5ad1ff" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<text x="170" y="138" font-size="12" fill="#5ad1ff" font-weight="700">SARAWAK · GPS</text><text x="300" y="150" font-size="12" fill="#5ad1ff" font-weight="700">SABAH · GRS</text><text x="215" y="300" font-size="10" fill="#6b7785">(Kalimantan)</text></svg>
+${cap("Sabah dan Sarawak yang","tentukan","ice")}</div>`});
+
+S.push({t:"09 · 1:01–1:06 · UNDI KAU",vo:"“Jadi, kau pilih siapa? Satu sampai lima. Komen sekarang.”",
+fx:"5 ticker kembali bersusun (sama posisi frame 1, kini bernama), setiap satu ‘pop’. Prompt terminal `> KOMEN: _` kursor berkelip. Tahan 2 s.",
+html:`<div class="f scan">${hud("BURSA CALON PM · PRU16","● UNDI DIBUKA","ice")}
+<div style="position:absolute;left:28px;top:70px" class="big">KAU PILIH<br><span style="color:var(--ice)">SIAPA?</span></div>
+${tick(200,"01","ZAHID","▲","ice")}${tick(262,"02","TOK MAT","▲","warm")}${tick(324,"03","JOHARI","—","warm")}${tick(386,"04","KHAIRY","▲▼","ice")}${tick(448,"05","NAJIB","✕","hot","border-color:rgba(255,59,48,.6)")}
+<div class="mono" style="position:absolute;left:28px;top:530px;font-size:24px;font-weight:700;color:var(--ice)">&gt; KOMEN: _</div>
+${cap("Satu sampai lima. Komen","sekarang.","ice")}</div>`});
+
+document.getElementById('g').innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join('');
+</script></body></html>
