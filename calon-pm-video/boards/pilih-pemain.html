@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0d1f;--ink:#f4f6ff;--blue:#2f7bff;--cyan:#4fd8ff;--gold:#ffc83d;--red:#ff2d55;--dim:#7c86a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#121420;font-family:"Inter",sans-serif;color:var(--ink);padding:40px}
+h1{font:800 34px "Inter Display";letter-spacing:-.5px}
+.sub{color:#8b96a3;margin:6px 0 28px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,405px);gap:36px 32px}
+.cell .no{font:700 13px "DejaVu Sans Mono";color:#8b96a3;margin:12px 0 4px}
+.cell .vo{font-size:14px;line-height:1.45;color:#d6dde4}
+.cell .fx{font-size:12px;line-height:1.4;color:#7f8b98;margin-top:5px}
+.f{width:405px;height:720px;position:relative;overflow:hidden;border-radius:6px;
+ background:radial-gradient(ellipse at 50% 38%,#1d2a6b 0,#0a0d1f 62%)}
+.f::before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 14px,transparent 14px 46px);pointer-events:none}
+.f.hot{background:radial-gradient(ellipse at 50% 38%,#5a0a1e 0,#120612 65%)}
+.f.gold{background:radial-gradient(ellipse at 50% 38%,#5a3f08 0,#110d06 65%)}
+.k{font-family:"Inter Display";font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-1px;line-height:.9}
+.hud{position:absolute;left:18px;right:18px;top:18px;display:flex;justify-content:space-between;font:700 11px "DejaVu Sans Mono";letter-spacing:1.5px;color:var(--dim)}
+.p{position:absolute;bottom:0;filter:drop-shadow(0 0 18px rgba(79,216,255,.35))}
+.num{position:absolute;font:900 italic 150px "Inter Display";color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.18);line-height:.8}
+.plate{position:absolute;left:16px;right:16px;padding:10px 14px 12px;background:linear-gradient(90deg,rgba(10,13,31,.96),rgba(10,13,31,.7));border-left:5px solid var(--cyan);transform:skewX(-8deg)}
+.plate>*{transform:skewX(8deg)}
+.stat{display:flex;align-items:center;gap:8px;font:700 11px "DejaVu Sans Mono";color:var(--dim);margin-top:6px}
+.stat .lb{width:92px}.stat .bar{flex:1;height:9px;background:#1b2140;transform:skewX(-20deg)}.stat .bar i{display:block;height:100%}
+.tapi{position:absolute;left:16px;right:16px;padding:10px 14px;background:var(--red);transform:rotate(-3deg);box-shadow:0 8px 30px rgba(255,45,85,.45)}
+.tapi .t{font:900 italic 13px "Inter Display";letter-spacing:2px;color:#ffd6de}.tapi .m{font:900 italic 22px "Inter Display";text-transform:uppercase;line-height:1;margin-top:3px}
+.cap{position:absolute;left:0;right:0;top:600px;text-align:center;font:900 italic 25px "Inter Display";text-transform:uppercase;letter-spacing:-.5px;text-shadow:0 3px 0 #000,0 0 18px #000}
+.cap b{color:var(--gold)}.cap s{color:var(--red);text-decoration:none}
+.roster{position:absolute;left:14px;right:14px;display:flex;gap:6px}
+.slot{flex:1;height:86px;border:2px solid #2b3466;background:#11163a;overflow:hidden;position:relative;transform:skewX(-8deg)}
+.slot img{position:absolute;left:50%;top:4px;height:150px;transform:translateX(-50%) skewX(8deg)}
+.slot .n{position:absolute;left:4px;bottom:2px;font:900 italic 13px "Inter Display";z-index:2;text-shadow:0 0 4px #000;transform:skewX(8deg)}
+.sil img{filter:brightness(0) drop-shadow(0 0 0 #000)}
+.stamp{position:absolute;font:900 26px "Inter Display";letter-spacing:2px;color:var(--red);border:4px solid var(--red);padding:6px 12px;border-radius:6px;transform:rotate(-10deg);background:rgba(10,6,12,.6)}
+</style></head><body>
+<h1>STORYBOARD v2 — "PILIH PEMAIN: Calon PM BN"</h1>
+<div class="sub">Gaya skrin 'character select' game lawan · muka sebenar (Wikimedia Commons) · setiap calon: kad pemain + bar stat + jalur merah "TAPI…" · 1080×1920 · ±65 s</div>
+<div class="grid" id="g"></div>
+<script>
+const P={zahid:'../assets/photos/zahid-cut.png',tokmat:'../assets/photos/tokmat-cut.png',johari:'../assets/photos/johari-cut.png',khairy:'../assets/photos/khairy-cut.png',najib:'../assets/photos/najib-cut.png'};
+const ORDER=['zahid','tokmat','johari','khairy','najib'],SHORT={zahid:'ZAHID',tokmat:'TOK MAT',johari:'JOHARI',khairy:'KHAIRY',najib:'NAJIB'};
+const roster=(top,mode,sel)=>`<div class="roster" style="top:${top}px">${ORDER.map((k,i)=>{
+ const sil=mode==='sil'||(mode==='sel'&&false);const on=sel===i;const x=mode==='sil'&&i===4;
+ return `<div class="slot ${mode==='sil'?'sil':''}" style="${on?'border-color:var(--gold);box-shadow:0 0 16px rgba(255,200,61,.7)':''}${x?'border-color:var(--red)':''}${mode==='dim'&&!on?';opacity:.45':''}"><img src="${P[k]}"><span class="n">${mode==='sil'?'0'+(i+1):SHORT[k]}</span>${x?'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 44px Inter Display;color:var(--red);transform:skewX(8deg)">✕</span>':''}</div>`}).join('')}</div>`;
+const stat=(lb,v,c)=>`<div class="stat"><span class="lb">${lb}</span><span class="bar"><i style="width:${v}%;background:${c}"></i></span></div>`;
+const card=(o)=>`<div class="f ${o.cls||''}">
+ <div class="hud"><span>${o.hl}</span><span style="color:var(--gold)">${o.hr}</span></div>
+ <div class="num" style="right:6px;top:40px">0${o.n}</div>
+ <img class="p" src="${P[o.k]}" style="left:${o.x||50}%;transform:translateX(-50%);height:${o.h||430}px;bottom:${o.b||250}px">
+ <div class="plate" style="top:${o.pt||395}px;border-color:${o.pc||'var(--cyan)'}">
+  <div class="k" style="font-size:${o.fs||40}px">${o.name}</div>
+  <div style="font:700 11px 'DejaVu Sans Mono';color:var(--gold);letter-spacing:1.5px;margin-top:5px">${o.role}</div>
+  ${o.stats.map(s=>stat(...s)).join('')}
+ </div>
+ <div class="tapi" style="top:${o.tt||535}px"><div class="t">TAPI…</div><div class="m">${o.tapi}</div></div>
+ ${o.extra||''}
+ <div class="cap" style="top:${o.ct||640}px">${o.cap}</div></div>`;
+const S=[];
+S.push({t:"01 · 0:00–0:05 · HOOK",vo:"“Kalau PRU16 esok, siapa Perdana Menteri dari BN? Lima nama. Dan satu daripadanya… tak boleh pun bertanding.”",
+fx:"Logo PILIH PEMAIN slam (dentum). 5 slot siluet hitam menyala satu-satu (blip). Pada ‘tak boleh’, slot 05 jadi merah ✕ + glitch.",
+html:`<div class="f"><div class="hud"><span>PRU16 · MODE: CALON PM</span><span>BN</span></div>
+<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div style="font:700 13px 'DejaVu Sans Mono';letter-spacing:4px;color:var(--cyan)">— PILIH —</div>
+<div class="k" style="font-size:78px;margin-top:6px">PEMAIN</div><div class="k" style="font-size:30px;color:var(--gold);margin-top:8px">CALON PM BN</div></div>
+${roster(330,'sil')}
+<div class="cap" style="top:470px">5 NAMA. SATU<br><s>TAK BOLEH BERTANDING.</s></div></div>`});
+S.push({t:"02 · 0:05–0:11 · STAGE JOHOR",vo:"“BN belum umum calon rasmi. Tapi lepas sapu 48 daripada 56 kerusi di Johor, saham BN tengah naik.”",
+fx:"Skrin ‘STAGE CLEAR’ ala game: 48/56 dikira naik (coin ticks), bar biru penuh, bintang emas pop. Tag kecil ‘CALON RASMI: BELUM DIPILIH’.",
+html:`<div class="f"><div class="hud"><span>STAGE 1 · PRN JOHOR</span><span>11.07.2026</span></div>
+<div style="position:absolute;left:0;right:0;top:120px;text-align:center"><div class="k" style="font-size:54px;color:var(--cyan)">STAGE<br>CLEAR!</div>
+<div style="font:900 italic 120px 'Inter Display';margin-top:20px;text-shadow:0 0 30px rgba(79,216,255,.6)">48<span style="font-size:44px;color:var(--dim)">/56</span></div>
+<div style="font:900 40px 'Inter Display';color:var(--gold);letter-spacing:8px">★ ★ ★</div>
+<div style="margin:18px auto 0;width:300px;height:14px;background:#1b2140;transform:skewX(-20deg)"><div style="width:86%;height:100%;background:var(--blue)"></div></div>
+<div style="font:700 11px 'DejaVu Sans Mono';color:var(--dim);margin-top:10px">BN 48 · PH 8 · PN 0</div></div>
+<div style="position:absolute;left:0;right:0;top:500px;text-align:center"><span style="font:700 12px 'DejaVu Sans Mono';border:1.5px solid var(--red);color:var(--red);padding:6px 10px;letter-spacing:2px">CALON PM RASMI: BELUM DIPILIH</span></div>
+<div class="cap" style="top:600px">SAHAM BN <b>TENGAH NAIK.</b></div></div>`});
+S.push({t:"03 · 0:11–0:24 · PEMAIN 01 ZAHID",vo:"“Nombor satu. Zahid Hamidi. Presiden UMNO, Pengerusi BN. Penganalisis kata… dialah PM. Tapi ingat: 47 pertuduhan Yayasan Akalbudi, dilepas tanpa dibebaskan. Peguam Negara kata kes dah tutup. Badan Peguam? Masih cabar di mahkamah.”",
+fx:"Potret meluncur masuk dari kanan + kilat biru (whoosh). Bar stat penuh satu-satu. Pada ‘Tapi ingat’: skrin kelip merah, jalur TAPI hentak, kiraan 47 + cop DNAA.",
+html:card({k:'zahid',n:1,hl:'PEMAIN 01',hr:'▲ PELUANG TINGGI',name:'ZAHID HAMIDI',role:'PRESIDEN UMNO · PENGERUSI BN',stats:[["JAWATAN",100,'var(--cyan)'],["KATA ANALIS",85,'var(--gold)']],
+tapi:'47 pertuduhan · DNAA<br><span style="font-size:13px;letter-spacing:.5px">AG: kes tutup · Badan Peguam: masih cabar</span>',cap:'BADAN PEGUAM? <s>MASIH CABAR.</s>',ct:640,
+extra:`<div class="stamp" style="left:240px;top:150px">DNAA</div>`})});
+S.push({t:"04 · 0:24–0:33 · PEMAIN 02 TOK MAT",vo:"“Nombor dua. Tok Mat. Timbalan Presiden, Menteri Luar. Tenang, diplomatik. Tapi dia sendiri cakap: era kerajaan satu parti dah tamat. Nak memimpin… atau nak berkongsi?”",
+fx:"Slot roster pindah ke 02 (blip). Potret masuk dari kiri. Petikan muncul sebagai ‘speech bubble’ game. Butang MEMIMPIN / BERKONGSI berkelip ganti-ganti.",
+html:card({k:'tokmat',n:2,hl:'PEMAIN 02',hr:'▲ STABIL',name:'MOHAMAD HASAN',role:'"TOK MAT" · TIMB. PRESIDEN · MENTERI LUAR',stats:[["JAWATAN",80,'var(--cyan)'],["DIPLOMASI",90,'var(--gold)']],
+tapi:'"Era kerajaan satu parti dah tamat."',cap:'NAK MEMIMPIN… ATAU <b>BERKONGSI?</b>',h:420})});
+S.push({t:"05 · 0:33–0:40 · PEMAIN 03 JOHARI",vo:"“Nombor tiga. Johari Abdul Ghani. Ramai tak kenal. Tapi ada penganalisis sebut: kalau Zahid berundur, nama dia yang naik. Bukan Tok Mat.”",
+fx:"Potret muncul sebagai siluet ‘?’ dulu (ramai tak kenal), kemudian ‘UNLOCKED!’ dan muka terbuka. Label kecil ‘SATU ANALISIS’.",
+html:card({k:'johari',n:3,hl:'PEMAIN 03 · KUDA HITAM',hr:'🔓 UNLOCKED',name:'JOHARI ABDUL GHANI',fs:32,role:'NAIB PRESIDEN UMNO',stats:[["JAWATAN",60,'var(--cyan)'],["DIKENALI",30,'var(--gold)']],
+tapi:'Kalau Zahid berundur → Johari, bukan Tok Mat',cap:'NAMA DIA YANG NAIK. <b>BUKAN TOK MAT.</b>',h:330,b:300,
+extra:`<div style="position:absolute;right:20px;top:88px;font:700 10px 'DejaVu Sans Mono';color:var(--dim);border:1px solid var(--dim);padding:3px 6px">SATU ANALISIS</div>`})});
+S.push({t:"06 · 0:40–0:48 · PEMAIN 04 KHAIRY",vo:"“Nombor empat. Khairy. Dipecat 2023, balik April tadi, tanpa syarat. Budak muda suka. Tapi dalam parti, tak ada jawatan tertinggi. Popular di TikTok, cukup ke untuk Putrajaya?”",
+fx:"Tag ‘RESPAWN’ (dipecat 2023 → kembali 04.2026). Bar POPULAR terisi penuh; bar JAWATAN tersekat hampir kosong (bunyi ‘error’).",
+html:card({k:'khairy',n:4,hl:'PEMAIN 04',hr:'↺ RESPAWN 04.2026',name:'KHAIRY JAMALUDDIN',fs:34,role:'DIPECAT 2023 · KEMBALI TANPA SYARAT',stats:[["POPULAR",95,'var(--cyan)'],["JAWATAN",8,'var(--red)']],
+tapi:'Tiada jawatan tertinggi parti',cap:'CUKUP KE UNTUK <b>PUTRAJAYA?</b>'})});
+S.push({t:"07 · 0:48–0:56 · PEMAIN 05 BOSSKU",vo:"“Nombor lima. Bossku. Penyokong masih laung nama dia. Tapi realitinya, dia masih menjalani hukuman, sekarang di rumah. Kes 1MDB: lima belas tahun, masih dalam rayuan. Selagi menjalani hukuman, tak boleh bertanding.”",
+fx:"Sorakan ‘BOSSKU!’ + slot emas. Lepas tu skrin jadi kelabu, muka glitch, cop LOCKED / TIDAK LAYAK BERTANDING (thunk + getar).",
+html:card({k:'najib',n:5,cls:'hot',hl:'PEMAIN 05 · KAD LIAR',hr:'🔒 LOCKED',name:'NAJIB RAZAK',pc:'var(--red)',role:'"BOSSKU" · BEKAS PM',stats:[["PENYOKONG",80,'var(--gold)'],["KELAYAKAN",0,'var(--red)']],
+tapi:'1MDB: 15 tahun (dalam rayuan)<br><span style="font-size:13px">SRC: hukuman dijalani di rumah</span>',cap:'<s>TAK BOLEH BERTANDING.</s>',ct:665,
+extra:`<div class="stamp" style="left:40px;top:170px;font-size:22px">TIDAK LAYAK BERTANDING</div>`}).replace('class="p"','class="p" style2').replace('<img class="p" style2','<img class="p" style="filter:grayscale(1) contrast(1.1)"').replace('style="filter:grayscale(1) contrast(1.1)" src','src').replace(/<img class="p" src="([^"]+)" style="/,'<img class="p" src="$1" style="filter:grayscale(1) contrast(1.15) drop-shadow(0 0 18px rgba(255,45,85,.5));')});
+S.push({t:"08 · 0:56–1:01 · BOSS LEVEL",vo:"“Dan satu lagi. Kunci sebenar bukan di Semenanjung. Sabah dan Sarawak yang tentukan siapa duduk di Putrajaya.”",
+fx:"Amaran ‘BOSS LEVEL’ berkelip merah-emas (siren). Peta Malaysia: Sabah & Sarawak menyala emas, mahkota/kunci di atasnya. Garis ke Putrajaya.",
+html:`<div class="f gold"><div class="hud"><span>FINAL STAGE</span><span>⚠ BOSS LEVEL</span></div>
+<div style="position:absolute;left:0;right:0;top:80px;text-align:center"><div class="k" style="font-size:58px;color:var(--gold)">BOSS<br>LEVEL</div></div>
+<svg style="position:absolute;left:0;top:250px" width="405" height="260" viewBox="0 0 405 260">
+<path d="M70 20 L95 30 L110 80 L130 120 L140 170 L125 200 L100 190 L85 140 L70 100 L60 50Z" fill="#2a2f4a"/>
+<path d="M180 150 L215 120 L260 110 L290 80 L320 60 L345 40 L370 55 L385 80 L360 100 L330 110 L300 130 L270 150 L230 170 L190 175Z" fill="var(--gold)" opacity=".95"/>
+<path d="M175 160 L190 175 L230 172 L270 152 L300 132 L330 112 L360 102 L350 150 L300 210 L230 230 L180 210Z" fill="#2a2f4a" opacity=".5"/>
+<circle cx="105" cy="145" r="6" fill="var(--cyan)"/><text x="40" y="168" font-size="11" fill="#4fd8ff" font-family="DejaVu Sans Mono" font-weight="700">PUTRAJAYA</text>
+<path d="M250 140 C200 90 150 100 110 140" stroke="#ffc83d" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+<text x="200" y="100" font-size="12" fill="#ffc83d" font-family="DejaVu Sans Mono" font-weight="700">SARAWAK · GPS</text>
+<text x="300" y="32" font-size="12" fill="#ffc83d" font-family="DejaVu Sans Mono" font-weight="700">SABAH · GRS</text>
+<text x="290" y="70" font-size="26">🔑</text></svg>
+<div class="cap" style="top:560px">SABAH & SARAWAK<br><b>YANG TENTUKAN.</b></div></div>`});
+S.push({t:"09 · 1:01–1:06 · PILIH PEMAIN KAU",vo:"“Jadi, kau pilih siapa? Satu sampai lima. Komen sekarang.”",
+fx:"5 slot roster penuh dengan muka, kursor emas melompat 01→05 (blip setiap satu). Pemasa ‘10’ kira turun ala game. Bubble komen ‘1!’ ‘4!!’ ‘2’ timbul. Tahan 2 s.",
+html:`<div class="f"><div class="hud"><span>PRU16 · MODE: CALON PM</span><span style="color:var(--gold)">⏱ 10</span></div>
+<div style="position:absolute;left:0;right:0;top:90px;text-align:center"><div class="k" style="font-size:30px;color:var(--cyan)">PILIH PEMAIN</div><div class="k" style="font-size:70px;margin-top:6px">KAU?</div></div>
+<div class="roster" style="top:280px;flex-wrap:wrap">${ORDER.map((k,i)=>`<div class="slot" style="flex:0 0 ${i<3?'31%':'47%'};height:${i<3?120:110}px;${i==0?'border-color:var(--gold);box-shadow:0 0 16px rgba(255,200,61,.7)':''}${i==4?'border-color:rgba(255,45,85,.7)':''}"><img src="${P[k]}" style="height:${i<3?200:190}px${i==4?';filter:grayscale(1)':''}"><span class="n" style="font-size:15px">0${i+1} ${SHORT[k]}</span></div>`).join('')}</div>
+<div style="position:absolute;right:24px;top:530px;background:#fff;color:#000;font:900 16px Inter Display;padding:6px 12px;border-radius:14px">1!!</div>
+<div style="position:absolute;left:30px;top:540px;background:#fff;color:#000;font:900 16px Inter Display;padding:6px 12px;border-radius:14px">4 je</div>
+<div class="cap" style="top:600px">KOMEN NOMBOR <b>1 SAMPAI 5!</b></div></div>`});
+document.getElementById('g').innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join('');
+</script></body></html>

@@ -13,7 +13,7 @@ Penggal Parlimen tamat Dis 2027. Ini video "siapa patut?" — bukan pengumuman.
 | **Johari Abdul Ghani** (Naib Presiden UMNO) | Satu analisis: jika Zahid tarik diri, Johari (bukan Tok Mat) alternatif, kuat di akar umbi. | ⚠️ analisis, tarikh tak jelas | Asia News Network |
 | **Khairy Jamaluddin** | Dipecat 2023, diterima semula 17 Apr 2026 "tanpa syarat" ("I'm home"). Popular dengan muda. Tiada jawatan tertinggi parti sekarang. | ✅ kembali; ❌ tiada laporan dia dicalonkan PM | The Star, FMT 17–18/4/2026 |
 | **Hishammuddin Hussein** | Penggantungan ditarik Apr 2026. Analis jangka bertanding di Johor. | ✅; ❌ tiada laporan calon PM | The Star, The Vibes |
-| **Najib Razak** (kad liar "Bossku") | Dalam penjara sejak Ogos 2022 (SRC; hukuman dipendekkan Lembaga Pengampunan). Bid tahanan rumah ditolak 21 Dis 2025. 26 Dis 2025: bersalah 1MDB (4 salah guna kuasa, 21 pengubahan wang), 15 tahun + denda RM11.4 bilion; rayuan boleh dibuat. Tak boleh jadi calon semasa menjalani hukuman. | ✅ | Dawn, Bloomberg Law, Jakarta Post Dis 2025 |
+| **Najib Razak** (kad liar "Bossku") | Sejak ~10 Nov 2026 baki hukuman SRC dijalani di rumah (pengampunan bersyarat, sampai Ogos 2028; lihat najib-video). Sebelum itu dalam penjara sejak Ogos 2022 (SRC; hukuman dipendekkan Lembaga Pengampunan). Bid tahanan rumah ditolak 21 Dis 2025. 26 Dis 2025: bersalah 1MDB (4 salah guna kuasa, 21 pengubahan wang), 15 tahun + denda RM11.4 bilion; rayuan boleh dibuat. Tak boleh jadi calon semasa menjalani hukuman. | ✅ | Dawn, Bloomberg Law, Jakarta Post Dis 2025 |
 
 ## Konteks
 - PRN Johor 11 Jul 2026: BN 48/56 kerusi (dua pertiga), PH 8, PN 0. Bahan "gelombang biru". ✅ NST, Malay Mail
