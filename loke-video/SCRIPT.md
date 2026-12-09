@@ -27,7 +27,7 @@ Lapan Disember, lepas sebulan cuti, Loke masuk ofis kat Putrajaya.
 Soalan semua orang: menyesal tak? Jawapan dia: "Tak ada penyesalan."
 Dia tahu akan kena kritik. Kata dia, apa pun keputusan, tetap kena kritik.
 
-Resign pun gentle. Balik pun gentle. Gaji pun tak ambik.
+Resign pun gentle. Balik pun gentle. Gaji menteri pun derma.
 Ni bukan menteri dah, ni hero drama pukul tujuh.
 Eh eh, aku bukan cable DAP ya. Hahaha.
 Okay, korang rasa? Gentle, ke U-turn? Komen bawah, jangan gaduh.
@@ -42,7 +42,7 @@ Okay, korang rasa? Gentle, ke U-turn? Komen bawah, jangan gaduh.
 | 4 | Denda RM50 juta… Loke pun keluar | RM50 JUTA, cop "DIBAYAR"; kerusi menteri kosong | Nombor besar |
 | 5 | Plot twist… PM jaga sendiri | Teks "PLOT TWIST", surat tak bersentuh | Pecah corak, kejutan kecil |
 | 6 | Dua Disember… kerja tak siap | Istana, tarikh 2 DIS, petikan titah | Puncak cerita |
-| 7 | DAP… syarat… sampai habis penggal | Ikon gaji → "PENDIDIKAN", label "RM0 UNTUK DIRI SENDIRI" | Twist kedua yang buat orang berhenti |
+| 7 | DAP… syarat… sampai habis penggal | Slip gaji → "PENDIDIKAN", cip "Sampai habis penggal Parlimen" | Twist kedua yang buat orang berhenti |
 | 8 | Lapan Disember… Putrajaya | Peta/foto Putrajaya, 8 DIS, "HARI PERTAMA BALIK" | Penutup garis masa |
 | 9 | Menyesal tak? … tetap kena kritik | Petikan besar: "TAK ADA PENYESALAN" | Petikan sebenar, boleh jadi bahan komen |
 | 10 | Resign pun gentle… hero drama pukul tujuh | Tiga cop "GENTLE ✓" menghentak satu-satu; lepas tu bingkai drama TV + tajuk "HERO PUKUL 7" | Lawak, ritma tiga kali |

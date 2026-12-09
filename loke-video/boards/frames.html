@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("../assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+  :root { --ground: #0a0e18; --ink: #f6f3ec; --dim: #aab2c5; --yellow: #ffc531; --red: #ff4d4f; --cyan: #7ee8ff; --orange: #ff8a3d; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; width: 1080px; }
+  .f { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); font-family: "Inter", sans-serif; color: var(--ink); }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(246,243,236,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(246,243,236,.05) 2px, transparent 2px); background-size: 90px 90px; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 45%, rgba(255,197,49,.10), transparent 70%); }
+  .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,24,.78) 0%, rgba(10,14,24,.30) 26%, rgba(10,14,24,.55) 55%, rgba(10,14,24,.94) 78%, #0a0e18 100%); }
+  .shade.face { background: linear-gradient(180deg, rgba(10,14,24,.72) 0%, rgba(10,14,24,.08) 16%, rgba(10,14,24,.10) 28%, rgba(10,14,24,.90) 40%, #0a0e18 54%); }
+  .shade.heavy { background: linear-gradient(180deg, rgba(10,14,24,.88) 0%, rgba(10,14,24,.72) 40%, rgba(10,14,24,.95) 76%, #0a0e18 100%); }
+  .mapshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,24,.80) 0%, rgba(10,14,24,.10) 24%, rgba(10,14,24,.10) 56%, rgba(10,14,24,.90) 72%, #0a0e18 100%); }
+  .h { font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+  .kicker { position: absolute; left: 70px; top: 196px; display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; }
+  .kicker i { width: 14px; height: 38px; background: var(--yellow); border-radius: 3px; }
+  .title { position: absolute; left: 70px; right: 70px; top: 262px; }
+  .credit { position: absolute; left: 70px; top: 1350px; font-size: 22px; color: rgba(246,243,236,.62); background: rgba(10,14,24,.6); padding: 5px 10px; border-radius: 6px; }
+  .chip { display: inline-block; font-weight: 700; font-size: 34px; letter-spacing: 2px; text-transform: uppercase; padding: 14px 24px; border-radius: 12px; background: var(--yellow); color: #14110a; }
+  .chip.dark { background: rgba(10,14,24,.86); color: var(--ink); border: 2px solid rgba(246,243,236,.28); text-transform: none; letter-spacing: 0; }
+  .stamp { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; border: 10px solid currentColor; border-radius: 20px; padding: 12px 30px; background: rgba(10,14,24,.82); line-height: 1; }
+  .side { position: absolute; left: 70px; right: 70px; padding: 40px 44px; border-radius: 28px; background: rgba(16,21,36,.92); border: 2px solid rgba(246,243,236,.14); }
+  .side .who { font-weight: 700; font-size: 30px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
+  .list { position: absolute; left: 70px; right: 70px; }
+  .list .row { display: flex; align-items: center; gap: 22px; padding: 22px 26px; margin-bottom: 18px; border-radius: 18px; background: rgba(10,14,24,.88); border: 2px solid rgba(246,243,236,.16); font-weight: 700; font-size: 40px; }
+  .list .row b { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); color: #14110a; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .list .row.red b { background: var(--red); color: #fff; }
+  .pin { position: absolute; width: 0; height: 0; }
+  .pin .dot { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); border: 6px solid #0a0e18; box-shadow: 0 0 0 4px var(--yellow); }
+  .pin .ring { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--yellow); opacity: .6; }
+  .pin.red .dot { background: var(--red); box-shadow: 0 0 0 4px var(--red); } .pin.red .ring { border-color: var(--red); }
+  .tag { position: absolute; white-space: nowrap; font-weight: 700; font-size: 30px; padding: 10px 18px; border-radius: 12px; background: rgba(10,14,24,.9); border: 2px solid rgba(246,243,236,.25); }
+  .tag small { display: block; font-size: 24px; font-weight: 400; color: var(--dim); margin-top: 4px; letter-spacing: 1px; }
+  .cap { position: absolute; left: 0; right: 0; top: 1176px; height: 130px; display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .pill { display: inline-block; white-space: nowrap; padding: 20px 34px 22px; border-radius: 22px; background: rgba(8,11,20,.88); box-shadow: 0 10px 30px rgba(0,0,0,.45); font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 62px; line-height: 1; letter-spacing: -.5px; color: #fff; }
+  .pill .key { color: var(--yellow); }
+  .bar { position: absolute; left: 0; top: 0; height: 8px; background: var(--yellow); z-index: 60; }
+  .char { position: absolute; }
+</style>
+</head>
+<body>
+
+<!-- 1a · HOOK -->
+<section class="f" id="f1">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="kicker"><i></i><span>Bayangkan…</span></div>
+  <div class="title h" style="font-size:92px">RESIGN…<br />TAPI <span style="color:var(--red)">RAJA</span><br />SURUH MASUK<br /><span style="color:var(--yellow)">KERJA BALIK</span></div>
+  <div class="char" data-pose="letter" data-face="grin" style="left:340px;top:540px;width:400px;height:640px;transform:scale(.88);transform-origin:50% 100%"></div>
+  <div class="cap"><div class="pill">Bayangkan korang <span class="key">resign.</span></div></div>
+  <div class="bar" style="width:20px"></div>
+</section>
+
+<!-- 1b · DITOLAK + ISTANA CALL -->
+<section class="f" id="f2">
+  <div class="grid"></div>
+  <div style="position:absolute;left:130px;top:250px;width:820px;height:460px;transform:rotate(-4deg);border-radius:16px;background:#f6f3ec;color:#14110a;padding:44px 50px;box-shadow:0 30px 60px rgba(0,0,0,.5)">
+    <div style="font-weight:700;font-size:26px;letter-spacing:3px;color:#6a6658">KEPADA: BOS</div>
+    <div class="h" style="font-size:66px;margin-top:18px">SURAT LETAK<br />JAWATAN</div>
+    <div style="margin-top:26px;height:12px;width:80%;background:#d9d4c6;border-radius:6px"></div>
+    <div style="margin-top:16px;height:12px;width:62%;background:#d9d4c6;border-radius:6px"></div>
+    <div style="position:absolute;right:30px;top:250px;transform:rotate(-12deg);color:var(--red)"><div class="stamp" style="font-size:84px;background:rgba(246,243,236,.85)">DITOLAK</div></div>
+  </div>
+  <div class="char" data-pose="down" data-face="shock" style="left:20px;top:500px;width:400px;height:640px;transform:scale(.8);transform-origin:50% 100%"></div>
+  <div style="position:absolute;left:470px;top:740px;width:540px;border-radius:40px;background:#121829;border:3px solid rgba(246,243,236,.2);padding:28px 30px;text-align:center;box-shadow:0 0 0 10px rgba(255,197,49,.12)">
+    <div style="font-size:26px;letter-spacing:3px;color:var(--dim)">PANGGILAN MASUK</div>
+    <div style="width:100px;height:100px;margin:16px auto;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center">
+      <svg width="76" height="60" viewBox="0 0 76 60"><path d="M4 52 L10 14 L26 32 L38 6 L50 32 L66 14 L72 52 Z" fill="#14110a"/></svg></div>
+    <div class="h" style="font-size:58px">ISTANA</div>
+    <div style="font-size:30px;color:var(--dim);margin-top:8px">memanggil…</div>
+    <div style="display:flex;justify-content:center;gap:70px;margin-top:20px">
+      <div style="width:84px;height:84px;border-radius:50%;background:var(--red)"></div><div style="width:84px;height:84px;border-radius:50%;background:#2fd27a"></div></div>
+  </div>
+  <div class="cap"><div class="pill"><span class="key">Raja</span> sendiri panggil</div></div>
+  <div class="bar" style="width:70px"></div>
+</section>
+
+<!-- 2 · LOKE -->
+<section class="f" id="f3">
+  <img class="bg" src="../assets/photos/loke.jpg" style="height:1440px;object-position:50% 12%" />
+  <div class="shade face"></div>
+  <div class="kicker"><i></i><span>Ni betul-betul jadi</span></div>
+  <div style="position:absolute;left:70px;right:70px;top:720px">
+    <div style="font-weight:700;font-size:32px;letter-spacing:3px;color:var(--dim);margin-bottom:14px">MENTERI PENGANGKUTAN</div>
+    <div class="h" style="font-size:132px">ANTHONY<br /><span style="color:var(--yellow)">LOKE</span></div>
+    <div style="margin-top:28px"><span class="chip dark">Setiausaha Agung DAP</span></div>
+  </div>
+  <div class="credit">Foto: C.W. Tan / Wikimedia Commons, CC BY-SA 4.0</div>
+  <div class="cap"><div class="pill">Kat <span class="key">Anthony Loke.</span></div></div>
+  <div class="bar" style="width:110px"></div>
+</section>
+
+<!-- 3 · RECAP -->
+<section class="f" id="f4">
+  <img class="bg" src="../assets/maps/home.jpg" />
+  <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle cx="540" cy="960" r="150" fill="rgba(255,77,79,.16)" stroke="#ff4d4f" stroke-width="7" stroke-dasharray="26 16" /></svg>
+  <div class="mapshade" style="background:linear-gradient(180deg, rgba(10,14,24,.88) 0%, rgba(10,14,24,.3) 24%, rgba(10,14,24,.2) 44%, rgba(10,14,24,.92) 64%, #0a0e18 100%)"></div>
+  <div class="kicker"><i></i><span>Recap · September 2026</span></div>
+  <div class="title h" style="font-size:88px">NAJIB DAPAT<br /><span style="color:var(--red)">TAHANAN RUMAH</span></div>
+  <div class="side" style="top:880px;display:flex;align-items:center;gap:30px;padding:28px 34px">
+    <div style="flex:none;width:150px;height:150px;border-radius:50%;overflow:hidden;border:6px solid var(--orange)"><img src="../assets/photos/loke.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%" /></div>
+    <div><div class="h" style="font-size:46px">Loke hantar surat <span style="color:var(--orange)">letak jawatan</span></div>
+      <div style="font-size:30px;color:var(--dim);margin-top:10px">“Mesej salah kepada generasi akan datang”</div></div>
+  </div>
+  <div class="credit">Imej satelit: Esri, Maxar, Earthstar Geographics</div>
+  <div class="cap"><div class="pill">Loke terus hantar <span class="key">surat</span></div></div>
+  <div class="bar" style="width:190px"></div>
+</section>
+
+<!-- 4 · RM50 JUTA, KERUSI KOSONG -->
+<section class="f" id="f5">
+  <div class="grid"></div>
+  <div class="kicker"><i></i><span>Awal November</span></div>
+  <div class="h" style="position:absolute;left:70px;top:270px;font-size:120px">RM50 JUTA</div>
+  <div style="position:absolute;left:560px;top:380px;transform:rotate(-9deg);color:var(--yellow)"><div class="stamp" style="font-size:70px">DIBAYAR</div></div>
+  <svg style="position:absolute;left:330px;top:560px" width="420" height="520" viewBox="0 0 420 520">
+    <ellipse cx="210" cy="505" rx="170" ry="14" fill="rgba(0,0,0,.45)"/>
+    <rect x="95" y="20" width="230" height="250" rx="34" fill="#3a2a22"/><rect x="115" y="40" width="190" height="210" rx="24" fill="#4a362b"/>
+    <rect x="70" y="270" width="280" height="70" rx="22" fill="#3a2a22"/><rect x="50" y="215" width="40" height="120" rx="14" fill="#2c1f19"/><rect x="330" y="215" width="40" height="120" rx="14" fill="#2c1f19"/>
+    <rect x="198" y="340" width="24" height="110" fill="#6b7280"/><path d="M90 470 L210 440 L330 470" stroke="#6b7280" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="90" cy="476" r="14" fill="#1f2937"/><circle cx="330" cy="476" r="14" fill="#1f2937"/><circle cx="210" cy="482" r="14" fill="#1f2937"/>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:1100px;text-align:center"><span class="chip">Kerusi menteri: kosong</span></div>
+  <div class="cap" style="top:1220px"><div class="pill">Loke pun <span class="key">keluar.</span></div></div>
+  <div class="bar" style="width:290px"></div>
+</section>
+
+<!-- 5 · PLOT TWIST -->
+<section class="f" id="f6">
+  <div class="grid"></div>
+  <div class="kicker"><i style="background:var(--red)"></i><span>Tapi…</span></div>
+  <div class="title h" style="font-size:160px;color:var(--yellow);text-shadow:-8px 0 0 rgba(255,77,79,.85), 8px 0 0 rgba(126,232,255,.7)">PLOT<br />TWIST</div>
+  <div class="list" style="top:700px">
+    <div class="row red"><b>✕</b><span>Anwar tak terima surat tu</span></div>
+    <div class="row"><b>1</b><span>Loke disuruh cuti</span></div>
+    <div class="row"><b>2</b><span>Kementerian: PM jaga sendiri</span></div>
+  </div>
+  <div class="cap"><div class="pill">Anwar <span class="key">tak terima</span> pun</div></div>
+  <div class="bar" style="width:340px"></div>
+</section>
+
+<!-- 6 · TITAH -->
+<section class="f" id="f7">
+  <img class="bg" src="../assets/photos/istana.jpg" style="object-position:38% 50%" />
+  <div class="shade"></div>
+  <div class="kicker"><i></i><span>2 Disember · Titah Agong</span></div>
+  <div class="title h" style="font-size:120px">SAMBUNG<br /><span style="color:var(--yellow)">TUGAS.</span></div>
+  <div class="side" style="top:760px;border-color:var(--yellow)">
+    <div class="who" style="color:var(--yellow)">Titah Agong · menurut PM</div>
+    <div class="h" style="font-size:64px;line-height:1.08">“Masih banyak tugas <span style="color:var(--yellow)">belum selesai.</span>”</div>
+  </div>
+  <div class="credit">Foto: Azreey / Wikimedia Commons, CC BY-SA 4.0</div>
+  <div class="cap" style="top:1210px"><div class="pill">Agong titah: <span class="key">sambung tugas.</span></div></div>
+  <div class="bar" style="width:430px"></div>
+</section>
+
+<!-- 7 · GAJI → PENDIDIKAN -->
+<section class="f" id="f8">
+  <div class="grid"></div><div class="glow"></div>
+  <div class="kicker"><i></i><span>7 Disember · Keputusan DAP</span></div>
+  <div class="title h" style="font-size:100px">LOKE BALIK.<br /><span style="color:var(--yellow)">TAPI…</span></div>
+  <div style="position:absolute;left:70px;top:560px;width:400px;height:430px;border-radius:24px;background:#f6f3ec;color:#14110a;padding:34px">
+    <div style="font-weight:700;font-size:24px;letter-spacing:3px;color:#6a6658">SLIP GAJI</div>
+    <div class="h" style="font-size:46px;margin-top:14px;line-height:1.05">GAJI +<br />ELAUN<br />MENTERI</div>
+    <div style="margin-top:24px;height:10px;width:86%;background:#d9d4c6;border-radius:5px"></div>
+    <div style="margin-top:14px;height:10px;width:64%;background:#d9d4c6;border-radius:5px"></div>
+    <div style="margin-top:14px;height:10px;width:74%;background:#d9d4c6;border-radius:5px"></div>
+  </div>
+  <svg style="position:absolute;left:470px;top:700px" width="140" height="140" viewBox="0 0 140 140"><path d="M14 70 H110 M80 36 L116 70 L80 104" stroke="#ffc531" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div style="position:absolute;left:610px;top:560px;width:400px;height:430px;border-radius:24px;background:rgba(16,21,36,.95);border:4px solid var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+    <svg width="200" height="150" viewBox="0 0 200 150"><path d="M100 30 Q60 10 12 18 V130 Q60 122 100 142 Q140 122 188 130 V18 Q140 10 100 30 Z" fill="#ffc531"/><path d="M100 30 V142" stroke="#14110a" stroke-width="6"/><path d="M30 46 Q60 40 86 52 M30 70 Q60 64 86 76 M114 52 Q140 40 170 46 M114 76 Q140 64 170 70" stroke="#14110a" stroke-width="5" fill="none" opacity=".5"/></svg>
+    <div class="h" style="font-size:52px;color:var(--yellow)">PENDIDIKAN</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:1040px;text-align:center"><span class="chip dark">Sampai habis penggal Parlimen ni</span></div>
+  <div class="cap" style="top:1180px"><div class="pill">semua <span class="key">diderma.</span></div></div>
+  <div class="bar" style="width:520px"></div>
+</section>
+
+<!-- 8 · MAP KL → PUTRAJAYA -->
+<section class="f" id="f9">
+  <img class="bg" src="../assets/maps/kl-putrajaya.jpg" />
+  <div class="mapshade" style="background:linear-gradient(180deg, rgba(10,14,24,.85) 0%, rgba(10,14,24,.35) 20%, rgba(10,14,24,.15) 36%, rgba(10,14,24,.15) 60%, rgba(10,14,24,.9) 76%, #0a0e18 100%)"></div>
+  <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+    <path d="M 536 560 Q 680 820 544 1100" fill="none" stroke="#0a0e18" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 536 560 Q 680 820 544 1100" fill="none" stroke="#ffc531" stroke-width="7" stroke-linecap="round" stroke-dasharray="22 14"/>
+  </svg>
+  <div class="pin" style="left:536px;top:560px"><div class="dot"></div><div class="tag" style="left:40px;top:-30px">Kuala Lumpur</div></div>
+  <div class="pin red" style="left:544px;top:1100px"><div class="ring"></div><div class="dot"></div><div class="tag" style="left:-470px;top:-110px">Kementerian Pengangkutan<small>PUTRAJAYA</small></div></div>
+  <div class="kicker"><i></i><span>Lepas sebulan cuti</span></div>
+  <div class="title h" style="font-size:88px">8 DISEMBER:<br /><span style="color:var(--yellow)">MASUK OFIS</span></div>
+  <div class="credit">Imej satelit: Esri, Maxar, Earthstar Geographics</div>
+  <div class="cap" style="top:1200px"><div class="pill">Loke masuk ofis kat <span class="key">Putrajaya.</span></div></div>
+  <div class="bar" style="width:610px"></div>
+</section>
+
+<!-- 9 · TAK ADA PENYESALAN -->
+<section class="f" id="f10">
+  <img class="bg" src="../assets/photos/loke.jpg" style="height:1440px;object-position:50% 12%" />
+  <div class="shade face"></div>
+  <div class="kicker"><i></i><span>Menyesal tak?</span></div>
+  <div style="position:absolute;left:70px;right:70px;top:690px">
+    <div class="h" style="font-size:150px;color:var(--yellow);line-height:.6">“</div>
+    <div class="h" style="font-size:108px">TAK ADA<br /><span style="color:var(--yellow)">PENYESALAN.</span></div>
+    <div style="margin-top:30px"><span class="chip dark">“Apa pun keputusan, tetap kena kritik”</span></div>
+  </div>
+  <div class="credit" style="top:1370px">Foto: C.W. Tan / Wikimedia Commons, CC BY-SA 4.0</div>
+  <div class="cap" style="top:1210px"><div class="pill">“Tak ada <span class="key">penyesalan.</span>”</div></div>
+  <div class="bar" style="width:720px"></div>
+</section>
+
+<!-- 10 · GENTLE x3 + HERO DRAMA -->
+<section class="f" id="f11">
+  <div class="grid"></div><div class="glow"></div>
+  <div style="position:absolute;left:60px;right:60px;top:200px;display:flex;justify-content:space-between">
+    <div style="transform:rotate(-8deg);color:var(--cyan)"><div class="stamp" style="font-size:44px;padding:10px 18px;border-width:7px">RESIGN ✓</div></div>
+    <div style="transform:rotate(5deg);color:var(--cyan)"><div class="stamp" style="font-size:44px;padding:10px 18px;border-width:7px">BALIK ✓</div></div>
+    <div style="transform:rotate(-4deg);color:var(--cyan)"><div class="stamp" style="font-size:44px;padding:10px 18px;border-width:7px">DERMA ✓</div></div>
+  </div>
+  <div class="h" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:110px;color:var(--cyan)">GENTLE</div>
+  <div style="position:absolute;left:110px;top:510px;width:860px;height:600px;border-radius:40px;background:#1b2236;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.5)">
+    <div style="position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#000">
+      <img src="../assets/photos/loke.jpg" style="position:absolute;left:0;top:-40px;width:100%;height:auto" />
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, transparent 50%, rgba(10,14,24,.92) 100%)"></div>
+      <div style="position:absolute;left:22px;top:20px;font-weight:700;font-size:24px;letter-spacing:2px;background:var(--red);color:#fff;padding:6px 14px;border-radius:8px">● DRAMA · 7:00 MLM</div>
+      <div class="h" style="position:absolute;left:30px;bottom:26px;font-size:68px;color:var(--yellow)">HERO PUKUL 7</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:470px;top:1110px;width:140px;height:40px;background:#1b2236;border-radius:0 0 16px 16px"></div>
+  <div class="cap" style="top:1180px"><div class="pill">ni hero <span class="key">drama pukul tujuh.</span></div></div>
+  <div class="bar" style="width:840px"></div>
+</section>
+
+<!-- 11 · BUKAN CABLE -->
+<section class="f" id="f12">
+  <div class="grid"></div>
+  <div class="h" style="position:absolute;left:60px;top:240px;font-size:54px;color:var(--dim);transform:rotate(-10deg)">HAHAHA</div>
+  <div class="h" style="position:absolute;right:70px;top:330px;font-size:44px;color:var(--dim);transform:rotate(8deg)">HAHA</div>
+  <div class="char" data-pose="up" data-face="nervous" data-sweat="1" style="left:340px;top:520px;width:400px;height:640px;transform:scale(.95);transform-origin:50% 100%"></div>
+  <div style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center;transform:rotate(-8deg);color:var(--red)"><div class="stamp" style="font-size:76px">BUKAN CABLE DAP</div></div>
+  <div class="cap"><div class="pill">aku <span class="key">bukan cable</span> DAP ya.</div></div>
+  <div class="bar" style="width:930px"></div>
+</section>
+
+<!-- 12 · KOMEN -->
+<section class="f" id="f13">
+  <div class="grid"></div>
+  <div class="kicker"><i></i><span>Korang rasa?</span></div>
+  <div class="title h" style="font-size:118px">GENTLE<br />KE <span style="color:var(--orange)">U-TURN?</span></div>
+  <div style="position:absolute;left:70px;right:70px;top:640px;display:flex;gap:40px">
+    <div style="flex:1;height:330px;border-radius:30px;background:rgba(126,232,255,.12);border:5px solid var(--cyan);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+      <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" fill="#7ee8ff"/><path d="M30 57 L48 74 L80 38" stroke="#0a0e18" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="h" style="font-size:64px;color:var(--cyan)">GENTLE</div></div>
+    <div style="flex:1;height:330px;border-radius:30px;background:rgba(255,138,61,.12);border:5px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+      <svg width="110" height="110" viewBox="0 0 110 110"><path d="M34 96 V44 Q34 16 58 16 Q82 16 82 44 V70" stroke="#ff8a3d" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M64 62 L82 84 L100 62" stroke="#ff8a3d" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="h" style="font-size:64px;color:var(--orange)">U-TURN</div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:1020px;text-align:center"><span class="chip">Komen bawah · jangan gaduh</span></div>
+  <div class="cap" style="top:1180px"><div class="pill"><span class="key">Gentle,</span> ke U-turn?</div></div>
+  <div class="bar" style="width:1080px"></div>
+</section>
+
+<script>
+// Narrator: a generic 2D office guy ("aku"), not a caricature of anyone real.
+function guy({ pose = "down", face = "smile", sweat = false }) {
+  const skin = "#e7b48c", skinD = "#c98f6a", shirt = "#f6f3ec", shirtD = "#d8d3c6", pants = "#28324c", hair = "#1a1410";
+  const arms = {
+    down: [["M132 282 Q100 360 108 440", [108, 452]], ["M268 282 Q300 360 292 440", [292, 452]]],
+    letter: [["M132 282 Q100 360 108 440", [108, 452]], ["M268 282 Q336 300 352 222", [352, 210]]],
+    up: [["M132 282 Q84 220 92 140", [92, 124]], ["M268 282 Q316 220 308 140", [308, 124]]],
+  }[pose];
+  const eyes = {
+    smile: `<ellipse cx="168" cy="172" rx="13" ry="15" fill="#fff"/><ellipse cx="232" cy="172" rx="13" ry="15" fill="#fff"/><circle cx="170" cy="175" r="7" fill="#14110a"/><circle cx="234" cy="175" r="7" fill="#14110a"/>`,
+    grin: `<path d="M154 176 Q168 160 182 176" stroke="#14110a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M218 176 Q232 160 246 176" stroke="#14110a" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    shock: `<ellipse cx="166" cy="170" rx="19" ry="23" fill="#fff"/><ellipse cx="234" cy="170" rx="19" ry="23" fill="#fff"/><circle cx="166" cy="172" r="5" fill="#14110a"/><circle cx="234" cy="172" r="5" fill="#14110a"/>`,
+    nervous: `<ellipse cx="168" cy="172" rx="14" ry="16" fill="#fff"/><ellipse cx="232" cy="172" rx="14" ry="16" fill="#fff"/><circle cx="176" cy="172" r="7" fill="#14110a"/><circle cx="240" cy="172" r="7" fill="#14110a"/>`,
+  }[face];
+  const brows = {
+    smile: `<path d="M150 146 Q168 138 186 146 M214 146 Q232 138 250 146" stroke="${hair}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    grin: `<path d="M150 144 Q168 134 186 144 M214 144 Q232 134 250 144" stroke="${hair}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    shock: `<path d="M146 132 Q166 120 186 132 M214 132 Q234 120 254 132" stroke="${hair}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    nervous: `<path d="M150 150 L184 140 M216 140 L250 150" stroke="${hair}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+  }[face];
+  const mouth = {
+    smile: `<path d="M176 214 Q200 236 224 214" stroke="#7a3b2e" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    grin: `<path d="M168 206 Q200 248 232 206 Z" fill="#7a3b2e"/><path d="M174 208 H226 L222 216 H178 Z" fill="#fff"/>`,
+    shock: `<ellipse cx="200" cy="224" rx="15" ry="20" fill="#7a3b2e"/>`,
+    nervous: `<path d="M170 222 Q177 214 184 222 T198 222 T212 222 T226 222" stroke="#7a3b2e" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  }[face];
+  const armSvg = arms.map(([d, [hx, hy]]) => `<path d="${d}" stroke="${shirtD}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${shirt}" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="21" fill="${skin}"/>`).join("");
+  const letter = pose === "letter" ? `<g transform="translate(330 120) rotate(12)"><rect width="110" height="140" rx="8" fill="#fff"/><rect x="16" y="22" width="78" height="10" rx="5" fill="#ff4d4f"/><rect x="16" y="46" width="70" height="8" rx="4" fill="#cfc9bb"/><rect x="16" y="64" width="60" height="8" rx="4" fill="#cfc9bb"/><rect x="16" y="82" width="74" height="8" rx="4" fill="#cfc9bb"/></g><circle cx="352" cy="210" r="21" fill="${skin}"/>` : "";
+  const drops = sweat ? `<path d="M292 96 Q306 120 292 132 Q278 120 292 96 Z" fill="#7ee8ff"/><path d="M106 120 Q116 138 106 147 Q96 138 106 120 Z" fill="#7ee8ff"/>` : "";
+  return `<svg viewBox="0 0 400 640" width="400" height="640">
+    <ellipse cx="200" cy="626" rx="120" ry="14" fill="rgba(0,0,0,.45)"/>
+    <rect x="148" y="440" width="46" height="170" rx="18" fill="${pants}"/><rect x="206" y="440" width="46" height="170" rx="18" fill="${pants}"/>
+    <ellipse cx="166" cy="612" rx="36" ry="16" fill="#0b0f19"/><ellipse cx="234" cy="612" rx="36" ry="16" fill="#0b0f19"/>
+    <path d="M124 300 Q124 252 172 246 H228 Q276 252 276 300 L282 470 H118 Z" fill="${shirt}"/>
+    <path d="M118 456 H282 V476 H118 Z" fill="#1b2236"/>
+    <rect x="182" y="222" width="36" height="34" fill="${skinD}"/>
+    <path d="M172 246 L200 272 L228 246" fill="${shirtD}"/>
+    <path d="M200 266 L188 280 L200 392 L212 280 Z" fill="#ffc531"/><path d="M190 262 H210 L206 282 H194 Z" fill="#e0a915"/>
+    ${armSvg}${letter}
+    <circle cx="118" cy="172" r="15" fill="${skinD}"/><circle cx="282" cy="172" r="15" fill="${skinD}"/>
+    <ellipse cx="200" cy="168" rx="84" ry="90" fill="${skin}"/>
+    <path d="M116 168 Q108 72 200 66 Q292 72 284 168 Q272 112 230 106 Q196 124 150 114 Q128 132 116 168 Z" fill="${hair}"/>
+    <circle cx="150" cy="206" r="13" fill="#ff8a8a" opacity=".35"/><circle cx="250" cy="206" r="13" fill="#ff8a8a" opacity=".35"/>
+    ${brows}${eyes}${mouth}${drops}
+  </svg>`;
+}
+document.querySelectorAll(".char").forEach(el => { el.innerHTML = guy({ pose: el.dataset.pose, face: el.dataset.face, sweat: !!el.dataset.sweat }); });
+</script>
+</body>
+</html>
