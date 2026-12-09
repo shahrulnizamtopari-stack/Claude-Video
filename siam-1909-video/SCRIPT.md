@@ -10,7 +10,7 @@ Gaya: map animation + 2D + gambar/peta arkib + tokoh. Nada neutral, fakta sejara
 > Garisan sempadan dilukis semula. Sungai Golok jadi sempadan Kelantan. Setul, dulu sebahagian Kedah, kekal dengan Siam. Hari ni, itulah wilayah Satun. Patani pun kekal di Siam.
 > Tahun 1943, Jepun serahkan semula empat negeri ni kepada Thailand. Dua tahun je. Perang tamat, semuanya kembali.
 > Dan hari ni, sempadan lebih 600 kilometer dari Perlis ke Kelantan masih ikut perjanjian 1909 tu.
-> Hari ni, orang Kelantan dan orang Patani masih cakap loghat yang sama, makan juadah yang sama… tapi pegang pasport berbeza. Satu sungai, dua negara. Kau ada saudara di seberang sempadan? Komen kat bawah.
+> Di dua tebing Sungai Golok, orang Kelantan dan orang Patani masih cakap loghat yang sama, makan juadah yang sama… tapi pegang pasport berbeza. Satu sungai, dua negara. Kau ada saudara di seberang sempadan? Komen kat bawah.
 
 ## Babak (rancangan visual)
 1. Hook: pokok bunga emas berkilau terbang dari Kedah/Kelantan/Terengganu ke Bangkok atas peta ("LEBIH 100 TAHUN DULU"). Pada "Hari ni": tiga negeri tukar ke warna Malaysia, label MALAYSIA | THAILAND. Pada "Satu tandatangan": pen 2D conteng tandatangan, cop besar **1909** menghentak + zoom punch.
@@ -31,5 +31,5 @@ Fakta & sumber: research/siam-1909.md. Elak: "rampas", "jajah", angka pinjaman �
 
 ## Pilihan ending (draf 3)
 - 1: "Tahu tak sejarah ni sebelum tengok video ni? Tahu, atau baru tahu? Komen kat bawah."
-- 2 (dipakai): "Hari ni, orang Kelantan dan orang Patani masih cakap loghat yang sama, makan juadah yang sama… tapi pegang pasport berbeza. Satu sungai, dua negara. Kau ada saudara di seberang sempadan? Komen kat bawah."
+- 2 (dipakai): "Di dua tebing Sungai Golok, orang Kelantan dan orang Patani masih cakap loghat yang sama, makan juadah yang sama… tapi pegang pasport berbeza. Satu sungai, dua negara. Kau ada saudara di seberang sempadan? Komen kat bawah."
 - 3: "Satu tandatangan tahun 1909, dan peta kita terbentuk sampai hari ni. Kalau kau orang utara atau pantai timur, tag kawan yang patut tahu sejarah ni."
