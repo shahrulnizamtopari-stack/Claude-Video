@@ -1,4 +1,4 @@
-# BAHAYA DALAM RUMAH #2: Tong gas dapur (v1)
+# Tong gas dapur (v1)
 
 Gaya sama macam EP1 (Bongkar): studio gelap, lantai grid, cincin oren, satah oren membelah objek, label bergaris,
 kapsyen ayat perkataan demi perkataan. Ditambah: set dapur malam yang terbina/terurai dari lantai, tangan 3D, gas biru
@@ -34,7 +34,7 @@ Gas LPG sebenarnya tak nampak. Warna biru dalam video ni cuma untuk tunjuk ke ma
 | 23 | 65–68 | Tip 4: buih sabun membesar kat klip hos yang bocor. | Sapu air sabun kat hos. Berbuih maksudnya bocor. |
 | 24 | 68–70.4 | Tip 5: hos bertukar baru, kilauan. | Tukar hos dua tahun sekali. |
 | 25 | 70.4–73.6 | Dapur terurai, tong bersih di studio. | Bila kali terakhir kau tukar hos gas? Ke tak pernah langsung? |
-| 26 | 73.6–77 | Tajuk "BAHAYA DALAM RUMAH #2", fade ke hitam. | (End card: Follow untuk episod seterusnya!) |
+| 26 | 73.6–77 | Tong bersih di studio, tiada tajuk siri, fade ke hitam. | (End card: Follow untuk episod seterusnya!) |
 
 ## Fakta yang dipakai (semak sebelum rakam)
 - Tong gas rumah di Malaysia biasanya 14 kg. Dalam tong, LPG disimpan sebagai cecair bertekanan.
@@ -47,7 +47,6 @@ Gas LPG sebenarnya tak nampak. Warna biru dalam video ni cuma untuk tunjuk ke ma
   atau ikut pengeluar).
 
 ## Belum muktamad
-- Episod ni bertajuk **#2** di skrin, sebab EP2 (Clorox) tak dibuat. Senang tukar kalau nak kekal "#3".
 - Tangan masih bentuk asas, sama macam EP1.
 - Api: tambah asap hitam bergulung dan dinding hangus masa build penuh.
 - Buih sabun akan dibesarkan dan dibuat lebih berkilat.

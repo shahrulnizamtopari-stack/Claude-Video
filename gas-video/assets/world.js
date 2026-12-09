@@ -1,4 +1,4 @@
-// BAHAYA DALAM RUMAH #2: tong gas dapur. Dark studio teardown look (see the bongkar-style skill), plus a night
+// Tong gas dapur. Dark studio teardown look (see the bongkar-style skill), plus a night
 // kitchen that builds up round the tank, a 3D hand, a gas leak that creeps along the floor, a light-switch spark, a flash fire and a rewind.
 // Everything on screen is a pure function of canonical time t.
 import * as THREE from "three";

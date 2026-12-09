@@ -93,7 +93,7 @@
       const mk = (cls, words, a, b) => { const el = document.createElement("div"); el.className = cls; caps.appendChild(el);
         return { el, a, b, words: words.map((w, i) => { const sp = document.createElement("span"); sp.className = "w" + (w.k ? " k" : ""); sp.textContent = w.t + (i < words.length - 1 ? " " : ""); el.appendChild(sp); return { s: sp, at: w.at }; }) }; };
       const spread = ([a, b, text]) => { const ws = text.split(" "); return [ws.map((raw, i) => ({ t: raw.replace(/\*/g, ""), k: raw.startsWith("*"), at: a + (i * 0.22) })), a, b]; };
-      const lines = [...LINES.map((l) => mk("cap", l.words, l.a, l.b)), mk("title", ...spread(END_TITLE)), mk("cap", ...spread(END_LINE))];
+      const lines = [...LINES.map((l) => mk("cap", l.words, l.a, l.b)), ...(END_TITLE ? [mk("title", ...spread(END_TITLE))] : []), mk("cap", ...spread(END_LINE))];
       function drawCaps(t) {
         for (const L of lines) {
           const out = clamp((t - L.b + 0.06) / 0.1), on = t >= L.a - 0.05 && out < 1;

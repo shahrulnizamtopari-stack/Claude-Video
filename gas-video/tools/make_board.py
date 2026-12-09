@@ -14,7 +14,7 @@ SEGS = [  # title, range, still time
  ("Tekan suis", "50.2–52.2s", 51.4), ("Suis dibelah: percikan", "52.2–54.9s", 54.2), ("Api!", "54.9–56.5s", 55.9),
  ("Rewind", "56.5–58.2s", 57.3), ("Tip 1: jangan sentuh suis", "58.2–60.6s", 59.6), ("Tip 2: tutup regulator", "60.6–62.6s", 61.4),
  ("Tip 3: buka pintu, keluar", "62.6–65s", 64.2), ("Tip 4: air sabun", "65–68s", 67.0), ("Tip 5: tukar hos", "68–70.4s", 69.4),
- ("Soalan komen", "70.4–73.6s", 72.2), ("End card #2", "73.6–77s", 75.4),
+ ("Soalan komen", "70.4–73.6s", 72.2), ("End card", "73.6–77s", 75.4),
 ]
 W, H, PAD, LBL, cols = 360, 640, 14, 76, 7
 rows = (len(SEGS) + cols - 1) // cols

@@ -43,8 +43,8 @@ export const TIPS = [[58.4, "Jangan sentuh suis / plug"], [60.6, "Tutup regulato
 export const FACTS = [[35.0, 40.1, "LPG 1.5–2× lebih berat dari udara"], [40.3, 43.3, "Bau busuk: sengaja ditambah"]];
 export const TIPS_WIN = [58.2, 70.4];
 export const REWIND = [56.5, 58.1];
-// End card (no voice): top title + bottom line.
-export const END_TITLE = [73.8, 76.4, "BAHAYA DALAM RUMAH *#2*"];
+// End card (no voice): no series title, just the bottom line.
+export const END_TITLE = null;
 export const END_LINE = [74.3, 76.4, "*Follow* untuk episod seterusnya!"];
 // Labels: [anchor in world.js, text, show, hide, text offset px from anchor (1080x1920), highlight window or null]
 export const LABELS = [
