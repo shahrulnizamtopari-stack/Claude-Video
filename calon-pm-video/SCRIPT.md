@@ -1,6 +1,6 @@
-# Calon PM BN — "PILIH PEMAIN" (character-select style, muka sebenar)
+# Calon PM BN — "PILIH CALON" (character-select style, muka sebenar)
 
-v2 (9 Dis): style ditukar ke PILIH PEMAIN atas permintaan user; storyboard `boards/storyboard-v2.png`. Jadual visual di bawah dari v1 (Bursa), VO sama.
+v2 (9 Dis): style ditukar ke PILIH CALON (asalnya "Pilih Pemain", user minta tukar perkataan "pemain" ke "calon") atas permintaan user; storyboard `boards/storyboard-v2.png`. Jadual visual di bawah dari v1 (Bursa), VO sama.
 
 Konsep: papan saham gelap. Setiap calon = satu ticker (peluang ▲/▼), satu cop merah untuk kontroversi.
 Panjang sasaran: ±65 s (±190 patah perkataan). Fakta & sumber: `research/calon-pm-bn-2026.md`.
