@@ -1,0 +1,65 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="johari" data-width="1080" data-height="1920" data-start="0" data-duration="9.150">
+
+<div class="hud"><span class="l">CALON 03 · KUDA HITAM</span><span class="r" id="johari-hr"></span></div>
+<div class="num" id="johari-num" data-layout-ignore>03</div>
+<div class="ph" id="johari-ph" style="height:600px" data-layout-allow-overlap><img id="johari-img" src="assets/photos/johari-cut.png" alt=""><img id="johari-sil" src="assets/photos/johari-sil.png" alt=""></div>
+<div class="plate" id="johari-plate" data-layout-allow-overlap><div class="sk" style="border-color:#4fd8ff"></div><div class="in">
+ <div class="k nm" style="font-size:78px">JOHARI ABDUL GHANI</div><div class="role" id="johari-role">NAIB PRESIDEN UMNO</div>
+ <div id="johari-stats"><div class="stat" id="johari-st0"><span class="lb">JAWATAN</span><span class="bar"><i id="johari-b0" style="width:60%;background:#4fd8ff"></i></span></div><div class="stat" id="johari-st1"><span class="lb">DIKENALI</span><span class="bar"><i id="johari-b1" style="width:25%;background:#ffc83d"></i></span></div></div></div></div>
+<div class="tapi" id="johari-tapi" data-layout-allow-overlap><div class="bg"></div><div class="tx"><div class="t">TAPI…</div><div class="m"><span id="johari-p1">KALAU ZAHID BERUNDUR</span><span id="johari-p2" style="opacity:0"> → JOHARI</span></div><div class="s" id="johari-ts"><span id="johari-p4" style="opacity:0">SATU ANALISIS</span><span id="johari-p3" style="opacity:0"> · BUKAN TOK MAT</span></div></div></div>
+<div class="mono" id="johari-un" style="position:absolute;right:64px;top:196px;font-size:28px;letter-spacing:3px;color:#ffc83d">🔓 UNLOCKED</div><div class="k" id="johari-q" style="position:absolute;left:0;right:0;top:420px;text-align:center;font-size:420px;color:rgba(79,216,255,.5)">?</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#johari-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#johari-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#johari-ph",{scale:1},{scale:1.05,duration:9.15,ease:"none"},0.45);
+tl.fromTo("#johari-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},0.9299999999999999);
+tl.fromTo("#johari-st0",{opacity:0},{opacity:1,duration:.15},1.23);
+tl.fromTo("#johari-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},1.38);
+tl.fromTo("#johari-st1",{opacity:0},{opacity:1,duration:.15},1.23);
+tl.fromTo("#johari-b1",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},2.51);
+tl.fromTo("#johari-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},3.68);
+tl.to("#johari-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},3.8800000000000003);
+tl.fromTo("#johari-img",{opacity:0},{opacity:1,duration:.25},0.98);
+tl.fromTo("#johari-sil",{opacity:1},{opacity:0,duration:.25},0.98);
+tl.fromTo("#johari-q",{opacity:1,scale:1},{opacity:0,scale:1.6,duration:.3},0.98);
+tl.fromTo("#johari-un",{opacity:0},{opacity:1,duration:.15},0.98);
+tl.fromTo("#johari-p2",{opacity:0},{opacity:1,duration:.15},6.84);
+tl.fromTo("#johari-p3",{opacity:0},{opacity:1,duration:.15},8.11);
+tl.fromTo("#johari-p4",{opacity:0},{opacity:1,duration:.15},4.19);
+window.__timelines["johari"] = tl;
+})();
+</script>
+</template>

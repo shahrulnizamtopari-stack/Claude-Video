@@ -1,0 +1,66 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="zahid" data-width="1080" data-height="1920" data-start="0" data-duration="17.950">
+
+<div class="hud"><span class="l">CALON 01 · PRESIDEN UMNO</span><span class="r" id="zahid-hr"></span></div>
+<div class="num" id="zahid-num" data-layout-ignore>01</div>
+<div class="ph" id="zahid-ph" style="height:720px" data-layout-allow-overlap><img id="zahid-img" src="assets/photos/zahid-cut.png" alt=""></div>
+<div class="plate" id="zahid-plate" data-layout-allow-overlap><div class="sk" style="border-color:#4fd8ff"></div><div class="in">
+ <div class="k nm" style="font-size:92px">ZAHID HAMIDI</div><div class="role" id="zahid-role">PRESIDEN UMNO · PENGERUSI BN</div>
+ <div id="zahid-stats"><div class="stat" id="zahid-st0"><span class="lb">JAWATAN</span><span class="bar"><i id="zahid-b0" style="width:100%;background:#4fd8ff"></i></span></div><div class="stat" id="zahid-st1"><span class="lb">KATA ANALIS</span><span class="bar"><i id="zahid-b1" style="width:85%;background:#ffc83d"></i></span></div></div><div id="zahid-vs" style="position:absolute;left:0;right:0;top:100px;height:100px;opacity:0"><div class="chip" style="left:0;top:0;color:#4fd8ff;font-size:28px">PEGUAM NEGARA: KES DITUTUP</div><div class="chip" id="zahid-c2" style="left:0;top:66px;color:#ff2d55;font-size:28px">BADAN PEGUAM: MASIH CABAR</div></div></div></div>
+<div class="tapi" id="zahid-tapi" data-layout-allow-overlap><div class="bg"></div><div class="tx"><div class="t">TAPI…</div><div class="m">47 PERTUDUHAN · DNAA</div><div class="s" id="zahid-ts"></div></div></div>
+<div class="stamp" id="zahid-stamp" style="left:560px;top:430px" data-layout-allow-overlap>DNAA</div><div id="zahid-47" style="position:absolute;left:60px;top:400px;font:900 italic 300px Inter;color:#ff2d55;text-shadow:0 0 70px rgba(255,45,85,.7);letter-spacing:-10px;line-height:1">47</div><div class="mono" id="zahid-hr2" style="position:absolute;right:64px;top:196px;font-size:28px;letter-spacing:3px;color:#ffc83d">▲ PELUANG TINGGI</div><div class="mono" id="zahid-def" style="position:absolute;left:60px;top:710px;font-size:28px;color:#fff;background:#0a0d1f;padding:10px 16px">DNAA = DILEPAS TANPA DIBEBASKAN (2023)</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#zahid-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#zahid-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#zahid-ph",{scale:1},{scale:1.05,duration:17.95,ease:"none"},0.45);
+tl.fromTo("#zahid-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},0.96);
+tl.fromTo("#zahid-st0",{opacity:0},{opacity:1,duration:.15},1.26);
+tl.fromTo("#zahid-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},2.24);
+tl.fromTo("#zahid-st1",{opacity:0},{opacity:1,duration:.15},1.26);
+tl.fromTo("#zahid-b1",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},4.44);
+tl.fromTo("#zahid-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},8.28);
+tl.to("#zahid-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},8.479999999999999);
+tl.fromTo("#zahid-hr2",{opacity:0},{opacity:1,duration:.2},7.27);
+tl.fromTo("#zahid-47",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"power4.out"},9.13);
+tl.fromTo("#zahid-stamp",{opacity:0,scale:1.8,rotation:-10},{opacity:1,scale:1,rotation:-10,duration:.2,ease:"power4.out"},11.76);
+tl.fromTo("#zahid-def",{opacity:0,y:20},{opacity:1,y:0,duration:.25},12.28);
+tl.to(["#zahid-stats","#zahid-role"],{opacity:0,duration:.15},13.55);
+tl.fromTo("#zahid-vs",{opacity:0},{opacity:1,duration:.15},13.64);
+tl.fromTo("#zahid-c2",{opacity:0,x:-40},{opacity:1,x:0,duration:.2},15.41);
+tl.to("#zahid-img",{opacity:.35,duration:.4},9.05);
+window.__timelines["zahid"] = tl;
+})();
+</script>
+</template>

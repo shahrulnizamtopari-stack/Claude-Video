@@ -1,0 +1,69 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="najib" data-width="1080" data-height="1920" data-start="0" data-duration="15.900">
+
+<div class="hud"><span class="l">CALON 05 · KAD LIAR</span><span class="r" id="najib-hr"></span></div>
+<div class="num" id="najib-num" data-layout-ignore>05</div>
+<div class="ph" id="najib-ph" style="height:720px" data-layout-allow-overlap><img id="najib-img" src="assets/photos/najib-cut.png" alt=""><img id="najib-gray" src="assets/photos/najib-gray.png" alt="" style="opacity:0"></div>
+<div class="plate" id="najib-plate" data-layout-allow-overlap><div class="sk" style="border-color:#ff2d55"></div><div class="in">
+ <div class="k nm" style="font-size:92px">NAJIB RAZAK</div><div class="role" id="najib-role">“BOSSKU” · BEKAS PERDANA MENTERI</div>
+ <div id="najib-stats"><div class="stat" id="najib-st0"><span class="lb">PENYOKONG</span><span class="bar"><i id="najib-b0" style="width:80%;background:#ffc83d"></i></span></div><div class="stat" id="najib-st1"><span class="lb">KELAYAKAN</span><span class="bar"><i id="najib-b1" style="width:3%;background:#ff2d55"></i></span></div></div></div></div>
+<div class="tapi" id="najib-tapi" data-layout-allow-overlap><div class="bg"></div><div class="tx"><div class="t">TAPI…</div><div class="m">DIA MASIH MENJALANI HUKUMAN</div><div class="s" id="najib-ts"><span id="najib-s1" style="opacity:0">SRC: DI RUMAH</span><span id="najib-s2" style="opacity:0"> · 1MDB: 15 TAHUN, DALAM RAYUAN</span></div></div></div>
+<div class="k" id="najib-boss" style="position:absolute;left:60px;top:400px;font-size:120px;color:#ffc83d;text-shadow:0 0 50px rgba(255,200,61,.6)">“BOSSKU!”</div><div id="najib-15" style="position:absolute;left:60px;top:420px;font:900 italic 260px Inter;color:#ff2d55;letter-spacing:-8px;line-height:1;text-shadow:0 0 70px rgba(255,45,85,.7)">15<span style="font-size:90px;letter-spacing:0"> TAHUN</span></div><div class="stamp" id="najib-stamp" style="left:50px;top:720px;font-size:50px" data-layout-allow-overlap>TIDAK LAYAK BERTANDING</div><div class="mono" id="najib-lk" style="position:absolute;right:64px;top:196px;font-size:28px;letter-spacing:3px;color:#ff2d55">🔒 LOCKED</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#najib-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#najib-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#najib-ph",{scale:1},{scale:1.05,duration:15.90,ease:"none"},0.45);
+tl.fromTo("#najib-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},0.05);
+tl.fromTo("#najib-st0",{opacity:0},{opacity:1,duration:.15},0.35);
+tl.fromTo("#najib-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},2.36);
+tl.fromTo("#najib-st1",{opacity:0},{opacity:1,duration:.15},0.35);
+tl.fromTo("#najib-b1",{scaleX:0},{scaleX:1,duration:0.25,ease:"power2.out"},12.88);
+tl.fromTo("#najib-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},4.39);
+tl.to("#najib-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},4.59);
+tl.fromTo("#najib-boss",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},1.31);
+tl.to("#najib-boss",{opacity:0,duration:.2},4.3);
+tl.fromTo("#najib-gray",{opacity:0},{opacity:1,duration:.5},4.39);
+tl.fromTo("#najib-s1",{opacity:0},{opacity:1,duration:.15},7.35);
+tl.fromTo("#najib-s2",{opacity:0},{opacity:1,duration:.15},8.75);
+tl.fromTo("#najib-15",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"power4.out"},10.23);
+tl.to("#najib-img",{opacity:.3,duration:.3},10.1);
+tl.to("#najib-gray",{opacity:.3,duration:.3},10.1);
+tl.fromTo("#najib-stamp",{opacity:0,scale:1.8,rotation:-9},{opacity:1,scale:1,rotation:-9,duration:.2,ease:"power4.out"},14.52);
+tl.fromTo("#najib-lk",{opacity:0},{opacity:1,duration:.15},14.52);
+tl.to("#najib-ph",{x:14,duration:.04,yoyo:true,repeat:7,ease:"none"},14.55);
+window.__timelines["najib"] = tl;
+})();
+</script>
+</template>
