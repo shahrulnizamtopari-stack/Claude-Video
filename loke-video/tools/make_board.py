@@ -14,17 +14,17 @@ SEGS = [
  ("Gaji ke pendidikan", "35–43 s", "Slip gaji terbang ke kanan, anak panah dilukis, kad PENDIDIKAN menyala kuning, duit syiling 2D jatuh ke dalam buku.", "DAP pun bermesyuarat. Keputusan: Loke balik. Tapi dengan satu syarat dari dia sendiri. Gaji dan elaun menteri, semua diderma untuk pendidikan. Sampai habis penggal."),
  ("Peta: masuk ofis", "43–47 s", "Peta satelit KL ke Putrajaya, garisan kuning putus-putus dilukis dari KL ke Kementerian Pengangkutan, pin merah berdenyut.", "Lapan Disember, lepas sebulan cuti, Loke masuk ofis kat Putrajaya."),
  ("Tak ada penyesalan", "47–54 s", "Potret Loke lebih dekat. Petikan besar menghentak perkataan demi perkataan; cip kritik muncul.", "Soalan semua orang: menyesal tak? Jawapan dia: 'Tak ada penyesalan.' Dia tahu akan kena kritik. Kata dia, apa pun keputusan, tetap kena kritik."),
- ("Gentle x3, hero drama", "54–60 s", "Tiga cop RESIGN ✓ BALIK ✓ DERMA ✓ menghentak ikut ritma ayat. Lepas tu TV drama 'pukul 7' turun, muzik dramatik pendek.", "Resign pun gentle. Balik pun gentle. Gaji menteri pun derma. Ni bukan menteri dah, ni hero drama pukul tujuh."),
- ("Bukan cable", "60–63 s", "Watak 2D angkat tangan, berpeluh, cop BUKAN CABLE DAP menghentak; tulisan HAHAHA melambung.", "Eh eh, aku bukan cable DAP ya. Hahaha."),
- ("Komen", "63–67 s", "Dua butang GENTLE vs U-TURN masuk dari arah bertentangan, cip 'Komen bawah · jangan gaduh' melantun.", "Okay, korang rasa? Gentle, ke U-turn? Komen bawah, jangan gaduh."),
+ ("Dua cara nak tengok", "54–62 s", "Dua kad sama saiz masuk dari arah bertentangan: PRINSIP (biru) dan U-TURN (jingga). Tiada pihak yang lebih besar atau lebih terang.", "So ada dua cara nak tengok benda ni. Satu: ni prinsip. Gaji menteri diderma, dan DAP kata pendirian dia pasal tahanan rumah Najib tak berubah. Dua: ni U-turn. Dah letak jawatan, balik jugak."),
+ ("Komen", "62–67 s", "Dua butang BALIK vs TAK masuk serentak, cip 'Komen bawah' melantun.", "Kalau korang jadi Loke, korang balik ke tak? Komen BALIK atau TAK."),
 ]
 NOTES = [
- "Masa dalam storyboard ni anggaran. Masa sebenar ikut VO korang (190 perkataan, agak-agak 70–80 s). Kalau terlalu panjang, baris 'Kementerian, PM jaga sendiri' dan 'Dia tahu akan kena kritik' dibuang dulu.",
- "Watak 2D tu 'aku' pencerita, orang pejabat generik. Bukan karikatur Loke atau sesiapa.",
+ "Masa dalam storyboard ni anggaran. Masa sebenar ikut VO korang (198 perkataan, agak-agak 70–80 s). Kalau terlalu panjang, baris 'Kementerian, PM jaga sendiri' dan 'Dia tahu akan kena kritik' dibuang dulu.",
+ "Watak 2D tu 'aku' pencerita, orang pejabat generik, untuk hook sahaja. Bukan karikatur Loke atau sesiapa.",
+ "Ending neutral: dua pandangan sama berat dan sama saiz atas skrin, tiada ajakan undi atau sokongan parti.",
  "Gambar Loke cuma satu yang berlesen bebas (Wikimedia, CC BY-SA), jadi babak 3, 10 dan 11 guna gambar sama dengan potongan berbeza.",
  "Gambar Istana ialah Istana Negara (Jalan Tuanku Abdul Halim). Pertemuan sebenar di Istana Bukit Tunku, jadi skrin tak tulis nama istana.",
  "Pin peta tunjuk kawasan KL dan Putrajaya, bukan bangunan tepat.",
- "Ayat ending ditukar sikit untuk ketepatan: 'Gaji menteri pun derma' (bukan 'gaji pun tak ambik', sebab yang diderma ialah gaji dan elaun menteri).",
+ "Ayat 'prinsip' sebut 'gaji menteri diderma', bukan 'kerja tanpa gaji', sebab yang diderma ialah gaji dan elaun menteri.",
  "Kredit gambar dan peta kekal kecil pada skrin sebab lesen perlukannya.",
 ]
 fs = sorted(glob.glob(os.path.join(ROOT, "boards", "stills", "frame-*.png")))
