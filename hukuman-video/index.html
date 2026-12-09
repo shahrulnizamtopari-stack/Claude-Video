@@ -283,12 +283,12 @@ function renderAt(t) {
     barOf(s1, t, T.penjara, T.y15 + 0.4); }
   // fine count-up + car
   if (show(s2, t, T.denda - 0.15, T.jp - 0.2, 860) > 0) {
-    const u = eout((t - T.rm50 + 0.1) / 0.8); s2.querySelector(".v").textContent = "RM" + (Math.round(50 * u) * 1000).toLocaleString("en");
+    const u = eout((t - T.rm50 + 0.1) / 0.8); s2.querySelector(".v").textContent = "RM" + (Math.round(50 * u) * 1000).toLocaleString("en"); s2.querySelector(".n").style.opacity = clamp((t - T.rm50 + 0.15) / 0.15);
     const car = s2.querySelector(".car"); car.style.opacity = clamp((t - T.harga + 0.2) / 0.25); car.style.transform = `translateX(${-300 * (1 - eout((t - T.harga + 0.2) / 0.45))}px)`;
     barOf(s2, t, T.rm50, T.myvi); }
   // Japan 20
   if (show(s3, t, T.jp + 0.4, T.dan - 0.15, 880) > 0) {
-    const u = eout((t - T.y20 + 0.6) / 0.7); s3.querySelector(".v").textContent = Math.round(20 * u);
+    const u = eout((t - T.y20 + 0.6) / 0.7); s3.querySelector(".v").textContent = Math.round(20 * u); s3.querySelector(".v").style.opacity = clamp((t - T.y20 + 0.65) / 0.15);
     s3.querySelector(".n").style.transform = `scale(${pop(t, T.y20) || 1})`; barOf(s3, t, T.y20 - 0.6, T.y20 + 0.3); }
   // passenger
   if (show(s4, t, T.dan - 0.1, T.uk - 0.2, 860, "flex") > 0) {
