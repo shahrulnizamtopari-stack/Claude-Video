@@ -27,10 +27,10 @@ Lapan Disember, lepas sebulan cuti, Loke masuk ofis kat Putrajaya.
 Soalan semua orang: menyesal tak? Jawapan dia: "Tak ada penyesalan."
 Dia tahu akan kena kritik. Kata dia, apa pun keputusan, tetap kena kritik.
 
-So ada dua cara nak tengok benda ni. Satu: ni prinsip. Sanggup kerja tanpa gaji.
-Dua: ni U-turn. Dah resign, balik jugak.
-
-Kalau korang jadi Loke, korang balik ke tak? Komen "BALIK" atau "TAK". Aku nak tengok geng mana ramai.
+Resign pun gentle. Balik pun gentle. Gaji pun tak ambik.
+Ni bukan menteri dah, ni hero drama pukul tujuh.
+Eh eh, aku bukan cable DAP ya. Hahaha.
+Okay, korang rasa? Gentle, ke U-turn? Komen bawah, jangan gaduh.
 
 ## Babak
 
@@ -45,8 +45,15 @@ Kalau korang jadi Loke, korang balik ke tak? Komen "BALIK" atau "TAK". Aku nak t
 | 7 | DAP… syarat… sampai habis penggal | Ikon gaji → "PENDIDIKAN", label "RM0 UNTUK DIRI SENDIRI" | Twist kedua yang buat orang berhenti |
 | 8 | Lapan Disember… Putrajaya | Peta/foto Putrajaya, 8 DIS, "HARI PERTAMA BALIK" | Penutup garis masa |
 | 9 | Menyesal tak? … tetap kena kritik | Petikan besar: "TAK ADA PENYESALAN" | Petikan sebenar, boleh jadi bahan komen |
-| 10 | Dua cara nak tengok… | Dua kad: PRINSIP (biru) vs U-TURN (jingga) | Adil dua belah, orang rasa kena pilih |
-| 11 | Kalau korang jadi Loke… | BALIK atau TAK? | Soalan satu perkataan = senang komen |
+| 10 | Resign pun gentle… hero drama pukul tujuh | Tiga cop "GENTLE ✓" menghentak satu-satu; lepas tu bingkai drama TV + tajuk "HERO PUKUL 7" | Lawak, ritma tiga kali |
+| 11 | Eh eh, aku bukan cable DAP ya. Hahaha. | Cop merah "BUKAN CABLE" + emoji 😅, skrin goyang sikit | Lawak sedar diri, orang ketawa dan tag kawan |
+| 12 | Gentle, ke U-turn? Komen bawah | Dua butang: GENTLE (biru) vs U-TURN (jingga) | Soalan satu perkataan = senang komen |
+
+## Ending ganti (lawak)
+
+- **B (HR):** "Pengajaran hari ni: kalau nak resign, pastikan bos terima dulu. Kalau tak, nanti Raja pun call.
+  Korang rasa gentle ke U-turn? Komen bawah."
+- **C (aku pulak):** "Kalau aku jadi Loke? Aku balik jugak… tapi gaji aku ambik. Hahaha. Korang pulak? Komen BALIK atau TAK."
 
 ## Hook ganti (kalau nak test)
 
@@ -55,11 +62,11 @@ Kalau korang jadi Loke, korang balik ke tak? Komen "BALIK" atau "TAK". Aku nak t
 
 ## Kapsyen TikTok
 
-Resign dah, cuti sebulan, Agong titah masuk kerja balik 👀 Tapi gaji semua derma untuk pendidikan. Prinsip ke U-turn? Komen BALIK atau TAK 👇
+Resign dah, cuti sebulan, Agong titah masuk kerja balik 👀 Tapi gaji semua derma untuk pendidikan. Gentle ke U-turn? Komen bawah, jangan gaduh 😂👇
 #AnthonyLoke #MenteriPengangkutan #Agong #Najib #BeritaMalaysia #PolitikMalaysia #fyp
 
 ## Nota fakta
 
 - Jangan sebut tarikh tepat Loke keluar (sumber beza 6 Nov / 10 Nov): skrip guna "awal November".
-- "Dua cara nak tengok" ialah pandangan umum, bukan petikan netizen (tiada sumber reaksi netizen).
+- Ending lawak sengaja tak ajak undi mana-mana parti: "aku bukan cable DAP" dapat gelak yang sama tanpa nampak macam iklan parti.
 - Pendirian DAP atas tahanan rumah Najib: tak berubah (FMT, 9 Dis). Boleh tambah satu ayat kalau nak.
