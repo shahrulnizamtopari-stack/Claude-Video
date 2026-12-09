@@ -167,6 +167,7 @@
         <div class="in" id="s8in">
           <div class="grid"></div><div class="glow"></div>
           <div class="kicker"><i></i><span>7 Disember · Keputusan DAP</span></div>
+          <div class="title h" id="s8a" style="font-size:100px">DAP<br /><span style="color:var(--yellow)">BERMESYUARAT…</span></div>
           <div class="title h" style="font-size:100px"><span id="s8t1">LOKE BALIK.</span><br /><span id="s8t2" style="color:var(--yellow);display:inline-block">TAPI…</span></div>
           <div id="s8slip" style="position:absolute;left:70px;top:560px;width:400px;height:430px;border-radius:24px;background:#f6f3ec;color:#14110a;padding:34px">
             <div style="font-weight:700;font-size:28px;letter-spacing:3px;color:#6a6658">SLIP GAJI</div>
@@ -329,13 +330,14 @@
       pop("#s7q", W(7, "banyak") - 0.15, { y: 80 });
 
       // 8 salary to education
+      pop("#s8a", SC[7] + 0.3); tl.to("#s8a", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, W(8, "keputusan") - 0.35);
       pop("#s8t1", W(8, "keputusan") - 0.1); pop("#s8t2", W(8, "tapi") - 0.15, { scale: 0.7 });
       pop("#s8slip", W(8, "gaji") - 0.2, { x: -120, y: 0, rotation: -6 });
       tl.to("#s8arr", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, W(8, "semua") - 0.1);
       pop("#s8edu", W(8, "diderma") - 0.15, { x: 120, y: 0 });
       ["#s8k1", "#s8k2", "#s8k3"].forEach((k, i) => {
         const t = W(8, "diderma") + 0.1 + i * 0.22;
-        tl.fromTo(k, { opacity: 1, x: -260, y: -60, scale: 0.6 }, { x: 410, y: [-80, 0, 70][i], scale: 1, duration: 0.55, ease: "power2.in" }, t);
+        tl.fromTo(k, { opacity: 1, x: -260, y: -60, scale: 0.6 }, { x: 410, y: [-80, 0, 70][i], scale: 1, duration: 0.55, ease: "power2.in", immediateRender: false }, t);
         tl.to(k, { opacity: 0, scale: 0.3, duration: 0.12 }, t + 0.55);
       });
       tl.fromTo("#s8edu", { boxShadow: "0 0 0 0 rgba(255,197,49,0)" }, { boxShadow: "0 0 0 22px rgba(255,197,49,.25)", duration: 0.5, yoyo: true, repeat: 1 }, W(8, "pendidikan") - 0.1);
