@@ -359,6 +359,7 @@ function renderAt(t) {
   // mules
   if (show(mule, t, T.tapi + 0.1, T.kepala - 0.15, 820) > 0) {
     mule.querySelector(".m1").textContent = fmt(39006 * eout((t - T.y39 + 0.1) / 0.8)); mule.querySelector(".m2").textContent = fmt(10635 * eout((t - T.y10k + 0.1) / 0.7));
+    mule.querySelector(".m1").style.opacity = clamp((t - T.y39 + 0.25) / 0.15); mule.querySelector(".m2").style.opacity = clamp((t - T.y10k + 0.25) / 0.15);
     mule.querySelectorAll(".grid span").forEach((s, i) => { s.style.background = i < 11 && t > T.y10k - 0.1 + i * 0.09 ? "#ff2d46" : "#3a404b"; }); }
   // kepala sindiket
   if (show(kep, t, T.kepala - 0.05, T.jadi - 0.1, 1060) > 0) kep.lastElementChild.style.opacity = clamp((t - T.selalunya + 0.1) / 0.3);
