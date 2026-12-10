@@ -4,7 +4,42 @@ Style: Globe Merah · ~80 s · 9:16 · Angle #3 (fail disorok + beat Malaysia)
 Research: `research/epstein-files-2026.md` (fact # in brackets)
 Opening rule: something visibly new every ≤1.5 s in the first 8 s. Plan ~26 shots of 2–3 s.
 
-## Skrip VO (baca terus)
+## Skrip VO v2 (PENDEK, ~50 s) — guna yang ni
+
+**HOOK**
+Tiga juta muka surat fail Epstein dah keluar.
+Tapi kata Kongres, tiga juta lagi masih disimpan.
+
+**EPSTEIN**
+Jutawan New York. Pulau peribadi. Jet ke serata dunia.
+Mati dalam penjara, 2019.
+
+**FAIL**
+Enam juta muka surat dikumpul. Separuh je keluar.
+Jabatan Kehakiman kata, mereka ikut undang-undang.
+
+**MALAYSIA**
+Malaysia pun terpalit.
+Nama Anwar muncul dalam satu emel 2012.
+Tapi tak ada bukti pertemuan berlaku, dan Anwar nafikan.
+
+**TRUMP**
+Kongres undi 419 lawan 4 untuk paksa fail dibuka.
+Sekarang semua tunggu satu tandatangan. Trump.
+
+**OUTRO**
+Fail penuh akan keluar? Komen YA atau TAK.
+Kalau dia tandatangan… Part 2.
+
+(~75 patah perkataan ≈ 40–50 s · ~18 shot)
+
+Shot v2: 1 kertas jatuh + kaunter 3J · 2 cop DISIMPAN · 3 dive New York · 4 pulau Caribbean · 5 jet + arc rangkaian ·
+6 cop 2019 · 7 bar 6J vs 3.5J · 8 kad DOJ · 9 globe pusing ke Malaysia · 10 kad emel 2012 · 11 cop TIADA BUKTI + penafian ·
+12 bar 419 vs 4 · 13 garisan tandatangan kosong + jam · 14 YA / TAK · 15 PART 2 + loop.
+
+---
+
+## (Arkib) Skrip VO v1 — terlalu panjang
 
 **HOOK**
 Tiga juta muka surat fail Epstein dah keluar.
