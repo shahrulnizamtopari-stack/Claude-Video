@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for tudm-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for tudm-update-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -49,37 +49,45 @@ drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
 put(drone * 0.035, 0, 1)
 
 # camera flights (as K in index.html)
-for t in (0.0, T["ni"] - 0.4, T["polis"], T["panglima"], T["tawau"], T["tudm3"]):
-    put(whoosh(1.4), t, 0.35)
+for k in ("ingat", "polis1", "setakat", "tapi1", "d9", "dia", "polis5", "yang2"):
+    put(whoosh(1.4), T[k] - 0.4, 0.35)
+put(whoosh(1.6), 0.0, 0.3)
 # zoom punches (as ZP)
-for k in ("k96", "subang", "pelekat", "bungkusan", "k97", "s11", "s7", "juruterbang", "direman", "kompromi", "tentera2", "didakwa"):
+for k in ("tangkap1", "k97", "subang", "s21", "y2024", "s26", "s8", "luar1", "indonesia", "haram", "tarakan", "tawau",
+          "terdekat", "diburu", "s10", "kontena", "bersalah", "tangkap2"):
     put(whoosh(.55), T[k] - 0.2, 0.3)
-# B-roll windows (starts as the <video> tags)
-for t in (3.97, 10.88, 44.13):
-    put(whoosh(.7), t - 0.35, 0.45); put(impact(.4), t, 0.35)
-# hook slam
-put(impact(.8), T["k96"], 0.9)
-# pins
-for k in ("subang", "lembah", "labuan", "tawau"): put(ping(660), T[k] + 0.05, 0.45)
-# bags pop in, sticker X, X-ray sweep hum and package pings
-for i in range(5): put(pop(), T["bagasi"] + 0.3 + i * 0.1, 0.7)
-put(impact(.35), T["pelekat"], 0.5)
-n = int(1.1 * SR); tt = np.arange(n) / SR
-put(np.sin(2 * np.pi * (300 + 500 * tt) * tt) * env(n, .05, .2) * .25, T["diimbas"], 1)
-for i in range(5): put(ping(1100), T["diimbas"] + 1.1 * (77 + 55 + i * 134) / 800, 0.4)
-put(impact(.6), T["bungkusan"], 0.6)
-# stat count-up ticks
-for i in range(12): put(tick(), T["k97"] - 0.3 + 0.9 * (1 - (1 - i / 12) ** 2), 1)
-put(impact(.6), T["syabu2"], 0.6)
+# hook: title slam, wanted stamps, DITAHAN stamp
+put(impact(.8), T["tiga"], 0.9)
+for i in range(3): put(impact(.35), T["lari1"] + 0.3 + i * 0.15, 0.45)
+for i in range(3): put(pop(), T["lari1"] - 0.1 + i * 0.12, 0.7)
+put(impact(.8), T["tangkap1"] - 0.05, 0.95)
+# pins / map tags
+for k in ("subang", "aset2", "politik", "indonesia", "haram", "tarakan", "kalimantan", "tak1", "kontena", "sabah", "sarawak"):
+    put(ping(660), T[k] + 0.05, 0.4)
+put(impact(.5), T["ditahan2"] - 0.1, 0.6)   # mini photo DITAHAN
+# stat count-ups
+for k, d in (("k97", .9), ("s21", .8), ("s10", .6)):
+    for i in range(12): put(tick(), T[k] - 0.2 + d * (1 - (1 - i / 12) ** 2), 1)
+for i in range(21): put(tick() * 1.4, T["kali"] + i * 0.06, 1)
 # people icons
-for i in range(11): put(pop() * .7, T["s11"] - 0.2 + i * 0.07, 0.6)
-for i in range(7): put(pop() * .7, T["s7"] - 0.2 + i * 0.09, 0.6)
+for i in range(26): put(pop() * .6, T["s26"] - 0.25 + i * 0.035, 0.5)
+put(impact(.5), T["s8"] - 0.15, 0.6)
+# suspects cards + stamps
+for i in range(3): put(pop(), T["dalangnya"] - 0.2 + i * 0.12, 0.7)
+for i in range(3): put(pop(), T["dia"] - 0.2 + i * 0.12, 0.6)
+put(impact(.6), T["dia"] - 0.1, 0.7)
+for i in range(2): put(impact(.5), T["diburu"] - 0.1 + i * 0.12, 0.7)
 # cards in
-for t in (T["syabu2"] - 0.1, T["laporan"] - 0.1, T["direman"] - 0.4, T["tudm3"] - 0.1): put(pop(), t, 0.8)
-# stamp
-put(impact(.8), T["didakwa"], 0.95)
+for k in ("ingat", "polis1", "d9", "dalang", "diserahkan", "dipercayai", "polis5", "kontena"): put(pop(), T[k] - 0.1, 0.8)
+# ending: stamp, poll, bubbles, komen
+put(impact(.6), T["yang2"], 0.8)
+for i in range(2): put(pop(), T["korang"] - 0.2 + i * 0.15, 0.9)
+for i in range(3): put(pop(), T["tangkap2"] + i * 0.3, 0.8)
+put(ping(990), T["komen"], 0.5)
+# red tints
+put(impact(.6), T["luar1"], 0.5)
 # outro clicks
-put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
+put(pop(), T["end_vo"] + 1.5, 1); put(pop(), T["end_vo"] + 2.0, 1)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:

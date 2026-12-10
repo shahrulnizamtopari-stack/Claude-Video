@@ -37,3 +37,7 @@ Penuh dalam `research/tudm-dadah-update-dis-2026.md`.
 1. Rumah papan di pekan pesisir tropika waktu malam, lampu jalan, dari jauh, tiada orang dikenali, tiada teks.
 2. Bot laju kecil merentas laut gelap waktu malam, dari udara, tiada tanda / nombor.
 3. Kontena kapal di pelabuhan waktu senja, kren, tiada logo / tulisan boleh dibaca.
+
+## VO dirakam (10 Dis)
+Cartesia, speed 1.2, **tidak dilajukan** (pengguna: "takyah lajukan"). Jeda dipendekkan ke 0.12 s dengan
+`tools/cut_pauses.py` (66.9 s → 61.7 s). Asal: `assets/voiceover-orig.mp3`.
