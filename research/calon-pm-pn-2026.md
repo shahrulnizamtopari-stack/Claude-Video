@@ -1,5 +1,22 @@
 # Calon PM dari blok PN (PRU16): research, 10 Dis 2026
 
+## PEMBETULAN (user tegur): Bersatu dah keluar PN
+- 8 Jun 2026: PAS putus kerjasama politik dengan Bersatu.
+- Jul 2026: Muhyiddin umum Bersatu akan tubuh gabungan baru (dengan parti IPR: Putra, Urimai); sebut PN "toksik" bawah PAS.
+- 7 Ogos 2026: Hadi kata Bersatu "terkeluar secara automatik" ikut perlembagaan PN. Bersatu adu kepada RoS; Samsuri bidas kenyataan Hadi. ⚠️ status formal dipertikai, tapi secara praktik Bersatu bukan lagi blok PN.
+- 29 Okt 2026: Muhyiddin (Bersatu) tandatangan Perjanjian Keyakinan dan Perbekalan (CSA) dengan kerajaan Anwar: sokong kerajaan hingga habis penggal + Bajet 2027. Bersatu juga bekerjasama dengan PH dalam PRN Melaka.
+- RoS: gantung aktiviti PN 23 Sep; batal pendaftaran PN 20 Okt; Mahkamah Tinggi tangguh pembatalan 22 Okt (PN boleh bertanding PRN Melaka 14 Nov); RoS rayu 23 Okt; status sah PN bergantung pada rayuan.
+- UMNO-PAS: UMNO tubuh jawatankuasa runding kerjasama dengan PAS (Sep 2026); belum ada perjanjian (analisis 25 Nov).
+- Maka **Muhyiddin digugurkan** daripada senarai calon PN. Ganti: **Tuan Ibrahim Tuan Man** (Timbalan Presiden PAS, bekas Menteri Alam Sekitar dan Air 2020–22; Pemuda PAS namakan pilihan pertama calon PM Sep 2025; dia tolak, kata ramai lagi tokoh hebat).
+- Sumber: thestar.com.my/news/nation/2026/08/07/hadi-bersatu-automatically-out-of-pn-after-new-coalition-plan ·
+  thestar.com.my/news/nation/2026/07/17/bersatu-to-form-new-coalition-coming-after-negri-polls-says-muhyiddin ·
+  nst.com.my/amp/news/nation/2026/10/1566268/6-bersatu-mps-syed-saddiq-sign-deal-back-anwar-until-term-ends ·
+  malaymail.com/news/malaysia/2026/10/30/nothing-unusual-about-bersatu-csa-deal-anwar-says-citing-previous-perikatan-bn-arrangement/241269 ·
+  nst.com.my/amp/news/nation/2026/10/1561363/updated-high-court-grants-pn-stay-ros-deregistration ·
+  thesun.my/news/ros-cancels-perikatan-nasionals-registration · nst.com.my/amp/news/nation/2026/09/1531150/umno-sets-committee-explore-cooperation-pas ·
+  thevibes.com/articles/news/129791/umno-pas-ties-tested-by-competing-ambitions-ahead-of-ge16 ·
+  sinarharian.com.my/article/747845/berita/tuan-ibrahim-tolak-cadangan-jadi-calon-pm · kosmo.com.my/2025/09/13/tuan-ibrahim-tolak-cadangan-calon-pm
+
 Status besar: **PN belum umum calon PM rasmi.** Samsuri (Okt 2026): "belum fikir jadi calon PM"; keputusan diserah kepada kepimpinan gabungan.
 Muhyiddin letak jawatan Pengerusi PN (berkuat kuasa 1 Jan 2026); Samsuri dilantik 22 Feb 2026.
 
