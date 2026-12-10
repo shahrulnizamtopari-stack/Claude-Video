@@ -100,6 +100,18 @@ Engine: **HyperFrames** (read `/hyperframes` first) + **Three.js**, every frame 
    starts; hold a headline until its punch word, e.g. `runHeadline(el,t,a,b,K.word)`), `make_sfx.py`. 6. **540×960 preview, then stop.**
 7. Final 1080×1920 (one full pass + `remix_audio.sh`, two layers only if asked). Commit after each stage.
 
+## 5b. Next film: fix the slow opening (user feedback on Perijove)
+
+The user said the first ~8 s of Perijove felt slow ("takde ape yg gerak"): only a slow globe turn, a virus spinning in
+place and a very slow Ken Burns; from the end of the hook text to the impact word (~3 s) nothing happened. Next time:
+1. Frame 0 moves: the hero object starts huge near the camera and shrinks onto the globe (0-0.6 s) with a shake + whoosh.
+2. Camera never still in the hook: slow push-in, faster globe spin, hero bobs and sheds red particles.
+3. Memory layer for "remember when": red dots blinking city by city + a mono ticker (e.g. "MAC 2020 · PKP").
+4. B-roll window slides/glitches in, stronger zoom, and cuts to a second crop or a second photo mid-hook.
+5. No dead air before the impact word: start the dive on the line before it, with a red lock-on ring pulsing over the
+   target country and beeps speeding up into the hit.
+Rule of thumb: something visibly new every ≤1.5 s in the first 8 s.
+
 ## 6. Pitfalls already hit
 
 - Disk-served pages: `.css` needs `text/css` or Chromium drops the stylesheet (overlays render unstyled under the canvas).
