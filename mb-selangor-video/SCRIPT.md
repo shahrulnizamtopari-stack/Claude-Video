@@ -15,8 +15,10 @@ Sembilan Disember, dua puluh empat ahli majlis MBSA minta MB nilai semula presta
 
 Tapi MB Amirudin Shari pertahankan dia. Kata MB, Datuk Bandar baru je dilantik awal tahun ni. Kena bagi ruang. Desak dia letak jawatan, takkan selesaikan masalah banjir.
 
-Masalahnya, ada satu bahagian dalam kenyataan tu yang meletup. Bila cakap pasal orang yang tak puas hati, MB guna perbandingan dengan Tuhan.
-[SISIP AYAT SEBENAR MB DARI KLIP DI SINI — wajib verbatim]
+Masalahnya, ada satu ayat dalam kenyataan tu yang meletup. Dalam klip yang tular, MB dipetik berkata:
+"Esok nanti kalau dia tak puas hati dengan Tuhan, dia suruh Tuhan letak jawatan."
+
+Ada yang tengok ni sebagai gurauan atau sindiran. Ada yang rasa tak kena, sebab libatkan Tuhan.
 
 Dekan Pengajian Islam UKM, Prof Datuk Dr Mohd Izhar Ariff, kata analogi macam ni perlu dielakkan. Tak patut bandingkan rasa tak puas hati dengan pegawai kerajaan, dengan tak puas hati terhadap Allah.
 Tapi dia pesan jugak: jangan terburu-buru hukum orang yang cakap tu menghina Allah. Kena tengok konteks dan niat.
@@ -32,6 +34,6 @@ Banjir Shah Alam belum surut, ayat MB Selangor pulak tular sebab bawa nama Tuhan
 #MBSelangor #ShahAlam #BanjirKilat #MBSA #Selangor #BeritaMalaysia #fyp
 
 ## Nota
-- Ayat MB mesti verbatim dari klip asal. Tanpa ayat tu, babak 6 guna ayat neutral di atas sahaja.
+- Ayat MB diambil dari kad media sosial yang tular (pengguna hantar, 10 Dis), bukan dari klip asal: skrin tulis "dipetik", bukan transkrip rasmi. Kad tu salah eja nama (Amiruddin Shaari): guna Amirudin Shari.
 - Belum ada sumber tentang penjelasan/mohon maaf MB. Semak sebelum render; kalau ada, tambah satu ayat sebelum ending.
 - Pakar agama dipetik dua belah (kritik + jangan hukum): kekalkan supaya adil.

@@ -18,7 +18,7 @@ Disemak 10 Dis 2026.
 
 ## BELUM DISAHKAN (jangan masuk skrip tanpa semak)
 
-- Ayat tepat MB yang sebut Tuhan/Allah, bila dan di mana. Perlu klip asal.
+- Ayat MB menurut kad tular (dihantar pengguna): "Esok nanti kalau dia tak puas hati dengan tuhan, dia suruh Tuhan letak jawatan." Belum disemak dengan klip asal; bila dan di mana belum pasti (kemungkinan sidang media 9 Dis).
 - Sama ada MB sudah jelaskan atau mohon maaf.
 - Jawatan tepat Sukri Omar (sumber beza: ketua PAS kawasan Shah Alam / ketua Pemuda PAS Selangor). Skrip sebut "PAS" sahaja.
 
