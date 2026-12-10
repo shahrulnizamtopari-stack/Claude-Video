@@ -19,7 +19,7 @@ W = _W
 DROP = set()
 DISPLAY = {}
 KEY = {"Rasuah", "KL", "berjuta", "ringgit", "2024", "ramai", "palsu", "juta", "percutian", "bela", "terowong", "suapan", "saksi,", "tak", "bersalah.", "ditahan,", "tiga",
-       "tambak", "tujuh", "sembilan", "separuh", "awam.", "gempak,", "rampas", "disabitkan", "serentak,", "lapan", "je.", "lesen", "Dua", "kenapa", "je?", "berat,", "telus?", "Komen"}
+       "tambak", "tujuh", "sembilan", "separuh", "awam.", "gempak,", "rampas", "disabitkan", "serentak,", "lapan", "je.", "lesen", "Dua", "kenapa", "je?", "kuasa,", "cadangan", "banteras", "komen."}
 SOFT = {"China"}  # only key inside specific beats (handled below by index)
 
 words = []
@@ -85,7 +85,7 @@ T = {
   "tapi1": at("Tapi"), "gempak": at("gempak"), "sabah2": at("Sabah", 2), "y2016": at("2016"), "rampas": at("rampas"), "jabatan": at("Jabatan"),
   "mei": at("Mei"), "disabitkan": at("disabitkan"), "hukuman1": at("Hukuman"), "serentak": at("serentak"), "lapan2": at("lapan", 2),
   "skandal": at("skandal"), "lesen": at("lesen"), "dua": at("Dua"), "adun": at("ADUN"), "kenapa": at("kenapa"),
-  "jadi": at("Jadi", 2), "berkesan": at("berkesan"), "hukuman2": at("Hukuman", 2), "sistem": at("sistem"), "telus": at("telus"), "komen": at("Komen"),
+  "jadi": at("Jadi", 2), "kuasa": at("kuasa"), "cadangan": at("cadangan"), "banteras": at("banteras"), "malaysia": at("Malaysia"), "komen": at("komen"),
 }
 END_VO = words[-1]["e"]
 T["end_vo"] = END_VO
