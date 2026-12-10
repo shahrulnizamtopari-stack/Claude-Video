@@ -114,11 +114,11 @@ html.clean #cap{display:none!important}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="77.99" data-width="1080" data-height="1920" data-fps="30">
-  <div id="world" class="clip" data-start="0" data-duration="77.99" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+<div id="root" data-composition-id="main" data-start="0" data-duration="80.24" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="80.24" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
     <canvas id="gl" width="1080" height="1920"></canvas>
   </div>
-  <div id="ui" class="clip" data-start="0" data-duration="77.99" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+  <div id="ui" class="clip" data-start="0" data-duration="80.24" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
     <div class="vig"></div>
     <svg id="arcs" width="1080" height="1920"><defs><filter id="ag" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="tamb"></g><g id="arcg"></g></svg>
     <div id="tint"></div>
@@ -129,7 +129,8 @@ html.clean #cap{display:none!important}
     <div id="flash"></div>
     <div id="fade"></div>
   </div>
-  <!--AUDIO-->
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="77.28" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="80.24" data-track-index="6" data-volume="0.5"></audio>
 </div>
 
 <script>
@@ -182,13 +183,13 @@ const RS = { per: redState("rPer", S("Perlis"), PEW, 6), pen: redState("rPen", {
   joh: redState("rJoh", S("Johor"), PEW, 9), sab: redState("rSab", S("Sabah"), BOW, 10) };
 
 // ---------------- camera ----------------
-const VMY = [3.9, 109.4, 3.3, 6, 0.05], VPER = [6.42, 100.3, 0.34, 10, 0.1], VPEN = [5.41, 100.33, 0.09, 10, 0.1], VMEL = [2.25, 102.3, 0.42, 10, 0.1],
+const VMY = [4.0, 109.3, 1.45, 6, 0.06], VPER = [6.42, 100.3, 0.34, 10, 0.1], VPEN = [5.41, 100.33, 0.09, 10, 0.1], VMEL = [2.25, 102.3, 0.42, 10, 0.1],
   VJOH = [2.0, 103.45, 0.8, 10, 0.1], VSAB = [5.3, 117.0, 0.78, 10, 0.12];
 const K = [
-  [0, 3.6, 109.0, 4.2, 6, 0.05], [T.kl + 0.2, ...VMY], [T.mula - 0.2, 3.8, 109.2, 2.2, 6, 0.05], [T.perlis2 - 0.3, ...VPER], [T.bela + 0.6, 6.4, 100.32, 0.32, 10, 0.1],
+  [0, 3.6, 109.0, 4.2, 6, 0.05], [T.kl + 0.2, ...VMY], [T.mula - 0.2, 4.0, 109.2, 1.4, 6, 0.06], [T.perlis2 - 0.3, ...VPER], [T.bela + 0.6, 6.4, 100.32, 0.32, 10, 0.1],
   [T.pinang + 0.1, ...VPEN], [T.mengaku + 0.4, 5.42, 100.335, 0.085, 10, 0.1], [T.melaka + 0.3, ...VMEL], [T.tambak + 0.5, 2.22, 102.28, 0.4, 10, 0.1],
-  [T.johor + 0.2, ...VJOH], [T.separuh + 0.6, 2.0, 103.5, 0.76, 10, 0.1], [T.gempak, 3.8, 109.8, 2.6, 6, 0.05], [T.sabah2 + 0.7, ...VSAB],
-  [T.hukuman1, 5.32, 117.05, 0.74, 10, 0.12], [T.lesen, 5.4, 116.9, 0.7, 10, 0.12], [T.kenapa + 0.4, 5.35, 117.0, 0.72, 10, 0.12], [T.jadi + 0.3, ...VMY], [DURATION, 3.7, 109.6, 2.45, 6, 0.05],
+  [T.johor + 0.2, ...VJOH], [T.separuh + 0.6, 2.0, 103.5, 0.76, 10, 0.1], [T.gempak, 3.9, 109.8, 1.8, 6, 0.06], [T.sabah2 + 0.7, ...VSAB],
+  [T.hukuman1, 5.32, 117.05, 0.74, 10, 0.12], [T.lesen, 5.4, 116.9, 0.7, 10, 0.12], [T.kenapa + 0.4, 5.35, 117.0, 0.72, 10, 0.12], [T.jadi + 0.3, ...VMY], [DURATION, 4.0, 109.4, 1.55, 6, 0.06],
 ];
 const ZP = [[T.rasuah, -0.1, 0.4], [T.berjuta, -0.08, 0.4], [T.n1334, 0.08, 0.5], [T.palsu, -0.1, 0.4], [T.januari, 0.08, 0.4], [T.terowong, -0.1, 0.5], [T.suapan, -0.08, 0.4],
   [T.saksi, 0.08, 0.4], [T.ditahan1, -0.1, 0.4], [T.tambak, 0.08, 0.5], [T.ditahan2, -0.1, 0.4], [T.separuh, 0.08, 0.4], [T.rampas, -0.12, 0.5], [T.disabitkan, -0.1, 0.4],
