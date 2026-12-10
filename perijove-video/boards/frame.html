@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/gm.css">
+<script src="../assets/lib/topojson-client.min.js"></script>
+</head><body>
+<canvas id="gl"></canvas><div class="shade"></div><div id="ov"></div>
+<script type="module">
+// Storyboard stills for "Perijove" (Globe Merah). boards/frame.html?f=1..10
+import { createGlobe, loadWorld, COL } from "../assets/globe.js";
+const f = +(new URLSearchParams(location.search).get("f") || 1);
+const W = 1080, H = 1920;
+const world = await loadWorld("../assets/");
+const G = await createGlobe(document.getElementById("gl"), { W, H, world });
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ov = document.getElementById("ov");
+const add = (html) => { ov.insertAdjacentHTML("beforeend", html); return ov.lastElementChild; };
+const IDS = { MY: 458, CA: 124, US: 840, BR: 76, FR: 250, IE: 372, ES: 724, GB: 826, NZ: 554, CH: 756 };
+
+// flags (simple SVG)
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  CA: `<svg viewBox="0 0 40 20"><rect width="40" height="20" fill="#fff"/><rect width="10" height="20" fill="#d52b1e"/><rect x="30" width="10" height="20" fill="#d52b1e"/><path d="M20 3 l1.3 2.6 1.6-.8-.6 3.6 2.2-2.4.5 1.3 2.4-.5-.8 2.6 1 .5-3.6 3 .4 1.3-3.4-.6.1 3.4h-1.2l.1-3.4-3.4.6.4-1.3-3.6-3 1-.5-.8-2.6 2.4.5.5-1.3 2.2 2.4-.6-3.6 1.6.8z" fill="#d52b1e"/></svg>`,
+};
+const pin = (lat, lon, name, sub, flag, side = "") => { const p = G.project(lat, lon);
+  return add(`<div class="pin ${side}" style="left:${p.x}px;top:${p.y}px"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`); };
+const virus = (lat, lon, s = 70, ring = 0) => { const p = G.project(lat, lon); if (!p.visible) return;
+  if (ring) add(`<div class="ring" style="left:${p.x}px;top:${p.y}px;width:${ring}px;height:${ring}px"></div>`);
+  add(`<img class="vir" src="../assets/img/virus.png" style="left:${p.x}px;top:${p.y}px;width:${s}px">`); };
+const bar = (chapter, next) => { const CH = ["VARIAN", "MEREBAK", "MALAYSIA", "WHO"]; const i = CH.indexOf(chapter);
+  add(`<div class="bar"><div class="brand"><i></i>PERIJOVE</div><div class="chap">${CH.map((_, k) => `<span class="d ${k <= i ? "on" : ""}"></span>`).join("")}<span class="lb">${next ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${next}` : chapter}</span></div></div>`); };
+const hl = (setup, punch, after = "") => add(`<div class="hl">${setup} <span class="k">${punch}</span>${after}</div>`);
+const broll = (top, label, credit, desc, query) => add(`<div class="broll" style="top:${top}px"><div class="h"><b>${label}</b><i>${credit}</i></div><div class="m">${desc}<em>Pexels: "${query}"</em></div></div>`);
+
+// layers
+const worldL = G.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+const sea = () => { const L = G.layer("sea", 1, { lon0: 86, lon1: 130, lat0: -12, lat1: 22, ppd: 90 }); L.detail(world.f10.filter((x) => [458, 360, 764, 702, 96, 608, 704, 116, 104, 418, 626, 50, 356, 144].includes(+x.id)), { lw: 3 }); return L; };
+const naL = () => G.layer("na", 1, { lon0: -170, lon1: -50, lat0: 14, lat1: 84, ppd: 26 });
+const shot = () => { G.render(); document.body.dataset.ready = 1; };
+
+if (f === 1) { // HOOK
+  G.setView({ lat: 10, lon: 104, dist: 5.6, yShift: -0.27 });
+  worldL.red(by(IDS.MY).geometry, { alpha: .9 });
+  add(`<div class="kick" style="top:300px">24 NEGARA · WHO MEMANTAU</div>`);
+  add(`<div class="hook" style="top:350px;font-size:100px">Ingat zaman jalan<br>raya <span class="k">kosong?</span></div>`);
+  broll(640, "PKP · 2020", "PEXELS", "Jalan raya kosong,<br>orang beratur pakai mask", "empty highway city aerial");
+  add(`<img class="vir" src="../assets/img/virus.png" style="left:820px;top:640px;width:170px">`);
+}
+if (f === 2) {
+  G.setView({ lat: 4.0, lon: 109.0, dist: 1.25, yShift: -0.06 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  bar("VARIAN"); hl("Sekarang:", "dah di Malaysia.");
+  pin(3.14, 101.69, "KUALA LUMPUR", "KKM · 9 DIS 2026", "MY");
+  virus(5.4, 116.1, 88, 150); virus(1.55, 110.35, 70, 120);
+}
+if (f === 3) {
+  G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: 0.04 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  bar("VARIAN"); hl("Namanya", "“Perijove.”");
+  add(`<div class="msub" style="left:68px;top:470px">PJ.2.1 · KETURUNAN OMICRON JN.1</div>`);
+  add(`<img class="vir" src="../assets/img/virus.png" style="left:860px;top:560px;width:210px">`);
+  add(`<div class="src" style="top:1010px"><div class="h"><span class="chip">FMT · BERNAMA</span><span class="dt">9 DIS 2026</span></div><div class="b">Covid-19: Subvarian Perijove <mark>dikesan</mark> di Malaysia, sekatan perjalanan tak perlu</div><div class="f">TAJUK ASAL · FREEMALAYSIATODAY.COM</div></div>`);
+}
+if (f === 4) {
+  G.setView({ lat: 25, lon: -45, dist: 4.4, yShift: -0.2 });
+  for (const k of ["US", "CA", "BR", "FR", "IE", "ES", "GB", "NZ", "MY"]) worldL.red(by(IDS[k]).geometry, { lw: 2, glow: 10 });
+  bar("MEREBAK", ); hl("Setakat 4 Dis:", "24 negara.");
+  add(`<div class="num" style="top:470px">24</div><div class="nsub" style="top:672px">NEGARA · DATA GISAID</div>`);
+  for (const [la, lo] of [[43.6, -79.4], [40.7, -74], [34, -118.2], [41.9, -87.6], [-23.5, -46.6], [48.85, 2.35], [53.35, -6.26], [40.4, -3.7], [51.5, -0.12]]) virus(la, lo, 46, 90);
+}
+if (f === 5) {
+  G.setView({ lat: 52, lon: -98, dist: 3.0, yShift: -0.1 });
+  const L = naL(); L.red(by(IDS.CA).geometry, { lw: 3, glow: 18 });
+  bar("MEREBAK"); hl("Kanada:", "hampir separuh.");
+  add(`<div class="num" style="top:470px">45.4<small>%</small></div><div class="nsub" style="top:672px">SAMPEL DIJUJUK · OKT 2026 · FLUWATCH+</div>`);
+  add(`<div class="pbar" style="top:770px"><div class="tr"><b style="width:90.8%"></b></div><div class="mk" style="left:13.2%">OGOS 6.6%</div><div class="tk"><span>0%</span><span>25%</span><span>50%</span></div></div>`);
+  pin(43.65, -79.38, "ONTARIO", "MULA DIKESAN · MEI 2026", "CA", "l");
+  for (const [la, lo] of [[45.5, -73.6], [49.28, -123.1], [51.05, -114.07], [49.9, -97.1], [44.65, -63.57]]) virus(la, lo, 50, 0);
+}
+if (f === 6) {
+  G.setView({ lat: 38, lon: -97, dist: 2.1, yShift: -0.16 });
+  const L = naL(); L.red(by(IDS.US).geometry, { lw: 3, glow: 18 });
+  bar("MEREBAK"); hl("AS:", "paling pantas merebak.");
+  add(`<div class="num" style="top:470px">30</div><div class="nsub" style="top:672px">DARIPADA 50 NEGERI · AL JAZEERA</div>`);
+  add(`<div class="dg" style="left:420px;top:500px;grid-template-columns:repeat(10,34px)">${[...Array(50)].map((_, i) => `<span class="${i < 30 ? "on" : ""}"></span>`).join("")}</div>`);
+  for (const [la, lo] of [[40.7, -74], [34, -118.2], [41.9, -87.6], [29.76, -95.37], [33.75, -84.39], [47.6, -122.3], [39.74, -104.99], [25.76, -80.19], [42.36, -71.06], [36.17, -86.78], [33.45, -112.07], [44.98, -93.27]]) virus(la, lo, 46, 0);
+}
+if (f === 7) {
+  G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: 0.08 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  bar("MALAYSIA"); hl("Sampel pertama:", "8 Oktober.");
+  add(`<div class="num" style="top:530px">62 <small>hari</small></div><div class="nsub" style="top:732px">DARI SAMPEL KE PENGUMUMAN · KKM</div>`);
+  add(`<div class="tl" style="top:1080px"><div class="ln"><b style="width:100%"></b></div><div class="pts">
+    <div class="pt"><i></i><b>8 OKT</b><span>SAMPEL<br>DIAMBIL</span></div>
+    <div class="pt"><i></i><b>5 NOV</b><span>DISAHKAN<br>(PENJUJUKAN)</span></div>
+    <div class="pt"><i></i><b>9 DIS</b><span>KKM<br>UMUMKAN</span></div></div></div>`);
+}
+if (f === 8) {
+  G.setView({ lat: 1.0, lon: 102.2, dist: 0.75, yShift: -0.12, tilt: 14 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22, alpha: .85 });
+  for (const s of [[[94, 9], [101.71, 2.745]], [[110, 9.5], [101.71, 2.745]], [[96, -5], [101.71, 2.745]]]) G.ribbon(s, { width: 0.22, dash: 26, seg: 80 });
+  bar("MALAYSIA", "WHO"); hl("KLIA:", "air kumbahan pesawat.");
+  pin(2.745, 101.71, "KLIA", "SURVELAN PERSEKITARAN", null);
+  add(`<div class="pill" style="left:66px;top:520px">3 sampel · 3 negara</div><div class="msub" style="left:70px;top:610px">NEGARA ASAL TIDAK DIDEDAHKAN</div>`);
+  broll(1130, "PESAWAT · KLIA", "PEXELS", "Pesawat mendarat /<br>apron lapangan terbang", "airplane landing airport");
+}
+if (f === 9) {
+  G.setView({ lat: 46.6, lon: 8.2, dist: 0.95, yShift: 0.04 });
+  const L = G.layer("eu", 1, { lon0: -12, lon1: 30, lat0: 34, lat1: 60, ppd: 60 }); L.detail(world.f50.filter((x) => true), { lw: 2 }); L.red(by(IDS.CH).geometry, { lw: 3, glow: 16 });
+  bar("WHO"); hl("WHO: risiko", "rendah.");
+  add(`<div class="badge" style="left:66px;top:480px"><b>WHO</b><span>Varian dalam pemantauan<br>sejak 19 Nov 2026</span></div>`);
+  add(`<div class="pill" style="left:66px;top:640px">Bukan dominan di Malaysia</div>`);
+  add(`<div class="vb" style="top:1010px"><div class="msub" style="position:static;margin-bottom:22px">VARIAN DI MALAYSIA · MINGGU EPID. 48</div>
+    <div class="r"><em>NB.1.8.1</em><div class="t"><b style="width:79.5%"></b></div><span>31.8%</span></div>
+    <div class="r"><em>BA.3.2</em><div class="t"><b style="width:56.75%"></b></div><span>22.7%</span></div>
+    <div class="r"><em>JN.1</em><div class="t"><b style="width:43%"></b></div><span>17.2%</span></div></div>`);
+}
+if (f === 10) {
+  G.setView({ lat: 8, lon: 104, dist: 4.6, yShift: -0.04 });
+  worldL.red(by(IDS.MY).geometry, { lw: 2, glow: 12 });
+  add(`<div class="hook" style="top:330px;font-size:96px">Malaysia<br><span class="k">lebih bersedia?</span></div>`);
+  add(`<div class="pill" style="left:50%;transform:translateX(-50%);top:1500px;font-size:46px">KOMEN ↓</div>`);
+  add(`<div class="follow" style="top:600px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update Perijove seterusnya</span></div><div class="btn">Ikuti</div></div>`);
+}
+shot();
+</script></body></html>
