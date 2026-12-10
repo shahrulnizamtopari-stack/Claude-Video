@@ -1,0 +1,159 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/gm.css">
+<style>
+html,body{overflow:hidden}#ov{position:absolute;inset:0;overflow:hidden}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.fac{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:6px;background:#1A0F0D;border:3px solid var(--red);box-shadow:0 0 16px rgba(228,34,27,.8);display:grid;place-items:center;font:900 20px Inter;color:var(--red)}
+.fac.on{border-color:#7bd88f;color:#7bd88f;box-shadow:0 0 14px rgba(123,216,143,.6)}
+.grp{position:absolute;background:#000;border:2px solid var(--red);border-radius:10px;padding:10px 18px;font:800 34px Inter;letter-spacing:-.01em;box-shadow:0 0 24px rgba(228,34,27,.45)}
+.grp small{display:block;font:700 16px Mono;letter-spacing:.16em;color:var(--grey);margin-top:2px}
+.mail{position:absolute;left:50%;transform:translateX(-50%);width:820px;background:#f4f1ee;color:#1b1414;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.mail .h{background:#2a2322;color:#fff;display:flex;justify-content:space-between;padding:14px 22px;font:700 20px Mono;letter-spacing:.12em}
+.mail .h b{color:#ff8c84}
+.mail .b{padding:18px 24px 22px;font:500 30px/1.3 Inter}.mail .b strong{font-weight:800}
+.mail .b mark{background:var(--red);color:#fff;padding:0 6px;border-radius:4px}
+.mail .wv{display:flex;align-items:center;gap:5px;margin-top:14px}.mail .wv i{width:7px;background:var(--red);border-radius:4px}
+.mail .wv span{font:700 18px Mono;letter-spacing:.12em;color:#7a6f6d;margin-left:12px}
+.dome{position:absolute;transform:translate(-50%,-100%);border-radius:50% 50% 0 0/100% 100% 0 0;border:3px solid rgba(255,120,110,.7);border-bottom:none;
+ background:repeating-linear-gradient(60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),radial-gradient(ellipse at 50% 100%,rgba(228,34,27,.25),rgba(228,34,27,.04) 70%);box-shadow:0 0 40px rgba(228,34,27,.35)}
+.spark{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ff6b60 40%,transparent 70%)}
+</style>
+<script src="../assets/lib/topojson-client.min.js"></script>
+</head><body>
+<canvas id="gl"></canvas><div class="shade"></div><div id="ov"></div>
+<script type="module">
+// Storyboard stills for "Lima Belas Kilang Senyap" (Globe Merah, ransomware). boards/frame.html?f=1..9
+import { createGlobe, loadWorld } from "../assets/globe.js";
+const f = +(new URLSearchParams(location.search).get("f") || 1);
+const W = 1080, H = 1920;
+const world = await loadWorld("../assets/");
+const st = await fetch("../assets/geo/states-10m.json").then((r) => r.json());
+const states = topojson.feature(st, st.objects.states).features;
+const G = await createGlobe(document.getElementById("gl"), { W, H, world });
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ov = document.getElementById("ov");
+const add = (html) => { ov.insertAdjacentHTML("beforeend", html); return ov.lastElementChild; };
+const IDS = { MY: 458, KR: 410, JP: 392, US: 840, CN: 156, PL: 616, ID: 360 };
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  KR: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#c60c30"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0" fill="#003478"/><g stroke="#000" stroke-width="1.2"><path d="M4 4l3 3M5 3l3 3M3 5l3 3M22 13l3 3M23 12l3 3M24 11l3 3M22 7l3-3M23 8l3-3M4 16l3-3M5 17l3-3"/></g></svg>`,
+  JP: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>`,
+  US: `<svg viewBox="0 0 38 20">${[...Array(13)].map((_, i) => `<rect y="${i * 20 / 13}" width="38" height="${20 / 13}" fill="${i % 2 ? "#fff" : "#b22234"}"/>`).join("")}<rect width="16" height="10.8" fill="#3c3b6e"/></svg>`,
+};
+const pin = (lat, lon, name, sub, flag, side = "") => { const p = G.project(lat, lon);
+  return add(`<div class="pin ${side}" style="left:${p.x}px;top:${p.y}px"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`); };
+const fac = (lat, lon, on) => { const p = G.project(lat, lon); if (p.visible !== false) add(`<div class="fac ${on ? "on" : ""}" style="left:${p.x}px;top:${p.y}px">${on ? "✓" : "✕"}</div>`); };
+const dot = (lat, lon) => { const p = G.project(lat, lon); add(`<div class="spark" style="left:${p.x}px;top:${p.y}px"></div>`); };
+const lock = (x, y, w) => add(`<img class="vir" src="../assets/img/lock.svg" style="left:${x}px;top:${y}px;width:${w}px">`);
+const CH = ["DUNIA", "MALAYSIA", "NACSA"];
+const bar = (chapter, label) => { const i = CH.indexOf(chapter);
+  add(`<div class="bar"><div class="brand"><i></i>RANSOMWARE</div><div class="chap">${CH.map((_, k) => `<span class="d ${k <= i ? "on" : ""}"></span>`).join("")}<span class="lb">${label || chapter}</span></div></div>`); };
+const hl = (setup, punch) => add(`<div class="hl">${setup} <span class="k">${punch}</span></div>`);
+const broll = (top, label, credit, desc, query) => add(`<div class="broll" style="top:${top}px"><div class="h"><b>${label}</b><i>${credit}</i></div><div class="m">${desc}<em>gambar: "${query}"</em></div></div>`);
+const worldL = G.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+const asia = () => { const L = G.layer("asia", 1, { lon0: 110, lon1: 150, lat0: 20, lat1: 50, ppd: 70 }); L.detail(world.f10.filter((x) => [410, 408, 392, 156, 158, 643, 496].includes(+x.id)), { lw: 3 }); return L; };
+const sea = () => { const L = G.layer("sea", 1, { lon0: 86, lon1: 130, lat0: -12, lat1: 22, ppd: 90 }); L.detail(world.f10.filter((x) => [458, 360, 764, 702, 96, 608, 704, 116, 104, 418, 626].includes(+x.id)), { lw: 3 }); return L; };
+const PLANTS = [[36.7, 127.45], [36.35, 127.38], [37.3, 127.0], [32.06, 118.8], [31.3, 120.6], [51.1, 17.03], [-6.3, 107.3], [42.79, -86.1], [35.9, -86.8], [41.1, -80.7]];
+const shot = () => { G.render(); document.body.dataset.ready = 1; };
+
+if (f === 1) { // HOOK: padlock crashes, plants go dark
+  G.setView({ lat: 30, lon: 88, dist: 4.4, yShift: -0.24 });
+  for (const k of ["KR", "CN", "PL", "ID"]) worldL.red(by(IDS[k]).geometry, { lw: 2, glow: 10, alpha: .55 });
+  add(`<div class="kick" style="top:410px">SERANGAN SIBER · DIS 2026</div>`);
+  add(`<div class="hook" style="top:460px;font-size:104px">15 kilang.<br><span class="k">Berhenti serentak.</span></div>`);
+  PLANTS.forEach(([la, lo], i) => fac(la, lo, i === 6));
+  lock(560, 1210, 250);
+  add(`<div class="msub" style="left:50%;transform:translateX(-50%);top:1430px">● ● ● SISTEM DIKUNCI ● ● ●</div>`);
+}
+if (f === 2) { // KOREA
+  G.setView({ lat: 36.2, lon: 127.8, dist: 1.05, yShift: -0.08 });
+  const L = asia(); L.red(by(IDS.KR, 1).geometry, { lw: 4, glow: 22 });
+  bar("DUNIA", "KOREA"); hl("LG Korea:", "semua 15 kilang.");
+  add(`<div class="num" style="top:580px">87 <small>jam</small></div><div class="nsub" style="top:782px">KILANG DIHENTIKAN · HAMPIR 4 HARI</div>`);
+  pin(36.64, 127.49, "OCHANG", "LG ENERGY SOLUTION", "KR");
+  add(`<div class="pill" style="left:66px;top:1310px;font-size:30px">Ransomware disyaki · belum disahkan</div>`);
+  add(`<div class="src" style="top:1420px"><div class="h"><span class="chip">THE KOREA TIMES</span><span class="dt">7 DIS 2026</span></div><div class="b">LG Energy Solution <mark>suspends global production</mark> operations after cyberattack</div><div class="f">TAJUK ASAL · KOREATIMES.CO.KR</div></div>`);
+}
+if (f === 3) { // JAPAN
+  G.setView({ lat: 37, lon: 138.5, dist: 1.25, yShift: -0.02 });
+  const L = asia(); L.red(by(IDS.JP, 1).geometry, { lw: 4, glow: 22 });
+  const tk = [35.68, 139.69];
+  for (const [la, lo] of [[43.06, 141.35], [38.27, 140.87], [36.56, 136.65], [35.18, 136.9], [34.69, 135.5], [34.39, 132.45], [33.59, 130.4], [31.6, 130.56], [37.9, 139.02], [40.82, 140.74], [34.34, 134.05], [36.39, 139.06]])
+    { G.ribbon([[tk[1], tk[0]], [lo, la]], { width: 0.12, dash: 18, seg: 60, glow: 1.4 }); dot(la, lo); }
+  bar("DUNIA", "JEPUN"); hl("Jepun:", "495 terjejas serentak.");
+  add(`<div class="num" style="top:580px">495</div><div class="nsub" style="top:782px">SYARIKAT & KERAJAAN TEMPATAN · OKT 2026</div>`);
+  pin(35.68, 139.69, "IDCF CLOUD", "SOFTBANK · TOKYO", "JP", "l");
+  broll(1260, "PUSAT DATA", "WIKIMEDIA", "Rak server /<br>pusat data", "data center server racks");
+}
+if (f === 4) { // USA - Mississippi
+  G.setView({ lat: 34, lon: -91, dist: 1.6, yShift: -0.12 });
+  const L = G.layer("na", 1, { lon0: -125, lon1: -65, lat0: 18, lat1: 50, ppd: 40 });
+  L.detail(states, { lw: 2 }); L.red(states.find((s) => s.id === "28").geometry, { lw: 4, glow: 22 });
+  bar("DUNIA", "AMERIKA"); hl("Mississippi:", "35 klinik tutup.");
+  add(`<div class="num" style="top:580px">35</div><div class="nsub" style="top:782px">KLINIK DITUTUP · 19 FEB – 2 MAC 2026</div>`);
+  add(`<div class="dg" style="left:420px;top:610px;grid-template-columns:repeat(7,34px)">${[...Array(35)].map(() => `<span></span>`).join("")}</div>`);
+  pin(32.3, -90.18, "JACKSON", "PUSAT PERUBATAN UMMC", "US");
+  add(`<div class="pill" style="left:66px;top:850px;font-size:32px">Rekod pesakit offline</div>`);
+  broll(1300, "HOSPITAL", "WIKIMEDIA", "Wad / kaunter hospital<br>gelap, skrin mati", "hospital corridor");
+}
+if (f === 5) { // WORLD
+  G.setView({ lat: 25, lon: 40, dist: 4.6, yShift: -0.2 });
+  const tgts = [[51.5, -0.12], [48.85, 2.35], [52.5, 13.4], [41.9, 12.5], [40.4, -3.7], [55.75, 37.6], [28.6, 77.2], [19.07, 72.88], [25.2, 55.3], [-26.2, 28.05], [30.04, 31.24], [6.5, 3.4], [39.9, 116.4], [1.35, 103.8], [3.14, 101.69], [13.75, 100.5]];
+  const src = [[60, 95], [45, -20], [-10, 60], [20, 140]];
+  tgts.forEach(([la, lo], i) => { const [sa, so] = src[i % 4]; G.ribbon([[so, sa], [lo, la]], { width: 0.35, glow: 1.5, seg: 80, lift: 0.08 }); dot(la, lo); });
+  bar("DUNIA"); hl("Ransomware:", "3× ganda.");
+  add(`<div class="num" style="top:580px">31 <small>/hari</small></div><div class="nsub" style="top:782px">SERANGAN RANSOMWARE · PURATA 2026</div>`);
+  add(`<div class="vb" style="top:860px"><div class="r"><em>2022</em><div class="t"><b style="width:32%"></b></div><span>10/hari</span></div>
+    <div class="r"><em>2026</em><div class="t"><b style="width:100%"></b></div><span>31/hari</span></div></div>`);
+}
+if (f === 6) { // MALAYSIA
+  G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: -0.16 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  bar("MALAYSIA"); hl("Malaysia:", "2× ganda.");
+  add(`<div class="num" style="top:580px">85</div><div class="nsub" style="top:782px">SERANGAN RANSOMWARE · 1 JAN – 23 NOV · CYBLE</div>`);
+  add(`<div class="vb" style="top:860px"><div class="msub" style="position:static;margin-bottom:22px">ORGANISASI MALAYSIA DISERANG · CYBLE</div>
+    <div class="r"><em>2024</em><div class="t"><b style="width:18.8%"></b></div><span>16</span></div>
+    <div class="r"><em>2025</em><div class="t"><b style="width:47%"></b></div><span>40</span></div>
+    <div class="r"><em>2026</em><div class="t"><b style="width:100%"></b></div><span>85</span></div></div>`);
+  pin(3.14, 101.69, "KUALA LUMPUR", "85 ORGANISASI · 2026", "MY");
+}
+if (f === 7) { // GROUPS + PHISHING
+  G.setView({ lat: 4.0, lon: 106.0, dist: 1.6, yShift: 0.05 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  for (const s of [[[88, 18], [101.69, 3.14]], [[128, 16], [101.69, 3.14]], [[90, -8], [101.69, 3.14]]]) G.ribbon(s, { width: 0.5, glow: 1.6, seg: 80 });
+  bar("MALAYSIA"); hl("2 kumpulan:", "36 serangan.");
+  add(`<div class="grp" style="left:66px;top:590px">QILIN<small>KUMPULAN RANSOMWARE</small></div>`);
+  add(`<div class="grp" style="left:470px;top:590px">THE GENTLEMEN<small>KUMPULAN RANSOMWARE</small></div>`);
+  add(`<div class="pill" style="left:66px;top:740px;font-size:32px">Paling ramai mangsa: syarikat pembinaan</div>`);
+  add(`<div class="mail" style="top:1280px"><div class="h"><span>PERINGATAN: <b>CONTOH PHISHING</b></span><span>ILUSTRASI</span></div><div class="b"><strong>Daripada: Pengarah Urusan</strong><br>Tuan/Puan, sila <mark>bayar invois ini segera</mark> hari ini. Saya dalam mesyuarat, jangan call.
+    <div class="wv">${[14, 30, 22, 40, 26, 46, 18, 34, 24, 12, 38, 20, 30, 16].map((h) => `<i style="height:${h}px"></i>`).join("")}<span>MESEJ SUARA · SUARA DIKLON</span></div></div></div>`);
+}
+if (f === 8) { // NACSA
+  G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: 0.1 });
+  const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
+  bar("NACSA"); hl("Ancaman siber:", "sederhana.");
+  add(`<div class="gauge" style="top:590px"><svg viewBox="0 0 440 240" width="440" height="240">
+    <path d="M30 220 A190 190 0 0 1 125 55" stroke="#d9d2cf" stroke-width="34" fill="none"/>
+    <path d="M135 49 A190 190 0 0 1 305 49" stroke="#E4221B" stroke-width="34" fill="none"/>
+    <path d="M315 55 A190 190 0 0 1 410 220" stroke="#6A1C19" stroke-width="34" fill="none"/>
+    <g transform="rotate(0 220 220)"><line x1="220" y1="220" x2="220" y2="62" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="220" cy="220" r="18" fill="#fff"/></g></svg>
+    <div class="gl"><span>RENDAH</span><span>SEDERHANA</span><span>TINGGI</span></div>
+    <div class="res" style="font-size:54px">SEDERHANA<small>NACSA · 4 NOV 2026</small></div></div>`);
+  const p = G.project(4.2, 109); add(`<div class="dome" style="left:${p.x}px;top:${p.y + 180}px;width:860px;height:430px"></div>`);
+  for (const [x, y] of [[150, 960], [930, 930], [110, 1230], [980, 1200]]) add(`<div class="spark" style="left:${x}px;top:${y}px;width:46px;height:46px"></div>`);
+  add(`<div class="num" style="top:1330px;font-size:150px">200,000+</div><div class="nsub" style="top:1490px">PERCUBAAN DITANGKIS · ATM · JAN–OKT</div>`);
+}
+if (f === 9) { // OUTRO
+  G.setView({ lat: 8, lon: 104, dist: 4.6, yShift: -0.04 });
+  worldL.red(by(IDS.MY).geometry, { lw: 2, glow: 12 });
+  add(`<div class="hook" style="top:440px;font-size:92px">Sistem korang<br><span class="k">cukup kuat?</span></div>`);
+  add(`<div class="follow" style="top:710px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update siber seterusnya</span></div><div class="btn">Ikuti</div></div>`);
+  add(`<div class="pill" style="left:50%;transform:translateX(-50%);top:1500px;font-size:46px">KOMEN ↓</div>`);
+  lock(540, 1180, 150);
+}
+shot();
+</script></body></html>
