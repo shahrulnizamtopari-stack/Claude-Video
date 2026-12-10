@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25},{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions), 2 captions only (transparent)","default":0,"min":0,"max":2,"step":1}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#world,#ui{position:absolute;inset:0}
+#ui{z-index:2}
+html.clean #cap{display:none!important}
+html.caps,html.caps body{background:transparent}
+html.caps #world,html.caps .vig,html.caps #tint,html.caps #pins,html.caps #cards,html.caps #hook,html.caps #outro,html.caps #fade{visibility:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.92) 7%,rgba(5,7,11,.15) 20%,rgba(5,7,11,0) 36%,rgba(5,7,11,0) 70%,rgba(5,7,11,.55) 88%,#05070b 100%)}
+#tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.55) 100%);opacity:0}
+.el{position:absolute;display:none}
+/* captions: bottom band */
+#cap{position:absolute;top:1490px;left:60px;right:60px;text-align:center;font:700 48px/1.15 Inter;letter-spacing:-.5px;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#cap span{white-space:pre}
+#cap::before{content:"";position:absolute;left:-20px;right:-20px;top:-18px;bottom:-18px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.55) 30%,rgba(5,7,11,.55) 70%,rgba(5,7,11,0));z-index:-1;border-radius:20px}
+/* pins */
+.pin{transform:translate(-50%,-100%);flex-direction:column;align-items:center;gap:6px}
+.lab{font:700 21px/1 Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:7px 10px 6px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.flag{width:58px;height:39px;border-radius:4px;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);overflow:hidden}
+.flag svg{width:100%;height:100%;display:block}
+.qm{font:italic 700 46px/1 Serif;color:#ff2d46;text-shadow:0 4px 12px #000}
+/* stat cards */
+.stat{left:140px;width:800px;background:rgba(10,12,17,.94);border-radius:16px;padding:30px 40px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stat .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}
+.stat .n{position:relative;display:inline-block;font:italic 700 180px/1 Serif;color:#ff2d46;margin:14px 0 6px;white-space:nowrap}
+.stat .n.sm{font-size:132px}.stat .n.xs{font-size:100px}
+.stat .n .strike{position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:#fff;transform-origin:left;transform:scaleX(0)}
+.stat .u{font:800 40px Inter;color:#fff;letter-spacing:.5px}
+.stat .x{font:700 20px Mono;color:#9aa3ad;letter-spacing:2px;margin-top:14px}
+.stat .bar{height:5px;background:#2a2f38;margin-top:22px;border-radius:3px;overflow:hidden}.stat .bar div{height:100%;background:#ff2d46;width:0}
+.car{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:18px;font:800 30px Inter;color:#ffce00}
+.seats{left:140px;width:800px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 30px;box-shadow:0 24px 60px rgba(0,0,0,.6);gap:30px;align-items:center}
+.seats .tx .k{font:700 20px Mono;letter-spacing:3px;color:#c9d0d8}
+.seats .tx .n{font:italic 700 130px/1 Serif;color:#ff2d46;margin:6px 0}
+.seats .tx .u{font:800 30px Inter;color:#fff}
+.ztag{left:0;right:0;text-align:center}.ztag span{display:inline-block;font:800 30px/1 Inter;letter-spacing:1px;color:#fff;background:#ff2d46;padding:14px 22px;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.ztag i{display:block;font:700 18px Mono;font-style:normal;letter-spacing:3px;color:#c9d0d8;margin-bottom:10px;text-shadow:0 2px 8px #000}
+/* news card */
+.card{left:140px;width:800px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.hd b{font:800 26px Inter;letter-spacing:.5px}.hd b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 18px Mono;letter-spacing:2px;color:#9aa3ad;font-style:normal}
+.bd{position:relative;background:#fff;color:#111;padding:22px 28px 16px;font:400 50px/1.14 Serif}
+mark{color:#111;background:linear-gradient(rgba(255,64,110,.45),rgba(255,64,110,.45)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.ft{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+.stamp{font:800 40px Inter;color:#ff2d46;border:5px solid #ff2d46;padding:4px 18px;border-radius:8px;letter-spacing:2px;background:rgba(255,255,255,.94);white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+/* bars + quote */
+.bars{left:60px;right:60px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 30px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.bars .k{font:700 20px Mono;color:#c9d0d8;letter-spacing:3px;margin-bottom:16px;text-align:center}
+.br{display:flex;align-items:center;gap:16px;margin:14px 0}.br .fl{width:60px;height:40px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px #fff;flex:none}.br .fl svg{width:100%;height:100%;display:block}
+.br .nm{width:150px;font:800 26px Inter;color:#fff}.br .bb{flex:1;height:34px;background:#20252e;border-radius:6px;overflow:hidden}.br .bb div{height:100%;background:#5b6573;width:0}
+.br.me .bb div{background:#ff2d46;box-shadow:0 0 20px rgba(255,45,70,.8)}.br .v{width:200px;text-align:right;font:800 26px Inter;color:#fff}.br.me .v,.br.me .nm{color:#ff2d46}
+.bars .fn{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+.bars .lic{margin-top:16px;padding-top:16px;border-top:1px solid #2a2f38;font:800 28px Inter;color:#fff;text-align:center}.bars .lic b{color:#ffce00}
+.quote{left:60px;right:60px;background:#fff;border-radius:14px;padding:22px 28px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.quote .o{font:800 18px Mono;letter-spacing:2px;color:#0e1015}.quote .o:before{content:"● ";color:#ff2d46}
+.quote .q{font:400 46px/1.15 Serif;color:#111;margin-top:8px}
+/* ending */
+.big{top:380px;left:0;right:0;text-align:center;font:800 70px Inter;color:#fff;letter-spacing:1px;text-shadow:0 6px 24px rgba(0,0,0,.8)}.big span{color:#ff2d46}
+.vs{top:560px;left:60px;right:60px;align-items:center;justify-content:center;gap:24px}.opt{width:390px;height:330px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:96px;box-shadow:0 24px 60px rgba(0,0,0,.6)}.opt b{font:800 52px Inter;color:#fff;margin-top:8px}.opt.a{background:#14834d}.opt.b{background:#b3121f}.or{font:800 36px Inter;color:#fff}
+.bubs{top:960px;left:80px;right:80px;flex-wrap:wrap;gap:18px;justify-content:center}.bubs span{font:800 36px Inter;color:#111;background:#fff;padding:14px 26px;border-radius:30px 30px 30px 6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}.bubs span.r{background:#ff2d46;color:#fff}
+.komen{left:0;right:0;text-align:center;font:800 60px Inter;color:#ffce00;letter-spacing:4px;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+/* hook + outro */
+#hook{top:1130px;left:0;right:0;text-align:center}
+#hook .a{font:800 58px Inter;letter-spacing:3px}
+#hook .b{font:800 170px/1 Inter;letter-spacing:-5px;color:#ff2d46}
+#hook .c{font:800 46px Inter;letter-spacing:5px;margin-top:18px}
+#hook .ln{width:520px;height:6px;background:#ff2d46;margin:22px auto 0;transform-origin:center}
+#outro{inset:0;background:rgba(5,7,11,.7)}
+#outro .box{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;color:#fff;margin-left:-40px}
+#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .fol .h{font:800 30px Inter}
+#outro .fol .btn{font:800 28px Inter;background:#ff2d46;border-radius:10px;padding:14px 28px;min-width:190px;text-align:center}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none}
+.big2{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.9)}
+.big2 .k{font:700 24px Mono;letter-spacing:4px;color:#c9d0d8}.big2 .n{font:italic 700 170px/1 Serif;color:#ff2d46;margin:10px 0}.big2 .u{font:800 56px Inter;letter-spacing:6px}
+.coin{position:absolute;left:100px;right:100px;background:rgba(10,12,17,.94);border-radius:16px;padding:30px 36px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.coin .k{font:700 22px Mono;letter-spacing:3px;color:#c9d0d8;text-align:center;margin-bottom:20px}
+.coin .row{margin:16px 0}.coin .row .l{display:flex;justify-content:space-between;font:800 34px Inter;color:#fff;margin-bottom:10px}.coin .row .l b{font:italic 700 60px/1 Serif}
+.coin .bb{height:40px;background:#20252e;border-radius:8px;overflow:hidden}.coin .bb div{height:100%}
+.coin .src{font:700 16px Mono;color:#8a929b;letter-spacing:1px;margin-top:16px;text-align:center}
+.mule{position:absolute;left:80px;right:80px;background:rgba(10,12,17,.94);border-radius:16px;padding:28px 34px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.mule .k{font:700 22px Mono;letter-spacing:3px;color:#c9d0d8;text-align:center}
+.mule .two{display:flex;justify-content:space-around;margin:18px 0 10px;text-align:center}.mule .two b{display:block;font:italic 700 110px/1 Serif;color:#fff}.mule .two b.r{color:#ff2d46}.mule .two i{font:800 26px Inter;font-style:normal;color:#c9d0d8;letter-spacing:2px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.grid span{width:46px;height:20px;border-radius:4px;background:#3a404b}.grid span.r{background:#ff2d46}
+.lpin{position:absolute;display:flex;align-items:center;transform:translate(-13px,-50%)}.lpin .dot{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #ff2d46;box-shadow:0 0 0 3px #fff;margin-right:10px}
+.lpin .c{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.sub{font:700 17px/1 Mono;letter-spacing:1.5px;color:#fff;background:#ff2d46;padding:5px 8px 4px;border-radius:3px;white-space:nowrap}
+.poll{position:absolute;left:90px;right:90px;top:520px;display:flex;flex-direction:column;gap:22px}
+.poll .o{display:flex;align-items:center;gap:24px;background:rgba(10,12,17,.94);border:3px solid #3a404b;border-radius:18px;padding:22px 28px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.poll .o .f{width:90px;height:60px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 3px #fff;flex:none}.poll .o .f svg{width:100%;height:100%;display:block}
+.poll .o b{display:block;font:800 40px Inter;color:#fff}.poll .o i{font:700 20px Mono;font-style:normal;color:#c9d0d8;letter-spacing:2px}
+.poll .o.hot{border-color:#ff2d46}
+
+
+#pc{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+html.caps #pc,html.caps #arcs{visibility:hidden}
+.big2,.coin,.mule,.lpin,.poll{display:none}
+#arcs{position:absolute;inset:0}
+.poll .o{transition:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="57.12" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="57.12" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="57.12" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="vig"></div>
+    <div id="tint"></div>
+    <svg id="arcs" width="1080" height="1920"><defs><filter id="gw"><feGaussianBlur stdDeviation="5"/></filter></defs></svg>
+    <div id="pins"></div>
+    <canvas id="pc" width="1080" height="1920"></canvas>
+    <div id="cards"></div>
+    <div id="cap"></div>
+    <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">FAKTA DUNIA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="54.24" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="57.12" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld;
+  window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, T, CAPS } from "./assets/story.js";
+import { createProps } from "./assets/props.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const LAYER = Number(vars.layer) || 0;
+if (LAYER === 1) document.documentElement.classList.add("clean");
+if (LAYER === 2) document.documentElement.classList.add("caps");
+const scale = LAYER === 2 ? 0.25 : Number(vars.previewScale) || 1;
+await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px Serif", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const g = await createGlobe(document.getElementById("gl"), { W, H, base: "assets/", scale });
+if (LAYER === 2) g.render = () => {};
+const topo = await (await fetch("assets/geo/countries-10m.json")).json();
+const countries = topojson.feature(topo, topo.objects.countries).features;
+const C_ = (id) => countries.find((c) => +c.id === id);
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const win = (t, a, b, fi = 0.35, fo = 0.35) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+
+// world borders (rings broken at the antimeridian)
+const borders = g.layer("borders", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 80, ppd: 12 });
+{ const L = borders, c = L.ctx; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.lineJoin = "round";
+  for (const f of countries) { const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [];
+    c.beginPath(); for (const poly of polys) for (const ring of poly) ring.forEach(([lo, la], i) => { (i && Math.abs(lo - ring[i - 1][0]) < 180) ? c.lineTo(L.ox(lo), L.oy(la)) : c.moveTo(L.ox(lo), L.oy(la)); }); c.stroke(); }
+  L.tex.needsUpdate = true; }
+function flagFill(name, f, R, paint, alpha = 0.8) {
+  const L = g.layer(name, 6, R), c = L.ctx; c.save(); L.path(f.geometry); c.clip("evenodd"); c.globalAlpha = alpha;
+  paint(c, L); c.restore(); c.strokeStyle = "#fff"; c.lineWidth = 3; L.path(f.geometry); c.stroke(); L.tex.needsUpdate = true; L.mesh.material.opacity = 0; return L;
+}
+const box = (L, lo0, la0, lo1, la1) => ({ x: L.ox(lo0), y: L.oy(la1), w: L.ox(lo1) - L.ox(lo0), h: L.oy(la0) - L.oy(la1) });
+const P = {
+  my: (c, L) => { const b = box(L, 99.5, 0.8, 119.4, 7.5), sh = b.h / 14;
+    for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "#fff" : "#cc0001"; c.fillRect(b.x, b.y + i * sh, b.w, sh + 1); }
+    c.fillStyle = "#010066"; c.fillRect(b.x, b.y, b.w * 0.5, sh * 8);
+    c.fillStyle = "#ffcc00"; const cx = L.ox(103.6), cy = L.oy(5.0), r = sh * 2.6;
+    c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "#010066"; c.beginPath(); c.arc(cx + r * 0.32, cy, r * 0.82, 0, 7); c.fill(); },
+  jp: (c, L) => { const b = box(L, 122, 24, 154, 46); c.fillStyle = "#fff"; c.fillRect(b.x, b.y, b.w, b.h);
+    c.fillStyle = "#BC002D"; c.beginPath(); c.arc(L.ox(138.2), L.oy(36.3), L.ppd * 1.9, 0, 7); c.fill(); },
+  uk: (c, L) => { const b = box(L, -8.5, 49.8, 2, 59); c.fillStyle = "#012169"; c.fillRect(b.x, b.y, b.w, b.h);
+    c.strokeStyle = "#fff"; c.lineWidth = b.w * 0.12; c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(b.x + b.w, b.y + b.h); c.moveTo(b.x + b.w, b.y); c.lineTo(b.x, b.y + b.h); c.stroke();
+    c.strokeStyle = "#C8102E"; c.lineWidth = b.w * 0.05; c.stroke(); c.fillStyle = "#fff"; c.fillRect(b.x + b.w * 0.42, b.y, b.w * 0.16, b.h); c.fillRect(b.x, b.y + b.h * 0.42, b.w, b.h * 0.16);
+    c.fillStyle = "#C8102E"; c.fillRect(b.x + b.w * 0.46, b.y, b.w * 0.08, b.h); c.fillRect(b.x, b.y + b.h * 0.46, b.w, b.h * 0.08); },
+  cn: (c, L) => { const b = box(L, 73, 18, 135, 54); c.fillStyle = "#DE2910"; c.fillRect(b.x, b.y, b.w, b.h); c.fillStyle = "#FFDE00";
+    const star = (x, y, r) => { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.4 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } c.fill(); };
+    star(b.x + b.w * 0.2, b.y + b.h * 0.3, b.h * 0.16); [[0.33, 0.12], [0.38, 0.22], [0.38, 0.36], [0.33, 0.46]].forEach(([u, v]) => star(b.x + b.w * u, b.y + b.h * v, b.h * 0.05)); },
+};
+P.sg = (c, L) => { const b = box(L, 103.55, 1.12, 104.15, 1.5); c.fillStyle = "#EF3340"; c.fillRect(b.x, b.y, b.w, b.h / 2); c.fillStyle = "#fff"; c.fillRect(b.x, b.y + b.h / 2, b.w, b.h / 2);
+  const cx = b.x + b.w * 0.2, cy = b.y + b.h * 0.25, r = b.h * 0.17; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "#EF3340"; c.beginPath(); c.arc(cx + r * 0.3, cy, r * 0.85, 0, 7); c.fill(); };
+const MM = C_(104), KH = C_(116);
+const FILL = {
+  my: flagFill("fMY", C_(458), { lon0: 99, lon1: 120, lat0: 0, lat1: 8, ppd: 160 }, P.my),
+  sg: flagFill("fSG", C_(702), { lon0: 103.5, lon1: 104.2, lat0: 1.1, lat1: 1.55, ppd: 1400 }, P.sg),
+  cn: flagFill("fCN", C_(156), { lon0: 72, lon1: 136, lat0: 17, lat1: 55, ppd: 20 }, P.cn),
+};
+// sharper borders for South-East Asia (the world layer is too coarse at the Singapore close-up)
+{ const L = g.layer("seab", 1, { lon0: 92, lon1: 125, lat0: -6, lat1: 30, ppd: 90 }), c = L.ctx; c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1.5; c.lineJoin = "round";
+  for (const f of countries) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const mmRed = g.layer("mm", 5, { lon0: 92, lon1: 109, lat0: 9, lat1: 29, ppd: 40 });
+{ const L = mmRed, c = L.ctx; for (const f of [MM, KH]) { c.save(); L.path(f.geometry); c.clip("evenodd"); c.fillStyle = "rgba(190,18,40,.45)"; c.fillRect(0, 0, L.OW, L.OH);
+    c.fillStyle = "rgba(60,0,8,.35)"; for (let y = 0; y < L.OH; y += 6) c.fillRect(0, y, L.OW, 2.5); c.restore(); c.strokeStyle = "#ff3d55"; c.lineWidth = 2.5; L.path(f.geometry); c.stroke(); }
+  L.tex.needsUpdate = true; L.mesh.material.opacity = 0; }
+const props = createProps(document.getElementById("pc"), { W, H, scale: LAYER === 2 ? 0.25 : Math.max(0.5, scale) });
+
+// ---------- camera ----------
+const K = [
+  [0, 4.2, 107, 1.45, 8, 0.22], [T.b3, 4.2, 107, 1.1, 10, 0.22], [T.tau - 0.25, 4.2, 106.6, 1.05, 10, 0.22],
+  [T.tau + 0.6, 4.0, 102.5, 0.65, 12, 0.22], [T.sg - 0.35, 4.0, 102.4, 0.62, 12, 0.22],
+  [T.sg + 0.6, 1.5, 103.8, 0.42, 14, 0.22], [T.cn - 0.35, 1.5, 103.8, 0.4, 14, 0.22],
+  [T.cn + 0.7, 24.5, 101, 0.85, 12, 0.22], [T.beberapa - 0.25, 24.5, 101.2, 0.82, 12, 0.22],
+  [T.beberapa + 0.5, 23, 100, 1.0, 10, 0.22], [T.my2 - 0.35, 23, 100.2, 0.97, 10, 0.22],
+  [T.my2 + 0.6, 4.2, 107, 1.1, 10, 0.22], [T.tapi - 0.25, 4.2, 107.2, 1.07, 10, 0.22],
+  [T.tapi + 0.5, 3.5, 102, 0.7, 12, 0.22], [T.kepala - 0.3, 3.5, 102.1, 0.68, 12, 0.22],
+  [T.kepala + 0.6, 12, 101, 1.9, 8, 0.15], [T.jadi - 0.3, 12, 101.3, 1.85, 8, 0.15],
+  [T.jadi + 0.8, 12, 104, 4.4, 4, 0.1], [DURATION, 12, 99, 4.6, 4, 0.1],
+];
+const ZP = [[T.b3, -0.08, 0.5], [T.sen23, -0.12, 0.5], [T.wajib, -0.06, 0.3], [T.y24, -0.1, 0.4], [T.y11, -0.08, 0.4], [T.mati, -0.12, 0.5],
+  [T.bai, -0.08, 0.4], [T.y10, -0.08, 0.4], [T.lembik, 0.06, 0.3], [T.y39, -0.06, 0.4], [T.y10k, -0.1, 0.5], [T.selalunya, 0.08, 0.4], [T.kekal, 0.06, 0.4]];
+function zoomMod(t) {
+  let m = 0;
+  for (const [a, amt, hold] of ZP) { const x = t - a + 0.08; if (x < 0 || x > hold + 1.6) continue;
+    m += amt * ease(clamp(x / 0.3)) * (1 - ease(clamp((x - 0.3 - hold) / 1.3))); }
+  return (1 + m) * (1 - 0.03 * Math.sin(t * 0.9));
+}
+function cam(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const A = K[i], B = K[i + 1], u = ease(clamp((t - A[0]) / (B[0] - A[0])));
+  const L = (k) => A[k] + (B[k] - A[k]) * u;
+  const dd = Math.hypot(B[1] - A[1], B[2] - A[2]);
+  const hop = dd > 15 ? Math.sin(Math.PI * u) * Math.min(1.0, dd * 0.03) : 0;
+  const d = Math.exp(Math.log(A[3]) + (Math.log(B[3]) - Math.log(A[3])) * u) + hop;
+  return { lat: L(1), lon: L(2), dist: d * zoomMod(t), tilt: L(4), yShift: L(5) };
+}
+
+// ---------- elements ----------
+const pinWrap = document.getElementById("pins"), cardWrap = document.getElementById("cards");
+const mk = (parent, cls, html) => { const e = document.createElement("div"); e.className = "el " + cls; e.innerHTML = html; parent.appendChild(e); return e; };
+const FLS = {
+  MY: '<svg viewBox="0 0 28 14">' + Array.from({ length: 14 }, (_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("") + '<rect width="14" height="8" fill="#010066"/><circle cx="5.5" cy="4" r="2.6" fill="#fc0"/><circle cx="6.3" cy="4" r="2.1" fill="#010066"/><circle cx="10" cy="4" r="1.4" fill="#fc0"/></svg>',
+  SG: '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="6" cy="5" r="3.2" fill="#fff"/><circle cx="7.2" cy="5" r="2.8" fill="#ef3340"/></svg>',
+  CN: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><text x="3" y="10" font-size="9" fill="#ffde00">★</text></svg>',
+};
+const PINS = [
+  [6.3, 101.2, "MY", "MALAYSIA", 0.3, T.sg - 0.3], [1.44, 103.8, "SG", "SINGAPURA", T.sg + 0.4, T.cn - 0.3],
+  [29, 106, "CN", "CHINA", T.cn + 0.5, T.my2 - 0.3], [6.3, 101.2, "MY", "MALAYSIA", T.my2 + 0.4, T.tapi - 0.2],
+].map(([la, lo, code, label, a, b]) => ({ la, lo, a, b, el: mk(pinWrap, "pin", `<div class="flag">${FLS[code]}</div><div class="lab">${label}</div>`) }));
+const LP = [
+  [23.69, 98.75, "LAUKKAI · MYANMAR", "PUSAT SCAM KELUARGA MING", T.ming - 0.2, T.my2 - 0.3],
+  [23.69, 98.75, "MYANMAR", "?", T.kepala + 0.5, T.jadi], [16.7, 98.5, "SEMPADAN MYANMAR", "?", T.kepala + 0.7, T.jadi], [10.6, 103.5, "KEMBOJA", "?", T.kepala + 0.9, T.jadi],
+].map(([la, lo, label, sub, a, b]) => ({ la, lo, a, b, el: mk(pinWrap, "lpin", `<div class="dot"></div><div class="c"><div class="lab">${label}</div><div class="sub">${sub}</div></div>`) }));
+
+const hookC = mk(cardWrap, "big2", `<div class="k">2025 · RAKYAT MALAYSIA KENA SCAM</div><div class="n">RM0.00</div><div class="u">BILION HILANG</div>`);
+const coin = mk(cardWrap, "coin", `<div class="k">SETIAP RM100 YANG HILANG…</div>
+  <div class="row"><div class="l"><span>HILANG</span><b style="color:#ff2d46">RM100</b></div><div class="bb"><div class="b1" style="width:0;background:#ff2d46"></div></div></div>
+  <div class="row r2"><div class="l"><span>DAPAT BALIK</span><b style="color:#5dffb0">23 SEN</b></div><div class="bb"><div class="b2" style="width:0;background:#5dffb0;box-shadow:0 0 16px #5dffb0"></div></div></div>
+  <div class="src">RM6.7 JUTA DIPULANGKAN DARIPADA RM2.97 BILION · 2025</div>`);
+const ROTAN = `<svg width="130" height="130" viewBox="0 0 130 130"><path d="M18 112 Q60 70 112 16" stroke="#c8a165" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M18 112 Q60 70 112 16" stroke="#8a6a3a" stroke-width="3" fill="none" stroke-dasharray="4 14"/></svg>`;
+const stat = (k, n, u, extra = "", sz = "") => mk(cardWrap, "stat", `<div class="k">${k}</div><div class="n ${sz}"><span class="v">${n}</span></div><div class="u">${u}</div>${extra}<div class="bar"><div></div></div>`);
+const sSG = stat("SINGAPURA · SEJAK 30 DIS 2025", "6", "SEBATAN ROTAN · <span style='color:#ff2d46'>WAJIB</span>", `<div class="car">${ROTAN}<span>MINIMUM 6 · UNTUK SCAMMER</span></div>`);
+const news = mk(cardWrap, "card", `<div class="hd"><b>AL JAZEERA</b><i>29 JAN 2026</i></div><div class="bd">China <mark>executes 11</mark> linked to Myanmar scam operations<div class="ft">Tajuk asal · aljazeera.com</div></div>`);
+const stamp = mk(cardWrap, "stamp", "DIHUKUM MATI");
+const sBai = stat("CHINA · JAN–FEB 2026", "11", "KETUA SINDIKET SCAM DIHUKUM MATI", `<div class="x">KELUARGA MING 11 · KELUARGA BAI 4</div>`);
+const s420 = stat("MALAYSIA · SEKSYEN 420 KANUN KESEKSAAN", "1–10", "TAHUN PENJARA <span class='sb'>+ <span style='color:#ff2d46'>BOLEH</span> DISEBAT</span>", `<div class="x">ATAS KERTAS: TAK LEMBIK</div>`);
+const mule = mk(cardWrap, "mule", `<div class="k">AKAUN KELDAI · SEHINGGA JULAI 2025</div><div class="two"><div><b class="m1">0</b><i>KES DIKESAN</i></div><div><b class="r m2">0</b><i>DIDAKWA</i></div></div>
+  <div class="grid">${Array.from({ length: 40 }, () => `<span></span>`).join("")}</div><div style="font:700 16px Mono;color:#8a929b;text-align:center;margin-top:14px;letter-spacing:1px">±27% SAMPAI KE MAHKAMAH · BUKIT AMAN</div>`);
+const kep = mk(cardWrap, "big2", `<div class="u" style="font-size:64px">KEPALA SINDIKET?</div><div class="k" style="margin-top:12px">SELALUNYA BEROPERASI DARI LUAR NEGARA</div>`);
+const pollT = mk(cardWrap, "big2", `<div class="u" style="font-size:54px;letter-spacing:2px">SCAMMER PATUT KENA…</div>`);
+const poll = mk(cardWrap, "poll", `<div class="o"><div class="f">${FLS.SG}</div><div><b>IKUT SINGAPURA</b><i>ROTAN WAJIB</i></div></div>
+  <div class="o"><div class="f">${FLS.CN}</div><div><b>IKUT CHINA</b><i>HUKUMAN MATI</i></div></div>
+  <div class="o"><div class="f">${FLS.MY}</div><div><b>KEKAL MACAM NI</b><i>SEKSYEN 420</i></div></div>`);
+const pollO = [...poll.children];
+const komen = mk(cardWrap, "komen", "KOMEN ↓");
+
+// arcs (frame 8): Malaysia -> Myanmar, Myanmar border, Cambodia
+const arcsSvg = document.getElementById("arcs");
+const ARC_TO = [[23.69, 98.75], [16.7, 98.5], [10.6, 103.5]], ARC_FROM = [3.1, 101.7];
+const arcEls = ARC_TO.map(() => { const a = document.createElementNS("http://www.w3.org/2000/svg", "path"), b = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  a.setAttribute("stroke", "#ff2d46"); a.setAttribute("stroke-width", "12"); a.setAttribute("fill", "none"); a.setAttribute("opacity", ".5"); a.setAttribute("filter", "url(#gw)");
+  b.setAttribute("stroke", "#ff8a9a"); b.setAttribute("stroke-width", "5"); b.setAttribute("fill", "none"); b.setAttribute("stroke-dasharray", "14 10");
+  arcsSvg.appendChild(a); arcsSvg.appendChild(b); return [a, b]; });
+
+const capEl = document.getElementById("cap");
+const capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+const outro = document.getElementById("outro"), fade = document.getElementById("fade"), tint = document.getElementById("tint");
+const fbtn = document.getElementById("fbtn"), sbtn = document.getElementById("sbtn");
+const show = (el, t, a, b, top, disp = "block") => {
+  const k = win(t, a, b, 0.3, 0.25);
+  if (k <= 0) { el.style.display = "none"; return 0; }
+  el.style.display = disp; el.style.opacity = k; if (top != null) el.style.top = top + 50 * (1 - eout((t - a) / 0.4)) + "px"; return k;
+};
+const pop = (t, a, d = 0.25) => { const u = clamp((t - a) / d); return u <= 0 ? 0 : 1.35 - 0.35 * eout(u); };
+const barOf = (el, t, a, b) => { el.querySelector(".bar div").style.width = 100 * eout((t - a) / Math.max(0.5, b - a)) + "%"; };
+const fmt = (n) => Math.round(n).toLocaleString("en");
+
+function renderAt(t) {
+  g.setView(cam(t));
+  FILL.my.mesh.material.opacity = Math.max(win(t, 0, T.sg - 0.2, 0.4, 0.35), win(t, T.my2 + 0.1, T.jadi + 0.3, 0.4, 0.5)) * 0.95;
+  FILL.sg.mesh.material.opacity = win(t, T.sg + 0.2, T.cn - 0.2, 0.4, 0.35) * 0.95;
+  FILL.cn.mesh.material.opacity = win(t, T.cn + 0.2, T.my2 - 0.2, 0.4, 0.35) * 0.95;
+  mmRed.mesh.material.opacity = Math.max(win(t, T.myanmar - 0.4, T.my2 - 0.2, 0.4, 0.35), win(t, T.kepala + 0.2, T.jadi + 0.3, 0.4, 0.5));
+  g.render();
+
+  for (const p of PINS) { const k = win(t, p.a, p.b, 0.2, 0.3); const q = g.project(p.la, p.lo);
+    if (k <= 0 || !q.visible) { p.el.style.display = "none"; continue; }
+    p.el.style.display = "flex"; p.el.style.left = q.x + "px"; p.el.style.top = q.y + "px"; p.el.style.opacity = k; p.el.style.transform = `translate(-50%,-100%) scale(${pop(t, p.a, 0.3) || 1})`; }
+  for (const p of LP) { const k = win(t, p.a, p.b, 0.2, 0.3); const q = g.project(p.la, p.lo);
+    if (k <= 0 || !q.visible) { p.el.style.display = "none"; continue; }
+    p.el.style.display = "flex"; p.el.style.left = q.x + "px"; p.el.style.top = q.y + "px"; p.el.style.opacity = k; }
+
+  // arcs + money flow
+  const ak = win(t, T.kepala + 0.2, T.jadi, 0.4, 0.4), A = g.project(ARC_FROM[0], ARC_FROM[1]), flowArcs = [];
+  arcEls.forEach(([a, b], i) => { if (ak <= 0) { a.style.display = b.style.display = "none"; return; }
+    const B = g.project(ARC_TO[i][0], ARC_TO[i][1]); const d = Math.hypot(B.x - A.x, B.y - A.y); const C = { x: (A.x + B.x) / 2 + d * 0.25, y: (A.y + B.y) / 2 - d * 0.2 };
+    const path = `M${A.x} ${A.y} Q${C.x} ${C.y} ${B.x} ${B.y}`; const len = d * 1.25, grow = eout((t - T.kepala - 0.2 - i * 0.2) / 0.6);
+    for (const e of [a, b]) { e.style.display = "block"; e.setAttribute("d", path); e.style.opacity = ak * (e === a ? 0.5 : 1); }
+    a.setAttribute("stroke-dasharray", `${len * grow} ${len}`); b.setAttribute("stroke-dashoffset", String(-t * 40)); b.style.clipPath = ""; b.setAttribute("opacity", String(grow));
+    flowArcs.push([A.x, A.y, C.x, C.y, B.x, B.y]); });
+
+  // 3D props
+  const my = g.project(4.0, 102.0);
+  props.render({
+    burst: { t: t - T.hilang + 0.15, k: win(t, T.hilang - 0.15, T.tau, 0.1, 0.4), x: my.x, y: my.y },
+    stack: { t: t - T.tau, k: win(t, T.tau, T.sg - 0.15, 0.25, 0.3), x: 540, y: 470, blow: T.sen23 - 1.0 - T.tau },
+    cane: { t: t - T.sg, k: win(t, T.sg + 0.4, T.cn - 0.15, 0.3, 0.3), x: 900, y: 520, hits: [T.wajib, T.rotan, T.min6, T.y24].map((h) => h - T.sg) },
+    gavel: { t: t - T.jan, k: win(t, T.jan, T.beberapa - 0.15, 0.3, 0.3), x: 1010, y: 560, slam: T.dihukum - T.jan },
+    mules: { t: t - T.tapi, k: win(t, T.tapi + 0.2, T.kepala - 0.15, 0.3, 0.3), x: 540, y: 640, red: Array.from({ length: 11 }, (_, i) => T.y10k - 0.1 - T.tapi + i * 0.09) },
+    flow: { t: t - T.kepala, k: ak * clamp((t - T.kepala - 0.6) / 0.4), arcs: flowArcs.length ? flowArcs : [[0, 0, 0, 0, 0, 0]] },
+  });
+
+  // hook number
+  if (show(hookC, t, 0.15, T.tau - 0.15, 860) > 0) { const n = hookC.querySelector(".n"); const u = eout((t - T.b3 + 0.3) / 0.9);
+    n.textContent = "RM" + (2.97 * u).toFixed(2); n.style.opacity = clamp((t - T.b3 + 0.35) / 0.15); n.style.transform = `scale(${pop(t, T.b3 + 0.6) || 1})`; }
+  // 23 sen bars
+  if (show(coin, t, T.tau - 0.1, T.sg - 0.15, 860) > 0) {
+    coin.querySelector(".b1").style.width = 100 * eout((t - T.y100 + 0.1) / 0.6) + "%";
+    coin.querySelector(".b2").style.width = 1.2 * eout((t - T.sen23) / 0.3) + "%"; coin.querySelector(".r2").style.opacity = clamp((t - T.sen23 + 0.15) / 0.2); }
+  // Singapore
+  if (show(sSG, t, T.sg + 0.3, T.cn - 0.15, 860) > 0) { const v = sSG.querySelector(".v"), n = sSG.querySelector(".n");
+    v.textContent = t >= T.y24 - 0.05 ? "6–24" : "6"; n.style.opacity = clamp((t - T.min6 + 0.1) / 0.15);
+    n.style.transform = `scale(${t >= T.y24 - 0.05 ? pop(t, T.y24 - 0.05) : (pop(t, T.min6 - 0.1) || 1)})`; barOf(sSG, t, T.min6, T.y24 + 0.3); }
+  // China: Ming
+  if (show(news, t, T.y11 - 0.25, T.beberapa - 0.15, 880) > 0) news.querySelector("mark").style.backgroundSize = 100 * eout((t - T.y11) / 0.6) + "% 100%";
+  if (show(stamp, t, T.dihukum - 0.05, T.beberapa - 0.15, null) > 0) { stamp.style.left = "560px"; stamp.style.top = "1240px"; stamp.style.transform = `rotate(-7deg) scale(${pop(t, T.dihukum - 0.05)})`; }
+  // China: Bai
+  if (show(sBai, t, T.beberapa - 0.05, T.my2 - 0.15, 860) > 0) { const u = clamp((t - T.y4 + 0.1) / 0.5); sBai.querySelector(".v").textContent = String(11 + Math.round(4 * eout(u)));
+    sBai.querySelector(".n").style.transform = `scale(${pop(t, T.y4 + 0.4) || 1})`; sBai.querySelector(".x").style.opacity = clamp((t - T.bai + 0.2) / 0.3); barOf(sBai, t, T.y4, T.bai + 0.3); }
+  // Malaysia s420
+  if (show(s420, t, T.my2 + 0.2, T.tapi - 0.15, 860) > 0) { const n = s420.querySelector(".n"); n.style.opacity = clamp((t - T.y10 + 0.2) / 0.15); n.style.transform = `scale(${pop(t, T.y10 - 0.2) || 1})`;
+    s420.querySelector(".sb").style.opacity = clamp((t - T.disebat + 0.15) / 0.2); s420.querySelector(".x").style.opacity = clamp((t - T.atas) / 0.3); barOf(s420, t, T.penjara, T.lembik); }
+  // mules
+  if (show(mule, t, T.tapi + 0.1, T.kepala - 0.15, 820) > 0) {
+    mule.querySelector(".m1").textContent = fmt(39006 * eout((t - T.y39 + 0.1) / 0.8)); mule.querySelector(".m2").textContent = fmt(10635 * eout((t - T.y10k + 0.1) / 0.7));
+    mule.querySelectorAll(".grid span").forEach((s, i) => { s.style.background = i < 11 && t > T.y10k - 0.1 + i * 0.09 ? "#ff2d46" : "#3a404b"; }); }
+  // kepala sindiket
+  if (show(kep, t, T.kepala - 0.05, T.jadi - 0.1, 1060) > 0) kep.lastElementChild.style.opacity = clamp((t - T.selalunya + 0.1) / 0.3);
+  // poll
+  if (show(pollT, t, T.scammer2 - 0.2, T.end_vo + 0.4, null) > 0) pollT.style.top = "330px";
+  if (show(poll, t, T.ikut - 0.2, T.end_vo + 0.4, null, "flex") > 0) {
+    [T.ikut, T.ikutcn, T.kekal].forEach((a, i) => { const o = pollO[i]; o.style.opacity = clamp((t - a + 0.15) / 0.2); o.style.transform = `scale(${pop(t, a - 0.15) || 1})`;
+      const nextA = [T.ikutcn, T.kekal, T.end_vo + 9][i]; o.style.borderColor = t >= a - 0.1 && t < nextA - 0.1 ? "#ff2d46" : "#3a404b"; }); }
+  if (show(komen, t, T.komen - 0.1, T.end_vo + 0.4, null) > 0) komen.style.top = 1180 + 14 * Math.abs(Math.sin(t * 5)) + "px";
+
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > T.end_vo + 0.6) capEl.style.display = "none";
+  else {
+    capEl.style.display = "block";
+    if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capSpans[ci].forEach((s) => capEl.appendChild(s)); capEl.dataset.i = ci; }
+    CAPS[ci].w.forEach((w, j) => { const s = capSpans[ci][j]; s.style.color = t >= w.at - 0.03 ? (w.k ? "#ff2d46" : "#fff") : "rgba(255,255,255,.36)"; });
+  }
+  tint.style.opacity = Math.max(0.45 * win(t, T.b3, T.b3 + 0.3, 0.05, 0.6), 0.4 * win(t, T.sen23, T.sen23 + 0.3, 0.05, 0.6), 0.35 * win(t, T.y24, T.y24 + 0.3, 0.05, 0.6),
+    0.5 * win(t, T.dihukum, T.dihukum + 0.3, 0.05, 0.6), 0.35 * win(t, T.y10k, T.y10k + 0.3, 0.05, 0.6));
+
+  const ot = T.end_vo + 0.4, ok = win(t, ot, DURATION + 1, 0.4, 0.1);
+  outro.style.display = ok > 0 ? "block" : "none"; outro.style.opacity = ok;
+  outro.firstElementChild.style.transform = `translateY(${40 * (1 - eout((t - ot) / 0.5))}px)`;
+  const followed = t > ot + 1.2; fbtn.textContent = followed ? "Following" : "Follow"; fbtn.style.background = followed ? "#2a2f38" : "#ff2d46";
+  const subbed = t > ot + 1.7; sbtn.textContent = subbed ? "Subscribed" : "Subscribe"; sbtn.style.background = subbed ? "#2a2f38" : "#ff2d46";
+  fade.style.opacity = clamp((t - (DURATION - 0.45)) / 0.4);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DURATION }, 0);
+window.__timelines["main"] = tl;
+renderAt(0);
+resolveWorld();
+</script>
+</body>
+</html>

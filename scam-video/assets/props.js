@@ -92,6 +92,12 @@ export function createProps(canvas, { W = 1080, H = 1920, scale = 1 } = {}) {
         n.position.set(ox + Math.sin(a) * sp * d * 1.1 + 0.25 * Math.sin(d * 3 + i), oy + 0.2 + sp * d * 0.9 + 0.35 * d * d, rnd(i, 3) * 1.4);
         n.rotation.set(d * (1.5 + rnd(i, 4) * 3), d * (1 + rnd(i, 5) * 2.5), d * (rnd(i, 6) - 0.5) * 4);
         n.scale.setScalar(0.5 + rnd(i, 7) * 0.35); n.material.opacity = k * clamp(d / 0.15) * (1 - clamp((d - 2.6) / 0.5)); }); }
+    if (S.flow && S.flow.k > 0) { const { t, k, arcs } = S.flow;
+      NOTES.forEach((n, i) => { if (i >= 36) return; const A = arcs[i % arcs.length]; const u = ((t * 0.42 + rnd(i, 9)) % 1 + 1) % 1; const d = t - rnd(i, 8) * 0.8; if (d < 0) return;
+        const q = (a, c, b) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * c + u * u * b;
+        n.visible = true; n.position.set(sx(q(A[0], A[2], A[4])), sy(q(A[1], A[3], A[5])), 0.3 + rnd(i, 3) * 0.6);
+        n.rotation.set(t * (2 + rnd(i, 4) * 2) + i, t * (1.5 + rnd(i, 5)) + i, i); n.scale.setScalar(0.4 + rnd(i, 7) * 0.14);
+        n.material.opacity = k * Math.sin(Math.PI * u) * clamp(d / 0.2); }); }
     if (S.stack && S.stack.k > 0) { const { t, k, x, y, blow } = S.stack; const ox = sx(x), oy = sy(y);
       NOTES.slice(0, 40).forEach((n, i) => { n.visible = true; const d = t - blow - i * 0.018;
         const base = new THREE.Vector3(ox, oy - 0.7 + i * 0.035, 0); n.rotation.set(-Math.PI / 2 + 0.75, 0.15, 0.05);
@@ -104,7 +110,7 @@ export function createProps(canvas, { W = 1080, H = 1920, scale = 1 } = {}) {
       cane.rotation.set(0.15, 0.25, -ang(t)); cane.scale.setScalar(k);
       ghosts.forEach((g2, j) => { const tt = t - 0.025 * (j + 1); g2.visible = true; g2.position.copy(cane.position); g2.rotation.set(0.15, 0.25, -ang(tt)); g2.scale.setScalar(k); });
       let fl = 0; for (const h of hits) fl = Math.max(fl, clamp(1 - (t - h) / 0.18) * (t >= h ? 1 : 0));
-      if (fl > 0) { flash.visible = true; flash.position.set(sx(x) - 3.0, sy(y) - 0.9, 0.6); flash.scale.setScalar(0.3 + 0.9 * (1 - fl)); flash.material.opacity = fl * 0.9; } }
+      if (fl > 0) { flash.visible = true; flash.position.set(sx(x) - 3.0, sy(y) - 0.9, 0.6); flash.scale.setScalar(0.15 + 0.45 * (1 - fl)); flash.material.opacity = fl * 0.6; } }
     if (S.gavel && S.gavel.k > 0) { const { t, k, x, y, slam } = S.gavel; const ox = sx(x), oy = sy(y);
       gavel.visible = block.visible = true; block.position.set(ox - 1.9, oy - 0.62, 0); block.rotation.set(0.35, 0, 0); block.scale.setScalar(0.75 * k);
       const d = t - slam; let a = d < -0.25 ? -0.75 - 0.1 * Math.sin(t * 3) : d < 0 ? -0.75 + 0.75 * ein((d + 0.25) / 0.25) : 0.12 * Math.exp(-7 * d) * Math.abs(Math.sin(14 * d)) * -1;
