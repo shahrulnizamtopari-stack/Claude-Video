@@ -64,19 +64,18 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ## 🔴 Globe Merah (berita data, glob gelap merah)
 
-| Rujukan (frame contoh) |
-|---|
-| ![Globe Merah](research/rujukan-globe-merah/frames-2.jpg) |
+![Globe Merah: Perijove](docs/styles/globe-merah-perijove.jpg)
 
 **Rupa:** glob vektor gelap (bukan satelit), hitam kecoklatan dengan sempadan kelabu nipis. Negara yang diceritakan
 diisi **merah gelap** dengan tepi merah bercahaya. Bar atas: jenama + sengkang progress bab. **Satu tajuk setiap babak**
 bentuk *"Setup: punch."*, frasa punch dalam **kotak merah**. Nombor putih sangat besar yang count-up, label mono kecil,
-pil merah, pin lokasi dengan bendera, kad sumber berita dengan satu perkataan disorot merah, B-roll stok sebenar dalam
-tingkap kecil. Tukar babak dengan kabur + malap, kemudian zoom masuk ke negara.
+pil merah, pin lokasi dengan bendera, kad sumber berita dengan satu perkataan disorot merah, gambar B-roll dalam
+tingkap kecil (gerak perlahan). Animasi 3D: virus 3D jatuh hentam glob, merah merebak macam dakwat, garis penerbangan,
+kapal terbang 3D, bar 3D, meter risiko, kubah perisai. Tukar babak dengan kabur + malap, kemudian zoom masuk ke negara.
 
 **Sesuai untuk:** berita laju yang penuh nombor: wabak merebak, statistik ikut negara, "apa yang berlaku minggu ni".
 
-**Contoh projek:** belum ada (video pertama akan jadi rujukan). Kajian video asal: `research/rujukan-globe-merah/STUDY.md`.
+**Contoh projek:** `perijove-video/` ("Perijove dah sampai Malaysia"). Kajian video asal: `research/rujukan-globe-merah/STUDY.md`.
 
 **Cara minta:**
 > "Buat video [topik] guna style **Globe Merah**."

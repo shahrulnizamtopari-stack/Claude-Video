@@ -24,14 +24,19 @@
 .gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
 .src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
 .follow .btn{transition:none}
+.broll .m{padding:0;overflow:hidden;position:relative}.broll .m img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.broll .m.kp img{width:auto;max-width:none;height:100%;object-fit:fill}
+.broll .m:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,8,7,.0) 55%,rgba(13,8,7,.45));pointer-events:none}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="65" data-width="1080" data-height="1920" data-fps="30">
-  <div id="world" class="clip" data-start="0" data-duration="65" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+<div id="root" data-composition-id="main" data-start="0" data-duration="75" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="73.3" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="75" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="75" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
     <canvas id="gl" width="1080" height="1920"></canvas>
   </div>
-  <div id="ui" class="clip" data-start="0" data-duration="65" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+  <div id="ui" class="clip" data-start="0" data-duration="75" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
     <div class="shade"></div>
     <div id="ov"></div>
     <div id="flash"></div>
@@ -168,13 +173,13 @@ const bar = E(`<div class="bar"><div class="brand"><i></i>PERIJOVE</div><div cla
 const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
 const H_ = {
   my: headline("Sekarang:", "dah di Malaysia."), name: headline("Namanya", "“Perijove.”"), n24: headline("Setakat 4 Dis:", "24 negara."),
-  ca: headline("Kanada:", "hampir separuh."), us: headline("AS:", "paling pantas merebak."), mytl: headline("Sampel pertama:", "8 Oktober."),
+  ca: headline("Kanada:", "hampir separuh."), us: headline("AS:", "paling pantas merebak."), mytlA: headline("Fakta menarik:", "Malaysia."), mytl: headline("Sampel pertama:", "8 Oktober."),
   klia: headline("KLIA:", "air kumbahan pesawat."), who: headline("WHO: risiko", "rendah."),
 };
 // hook
 const kick = E(`<div class="kick" style="top:410px">24 NEGARA · WHO MEMANTAU</div>`);
 const hook = headline("Ingat zaman jalan raya", "kosong?"); hook.className = "hook"; hook.style.cssText += ";top:460px;font-size:100px";
-const brollHook = E(`<div class="broll" style="top:740px"><div class="h"><b>PKP · 2020</b><i>PEXELS</i></div><div class="m">Jalan raya kosong,<br>orang beratur pakai mask<em>B-roll: tempat letak</em></div></div>`);
+const brollHook = E(`<div class="broll" style="top:740px"><div class="h"><b>KL · PKP 2020</b><i>RENEK78 · CC BY-SA 4.0</i></div><div class="m"><img src="assets/broll/pkp-kl.jpg"></div></div>`);
 // beat: name
 const pjSub = E(`<div class="msub" style="left:68px;top:580px">PJ.2.1 · KETURUNAN OMICRON JN.1</div>`);
 const srcName = E(`<div class="src" style="top:1010px"><div class="h"><span class="chip">FMT · BERNAMA</span><span class="dt">9 DIS 2026</span></div><div class="b">Covid-19: Subvarian Perijove <mark>dikesan</mark> di Malaysia, sekatan perjalanan tak perlu</div><div class="f">TAJUK ASAL · FREEMALAYSIATODAY.COM</div></div>`);
@@ -224,9 +229,9 @@ const dgs = [...dg.children];
 const tl = E(`<div class="tl" style="top:1080px"><div class="ln"><b></b></div><div class="pts">
   <div class="pt"><i></i><b>8 OKT</b><span>SAMPEL<br>DIAMBIL</span></div><div class="pt"><i></i><b>5 NOV</b><span>DISAHKAN<br>(PENJUJUKAN)</span></div><div class="pt"><i></i><b>9 DIS</b><span>KKM<br>UMUMKAN</span></div></div></div>`);
 tl.style.opacity = 1; const tlLine = tl.querySelector(".ln b"), tlPts = [...tl.querySelectorAll(".pt")];
-// klia
+  // klia
 const pill3 = E(`<div class="pill" style="left:66px;top:630px">3 sampel · 3 negara</div>`), msubK = E(`<div class="msub" style="left:70px;top:720px">NEGARA ASAL TIDAK DIDEDAHKAN</div>`);
-const brollK = E(`<div class="broll" style="top:1120px"><div class="h"><b>PESAWAT · KLIA</b><i>PEXELS</i></div><div class="m">Pesawat mendarat /<br>apron lapangan terbang<em>B-roll: tempat letak</em></div></div>`);
+const brollK = E(`<div class="broll" style="top:1120px"><div class="h"><b>KLIA · SEPANG</b><i>WIKIMEDIA · DOMAIN AWAM</i></div><div class="m kp"><img src="assets/broll/klia-pier.jpg"></div></div>`);
 // who
 const badge = E(`<div class="badge" style="left:66px;top:590px"><b>WHO</b><span>Varian dalam pemantauan<br>sejak 19 Nov 2026</span></div>`);
 const gauge = E(`<div class="gauge" style="top:730px"><svg viewBox="0 0 440 240" width="440" height="240">
@@ -248,6 +253,7 @@ outQ.querySelector(".k").insertAdjacentHTML("beforebegin", "<br>");
 const follow = E(`<div class="follow" style="top:1290px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update Perijove seterusnya</span></div><div class="btn">Ikuti</div></div>`);
 const fbtn = follow.querySelector(".btn");
 const komen = E(`<div class="pill" style="left:50%;top:1480px;font-size:46px">KOMEN ↓</div>`);
+const brollImg1 = brollHook.querySelector("img"), brollImg2 = brollK.querySelector("img");
 const flash = document.getElementById("flash"), fade = document.getElementById("fade"), worldEl = document.getElementById("world");
 
 // ---------- camera ----------
@@ -268,9 +274,9 @@ const CUTS = [B.n24, B.ca, B.us, B.mytl, B.who, B.out];
 const ZP = [[K.impact, -0.12], [K.perijove, -0.06], [B.n24 + 3.6, -0.06], [K.ca_okt + 0.6, -0.1], [K.us_pantas, -0.08], [K.tl_8okt, -0.06], [K.klia_3, -0.08], [K.who_rendah, -0.06], [K.who_dominan, -0.05]];
 function view(t) {
   let v;
-  if (t < B.my - 0.3) v = { ...VW.hook, lon: lerp(70, 100, eio(seg(t, 0, 4.6))) };
-  else if (t < B.name) { const k = eio(seg(t, B.my - 0.3, B.my + 1.5)); v = mixV({ ...VW.hook, lon: 100 }, VW.my, k); v.dist *= 1 - 0.05 * seg(t, B.my + 1.5, B.name); }
-  else if (t < B.n24) v = mixV({ ...VW.my, dist: VW.my.dist * 0.95 }, VW.name, eio(seg(t, B.name, B.name + 0.8)));
+  if (t < B.my - 0.3) v = { ...VW.hook, lon: lerp(70, 100, eio(seg(t, 0, K.impact))) };
+  else if (t < B.name) { const k = eio(seg(t, B.my - 0.3, B.my + 1.2)); v = mixV({ ...VW.hook, lon: 100 }, VW.my, k); }
+  else if (t < B.n24) v = mixV(VW.my, VW.name, eio(seg(t, B.name, B.name + 0.8)));
   else if (t < B.ca) v = { ...VW.n24, lon: lerp(-55, -40, seg(t, B.n24, B.ca)) };
   else if (t < B.us) v = { ...VW.ca, lon: lerp(-101, -96, seg(t, B.ca, B.us)) };
   else if (t < B.mytl) v = { ...VW.us, lon: lerp(-99, -95, seg(t, B.us, B.mytl)) };
@@ -296,12 +302,12 @@ function renderAt(t) {
   const myB = inB(B.my - 0.3, B.n24) || inB(B.mytl, B.who);
   seaD.mesh.visible = seaR.mesh.visible = myB; naR.mesh.visible = inB(B.ca, B.mytl); euD.mesh.visible = euR.mesh.visible = inB(B.who, B.out);
   worldL.mesh.visible = inB(0, B.my + 0.5) || inB(B.n24, B.ca) || inB(B.out, DURATION + 1);
-  if (seaR.mesh.visible) spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], t < B.mytl ? seg(t, B.my + 0.6, B.my + 2.2) : 1, 19, { seed: 2 });
+  if (seaR.mesh.visible) spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], t < B.mytl ? seg(t, B.my + 0.3, B.my + 1.5) : 1, 19, { seed: 2 });
   if (naR.mesh.visible) { if (t < B.us) spread(naR, "ca", by(ID.CA).geometry, [-79.4, 43.7], seg(t, K.ca_ontario, K.ca_ontario + 2.2), 52, { seed: 5 }); else spread(naR, "us", by(ID.US).geometry, [-74, 40.7], seg(t, B.us + 0.4, B.us + 2.4), 52, { seed: 9 }); }
   if (euR.mesh.visible) spread(euR, "ch", by(ID.CH).geometry, [6.15, 46.2], seg(t, B.who + 0.4, B.who + 1.3), 4.2, { seed: 4 });
   if (worldL.mesh.visible) {
     if (t < B.n24) worldFill([["MY", seg(t, K.impact, K.impact + 0.3)]]);
-    else if (t < B.ca) worldFill([["CA", 1], ...DEST.map(([k], i) => [k, seg(t, B.n24 + 0.7 + i * 0.42 + 0.8, B.n24 + 0.7 + i * 0.42 + 1.1)])]);
+    else if (t < B.ca) worldFill([["CA", 1], ...DEST.map(([k], i) => [k, seg(t, K.arc0 + i * 0.42 + 0.8, K.arc0 + i * 0.42 + 1.1)])]);
     else worldFill([["MY", 1]]);
   }
 
@@ -309,12 +315,12 @@ function renderAt(t) {
   waves.reset(); let wi = 0;
   const wave = (a, lat, lon, maxAng, dur, width = 0.012) => { if (t >= a && t < a + dur) { const k = seg(t, a, a + dur); waves.set(wi++, { lat, lon, ang: maxAng * eout(k), width: width * (1 + k), op: 1 - k }); } };
   wave(K.impact, 4, 109, 1.3, 1.6, 0.02); wave(K.impact + 0.15, 4, 109, 0.8, 1.4, 0.012);
-  DEST.forEach(([, la, lo], i) => wave(B.n24 + 0.7 + i * 0.42 + 0.8, la, lo, 0.12, 1.0));
+  DEST.forEach(([, la, lo], i) => wave(K.arc0 + i * 0.42 + 0.8, la, lo, 0.12, 1.0));
   [0, 1, 2].forEach((i) => wave(K.klia_planes + i * 0.45 + 1.7, KLIA[1], KLIA[0], 0.03, 1.0, 0.0025));
-  if (t >= K.tl_9dis - 0.6 && t < B.klia) wave(B.mytl + 0.3, 3.14, 101.69, 0.12, 1.4, 0.004);
+  if (t >= B.mytl && t < B.klia) wave(B.mytl + 0.4, 3.14, 101.69, 0.12, 1.4, 0.004);
 
   // arcs (24 countries)
-  arcs.forEach((r, i) => { const a = B.n24 + 0.7 + i * 0.42, k = seg(t, a, a + 0.8), on = inB(B.n24, B.ca) && t >= a;
+  arcs.forEach((r, i) => { const a = K.arc0 + i * 0.42, k = seg(t, a, a + 0.8), on = inB(B.n24, B.ca) && t >= a;
     r.mesh.visible = on; r.u.prog.value = eio(k); r.u.op.value = 1 - seg(t, B.ca - 0.3, B.ca);
     const hd = heads[i]; if (on && k < 1) { const p = g.projectV(r.at(eio(k))); hd.style.display = ""; hd.style.opacity = 1; hd.style.left = p.x + "px"; hd.style.top = p.y + "px"; } else hd.style.display = "none"; });
   // planes (KLIA)
@@ -332,7 +338,7 @@ function renderAt(t) {
 
   // hero: virus + particles
   let vOn = false;
-  if (t < K.impact) { vOn = true; const a = seg(t, 0.25, 0.8), f = seg(t, 3.9, K.impact); const gp = g.project(4, 109);
+  if (t < K.impact) { vOn = true; const a = seg(t, 0.25, 0.8), f = seg(t, K.impact - 0.7, K.impact); const gp = g.project(4, 109);
     const x = lerp(540, gp.x, ein(f)), y = lerp(1300, gp.y, ein(f)), s = lerp(330, 24, ein(f)) * eback(a) * (1 + 0.04 * Math.sin(t * 5));
     virus.position.set(x, -y, 0); virus.scale.setScalar(s / 2.6); virus.rotation.set(0.3 + t * 0.4, t * 0.9, 0.1); }
   else if (inB(K.perijove, B.n24)) { vOn = true; const a = seg(t, K.perijove, K.perijove + 0.4), o = 1 - seg(t, B.n24 - 0.3, B.n24);
@@ -348,24 +354,24 @@ function renderAt(t) {
   flash.style.opacity = 0.55 * (1 - seg(t, K.impact, K.impact + 0.25)) * (t >= K.impact ? 1 : 0);
   // top bar + chapter
   const chi = t < B.n24 ? 0 : t < B.mytl ? 1 : t < B.who ? 2 : 3, nextAt = [B.n24, B.mytl, B.who, 1e9][chi];
-  show(bar, t, B.my, B.out, "none"); dashes.forEach((d, i) => d.classList.toggle("on", i <= chi));
+  show(bar, t, K.my_hl, B.out, "none"); dashes.forEach((d, i) => d.classList.toggle("on", i <= chi));
   chapLb.innerHTML = t > nextAt - 1.3 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[chi + 1]}` : CH[chi];
   // hook
-  show(kick, t, 0.2, K.impact + 0.2, "rise"); runHeadline(hook, t, 0.3, K.impact + 0.2, K.kosong); show(brollHook, t, 0.9, K.impact - 0.1, "blur");
+  show(kick, t, 0.2, K.hookEnd, "rise"); runHeadline(hook, t, 0.3, K.hookEnd, K.kosong); show(brollHook, t, 0.9, K.hookEnd, "blur");
   // headlines
-  runHeadline(H_.my, t, B.my + 0.15, B.name - 0.05); runHeadline(H_.name, t, B.name + 0.05, B.n24, K.perijove);
-  runHeadline(H_.n24, t, B.n24 + 0.15, B.ca); runHeadline(H_.ca, t, B.ca + 0.15, B.us); runHeadline(H_.us, t, B.us + 0.15, B.mytl, K.us_pantas);
-  runHeadline(H_.mytl, t, B.mytl + 0.15, B.klia - 0.05, K.tl_8okt); runHeadline(H_.klia, t, B.klia + 0.15, B.who); runHeadline(H_.who, t, B.who + 0.15, B.out, K.who_rendah);
+  runHeadline(H_.my, t, K.my_hl, B.name - 0.05, K.dikesan); runHeadline(H_.name, t, B.name + 0.05, B.n24, K.perijove);
+  runHeadline(H_.n24, t, B.n24 + 0.15, B.ca); runHeadline(H_.ca, t, B.ca + 0.15, B.us, K.ca_separuh); runHeadline(H_.us, t, B.us + 0.15, B.mytl, K.us_pantas);
+  runHeadline(H_.mytlA, t, B.mytl + 0.15, K.tl_tapi - 0.05, K.my_fakta + 0.3); runHeadline(H_.mytl, t, K.tl_tapi, B.klia - 0.05, K.tl_8okt); runHeadline(H_.klia, t, B.klia + 0.15, B.who); runHeadline(H_.who, t, B.who + 0.15, B.out, K.who_rendah);
   // glitch on Perijove
   const gk = H_.name.k; if (t >= K.perijove && t < K.perijove + 0.5) { const f = Math.floor(t * 30), dx = (hash(f) - 0.5) * 18, cy = hash(f + 3) * 60;
     gk.style.textShadow = `${dx}px 0 rgba(255,255,255,.85), ${-dx}px 0 #000`; gk.style.clipPath = hash(f + 7) > 0.5 ? `inset(${cy}% 0 ${Math.max(0, 70 - cy)}% 0)` : "none"; gk.style.translate = `${dx * 0.5}px 0`; }
   else { gk.style.textShadow = ""; gk.style.clipPath = ""; gk.style.translate = ""; }
   // name beat
-  show(pjSub, t, K.perijove + 0.3, B.n24, "rise"); show(srcName, t, B.name + 0.6, B.n24, "card", "translateX(-50%)");
-  srcMark.style.backgroundSize = `${100 * eout(seg(t, B.name + 1.1, B.name + 1.5))}% 100%`;
+  show(pjSub, t, K.perijove + 0.3, B.n24, "rise"); show(srcName, t, K.kkm, K.tl_tapi, "card", "translateX(-50%)");
+  srcMark.style.backgroundSize = `${100 * eout(seg(t, K.kkm + 0.5, K.kkm + 0.9))}% 100%`;
   // numbers
   let nv = null, ns = "";
-  if (inB(B.n24 + 0.5, B.ca)) { nv = fmt(Math.round(24 * eout(seg(t, B.n24 + 0.7, B.n24 + 0.7 + 7 * 0.42 + 0.9)))); ns = "NEGARA · DATA GISAID"; }
+  if (inB(B.n24 + 0.5, B.ca)) { nv = fmt(Math.round(24 * eout(seg(t, K.arc0, K.n24_24)))); ns = "NEGARA · DATA GISAID"; }
   else if (inB(K.ca_ogos, B.us)) { nv = fmt(t < K.ca_okt ? 6.6 : lerp(6.6, 45.4, eout(seg(t, K.ca_okt, K.ca_okt + 1.4))), 1) + "<small>%</small>"; ns = "SAMPEL DIJUJUK · OKT 2026 · FLUWATCH+"; }
   else if (inB(B.us + 0.4, B.mytl)) { nv = fmt(Math.round(30 * eout(seg(t, K.us_30 - 1.6, K.us_30)))); ns = "DARIPADA 50 NEGERI · AL JAZEERA"; }
   else if (inB(K.tl_8okt + 0.2, B.klia - 0.05)) { nv = fmt(Math.round(62 * eout(seg(t, K.tl_8okt + 0.3, K.tl_8okt + 2.0)))) + " <small>hari</small>"; ns = "DARI SAMPEL KE PENGUMUMAN · KKM"; }
@@ -374,9 +380,9 @@ function renderAt(t) {
   if (nv !== null) { num.innerHTML = nv; nsub.textContent = ns; num.style.top = t > B.mytl && t < B.klia ? "640px" : "580px"; nsub.style.top = t > B.mytl && t < B.klia ? "842px" : "782px"; }
   show(num, t, nv === null ? 1e9 : nStart, nEnd, "rise"); show(nsub, t, nv === null ? 1e9 : nStart + 0.15, nEnd, "rise");
   // pins
-  runPin(pinKL, t, B.my + 1.6, B.name + 0.3, 3.14, 101.69); runPin(pinON, t, K.ca_ontario, B.us, 43.65, -79.38); runPin(pinKLIA, t, B.klia + 0.9, B.who, KLIA[1], KLIA[0]);
+  runPin(pinKL, t, B.my + 1.0, B.n24, 3.14, 101.69); runPin(pinON, t, K.ca_ontario, B.us, 43.65, -79.38); runPin(pinKLIA, t, B.klia + 0.9, B.who, KLIA[1], KLIA[0]);
   // markers
-  marker(0, t, B.my + 2.2, B.name + 0.3, 5.4, 116.1, 88); marker(1, t, B.my + 2.5, B.name + 0.3, 1.55, 110.35, 70);
+  marker(0, t, B.my + 1.6, B.n24, 5.4, 116.1, 88); marker(1, t, B.my + 1.9, B.n24, 1.55, 110.35, 70);
   const CAc = [[45.5, -73.6], [49.28, -123.1], [51.05, -114.07], [49.9, -97.1], [44.65, -63.57]];
   CAc.forEach(([la, lo], i) => marker(2 + i, t, K.ca_ontario + 0.8 + i * 0.3, B.us, la, lo, 46));
   const USc = [[40.7, -74], [34, -118.2], [41.9, -87.6], [29.76, -95.37], [33.75, -84.39], [47.6, -122.3], [39.74, -104.99]];
@@ -385,9 +391,12 @@ function renderAt(t) {
   show(dg, t, B.us + 0.5, B.mytl, "rise"); const on30 = Math.round(30 * eout(seg(t, K.us_30 - 1.6, K.us_30)));
   dgs.forEach((d, i) => d.classList.toggle("on", i < on30));
   // timeline
-  const tlOn = t >= K.tl_9dis - 0.1 && t < B.klia - 0.05; tl.style.display = tlOn ? "" : "none"; tl.style.opacity = 1 - seg(t, B.klia - 0.3, B.klia - 0.05);
-  [K.tl_8okt, K.tl_5nov, K.tl_9dis].forEach((a, i) => { const k = seg(t, a, a + 0.35); tlPts[i].style.opacity = k; tlPts[i].style.transform = `scale(${0.6 + 0.4 * eback(k)})`; });
+  const tlOn = t >= K.tl_tapi && t < B.klia - 0.05; tl.style.display = tlOn ? "" : "none"; tl.style.opacity = 1 - seg(t, B.klia - 0.3, B.klia - 0.05);
+  [K.tl_8okt, K.tl_5nov, K.tl_tapi + 0.1].forEach((a, i) => { const k = seg(t, a, a + 0.35); tlPts[i].style.opacity = k; tlPts[i].style.transform = `scale(${0.6 + 0.4 * eback(k)})`; });
   tlLine.style.width = 100 * eio(seg(t, K.tl_8okt + 0.3, K.tl_8okt + 2.0)) + "%";
+  // b-roll ken burns
+  brollImg1.style.transform = `scale(${1.06 + 0.12 * seg(t, 0.9, K.hookEnd)})`;
+  brollImg2.style.transform = `translateX(${-lerp(380, 820, seg(t, K.klia_3 + 0.6, B.who))}px)`;
   // klia
   show(pill3, t, K.klia_3, B.who, "pop", ""); show(msubK, t, K.klia_3 + 0.3, B.who, "rise"); show(brollK, t, K.klia_3 + 0.6, B.who, "blur", "translateX(-50%)");
   // who
@@ -399,8 +408,8 @@ function renderAt(t) {
   show(pillT, t, K.who_teruk, K.who_dominan, "pop"); show(pillD, t, K.who_dominan, B.out, "pop"); show(vb, t, K.who_dominan + 0.3, B.out, "rise");
   [31.8, 22.7, 17.2].forEach((p, i) => (vbBars[i].style.width = (p / 40) * 100 * eout(seg(t, K.who_dominan + 0.5 + i * 0.15, K.who_dominan + 1.3 + i * 0.15)) + "%"));
   // outro
-  runHeadline(outQ, t, K.out_q, DURATION + 1); show(follow, t, B.out + 2.6, DURATION + 1, "card", "translateX(-50%)");
-  const clicked = t > B.out + 4.0, press = t > B.out + 3.85 && t < B.out + 4.05;
+  runHeadline(outQ, t, K.out_q, DURATION + 1, K.out_bersedia); show(follow, t, K.out_follow, DURATION + 1, "card", "translateX(-50%)");
+  const clicked = t > K.out_follow + 1.4, press = t > K.out_follow + 1.25 && t < K.out_follow + 1.45;
   fbtn.textContent = clicked ? "Mengikuti" : "Ikuti"; fbtn.style.background = clicked ? "#3a302e" : "#E4221B"; fbtn.style.transform = press ? "scale(.9)" : "";
   show(komen, t, K.out_komen, DURATION + 1, "pop", "translateX(-50%)");
   if (t > K.out_komen + 0.4) komen.style.transform = `translateX(-50%) translateY(${8 * Math.abs(Math.sin((t - K.out_komen) * 4))}px)`;

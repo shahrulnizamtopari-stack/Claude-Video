@@ -18,7 +18,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **Globe Merah videos:** fast data news on a flat dark vector globe (no satellite): countries in dark red with a glowing edge,
   one `Setup: punch.` headline per beat with a red box, huge white count-up numbers, pins, source cards, small stock B-roll
   windows, blur/dim transitions between beats. When the user says "Globe Merah" or "macam video COVID / varian tu", use the
-  `globe-merah` skill (`.claude/skills/globe-merah/SKILL.md`). Study of the reference: `research/rujukan-globe-merah/`.
+  `globe-merah` skill (`.claude/skills/globe-merah/SKILL.md`). Reference project: `perijove-video/`. Study of the reference: `research/rujukan-globe-merah/`.
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Sound bed for whatif-sg-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
-assets/story.js (VO time), so run tools/build_story.py first."""
+"""Sound bed for perijove-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+assets/story.js (VO time)."""
 import os, re, json, wave
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 js = open(os.path.join(ROOT, "assets", "story.js")).read()
-T = json.loads(re.search(r"export const T = (\{.*?\});", js).group(1))
+def obj(name):
+    o = re.search(r"export const " + name + r" = (\{.*?\});", js, re.S).group(1)
+    return {k: float(v) for k, v in re.findall(r"(\w+):\s*([\d.]+)", o)}
+B = obj("B"); K = obj("K")
 DUR = float(re.search(r"DURATION = ([\d.]+)", js).group(1))
 SR = 48000; N = int(SR * DUR); out = np.zeros(N); rng = np.random.default_rng(3)
 
@@ -42,43 +45,55 @@ def pop():
     return np.sin(2 * np.pi * (520 * np.exp(-tt2 * 30) + 180) * tt2) * env(n2, .001, .08) * .6
 def tick(): return tone(2400, .025, .001, .02) * .25
 
-# low sea drone under everything (soft, with harmonics so phones play it)
-n = N; tt = np.arange(n) / SR
-drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([55, 110, 165, 220], 1))
-drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
-put(drone * 0.035, 0, 1)
 
-# zip: fast ratchet ticks while the seam closes, then a bass drop + boom on the merge
-z0, z1 = 0.4, T["apa"] - 0.2
-for i in range(int((z1 - z0) / 0.035)): put(tone(1800 + 400 * (i % 2), .015, .001, .012) * .35, z0 + i * 0.035, 1)
-n = int(1.2 * SR); tt = np.arange(n) / SR
-put(np.sin(2 * np.pi * (120 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.2) * 1.0, T["apa"], 0.9)
-put(impact(.9), T["apa"], 0.8)
-# history: two drops, timeline ticks, split hit
-put(impact(.5), T["tahun"] + 0.45, 0.5); put(impact(.5), T["masuk"] - 0.05, 0.5)
-put(ping(880), T["t63"], 0.5); put(ping(660), T["t65"], 0.5)
-put(impact(.9), T["pisah"], 0.9); put(whoosh(.6), T["pisah"] - 0.1, 0.4); put(ping(1320), T["b23"], 0.5)
-put(np.sin(2 * np.pi * (110 * np.exp(-np.arange(int(SR)) / SR * 3) + 40) * np.arange(int(SR)) / SR) * np.exp(-np.arange(int(SR)) / SR * 2.5), T["kalau"], 0.7)
-# leaderboard: merge, climb
-put(whoosh(.6), T["trilion"] - 0.2, 0.4); put(pop(), T["trilion"] + 0.3, 0.7)
-put(whoosh(.8), T["lompat"], 0.5); put(impact(.5), T["lompat"] + 0.7, 0.5); put(ping(1320), T["n20"], 0.5)
-# stat cards: pops + count-up ticks
-for a, d in ((T["pendapatan"], 1.0), (T["j40"] - 0.2, 0.8)):
-    put(pop(), a - 0.1, 0.8)
-    for i in range(12): put(tick(), a + d * (1 - (1 - i / 12) ** 2), 1)
-put(ping(990), T["ganda"], 0.5)
-# 0.2% pings
-for i in range(5): put(ping(1600), T["sg02"] + i / 1.3, 0.35)
-# water + cars
-put(whoosh(1.6), T["air"] - 0.2, 0.35)
-for i in range(10): put(lp(noise(.25), 600) * env(int(.25 * SR), .05, .2) * .5, T["ratusan"] + i * 0.3, 1)
-# camera flights
-for t in (T["tahun"], T["ekonomi"] - 0.2, T["tapi"], T["hari"] + 0.2, T["ibu"] - 1.2): put(whoosh(1.2), t, 0.3)
-# question + comment bubbles
-put(pop(), T["ibu"] - 0.3, 0.8); put(pop(), T["harimau"] - 0.2, 0.8)
-for i in range(3): put(pop(), T["juara"] - 0.2 + i * 0.3, 0.9)
-put(ping(990), T["komen"], 0.5)
-put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
+# low tense drone under everything (harmonics so phones play it), slow pulse
+n = N; tt = np.arange(n) / SR
+drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([49, 98, 147, 196], 1))
+drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 7)) * env(n, 2.0, 2.5)
+put(drone * 0.035, 0, 1)
+def sub(t, g=0.8):
+    n2 = int(SR); t2 = np.arange(n2) / SR
+    put(np.sin(2 * np.pi * (110 * np.exp(-t2 * 3) + 38) * t2) * np.exp(-t2 * 2.4), t, g)
+
+# hook: red box, virus dives in, crash + shockwave
+put(pop(), K["kosong"], 0.8)
+put(whoosh(.8), K["impact"] - 0.75, 0.6); put(impact(.9), K["impact"], 0.9); sub(K["impact"], 0.9)
+put(pop(), K["dikesan"] + 0.1, 0.7); put(pop(), B["my"] + 1.0, 0.6); put(pop(), B["my"] + 1.6, 0.5); put(pop(), B["my"] + 1.9, 0.5)
+put(impact(.5), K["perijove"], 0.5); put(pop(), K["perijove"] + 0.05, 0.6)
+# 24 countries: arcs launch, land with pings, counter ticks
+for i in range(8):
+    a = K["arc0"] + i * 0.42; put(whoosh(.5), a, 0.15); put(ping(1100 + 60 * i), a + 0.8, 0.3)
+n0, n1 = K["arc0"], K["n24_24"]
+for i in range(24): put(tick(), n0 + (n1 - n0) * (1 - (1 - i / 24) ** 2), 1)
+put(ping(1320), K["n24_24"], 0.5); put(pop(), K["n24_24"] + 0.05, 0.6)
+# Canada: pin, bars, count-up, punch
+put(pop(), K["ca_ontario"], 0.6); put(pop(), K["ca_ogos"], 0.7)
+for i in range(16): put(tick(), K["ca_okt"] + 1.4 * (1 - (1 - i / 16) ** 2), 1)
+put(impact(.7), K["ca_okt"] + 0.6, 0.6); sub(K["ca_okt"] + 0.6, 0.5); put(pop(), K["ca_separuh"], 0.8)
+# US: red box, 30 dots light up
+put(pop(), K["us_pantas"], 0.8); put(impact(.5), K["us_pantas"], 0.4)
+for i in range(30): put(tick(), K["us_30"] - 1.6 + 1.6 * (1 - (1 - i / 30) ** 2), 1)
+put(ping(990), K["us_30"], 0.5)
+# Malaysia: fact, source card + highlight sweep, timeline
+put(pop(), K["my_fakta"] + 0.3, 0.8); put(pop(), K["kkm"], 0.8); put(whoosh(.4), K["kkm"] + 0.5, 0.3)
+put(pop(), K["tl_tapi"] + 0.1, 0.6); put(ping(880), K["tl_8okt"], 0.5); put(pop(), K["tl_8okt"], 0.7)
+for i in range(14): put(tick(), K["tl_8okt"] + 0.2 + 1.0 * (1 - (1 - i / 14) ** 2), 1)
+put(ping(660), K["tl_5nov"], 0.4)
+# KLIA: planes fly out, three samples
+for i in range(3): put(whoosh(1.4), K["klia_planes"] + i * 0.45, 0.25)
+put(pop(), K["klia_3"], 0.8); put(impact(.5), K["klia_3"], 0.4)
+for i in range(3): put(ping(1600), K["klia_planes"] + i * 0.45 + 1.7, 0.35)
+# WHO: card, gauge needle sweeps to low, verdict pills
+put(pop(), K["who_pantau"], 0.6)
+for i in range(10): put(tick(), K["who_rendah"] - 0.6 + i * 0.06, 1)
+put(pop(), K["who_rendah"], 0.8); put(ping(660), K["who_rendah"] + 1.0, 0.4)
+put(pop(), K["who_teruk"], 0.7); put(pop(), K["who_dominan"], 0.7)
+# beat cuts: whoosh into each new beat
+for t in (B["my"] + 0.1, B["n24"] - 0.2, B["ca"] - 0.2, B["us"] - 0.2, B["mytl"] - 0.2, B["klia"] - 0.2, B["who"] - 0.2, B["out"] - 0.2): put(whoosh(1.0), t, 0.3)
+# outro: question, red box hit, follow card, click, comment
+put(pop(), K["out_q"] + 0.1, 0.7); put(impact(.7), K["out_bersedia"], 0.6); sub(K["out_bersedia"], 0.5)
+put(pop(), K["out_follow"], 0.8); put(pop(), K["out_follow"] + 1.4, 1.0); put(ping(990), K["out_follow"] + 1.45, 0.4)
+put(pop(), K["out_komen"], 0.8)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:
