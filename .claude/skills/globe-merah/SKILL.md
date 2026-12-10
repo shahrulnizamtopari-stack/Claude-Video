@@ -26,14 +26,14 @@ the newest map film (e.g. `whatif-sg-video/`: `assets/globe.js` with the antimer
   image; drop the hi-res satellite patch. Country red fills go on `layer()` overlays (own lon/lat window per region)
   so they can fade/fill per beat. Close-ups (one country fills the frame) need a regional layer with a high ppd so
   borders stay crisp.
-- **Top bar (whole film), y≈300:** left = brand (small mark + wordmark, Inter 700 ~42 px); right = 4 dashes (~28×5 px,
+- **Top bar (whole film), y≈396** (user, Dec 2026: "kebawahkan sikit", the first try at y≈286 sat too high under TikTok's top tabs; everything under it moved down 110 px too): left = brand (small mark + wordmark, Inter 700 ~42 px); right = 4 dashes (~28×5 px,
   gap 8, grey `#3A3333`, red when the chapter is reached) + chapter label JetBrains Mono 700 ~28 px, letter-spacing
   0.18em ("VARIAN", "MEREBAK", "RISIKO", "WHO"). Just before a chapter change show `NEXT › RISIKO` (Malay: `SETERUSNYA ›`
   is too long, use `› RISIKO`).
-- **Headline caption (one per beat, not a transcript), y≈380, left 66 px, max width ~900:** Inter 800 ~64 px,
+- **Headline caption (one per beat, not a transcript), y≈462, left 66 px, max width ~900:** Inter 800 ~64 px,
   letter-spacing −0.03em, line-height 1.05, white. Form **`Setup: punch.`**; the punch phrase sits in a red box
   `#E4221B` (padding 2px 10px, radius 3 px), white text. Two lines max. Stays for the whole beat.
-- **Big number, under the headline (y≈560), left:** Inter 900 ~170 px, letter-spacing −0.05em, white. Under it a mono
+- **Big number, under the headline (y≈580), left:** Inter 900 ~170 px, letter-spacing −0.05em, white. Under it a mono
   caps label ~22 px, letter-spacing 0.2em, grey (e.g. `DARIPADA 50 NEGERI`, `SAMPEL COVID SEDUNIA · WHO`).
   Variants: progress bar (full width ~700, 8 px, grey track, red fill, mono ticks `0% 5% 10% 15%`), dot grid (e.g. 50 dots
   that turn into virus icons as the count rises), multiplier `×2.6`.

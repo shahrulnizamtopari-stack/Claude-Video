@@ -12,14 +12,14 @@ html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;font-f
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,rgba(13,8,7,.94) 12%,rgba(13,8,7,.55) 24%,rgba(13,8,7,0) 38%,rgba(13,8,7,0) 74%,rgba(13,8,7,.7) 90%,var(--bg) 100%)}
 #ov{position:absolute;inset:0}
 /* top bar */
-.bar{position:absolute;top:286px;left:66px;right:66px;height:44px;display:flex;align-items:center;justify-content:space-between}
+.bar{position:absolute;top:396px;left:66px;right:66px;height:44px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px;font:800 36px Inter;letter-spacing:-.5px}
 .brand i{width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
 .chap{display:flex;align-items:center;gap:10px;font:700 25px Mono;letter-spacing:.2em}
 .chap .d{width:30px;height:6px;border-radius:3px;background:var(--line)}.chap .d.on{background:var(--red)}
 .chap .lb{margin-left:12px}.chap .nx{color:var(--grey)}.chap .ar{color:var(--red);margin:0 4px}
 /* headline */
-.hl{position:absolute;top:352px;left:66px;right:80px;font:800 66px/1.08 Inter;letter-spacing:-.035em}
+.hl{position:absolute;top:462px;left:66px;right:80px;font:800 66px/1.08 Inter;letter-spacing:-.035em}
 .hl .k{background:var(--red);padding:0 12px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* hook */
 .kick{position:absolute;left:0;right:0;text-align:center;font:700 26px Mono;letter-spacing:.28em;color:var(--grey)}

@@ -40,10 +40,10 @@ const shot = () => { G.render(); document.body.dataset.ready = 1; };
 if (f === 1) { // HOOK
   G.setView({ lat: 10, lon: 104, dist: 5.6, yShift: -0.27 });
   worldL.red(by(IDS.MY).geometry, { alpha: .9 });
-  add(`<div class="kick" style="top:300px">24 NEGARA · WHO MEMANTAU</div>`);
-  add(`<div class="hook" style="top:350px;font-size:100px">Ingat zaman jalan<br>raya <span class="k">kosong?</span></div>`);
-  broll(640, "PKP · 2020", "PEXELS", "Jalan raya kosong,<br>orang beratur pakai mask", "empty highway city aerial");
-  add(`<img class="vir" src="../assets/img/virus.png" style="left:820px;top:640px;width:170px">`);
+  add(`<div class="kick" style="top:410px">24 NEGARA · WHO MEMANTAU</div>`);
+  add(`<div class="hook" style="top:460px;font-size:100px">Ingat zaman jalan<br>raya <span class="k">kosong?</span></div>`);
+  broll(750, "PKP · 2020", "PEXELS", "Jalan raya kosong,<br>orang beratur pakai mask", "empty highway city aerial");
+  add(`<img class="vir" src="../assets/img/virus.png" style="left:820px;top:750px;width:170px">`);
 }
 if (f === 2) {
   G.setView({ lat: 4.0, lon: 109.0, dist: 1.25, yShift: -0.06 });
@@ -56,23 +56,23 @@ if (f === 3) {
   G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: 0.04 });
   const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
   bar("VARIAN"); hl("Namanya", "“Perijove.”");
-  add(`<div class="msub" style="left:68px;top:470px">PJ.2.1 · KETURUNAN OMICRON JN.1</div>`);
-  add(`<img class="vir" src="../assets/img/virus.png" style="left:860px;top:560px;width:210px">`);
+  add(`<div class="msub" style="left:68px;top:580px">PJ.2.1 · KETURUNAN OMICRON JN.1</div>`);
+  add(`<img class="vir" src="../assets/img/virus.png" style="left:860px;top:670px;width:210px">`);
   add(`<div class="src" style="top:1010px"><div class="h"><span class="chip">FMT · BERNAMA</span><span class="dt">9 DIS 2026</span></div><div class="b">Covid-19: Subvarian Perijove <mark>dikesan</mark> di Malaysia, sekatan perjalanan tak perlu</div><div class="f">TAJUK ASAL · FREEMALAYSIATODAY.COM</div></div>`);
 }
 if (f === 4) {
   G.setView({ lat: 25, lon: -45, dist: 4.4, yShift: -0.2 });
   for (const k of ["US", "CA", "BR", "FR", "IE", "ES", "GB", "NZ", "MY"]) worldL.red(by(IDS[k]).geometry, { lw: 2, glow: 10 });
   bar("MEREBAK", ); hl("Setakat 4 Dis:", "24 negara.");
-  add(`<div class="num" style="top:470px">24</div><div class="nsub" style="top:672px">NEGARA · DATA GISAID</div>`);
+  add(`<div class="num" style="top:580px">24</div><div class="nsub" style="top:782px">NEGARA · DATA GISAID</div>`);
   for (const [la, lo] of [[43.6, -79.4], [40.7, -74], [34, -118.2], [41.9, -87.6], [-23.5, -46.6], [48.85, 2.35], [53.35, -6.26], [40.4, -3.7], [51.5, -0.12]]) virus(la, lo, 46, 90);
 }
 if (f === 5) {
   G.setView({ lat: 52, lon: -98, dist: 3.0, yShift: -0.1 });
   const L = naL(); L.red(by(IDS.CA).geometry, { lw: 3, glow: 18 });
   bar("MEREBAK"); hl("Kanada:", "hampir separuh.");
-  add(`<div class="num" style="top:470px">45.4<small>%</small></div><div class="nsub" style="top:672px">SAMPEL DIJUJUK · OKT 2026 · FLUWATCH+</div>`);
-  add(`<div class="pbar" style="top:770px"><div class="tr"><b style="width:90.8%"></b></div><div class="mk" style="left:13.2%">OGOS 6.6%</div><div class="tk"><span>0%</span><span>25%</span><span>50%</span></div></div>`);
+  add(`<div class="num" style="top:580px">45.4<small>%</small></div><div class="nsub" style="top:782px">SAMPEL DIJUJUK · OKT 2026 · FLUWATCH+</div>`);
+  add(`<div class="pbar" style="top:880px"><div class="tr"><b style="width:90.8%"></b></div><div class="mk" style="left:13.2%">OGOS 6.6%</div><div class="tk"><span>0%</span><span>25%</span><span>50%</span></div></div>`);
   pin(43.65, -79.38, "ONTARIO", "MULA DIKESAN · MEI 2026", "CA", "l");
   for (const [la, lo] of [[45.5, -73.6], [49.28, -123.1], [51.05, -114.07], [49.9, -97.1], [44.65, -63.57]]) virus(la, lo, 50, 0);
 }
@@ -80,15 +80,15 @@ if (f === 6) {
   G.setView({ lat: 38, lon: -97, dist: 2.1, yShift: -0.16 });
   const L = naL(); L.red(by(IDS.US).geometry, { lw: 3, glow: 18 });
   bar("MEREBAK"); hl("AS:", "paling pantas merebak.");
-  add(`<div class="num" style="top:470px">30</div><div class="nsub" style="top:672px">DARIPADA 50 NEGERI · AL JAZEERA</div>`);
-  add(`<div class="dg" style="left:420px;top:500px;grid-template-columns:repeat(10,34px)">${[...Array(50)].map((_, i) => `<span class="${i < 30 ? "on" : ""}"></span>`).join("")}</div>`);
+  add(`<div class="num" style="top:580px">30</div><div class="nsub" style="top:782px">DARIPADA 50 NEGERI · AL JAZEERA</div>`);
+  add(`<div class="dg" style="left:420px;top:610px;grid-template-columns:repeat(10,34px)">${[...Array(50)].map((_, i) => `<span class="${i < 30 ? "on" : ""}"></span>`).join("")}</div>`);
   for (const [la, lo] of [[40.7, -74], [34, -118.2], [41.9, -87.6], [29.76, -95.37], [33.75, -84.39], [47.6, -122.3], [39.74, -104.99], [25.76, -80.19], [42.36, -71.06], [36.17, -86.78], [33.45, -112.07], [44.98, -93.27]]) virus(la, lo, 46, 0);
 }
 if (f === 7) {
   G.setView({ lat: 4.0, lon: 109.0, dist: 1.3, yShift: 0.08 });
   const L = sea(); L.red(by(IDS.MY, 1).geometry, { lw: 4, glow: 22 });
   bar("MALAYSIA"); hl("Sampel pertama:", "8 Oktober.");
-  add(`<div class="num" style="top:530px">62 <small>hari</small></div><div class="nsub" style="top:732px">DARI SAMPEL KE PENGUMUMAN · KKM</div>`);
+  add(`<div class="num" style="top:640px">62 <small>hari</small></div><div class="nsub" style="top:842px">DARI SAMPEL KE PENGUMUMAN · KKM</div>`);
   add(`<div class="tl" style="top:1080px"><div class="ln"><b style="width:100%"></b></div><div class="pts">
     <div class="pt"><i></i><b>8 OKT</b><span>SAMPEL<br>DIAMBIL</span></div>
     <div class="pt"><i></i><b>5 NOV</b><span>DISAHKAN<br>(PENJUJUKAN)</span></div>
@@ -100,15 +100,15 @@ if (f === 8) {
   for (const s of [[[94, 9], [101.71, 2.745]], [[110, 9.5], [101.71, 2.745]], [[96, -5], [101.71, 2.745]]]) G.ribbon(s, { width: 0.22, dash: 26, seg: 80 });
   bar("MALAYSIA", "WHO"); hl("KLIA:", "air kumbahan pesawat.");
   pin(2.745, 101.71, "KLIA", "SURVELAN PERSEKITARAN", null);
-  add(`<div class="pill" style="left:66px;top:520px">3 sampel · 3 negara</div><div class="msub" style="left:70px;top:610px">NEGARA ASAL TIDAK DIDEDAHKAN</div>`);
+  add(`<div class="pill" style="left:66px;top:630px">3 sampel · 3 negara</div><div class="msub" style="left:70px;top:720px">NEGARA ASAL TIDAK DIDEDAHKAN</div>`);
   broll(1130, "PESAWAT · KLIA", "PEXELS", "Pesawat mendarat /<br>apron lapangan terbang", "airplane landing airport");
 }
 if (f === 9) {
   G.setView({ lat: 46.6, lon: 8.2, dist: 0.95, yShift: 0.04 });
   const L = G.layer("eu", 1, { lon0: -12, lon1: 30, lat0: 34, lat1: 60, ppd: 60 }); L.detail(world.f50.filter((x) => true), { lw: 2 }); L.red(by(IDS.CH).geometry, { lw: 3, glow: 16 });
   bar("WHO"); hl("WHO: risiko", "rendah.");
-  add(`<div class="badge" style="left:66px;top:480px"><b>WHO</b><span>Varian dalam pemantauan<br>sejak 19 Nov 2026</span></div>`);
-  add(`<div class="pill" style="left:66px;top:640px">Bukan dominan di Malaysia</div>`);
+  add(`<div class="badge" style="left:66px;top:590px"><b>WHO</b><span>Varian dalam pemantauan<br>sejak 19 Nov 2026</span></div>`);
+  add(`<div class="pill" style="left:66px;top:750px">Bukan dominan di Malaysia</div>`);
   add(`<div class="vb" style="top:1010px"><div class="msub" style="position:static;margin-bottom:22px">VARIAN DI MALAYSIA · MINGGU EPID. 48</div>
     <div class="r"><em>NB.1.8.1</em><div class="t"><b style="width:79.5%"></b></div><span>31.8%</span></div>
     <div class="r"><em>BA.3.2</em><div class="t"><b style="width:56.75%"></b></div><span>22.7%</span></div>
@@ -117,9 +117,9 @@ if (f === 9) {
 if (f === 10) {
   G.setView({ lat: 8, lon: 104, dist: 4.6, yShift: -0.04 });
   worldL.red(by(IDS.MY).geometry, { lw: 2, glow: 12 });
-  add(`<div class="hook" style="top:330px;font-size:96px">Malaysia<br><span class="k">lebih bersedia?</span></div>`);
+  add(`<div class="hook" style="top:440px;font-size:96px">Malaysia<br><span class="k">lebih bersedia?</span></div>`);
   add(`<div class="pill" style="left:50%;transform:translateX(-50%);top:1500px;font-size:46px">KOMEN ↓</div>`);
-  add(`<div class="follow" style="top:600px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update Perijove seterusnya</span></div><div class="btn">Ikuti</div></div>`);
+  add(`<div class="follow" style="top:710px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update Perijove seterusnya</span></div><div class="btn">Ikuti</div></div>`);
 }
 shot();
 </script></body></html>
