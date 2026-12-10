@@ -100,3 +100,22 @@ export function makeBar(scene, lat, lon, { w = 0.04, color = 0xe4221b } = {}) {
   scene.add(m);
   return { m, n, set(h) { m.visible = h > 0.0005; m.scale.y = Math.max(h, 0.0001); }, top() { return n.clone().multiplyScalar(1.001 + m.scale.y); } };
 }
+
+// Padlock: red bevelled body, silver shackle, dark keyhole. Centred on the body, height ~2.4 (body 1.4 + shackle).
+export function makeLock() {
+  const grp = new THREE.Group();
+  const s = new THREE.Shape(), w = 0.8, h = 0.66, r = 0.16;
+  s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h);
+  s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h);
+  const bg = new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 4, curveSegments: 10 });
+  bg.translate(0, 0, -0.25);
+  const red = new THREE.MeshStandardMaterial({ color: 0xe4221b, roughness: 0.32, metalness: 0.25, emissive: 0x3a0503 });
+  grp.add(new THREE.Mesh(bg, red));
+  const silver = new THREE.MeshStandardMaterial({ color: 0xe8e2e0, roughness: 0.25, metalness: 0.55, emissive: 0x242020 });
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.11, 18, 48, Math.PI), silver); arc.position.y = 1.02; grp.add(arc);
+  for (const x of [-0.5, 0.5]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.5, 18), silver); c.position.set(x, 0.78, 0); grp.add(c); }
+  const dark = new THREE.MeshStandardMaterial({ color: 0x140403, roughness: 0.8 });
+  const kh = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 24), dark); kh.rotation.x = Math.PI / 2; kh.position.set(0, 0.04, 0.33); grp.add(kh);
+  const ks = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.1), dark); ks.position.set(0, -0.14, 0.33); grp.add(ks);
+  return grp;
+}
