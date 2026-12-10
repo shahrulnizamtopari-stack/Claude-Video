@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}#pc{position:absolute;inset:0;width:1080px;height:1920px}
+#lab{position:absolute;top:60px;left:0;right:0;text-align:center;font:800 40px Inter;color:#ffce00;letter-spacing:2px}
+</style></head><body><img id="bg"><canvas id="pc" width="1080" height="1920"></canvas><div id="lab"></div>
+<script type="module">
+import { createProps } from "../assets/props.js";
+await document.fonts.load("800 40px Inter"); await document.fonts.load("700 20px Mono");
+const P = createProps(document.getElementById("pc"));
+const BG = { burst: "frame-01.png", stack: "frame-02.png", cane: "frame-03.png", gavel: "frame-04.png", mules: "frame-07.png" };
+const LAB = { burst: "1 · DUIT TERBANG", stack: "2 · 23 SEN", cane: "3 · ROTAN", gavel: "4 · TUKUL HAKIM", mules: "5 · AKAUN KELDAI" };
+window.__r = async (p, t) => {
+  const bg = document.getElementById("bg"); if (!bg.src.endsWith(BG[p])) { bg.src = BG[p]; await bg.decode(); }
+  document.getElementById("lab").textContent = LAB[p];
+  const S = {
+    burst: { burst: { t, k: 1, x: 300, y: 640 } },
+    stack: { stack: { t, k: 1, x: 540, y: 480, blow: 0.8 } },
+    cane: { cane: { t, k: 1, x: 900, y: 520, hits: [0.6, 1.2, 1.8, 2.4] } },
+    gavel: { gavel: { t, k: 1, x: 1010, y: 560, slam: 0.9 } },
+    mules: { mules: { t, k: 1, x: 540, y: 640, red: Array.from({ length: 11 }, (_, i) => 0.4 + i * 0.15) } },
+  }[p];
+  P.render(S);
+};
+document.body.dataset.ready = 1;
+</script></body></html>
