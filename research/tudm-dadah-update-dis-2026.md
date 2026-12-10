@@ -6,7 +6,7 @@ Sambungan `research/tudm-dadah-subang-2026.md` (video asal `tudm-video/`, 20 Nov
 
 Kes jenayah yang masih disiasat. **Praduga tak bersalah**: "ditahan", "diburu", "dipercayai". Tiada muka suspek.
 Nama tiga dalang **sudah diedar polis sendiri** (KPN, 7 Dis) → default video: **tiada nama** (peraturan house style);
-pilihan pengguna kalau nak tunjuk nama (lihat SCRIPT.md).
+**pengguna minta gambar** (10 Dis) → gambar + nama dari poster PDRM "Orang Dikehendaki" sahaja, tiada IC / alamat.
 
 ## Jawapan ringkas soalan pengguna
 **Seorang dari tiga dah ditahan** (dalang utama, ditahan polis Indonesia di Tarakan, Kalimantan Utara, 9 Dis).
@@ -34,6 +34,7 @@ pilihan pengguna kalau nak tunjuk nama (lihat SCRIPT.md).
 | Tarakan ≈ 100 km di selatan Tawau | ✅ | Geografi (peta). Dua pin sahaja, tiada garisan. |
 
 ## Sumber
+- Gambar suspek: poster PDRM "Orang Dikehendaki" (siaran media 7 Dis) via Media Selangor https://mediaselangor.com/ms/2026/12/411506 → `tudm-update-video/assets/photos/`
 - https://www.sinarharian.com.my/article/808178/berita/semasa/seludup-dadah-guna-aset-tudm-devid-udin-ditahan-di-kalimantan-utara---bukit-aman
 - https://www.utusan.com.my/nasional/2026/12/devid-udin-berjaya-ditahan-di-kalimantan-utara/
 - https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/12/10/devid-udin-ditangkap-di-tarakan
