@@ -130,3 +130,9 @@ countries. The storyboard shows every shot (`ransomware-video/boards/storyboard.
 - Commons API rate-limits fast repeated searches ("too many requests"): space them out; `Special:FilePath/<name>?width=1280`
   downloads a resized file.
 - Health topics: no fear beyond the sources; show what is NOT known (risk low, low confidence, not dominant locally).
+
+## Sound v2 (lesson from ransomware-video)
+- First mix had SFX ~19 dB under the VO: too weak. Target: SFX ~8 dB and music ~8–9 dB under the VO (pre-duck), measured per stem.
+- Layers that made it full: whoosh on every shot cut, glitch on every red key box, riser into every number/stamp + bass hit when the count lands, typing clicks on text/phone screens.
+- Background music: `ransomware-video/tools/make_music.py` (numpy, D minor 112 BPM, level per chapter, risers/booms at chapter starts). No copyright issue.
+- Mix: `ransomware-video/tools/remix_music.sh clean.mp4 out.mp4 <dur>` (SFX compressed + light duck 3:1, music ducked 5:1 under VO, loudnorm −13). No video re-render.

@@ -118,6 +118,39 @@ glitch(S[25], 0.3, 0.5); put(pop(), S[25] + 0.1, 0.6); put(impact(.8), K["lumpuh
 put(whoosh(1.2), S[26] - 0.2, 0.35); put(pop(), K["cukup"], 0.7)
 put(pop(), K["komen"], 0.8); put(pop(), K["komen"] + 0.1, 0.6); put(pop(), K["komen"] + 1.6, 1.0); put(ping(990), K["komen"] + 1.65, 0.4)
 
+
+# ---- extra layers (v2: denser sound) ----
+def riser(t_end, d=0.9, g=0.35):
+    n = int(d * SR); tt = np.linspace(0, 1, n)
+    put(np.sin(2 * np.pi * (300 + 1800 * tt ** 2) * np.arange(n) / SR) * tt ** 2 * 0.5 + lp(noise(d), 3000) * tt ** 3, t_end - d, g)
+def bass_hit(t, g=0.7):
+    n2 = int(0.6 * SR); t2 = np.arange(n2) / SR
+    put(np.sin(2 * np.pi * (90 * np.exp(-t2 * 6) + 45) * t2) * np.exp(-t2 * 5), t, g)
+def typing(a, b, g=0.35):
+    t = a; i = 0
+    while t < b:
+        put(tone(2600 + 300 * (i % 3), .012, .001, .01) * .6 + 0, t, g); put(lp(noise(.02), 2500) * env(int(.02 * SR), .001, .015) * .5, t, g)
+        t += 0.055 + 0.03 * ((i * 7) % 3) / 3; i += 1
+# whoosh on every shot change
+for t in S[1:]: put(whoosh(.5), t - 0.25, 0.35)
+# glitch stab on every red key box of the headlines
+for k in ("serentak", "siber", "n15", "empat", "softbank", "serentak2", "kereta", "tutup", "rekod", "n3", "n31", "pula", "organisasi",
+          "ganda2", "kumpulan", "pembinaan", "bahasa", "klon", "sederhana", "n200", "terkawal", "lumpuh", "cukup"):
+    glitch(K[k], 0.12, 0.35)
+# risers into numbers and stamps, bass hit when counts land
+for k, land in (("n495", 1.3), ("n35", 0.6), ("n85", 1.1), ("n200", 0.9), ("n36", 1.0)):
+    riser(K[k], 0.9, 0.3); bass_hit(K[k] + land, 0.6)
+for k in ("ganda", "ganda2", "sederhana", "n3"): riser(K[k], 0.8, 0.3)
+bass_hit(K["hampir"] + 1.2, 0.5); bass_hit(K["lebih"] + 1.2, 0.5)
+# typing: binary line, email inbox, voice clone screen
+typing(K["serangan"] + 0.1, S[3] - 0.1); typing(S[20] + 0.2, K["emel"]); typing(K["bahasa"], K["bahasa"] + 0.5)
+# rack LEDs alarm, phone buzz, gauge alarm
+for i in range(6): beep(K["diserang"] + 0.2 + i * 0.18, 1800, 0.18)
+n2 = int(0.5 * SR); t2 = np.arange(n2) / SR; put(np.sign(np.sin(2 * np.pi * 150 * t2)) * env(n2, .01, .1) * 0.15, S[20] + 0.3, 1)
+for i in range(4): beep(K["sederhana"] + 0.6 + i * 0.3, 1100, 0.25)
+# clinic dots switching off, crane pops already in; spark pings on world/shield arcs
+for i in range(8): put(ping(2000 - i * 80), K["paling"] + i * 0.18 + 0.05, 0.12)
+
 pk = np.max(np.abs(out)); out = out / pk * 0.85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
