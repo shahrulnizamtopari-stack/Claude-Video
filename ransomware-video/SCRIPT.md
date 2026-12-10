@@ -18,6 +18,10 @@ NACSA kata keadaan masih terkawal. Tapi kalau kilang gergasi pun boleh lumpuh ha
 
 ## Babak
 
+Storyboard v2 pecahkan babak ni jadi **24 shot (2-3 s setiap satu)**: lihat `boards/storyboard.jpg` dan senarai `N` dalam
+`boards/storyboard.html`. Jadual di bawah = kumpulan babak.
+
+
 | # | Bab (bar atas) | Tajuk atas skrin | Grafik / animasi |
 |---|---|---|---|
 | 1 | — | 15 kilang: **berhenti serentak.** | frame 0: ikon gembok merah 3D besar dekat kamera → hentak glob; 15 pin kilang padam satu-satu (hijau→merah) di Korea, China, Poland, AS; glitch |

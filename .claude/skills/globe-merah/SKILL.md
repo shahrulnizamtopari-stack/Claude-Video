@@ -112,6 +112,12 @@ place and a very slow Ken Burns; from the end of the hook text to the impact wor
    target country and beeps speeding up into the hit.
 Rule of thumb: something visibly new every ≤1.5 s in the first 8 s.
 
+**Whole film, not just the hook (user: "Bnyakkan scene… taknak bnyak static… nnti org skip"):** plan SHOTS, not beats.
+A 70 s film is ~24 shots of 2-3 s (Perijove had 10 beats of 6-10 s and felt static). Each beat splits into 2-4 shots,
+each with its own move: a full-screen object (padlock, server rack, phone, waveform, dial), a blurred-map card shot,
+a stamp ("3×") slamming on 3D bars, a donut filling, icons switching on/off one by one, a camera flight between
+countries. The storyboard shows every shot (`ransomware-video/boards/storyboard.jpg` = the template, 24 frames).
+
 ## 6. Pitfalls already hit
 
 - Disk-served pages: `.css` needs `text/css` or Chromium drops the stylesheet (overlays render unstyled under the canvas).
