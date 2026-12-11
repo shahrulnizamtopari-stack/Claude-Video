@@ -247,7 +247,8 @@ const FR = {
     html(`<div class="vs" style="top:880px"><div class="opt a">⚖️<b style="font-size:44px">HERET KE ICC</b></div><div class="opt b" style="background:#4a3a8c">🎭<b style="font-size:40px">CUMA TUKAR MUKA</b></div></div><div class="komen" style="top:1250px">KOMEN ↓</div>`);
     capB(`heret ke ICC, <span class="r">atau cuma tukar muka?</span>`); },
 };
-FR[F]();
+FR.c = () => { borders(LEV, .45); israelRed(.6); palFlag(.85); g.setView({ lat: 31.0, lon: 35.0, dist: 0.42, tilt: 10, yShift: 0.2 }); g.render(); document.querySelector('.vig').style.display='none'; };
+FR[new URLSearchParams(location.search).get("f") === "c" ? "c" : F]();
 g.render();
 document.body.dataset.ready = "1";
 </script></body></html>
