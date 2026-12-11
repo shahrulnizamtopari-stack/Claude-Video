@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui,#heroW{position:absolute;inset:0}
+#hero{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0;overflow:hidden}
+#top{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen;pointer-events:none}
+.bill{position:absolute;left:0;top:0;width:64px;height:32px;margin:-16px 0 0 -32px;border-radius:3px;background:#3f8f5a;border:3px solid #cfe8c9;box-shadow:0 6px 14px rgba(0,0,0,.5);display:grid;place-items:center;font:900 18px Inter;color:#cfe8c9}
+.stamp{position:absolute;font:900 92px/1 Inter;letter-spacing:-.04em;color:var(--red);border:10px solid var(--red);border-radius:22px;padding:6px 28px 14px;box-shadow:0 0 50px rgba(228,34,27,.45);background:rgba(13,8,7,.6);white-space:nowrap}
+.stamp small{display:block;font:700 20px Mono;letter-spacing:.18em;margin-top:4px}
+.qpin{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:5px solid var(--red);display:grid;place-items:center;font:900 90px Inter;color:#fff;box-shadow:0 0 60px rgba(228,34,27,.8),inset 0 0 30px rgba(228,34,27,.6)}
+.ctr{position:absolute;left:0;right:0;text-align:center;font:900 120px/1 Inter;letter-spacing:-.06em}
+.ctr s{color:var(--grey);text-decoration-thickness:10px;text-decoration-color:var(--red);font-size:.55em}
+.notice{position:absolute;left:50%;top:640px;width:680px;background:#f4f1ee;color:#1b1414;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.notice .h{background:var(--red);color:#fff;font:900 50px Inter;letter-spacing:-.02em;padding:16px 26px}
+.notice .h small{display:block;font:700 18px Mono;letter-spacing:.2em;opacity:.85}
+.notice .b{display:flex;gap:24px;padding:24px 26px}
+.notice .ph{position:relative;width:230px;height:230px;border-radius:8px;overflow:hidden;flex:none;background:#d9d2cf}
+.notice .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.9)}
+.notice .ph em{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font:700 12px Mono;letter-spacing:.14em;padding:4px 6px;font-style:normal}
+.notice .f{font:600 25px/1.45 Inter}.notice .f b{font-weight:900;font-size:30px;display:block;margin-bottom:6px}
+.letter{position:absolute;left:50%;top:690px;width:560px;background:#f4f1ee;color:#1b1414;border-radius:10px;padding:34px 36px;box-shadow:0 30px 70px rgba(0,0,0,.7);font:500 24px/1.5 Inter}
+.letter h3{font:900 64px Inter;letter-spacing:-.03em;margin-bottom:12px}.letter i{display:block;height:12px;background:#d9d2cf;border-radius:6px;margin:12px 0}
+.letter .sg{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;font:700 16px Mono;letter-spacing:.14em;color:#8a8380}
+.letter .sg span{display:block;width:240px;border-bottom:3px dashed #8a8380;height:40px}
+.pass{position:absolute;left:415px;top:740px;width:250px;height:350px;background:#7a1512;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);color:#e8c66a;font:800 24px Inter;text-align:center;padding-top:40px;letter-spacing:.08em}
+.pass b{display:block;width:110px;height:110px;margin:40px auto;border:5px solid #e8c66a;border-radius:50%}
+.tape{position:absolute;left:-60px;right:-60px;height:58px;background:repeating-linear-gradient(-45deg,#E4221B 0 40px,#0D0807 40px 80px);font:900 30px Inter;color:#fff;display:flex;align-items:center;justify-content:center;letter-spacing:.2em;box-shadow:0 10px 30px rgba(0,0,0,.6);text-shadow:0 2px 6px #000}
+.yn{position:absolute;display:flex;gap:40px;left:50%;top:840px}
+.yn div{width:380px;height:220px;border-radius:30px;display:grid;place-items:center;font:900 120px Inter;letter-spacing:-.04em}
+.yn .y{background:var(--red);box-shadow:0 0 70px rgba(228,34,27,.7)}.yn .n{background:#000;border:4px solid #fff}
+.bars{position:absolute;left:66px;right:66px;top:720px}.bars .r{margin-bottom:46px}.bars em{display:block;font:700 24px Mono;letter-spacing:.16em;color:var(--grey);font-style:normal;margin-bottom:12px}
+.bars .t{height:84px;border-radius:10px;background:#221a1a;position:relative;overflow:hidden}.bars .t b{position:absolute;left:0;top:0;bottom:0;border-radius:10px}
+.bars .t span{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:900 50px Inter;letter-spacing:-.03em;white-space:nowrap}
+.jailc{position:absolute;left:60px;width:440px;top:740px;text-align:center;font:700 24px Mono;letter-spacing:.16em;color:var(--grey)}
+.jailc b,.freec b{display:block;font:900 54px Inter;letter-spacing:-.03em;color:#fff;margin:12px 0 8px}
+.jail{width:300px;height:340px;margin:0 auto 30px;border-radius:20px;border:4px solid #3B3436;background:repeating-linear-gradient(90deg,#8A8380 0 14px,transparent 14px 58px),#141010;box-shadow:0 0 40px rgba(0,0,0,.6);display:grid;place-items:center;font:900 120px Inter;color:#3B3436}
+.freec{position:absolute;left:580px;width:440px;top:1110px;text-align:center;font:700 24px Mono;letter-spacing:.16em;color:var(--grey)}
+.freec b{color:var(--red)}
+.src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
+.yacht{position:absolute;left:140px;top:930px;width:800px}
+.villa{position:absolute;left:190px;top:900px;width:700px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="36" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="37.5" data-track-index="6" data-volume="0.8"></audio>
+  <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="37.5" data-track-index="7" data-volume="0.4"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="37.5" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="37.5" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="heroW"><canvas id="hero" width="1080" height="1920"></canvas></div>
+    <div id="top"></div>
+    <div id="flash"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+// "Lapan Tahun Lari" (Jho Low / 1MDB). Globe Merah + cartoon runner. Caricature only; real photo appears once inside the wanted notice.
+import { createGlobe, loadWorld } from "./assets/globe.js";
+import { makeRunner } from "./assets/runner.js";
+import { DURATION, K, S } from "./assets/story.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { MY: 458, US: 840, CN: 156, ID: 360, CY: 196 };
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const inB = (t, a, b) => t >= a && t < b;
+const ov = document.getElementById("ov"), topL = document.getElementById("top");
+const E = (html, host = ov) => { host.insertAdjacentHTML("beforeend", html); const el = host.lastElementChild; el.style.opacity = 0; return el; };
+let rs = 9; const rnd = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
+
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.45 : 0.3)), kout = seg(t, b - 0.22, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "slam") { const k2 = seg(t, a, a + 0.18); tr += ` scale(${lerp(2.4, 1, eout(k2))})`; op = Math.min(1, k2 * 3) * (1 - kout); }
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "drop") tr += ` translateY(${-900 * (1 - eout(seg(t, a, a + 0.35)))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+function headline(setup, punch, cls = "hl") {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="${cls}">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.06, a + i * 0.06 + 0.18)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.06 + 0.05, kk = seg(t, ka, ka + 0.15);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.1 - 0.1 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+const hookText = (setup, punch, top, size) => { const el = headline(setup, punch, "hook"); el.style.cssText += `;top:${top}px;font-size:${size}px`; el.k.insertAdjacentHTML("beforebegin", "<br>"); return el; };
+
+// ---------- map layers ----------
+const worldL = g.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+const asiaD = g.layer("asiaD", 1, { lon0: 95, lon1: 135, lat0: -12, lat1: 42, ppd: 50 });
+asiaD.detail(world.f10.filter((x) => [458, 360, 764, 702, 96, 608, 704, 156, 158, 446, 344, 410, 392, 116, 104, 418, 626, 496, 408].includes(+x.id)), { lw: 3 });
+const asiaR = g.layer("asiaR", 2, { lon0: 95, lon1: 135, lat0: -12, lat1: 42, ppd: 50 });
+const cyD = g.layer("cyD", 1, { lon0: 29, lon1: 38, lat0: 32, lat1: 37.5, ppd: 200 });
+cyD.detail(world.f10.filter((x) => [196, 792, 760, 422, 376, 818, 400].includes(+x.id)), { lw: 3 });
+const cyR = g.layer("cyR", 2, { lon0: 29, lon1: 38, lat0: 32, lat1: 37.5, ppd: 200 });
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3, style = { lw: 4, glow: 22 } } = {}) {
+  const ck = key + Math.round(p * 200); if (cache[L.R.lon0 + "" + L.R.ppd] === ck) return; cache[L.R.lon0 + "" + L.R.ppd] = ck;
+  L.clear(); if (p <= 0) { L.tex.needsUpdate = true; return; }
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = "#ff5a4a"; ctx.shadowColor = "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+function worldFill(list) {
+  const ck = list.map(([k, a]) => k + Math.round(a * 20)).join(); if (cache.world === ck) return; cache.world = ck;
+  worldL.clear(); for (const [k, a] of list) if (a > 0.01) worldL.red(by(ID[k]).geometry, { lw: 2, glow: 12, alpha: a });
+}
+
+// ---------- 3D on the globe ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x301010, 1.3));
+const KL = [101.69, 3.14], NY = [-74.0, 40.7], MACAU = [113.55, 22.2];
+const kny = g.ribbon([KL, NY], { width: 0.9, glow: 1.6, seg: 200, lift: 0.2 });
+const mac = g.ribbon([MACAU, [116.3, 25.2], [118.8, 28.6]], { width: 0.22, dash: 14, glow: 1.4, seg: 60 });
+function arc(r, t, a, d, on, op = 1) { const k = eio(seg(t, a, a + d)); r.mesh.visible = on && t >= a; r.u.prog.value = k; r.u.op.value = op; return k; }
+
+// ---------- hero runner (own transparent canvas, stays sharp over blurred maps) ----------
+const hr = new THREE.WebGLRenderer({ canvas: document.getElementById("hero"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+hr.setPixelRatio(scale); hr.setSize(W, H, false); hr.setClearColor(0x000000, 0); hr.outputColorSpace = THREE.SRGBColorSpace;
+const hero = new THREE.Scene(), heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+hero.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.4));
+const k1 = new THREE.DirectionalLight(0xffffff, 2.6); k1.position.set(3, 4, 5); hero.add(k1);
+const k2 = new THREE.DirectionalLight(0xff4a3a, 3); k2.position.set(-4, 1, -3); hero.add(k2);
+const RUN = makeRunner(), DIS = makeRunner({ disguise: true }); hero.add(RUN.group, DIS.group);
+function place(R, x, y, h, rotY, phase, o = {}) { R.group.visible = h > 1; if (h <= 1) return; R.pose(phase, o); R.group.scale.setScalar(h / 2.1); R.group.position.set(x, -y, 0); R.group.rotation.y = rotY; }
+
+// ---------- overlay ----------
+const CH = ["LARI", "RAMPAS", "SEMBUNYI", "DUIT"], CHT = [S[2], S[6], S[9], S[10]];
+const LB = [[S[2], "2026"], [S[3], "DIKEHENDAKI"], [S[4], "1MDB"], [S[5], "MACAU"], [S[6], "BALI"], [S[7], "CYPRUS"], [S[8], "AYIA NAPA"], [S[9], "SHANGHAI?"], [S[10], "PULANG"], [S[11], "BEBAN"], [S[12], "KEADILAN"], [S[13], "ADIL"]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>1MDB</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  US: `<svg viewBox="0 0 38 20">${[...Array(13)].map((_, i) => `<rect y="${i * 20 / 13}" width="38" height="${20 / 13}" fill="${i % 2 ? "#fff" : "#b22234"}"/>`).join("")}<rect width="16" height="10.8" fill="#3c3b6e"/></svg>`,
+  CN: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><circle cx="6" cy="6" r="3" fill="#ffde00"/></svg>`,
+  CY: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><ellipse cx="15" cy="9" rx="7" ry="3.5" fill="#d57800"/><path d="M10 14q5 3 10 0" stroke="#4e5b31" stroke-width="1.5" fill="none"/></svg>`,
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, lat, lon) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.22, b)) * (p.visible ? 1 : 0);
+  el.st.style.height = 150 * eout(seg(t, a, a + 0.3)) + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg)`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+// bills pool (on top of the runner)
+const BL = [...Array(30)].map(() => E(`<div class="bill">$</div>`, topL));
+const BP = BL.map(() => [rnd(), rnd(), rnd(), rnd()]);
+let bi = 0;
+function bill(x, y, rot, op, s = 1) { if (bi >= BL.length) return; const el = BL[bi++]; el.style.display = ""; el.style.opacity = op; el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`; }
+// trail: bills tossed out behind a moving source
+function trail(t, a, b, src, n = 12) {
+  for (let i = 0; i < n; i++) { const [r1, r2, r3, r4] = BP[i]; const life = 1.0, per = 0.09;
+    const born = a + Math.floor((t - a - i * per) / (n * per)) * n * per + i * per; const age = t - born;
+    if (born < a || born > b || age < 0 || age > life) continue; const [sx, sy] = src(born);
+    bill(sx - (120 + 260 * r1) * age, sy - (260 + 200 * r2) * age + 900 * age * age, (r3 - 0.5) * 400 * age + r4 * 90, 1 - age / life, 0.7 + 0.5 * r4); }
+}
+const glitches = [[620, 14], [900, 30], [1310, 10], [1460, 22], [760, 8]].map(([y, h]) => E(`<div class="glitch" style="top:${y}px;height:${h}px"></div>`, topL));
+
+// HOOK
+const hook = hookText("8 tahun.", "Masih lari.", 450, 112);
+const kick = E(`<div class="kick" style="top:400px">SKANDAL 1MDB · DIS 2026</div>`);
+const yrs = E(`<div class="ctr" style="top:760px"><s>2018</s> → <span>2018</span></div>`); const yrN = yrs.querySelector("span");
+// S1
+const HLnone = headline("Lokasi dia:", "tak siapa tahu.");
+const Q = [[31, 118, 1], [22, 104, 0.7], [40, 90, 0.55]].map(([la, lo, s]) => ({ el: E(`<div class="qpin">?</div>`), la, lo, s }));
+// S2 pardon
+const HLpard = headline("Tahun ni:", "minta ampun Trump.");
+const letter = E(`<div class="letter"><h3>PARDON?</h3>Permohonan pengampunan presiden<i></i><i style="width:70%"></i><i style="width:85%"></i><div class="sg"><div>TANDATANGAN<span></span></div><div>2026</div></div></div>`);
+const stRep = E(`<div class="stamp" style="left:470px;top:1080px;font-size:56px">DILAPORKAN<small>BLOOMBERG · MEI 2026</small></div>`);
+// S3 wanted (real photo)
+const HLwant = headline("Jho Low:", "dikehendaki.");
+const notice = E(`<div class="notice"><div class="h">NOTIS MERAH<small>INTERPOL · SEJAK 2018</small></div><div class="b"><div class="ph"><img src="assets/img/jholow-photo.jpg"><em>FOTO: ARKIB</em></div><div class="f"><b>LOW TAEK JHO</b>Dikehendaki:<br>Malaysia · Amerika Syarikat<br>Pengubahan wang haram, rasuah</div></div></div>`);
+const stWant = E(`<div class="stamp" style="left:560px;top:1060px;font-size:64px">DIKEHENDAKI</div>`);
+// S4
+const HLmyus = headline("Malaysia + Amerika:", "buru dia.");
+const pKL = pinEl("KUALA LUMPUR", "1MDB", "MY"), pNY = pinEl("NEW YORK", "DOJ AS", "US", "l");
+const pill45 = E(`<div class="pill" style="left:66px;top:1500px;font-size:34px">AS dakwa: $4.5 bilion diseleweng dari 1MDB</div>`);
+const sub45 = E(`<div class="msub" style="left:66px;top:1580px">DAKWAAN DOJ AS · 2018 · DIA NAFIKAN</div>`);
+// S5
+const HLmac = headline("2018:", "hilang dari Macau.");
+const pMac = pinEl("MACAU", "TERAKHIR DILIHAT · 2018", "CN");
+// S6
+const HLbali = headline("Bali:", "kapal mewah dirampas.");
+const yacht = E(`<svg class="yacht" viewBox="0 0 400 160"><path d="M20 110 L380 110 L340 145 L60 145 Z" fill="#f4f1ee"/><path d="M80 110 L110 80 L300 80 L330 110 Z" fill="#dcd6d2"/><path d="M130 80 L150 58 L260 58 L275 80 Z" fill="#c9c2be"/><rect x="120" y="88" width="190" height="10" rx="4" fill="#1b1414"/><rect x="155" y="64" width="100" height="8" rx="3" fill="#1b1414"/><path d="M0 150 Q100 140 200 150 T400 150 L400 160 L0 160Z" fill="#3B3436"/></svg>`);
+const stYacht = E(`<div class="stamp" style="left:300px;top:1130px">DIRAMPAS<small>EQUANIMITY · FEB 2018</small></div>`);
+// S7
+const HLpass = headline("Cyprus:", "pasport ditarik balik.");
+const passA = E(`<div class="pass" style="clip-path:polygon(0 0,100% 0,100% 45%,70% 52%,85% 60%,100% 58%,100% 100%,0 100%,0 0)">REPUBLIK CYPRUS<b></b>PASPORT</div>`);
+const passB = E(`<div class="pass" style="clip-path:polygon(100% 45%,70% 52%,85% 60%,100% 58%)">REPUBLIK CYPRUS<b></b>PASPORT</div>`);
+const passL = E(`<div class="pass" style="clip-path:polygon(0 0,52% 0,44% 30%,58% 50%,46% 72%,54% 100%,0 100%)">REPUBLIK CYPRUS<b></b>PASPORT</div>`);
+const passR = E(`<div class="pass" style="clip-path:polygon(52% 0,100% 0,100% 100%,54% 100%,46% 72%,58% 50%,44% 30%)">REPUBLIK CYPRUS<b></b>PASPORT</div>`);
+passA.remove(); passB.remove();
+const stPass = E(`<div class="stamp" style="left:300px;top:1170px;font-size:72px">DITARIK<small>KEWARGANEGARAAN · 2024</small></div>`);
+// S8
+const HLvilla = headline("Vila Cyprus:", "dirampas mahkamah.");
+const pAN = pinEl("AYIA NAPA", "VILA ≈ RM30 JUTA", "CY", "l");
+const villa = E(`<svg class="villa" viewBox="0 0 350 200"><rect x="30" y="70" width="290" height="120" fill="#f4f1ee"/><rect x="10" y="60" width="330" height="14" fill="#dcd6d2"/><rect x="60" y="100" width="70" height="50" fill="#5f8fb0"/><rect x="220" y="100" width="70" height="50" fill="#5f8fb0"/><rect x="150" y="110" width="50" height="80" fill="#8a6232"/><rect x="0" y="188" width="350" height="12" fill="#3f8fb0"/></svg>`);
+const tape1 = E(`<div class="tape" style="top:1010px">DIRAMPAS · DIRAMPAS · DIRAMPAS</div>`);
+const tape2 = E(`<div class="tape" style="top:1090px">MAHKAMAH CYPRUS · JUN 2026</div>`);
+// S9
+const HLsh = headline("Shanghai?", "pasport palsu.");
+const pSH = pinEl("SHANGHAI", "DAKWAAN · 2025", "CN");
+const pillCN = E(`<div class="pill" style="left:50%;top:1660px;background:#000;border:3px solid #fff;font-size:40px">China nafikan</div>`);
+// S10
+const HL31 = headline("Dapat balik:", "RM31.3 bilion.");
+const n31 = E(`<div class="num" style="top:600px">0 <small>bilion</small></div>`); const n31v = n31.firstChild;
+const n31s = E(`<div class="nsub" style="top:800px">RINGGIT · ASET & DANA 1MDB · SETAKAT 31 OKT 2026</div>`);
+// S11
+const HL20 = headline("Rakyat masih tanggung:", "RM20 bilion.");
+const bars = E(`<div class="bars"><div class="r"><em>JUMLAH KOMITMEN 1MDB</em><div class="t"><b style="background:#3B3436"></b><span>RM51.4 bilion</span></div></div>
+  <div class="r"><em>DAPAT BALIK</em><div class="t"><b style="background:#7bd88f"></b><span style="color:#0D0807">RM31.3 bilion</span></div></div>
+  <div class="r"><em>BEBAN BERSIH KERAJAAN</em><div class="t"><b style="background:var(--red);box-shadow:0 0 40px rgba(228,34,27,.6)"></b><span>RM20.1 bilion</span></div></div>
+  <div class="msub" style="position:static">KEMENTERIAN KEWANGAN · DIS 2026</div></div>`);
+const BB = [...bars.querySelectorAll(".t b")], BS = [...bars.querySelectorAll(".r")];
+// S12
+const HLnj = headline("Najib dipenjara.", "Jho Low? Bebas.");
+const jailc = E(`<div class="jailc"><div class="jail"></div>NAJIB RAZAK<b>+15 tahun</b>DIS 2025 · SEDANG RAYU</div>`);
+const freec = E(`<div class="freec">JHO LOW<b>MASIH BEBAS</b>SEJAK 2018</div>`);
+// S13
+const HLden = headline("Jho Low:", "nafikan salah laku.");
+const srcD = E(`<div class="src" style="top:720px"><div class="h"><span class="chip">KENYATAAN</span><span class="dt">SEJAK 2018</span></div><div class="b">Jho Low <mark>menafikan semua salah laku</mark> dan belum pernah dibicarakan</div><div class="f">REUTERS · THE DIPLOMAT</div></div>`);
+const srcDm = srcD.querySelector("mark");
+// S14
+const outQ = hookText("Dia akan", "tertangkap?", 450, 96);
+const yn = E(`<div class="yn"><div class="y">YA</div><div class="n">TAK</div></div>`); const ynY = yn.firstChild, ynN = yn.lastChild;
+const kom = E(`<div class="msub" style="left:50%;top:1100px">KOMEN DI BAWAH ↓</div>`);
+
+const flash = document.getElementById("flash"), worldEl = document.getElementById("world");
+
+// ---------- camera ----------
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: lerp(a.tilt || 0, b.tilt || 0, k) });
+const CUTS = [S[2], S[4], S[5], S[6], S[7], S[9], S[10], S[13], S[14]];
+const DIM = [[S[3], S[4]], [S[11], S[13]]];
+const ZP = [[K.trump, -0.06], [K.dikehendaki, -0.06], [K.amerika, -0.04], [K.dirampas1, -0.08], [K.ditarik, -0.06], [K.dirampas2, -0.07], [K.palsu, -0.05], [K.n31, -0.08], [K.n20, -0.06], [K.bebas, -0.05]];
+function view(t) {
+  let v;
+  if (t < S[1]) v = { lat: 10, lon: 96 + t * 9, dist: 2.2, yShift: -0.88 };
+  else if (t < S[2]) v = mixV({ lat: 10, lon: 109, dist: 2.2, yShift: -0.88 }, { lat: 22, lon: 112, dist: 2.7, yShift: -0.1 }, eio(seg(t, S[1], S[1] + 0.9)));
+  else if (t < S[4]) v = { lat: 38, lon: lerp(-100, -92, seg(t, S[2], S[4])), dist: lerp(2.9, 2.6, seg(t, S[2], S[4])), yShift: -0.1 };
+  else if (t < S[5]) v = { lat: 40, lon: lerp(-172, -182, seg(t, S[4], S[5])), dist: lerp(7.6, 6.9, seg(t, S[4], S[5])), yShift: -0.08 };
+  else if (t < S[6]) v = { lat: 24.5, lon: lerp(114.2, 115.6, seg(t, S[5], S[6])), dist: lerp(1.3, 1.1, seg(t, S[5], S[6])), yShift: -0.1 };
+  else if (t < S[7]) v = { lat: -8.5, lon: lerp(114.7, 115.5, seg(t, S[6], S[7])), dist: lerp(1.05, 0.95, seg(t, S[6], S[7])), yShift: -0.1 };
+  else if (t < S[8]) v = { lat: 35, lon: lerp(32.8, 33.6, seg(t, S[7], S[8])), dist: 1.2, yShift: -0.1 };
+  else if (t < S[9]) v = mixV({ lat: 35, lon: 33.6, dist: 1.2, yShift: -0.1 }, { lat: 34.95, lon: 33.9, dist: 0.6, yShift: -0.05 }, eio(seg(t, S[8], S[8] + 1.6)));
+  else if (t < S[10]) v = { lat: 31.2, lon: lerp(121.0, 122.0, seg(t, S[9], S[10])), dist: lerp(1.1, 0.95, seg(t, S[9], S[10])), yShift: -0.1 };
+  else if (t < S[11]) v = { lat: 4, lon: lerp(107, 109, seg(t, S[10], S[11])), dist: lerp(1.55, 1.35, seg(t, S[10], S[11])), yShift: -0.12 };
+  else if (t < S[13]) v = { lat: 4, lon: 108 + (t - S[11]) * 2, dist: 1.6, yShift: -0.1 };
+  else if (t < S[14]) v = { lat: 10, lon: 100 + (t - S[13]) * 3, dist: 3.2, yShift: -0.05 };
+  else v = { lat: 10, lon: 96 + (t - S[14]) * 9, dist: 2.2, yShift: -0.98 };
+  for (const c of CUTS) if (t >= c && t < c + 0.8) v.dist *= 1 + 0.4 * (1 - eout(seg(t, c, c + 0.8)));
+  for (const [zt, a] of ZP) { const e = t < zt ? 0 : t < zt + 0.2 ? eout(seg(t, zt, zt + 0.2)) : 1 - eio(seg(t, zt + 0.45, zt + 1.4)); v.dist *= 1 + a * e; }
+  v.dist *= 1 + 0.012 * Math.sin(t * 0.9);
+  const shake = (at, dur, amp) => { if (t > at && t < at + dur) v.yShift += amp * (1 - seg(t, at, at + dur)) * Math.sin(t * 90); };
+  for (const k of [K.dikehendaki, K.dirampas1, K.ditarik, K.dirampas2, K.n20]) shake(k, 0.4, 0.006);
+  return v;
+}
+function cutFx(t) { let k = 0; for (const c of CUTS) { if (t >= c - 0.2 && t < c) k = Math.max(k, eio(seg(t, c - 0.2, c))); if (t >= c && t < c + 0.4) k = Math.max(k, 1 - eout(seg(t, c, c + 0.4))); } return k; }
+function dimFx(t) { let k = 0; for (const [a, b] of DIM) if (t >= a - 0.2 && t < b + 0.2) k = Math.max(k, Math.min(seg(t, a - 0.2, a + 0.15), 1 - seg(t, b - 0.15, b + 0.2))); return k; }
+// globe-top "ground" for the runner when he runs on the planet
+function horizon(v) { // screen y of the globe's top limb (approx.)
+  const c = g.projectV(new THREE.Vector3(0, 0, 0)); const D = v.dist + 1, R = (H / 2) / Math.sqrt(D * D - 1) / Math.tan(15 * Math.PI / 180); return c.y - R * 0.97; }
+window.__hz = () => { const v = view(0.6); g.setView(v); return [horizon(v), JSON.stringify(g.projectV(new THREE.Vector3(0, 0, 0)))]; };
+
+// ---------- per-frame ----------
+function renderAt(t) {
+  bi = 0; BL.forEach((e) => (e.style.display = "none"));
+  const v = view(t); g.setView(v);
+  const ck = cutFx(t), dk = dimFx(t);
+  worldEl.style.filter = ck + dk > 0.01 ? `blur(${16 * Math.max(ck, dk)}px) brightness(${1 - 0.6 * Math.max(ck, 0.75 * dk)})` : "";
+
+  // map layers
+  asiaD.mesh.visible = asiaR.mesh.visible = inB(t, S[5], S[7]) || inB(t, S[9], S[11]);
+  cyD.mesh.visible = cyR.mesh.visible = inB(t, S[7], S[9]);
+  if (asiaR.mesh.visible) {
+    if (t < S[6]) spread(asiaR, "cn", by(ID.CN, 1).geometry, MACAU, seg(t, S[5] + 0.3, S[5] + 1.6), 22, { style: { lw: 3, glow: 18, alpha: 0.45 } });
+    else if (t < S[7]) spread(asiaR, "id", by(ID.ID, 1).geometry, [115.2, -8.6], seg(t, S[6] + 0.1, S[6] + 1.2), 25, { style: { lw: 3, glow: 18, alpha: 0.5 } });
+    else if (t < S[10]) spread(asiaR, "cn2", by(ID.CN, 1).geometry, [121.47, 31.23], seg(t, S[9] + 0.1, S[9] + 1.3), 25, { style: { lw: 3, glow: 18, alpha: 0.4 } });
+    else spread(asiaR, "my", by(ID.MY, 1).geometry, KL, seg(t, S[10] + 0.1, S[10] + 1.2), 19, { seed: 2 });
+  }
+  if (cyR.mesh.visible) spread(cyR, "cy", by(ID.CY, 1).geometry, [33.4, 35.1], seg(t, S[7] + 0.1, S[7] + 0.9), 1.6, { seed: 5 });
+  if (t < S[2]) worldFill([["MY", 0.9 * seg(t, 0.2, 0.8)]]);
+  else if (t < S[4]) worldFill([["US", seg(t, S[2] + 0.2, S[2] + 0.8)]]);
+  else if (t < S[5]) worldFill([["MY", seg(t, K.malaysia, K.malaysia + 0.4)], ["US", seg(t, K.amerika, K.amerika + 0.4)]]);
+  else if (t >= S[11]) worldFill([["MY", 1]]);
+  else worldFill([]);
+  arc(kny, t, K.amerika, 1.2, inB(t, S[4], S[5]));
+  arc(mac, t, K.hilang - 0.3, 1.6, inB(t, S[5], S[6]));
+  mac.u.off.value = -t * 2;
+  renderer.render(scene, camera);
+
+  // ---------- runner ----------
+  const ph = t * 2.6; RUN.group.visible = DIS.group.visible = false;
+  const hz = horizon(v);
+  if (t < S[1] + 0.9) { // hook: sprint in on top of the globe, then dive behind it
+    const xin = lerp(-260, 560, eout(seg(t, 0, 0.55)));
+    if (t < S[1] + 0.3) place(RUN, xin, hz + 6, 520, -0.55, ph, { lean: 0.3 });
+    else { const k = seg(t, S[1] + 0.3, S[1] + 0.9); place(RUN, lerp(560, 700, k), lerp(hz, hz + 420, ein(k)) - 200 * Math.sin(Math.PI * k), 520 * (1 - 0.6 * k), -0.55 + k * 0.6, ph, { jump: 0.6 * Math.sin(Math.PI * k) }); RUN.group.visible = k < 0.6; }
+    trail(t, 0.1, S[1] + 0.3, (b) => [lerp(-260, 560, eout(seg(b, 0, 0.55))) - 60, hz - 240 + 10 * Math.sin(b * 16)], 12);
+  } else if (inB(t, S[2] + 0.4, S[3])) { const a = seg(t, S[2] + 0.4, S[2] + 0.8); place(RUN, 250, 1660, 420 * eback(a), -0.9, 0, { run: 0.1, grin: true, bag: false, lean: 0 }); RUN.group.position.y += 14 * Math.abs(Math.sin(t * 6)); }
+  else if (inB(t, S[3], S[4])) { const sc = t >= K.dikehendaki; const a = seg(t, S[3], S[3] + 0.35);
+    place(RUN, 820, 1680, 440 * eback(a), -1.1, ph, sc ? { run: 0, armsUp: true, lean: -0.1, headPop: 1 + 0.12 * (1 - seg(t, K.dikehendaki, K.dikehendaki + 0.4)), bag: false } : { run: 0.25, bag: false, look: 0.5 }); }
+  else if (inB(t, S[5], S[6])) { const k = seg(t, K.hilang - 0.3, K.hilang + 1.3); const p = g.projectV(mac.at(Math.max(0.001, eio(k))));
+    place(RUN, p.x, p.y + 8, 300, -0.9, ph); trail(t, S[5] + 0.2, S[6], (b) => { const q = g.projectV(mac.at(Math.max(0.001, eio(seg(b, K.hilang - 0.3, K.hilang + 1.3))))); return [q.x - 40, q.y - 120]; }, 8); }
+  else if (inB(t, S[6], S[7])) { const j = seg(t, K.dirampas1 + 0.05, K.dirampas1 + 0.75); const a = seg(t, S[6] + 0.3, S[6] + 0.6);
+    place(RUN, lerp(640, 1180, j), 1050 - 420 * Math.sin(Math.PI * Math.min(1, j * 1.3)) + 500 * ein(j), 290 * (t < K.dirampas1 ? eout(a) : 1), -0.4, ph * (t < K.dirampas1 ? 0.5 : 1.2), t < K.dirampas1 ? { run: 0.3, bag: true, look: 0.7 } : { jump: 0.4, armsUp: j < 0.5 }); }
+  else if (inB(t, S[7], S[8])) { const a = seg(t, S[7] + 0.2, S[7] + 0.5); place(RUN, lerp(1200, 850, eout(a)), 1640, 320, -0.6, ph, { look: 0.5 }); }
+  else if (inB(t, S[9], S[10])) { const a = seg(t, S[9] + 0.3, S[9] + 0.7), out = seg(t, K.china + 0.3, K.china + 0.7);
+    place(DIS, 280, 1600 + 600 * ein(out), 480 * eback(a), -1.0 + 0.3 * Math.sin(t * 2), 0, { run: 0.15, grin: t < K.china, bag: false, lean: 0 }); }
+  else if (inB(t, S[12], S[13])) { const a = seg(t, K.jho2 - 0.2, K.jho2 + 0.2); place(RUN, lerp(1250, 800, eout(a)), 1060, 360, -0.7, ph * 1.2); }
+  else if (inB(t, S[13], S[14])) { place(RUN, lerp(-200, 1300, seg(t, S[13] + 0.6, S[14])), 1640, 360, -0.5, ph * 1.2); }
+  else if (t >= S[14]) { const x = t < 36.3 ? lerp(-260, 560, eout(seg(t, S[14] + 0.6, S[14] + 1.2))) : lerp(560, 1350, ein(seg(t, 36.3, 37.1)));
+    place(RUN, x, hz + 6, 460, -0.55, ph, { lean: 0.3 }); if (t >= S[14] + 0.6) trail(t, S[14] + 0.6, 37.1, (b) => [(b < 36.3 ? lerp(-260, 560, eout(seg(b, S[14] + 0.6, S[14] + 1.2))) : lerp(560, 1350, ein(seg(b, 36.3, 37.1)))) - 60, hz - 210], 10); }
+  // money flying home (S10)
+  if (inB(t, S[10] + 0.2, S[11])) { const tg = g.project(3.14, 101.69);
+    for (let i = 0; i < 20; i++) { const [r1, r2, r3] = BP[i]; const st = S[10] + 0.2 + i * 0.1, k = seg(t, st, st + 0.9); if (k <= 0 || k >= 1) continue;
+      const sx = r1 < 0.5 ? -100 : 1180, sy = 500 + r2 * 1300; bill(lerp(sx, tg.x, eio(k)), lerp(sy, tg.y, eio(k)) - 200 * Math.sin(Math.PI * k), r3 * 720 * k, 1 - seg(k, 0.85, 1), 1 - 0.5 * k); } }
+  hr.clear(); hr.render(hero, heroCam);
+
+  // ---------- UI ----------
+  flash.style.opacity = [K.lapan, K.dikehendaki, K.dirampas1, K.ditarik, K.n20].reduce((m, k) => Math.max(m, t >= k ? 0.35 * (1 - seg(t, k, k + 0.2)) : 0), 0);
+  const gl = [[0, 0.5], [S[3], S[3] + 0.25], [K.palsu, K.palsu + 0.2], [S[12], S[12] + 0.2], [36.3, 36.6]].some(([a, b]) => inB(t, a, b));
+  glitches.forEach((el, i) => { el.style.display = gl ? "" : "none"; el.style.opacity = gl ? 0.5 + 0.5 * Math.sin(t * 50 + i) : 0; el.style.transform = `translateX(${30 * Math.sin(t * 70 + i * 2)}px)`; });
+  // top bar
+  if (show(bar, t, S[2], S[14], "none")) { let ci = 0; CHT.forEach((c, i) => { if (t >= c) ci = i; }); dashes.forEach((d, i) => d.classList.toggle("on", i <= ci));
+    let lb = ""; LB.forEach(([a, s]) => { if (t >= a) lb = s; }); chapLb.textContent = lb; }
+
+  // HOOK
+  show(kick, t, 0.15, S[1], "rise");
+  runHeadline(hook, t, 0.05, S[1], K.lari - 0.1);
+  if (show(yrs, t, 0.3, S[1], "rise")) yrN.textContent = Math.round(lerp(2018, 2026, eout(seg(t, 0.4, 1.2))));
+  // S1
+  runHeadline(HLnone, t, S[1], S[2], 2.26);
+  Q.forEach((q, i) => { const a = 2.26 + i * 0.2; if (show(q.el, t, a, S[2], "pop")) { const p = g.project(q.la, q.lo); const r = 1 + 0.08 * Math.sin((t - a) * 9); q.el.style.transform = `translate(${p.x}px,${p.y}px) scale(${q.s * r * eback(seg(t, a, a + 0.3))})`; } });
+  // S2
+  runHeadline(HLpard, t, S[2], S[3], K.pengampunan);
+  show(letter, t, S[2] + 0.2, S[3], "card", "translateX(-50%) rotate(3deg)");
+  show(stRep, t, K.trump, S[3], "slam", "rotate(-9deg)");
+  // S3
+  runHeadline(HLwant, t, S[3], S[4], K.dikehendaki);
+  show(notice, t, S[3] + 0.05, S[4], "card", "translateX(-50%) rotate(-2deg)");
+  show(stWant, t, K.dikehendaki, S[4], "slam", "rotate(-10deg)");
+  // S4
+  runHeadline(HLmyus, t, S[4], S[5], K.amerika);
+  runPin(pKL, t, K.malaysia, S[5], 3.14, 101.69); runPin(pNY, t, K.amerika, S[5], 40.7, -74);
+  show(pill45, t, K.skandal, S[5], "pop"); show(sub45, t, K.skandal + 0.2, S[5], "rise");
+  // S5
+  runHeadline(HLmac, t, S[5], S[6], K.hilang);
+  runPin(pMac, t, S[5] + 0.2, S[6], 22.2, 113.55);
+  // S6
+  runHeadline(HLbali, t, S[6], S[7], K.dirampas1);
+  show(yacht, t, S[6] + 0.05, S[7], "none"); if (t >= S[6]) yacht.style.transform = `translateX(${700 * (1 - eout(seg(t, S[6], S[6] + 0.5)))}px) translateY(${8 * Math.sin(t * 4)}px) rotate(${1.2 * Math.sin(t * 3)}deg)`;
+  show(stYacht, t, K.dirampas1, S[7], "slam", "rotate(-9deg)");
+  // S7
+  runHeadline(HLpass, t, S[7], S[8], K.ditarik);
+  const tk = seg(t, K.ditarik, K.ditarik + 0.6);
+  show(passL, t, S[7] + 0.15, S[8], "pop", `translate(${-260 * eout(tk)}px,${120 * ein(tk)}px) rotate(${-14 - 30 * eout(tk)}deg)`);
+  show(passR, t, S[7] + 0.15, S[8], "pop", `translate(${260 * eout(tk)}px,${-60 * eout(tk) + 160 * ein(tk)}px) rotate(${-14 + 40 * eout(tk)}deg)`);
+  show(stPass, t, K.ditarik + 0.1, S[8], "slam", "rotate(-8deg)");
+  // S8
+  runHeadline(HLvilla, t, S[8], S[9], K.dirampas2);
+  runPin(pAN, t, S[8] + 0.1, S[9], 34.98, 34.0);
+  show(villa, t, S[8] + 0.3, S[9], "rise");
+  show(tape1, t, K.dirampas2, S[9], "none", `rotate(-8deg) translateX(${-1300 * (1 - eout(seg(t, K.dirampas2, K.dirampas2 + 0.3)))}px)`);
+  show(tape2, t, K.mahkamah, S[9], "none", `rotate(6deg) translateX(${1300 * (1 - eout(seg(t, K.mahkamah, K.mahkamah + 0.3)))}px)`);
+  // S9
+  runHeadline(HLsh, t, S[9], S[10], K.palsu);
+  runPin(pSH, t, K.shanghai, S[10], 31.23, 121.47);
+  show(pillCN, t, K.china, S[10], "pop", "translateX(-50%)");
+  // S10
+  runHeadline(HL31, t, S[10], S[11], K.n31);
+  if (show(n31, t, S[10] + 0.2, S[11], "rise")) n31v.textContent = lerp(0, 31.3, eout(seg(t, S[10] + 0.4, K.n31 + 0.3))).toFixed(1) + " ";
+  show(n31s, t, S[10] + 0.35, S[11], "rise");
+  // S11
+  runHeadline(HL20, t, S[11], S[12], K.n20);
+  if (show(bars, t, S[11] + 0.1, S[12], "rise")) { BB[0].style.width = 100 * eout(seg(t, S[11] + 0.2, S[11] + 0.8)) + "%"; BB[1].style.width = 61 * eout(seg(t, S[11] + 0.7, S[11] + 1.3)) + "%";
+    BB[2].style.width = 39 * eout(seg(t, K.n20 - 0.3, K.n20 + 0.1)) + "%"; BS[2].style.opacity = seg(t, K.n20 - 0.4, K.n20 - 0.2); BS[1].style.opacity = seg(t, S[11] + 0.6, S[11] + 0.8); }
+  // S12
+  runHeadline(HLnj, t, S[12], S[13], K.jho2);
+  show(jailc, t, K.najib - 0.05, S[13], "drop");
+  show(freec, t, K.bebas - 0.1, S[13], "slam");
+  // S13
+  runHeadline(HLden, t, S[13], S[14], K.nafikan);
+  if (show(srcD, t, S[13] + 0.1, S[14], "card", "translateX(-50%)")) srcDm.style.backgroundSize = `${100 * eout(seg(t, K.nafikan, K.nafikan + 0.5))}% 100%`;
+  // S14
+  runHeadline(outQ, t, S[14], DURATION + 1, K.kau + 0.4);
+  show(yn, t, K.komen - 0.1, DURATION + 1, "pop", "translateX(-50%)");
+  ynY.style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((t - K.ya) * 8)) * (t > K.ya ? 1 : 0)})`; ynN.style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((t - K.tak) * 8)) * (t > K.tak ? 1 : 0)})`;
+  show(kom, t, K.ya, DURATION + 1, "rise", "translateX(-50%)");
+}
+
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>

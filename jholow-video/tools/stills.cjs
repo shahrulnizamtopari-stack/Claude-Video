@@ -15,6 +15,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
   await p.goto("http://local/index.html" + (process.env.FULL ? "" : "?scale=0.5"));
   await p.waitForSelector("body[data-ready]", { timeout: 120000 }); await p.evaluate(() => document.fonts.ready);
   if (process.env.HIDEUI) await p.addStyleTag({ content: "#ui{display:none!important}" });
+  if (process.env.HIDEOV) await p.addStyleTag({ content: "#ov,#flash,.glitch{display:none!important}" });
   for (const t of ts) { await p.evaluate((t) => window.__renderAt(t), +t); await p.screenshot(process.env.FULL ? { path: `${pre}-${t}.png` } : { path: `${pre}-${t}.jpg`, type: "jpeg", quality: 85 }); }
   await b.close();
 })();
