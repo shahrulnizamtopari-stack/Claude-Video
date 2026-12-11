@@ -260,13 +260,11 @@ sfx("blip", 50.44); sfx("blip", 56.08); sfx("whoosh", 58.5); sfx("stamp", 60.35)
 
 # ---------------------------------------------------------------- 6 HAMZAH
 L = lambda t: local("hamzah", t)
-HZ_CSS = "#hamzah-ph { bottom:1140px !important; }"
 S["hamzah"] = card("hamzah", 4, "hamzah", "HAMZAH ZAINUDIN", "KETUA PEMBANGKANG",
     [("JAWATAN", 70, CYAN, 65.21)], 74.49,
     "YANG KENA BUANG, DIA YANG BERTAHAN", tapi_lbl="PLOT TWIST…", tapi_col=GOLD, tapi_fg="#0a0d1f",
     name_size=82,
     beats=dict(hudl="KETUA PEMBANGKANG", hudr="", name=63.64),
-    ph_h=450,
     extra_html='<div class="chip" id="hz-c1" style="left:60px;top:800px;color:#ff2d55">✕ DIPECAT BERSATU · 02.2026</div>'
                '<div class="chip" id="hz-c2" style="left:60px;top:872px;color:#9aa3c4">⇄ BERSATU KINI DI LUAR PN</div>'
                '<div class="chip" id="hz-c3" style="left:60px;top:944px;color:#2ecc71">+ PARTI WAWASAN NEGARA · DALAM PN</div>'
@@ -278,7 +276,6 @@ S["hamzah"] = card("hamzah", 4, "hamzah", "HAMZAH ZAINUDIN", "KETUA PEMBANGKANG"
       f'tl.fromTo("#hz-c3",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:.2}},{L(73.45)});',
       f'tl.fromTo("#hz-sv",{{opacity:0}},{{opacity:1,duration:.15}},{L(75.8)});',
     ]))
-S["hamzah"]["css"] = HZ_CSS
 sfx("impact_s", 67.67); sfx("blip", 69.83); sfx("unlock", 73.45); sfx("chime", 75.8)
 
 # ---------------------------------------------------------------- 7 SANUSI
@@ -357,7 +354,7 @@ sfx("whoosh", 102.6); sfx("slam", 103.24); sfx("blip", 104.12); sfx("slam", 105.
 NAMES = ["SAMSURI", "HADI", "TUAN IBRAHIM", "HAMZAH", "SANUSI"]
 pos = [(60, 720, 306, 330), (387, 720, 306, 330), (714, 720, 306, 330), (60, 1075, 470, 300), (550, 1075, 470, 300)]
 cells = []
-HZS = ' style="top:6px;left:24%;right:auto;width:52%;height:auto"'
+HZS = ''
 for i, (k, (x, y, w, h)) in enumerate(zip(ROSTER, pos)):
     cells.append(f'<div class="cs" id="cta-s{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="sk"></div>'
                  f'<img src="{PH}{k}-cut.png" alt=""{HZS if k == "hamzah" else ""}><span class="n"><b>0{i+1}</b><br>{NAMES[i]}</span></div>')
