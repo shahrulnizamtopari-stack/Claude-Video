@@ -372,6 +372,7 @@ function renderAt(t) {
   if (inB(t, S[10] + 0.2, S[11])) { const tg = g.project(3.14, 101.69);
     for (let i = 0; i < 20; i++) { const [r1, r2, r3] = BP[i]; const st = S[10] + 0.2 + i * 0.1, k = seg(t, st, st + 0.9); if (k <= 0 || k >= 1) continue;
       const sx = r1 < 0.5 ? -100 : 1180, sy = 500 + r2 * 1300; bill(lerp(sx, tg.x, eio(k)), lerp(sy, tg.y, eio(k)) - 200 * Math.sin(Math.PI * k), r3 * 720 * k, 1 - seg(k, 0.85, 1), 1 - 0.5 * k); } }
+  if (qs.get("nohead")) { RUN.head.visible = false; RUN.group.updateMatrixWorld(true); const hp = new THREE.Vector3(); RUN.head.getWorldPosition(hp); window.__head = [hp.x, -hp.y, RUN.group.scale.x * 0.5]; }
   hr.clear(); hr.render(hero, heroCam);
 
   // ---------- UI ----------

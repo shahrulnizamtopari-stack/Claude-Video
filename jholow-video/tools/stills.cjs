@@ -12,10 +12,10 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
   await p.route("http://local/**", (r) => { const f = path.join(root, decodeURIComponent(new URL(r.request().url()).pathname));
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "nf" });
     r.fulfill({ status: 200, body: fs.readFileSync(f), headers: { "content-type": types[path.extname(f)] || "application/octet-stream" } }); });
-  await p.goto("http://local/index.html" + (process.env.FULL ? "" : "?scale=0.5"));
+  await p.goto("http://local/index.html?" + (process.env.FULL ? "" : "scale=0.5&") + (process.env.QS || ""));
   await p.waitForSelector("body[data-ready]", { timeout: 120000 }); await p.evaluate(() => document.fonts.ready);
   if (process.env.HIDEUI) await p.addStyleTag({ content: "#ui{display:none!important}" });
   if (process.env.HIDEOV) await p.addStyleTag({ content: "#ov,#flash,.glitch{display:none!important}" });
-  for (const t of ts) { await p.evaluate((t) => window.__renderAt(t), +t); await p.screenshot(process.env.FULL ? { path: `${pre}-${t}.png` } : { path: `${pre}-${t}.jpg`, type: "jpeg", quality: 85 }); }
+  for (const t of ts) { await p.evaluate((t) => window.__renderAt(t), +t); if (process.env.QS) console.log(t, JSON.stringify(await p.evaluate(() => window.__head))); await p.screenshot(process.env.FULL ? { path: `${pre}-${t}.png` } : { path: `${pre}-${t}.jpg`, type: "jpeg", quality: 85 }); }
   await b.close();
 })();
