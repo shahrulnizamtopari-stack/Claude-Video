@@ -136,3 +136,17 @@ countries. The storyboard shows every shot (`ransomware-video/boards/storyboard.
 - Layers that made it full: whoosh on every shot cut, glitch on every red key box, riser into every number/stamp + bass hit when the count lands, typing clicks on text/phone screens.
 - Background music: `ransomware-video/tools/make_music.py` (numpy, D minor 112 BPM, level per chapter, risers/booms at chapter starts). No copyright issue.
 - Mix: `ransomware-video/tools/remix_music.sh clean.mp4 out.mp4 <dur>` (SFX compressed + light duck 3:1, music ducked 5:1 under VO, loudnorm −13). No video re-render.
+
+## Cartoon character (from jholow-video, "Lapan Tahun Lari")
+- `jholow-video/assets/runner.js`: `makeRunner({disguise})` → `{group, pose(phase, opts)}`. Big-head caricature built from Three.js
+  primitives (no photo likeness): round glasses, cheeks, suit, red tie, money bag, sweat drops. Opts: `run, lean, look, jump,
+  armsUp, headPop, grin, bag`. Run cycle: `phase = t * 2.6`.
+- Draw him on his OWN transparent WebGL canvas (`#hero` inside `#ui`, ortho camera in pixels), so he stays sharp when the map is
+  blurred/dimmed. Feet = group origin; place with `place(R, x, y, heightPx, rotY, phase, opts)`.
+- Running on the planet: rotate the globe's lon under him and put his feet on the limb:
+  `horizon(v) = centre.y − (H/2)/sqrt((dist+1)²−1)/tan(15°)` (camera `dist` is altitude, not distance to centre).
+  Globe low in frame: `yShift ≈ −0.9` so he runs below the hook text.
+- Bills: CSS pool on a layer above the hero canvas (`#top`), `trail()` tosses them out behind a moving source.
+- Real photo of a public figure: once only, inside a news/wanted card, with a small credit; the cartoon reacts to it.
+  Words: "dikehendaki / dilaporkan / dakwaan"; his denial on screen near the end.
+- Short VO (~36 s at speed 1.2) → 15 shots of ~2.4 s; render 3 chunks ≈ 3.5 min total.
