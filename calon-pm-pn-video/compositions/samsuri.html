@@ -1,0 +1,62 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="samsuri" data-width="1080" data-height="1920" data-start="0" data-duration="13.850">
+
+<div class="hud"><span class="l">CALON 01 · PENGERUSI PN</span><span class="r" id="samsuri-hr">▲ POSTER BOY</span></div>
+<div class="num" id="samsuri-num" data-layout-ignore>01</div>
+<div class="ph" id="samsuri-ph" style="height:720px" data-layout-allow-overlap><img id="samsuri-img" src="assets/photos/samsuri-cut.png" alt=""></div>
+<div class="plate" id="samsuri-plate" data-layout-allow-overlap><div class="sk" style="border-color:#4fd8ff"></div><div class="in">
+ <div class="k nm" style="font-size:86px">AHMAD SAMSURI</div><div class="role" id="samsuri-role">“DR SAM” · MB TERENGGANU · PENGERUSI PN</div>
+ <div id="samsuri-stats"><div class="stat" id="samsuri-st0"><span class="lb">JAWATAN</span><span class="bar"><i id="samsuri-b0" style="width:90%;background:#4fd8ff"></i></span></div><div class="stat" id="samsuri-st1"><span class="lb">POSTER BOY</span><span class="bar"><i id="samsuri-b1" style="width:85%;background:#ffc83d"></i></span></div></div></div></div>
+<div class="tapi" id="samsuri-tapi" data-layout-allow-overlap><div class="bg" style="background:#ff2d55"></div><div class="tx" style="color:#ffffff"><div class="t" style="color:#ffffff">TAPI…</div><div class="m">“BELUM FIKIR PUN JADI PM”</div><div class="s" id="samsuri-ts" style="color:#ffffff"><span id="samsuri-s1" style="opacity:0">PENGKRITIK: PENGALAMAN URUS NEGARA?</span></div></div></div>
+<div class="k" id="samsuri-q" style="position:absolute;right:70px;top:430px;font-size:260px;color:#ffc83d;text-shadow:0 0 60px rgba(255,200,61,.6)">?</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#samsuri-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#samsuri-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#samsuri-ph",{scale:1},{scale:1.05,duration:13.85,ease:"none"},0.45);
+tl.fromTo("#samsuri-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},1.06);
+tl.fromTo("#samsuri-st0",{opacity:0},{opacity:1,duration:.15},1.36);
+tl.fromTo("#samsuri-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},4.39);
+tl.fromTo("#samsuri-st1",{opacity:0},{opacity:1,duration:.15},1.36);
+tl.fromTo("#samsuri-b1",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},6.5);
+tl.fromTo("#samsuri-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},7.4);
+tl.to("#samsuri-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},7.6000000000000005);
+tl.fromTo("#samsuri-s1",{opacity:0},{opacity:1,duration:.15},10.54);
+tl.fromTo("#samsuri-q",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},11.67);
+tl.to("#samsuri-img",{opacity:.45,duration:.4},11.67);
+window.__timelines["samsuri"] = tl;
+})();
+</script>
+</template>

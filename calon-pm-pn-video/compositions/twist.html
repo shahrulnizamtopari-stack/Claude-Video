@@ -1,0 +1,80 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+
+#tw-t { position:absolute; left:0; right:0; top:410px; text-align:center; font-size:120px; color:#ff2d55; }
+#tw-doc { position:absolute; left:150px; width:780px; top:560px; height:640px; }
+#tw-doc .pp { position:absolute; inset:0; background:#eef0f8; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+#tw-doc .h1 { position:absolute; left:50px; top:50px; font:700 30px "JetBrains Mono"; color:#5a6494; letter-spacing:3px; }
+#tw-doc .h2 { position:absolute; left:50px; top:100px; font:900 italic 68px "Inter"; color:#0a0d1f; letter-spacing:-2px; }
+#tw-doc .ln { position:absolute; left:50px; right:50px; height:16px; background:#cdd2e4; border-radius:8px; }
+#tw-s1 { left:70px; top:230px; font-size:54px; }
+#tw-s2 { left:90px; top:410px; font-size:54px; color:#2f7bff; border-color:#2f7bff; }
+#tw-kes { left:150px; top:1240px; color:#ffc83d; }
+#tw-pu { position:absolute; left:0; right:0; top:430px; text-align:center; font-size:170px; letter-spacing:-6px; }
+#tw-pu .p { color:#2ecc71; } #tw-pu .u { color:#ff2d55; } #tw-pu .x { color:#fff; }
+#tw-card { position:absolute; left:290px; width:500px; top:680px; height:560px; overflow:hidden; }
+#tw-card .sk { position:absolute; inset:0; border:8px dashed #ffc83d; background:rgba(255,200,61,.08); transform:skewX(-6deg); }
+#tw-card .q { position:absolute; left:0; right:0; top:60px; text-align:center; font:900 italic 340px "Inter"; color:#ffc83d; line-height:1; }
+#tw-card .n { position:absolute; left:0; right:0; bottom:40px; text-align:center; font:900 italic 56px "Inter"; }
+#tw-not { position:absolute; left:0; right:0; top:1280px; text-align:center; font-size:72px; color:#ffc83d; }
+</style>
+<div id="root" data-composition-id="twist" data-width="1080" data-height="1920" data-start="0" data-duration="16.150">
+
+<div class="hud"><span class="l">PLOT TWIST</span><span class="r" id="tw-hr">⚖ MAHKAMAH</span></div>
+<div class="k" id="tw-t">PN DI MAHKAMAH</div>
+<div id="tw-doc" data-layout-allow-overlap><div class="pp"></div><div class="h1">PENDAFTARAN PERTUBUHAN</div><div class="h2">PERIKATAN NASIONAL</div>
+<div class="ln" style="top:220px"></div><div class="ln" style="top:260px;right:180px"></div><div class="ln" style="top:300px"></div><div class="ln" style="top:340px;right:260px"></div>
+<div class="ln" style="top:400px"></div><div class="ln" style="top:440px;right:120px"></div><div class="ln" style="top:480px;right:300px"></div>
+<div class="stamp" id="tw-s1">BATAL · 20.10</div><div class="stamp" id="tw-s2">DITANGGUH · 22.10</div></div>
+<div class="chip" id="tw-kes">⚖ KES MASIH BERJALAN</div>
+<div class="k" id="tw-pu"><span class="p" id="tw-p">PAS</span><span class="x" id="tw-x"> + </span><span class="u" id="tw-u">UMNO</span></div>
+<div id="tw-card"><div class="sk"></div><div class="q">?</div><div class="n">CALON PM</div></div>
+<div class="k" id="tw-not">BUKAN DARI 5 NAMA?</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tw-t",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"power4.out"},1.28);
+tl.fromTo("#tw-doc",{opacity:0,y:200},{opacity:1,y:0,duration:.4,ease:"power3.out"},3.65);
+tl.fromTo("#tw-s1",{opacity:0,scale:1.8,rotation:-12},{opacity:1,scale:1,rotation:-12,duration:.2,ease:"power4.out"},4.86);
+tl.fromTo("#tw-s2",{opacity:0,scale:1.8,rotation:8},{opacity:1,scale:1,rotation:8,duration:.2,ease:"power4.out"},7.65);
+tl.fromTo("#tw-kes",{opacity:0,x:-60},{opacity:1,x:0,duration:.2},8.48);
+tl.to(["#tw-t","#tw-doc","#tw-kes"],{opacity:0,y:-60,duration:.3},9.8);
+tl.fromTo("#tw-p",{opacity:0},{opacity:1,duration:.15},10.44);
+tl.fromTo("#tw-x",{opacity:0},{opacity:1,duration:.15},11.32);
+tl.fromTo("#tw-u",{opacity:0},{opacity:1,duration:.15},12.6);
+tl.fromTo("#tw-card",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},13.05);
+tl.fromTo("#tw-not",{opacity:0,y:30},{opacity:1,y:0,duration:.25},13.99);
+tl.to("#tw-card",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},15.18);
+window.__timelines["twist"] = tl;
+})();
+</script>
+</template>

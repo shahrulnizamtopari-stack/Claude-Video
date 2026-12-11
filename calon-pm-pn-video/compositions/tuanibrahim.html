@@ -1,0 +1,76 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+
+#ti-duo { position:absolute; inset:0; }
+#ti-dt { position:absolute; left:0; right:0; top:420px; text-align:center; font-size:36px; letter-spacing:4px; color:#2ecc71; }
+#root .du { position:absolute; top:500px; width:460px; height:620px; overflow:hidden; }
+#root .du .sk { position:absolute; inset:0; border:6px solid #2b3466; background:#11163a; transform:skewX(-6deg); }
+#root .du img { position:absolute; left:0; top:20px; width:100%; height:700px; object-fit:cover; object-position:50% 0; }
+#root .du .n { position:absolute; left:24px; bottom:14px; font:900 italic 48px "Inter"; text-shadow:0 0 12px #000,0 2px 0 #000; }
+#ti-pk { position:absolute; left:0; right:0; top:1190px; text-align:center; font-size:140px; color:#ffc83d; text-shadow:0 0 50px rgba(255,200,61,.5); }
+</style>
+<div id="root" data-composition-id="tuanibrahim" data-width="1080" data-height="1920" data-start="0" data-duration="15.700">
+
+<div class="hud"><span class="l">CALON 03 · TIMB. PRESIDEN</span><span class="r" id="tuanibrahim-hr">★ PILIHAN #1 PEMUDA</span></div>
+<div class="num" id="tuanibrahim-num" data-layout-ignore>03</div>
+<div class="ph" id="tuanibrahim-ph" style="height:720px" data-layout-allow-overlap><img id="tuanibrahim-img" src="assets/photos/tuanibrahim-cut.png" alt=""></div>
+<div class="plate" id="tuanibrahim-plate" data-layout-allow-overlap><div class="sk" style="border-color:#4fd8ff"></div><div class="in">
+ <div class="k nm" style="font-size:92px">TUAN IBRAHIM</div><div class="role" id="tuanibrahim-role">TIMB. PRESIDEN PAS</div>
+ <div id="tuanibrahim-stats"><div class="stat" id="tuanibrahim-st0"><span class="lb">JAWATAN</span><span class="bar"><i id="tuanibrahim-b0" style="width:75%;background:#4fd8ff"></i></span></div><div class="stat" id="tuanibrahim-st1"><span class="lb">PEMUDA PAS</span><span class="bar"><i id="tuanibrahim-b1" style="width:100%;background:#ffc83d"></i></span></div></div></div></div>
+<div class="tapi" id="tuanibrahim-tapi" data-layout-allow-overlap><div class="bg" style="background:#ff2d55"></div><div class="tx" style="color:#ffffff"><div class="t" style="color:#ffffff">TAPI…</div><div class="m">DIA PUN TOLAK</div><div class="s" id="tuanibrahim-ts" style="color:#ffffff"><span id="tuanibrahim-s1" style="opacity:0">“RAMAI LAGI TOKOH HEBAT”</span></div></div></div>
+<div class="chip" id="ti-c1" style="left:60px;top:760px;color:#4fd8ff">BEKAS MENTERI ALAM SEKITAR &amp; AIR</div><div id="ti-duo" data-layout-allow-overlap><div class="mono" id="ti-dt">DUA ORANG PALING ATAS PAS</div><div class="du" id="ti-d0" style="left:60px"><div class="sk"></div><img src="assets/photos/hadi-cut.png" alt=""><span class="n">PRESIDEN</span><div class="stamp" id="ti-x0" style="left:70px;top:200px;font-size:64px">TOLAK</div></div><div class="du" id="ti-d1" style="left:560px"><div class="sk"></div><img src="assets/photos/tuanibrahim-cut.png" alt=""><span class="n">TIMBALAN</span><div class="stamp" id="ti-x1" style="left:70px;top:200px;font-size:64px">TOLAK</div></div><div class="k" id="ti-pk">PELIK KAN?</div></div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tuanibrahim-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#tuanibrahim-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#tuanibrahim-ph",{scale:1},{scale:1.05,duration:15.70,ease:"none"},0.45);
+tl.fromTo("#tuanibrahim-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},0.9299999999999999);
+tl.fromTo("#tuanibrahim-st0",{opacity:0},{opacity:1,duration:.15},1.23);
+tl.fromTo("#tuanibrahim-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},2.15);
+tl.fromTo("#tuanibrahim-st1",{opacity:0},{opacity:1,duration:.15},1.23);
+tl.fromTo("#tuanibrahim-b1",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},5.87);
+tl.fromTo("#tuanibrahim-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},8.11);
+tl.to("#tuanibrahim-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},8.309999999999999);
+tl.fromTo("#ti-c1",{opacity:0,x:-60},{opacity:1,x:0,duration:.2},3.54);
+tl.fromTo("#tuanibrahim-s1",{opacity:0},{opacity:1,duration:.15},9.18);
+tl.to(["#tuanibrahim-ph","#tuanibrahim-plate","#tuanibrahim-tapi","#tuanibrahim-num","#ti-c1"],{opacity:0,duration:.25},11.55);
+tl.fromTo("#ti-duo",{opacity:0},{opacity:1,duration:.2},11.6);
+tl.fromTo("#ti-d0",{x:-500},{x:0,duration:.35,ease:"power4.out"},11.6);
+tl.fromTo("#ti-d1",{x:500},{x:0,duration:.35,ease:"power4.out"},11.7);
+tl.fromTo("#ti-x0",{opacity:0,scale:1.8,rotation:-12},{opacity:1,scale:1,rotation:-12,duration:.2,ease:"power4.out"},13.45);
+tl.fromTo("#ti-x1",{opacity:0,scale:1.8,rotation:-12},{opacity:1,scale:1,rotation:-12,duration:.2,ease:"power4.out"},14.02);
+tl.fromTo("#ti-pk",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},14.75);
+window.__timelines["tuanibrahim"] = tl;
+})();
+</script>
+</template>

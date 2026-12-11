@@ -1,0 +1,57 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+
+#pas-l { position:absolute; left:0; right:0; top:420px; text-align:center; font:700 40px "JetBrains Mono"; letter-spacing:10px; color:#9aa3c4; }
+#pas-n { position:absolute; left:0; right:0; top:480px; text-align:center; font-size:330px; color:#2ecc71; letter-spacing:-10px; text-shadow:0 0 80px rgba(46,204,113,.5); }
+#pas-w { position:absolute; left:340px; top:840px; width:400px; height:400px; }
+#pas-s { position:absolute; left:0; right:0; top:1280px; text-align:center; font-size:96px; }
+</style>
+<div id="root" data-composition-id="pas" data-width="1080" data-height="1920" data-start="0" data-duration="2.650">
+
+<div class="hud"><span class="l">PN · HARI INI</span><span class="r">PENGERUSI: PAS</span></div>
+<div id="pas-l">PENGERUSI PN</div>
+<div class="k" id="pas-n">PAS</div>
+<div id="pas-w"><svg width="400" height="400" viewBox="0 0 400 400"><circle cx="200" cy="200" r="170" fill="none" stroke="#2ecc71" stroke-width="34"/><line x1="200" y1="200" x2="200" y2="350" stroke="#2ecc71" stroke-width="26" stroke-linecap="round"/><line x1="200" y1="200" x2="70" y2="125" stroke="#2ecc71" stroke-width="26" stroke-linecap="round"/><line x1="200" y1="200" x2="330" y2="125" stroke="#2ecc71" stroke-width="26" stroke-linecap="round"/><circle cx="200" cy="200" r="46" fill="#2ecc71"/></svg></div>
+<div class="k" id="pas-s">PEGANG STERENG</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pas-l",{opacity:0},{opacity:1,duration:.2},0.05);
+tl.fromTo("#pas-n",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:.25,ease:"power4.out"},1.0);
+tl.fromTo("#pas-w",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},0.2);
+tl.to("#pas-w",{rotation:-35,duration:.35,ease:"power2.inOut"},1.56);
+tl.to("#pas-w",{rotation:20,duration:.4,ease:"power2.inOut"},2.0);
+tl.fromTo("#pas-s",{opacity:0,y:40},{opacity:1,y:0,duration:.25,ease:"power3.out"},1.56);
+window.__timelines["pas"] = tl;
+})();
+</script>
+</template>

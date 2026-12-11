@@ -1,0 +1,82 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+
+#cta-a { position:absolute; left:0; right:0; top:400px; text-align:center; font-size:80px; color:#4fd8ff; }
+#cta-b { position:absolute; left:0; right:0; top:480px; text-align:center; font-size:210px; letter-spacing:-8px; }
+#root .cs { position:absolute; overflow:hidden; }
+#root .cs .sk { position:absolute; inset:0; border:6px solid #2b3466; background:#11163a; transform:skewX(-6deg); }
+#root .cs img { position:absolute; left:0; right:0; top:14px; width:100%; height:560px; object-fit:cover; object-position:50% 0; }
+#root .cs .n { position:absolute; left:18px; bottom:10px; font:900 italic 36px "Inter"; line-height:1; text-shadow:0 0 12px #000,0 2px 0 #000; }
+#root .cs .n b { font-size:44px; color:#ffc83d; }
+#cta-cur { position:absolute; border:10px solid #ffc83d; box-shadow:0 0 40px rgba(255,200,61,.8); }
+#root .bub { position:absolute; background:#fff; color:#0a0d1f; font:900 46px "Inter"; padding:14px 30px; border-radius:40px; }
+#cta-tm { position:absolute; right:64px; top:196px; font:700 28px "JetBrains Mono"; color:#ffc83d; letter-spacing:3px; }
+</style>
+<div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-start="0" data-duration="6.050">
+
+<div class="hud"><span class="l">PRU16 · MOD: CALON PM · PN</span></div>
+<div id="cta-tm">⏱ <span id="cta-tv">10</span></div>
+<div class="k" id="cta-a">KAU PILIH</div>
+<div class="k" id="cta-b">SIAPA?</div>
+<div class="cs" id="cta-s0" style="left:60px;top:720px;width:306px;height:330px"><div class="sk"></div><img src="assets/photos/samsuri-cut.png" alt=""><span class="n"><b>01</b><br>SAMSURI</span></div><div class="cs" id="cta-s1" style="left:387px;top:720px;width:306px;height:330px"><div class="sk"></div><img src="assets/photos/hadi-cut.png" alt=""><span class="n"><b>02</b><br>HADI</span></div><div class="cs" id="cta-s2" style="left:714px;top:720px;width:306px;height:330px"><div class="sk"></div><img src="assets/photos/tuanibrahim-cut.png" alt=""><span class="n"><b>03</b><br>TUAN IBRAHIM</span></div><div class="cs" id="cta-s3" style="left:60px;top:1075px;width:470px;height:300px"><div class="sk"></div><img src="assets/photos/hamzah-cut.png" alt="" style="top:0;height:100%;object-position:50% 62%"><span class="n"><b>04</b><br>HAMZAH</span></div><div class="cs" id="cta-s4" style="left:550px;top:1075px;width:470px;height:300px"><div class="sk"></div><img src="assets/photos/sanusi-cut.png" alt=""><span class="n"><b>05</b><br>SANUSI</span></div>
+<div id="cta-cur" data-layout-allow-overlap style="left:60px;top:720px;width:306px;height:330px"></div>
+<div class="bub" id="cta-u1" style="left:640px;top:1400px">1!!</div>
+<div class="bub" id="cta-u2" style="left:90px;top:1400px">5 je 🔥</div>
+<div class="bub" id="cta-u3" style="left:380px;top:1400px">4</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cta-a",{opacity:0,y:-30},{opacity:1,y:0,duration:.25},0.41);
+tl.fromTo("#cta-b",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.25,ease:"power4.out"},0.96);
+tl.fromTo("#cta-cur",{opacity:0},{opacity:1,duration:.1},0.6);
+const C={v:10};const ce=document.getElementById("cta-tv");tl.fromTo(C,{v:10},{v:4,duration:5.5,ease:"none",onUpdate:()=>{ce.textContent=Math.ceil(C.v);}},0.4);
+tl.fromTo("#cta-s0",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},0.100);
+tl.fromTo("#cta-s1",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},0.220);
+tl.fromTo("#cta-s2",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},0.340);
+tl.fromTo("#cta-s3",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},0.460);
+tl.fromTo("#cta-s4",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},0.580);
+tl.to("#cta-cur",{x:0,y:0,width:306,height:330,duration:.12,ease:"power2.out"},1.580);
+tl.to("#cta-cur",{x:327,y:0,width:306,height:330,duration:.12,ease:"power2.out"},1.880);
+tl.to("#cta-cur",{x:654,y:0,width:306,height:330,duration:.12,ease:"power2.out"},2.180);
+tl.to("#cta-cur",{x:0,y:355,width:470,height:300,duration:.12,ease:"power2.out"},2.480);
+tl.to("#cta-cur",{x:490,y:355,width:470,height:300,duration:.12,ease:"power2.out"},2.780);
+tl.to("#cta-cur",{x:0,y:0,width:306,height:330,duration:.12,ease:"power2.out"},3.080);
+tl.to("#cta-cur",{x:327,y:0,width:306,height:330,duration:.12,ease:"power2.out"},3.380);
+tl.to("#cta-cur",{x:654,y:0,width:306,height:330,duration:.12,ease:"power2.out"},3.680);
+tl.to("#cta-cur",{x:0,y:355,width:470,height:300,duration:.12,ease:"power2.out"},3.980);
+tl.fromTo("#cta-u1",{opacity:0,scale:.4,y:40},{opacity:1,scale:1,y:0,duration:.25,ease:"back.out(2.5)"},3.05);
+tl.fromTo("#cta-u2",{opacity:0,scale:.4,y:40},{opacity:1,scale:1,y:0,duration:.25,ease:"back.out(2.5)"},3.45);
+tl.fromTo("#cta-u3",{opacity:0,scale:.4,y:40},{opacity:1,scale:1,y:0,duration:.25,ease:"back.out(2.5)"},3.85);
+window.__timelines["cta"] = tl;
+})();
+</script>
+</template>
