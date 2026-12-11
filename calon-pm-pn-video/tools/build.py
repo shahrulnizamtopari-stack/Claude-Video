@@ -357,7 +357,7 @@ sfx("whoosh", 102.6); sfx("slam", 103.24); sfx("blip", 104.12); sfx("slam", 105.
 NAMES = ["SAMSURI", "HADI", "TUAN IBRAHIM", "HAMZAH", "SANUSI"]
 pos = [(60, 720, 306, 330), (387, 720, 306, 330), (714, 720, 306, 330), (60, 1075, 470, 300), (550, 1075, 470, 300)]
 cells = []
-HZS = ' style="top:0;height:100%;object-position:50% 62%"'
+HZS = ' style="top:6px;left:24%;right:auto;width:52%;height:auto"'
 for i, (k, (x, y, w, h)) in enumerate(zip(ROSTER, pos)):
     cells.append(f'<div class="cs" id="cta-s{i}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="sk"></div>'
                  f'<img src="{PH}{k}-cut.png" alt=""{HZS if k == "hamzah" else ""}><span class="n"><b>0{i+1}</b><br>{NAMES[i]}</span></div>')
