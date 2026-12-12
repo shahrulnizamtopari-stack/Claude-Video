@@ -62,6 +62,28 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ---
 
+## 🔴🔵 Merah Biru Explainer (isu semasa, bantuan kerajaan, "duit")
+
+| Baki bertimbun | Jawapan rasmi |
+|---|---|
+| ![Merah Biru: bertimbun](docs/styles/merah-biru-sara-bertimbun.jpg) | ![Merah Biru: luput](docs/styles/merah-biru-sara-luput.jpg) |
+
+**Rupa:** skrin hitam dengan cahaya biru di atas dan grid halus. Warna **biru, merah, hitam, putih sahaja**. Label kecil
+berjarak luas, pill biru/merah/putih, kad kaca, kad komen netizen, satu nombor besar yang mengira dalam setiap babak,
+pill merah kekal di atas kanan (contoh "19 HARI LAGI"). Kapsyen satu baris di tengah bawah, perkataan jadi putih ikut suara.
+Ending ajak share (contoh "SHARE KAT FAMILY"), bukan undian.
+
+**Sesuai untuk:** isu semasa yang dekat dengan poket rakyat: bantuan kerajaan, harga, cukai, tarikh akhir, politik tempatan.
+Asal dari video **PRU16 Jaga Negara**, versi tambah baik: video **SARA**.
+
+**Contoh projek:** `sara-video/` ("SARA Bulanan Hangus 31.12")
+
+**Cara minta:**
+> "Buat video [topik] guna style **merah biru**."
+> "Macam video **SARA** / **PRU16** tu."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)
