@@ -1,0 +1,60 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#timbun-p { top:400px; }
+#timbun-n { top:500px; font:900 190px "Inter"; letter-spacing:-8px; line-height:1; color:#5b8cff; }
+#timbun-bars { position:absolute; left:100px; top:730px; width:880px; height:360px; }
+#root .bar { position:absolute; bottom:0; width:58px; border-radius:12px 12px 3px 3px; transform-origin:50% 100%; }
+#timbun-ax { position:absolute; left:100px; width:880px; top:1108px; font:900 28px "Inter"; letter-spacing:4px; color:#8a93ad; }
+#timbun-ax span { position:absolute; top:0; }
+</style>
+<div id="root" data-composition-id="timbun" data-width="1080" data-height="1920" data-start="0" data-duration="6.65">
+<div class="cam" id="timbun-cam" data-layout-allow-overlap>
+<div class="kick" id="timbun-k">CONTOH: BUJANG · RM50 SEBULAN</div>
+<div class="c" id="timbun-p"><span class="pill pw">✓ BAKI DIBAWA KE BULAN DEPAN</span></div>
+<div class="c" id="timbun-n">RM50</div>
+<div id="timbun-bars"><div class="bar" id="timbun-b0" style="left:0px;height:30px;background:#2f6bff;opacity:0.60"></div><div class="bar" id="timbun-b1" style="left:74px;height:60px;background:#2f6bff;opacity:0.63"></div><div class="bar" id="timbun-b2" style="left:148px;height:90px;background:#2f6bff;opacity:0.67"></div><div class="bar" id="timbun-b3" style="left:222px;height:120px;background:#2f6bff;opacity:0.70"></div><div class="bar" id="timbun-b4" style="left:296px;height:150px;background:#2f6bff;opacity:0.73"></div><div class="bar" id="timbun-b5" style="left:370px;height:180px;background:#2f6bff;opacity:0.77"></div><div class="bar" id="timbun-b6" style="left:444px;height:210px;background:#e5484d;opacity:0.80"></div><div class="bar" id="timbun-b7" style="left:518px;height:240px;background:#e5484d;opacity:0.83"></div><div class="bar" id="timbun-b8" style="left:592px;height:270px;background:#e5484d;opacity:0.86"></div><div class="bar" id="timbun-b9" style="left:666px;height:300px;background:#e5484d;opacity:0.90"></div><div class="bar" id="timbun-b10" style="left:740px;height:330px;background:#e5484d;opacity:0.93"></div><div class="bar" id="timbun-b11" style="left:814px;height:360px;background:#e5484d;opacity:0.96"></div></div>
+<div id="timbun-ax"><span style="left:4px">JAN</span><span style="left:372px">JUN</span><span style="left:818px">DIS</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#timbun-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#timbun-cam",{scale:1.035,duration:6.35,ease:"none"},0.28);
+tl.to("#timbun-cam",{opacity:0,duration:.16},6.480);
+tl.fromTo("#timbun-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.fromTo("#timbun-p",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},1.15);
+tl.fromTo("#timbun-n",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.1);
+tl.fromTo("#timbun-ax",{opacity:0},{opacity:1,duration:.3},0.3);
+tl.fromTo("#timbun-b0",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},2.5);
+tl.fromTo("#timbun-b1",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},2.786);
+tl.fromTo("#timbun-b2",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},3.073);
+tl.fromTo("#timbun-b3",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},3.359);
+tl.fromTo("#timbun-b4",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},3.645);
+tl.fromTo("#timbun-b5",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},3.932);
+tl.fromTo("#timbun-b6",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},4.218);
+tl.fromTo("#timbun-b7",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},4.505);
+tl.fromTo("#timbun-b8",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},4.791);
+tl.fromTo("#timbun-b9",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},5.077);
+tl.fromTo("#timbun-b10",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},5.364);
+tl.fromTo("#timbun-b11",{scaleY:0},{scaleY:1,duration:.32,ease:"back.out(1.6)"},5.65);
+{const el=document.querySelector("#timbun-n");const o={v:50};tl.fromTo(o,{v:50},{v:600,duration:3.45,ease:"none",onUpdate:()=>{const v=o.v;el.textContent="RM"+(Math.round(v/50)*50);}},2.5);}
+tl.to("#timbun-n",{color:"#e5484d",textShadow:"0 0 80px rgba(229,72,77,.55)",duration:1.2},3.932);
+tl.fromTo("#timbun-n",{scale:1},{scale:1.12,duration:.16,yoyo:true,repeat:1},5.7);
+
+window.__timelines["timbun"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#030407; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter",sans-serif; }
+#bg { position:absolute; inset:0; background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%); }
+#grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px); background-size:54px 54px; }
+.blob { position:absolute; width:1100px; height:1100px; border-radius:50%; }
+#b-blue { left:-240px; top:200px; background:radial-gradient(circle,rgba(47,107,255,.38),transparent 62%); }
+#b-red { left:300px; top:700px; background:radial-gradient(circle,rgba(201,60,69,.42),transparent 62%); opacity:0; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.6)); z-index:20; }
+#topbar { position:absolute; left:64px; top:236px; font:900 28px "Inter"; letter-spacing:5px; color:#8a93ad; z-index:12; }
+#topbar i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#e5484d; margin-right:14px; vertical-align:2px; }
+#clock { position:absolute; right:56px; top:220px; font:900 28px "Inter"; letter-spacing:2px; color:#fff; background:rgba(229,72,77,.18); border:2px solid rgba(229,72,77,.75); padding:12px 22px; border-radius:60px; z-index:12; }
+#clock i { display:inline-block; width:12px; height:12px; border-radius:50%; background:#e5484d; margin-right:10px; vertical-align:1px; }
+#captions { z-index:15; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="53.5" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div id="grid" data-layout-ignore></div>
+  <div class="blob" id="b-blue" data-layout-ignore></div>
+  <div class="blob" id="b-red" data-layout-ignore></div>
+  <div id="topbar"><i></i>SARA 2026 · ISU SEMASA</div>
+  <div id="clock"><i></i>19 HARI LAGI</div>
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="4.62" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="tanya" data-composition-id="tanya" data-composition-src="compositions/tanya.html" data-start="4.62" data-duration="2.18" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="siapa" data-composition-id="siapa" data-composition-src="compositions/siapa.html" data-start="6.8" data-duration="4.65" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="berapa" data-composition-id="berapa" data-composition-src="compositions/berapa.html" data-start="11.45" data-duration="5.65" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="timbun" data-composition-id="timbun" data-composition-src="compositions/timbun.html" data-start="17.1" data-duration="6.65" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="luput" data-composition-id="luput" data-composition-src="compositions/luput.html" data-start="23.75" data-duration="5.95" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="guna" data-composition-id="guna" data-composition-src="compositions/guna.html" data-start="29.7" data-duration="5.70" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="beli" data-composition-id="beli" data-composition-src="compositions/beli.html" data-start="35.4" data-duration="5.70" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="cara" data-composition-id="cara" data-composition-src="compositions/cara.html" data-start="41.1" data-duration="6.15" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="share" data-composition-id="share" data-composition-src="compositions/share.html" data-start="47.25" data-duration="6.25" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="53.5" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="vig" data-layout-ignore></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="50.72" data-track-index="4" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="53.5" data-track-index="5" data-volume="0.5"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// slow drift of the blobs (finite yoyo)
+tl.fromTo("#b-blue",{x:0,y:0},{x:260,y:-120,duration:13.38,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#b-red",{x:0,y:0},{x:-220,y:160,duration:13.38,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+// red follows the story: threads doubt, pile-up, the expiry
+tl.to("#b-red",{opacity:.7,duration:.4},4.6);
+tl.to("#b-red",{opacity:0,duration:.5},6.8);
+tl.to("#b-red",{opacity:.5,duration:1.2},20.5);
+tl.to("#b-red",{opacity:0,duration:.4},23.75);
+tl.to("#b-red",{opacity:1,duration:.4},28.2);
+tl.to("#b-blue",{opacity:.25,duration:.4},28.2);
+tl.to("#b-red",{opacity:0,duration:.6},29.7);
+tl.to("#b-blue",{opacity:1,duration:.6},29.7);
+// clock pill: in, pulse on "sembilan belas hari", flare on "luput"
+tl.set("#clock",{opacity:1,scale:1,backgroundColor:"rgba(229,72,77,.18)"},0);
+tl.to("#clock",{scale:1.25,duration:.18,yoyo:true,repeat:1,ease:"power2.out"},3.05);
+tl.to("#clock",{backgroundColor:"rgba(229,72,77,.9)",duration:.25},3.05);
+tl.to("#clock",{backgroundColor:"rgba(229,72,77,.18)",duration:.6},3.6);
+tl.to("#clock",{scale:1.2,duration:.16,yoyo:true,repeat:1},28.36);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
