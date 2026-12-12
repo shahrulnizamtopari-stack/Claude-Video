@@ -1,4 +1,4 @@
-# Riset: "Duit SARA dalam IC hangus 31 Disember" (11 Dis 2026)
+# Riset: "Duit SARA dalam IC hangus 31 Disember" (11–12 Dis 2026)
 
 ✅ = disokong sumber kukuh · ⚠️ = betul tapi perlu hedge / label · ❌ = jangan guna
 
@@ -40,3 +40,35 @@ Kiraan hari: hari ini 11 Dis 2026 → 20 hari lagi sampai 31 Dis. Kalau video na
 - https://www.businesstoday.com.my/2026/10/09/budget-2027-rm100-sara-madani-payments-set-for-aidilfitri-merdeka/
 - https://says.com/my/news/belanjawan2027-malaysians-aged-18-and-above-to-receive-rm100-sara-credit-twice-next-year
 - https://soyacincau.com/2026/10/09/budget-2027-rm200-sara-madani-monthly-str-sara-up-to-rm150/
+
+---
+
+# FOKUS VIDEO (kemas kini 12 Dis): SARA BULANAN untuk penerima STR
+
+Pengguna maksudkan SARA bulanan, bukan RM100 SARA Untuk Semua. Sumber utama: FAQ rasmi SARA 2026, HASiL,
+"Tarikh dikeluarkan: 04/11/2026" (bantuantunai.hasil.gov.my, teks diekstrak dari PDF).
+
+| Dakwaan | Status | Nota / sumber |
+|---|---|---|
+| SARA bulanan untuk penerima lulus STR 2026 (Isi Rumah, Bujang, Warga Emas Tiada Pasangan), Jan–Dis 2026, masuk MyKad, tanpa tunai | ✅ | FAQ HASiL S4. |
+| Kadar: Isi Rumah RM100/bln (RM1,200), eKasih RM200 (RM2,400) · Warga Emas Tiada Pasangan RM50 (RM600), eKasih RM150 (RM1,800) · Bujang 21–59 RM50 (RM600), eKasih RM100 (RM1,200) | ✅ | FAQ HASiL S5, jadual. Nota: amaun ikut bila STR diluluskan (lulus lewat = kurang bulan). |
+| "Baki elaun bulanan yang tidak habis digunakan akan dibawa ke bulan-bulan seterusnya… sebarang baki… pada akhir tempoh program iaitu 31 Disember 2026 akan luput secara automatik." | ✅ | FAQ HASiL S16, S17 (petikan tepat). Ini teras video: baki bertimbun sepanjang tahun, hangus sekali gus. |
+| Hampir 9 juta penerima SARA bulanan | ✅ | MOF petikan akhbar 19 Okt 2026 ("hampir sembilan juta rakyat layak menerima SARA secara bulanan"). Awal tahun: 5 juta isi rumah & warga emas (9 Jan) + 3.1 juta bujang (16 Jan), sara.gov.my. |
+| Kadar penggunaan 99.7%, nilai transaksi RM5.2 bilion, setakat Sept 2026 | ✅ | MOF 19 Okt 2026. VO sebut "kadar penggunaan", jangan tafsir sebagai "% orang". |
+| Peruntukan STR + SARA 2026 RM15 bilion | ✅ | MOF 19 Okt. Gabungan STR + SARA, bukan SARA sahaja. Tidak guna dalam VO. |
+| 15 kategori: beras, roti, telur, minyak masak, tepung, biskut, mi segera, minuman, makanan dalam tin, bahan perasa, kebersihan diri, kebersihan rumah, ubat-ubatan, barangan persekolahan, makanan sejuk beku | ✅ | FAQ HASiL S12. Barang sekolah = sesuai stok untuk sesi sekolah baru. |
+| Lebih 15,000 kedai & pasar raya | ✅ | sara.gov.my laman utama (Dis 2026). Rakan niaga ikut FAQ S10: Mydin, Giant, Econsave, 99 Speedmart, Lotus's dll + pasar mini bebas. VO "lebih lima belas ribu kedai". |
+| Hanya MyKad penerima; beli melebihi baki atau luar kategori, bayar sendiri | ✅ | FAQ S13, S15, S18. |
+| Semak baki: sara.gov.my, aplikasi, resit (cetak baki sebelum & selepas) | ✅ | FAQ S14. |
+| Baki SARA bulanan yang luput disalur ke projek lain | ❌ | Kenyataan menteri 5 Dis merujuk SARA Untuk Semua. Jangan guna untuk SARA bulanan. |
+| Statistik baki SARA bulanan yang belum guna | ❌ | Tiada sumber. |
+| 2027: penerima STR dapat SARA sehingga RM150 sebulan (RM1,800 setahun), peruntukan STR+SARA RM16 bilion | ✅ | Bajet 2027, 9 Okt 2026 (RinggitPlus, soyacincau, The Vibes). VO "sampai seratus lima puluh sebulan". |
+
+Kiraan hari: 12 Dis → 19 hari ke 31 Dis. VO guna "tak sampai tiga minggu" supaya tak basi.
+
+Sumber tambahan:
+- https://bantuantunai.hasil.gov.my/FAQ/FAQ%20SUMBANGAN%20ASAS%20RAHMAH%20(SARA)%202026.pdf
+- https://sara.gov.my/
+- https://www.mof.gov.my/portal/ms/berita/akhbar/hampir-rm11-bilion-str-sara-disalur-kepada-penerima-layak-setakat-september-2026-mof
+- https://mof.gov.my/portal/ms/berita/akhbar/sara-bulanan-dikreditkan-hari-ini
+- https://ringgitplus.com/ms/blog/berita-kewangan-peribadi/belanjawan-2027-penerima-str-dapat-sara-sehingga-rm150-sebulan.html
