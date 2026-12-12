@@ -397,7 +397,7 @@ function shop(p, t) {    // a row of shophouses: wood + attap (old) or brick + t
     if (brick) { const win = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.1, 0.01), std(0xf2ead8, 0.6)); win.position.set(0, 0.42, 0.305); u.add(win); }
     else { const awn = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.015, 0.16), roofM); awn.position.set(0, 0.3, 0.36); awn.rotation.x = 0.35; u.add(awn); }
   }
-  if (p.burn) g.add(flames({ s: 1.0, n: 26 * n, w: 0.52 * n }, t));
+  if (p.burn) { const f = flames({ n: 30 * n, w: 0.52 * n }, t); f.scale.set(1, 1.8, 1.4); g.add(f); }
   return shadowAll(g);
 }
 

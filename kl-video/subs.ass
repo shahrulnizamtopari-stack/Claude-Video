@@ -1,0 +1,267 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 360
+PlayResY: 640
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter Medium,19,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,44,64,185,1
+Style: Halo,Inter Medium,19,&HFF000000,&HFF000000,&H50000000,&HFF000000,0,0,0,0,100,100,0.4,0,1,4,0,2,44,64,185,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.25,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kuala Lumpur hari ni ada
+Dialogue: 1,0:00:00.00,0:00:00.25,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kuala{\c&HFFFFFF&} Lumpur hari ni ada
+Dialogue: 0,0:00:00.25,0:00:00.51,Halo,,0,0,0,,{\blur9}Kuala Lumpur hari ni ada
+Dialogue: 1,0:00:00.25,0:00:00.51,Sub,,0,0,0,,Kuala {\c&H8AD6F2&}Lumpur{\c&HFFFFFF&} hari ni ada
+Dialogue: 0,0:00:00.51,0:00:00.76,Halo,,0,0,0,,{\blur9}Kuala Lumpur hari ni ada
+Dialogue: 1,0:00:00.51,0:00:00.76,Sub,,0,0,0,,Kuala Lumpur {\c&H8AD6F2&}hari{\c&HFFFFFF&} ni ada
+Dialogue: 0,0:00:00.76,0:00:00.89,Halo,,0,0,0,,{\blur9}Kuala Lumpur hari ni ada
+Dialogue: 1,0:00:00.76,0:00:00.89,Sub,,0,0,0,,Kuala Lumpur hari {\c&H8AD6F2&}ni{\c&HFFFFFF&} ada
+Dialogue: 0,0:00:00.89,0:00:01.14,Halo,,0,0,0,,{\blur9}Kuala Lumpur hari ni ada
+Dialogue: 1,0:00:00.89,0:00:01.14,Sub,,0,0,0,,Kuala Lumpur hari ni {\c&H8AD6F2&}ada{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.14,0:00:01.40,Halo,,0,0,0,,{\fad(140,0)}{\blur9}lebih 2 juta orang
+Dialogue: 1,0:00:01.14,0:00:01.40,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}lebih{\c&HFFFFFF&} 2 juta orang
+Dialogue: 0,0:00:01.40,0:00:01.78,Halo,,0,0,0,,{\blur9}lebih 2 juta orang
+Dialogue: 1,0:00:01.40,0:00:01.78,Sub,,0,0,0,,lebih {\c&H8AD6F2&}2 juta{\c&HFFFFFF&} orang
+Dialogue: 0,0:00:01.78,0:00:02.16,Halo,,0,0,0,,{\blur9}lebih 2 juta orang
+Dialogue: 1,0:00:01.78,0:00:02.16,Sub,,0,0,0,,lebih 2 juta {\c&H8AD6F2&}orang{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.16,0:00:02.42,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:02.16,0:00:02.42,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tapi{\c&HFFFFFF&} dia bermula dengan 87 pelombong
+Dialogue: 0,0:00:02.42,0:00:02.55,Halo,,0,0,0,,{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:02.42,0:00:02.55,Sub,,0,0,0,,Tapi {\c&H8AD6F2&}dia{\c&HFFFFFF&} bermula dengan 87 pelombong
+Dialogue: 0,0:00:02.55,0:00:02.93,Halo,,0,0,0,,{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:02.55,0:00:02.93,Sub,,0,0,0,,Tapi dia {\c&H8AD6F2&}bermula{\c&HFFFFFF&} dengan 87 pelombong
+Dialogue: 0,0:00:02.93,0:00:03.19,Halo,,0,0,0,,{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:02.93,0:00:03.19,Sub,,0,0,0,,Tapi dia bermula {\c&H8AD6F2&}dengan{\c&HFFFFFF&} 87 pelombong
+Dialogue: 0,0:00:03.19,0:00:03.96,Halo,,0,0,0,,{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:03.19,0:00:03.96,Sub,,0,0,0,,Tapi dia bermula dengan {\c&H8AD6F2&}87{\c&HFFFFFF&} pelombong
+Dialogue: 0,0:00:03.96,0:00:04.70,Halo,,0,0,0,,{\blur9}Tapi dia bermula dengan 87 pelombong
+Dialogue: 1,0:00:03.96,0:00:04.70,Sub,,0,0,0,,Tapi dia bermula dengan 87 {\c&H8AD6F2&}pelombong{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.70,0:00:04.84,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dan dalam masa sebulan
+Dialogue: 1,0:00:04.70,0:00:04.84,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dan{\c&HFFFFFF&} dalam masa sebulan
+Dialogue: 0,0:00:04.84,0:00:05.12,Halo,,0,0,0,,{\blur9}Dan dalam masa sebulan
+Dialogue: 1,0:00:04.84,0:00:05.12,Sub,,0,0,0,,Dan {\c&H8AD6F2&}dalam{\c&HFFFFFF&} masa sebulan
+Dialogue: 0,0:00:05.12,0:00:05.40,Halo,,0,0,0,,{\blur9}Dan dalam masa sebulan
+Dialogue: 1,0:00:05.12,0:00:05.40,Sub,,0,0,0,,Dan dalam {\c&H8AD6F2&}masa{\c&HFFFFFF&} sebulan
+Dialogue: 0,0:00:05.40,0:00:05.96,Halo,,0,0,0,,{\blur9}Dan dalam masa sebulan
+Dialogue: 1,0:00:05.40,0:00:05.96,Sub,,0,0,0,,Dan dalam masa {\c&H8AD6F2&}sebulan{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.96,0:00:06.71,Halo,,0,0,0,,{\fad(140,0)}{\blur9}69 daripada mereka mati
+Dialogue: 1,0:00:05.96,0:00:06.71,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}69{\c&HFFFFFF&} daripada mereka mati
+Dialogue: 0,0:00:06.71,0:00:07.14,Halo,,0,0,0,,{\blur9}69 daripada mereka mati
+Dialogue: 1,0:00:06.71,0:00:07.14,Sub,,0,0,0,,69 {\c&H8AD6F2&}daripada{\c&HFFFFFF&} mereka mati
+Dialogue: 0,0:00:07.14,0:00:07.46,Halo,,0,0,0,,{\blur9}69 daripada mereka mati
+Dialogue: 1,0:00:07.14,0:00:07.46,Sub,,0,0,0,,69 daripada {\c&H8AD6F2&}mereka{\c&HFFFFFF&} mati
+Dialogue: 0,0:00:07.46,0:00:07.83,Halo,,0,0,0,,{\blur9}69 daripada mereka mati
+Dialogue: 1,0:00:07.46,0:00:07.83,Sub,,0,0,0,,69 daripada mereka {\c&H8AD6F2&}mati{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.83,0:00:09.26,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1857
+Dialogue: 1,0:00:07.83,0:00:09.26,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1857{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.26,0:00:09.59,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Raja Abdullah hantar mereka
+Dialogue: 1,0:00:09.26,0:00:09.59,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Raja{\c&HFFFFFF&} Abdullah hantar mereka
+Dialogue: 0,0:00:09.59,0:00:10.08,Halo,,0,0,0,,{\blur9}Raja Abdullah hantar mereka
+Dialogue: 1,0:00:09.59,0:00:10.08,Sub,,0,0,0,,Raja {\c&H8AD6F2&}Abdullah{\c&HFFFFFF&} hantar mereka
+Dialogue: 0,0:00:10.08,0:00:10.40,Halo,,0,0,0,,{\blur9}Raja Abdullah hantar mereka
+Dialogue: 1,0:00:10.08,0:00:10.40,Sub,,0,0,0,,Raja Abdullah {\c&H8AD6F2&}hantar{\c&HFFFFFF&} mereka
+Dialogue: 0,0:00:10.40,0:00:10.90,Halo,,0,0,0,,{\blur9}Raja Abdullah hantar mereka
+Dialogue: 1,0:00:10.40,0:00:10.90,Sub,,0,0,0,,Raja Abdullah hantar {\c&H8AD6F2&}mereka{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.90,0:00:11.06,Halo,,0,0,0,,{\fad(140,0)}{\blur9}naik Sungai Klang
+Dialogue: 1,0:00:10.90,0:00:11.06,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}naik{\c&HFFFFFF&} Sungai Klang
+Dialogue: 0,0:00:11.06,0:00:11.39,Halo,,0,0,0,,{\blur9}naik Sungai Klang
+Dialogue: 1,0:00:11.06,0:00:11.39,Sub,,0,0,0,,naik {\c&H8AD6F2&}Sungai{\c&HFFFFFF&} Klang
+Dialogue: 0,0:00:11.39,0:00:11.66,Halo,,0,0,0,,{\blur9}naik Sungai Klang
+Dialogue: 1,0:00:11.39,0:00:11.66,Sub,,0,0,0,,naik Sungai {\c&H8AD6F2&}Klang{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.66,0:00:11.97,Halo,,0,0,0,,{\fad(140,0)}{\blur9}cari bijih timah
+Dialogue: 1,0:00:11.66,0:00:11.97,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}cari{\c&HFFFFFF&} bijih timah
+Dialogue: 0,0:00:11.97,0:00:12.28,Halo,,0,0,0,,{\blur9}cari bijih timah
+Dialogue: 1,0:00:11.97,0:00:12.28,Sub,,0,0,0,,cari {\c&H8AD6F2&}bijih{\c&HFFFFFF&} timah
+Dialogue: 0,0:00:12.28,0:00:12.80,Halo,,0,0,0,,{\blur9}cari bijih timah
+Dialogue: 1,0:00:12.28,0:00:12.80,Sub,,0,0,0,,cari bijih {\c&H8AD6F2&}timah{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.80,0:00:13.22,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Mereka mendarat di kuala berlumpur
+Dialogue: 1,0:00:12.80,0:00:13.22,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Mereka{\c&HFFFFFF&} mendarat di kuala berlumpur
+Dialogue: 0,0:00:13.22,0:00:13.64,Halo,,0,0,0,,{\blur9}Mereka mendarat di kuala berlumpur
+Dialogue: 1,0:00:13.22,0:00:13.64,Sub,,0,0,0,,Mereka {\c&H8AD6F2&}mendarat{\c&HFFFFFF&} di kuala berlumpur
+Dialogue: 0,0:00:13.64,0:00:13.79,Halo,,0,0,0,,{\blur9}Mereka mendarat di kuala berlumpur
+Dialogue: 1,0:00:13.64,0:00:13.79,Sub,,0,0,0,,Mereka mendarat {\c&H8AD6F2&}di{\c&HFFFFFF&} kuala berlumpur
+Dialogue: 0,0:00:13.79,0:00:14.07,Halo,,0,0,0,,{\blur9}Mereka mendarat di kuala berlumpur
+Dialogue: 1,0:00:13.79,0:00:14.07,Sub,,0,0,0,,Mereka mendarat di {\c&H8AD6F2&}kuala{\c&HFFFFFF&} berlumpur
+Dialogue: 0,0:00:14.07,0:00:14.64,Halo,,0,0,0,,{\blur9}Mereka mendarat di kuala berlumpur
+Dialogue: 1,0:00:14.07,0:00:14.64,Sub,,0,0,0,,Mereka mendarat di kuala {\c&H8AD6F2&}berlumpur{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.64,0:00:14.98,Halo,,0,0,0,,{\fad(140,0)}{\blur9}tempat Sungai Gombak bertemu
+Dialogue: 1,0:00:14.64,0:00:14.98,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}tempat{\c&HFFFFFF&} Sungai Gombak bertemu
+Dialogue: 0,0:00:14.98,0:00:15.31,Halo,,0,0,0,,{\blur9}tempat Sungai Gombak bertemu
+Dialogue: 1,0:00:14.98,0:00:15.31,Sub,,0,0,0,,tempat {\c&H8AD6F2&}Sungai{\c&HFFFFFF&} Gombak bertemu
+Dialogue: 0,0:00:15.31,0:00:15.65,Halo,,0,0,0,,{\blur9}tempat Sungai Gombak bertemu
+Dialogue: 1,0:00:15.31,0:00:15.65,Sub,,0,0,0,,tempat Sungai {\c&H8AD6F2&}Gombak{\c&HFFFFFF&} bertemu
+Dialogue: 0,0:00:15.65,0:00:16.15,Halo,,0,0,0,,{\blur9}tempat Sungai Gombak bertemu
+Dialogue: 1,0:00:15.65,0:00:16.15,Sub,,0,0,0,,tempat Sungai Gombak {\c&H8AD6F2&}bertemu{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.15,0:00:16.49,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Sungai Klang
+Dialogue: 1,0:00:16.15,0:00:16.49,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Sungai{\c&HFFFFFF&} Klang
+Dialogue: 0,0:00:16.49,0:00:16.66,Halo,,0,0,0,,{\blur9}Sungai Klang
+Dialogue: 1,0:00:16.49,0:00:16.66,Sub,,0,0,0,,Sungai {\c&H8AD6F2&}Klang{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.66,0:00:16.99,Halo,,0,0,0,,{\fad(140,0)}{\blur9}lalu masuk hutan Ampang
+Dialogue: 1,0:00:16.66,0:00:16.99,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}lalu{\c&HFFFFFF&} masuk hutan Ampang
+Dialogue: 0,0:00:16.99,0:00:17.33,Halo,,0,0,0,,{\blur9}lalu masuk hutan Ampang
+Dialogue: 1,0:00:16.99,0:00:17.33,Sub,,0,0,0,,lalu {\c&H8AD6F2&}masuk{\c&HFFFFFF&} hutan Ampang
+Dialogue: 0,0:00:17.33,0:00:17.66,Halo,,0,0,0,,{\blur9}lalu masuk hutan Ampang
+Dialogue: 1,0:00:17.33,0:00:17.66,Sub,,0,0,0,,lalu masuk {\c&H8AD6F2&}hutan{\c&HFFFFFF&} Ampang
+Dialogue: 0,0:00:17.66,0:00:18.20,Halo,,0,0,0,,{\blur9}lalu masuk hutan Ampang
+Dialogue: 1,0:00:17.66,0:00:18.20,Sub,,0,0,0,,lalu masuk hutan {\c&H8AD6F2&}Ampang{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.20,0:00:18.52,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Hutan tu penuh malaria
+Dialogue: 1,0:00:18.20,0:00:18.52,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Hutan{\c&HFFFFFF&} tu penuh malaria
+Dialogue: 0,0:00:18.52,0:00:18.69,Halo,,0,0,0,,{\blur9}Hutan tu penuh malaria
+Dialogue: 1,0:00:18.52,0:00:18.69,Sub,,0,0,0,,Hutan {\c&H8AD6F2&}tu{\c&HFFFFFF&} penuh malaria
+Dialogue: 0,0:00:18.69,0:00:19.01,Halo,,0,0,0,,{\blur9}Hutan tu penuh malaria
+Dialogue: 1,0:00:18.69,0:00:19.01,Sub,,0,0,0,,Hutan tu {\c&H8AD6F2&}penuh{\c&HFFFFFF&} malaria
+Dialogue: 0,0:00:19.01,0:00:19.63,Halo,,0,0,0,,{\blur9}Hutan tu penuh malaria
+Dialogue: 1,0:00:19.01,0:00:19.63,Sub,,0,0,0,,Hutan tu penuh {\c&H8AD6F2&}malaria{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.63,0:00:19.91,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tapi Raja Abdullah hantar 150
+Dialogue: 1,0:00:19.63,0:00:19.91,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tapi{\c&HFFFFFF&} Raja Abdullah hantar 150
+Dialogue: 0,0:00:19.91,0:00:20.20,Halo,,0,0,0,,{\blur9}Tapi Raja Abdullah hantar 150
+Dialogue: 1,0:00:19.91,0:00:20.20,Sub,,0,0,0,,Tapi {\c&H8AD6F2&}Raja{\c&HFFFFFF&} Abdullah hantar 150
+Dialogue: 0,0:00:20.20,0:00:20.63,Halo,,0,0,0,,{\blur9}Tapi Raja Abdullah hantar 150
+Dialogue: 1,0:00:20.20,0:00:20.63,Sub,,0,0,0,,Tapi Raja {\c&H8AD6F2&}Abdullah{\c&HFFFFFF&} hantar 150
+Dialogue: 0,0:00:20.63,0:00:20.91,Halo,,0,0,0,,{\blur9}Tapi Raja Abdullah hantar 150
+Dialogue: 1,0:00:20.63,0:00:20.91,Sub,,0,0,0,,Tapi Raja Abdullah {\c&H8AD6F2&}hantar{\c&HFFFFFF&} 150
+Dialogue: 0,0:00:20.91,0:00:21.91,Halo,,0,0,0,,{\blur9}Tapi Raja Abdullah hantar 150
+Dialogue: 1,0:00:20.91,0:00:21.91,Sub,,0,0,0,,Tapi Raja Abdullah hantar {\c&H8AD6F2&}150{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.91,0:00:22.20,Halo,,0,0,0,,{\fad(140,0)}{\blur9}orang lagi
+Dialogue: 1,0:00:21.91,0:00:22.20,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}orang{\c&HFFFFFF&} lagi
+Dialogue: 0,0:00:22.20,0:00:22.63,Halo,,0,0,0,,{\blur9}orang lagi
+Dialogue: 1,0:00:22.20,0:00:22.63,Sub,,0,0,0,,orang {\c&H8AD6F2&}lagi{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.63,0:00:22.79,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dua tahun kemudian
+Dialogue: 1,0:00:22.63,0:00:22.79,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dua{\c&HFFFFFF&} tahun kemudian
+Dialogue: 0,0:00:22.79,0:00:23.09,Halo,,0,0,0,,{\blur9}Dua tahun kemudian
+Dialogue: 1,0:00:22.79,0:00:23.09,Sub,,0,0,0,,Dua {\c&H8AD6F2&}tahun{\c&HFFFFFF&} kemudian
+Dialogue: 0,0:00:23.09,0:00:23.71,Halo,,0,0,0,,{\blur9}Dua tahun kemudian
+Dialogue: 1,0:00:23.09,0:00:23.71,Sub,,0,0,0,,Dua tahun {\c&H8AD6F2&}kemudian{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.71,0:00:24.06,Halo,,0,0,0,,{\fad(140,0)}{\blur9}timah pertama keluar
+Dialogue: 1,0:00:23.71,0:00:24.06,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}timah{\c&HFFFFFF&} pertama keluar
+Dialogue: 0,0:00:24.06,0:00:24.59,Halo,,0,0,0,,{\blur9}timah pertama keluar
+Dialogue: 1,0:00:24.06,0:00:24.59,Sub,,0,0,0,,timah {\c&H8AD6F2&}pertama{\c&HFFFFFF&} keluar
+Dialogue: 0,0:00:24.59,0:00:25.04,Halo,,0,0,0,,{\blur9}timah pertama keluar
+Dialogue: 1,0:00:24.59,0:00:25.04,Sub,,0,0,0,,timah pertama {\c&H8AD6F2&}keluar{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.04,0:00:25.60,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Peniaga datang
+Dialogue: 1,0:00:25.04,0:00:25.60,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Peniaga{\c&HFFFFFF&} datang
+Dialogue: 0,0:00:25.60,0:00:26.11,Halo,,0,0,0,,{\blur9}Peniaga datang
+Dialogue: 1,0:00:25.60,0:00:26.11,Sub,,0,0,0,,Peniaga {\c&H8AD6F2&}datang{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.11,0:00:26.47,Halo,,0,0,0,,{\fad(140,0)}{\blur9}kedai tumbuh
+Dialogue: 1,0:00:26.11,0:00:26.47,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}kedai{\c&HFFFFFF&} tumbuh
+Dialogue: 0,0:00:26.47,0:00:26.83,Halo,,0,0,0,,{\blur9}kedai tumbuh
+Dialogue: 1,0:00:26.47,0:00:26.83,Sub,,0,0,0,,kedai {\c&H8AD6F2&}tumbuh{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.83,0:00:27.01,Halo,,0,0,0,,{\fad(140,0)}{\blur9}dan kuala tu dikenali sebagai
+Dialogue: 1,0:00:26.83,0:00:27.01,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}dan{\c&HFFFFFF&} kuala tu dikenali sebagai
+Dialogue: 0,0:00:27.01,0:00:27.37,Halo,,0,0,0,,{\blur9}dan kuala tu dikenali sebagai
+Dialogue: 1,0:00:27.01,0:00:27.37,Sub,,0,0,0,,dan {\c&H8AD6F2&}kuala{\c&HFFFFFF&} tu dikenali sebagai
+Dialogue: 0,0:00:27.37,0:00:27.55,Halo,,0,0,0,,{\blur9}dan kuala tu dikenali sebagai
+Dialogue: 1,0:00:27.37,0:00:27.55,Sub,,0,0,0,,dan kuala {\c&H8AD6F2&}tu{\c&HFFFFFF&} dikenali sebagai
+Dialogue: 0,0:00:27.55,0:00:28.26,Halo,,0,0,0,,{\blur9}dan kuala tu dikenali sebagai
+Dialogue: 1,0:00:27.55,0:00:28.26,Sub,,0,0,0,,dan kuala tu {\c&H8AD6F2&}dikenali{\c&HFFFFFF&} sebagai
+Dialogue: 0,0:00:28.26,0:00:28.80,Halo,,0,0,0,,{\blur9}dan kuala tu dikenali sebagai
+Dialogue: 1,0:00:28.26,0:00:28.80,Sub,,0,0,0,,dan kuala tu dikenali {\c&H8AD6F2&}sebagai{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.80,0:00:29.16,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kuala Lumpur
+Dialogue: 1,0:00:28.80,0:00:29.16,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kuala{\c&HFFFFFF&} Lumpur
+Dialogue: 0,0:00:29.16,0:00:29.66,Halo,,0,0,0,,{\blur9}Kuala Lumpur
+Dialogue: 1,0:00:29.16,0:00:29.66,Sub,,0,0,0,,Kuala {\c&H8AD6F2&}Lumpur{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.66,0:00:30.26,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kemudian
+Dialogue: 1,0:00:29.66,0:00:30.26,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kemudian{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.26,0:00:30.58,Halo,,0,0,0,,{\fad(140,0)}{\blur9}perang saudara
+Dialogue: 1,0:00:30.26,0:00:30.58,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}perang{\c&HFFFFFF&} saudara
+Dialogue: 0,0:00:30.58,0:00:31.21,Halo,,0,0,0,,{\blur9}perang saudara
+Dialogue: 1,0:00:30.58,0:00:31.21,Sub,,0,0,0,,perang {\c&H8AD6F2&}saudara{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.21,0:00:32.77,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1872
+Dialogue: 1,0:00:31.21,0:00:32.77,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1872{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.77,0:00:33.10,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kuala Lumpur ditawan dan dibakar
+Dialogue: 1,0:00:32.77,0:00:33.10,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kuala{\c&HFFFFFF&} Lumpur ditawan dan dibakar
+Dialogue: 0,0:00:33.10,0:00:33.43,Halo,,0,0,0,,{\blur9}Kuala Lumpur ditawan dan dibakar
+Dialogue: 1,0:00:33.10,0:00:33.43,Sub,,0,0,0,,Kuala {\c&H8AD6F2&}Lumpur{\c&HFFFFFF&} ditawan dan dibakar
+Dialogue: 0,0:00:33.43,0:00:33.92,Halo,,0,0,0,,{\blur9}Kuala Lumpur ditawan dan dibakar
+Dialogue: 1,0:00:33.43,0:00:33.92,Sub,,0,0,0,,Kuala Lumpur {\c&H8AD6F2&}ditawan{\c&HFFFFFF&} dan dibakar
+Dialogue: 0,0:00:33.92,0:00:34.09,Halo,,0,0,0,,{\blur9}Kuala Lumpur ditawan dan dibakar
+Dialogue: 1,0:00:33.92,0:00:34.09,Sub,,0,0,0,,Kuala Lumpur ditawan {\c&H8AD6F2&}dan{\c&HFFFFFF&} dibakar
+Dialogue: 0,0:00:34.09,0:00:34.69,Halo,,0,0,0,,{\blur9}Kuala Lumpur ditawan dan dibakar
+Dialogue: 1,0:00:34.09,0:00:34.69,Sub,,0,0,0,,Kuala Lumpur ditawan dan {\c&H8AD6F2&}dibakar{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.69,0:00:34.89,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Yap Ah Loy bina semula
+Dialogue: 1,0:00:34.69,0:00:34.89,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Yap{\c&HFFFFFF&} Ah Loy bina semula
+Dialogue: 0,0:00:34.89,0:00:35.09,Halo,,0,0,0,,{\blur9}Yap Ah Loy bina semula
+Dialogue: 1,0:00:34.89,0:00:35.09,Sub,,0,0,0,,Yap {\c&H8AD6F2&}Ah{\c&HFFFFFF&} Loy bina semula
+Dialogue: 0,0:00:35.09,0:00:35.29,Halo,,0,0,0,,{\blur9}Yap Ah Loy bina semula
+Dialogue: 1,0:00:35.09,0:00:35.29,Sub,,0,0,0,,Yap Ah {\c&H8AD6F2&}Loy{\c&HFFFFFF&} bina semula
+Dialogue: 0,0:00:35.29,0:00:35.69,Halo,,0,0,0,,{\blur9}Yap Ah Loy bina semula
+Dialogue: 1,0:00:35.29,0:00:35.69,Sub,,0,0,0,,Yap Ah Loy {\c&H8AD6F2&}bina{\c&HFFFFFF&} semula
+Dialogue: 0,0:00:35.69,0:00:36.37,Halo,,0,0,0,,{\blur9}Yap Ah Loy bina semula
+Dialogue: 1,0:00:35.69,0:00:36.37,Sub,,0,0,0,,Yap Ah Loy bina {\c&H8AD6F2&}semula{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.37,0:00:37.69,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1880
+Dialogue: 1,0:00:36.37,0:00:37.69,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1880{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.69,0:00:37.96,Halo,,0,0,0,,{\fad(140,0)}{\blur9}jadi ibu negeri Selangor
+Dialogue: 1,0:00:37.69,0:00:37.96,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}jadi{\c&HFFFFFF&} ibu negeri Selangor
+Dialogue: 0,0:00:37.96,0:00:38.23,Halo,,0,0,0,,{\blur9}jadi ibu negeri Selangor
+Dialogue: 1,0:00:37.96,0:00:38.23,Sub,,0,0,0,,jadi {\c&H8AD6F2&}ibu{\c&HFFFFFF&} negeri Selangor
+Dialogue: 0,0:00:38.23,0:00:38.63,Halo,,0,0,0,,{\blur9}jadi ibu negeri Selangor
+Dialogue: 1,0:00:38.23,0:00:38.63,Sub,,0,0,0,,jadi ibu {\c&H8AD6F2&}negeri{\c&HFFFFFF&} Selangor
+Dialogue: 0,0:00:38.63,0:00:39.15,Halo,,0,0,0,,{\blur9}jadi ibu negeri Selangor
+Dialogue: 1,0:00:38.63,0:00:39.15,Sub,,0,0,0,,jadi ibu negeri {\c&H8AD6F2&}Selangor{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.15,0:00:39.66,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Setahun kemudian
+Dialogue: 1,0:00:39.15,0:00:39.66,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Setahun{\c&HFFFFFF&} kemudian
+Dialogue: 0,0:00:39.66,0:00:40.32,Halo,,0,0,0,,{\blur9}Setahun kemudian
+Dialogue: 1,0:00:39.66,0:00:40.32,Sub,,0,0,0,,Setahun {\c&H8AD6F2&}kemudian{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.32,0:00:40.82,Halo,,0,0,0,,{\fad(140,0)}{\blur9}terbakar lagi
+Dialogue: 1,0:00:40.32,0:00:40.82,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}terbakar{\c&HFFFFFF&} lagi
+Dialogue: 0,0:00:40.82,0:00:41.32,Halo,,0,0,0,,{\blur9}terbakar lagi
+Dialogue: 1,0:00:40.82,0:00:41.32,Sub,,0,0,0,,terbakar {\c&H8AD6F2&}lagi{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.32,0:00:41.73,Halo,,0,0,0,,{\fad(140,0)}{\blur9}lepas tu banjir
+Dialogue: 1,0:00:41.32,0:00:41.73,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}lepas{\c&HFFFFFF&} tu banjir
+Dialogue: 0,0:00:41.73,0:00:41.94,Halo,,0,0,0,,{\blur9}lepas tu banjir
+Dialogue: 1,0:00:41.73,0:00:41.94,Sub,,0,0,0,,lepas {\c&H8AD6F2&}tu{\c&HFFFFFF&} banjir
+Dialogue: 0,0:00:41.94,0:00:42.52,Halo,,0,0,0,,{\blur9}lepas tu banjir
+Dialogue: 1,0:00:41.94,0:00:42.52,Sub,,0,0,0,,lepas tu {\c&H8AD6F2&}banjir{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.52,0:00:42.88,Halo,,0,0,0,,{\fad(140,0)}{\blur9}British paksa semua bangunan
+Dialogue: 1,0:00:42.52,0:00:42.88,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}British{\c&HFFFFFF&} paksa semua bangunan
+Dialogue: 0,0:00:42.88,0:00:43.23,Halo,,0,0,0,,{\blur9}British paksa semua bangunan
+Dialogue: 1,0:00:42.88,0:00:43.23,Sub,,0,0,0,,British {\c&H8AD6F2&}paksa{\c&HFFFFFF&} semua bangunan
+Dialogue: 0,0:00:43.23,0:00:43.59,Halo,,0,0,0,,{\blur9}British paksa semua bangunan
+Dialogue: 1,0:00:43.23,0:00:43.59,Sub,,0,0,0,,British paksa {\c&H8AD6F2&}semua{\c&HFFFFFF&} bangunan
+Dialogue: 0,0:00:43.59,0:00:44.13,Halo,,0,0,0,,{\blur9}British paksa semua bangunan
+Dialogue: 1,0:00:43.59,0:00:44.13,Sub,,0,0,0,,British paksa semua {\c&H8AD6F2&}bangunan{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.13,0:00:44.48,Halo,,0,0,0,,{\fad(140,0)}{\blur9}guna batu bata
+Dialogue: 1,0:00:44.13,0:00:44.48,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}guna{\c&HFFFFFF&} batu bata
+Dialogue: 0,0:00:44.48,0:00:44.84,Halo,,0,0,0,,{\blur9}guna batu bata
+Dialogue: 1,0:00:44.48,0:00:44.84,Sub,,0,0,0,,guna {\c&H8AD6F2&}batu{\c&HFFFFFF&} bata
+Dialogue: 0,0:00:44.84,0:00:45.29,Halo,,0,0,0,,{\blur9}guna batu bata
+Dialogue: 1,0:00:44.84,0:00:45.29,Sub,,0,0,0,,guna batu {\c&H8AD6F2&}bata{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.29,0:00:46.17,Halo,,0,0,0,,{\fad(140,0)}{\blur9}87 orang masuk hutan
+Dialogue: 1,0:00:45.29,0:00:46.17,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}87{\c&HFFFFFF&} orang masuk hutan
+Dialogue: 0,0:00:46.17,0:00:46.46,Halo,,0,0,0,,{\blur9}87 orang masuk hutan
+Dialogue: 1,0:00:46.17,0:00:46.46,Sub,,0,0,0,,87 {\c&H8AD6F2&}orang{\c&HFFFFFF&} masuk hutan
+Dialogue: 0,0:00:46.46,0:00:46.76,Halo,,0,0,0,,{\blur9}87 orang masuk hutan
+Dialogue: 1,0:00:46.46,0:00:46.76,Sub,,0,0,0,,87 orang {\c&H8AD6F2&}masuk{\c&HFFFFFF&} hutan
+Dialogue: 0,0:00:46.76,0:00:47.30,Halo,,0,0,0,,{\blur9}87 orang masuk hutan
+Dialogue: 1,0:00:46.76,0:00:47.30,Sub,,0,0,0,,87 orang masuk {\c&H8AD6F2&}hutan{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.30,0:00:47.77,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Sebulan kemudian
+Dialogue: 1,0:00:47.30,0:00:47.77,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Sebulan{\c&HFFFFFF&} kemudian
+Dialogue: 0,0:00:47.77,0:00:48.43,Halo,,0,0,0,,{\blur9}Sebulan kemudian
+Dialogue: 1,0:00:47.77,0:00:48.43,Sub,,0,0,0,,Sebulan {\c&H8AD6F2&}kemudian{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.43,0:00:48.75,Halo,,0,0,0,,{\fad(140,0)}{\blur9}cuma 18 yang tinggal
+Dialogue: 1,0:00:48.43,0:00:48.75,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}cuma{\c&HFFFFFF&} 18 yang tinggal
+Dialogue: 0,0:00:48.75,0:00:49.39,Halo,,0,0,0,,{\blur9}cuma 18 yang tinggal
+Dialogue: 1,0:00:48.75,0:00:49.39,Sub,,0,0,0,,cuma {\c&H8AD6F2&}18{\c&HFFFFFF&} yang tinggal
+Dialogue: 0,0:00:49.39,0:00:49.55,Halo,,0,0,0,,{\blur9}cuma 18 yang tinggal
+Dialogue: 1,0:00:49.39,0:00:49.55,Sub,,0,0,0,,cuma 18 {\c&H8AD6F2&}yang{\c&HFFFFFF&} tinggal
+Dialogue: 0,0:00:49.55,0:00:50.05,Halo,,0,0,0,,{\blur9}cuma 18 yang tinggal
+Dialogue: 1,0:00:49.55,0:00:50.05,Sub,,0,0,0,,cuma 18 yang {\c&H8AD6F2&}tinggal{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.05,0:00:50.23,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dan dari lumpur tu
+Dialogue: 1,0:00:50.05,0:00:50.23,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dan{\c&HFFFFFF&} dari lumpur tu
+Dialogue: 0,0:00:50.23,0:00:50.59,Halo,,0,0,0,,{\blur9}Dan dari lumpur tu
+Dialogue: 1,0:00:50.23,0:00:50.59,Sub,,0,0,0,,Dan {\c&H8AD6F2&}dari{\c&HFFFFFF&} lumpur tu
+Dialogue: 0,0:00:50.59,0:00:50.96,Halo,,0,0,0,,{\blur9}Dan dari lumpur tu
+Dialogue: 1,0:00:50.59,0:00:50.96,Sub,,0,0,0,,Dan dari {\c&H8AD6F2&}lumpur{\c&HFFFFFF&} tu
+Dialogue: 0,0:00:50.96,0:00:51.28,Halo,,0,0,0,,{\blur9}Dan dari lumpur tu
+Dialogue: 1,0:00:50.96,0:00:51.28,Sub,,0,0,0,,Dan dari lumpur {\c&H8AD6F2&}tu{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.28,0:00:51.63,Halo,,0,0,0,,{\fad(140,0)}{\blur9}lahir ibu kota Malaysia
+Dialogue: 1,0:00:51.28,0:00:51.63,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}lahir{\c&HFFFFFF&} ibu kota Malaysia
+Dialogue: 0,0:00:51.63,0:00:51.99,Halo,,0,0,0,,{\blur9}lahir ibu kota Malaysia
+Dialogue: 1,0:00:51.63,0:00:51.99,Sub,,0,0,0,,lahir {\c&H8AD6F2&}ibu{\c&HFFFFFF&} kota Malaysia
+Dialogue: 0,0:00:51.99,0:00:52.34,Halo,,0,0,0,,{\blur9}lahir ibu kota Malaysia
+Dialogue: 1,0:00:51.99,0:00:52.34,Sub,,0,0,0,,lahir ibu {\c&H8AD6F2&}kota{\c&HFFFFFF&} Malaysia
+Dialogue: 0,0:00:52.34,0:00:53.08,Halo,,0,0,0,,{\blur9}lahir ibu kota Malaysia
+Dialogue: 1,0:00:52.34,0:00:53.08,Sub,,0,0,0,,lahir ibu kota {\c&H8AD6F2&}Malaysia{\c&HFFFFFF&}

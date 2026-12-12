@@ -102,7 +102,7 @@ def events():
 
 def build(total=None):
     if total is None:
-        import json; total = json.load(open(os.path.join(HERE, "words.json")))[-1]["e"] + 1.2
+        import anim; total = anim.T("end")
     v = load_voice()
     n = int(total * SR) + SR
     mix = np.zeros(n)
@@ -112,8 +112,10 @@ def build(total=None):
     env = np.convolve(np.abs(np.pad(v, (0, max(0, n - len(v))))[:n]), np.ones(4410) / 4410, "same")
     duck = 1 - 0.35 * np.clip(env / 0.08, 0, 1)
     mix += m[:n] * 0.6 * duck
-    mix += pulse(total, ws("hilang"), ws("Lima"))[:n]
-    mix += pulse(total, ws("Dikepung"), ws("Tapi"), bpm=84)[:n] * 0.8
+    import anim
+    mix += pulse(total, anim.T("juta"), anim.T("t1857"))[:n]
+    mix += pulse(total, anim.T("kemudian2"), anim.T("yap"), bpm=84)[:n] * 0.8
+    mix += pulse(total, anim.T("l87"), anim.T("dan4"), bpm=76)[:n] * 0.6
     for kind, t in events():
         s = SFX[kind](); i = int(t * SR)
         if 0 <= i < n: mix[i:i + len(s)] += s[:n - i]

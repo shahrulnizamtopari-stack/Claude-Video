@@ -35,7 +35,8 @@ def frame(args):
         tk = t + ((k + 0.5) / n - 0.5) / FPS if n > 1 else t
         ck = anim.camera(tk, W, H)
         st = anim.map_state(tk)
-        img = R.compose_map(ck, st["layers"], waves=st["waves"], glow=st["glow"], cloud_t=tk, empire_ghost=st["empire_ghost"], river_glow=st["river_glow"])
+        img = R.compose_map(ck, st["layers"], waves=st["waves"], glow=st["glow"], cloud_t=tk, river_glow=st["river_glow"],
+                            today=st["today"], fire=st["fire"], flood=st["flood"])
         acc = img.astype(np.float32) if acc is None else acc + img
     img = (acc / n).astype(np.uint8)
     bl = cv2.GaussianBlur(img, (0, 0), 1.1 * W / 720)

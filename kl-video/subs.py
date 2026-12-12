@@ -3,12 +3,9 @@ usage: python3 subs.py preview|final  -> burns subs onto <name>_clean.mp4 -> <na
 import json, os, sys, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NUMS = [("sembilan puluh tujuh peratus", "97%"), ("lapan belas empat puluh satu", "1841"),
-        ("lapan belas empat puluh enam", "1846"), ("lapan belas tujuh puluh tujuh", "1877"),
-        ("lapan belas sembilan puluh", "1890"), ("sembilan belas dua puluh sembilan", "1929")]
-BREAK_AFTER = {"dia", "tu", "malaysia", "dulu", "borneo", "luzon", "datang", "brooke", "sarawak", "upahnya", "sendiri",
-               "british", "eropah", "mara", "sungai", "limbang", "dua", "darat", "peta", "seria", "ditubuhkan",
-               "sertai", "asia"}
+NUMS = [("lapan belas lima puluh tujuh", "1857"), ("lapan belas tujuh puluh dua", "1872"), ("lapan belas lapan puluh", "1880"),
+        ("seratus lima puluh", "150"), ("lapan puluh tujuh", "87"), ("enam puluh sembilan", "69"), ("lapan belas", "18"),
+        ("dua juta", "2 juta")]
 
 def tokens():
     W = json.load(open(os.path.join(HERE, "words.json")))
@@ -55,15 +52,7 @@ def chunks(tk, maxw=5, maxc=30):
             merged[-1] = merged[-1] + c
         else:
             merged.append(c)
-    # capitals only at sentence starts
-    prev = "."
-    for c in merged:
-        for x in c:
-            if prev in (".", "?") and x["w"][0].isalpha(): x["w"] = x["w"][0].upper() + x["w"][1:]
-            elif x["w"] not in ("Brunei", "Malaysia", "Borneo", "Sulu", "Luzon", "Inggeris", "James", "Brooke", "Sarawak", "Labuan",
-                                "British", "Sabah", "Eropah", "Charles", "Limbang", "Seria", "Asia") and x["w"][0].isalpha():
-                x["w"] = x["w"][0].lower() + x["w"][1:]
-            prev = x["p"]
+    # the script's own case is kept (sentence starts + proper nouns already capitalised there)
     return merged
 
 def colour(w):

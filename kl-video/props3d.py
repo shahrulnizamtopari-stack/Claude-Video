@@ -57,6 +57,8 @@ class Three:
             # face the camera, plus optional turn
             dx, dy = cam.C[0] - x, cam.C[1] - y
             yaw = math.atan2(dx, -dy) + math.radians(q.pop("yaw_deg", 0))
+            if "abs_yaw" in q:                                  # absolute heading (deg from north) for boats on a river
+                yaw = math.pi / 2 - math.radians(q.pop("abs_yaw"))
             if "char" in q:
                 q.update(CHAR[q.pop("char")])
             lean = {"person": 0.72, "flag": 0.45, "ship": 0.3, "derrick": 0.35, "shop": 0.25, "sampan": 0.2}.get(q["type"], 0.0)
