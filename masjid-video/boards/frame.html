@@ -1,0 +1,254 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-family:Inter}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.85) 6%,rgba(5,7,11,.1) 20%,rgba(5,7,11,0) 40%,rgba(5,7,11,0) 66%,rgba(5,7,11,.6) 86%,#05070b 100%)}
+#ov{position:absolute;inset:0}
+.dim{position:absolute;inset:0;background:rgba(5,7,11,.55)}
+/* captions: bottom band */
+.cap{position:absolute;top:1490px;left:0;right:0;text-align:center;font:700 48px/1.18 Inter;color:#fff;letter-spacing:-.5px;padding:0 80px;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+.cap::before{content:"";position:absolute;left:40px;right:40px;top:-18px;bottom:-18px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.6) 30%,rgba(5,7,11,.6) 70%,rgba(5,7,11,0));z-index:-1;border-radius:20px}
+.cap .r{color:#ff2d46}.cap .g{color:rgba(255,255,255,.38)}
+/* pins */
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.lab{font:700 22px/1 Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:8px 11px 7px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 18px/1 Mono;letter-spacing:1.5px;color:#0b0d12;background:#fff;padding:5px 8px 4px;border-radius:3px;white-space:nowrap;margin-top:-4px}
+.sub.red{background:#ff2d46;color:#fff}
+.flag{width:62px;height:40px;border-radius:4px;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);overflow:hidden}.flag svg{width:100%;height:100%;display:block}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff}
+.dot.red{background:#ff2d46}
+.ping{position:absolute;border-radius:50%;border:5px solid #ff2d46;transform:translate(-50%,-50%);box-shadow:0 0 30px 8px rgba(255,45,70,.45)}
+/* news card */
+.card{position:absolute;left:50%;transform:translateX(-50%);width:800px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.hd b{font:800 26px Inter;letter-spacing:.5px}.hd b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 18px Mono;letter-spacing:2px;color:#9aa3ad;font-style:normal}
+.bd{background:#fff;color:#111;padding:22px 28px 16px;font:400 44px/1.16 Serif}
+.bd mark{background:rgba(255,64,110,.42);color:#111;padding:0 2px}
+.ft{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+/* stat */
+.stat{position:absolute;left:50%;transform:translateX(-50%);width:800px;background:rgba(10,12,17,.94);border-radius:16px;padding:30px 40px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stat .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}
+.stat .n{font:italic 700 200px/1 Serif;color:#ff2d46;margin:10px 0 4px}
+.stat .u{font:800 40px Inter;color:#fff;letter-spacing:.5px}
+.stat .bar{height:4px;background:#2a2f38;margin-top:22px;border-radius:2px}.stat .bar div{height:100%;background:#ff2d46;width:70%}
+.two{display:flex;justify-content:center;gap:60px;margin-top:8px}.two div{text-align:center}.two .n{font-size:190px}
+.two .n.w{color:#ffcf4a}
+/* photo window */
+.win{position:absolute;left:170px;width:740px;height:560px;border:4px solid rgba(255,255,255,.95);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.75);clip-path:inset(0 round 18px)}
+.win img{width:100%;height:100%;object-fit:cover;display:block}
+.win .tagc{position:absolute;left:12px;bottom:12px;font:700 16px Mono;color:#fff;background:rgba(0,0,0,.68);padding:6px 10px;border-radius:4px;letter-spacing:1.5px}
+.win .hias{position:absolute;right:12px;top:12px;font:700 17px Mono;color:#111;background:#ffcf4a;padding:5px 10px;border-radius:4px;letter-spacing:1.5px}
+.bw img{filter:grayscale(1) contrast(1.15) brightness(.8)}
+.redflash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,.15) 20%,rgba(255,30,50,.65) 100%);mix-blend-mode:screen}
+/* titles */
+.title{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.title .a{font:700 26px Mono;letter-spacing:5px;color:#ffcf4a}
+.title .b{font:800 120px/0.98 Inter;letter-spacing:-3px;margin-top:14px;text-shadow:0 10px 40px rgba(0,0,0,.8)}.title .b span{color:#ff2d46}
+.title .c{font:800 44px Inter;letter-spacing:6px;margin-top:20px}
+.title .ln{width:520px;height:6px;background:#ff2d46;margin:22px auto 0}
+.slam{position:absolute;left:0;right:0;text-align:center;font:800 150px Inter;color:#fff;text-shadow:0 10px 0 #ff2d46,0 16px 40px rgba(0,0,0,.8);transform:rotate(-5deg)}
+.stamp{position:absolute;font:800 46px Inter;color:#ff2d46;border:6px solid #ff2d46;padding:4px 20px;border-radius:8px;transform:rotate(-7deg);letter-spacing:2px;background:rgba(10,12,17,.65);white-space:nowrap}
+.stamp.gold{color:#ffcf4a;border-color:#ffcf4a}.stamp.blue{color:#5ab4ff;border-color:#5ab4ff}
+.chip{position:absolute;left:0;right:0;text-align:center}.chip span{display:inline-block;font:700 24px Mono;letter-spacing:3px;color:#fff;background:rgba(10,12,17,.85);border:2px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:30px}
+.chip span b{color:#ff2d46}
+/* people silhouettes */
+.who{position:absolute;width:360px;background:rgba(10,12,17,.94);border-radius:18px;padding:20px 20px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.who svg{display:block;margin:0 auto}
+.who b{display:block;font:800 34px Inter;color:#fff;margin-top:12px}.who i{display:block;font:700 17px Mono;font-style:normal;letter-spacing:2px;margin-top:8px;color:#9aa3ad}
+.who.red{border:3px solid #ff2d46}.who.blue{border:3px solid #5ab4ff}
+.redact{display:inline-block;background:#000;color:#ff2d46;font:700 18px Mono;letter-spacing:2px;padding:8px 12px;border:2px dashed #ff2d46;margin-top:12px}
+/* phone */
+.phone{position:absolute;left:310px;width:460px;height:760px;border-radius:56px;background:#0b0d12;border:10px solid #2a2f38;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 0 2px #444;overflow:hidden}
+.phone .scr{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0d0f14 0 6px,#111419 6px 12px);display:flex;align-items:center;justify-content:center;text-align:center;font:800 30px/1.3 Inter;color:#8a929b;padding:40px}
+.phone .live{position:absolute;left:24px;top:34px;font:800 24px Inter;color:#fff;background:#ff2d46;padding:6px 14px;border-radius:6px;letter-spacing:2px}
+.phone .eye{position:absolute;left:150px;top:34px;font:700 22px Mono;color:#fff;background:rgba(255,255,255,.15);padding:7px 12px;border-radius:6px}
+.phone .x{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-200px 0 0 -125px;border-radius:50%;border:10px solid #ff2d46}
+.phone .x::after{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;width:10px;margin-left:-5px;background:#ff2d46;transform:rotate(45deg)}
+/* timeline */
+.tl{position:absolute;left:60px;right:60px;display:flex;justify-content:space-between;align-items:flex-start}
+.tl::before{content:"";position:absolute;left:150px;right:150px;top:15px;height:6px;background:linear-gradient(90deg,#ff2d46,#5ab4ff,#9aa3ad)}
+.tl .d{position:relative;z-index:1;width:300px;text-align:center}.tl .d b{display:block;width:36px;height:36px;margin:0 auto 12px;border-radius:50%;background:#ff2d46;box-shadow:0 0 0 9px rgba(255,45,70,.3)}
+.tl .d.bl b{background:#5ab4ff;box-shadow:0 0 0 9px rgba(90,180,255,.3)}.tl .d.gr b{background:#9aa3ad;box-shadow:0 0 0 9px rgba(154,163,173,.3)}
+.tl .d i{display:block;font:800 34px Inter;font-style:normal;color:#fff}.tl .d u{display:block;font:700 19px/1.35 Mono;text-decoration:none;color:#c9d0d8;letter-spacing:1.5px;margin-top:8px}
+.bigq{position:absolute;left:0;right:0;text-align:center;font:italic 700 150px/1 Serif;color:#fff;text-shadow:0 14px 50px rgba(0,0,0,.9)}.bigq span{color:#ff2d46}
+.bq{position:absolute;font:800 34px Inter;color:#111;background:#fff;padding:14px 24px;border-radius:28px 28px 28px 6px;box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap}.bq.r{background:#ff2d46;color:#fff;border-radius:28px 28px 6px 28px}
+.komen{position:absolute;left:0;right:0;text-align:center;font:800 64px Inter;color:#ffce00;letter-spacing:4px;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+.car{position:absolute;width:44px;height:22px;margin:-11px 0 0 -22px;border-radius:6px;background:#ff2d46;box-shadow:0 0 18px 6px rgba(255,45,70,.6)}
+.car::after{content:"";position:absolute;left:26px;top:4px;width:10px;height:14px;background:rgba(0,0,0,.45);border-radius:2px}
+.flash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,240,200,.55),rgba(255,200,80,0) 60%)}
+.candle{position:absolute;font-size:110px;filter:drop-shadow(0 0 30px rgba(255,190,80,.8))}
+.outro{position:absolute;inset:0;background:rgba(5,7,11,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;text-align:center}
+.outro .chev{font:800 90px Inter;letter-spacing:-10px;opacity:.9}
+.outro .h{font:800 92px/1 Inter;letter-spacing:-2px}.outro .t{font:700 26px Mono;letter-spacing:3px;color:#9aa3ad}
+.pill{display:flex;align-items:center;gap:14px;background:#fff;color:#111;border-radius:60px;padding:14px 16px 14px 30px;font:800 30px Inter}.pill span{border-radius:40px;padding:14px 26px;color:#fff}.pill .f{background:#ff2d46}.pill .s{background:#111}
+.sat{position:absolute;overflow:hidden}.sat img{width:100%;height:100%;display:block;filter:saturate(.55) brightness(.72) contrast(1.2) blur(.4px)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px)}
+.hud{position:absolute;font:700 20px Mono;letter-spacing:2px;color:#7fdcff;background:rgba(5,7,11,.6);padding:6px 10px;border-radius:4px}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="vig"></div>
+<div id="ov"></div>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script type="module">
+import { createGlobe } from "../assets/globe.js";
+const W = 1080, H = 1920;
+const F = +(new URLSearchParams(location.search).get("f") || 1);
+const MKE_R = { lon0: -88.35, lon1: -87.55, lat0: 42.80, lat1: 43.40 }, NBH_R = { lon0: -87.975, lon1: -87.925, lat0: 43.095, lat1: 43.126 };
+const g = await createGlobe(document.getElementById("gl"), { W, H, base: "../assets/", patches: [
+  { url: "tex/s2-wi.jpg", lon0: -93, lon1: -84.5, lat0: 41.4, lat1: 47.4, feather: 0.12 },
+  { url: "tex/s2-mke.jpg", ...MKE_R, feather: 0.12 },
+  { url: "tex/s2-nbh.jpg", ...NBH_R, feather: 0.18 } ] });
+const world = await (await fetch("../assets/geo/countries-50m.json")).json();
+const countries = topojson.feature(world, world.objects.countries).features;
+const us = await (await fetch("../assets/geo/us-states-10m.json")).json();
+const states = topojson.feature(us, us.objects.states).features;
+const WI = states.find((s) => s.id === "55");
+const USf = countries.find((c) => +c.id === 840);
+const MOSQUE = [43.1105, -87.9498], MKE = [43.0389, -87.9065];
+
+// ---------- map layers ----------
+const WR = { lon0: -180, lon1: 180, lat0: -60, lat1: 82, ppd: 10 }, USR = { lon0: -126, lon1: -66, lat0: 24, lat1: 50, ppd: 40 }, WIR = { lon0: -93.2, lon1: -86.2, lat0: 42.2, lat1: 47.4, ppd: 220 };
+{ const L = g.layer("borders", 0, WR), c = L.ctx; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; for (const f of countries) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+function usStates(a = .45) { const L = g.layer("st", 1, USR), c = L.ctx; c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = 1.5; c.lineJoin = "round"; for (const f of states) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+function usTint() { const L = g.layer("ust", 2, USR), c = L.ctx; c.fillStyle = "rgba(40,60,90,.28)"; c.strokeStyle = "#fff"; c.lineWidth = 3; L.path(USf.geometry); c.fill("evenodd"); c.stroke(); L.tex.needsUpdate = true; }
+function wiGlow() { const L = g.layer("wi", 3, WIR), c = L.ctx; c.save(); L.path(WI.geometry); c.clip("evenodd"); c.fillStyle = "rgba(255,45,70,.22)"; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(120,0,10,.25)"; for (let y = 0; y < L.OH; y += 8) c.fillRect(0, y, L.OW, 3); c.restore();
+  c.shadowColor = "#ff2d46"; c.shadowBlur = 24; c.strokeStyle = "#ff5a6e"; c.lineWidth = 6; L.path(WI.geometry); c.stroke(); L.tex.needsUpdate = true; }
+// neighbourhood: approach path of the car (illustrative) + shock rings at the mosque
+function nbhFx(car = true) { const L = g.layer("nb", 4, { ...NBH_R, ppd: 40000 }), c = L.ctx;
+  for (const [r, a] of [[40, 1], [80, .6], [130, .35]]) { c.globalAlpha = a; c.strokeStyle = "#ff2d46"; c.lineWidth = 8; c.beginPath(); c.arc(L.ox(MOSQUE[1]), L.oy(MOSQUE[0]), r, 0, 7); c.stroke(); } c.globalAlpha = 1; L.tex.needsUpdate = true; }
+
+// ---------- HTML helpers ----------
+const ov = document.getElementById("ov");
+const html = (s) => ov.insertAdjacentHTML("beforeend", s);
+const cap = (s) => html(`<div class="cap">${s}</div>`);
+const US_FLAG = '<svg viewBox="0 0 38 20">' + Array.from({ length: 13 }, (_, i) => `<rect y="${i * 20 / 13}" width="38" height="${20 / 13 + .05}" fill="${i % 2 ? "#fff" : "#b22234"}"/>`).join("") + '<rect width="15.2" height="10.77" fill="#3c3b6e"/></svg>';
+function locPin(lat, lon, label, sub, red, dx = 0) { const p = g.project(lat, lon);
+  html(`<div class="pin" style="flex-direction:row;align-items:center;transform:translate(-13px,-50%);left:${p.x + dx}px;top:${p.y}px"><div class="dot ${red ? "red" : ""}"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">${label}</div>${sub ? `<div class="sub ${red ? "red" : ""}">${sub}</div>` : ""}</div></div>`); }
+function flagPin(lat, lon, svg, label) { const p = g.project(lat, lon); html(`<div class="pin" style="left:${p.x}px;top:${p.y}px"><div class="flag">${svg}</div><div class="lab">${label}</div></div>`); }
+function ping(lat, lon, sizes = [60, 120, 190]) { const p = g.project(lat, lon); sizes.forEach((s, i) => html(`<div class="ping" style="left:${p.x}px;top:${p.y}px;width:${s}px;height:${s}px;opacity:${1 - i * .3}"></div>`)); }
+const win = (top, img, tagc, hias = true, cls = "", h = 560) => html(`<div class="win ${cls}" style="top:${top}px;height:${h}px"><img src="../assets/photos/${img}">${tagc ? `<div class="tagc">${tagc}</div>` : ""}${hias ? `<div class="hias">GAMBAR HIASAN</div>` : ""}${cls.includes("bw") ? '<div class="redflash"></div>' : ""}</div>`);
+const card = (top, outlet, date, head, foot) => html(`<div class="card" style="top:${top}px"><div class="hd"><b>${outlet}</b><i>${date}</i></div><div class="bd">${head}<div class="ft">${foot}</div></div></div>`);
+const person = (col, q = "") => `<svg width="200" height="220" viewBox="0 0 200 220"><defs><linearGradient id="pg${col.slice(1)}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".9"/><stop offset="1" stop-color="${col}" stop-opacity=".25"/></linearGradient></defs><circle cx="100" cy="70" r="46" fill="url(#pg${col.slice(1)})"/><path d="M20 220 C20 150 55 125 100 125 C145 125 180 150 180 220Z" fill="url(#pg${col.slice(1)})"/>${q ? `<text x="100" y="92" text-anchor="middle" font-family="Serif" font-weight="700" font-size="74" fill="#fff">${q}</text>` : ""}</svg>`;
+const who = (x, y, cls, col, name, role, extra = "", q = "?") => html(`<div class="who ${cls}" style="left:${x}px;top:${y}px">${person(col, q)}<b>${name}</b><i>${role}</i>${extra}</div>`);
+const view = (v) => { g.setView(v); g.render(); };
+// flat satellite close-up (globe engine can't go to street scale): s2-nbh as an image, mosque at (cx, cy)
+const NB = { W: 2400, H: 1488 };
+const nbXY = (lat, lon) => [(lon - NBH_R.lon0) / (NBH_R.lon1 - NBH_R.lon0) * NB.W, (NBH_R.lat1 - lat) / (NBH_R.lat1 - NBH_R.lat0) * NB.H];
+function nbhFlat(sc = 1.25, cx = 540, cy = 860, rings = true) { const [mx, my] = nbXY(...MOSQUE); const L = cx - mx * sc, T = cy - my * sc;
+  html(`<div class="sat" style="left:${L}px;top:${T}px;width:${NB.W * sc}px;height:${NB.H * sc}px"><img src="../assets/tex/s2-nbh.jpg"></div><div class="scan"></div>
+  <div class="hud" style="top:250px;left:60px">● SATELIT · SENTINEL-2</div><div class="hud" style="top:250px;right:60px">43.1105°N 87.9498°W</div>`);
+  if (rings) [70, 140, 220].forEach((s, i) => html(`<div class="ping" style="left:${cx}px;top:${cy}px;width:${s}px;height:${s}px;opacity:${1 - i * .3}"></div>`));
+  return (lat, lon) => { const [x, y] = nbXY(lat, lon); return { x: L + x * sc, y: T + y * sc }; }; }
+const US_VIEW = { lat: 38, lon: -92, dist: 3.6, tilt: 6, yShift: 0.05 };
+
+const FR = {
+  // 01 HOOK: globe on USA, Wisconsin glowing, ping at Milwaukee
+  1() { usTint(); usStates(.3); wiGlow(); view({ lat: 40, lon: -93, dist: 2.6, tilt: 6, yShift: 0.16 }); ping(...MKE);
+    flagPin(37.5, -99, US_FLAG, "AMERIKA SYARIKAT");
+    html(`<div class="title" style="top:880px"><div class="a">JUMAAT · 11 DIS 2026</div><div class="b">DITEMBAK<br><span>KETIKA SOLAT</span></div><div class="ln"></div></div>`);
+    cap(`Ketika umat Islam sedang menunaikan <span class="r">solat Jumaat</span> di Amerika`); },
+  // 02 prayer photo (generic) in window over the map
+  2() { usTint(); usStates(.3); wiGlow(); view({ lat: 44, lon: -88, dist: 1.6, tilt: 8, yShift: 0 }); html(`<div class="dim"></div>`);
+    win(330, "prayer.jpg", "SOLAT BERJEMAAH", true, "", 700);
+    html(`<div class="chip" style="top:1080px"><span>● JUMAAT · <b>±1:15 PTG</b> · WAKTU SOLAT</span></div>`);
+    cap(`umat Islam sedang <span class="r">menunaikan solat Jumaat</span>`); },
+  // 03 attacker: silhouette, age, hidden symbol
+  3() { usTint(); wiGlow(); view({ lat: 44, lon: -88, dist: 1.1, tilt: 8, yShift: 0 }); html(`<div class="dim"></div>`);
+    who(70, 420, "red", "#ff2d46", "PENYERANG", "IDENTITI TIDAK DITUNJUKKAN", `<div class="redact">▇▇ LAMBANG NAZI ▇▇</div>`, "");
+    html(`<div class="stat" style="left:auto;right:50px;transform:none;width:560px;top:470px"><div class="k">UMUR</div><div class="n">19</div><div class="u">TAHUN</div><div class="bar"><div></div></div></div>`);
+    html(`<div class="chip" style="top:1080px"><span>PERISAI BADAN BERTANDA <b>SWASTIKA</b></span></div>`);
+    cap(`seorang remaja <span class="r">19 tahun</span> datang membawa <span class="r">lambang Nazi</span>`); },
+  // 04 shots: photo goes black and white with red flash, slam
+  4() { view({ lat: 44, lon: -88, dist: 1.1, tilt: 8, yShift: 0 }); html(`<div class="dim"></div>`);
+    win(330, "prayer.jpg", "", true, "bw", 700); html(`<div class="slam" style="top:520px">TEMBAKAN!</div>`);
+    html(`<div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 60px rgba(255,30,50,.55)"></div>`);
+    cap(`dan mula <span class="r">melepaskan tembakan</span>`); },
+  // 05 re-hook: someone will stop him
+  5() { view({ lat: 44, lon: -88, dist: 1.1, tilt: 8, yShift: 0 }); html(`<div class="dim" style="background:rgba(5,7,11,.75)"></div>`);
+    html(`<div class="title" style="top:330px"><div class="c" style="font-size:52px">TAPI DIA TAK SANGKA…</div></div>`);
+    who(360, 520, "blue", "#5ab4ff", "SESEORANG", "BAKAL MENGHENTIKANNYA", "", "?");
+    html(`<div class="stamp blue" style="left:250px;top:1130px;font-size:56px">BERSEDIA</div>`);
+    cap(`ada seseorang yang <span class="r">bakal menghentikannya</span>`); },
+  // 06 map: USA -> Wisconsin -> Milwaukee
+  6() { usStates(.5); wiGlow(); view({ lat: 44.2, lon: -89.6, dist: 0.32, tilt: 10, yShift: 0.15 });
+    locPin(...MKE, "MILWAUKEE", "WISCONSIN", true); { const p = g.project(45.2, -90.3); html(`<div style="position:absolute;left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%);font:italic 400 64px Serif;color:rgba(255,255,255,.85);letter-spacing:6px;text-shadow:0 4px 20px #000">Wisconsin</div>`); }
+    { const p = g.project(44.2, -86.9); html(`<div style="position:absolute;left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%) rotate(-70deg);font:italic 400 40px Serif;color:rgba(190,220,255,.7);letter-spacing:5px;white-space:nowrap">Tasik Michigan</div>`); }
+    cap(`Kejadian berlaku di sebuah masjid di <span class="r">Milwaukee, Wisconsin</span>`); },
+  // 07 Milwaukee: satellite + real skyline photo
+  7() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); locPin(...MOSQUE, "NORTH SIDE", "MASJID", true);
+    win(360, "skyline.jpg", "MILWAUKEE · FOTO: BFKENNEY / CC BY-SA 4.0", false, "", 520);
+    html(`<div class="chip" style="top:930px"><span>BANDAR <b>TERBESAR</b> DI WISCONSIN</span></div>`);
+    cap(`di sebuah masjid di <span class="r">Milwaukee</span>`); },
+  // 08 close-up: mosque, car stops, shock rings
+  8() { g.render(); const P = nbhFlat(1.45, 540, 900);
+    const m = P(...MOSQUE); locPin(0, 0, "", "", true); ov.lastChild.remove();
+    html(`<div class="pin" style="flex-direction:row;align-items:center;transform:translate(-13px,-50%);left:${m.x + 40}px;top:${m.y - 60}px"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">ISLAMIC DA'WA CENTER</div><div class="sub red">5135 N TEUTONIA AVE</div></div></div><div class="dot red" style="position:absolute;left:${m.x - 13}px;top:${m.y - 13}px"></div>`);
+    const a = P(MOSQUE[0] - 0.0062, MOSQUE[1] + 0.0042), b = P(MOSQUE[0] - 0.0007, MOSQUE[1] + 0.0006);
+    html(`<svg style="position:absolute;inset:0" width="1080" height="1920"><path d="M${a.x} ${a.y} L${b.x} ${b.y}" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" fill="none" opacity=".85"/></svg><div class="car" style="left:${b.x}px;top:${b.y}px;transform:rotate(-50deg)"></div>`);
+    html(`<div class="chip" style="top:330px"><span>KELUAR DARI KERETA · <b>TERUS MENEMBAK</b></span></div><div class="chip" style="top:1390px"><span style="font-size:18px">LALUAN KERETA: ILUSTRASI · LOKASI: OPENSTREETMAP</span></div>`);
+    cap(`penyerang tiba-tiba <span class="r">keluar dari kereta</span> dan melepaskan tembakan`); },
+  // 09 livestream: phone with LIVE badge, screen blocked + CBS card
+  9() { g.render(); nbhFlat(1.45, 540, 900, false); html(`<div class="dim" style="background:rgba(5,7,11,.7)"></div>`);
+    html(`<div class="phone" style="top:280px;height:640px"><div class="scr" style="padding-top:240px">RAKAMAN<br>TIDAK AKAN<br>DITUNJUKKAN</div><div class="x" style="margin-top:-230px;width:200px;height:200px;margin-left:-100px"></div><div class="live">● LIVE</div><div class="eye">👁 ···</div></div>`);
+    card(960, "CBS NEWS", "11 DIS 2026", `Alleged Milwaukee Islamic center shooter <mark>livestreamed attack</mark>, sources say`, "Tajuk asal · cbsnews.com");
+    cap(`dia dipercayai <span class="r">menyiarkan serangan secara langsung</span> di internet!`); },
+  // 10 casualties
+  10() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); html(`<div class="dim"></div>`);
+    win(300, "police-tape.jpg", "", true, "", 440);
+    html(`<div class="stat" style="top:790px;padding-bottom:20px"><div class="k">KORBAN SERANGAN</div><div class="two"><div><div class="n">1</div><div class="u">MAUT</div></div><div><div class="n w">1</div><div class="u">CEDERA</div></div></div></div>`);
+    cap(`<span class="r">Seorang mangsa maut</span> dan seorang lagi cedera`); },
+  // 11 re-hook 2
+  11() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); html(`<div class="dim" style="background:rgba(5,7,11,.7)"></div><div class="flash"></div>`);
+    html(`<div class="title" style="top:560px"><div class="a" style="font-size:32px">TAPI DI SINILAH…</div><div class="b" style="font-size:150px;color:#ffcf4a;text-shadow:0 0 50px rgba(255,200,60,.5),0 10px 30px #000">LUAR<br>BIASA</div></div>`);
+    cap(`Tapi di sinilah berlaku sesuatu <span class="r">yang luar biasa</span>`); },
+  // 12 hero vs attacker
+  12() { g.render(); nbhFlat(1.45, 540, 900, false); html(`<div class="dim"></div>`);
+    who(60, 420, "blue", "#5ab4ff", "ORANG AWAM", "BERSENJATA · SAKSI", "", "");
+    who(660, 420, "red", "#ff2d46", "PENYERANG", "19 TAHUN", "", "");
+    html(`<div style="position:absolute;left:440px;top:560px;font:800 120px Inter;color:#5ab4ff;text-shadow:0 0 30px rgba(90,180,255,.7)">➜</div>`);
+    html(`<div class="stamp gold" style="left:200px;top:1000px;font-size:58px">ANCAMAN DIHENTIKAN</div>`);
+    html(`<div class="chip" style="top:1170px"><span>NAMA ORANG AWAM <b>BELUM DIDEDAHKAN</b></span></div>`);
+    cap(`orang awam yang menyaksikan kejadian itu <span class="r">menembak penyerang</span>`); },
+  // 13 timeline to the end
+  13() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); html(`<div class="dim" style="background:rgba(5,7,11,.7)"></div>`);
+    html(`<div class="tl" style="top:520px"><div class="d"><b></b><i>±1:15 PTG</i><u>SERANGAN<br>BERMULA</u></div><div class="d bl"><b></b><i>DITEMBAK</i><u>OLEH ORANG<br>AWAM</u></div><div class="d gr"><b></b><i>MAUT</i><u>PENYERANG MATI<br>DI HOSPITAL</u></div></div>`);
+    html(`<div class="stamp" style="left:330px;top:900px;font-size:80px">MAUT</div>`);
+    cap(`bertindak menembak penyerang <span class="r">sehingga akhirnya maut</span>`); },
+  // 14 the victim: 21 years old (replaces the unsourced "200 jemaah" line)
+  14() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); html(`<div class="dim" style="background:rgba(5,7,11,.7)"></div>`);
+    win(300, "prayer.jpg", "", true, "", 440);
+    html(`<div class="stat" style="top:790px"><div class="k">MANGSA YANG TERKORBAN</div><div class="n" style="color:#fff">21</div><div class="u">TAHUN · PEMUDA</div><div class="bar"><div style="background:#fff;width:30%"></div></div></div>`);
+    html(`<div class="candle" style="left:860px;top:700px">🕯️</div>`);
+    cap(`Bayangkan, mangsa yang terkorban <span class="r">baru 21 tahun</span>`); },
+  // 15 police: heroic + targeted at Muslims
+  15() { view({ lat: 43.06, lon: -87.93, dist: 0.03, tilt: 12, yShift: 0.18 }); html(`<div class="dim"></div>`);
+    win(280, "police-car.jpg", "POLIS MILWAUKEE · FOTO: V. DESJARDINS / CC BY 2.0", false, "", 470);
+    html(`<div class="stamp gold" style="left:640px;top:250px;font-size:40px">POLIS: "HEROIK"</div>`);
+    card(800, "CBS NEWS", "11 DIS 2026", `Deadly shooting at Milwaukee Islamic center was <mark>"targeted attack on Muslim community,"</mark> police say`, "Tajuk asal · cbsnews.com");
+    cap(`polis percaya serangan ini <span class="r">memang menyasarkan umat Islam</span>`); },
+  // 16 ending question
+  16() { usTint(); usStates(.25); wiGlow(); view(US_VIEW); ping(...MKE); html(`<div class="dim" style="background:rgba(5,7,11,.5)"></div>`);
+    win(250, "vigil-us.jpg", "", true, "", 380);
+    html(`<div class="bigq" style="top:700px">SAMPAI<br><span>BILA?</span></div>`);
+    html(`<div class="bq" style="left:90px;top:1060px">🤲 Al-Fatihah</div><div class="bq r" style="left:520px;top:1150px">Takut nak ke masjid…</div>`);
+    html(`<div class="komen" style="top:1290px">KOMEN ↓</div>`);
+    cap(`sampai bila umat Islam perlu hidup <span class="r">dalam ketakutan</span>?`); },
+  // 17 outro
+  17() { usTint(); view(US_VIEW);
+    html(`<div class="outro"><div class="chev">›››</div><div class="h">JANGAN<br>TERLEPAS</div><div class="t">BERITA DUNIA · DALAM 60 SAAT</div><div class="pill">Untuk part seterusnya <span class="f">Follow</span><span class="s">Subscribe</span></div></div>`); },
+};
+FR[F]();
+g.render();
+document.body.dataset.ready = "1";
+</script></body></html>
