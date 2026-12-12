@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/Anton.woff2)}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-800-normal.woff2);font-weight:800}
+*{margin:0;box-sizing:border-box}
+:root{--y:#ffcc00;--r:#e3101b;--k:#0b0b0d}
+body{width:1080px;height:1350px;overflow:hidden;background:var(--k);font-family:Inter;color:#fff;position:relative}
+/* ---------- hero (top) ---------- */
+.hero{position:absolute;left:0;top:0;width:1080px;height:800px;overflow:hidden;background:var(--y)}
+.hero svg.flag{position:absolute;inset:0}
+.hero .shade{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.45) 100%),
+  linear-gradient(rgba(0,0,0,0) 66%,rgba(11,11,13,.88) 94%,var(--k))}
+.hero .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+svg.box{position:absolute;left:50%;top:118px;transform:translateX(-50%) scale(.9);transform-origin:50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+/* ---------- top strip ---------- */
+.top{position:absolute;left:56px;right:56px;top:48px;display:flex;align-items:center;gap:16px;z-index:5}
+.tag{background:var(--r);color:#fff;font:800 26px Inter;letter-spacing:3px;padding:10px 18px 9px;border-radius:6px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tag i{width:12px;height:12px;border-radius:50%;background:#fff;display:block}
+.dt{background:rgba(11,11,13,.82);font:700 26px Inter;letter-spacing:2px;padding:10px 18px 9px;border-radius:6px}
+/* ---------- headline panel ---------- */
+.panel{position:absolute;left:0;right:0;top:672px;bottom:0;padding:0 56px}
+.kick{display:inline-block;background:var(--y);color:var(--k);font:800 30px Inter;letter-spacing:4px;padding:10px 18px 8px;transform:skewX(-8deg)}
+.kick span{display:inline-block;transform:skewX(8deg)}
+h1{font:400 116px/0.98 Anton;letter-spacing:1px;text-transform:uppercase;margin-top:18px}
+h1 .s{color:var(--y);font-size:198px;line-height:.92;display:block}
+h1 .x{color:var(--r);-webkit-text-stroke:0}
+.rule{height:6px;width:100%;margin:22px 0 22px;background:linear-gradient(90deg,var(--y) 0 33.3%,var(--r) 33.3% 66.6%,#2a2a2e 66.6%)}
+.stats{display:flex;gap:18px}
+.st{flex:1;border:2px solid #2a2a2e;border-radius:14px;padding:16px 20px 14px;background:#141417}
+.st b{display:block;font:400 54px/1 Anton;color:#fff;letter-spacing:.5px}
+.st small{display:block;font:700 19px Inter;letter-spacing:2px;color:#9a9aa3;margin-top:8px;text-transform:uppercase}
+.foot{position:absolute;left:56px;right:56px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot p{font:600 24px/1.35 Inter;color:#d8d8de}
+.foot p b{color:var(--y);font-weight:800}
+.foot .src{font:600 17px Inter;color:#6d6d75;text-align:right;letter-spacing:.5px}
+</style></head><body>
+
+<div class="hero">
+  <!-- Sarawak flag: yellow field, red + black diagonal bands, nine-point yellow star -->
+  <svg class="flag" width="1080" height="860" viewBox="0 0 1080 860">
+    <defs>
+      <linearGradient id="wave" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".22" stop-color="#fff" stop-opacity=".10"/>
+        <stop offset=".45" stop-color="#000" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+      </linearGradient>
+    </defs>
+    <rect width="1080" height="860" fill="#ffcc00"/>
+    <g transform="rotate(38 540 430)">
+      <rect x="-600" y="250" width="2300" height="190" fill="#e3101b"/>
+      <rect x="-600" y="440" width="2300" height="190" fill="#0b0b0d"/>
+    </g>
+    <rect width="1080" height="860" fill="url(#wave)"/>
+    <g id="star" transform="translate(905 600)"></g>
+  </svg>
+  <div class="shade"></div><div class="grain"></div>
+
+  <!-- ballot box with a marked ballot paper going in -->
+  <svg class="box" width="640" height="640" viewBox="0 0 640 640">
+    <defs>
+      <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3ea"/></linearGradient>
+      <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced8"/><stop offset="1" stop-color="#aab1be"/></linearGradient>
+      <linearGradient id="topf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#d9dde5"/></linearGradient>
+    </defs>
+    <!-- ballot paper (behind front, poking out of slot) -->
+    <g transform="rotate(-8 330 170)">
+      <rect x="230" y="40" width="200" height="250" rx="6" fill="#fff" stroke="#d4d7de" stroke-width="3"/>
+      <rect x="252" y="66" width="156" height="14" rx="3" fill="#e3101b"/>
+      <g fill="none" stroke="#c7cad2" stroke-width="3">
+        <rect x="252" y="100" width="34" height="34" rx="3"/><line x1="300" y1="117" x2="408" y2="117"/>
+        <rect x="252" y="150" width="34" height="34" rx="3"/><line x1="300" y1="167" x2="408" y2="167"/>
+      </g>
+      <path d="M257 106 L281 128 M281 106 L257 128" stroke="#0b0b0d" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <!-- box top -->
+    <path d="M110 300 L470 300 L550 250 L190 250 Z" fill="url(#topf)"/>
+    <path d="M232 282 L438 282 L470 262 L264 262 Z" fill="#1d1f24"/>
+    <!-- cover the bottom of the paper with the box front -->
+    <path d="M110 300 L470 300 L470 590 L110 590 Z" fill="url(#front)"/>
+    <path d="M470 300 L550 250 L550 540 L470 590 Z" fill="url(#side)"/>
+    <!-- label -->
+    <rect x="150" y="360" width="280" height="150" rx="10" fill="#0b0b0d"/>
+    <text x="290" y="455" text-anchor="middle" font-family="Anton" font-size="78" fill="#ffcc00" letter-spacing="6">UNDI</text>
+    <rect x="150" y="360" width="280" height="14" rx="4" fill="#e3101b"/>
+  </svg>
+
+  <div class="top">
+    <div class="tag"><i></i>TERKINI</div>
+    <div class="dt">SABTU · 12 DISEMBER 2026</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="kick"><span>PRN SARAWAK KE-13</span></div>
+  <h1>Selamat mengundi,<span class="s">Sarawak!</span></h1>
+  <div class="rule"></div>
+  <div class="stats">
+    <div class="st"><b>2.06 JUTA</b><small>Pemilih layak</small></div>
+    <div class="st"><b>82</b><small>Kerusi DUN</small></div>
+    <div class="st"><b>2,027</b><small>Pusat mengundi</small></div>
+  </div>
+</div>
+
+<div class="foot">
+  <p>Bawa <b>MyKad</b>. Semak lokasi mengundi<br>di aplikasi <b>MySPR Semak</b>.</p>
+  <div class="src">Sumber: SPR</div>
+</div>
+
+<script>
+// nine-point star
+const g=document.getElementById('star'),R=96,r=47,n=9;let d='';
+for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rad=i%2?r:R;d+=(i?'L':'M')+(Math.cos(a)*rad).toFixed(1)+' '+(Math.sin(a)*rad).toFixed(1)}
+g.innerHTML=`<path d="${d}Z" fill="#ffcc00" stroke="#0b0b0d" stroke-opacity=".15" stroke-width="4"/>`;
+</script>
+</body></html>
