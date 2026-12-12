@@ -62,6 +62,23 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ---
 
+## 🗺️ Map Shorts Sejarah (peta relief, kisah sejarah)
+
+**Rupa:** peta relief tropika 3D (bukit, laut biru firus ke biru gelap, awan), kamera tak pernah berhenti, punch-zoom
+bila sebut kata kunci. Negara dalam cerita warna emas bercahaya, pihak yang ambil warna merah, British warna krim.
+Prop 3D three.js (Sultan, James Brooke, kapal, perjanjian, telaga minyak). Tipografi gaya dokumentari, tahun serif
+dengan garis emas, sari kata Inter dengan perkataan semasa warna emas pucat. Masa lalu ada tona hangat sikit.
+
+**Sesuai untuk:** sejarah sempadan dan wilayah, perjanjian lama, "macam mana negara ni jadi macam ni".
+
+**Contoh:** episod Brunei ("Brunei pernah hilang 97% tanah dia"), dalam skill `map-shorts-malay`.
+
+**Cara minta:**
+> "Buat **map Short** pasal [kisah sejarah]."
+> "Macam video **Brunei 97%** tu."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)
