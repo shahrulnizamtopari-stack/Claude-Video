@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/gm.css">
+<style>html,body{width:1600px;height:900px}canvas{position:absolute;inset:0}
+.t{position:absolute;top:40px;left:60px;font:900 54px Inter;letter-spacing:-.04em}.t span{background:#E4221B;padding:0 12px 4px;border-radius:5px}
+.l{position:absolute;top:800px;font:700 20px Mono;letter-spacing:.16em;color:#8A8380;width:380px;text-align:center}</style></head><body>
+<canvas id="c"></canvas><div class="t">Karakter · <span>kepala besar</span></div>
+<div class="l" style="left:10px">LARI (DEPAN 3/4)</div><div class="l" style="left:410px">LARI (SISI)</div><div class="l" style="left:810px">TERKEJUT</div><div class="l" style="left:1210px">MENYAMAR</div>
+<script type="module">
+import * as THREE from "../assets/lib/three.module.min.js";
+import { makeRunner } from "../assets/runner.js";
+const W = 1600, H = 900, r = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true });
+r.setSize(W, H, false); r.setClearColor(0x0d0807); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; r.clear();
+const view = (i, setup) => { const s = new THREE.Scene();
+  s.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.4)); const k = new THREE.DirectionalLight(0xffffff, 2.6); k.position.set(3, 4, 5); s.add(k);
+  const rim = new THREE.DirectionalLight(0xff4a3a, 3); rim.position.set(-4, 1, -3); s.add(rim);
+  const cam = new THREE.PerspectiveCamera(30, 400 / 800, 0.1, 50); cam.position.set(0, 1.2, 6.2); cam.lookAt(0, 1.05, 0);
+  const R = setup(); s.add(R.group); r.setViewport(i * 400, 0, 400, 800); r.render(s, cam); };
+view(0, () => { const R = makeRunner(); R.pose(0.2); R.group.rotation.y = -0.75; return R; });
+view(1, () => { const R = makeRunner(); R.pose(0.45); R.group.rotation.y = -0.05; return R; });
+view(2, () => { const R = makeRunner(); R.pose(0, { run: 0, armsUp: true, lean: -0.1, headPop: 1.08 }); R.group.rotation.y = -0.9; return R; });
+view(3, () => { const R = makeRunner({ disguise: true }); R.pose(0, { run: 0.2, grin: true, bag: false }); R.group.rotation.y = -1.0; return R; });
+document.body.dataset.ready = 1;
+</script></body></html>

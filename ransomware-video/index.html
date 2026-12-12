@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}
+#ui>*{will-change:opacity,transform}
+#ov{position:absolute;inset:0;overflow:hidden}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.head{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(228,34,27,.95)}
+.spark{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ff6b60 40%,transparent 70%)}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 58px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
+.follow .btn{transition:none}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen;pointer-events:none}
+.fac{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:7px;background:#1A0F0D;border:3px solid #7bd88f;color:#7bd88f;box-shadow:0 0 14px rgba(123,216,143,.6);display:grid;place-items:center;font:900 20px Inter}
+.fac.x{border-color:var(--red);color:var(--red);box-shadow:0 0 18px rgba(228,34,27,.9)}
+.icgrid{position:absolute;left:110px;top:640px;display:grid;grid-template-columns:repeat(5,120px);gap:18px}
+.icgrid .fi{width:120px;height:96px;border-radius:12px;background:#1A0F0D;border:3px solid #7bd88f;display:grid;place-items:center;position:relative}
+.icgrid .fi svg{width:70px}.icgrid .fi .xx{position:absolute;inset:0;display:grid;place-items:center;font:900 64px Inter;color:#fff;opacity:0;text-shadow:0 0 14px #E4221B}
+.icgrid .fi.x{border-color:var(--red);box-shadow:0 0 18px rgba(228,34,27,.55)}.icgrid .fi.x .xx{opacity:1}
+.dial{position:absolute;left:340px;width:400px;height:400px}
+.dial .sub{position:absolute;left:-200px;right:-200px;top:430px;text-align:center;font:700 22px Mono;letter-spacing:.18em;color:var(--grey)}
+.rack{position:absolute;left:390px;top:700px;width:300px;padding:16px;border-radius:14px;background:#141010;border:2px solid #3b3436;box-shadow:0 0 50px rgba(228,34,27,.4)}
+.rack i{display:flex;align-items:center;gap:10px;height:46px;margin:8px 0;border-radius:6px;background:#221a1a;border:1px solid #3b3436;padding:0 14px}
+.rack i b{width:12px;height:12px;border-radius:50%;background:#7bd88f;box-shadow:0 0 10px #7bd88f}.rack i em{flex:1;height:6px;background:#3b3436;border-radius:3px}
+.rack.x i b{background:var(--red);box-shadow:0 0 10px var(--red)}
+.stamp{position:absolute;font:900 170px/1 Inter;letter-spacing:-.06em;color:var(--red);border:14px solid var(--red);border-radius:30px;padding:0 36px 16px;box-shadow:0 0 60px rgba(228,34,27,.4);background:rgba(13,8,7,.6)}
+.bars3{position:absolute;display:flex;align-items:flex-end;gap:60px}
+.bars3>div{width:180px;text-align:center;font:900 64px Inter}.bars3 b{display:block;background:linear-gradient(90deg,#8a1410,#E4221B 50%,#ff5a4e);border-radius:8px 8px 0 0;box-shadow:0 0 40px rgba(228,34,27,.45);margin-top:10px}
+.bars3 span{display:block;font:700 26px Mono;letter-spacing:.14em;color:var(--grey);margin-top:14px}
+.phone{position:absolute;left:50%;top:600px;width:560px;height:1000px;border-radius:70px;background:#0b0909;border:10px solid #2a2322;box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 60px rgba(228,34,27,.25);overflow:hidden}
+.phone .top{height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font:700 22px Mono;letter-spacing:.12em;color:var(--grey)}
+.phone .ml{margin:0 22px 18px;background:#f4f1ee;color:#1b1414;border-radius:18px;padding:20px 22px;font:500 27px/1.3 Inter}
+.phone .ml b{display:block;font-weight:800}.phone .ml mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:inherit;padding:0 4px;border-radius:4px}
+.wave{position:absolute;left:60px;right:60px;top:820px;height:300px;display:flex;align-items:center;justify-content:center;gap:9px}.wave i{width:14px;border-radius:8px;background:var(--red);box-shadow:0 0 16px rgba(228,34,27,.7)}
+.grp{position:absolute;background:#000;border:2px solid var(--red);border-radius:10px;padding:10px 18px;font:800 38px Inter;letter-spacing:-.01em;box-shadow:0 0 24px rgba(228,34,27,.45);white-space:nowrap}
+.grp small{display:block;font:700 16px Mono;letter-spacing:.16em;color:var(--grey);margin-top:2px}
+.cr{position:absolute;width:110px;height:110px;filter:drop-shadow(0 0 12px rgba(228,34,27,.8))}
+.binary{position:absolute;left:0;right:0;text-align:center;font:700 30px Mono;letter-spacing:.2em;color:#E4221B;white-space:nowrap}
+.strike{position:absolute;height:14px;background:var(--red);box-shadow:0 0 16px var(--red);transform-origin:0 50%}
+.d35{position:absolute;left:430px;top:610px;display:grid;grid-template-columns:repeat(7,30px);gap:10px}
+.dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#2b2321;border:2px solid #5b5250}
+.dot.on{background:var(--red);border-color:#ff6b60;box-shadow:0 0 12px var(--red)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="86.5" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="83.2" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="86.5" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="86.5" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="86.5" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="flash"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe, loadWorld } from "./assets/globe.js";
+import { makeWaves, makeShield, makeLock, rng } from "./assets/props.js";
+import { DURATION, K, S } from "./assets/story.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const stj = await fetch("assets/geo/states-10m.json").then((r) => r.json());
+const states = topojson.feature(stj, stj.objects.states).features;
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { MY: 458, KR: 410, JP: 392, US: 840, CN: 156, PL: 616, ID: 360, GB: 826, FR: 250, DE: 276, IN: 356, BR: 76, ZA: 710, AU: 36, IT: 380, ES: 724, AE: 784, NG: 566, TH: 764, SG: 702 };
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ov = document.getElementById("ov");
+const E = (html) => { ov.insertAdjacentHTML("beforeend", html); const el = ov.lastElementChild; el.style.opacity = 0; return el; };
+const fmtN = (x) => Math.round(x).toLocaleString("en-US");
+const inB = (t, a, b) => t >= a && t < b;
+
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.45 : 0.3)), kout = seg(t, b - 0.22, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "slam") { tr += ` scale(${lerp(2.2, 1, eout(kin))})`; op = Math.min(1, kin * 3) * (1 - kout); }
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "up") tr += ` translateY(${700 * (1 - eout(kin))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+function headline(setup, punch, cls = "hl") {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="${cls}">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.07, a + i * 0.07 + 0.2)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.07 + 0.05, kk = seg(t, ka, ka + 0.15);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.1 - 0.1 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+const hookText = (setup, punch, top, size) => { const el = headline(setup, punch, "hook"); el.style.cssText += `;top:${top}px;font-size:${size}px`; el.k.insertAdjacentHTML("beforebegin", "<br>"); return el; };
+
+// ---------- layers ----------
+const worldL = g.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+const asiaD = g.layer("asiaD", 1, { lon0: 110, lon1: 150, lat0: 20, lat1: 50, ppd: 70 });
+asiaD.detail(world.f10.filter((x) => [410, 408, 392, 156, 158, 643, 496].includes(+x.id)), { lw: 3 });
+const asiaR = g.layer("asiaR", 2, { lon0: 110, lon1: 150, lat0: 20, lat1: 50, ppd: 70 });
+const usD = g.layer("usD", 1, { lon0: -125, lon1: -65, lat0: 18, lat1: 50, ppd: 40 }); usD.detail(states, { lw: 2 });
+const usR = g.layer("usR", 2, { lon0: -125, lon1: -65, lat0: 18, lat1: 50, ppd: 40 });
+const seaD = g.layer("seaD", 1, { lon0: 86, lon1: 130, lat0: -12, lat1: 22, ppd: 90 });
+seaD.detail(world.f10.filter((x) => [458, 360, 764, 702, 96, 608, 704, 116, 104, 418, 626].includes(+x.id)), { lw: 3 });
+const seaR = g.layer("seaR", 2, { lon0: 86, lon1: 130, lat0: -12, lat1: 22, ppd: 90 });
+asiaR.style = { lw: 4, glow: 22 }; usR.style = { lw: 4, glow: 22 }; seaR.style = { lw: 4, glow: 22 };
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3 } = {}) {
+  const ck = key + Math.round(p * 200); if (cache[L.R.lon0] === ck) return; cache[L.R.lon0] = ck;
+  L.clear(); if (p <= 0) { L.tex.needsUpdate = true; return; }
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, L.style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, L.style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = "#ff5a4a"; ctx.shadowColor = "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+function worldFill(list) {
+  const ck = list.map(([k, a]) => k + Math.round(a * 20)).join(); if (cache.world === ck) return; cache.world = ck;
+  worldL.clear(); for (const [k, a] of list) if (a > 0.01) worldL.red(by(ID[k]).geometry, { lw: 2, glow: 10, alpha: a });
+}
+
+// ---------- 3D ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x301010, 1.3));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-2, 3, 4); scene.add(sun);
+const waves = makeWaves(scene, 12);
+const shield = makeShield(scene, 3.6, 109.5, 0.14);
+const TOKYO = [139.69, 35.68], JACKSON = [-90.18, 32.3], KL = [101.69, 3.14];
+// Japan: cloud -> clients
+const JPC = [[141.35, 43.06], [140.87, 38.27], [136.65, 36.56], [136.9, 35.18], [135.5, 34.69], [132.45, 34.39], [130.4, 33.59], [130.56, 31.6], [139.02, 37.9], [140.74, 40.82], [134.05, 34.34], [139.06, 36.39]];
+const jpArcs = JPC.map((p) => g.ribbon([TOKYO, p], { width: 0.14, glow: 1.4, seg: 60, lift: 0.004 }));
+const rail = g.ribbon([[141.35, 43.06], [140.74, 40.82], [140.87, 38.27], [139.69, 35.68], [136.9, 35.18], [135.5, 34.69], [132.45, 34.39], [130.4, 33.59]], { width: 0.4, glow: 1.6, seg: 140 });
+const pac = g.ribbon([TOKYO, JACKSON], { width: 0.7, glow: 1.6, seg: 160, lift: 0.16 });
+// world attacks
+const WT = [[51.5, -0.12], [48.85, 2.35], [52.5, 13.4], [41.9, 12.5], [40.4, -3.7], [28.6, 77.2], [19.07, 72.88], [25.2, 55.3], [-26.2, 28.05], [6.5, 3.4], [30.04, 31.24], [39.9, 116.4], [13.75, 100.5], [1.35, 103.8], [55.75, 37.6], [-23.5, -46.6]];
+const WS = [[60, 95], [45, -20], [-10, 60], [20, 140]];
+const wArcs = WT.map(([la, lo], i) => { const [sa, so] = WS[i % 4]; return g.ribbon([[so, sa], [lo, la]], { width: 0.4, glow: 1.5, seg: 90, lift: 0.07 }); });
+// into Malaysia
+const myArcs = [[[80, 20], KL], [[125, 20], KL], [[85, -10], KL], [[130, -5], [110.3, 1.55]], [[95, 18], [116.1, 5.4]]].map((r) => g.ribbon(r, { width: 0.5, glow: 1.6, seg: 80, lift: 0.01 }));
+const shArcs = [[[80, 22], [102.5, 4.5]], [[128, 18], [111.5, 4.6]], [[88, -12], [103.5, 2.0]], [[132, -6], [114.5, 2.2]], [[96, 24], [107, 6.3]], [[120, -14], [110, 0.8]]].map((r) => g.ribbon(r, { width: 0.5, glow: 1.6, seg: 80, lift: 0.01 }));
+
+// hero: padlock + particles in screen space
+const hero = new THREE.Scene();
+const heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+hero.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.3));
+const hk = new THREE.DirectionalLight(0xffffff, 2.8); hk.position.set(-2, 3, 4); hero.add(hk);
+const hr = new THREE.DirectionalLight(0xff5a4a, 2.6); hr.position.set(3, -1, -2); hero.add(hr);
+const lock = makeLock(); hero.add(lock);
+const PN = 150, pr = rng(11), pBase = [];
+const pg = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSize = new Float32Array(PN);
+for (let i = 0; i < PN; i++) { pBase.push([pr() * W, pr() * H, 0, (pr() - 0.5) * 14, -6 - pr() * 18]); pSize[i] = 3 + pr() * 9; }
+pg.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pg.setAttribute("size", new THREE.BufferAttribute(pSize, 1));
+const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0.5 }, px: { value: scale } },
+  vertexShader: "attribute float size; uniform float px; void main(){ gl_PointSize=size*px*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float op; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,.0,r); gl_FragColor=vec4(vec3(.89,.2,.15)*a*op,1.); }" });
+hero.add(new THREE.Points(pg, pMat));
+renderer.autoClear = false;
+
+// ---------- overlay ----------
+const CH = ["KOREA", "JEPUN", "AMERIKA", "DUNIA", "MALAYSIA", "NACSA"], CHT = [S[3], S[6], S[10], S[13], S[16], S[22]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>RANSOMWARE</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  KR: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#c60c30"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0" fill="#003478"/><g stroke="#000" stroke-width="1.2"><path d="M4 4l3 3M5 3l3 3M3 5l3 3M22 13l3 3M23 12l3 3M24 11l3 3M22 7l3-3M23 8l3-3M4 16l3-3M5 17l3-3"/></g></svg>`,
+  JP: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>`,
+  US: `<svg viewBox="0 0 38 20">${[...Array(13)].map((_, i) => `<rect y="${i * 20 / 13}" width="38" height="${20 / 13}" fill="${i % 2 ? "#fff" : "#b22234"}"/>`).join("")}<rect width="16" height="10.8" fill="#3c3b6e"/></svg>`,
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, lat, lon) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.22, b)) * (p.visible ? 1 : 0);
+  el.st.style.height = 150 * eout(seg(t, a, a + 0.3)) + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg) scaleX(${0.94 + 0.06 * Math.sin(t * 7 + 1)})`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+// sparks at ribbon ends
+const SP = [...Array(24)].map(() => E(`<div class="spark"></div>`));
+let spi = 0;
+function spark(t, at, lat, lon, size = 26) { if (spi >= SP.length) return; const el = SP[spi++]; if (t < at) return; const p = g.project(lat, lon); if (!p.visible) return;
+  const k = ((t - at) % 1.1) / 1.1; el.style.display = ""; el.style.opacity = 1 - 0.6 * k; el.style.left = p.x + "px"; el.style.top = p.y + "px"; el.style.width = el.style.height = size * (1 + 0.8 * (1 - k)) + "px"; }
+function sparkV(t, at, vec, size) { if (spi >= SP.length) return; const el = SP[spi++]; const p = g.projectV(vec);
+  const k = ((t - at) % 0.9) / 0.9; el.style.display = ""; el.style.opacity = 1 - 0.7 * k; el.style.left = p.x + "px"; el.style.top = p.y + "px"; el.style.width = el.style.height = size * (1 + 1.2 * k) + "px"; }
+const HD = [...Array(16)].map(() => E(`<div class="head"></div>`));
+let hdi = 0;
+function head(r, k, on) { if (hdi >= HD.length) return; const el = HD[hdi++]; if (!on || k <= 0 || k >= 1) return; const p = g.projectV(r.at(k)); el.style.display = ""; el.style.opacity = 1; el.style.left = p.x + "px"; el.style.top = p.y + "px"; }
+function arc(r, t, a, d, on, op = 1, upto = 1) { const k = eio(seg(t, a, a + d)) * upto; r.mesh.visible = on && t >= a; r.u.prog.value = k; r.u.op.value = op; head(r, k, on && t < a + d); return k; }
+
+// shot 1-3: hook
+const glitches = [[620, 14], [900, 30], [1310, 10], [1460, 22], [760, 8]].map(([y, h]) => E(`<div class="glitch" style="top:${y}px;height:${h}px"></div>`));
+const kickLock = E(`<div class="kick" style="top:420px;color:#ff5a4e;font-size:34px">● SISTEM DIKUNCI ●</div>`);
+const hook1 = hookText("15 kilang.", "Berhenti serentak.", 460, 104);
+const PLANTS = [[36.64, 127.49], [36.35, 127.38], [37.3, 127.0], [35.9, 128.6], [32.06, 118.8], [31.3, 120.6], [30.6, 114.3], [31.8, 117.2], [51.1, 17.03], [50.06, 19.94], [-6.3, 107.3], [22.5, 114.0], [34.7, 113.6], [37.5, 126.9], [35.1, 129.0]];
+const facs = PLANTS.map(() => E(`<div class="fac">✓</div>`));
+const mogok = E(`<div class="hook" style="top:620px;font-size:118px;color:#9a928f">Mogok?</div>`);
+const strike = E(`<div class="strike" style="left:300px;top:690px;width:480px"></div>`);
+const siber = headline("Serangan", "siber.", "hook"); siber.style.cssText += ";top:830px;font-size:124px";
+const binary = E(`<div class="binary" style="top:1120px"></div>`);
+// shot 4-6: Korea
+const HL = {
+  kr: headline("LG Korea:", "semua 15 kilang."), kr4: headline("Pulih selepas:", "hampir 4 hari."),
+  jp: headline("Jepun:", "cloud SoftBank."), jp495: headline("Jepun:", "495 terjejas serentak."), rail: headline("Termasuk:", "kereta api."),
+  ms: headline("Mississippi:", "35 klinik tutup."), rek: headline("Lebih seminggu:", "rekod offline."),
+  w3: headline("Ransomware:", "3× ganda."), w31: headline("Purata:", "31 serangan sehari."),
+  myq: headline("Malaysia", "pula?"), my85: headline("Malaysia:", "85 organisasi."), my2: headline("Malaysia:", "2× ganda."),
+  grp: headline("2 kumpulan:", "36 serangan."), con: headline("Mangsa utama:", "pembinaan."), mail: headline("Umpan:", "emel dalam BM."),
+  voice: headline("Malah:", "suara bos diklon."), nac: headline("Ancaman siber:", "sederhana."), atm: headline("ATM:", "200,000+ ditangkis."),
+  ctrl: headline("NACSA:", "masih terkawal."),
+};
+const pinOC = pinEl("OCHANG", "LG ENERGY SOLUTION", "KR");
+const srcKR = E(`<div class="src" style="top:1420px"><div class="h"><span class="chip">THE KOREA TIMES</span><span class="dt">7 DIS 2026</span></div><div class="b">LG Energy Solution <mark>suspends global production</mark> operations after cyberattack</div><div class="f">TAJUK ASAL · KOREATIMES.CO.KR</div></div>`);
+const srcKRm = srcKR.querySelector("mark");
+const FACT = '<svg viewBox="0 0 70 56"><path d="M4 52V24l16 10V24l16 10V24l16 10V8h12v44z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>';
+const icgrid = E(`<div class="icgrid">${[...Array(15)].map(() => `<div class="fi" style="color:#7bd88f">${FACT}<div class="xx">✕</div></div>`).join("")}</div>`);
+const icFi = [...icgrid.children];
+const icSub = E(`<div class="msub" style="left:50%;transform:translateX(-50%);top:1060px">KOREA · CHINA · POLAND · INDONESIA · AS</div>`);
+const pillKR = E(`<div class="pill" style="left:66px;top:1310px;font-size:30px">Ransomware disyaki · belum disahkan</div>`);
+function dialEl(top, ticks = 0) {
+  const el = E(`<div class="dial" style="top:${top}px"><svg viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="200" r="170" fill="#140d0c" stroke="#3b3436" stroke-width="16"/>
+    <circle class="arc" cx="200" cy="200" r="170" fill="none" stroke="#E4221B" stroke-width="16" stroke-dasharray="0 1068" transform="rotate(-90 200 200)" style="filter:drop-shadow(0 0 10px #E4221B)"/>
+    ${[...Array(ticks)].map((_, i) => { const a = i / ticks * 6.283 - 1.571; return `<circle class="tk" cx="${200 + 130 * Math.cos(a)}" cy="${200 + 130 * Math.sin(a)}" r="9" fill="#3b3436"/>`; }).join("")}
+    <text x="200" y="232" text-anchor="middle" font-family="Inter" font-weight="900" font-size="110" fill="#fff"></text></svg><div class="sub"></div></div>`);
+  el.arc = el.querySelector(".arc"); el.tx = el.querySelector("text"); el.tks = [...el.querySelectorAll(".tk")]; el.sub = el.querySelector(".sub"); return el;
+}
+const dial87 = dialEl(690), dial11 = dialEl(690), dial31 = dialEl(690, 31);
+// Japan
+const rack = E(`<div class="rack">${[...Array(6)].map(() => `<i><b></b><em></em></i>`).join("")}</div>`);
+const crack = E(`<svg style="position:absolute;left:390px;top:700px" width="332" height="420" viewBox="0 0 300 380"><path d="M150 0 L130 80 L175 130 L120 210 L165 270 L140 380" stroke="#fff" stroke-width="6" fill="none" stroke-dasharray="520" style="filter:drop-shadow(0 0 10px #E4221B)"/></svg>`);
+const crackP = crack.querySelector("path");
+const pillJP = E(`<div class="pill" style="left:50%;top:1170px">RANSOMWARE · 7 OKT</div>`);
+const pinTK = pinEl("IDCF CLOUD", "SOFTBANK · TOKYO", "JP", "l");
+const num = E(`<div class="num" style="top:580px"></div>`), nsub = E(`<div class="nsub" style="top:782px"></div>`);
+const pillRail = E(`<div class="pill" style="left:66px;top:600px;background:#000;border:2px solid #E4221B">JADUAL · SISTEM TERJEJAS</div>`);
+const hosp = hookText("Hospital pun", "kena.", 560, 100);
+const kickPac = E(`<div class="kick" style="top:500px;font-size:32px">JEPUN → AMERIKA</div>`);
+// US
+const pinJK = pinEl("JACKSON", "PUSAT PERUBATAN UMMC", "US");
+const dots35 = E(`<div class="d35">${[...Array(35)].map(() => `<div class="dot on" style="position:static"></div>`).join("")}</div>`);
+const d35 = [...dots35.children];
+const pillMS = E(`<div class="pill" style="left:66px;top:1220px;font-size:34px">Rekod pesakit tak boleh dibuka</div>`);
+// world
+const bars3w = E(`<div class="bars3" style="left:330px;top:640px;height:800px"><div><b></b>10<span>2022</span></div><div><b></b>31<span>2026</span></div></div>`);
+const bW = [...bars3w.querySelectorAll("b")];
+const stamp3 = E(`<div class="stamp" style="left:80px;top:700px">3×</div>`);
+// Malaysia
+const pinKL = pinEl("KUALA LUMPUR", "85 ORGANISASI · 2026", "MY");
+const pillCy = E(`<div class="pill" style="left:66px;top:860px;font-size:30px;background:#000;border:2px solid #E4221B">MENURUT CYBLE · FIRMA KESELAMATAN</div>`);
+const bars3m = E(`<div class="bars3" style="left:120px;top:600px;height:860px;gap:40px"><div><b></b>16<span>2024</span></div><div><b></b>40<span>2025</span></div><div><b></b>85<span>2026</span></div></div>`);
+const bM = [...bars3m.querySelectorAll("b")];
+const stamp2 = E(`<div class="stamp" style="left:110px;top:640px;font-size:150px">2×</div>`);
+const donut = E(`<svg style="position:absolute;left:290px;top:640px" viewBox="0 0 500 500" width="500" height="500"><circle cx="250" cy="250" r="190" fill="none" stroke="#3b3436" stroke-width="70"/>
+  <circle class="a" cx="250" cy="250" r="190" fill="none" stroke="#E4221B" stroke-width="70" stroke-dasharray="0 1194" transform="rotate(-90 250 250)" style="filter:drop-shadow(0 0 14px #E4221B)"/>
+  <text x="250" y="270" text-anchor="middle" font-family="Inter" font-weight="900" font-size="120" fill="#fff"></text></svg>`);
+const dA = donut.querySelector(".a"), dT = donut.querySelector("text");
+const dSub = E(`<div class="msub" style="left:50%;top:1170px">36 DARIPADA 85 SERANGAN · CYBLE</div>`);
+const gQ = E(`<div class="grp" style="left:90px;top:1250px">QILIN<small>KUMPULAN RANSOMWARE</small></div>`), gG = E(`<div class="grp" style="left:520px;top:1250px">THE GENTLEMEN<small>KUMPULAN RANSOMWARE</small></div>`);
+const CRANE = '<svg viewBox="0 0 80 80"><path d="M16 78V10h6v68M10 10h66v6H10zM60 16v24" stroke="#E4221B" stroke-width="5" fill="none"/><rect x="52" y="40" width="16" height="12" fill="#E4221B"/><path d="M4 78h30" stroke="#fff" stroke-width="5"/></svg>';
+const CITIES = [[3.14, 101.69], [5.41, 100.33], [1.49, 103.74], [4.6, 101.08], [3.81, 103.33], [2.19, 102.25], [2.73, 101.94], [6.12, 102.24]];
+const cranes = CITIES.map(() => E(`<div class="cr">${CRANE}</div>`));
+const phone = E(`<div class="phone"><div class="top">PETI MASUK · 3 BARU</div>
+  <div class="ml" style="opacity:.35"><b>HR Syarikat</b>Slip gaji bulan ini…</div>
+  <div class="ml hot"><b>Pengarah Urusan</b>Tuan/Puan, sila <mark>bayar invois ini segera</mark>. Saya dalam mesyuarat, jangan call.</div>
+  <div class="ml" style="opacity:.35"><b>Pembekal</b>Sebut harga projek…</div></div>`);
+const pHot = phone.querySelector(".hot"), pMark = phone.querySelector("mark");
+const ilu = E(`<div class="msub" style="left:50%;top:1650px">CONTOH ILUSTRASI · BUKAN EMEL SEBENAR</div>`);
+const WVH = [40, 90, 60, 150, 110, 220, 160, 260, 190, 240, 130, 200, 90, 170, 120, 70, 140, 60, 100, 40];
+const wave = E(`<div class="wave">${WVH.map(() => `<i></i>`).join("")}</div>`), wvI = [...wave.children];
+const pillAI = E(`<div class="pill" style="left:50%;top:1180px;background:#000;border:2px solid #E4221B">AI · SUARA SINTETIK</div>`);
+const gauge = E(`<div class="gauge" style="top:600px"><svg viewBox="0 0 440 240" width="440" height="240">
+  <path d="M30 220 A190 190 0 0 1 125 55" stroke="#d9d2cf" stroke-width="34" fill="none"/>
+  <path d="M135 49 A190 190 0 0 1 305 49" stroke="#E4221B" stroke-width="34" fill="none"/>
+  <path d="M315 55 A190 190 0 0 1 410 220" stroke="#6A1C19" stroke-width="34" fill="none"/>
+  <g id="ndl"><line x1="220" y1="220" x2="220" y2="62" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="220" cy="220" r="18" fill="#fff"/></g></svg>
+  <div class="gl"><span>RENDAH</span><span>SEDERHANA</span><span>TINGGI</span></div>
+  <div class="res"><span>RENDAH</span><small>NACSA · 4 NOV 2026</small></div></div>`);
+const ndl = gauge.querySelector("#ndl"), gres = gauge.querySelector(".res span");
+const srcBN = E(`<div class="src" style="top:640px"><div class="h"><span class="chip">BERNAMA</span><span class="dt">8 NOV 2026</span></div><div class="b">Tahap ancaman siber negara <mark>kekal sederhana</mark>, situasi terkawal</div><div class="f">PARAFRASA · KENYATAAN NACSA</div></div>`);
+const srcBNm = srcBN.querySelector("mark");
+const lumpuh = hookText("Kilang gergasi pun", "lumpuh.", 460, 100);
+const outQ = hookText("Sistem korang", "cukup kuat?", 430, 96);
+const follow = E(`<div class="follow" style="top:1290px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update siber seterusnya</span></div><div class="btn">Ikuti</div></div>`);
+const fbtn = follow.querySelector(".btn");
+const komen = E(`<div class="pill" style="left:50%;top:1480px;font-size:46px">KOMEN ↓</div>`);
+const flash = document.getElementById("flash"), worldEl = document.getElementById("world");
+
+// ---------- camera ----------
+const VW = {
+  hook: { lat: 30, lon: 95, dist: 4.4, yShift: -0.24, tilt: 0 },
+  kr: { lat: 36.2, lon: 127.8, dist: 1.05, yShift: -0.08, tilt: 8 },
+  jp: { lat: 36.5, lon: 138.3, dist: 1.2, yShift: -0.02, tilt: 6 },
+  rail: { lat: 37, lon: 137, dist: 0.95, yShift: -0.04, tilt: 14 },
+  pac: { lat: 40, lon: 205, dist: 3.6, yShift: -0.1, tilt: 0 },
+  us: { lat: 34, lon: 270.5, dist: 1.55, yShift: -0.12, tilt: 10 },
+  world: { lat: 25, lon: 40, dist: 4.6, yShift: -0.2, tilt: 0 },
+  my: { lat: 4.0, lon: 109.0, dist: 1.3, yShift: -0.16, tilt: 0 },
+  myc: { lat: 3.6, lon: 102.0, dist: 0.7, yShift: -0.1, tilt: 12 },
+  sh: { lat: 4.0, lon: 109.0, dist: 1.5, yShift: -0.05, tilt: 18 },
+  ctrl: { lat: 6, lon: 106, dist: 2.6, yShift: -0.05, tilt: 0 },
+  out: { lat: 8, lon: 104, dist: 4.4, yShift: -0.04, tilt: 0 },
+};
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: lerp(a.tilt, b.tilt, k) });
+const CUTS = [S[6], S[13], S[25], S[26]];
+const ZP = [[K.berhenti, -0.14], [K.n15, -0.06], [K.n495, -0.07], [K.n35, -0.07], [K.n85, -0.08], [K.pembinaan, -0.06], [K.sederhana, -0.06], [K.n200, -0.08], [K.lumpuh, -0.1]];
+// shots where the map sits blurred behind a full-screen object
+const DIM = [[S[2], S[3]], [S[4], S[6]], [S[7], S[8]], [S[12], S[13]], [S[14], S[16]], [S[17], S[19]], [S[20], S[22]]];
+function view(t) {
+  let v;
+  if (t < S[3]) v = { ...VW.hook, lon: lerp(88, 100, seg(t, 0, S[3])) };
+  else if (t < S[6]) { v = mixV({ ...VW.hook, lon: 100 }, VW.kr, eio(seg(t, S[3], S[3] + 1.6))); v.dist *= 1 - 0.08 * seg(t, S[3] + 1.6, S[6]); }
+  else if (t < S[9]) v = { ...VW.jp, lon: lerp(137.8, 138.8, seg(t, S[6], S[9])), dist: lerp(1.25, 1.12, seg(t, S[6], S[9])) };
+  else if (t < S[10]) v = mixV(VW.jp, VW.rail, eio(seg(t, S[9], S[9] + 0.8)));
+  else if (t < S[11]) { const k = eio(seg(t, S[10], S[11] + 0.2)); v = k < 0.5 ? mixV(VW.rail, VW.pac, k * 2) : mixV(VW.pac, VW.us, k * 2 - 1); }
+  else if (t < S[13]) { v = mixV({ ...VW.pac, lon: 250 }, VW.us, eio(seg(t, S[10] + 0.6, S[11] + 0.4))); v.dist *= 1 - 0.07 * seg(t, S[11] + 0.4, S[13]); }
+  else if (t < S[16]) v = { ...VW.world, lon: lerp(30, 58, seg(t, S[13], S[16])) };
+  else if (t < S[19]) { v = mixV({ ...VW.world, lon: 58 }, VW.my, eio(seg(t, S[16], S[16] + 1.5))); v.dist *= 1 - 0.06 * seg(t, S[16] + 1.5, S[17]); }
+  else if (t < S[20]) v = mixV(VW.my, VW.myc, eio(seg(t, S[19] - 0.2, S[19] + 0.8)));
+  else if (t < S[23]) v = { ...VW.my, dist: lerp(1.36, 1.22, seg(t, S[20], S[23])) };
+  else if (t < S[24]) v = mixV(VW.my, VW.sh, eio(seg(t, S[23], S[23] + 1.2)));
+  else if (t < S[25]) v = mixV(VW.sh, VW.ctrl, eio(seg(t, S[24], S[24] + 1.0)));
+  else if (t < S[26]) v = { ...VW.hook, lon: lerp(98, 104, seg(t, S[25], S[26])) };
+  else v = mixV(VW.out, { ...VW.out, dist: 3.4, tilt: 8 }, eio(seg(t, S[26], DURATION)));
+  for (const c of CUTS) if (t >= c && t < c + 1.0) v.dist *= 1 + 0.5 * (1 - eout(seg(t, c, c + 1.0)));
+  for (const [zt, a] of ZP) { const e = t < zt ? 0 : t < zt + 0.22 ? eout(seg(t, zt, zt + 0.22)) : 1 - eio(seg(t, zt + 0.5, zt + 1.6)); v.dist *= 1 + a * e; }
+  v.dist *= 1 + 0.012 * Math.sin(t * 0.9);
+  const shake = (at, dur, amp) => { if (t > at && t < at + dur) v.yShift += amp * (1 - seg(t, at, at + dur)) * Math.sin(t * 90); };
+  shake(K.berhenti, 0.5, 0.007); shake(K.lumpuh, 0.4, 0.005);
+  return v;
+}
+function cutFx(t) { let k = 0; for (const c of CUTS) { if (t >= c - 0.25 && t < c) k = Math.max(k, eio(seg(t, c - 0.25, c))); if (t >= c && t < c + 0.45) k = Math.max(k, 1 - eout(seg(t, c, c + 0.45))); } return k; }
+function dimFx(t) { let k = 0; for (const [a, b] of DIM) if (t >= a - 0.2 && t < b + 0.2) k = Math.max(k, Math.min(seg(t, a - 0.2, a + 0.15), 1 - seg(t, b - 0.15, b + 0.2))); return k; }
+const BIN = "01001110 ENCRYPTED 1101 ▓▓▓ 0110 LOCKED 1011 ▓▓ 0010 RANSOM 1110 ▓▓▓▓ 0101 ";
+
+// ---------- per-frame ----------
+function renderAt(t) {
+  spi = 0; hdi = 0; SP.forEach((e) => (e.style.display = "none")); HD.forEach((e) => (e.style.display = "none"));
+  const v = view(t); g.setView(v);
+  const ck = cutFx(t), dk = dimFx(t);
+  worldEl.style.filter = ck + dk > 0.01 ? `blur(${16 * Math.max(ck, dk)}px) brightness(${1 - 0.6 * Math.max(ck, 0.75 * dk)})` : "";
+
+  // layers
+  asiaD.mesh.visible = asiaR.mesh.visible = inB(t, S[3], S[10] + 0.6);
+  usD.mesh.visible = usR.mesh.visible = inB(t, S[10] + 0.3, S[13]);
+  seaD.mesh.visible = seaR.mesh.visible = inB(t, S[16] + 0.6, S[25]);
+  worldL.mesh.visible = !seaD.mesh.visible || t < S[16] + 1.2;
+  if (asiaR.mesh.visible) { if (t < S[6]) spread(asiaR, "kr", by(ID.KR, 1).geometry, [127.49, 36.64], seg(t, S[3] + 0.6, S[3] + 1.8), 4, { seed: 2 });
+    else spread(asiaR, "jp", by(ID.JP, 1).geometry, [139.69, 35.68], seg(t, S[6] + 0.1, S[6] + 1.4), 13, { seed: 6 }); }
+  if (usR.mesh.visible) spread(usR, "ms", states.find((s) => s.id === "28").geometry, [-90.18, 32.3], seg(t, K.mississippi, K.mississippi + 0.9), 4.5, { seed: 4 });
+  if (seaR.mesh.visible) spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], seg(t, K.malaysia + 0.8, K.malaysia + 2.0), 19, { seed: 2 });
+  if (worldL.mesh.visible) {
+    if (t < S[3] + 1) worldFill(["KR", "CN", "PL", "ID"].map((k, i) => [k, 0.5 * seg(t, K.berhenti + i * 0.12, K.berhenti + i * 0.12 + 0.3)]));
+    else if (inB(t, S[10], S[13])) worldFill([["JP", 0.7], ["US", 0.7 * seg(t, S[10] + 0.6, S[11])]]);
+    else if (inB(t, S[13], S[16] + 1.2)) worldFill([["GB", 0], ["FR", 0], ["DE", 0], ["IN", 0], ["BR", 0], ["ZA", 0], ["AE", 0], ["NG", 0], ["IT", 0], ["ES", 0], ["TH", 0], ["CN", 0]].map(([k], i) => [k, 0.6 * seg(t, S[13] + 0.6 + i * 0.16, S[13] + 0.9 + i * 0.16)]).concat([["MY", seg(t, S[16], S[16] + 0.8)]]));
+    else if (t >= S[25] && t < S[26]) worldFill(["KR", "CN", "PL", "ID", "JP", "US"].map((k) => [k, 0.55]));
+    else worldFill([["MY", 1]]);
+  }
+
+  // waves
+  waves.reset(); let wi = 0;
+  const wv = (a, lat, lon, maxAng, dur, width = 0.012) => { if (t >= a && t < a + dur) { const k = seg(t, a, a + dur); waves.set(wi++, { lat, lon, ang: maxAng * eout(k), width: width * (1 + k), op: 1 - k }); } };
+  wv(K.berhenti, 34, 112, 1.2, 1.6, 0.02); wv(K.berhenti + 0.15, 34, 112, 0.7, 1.4, 0.012);
+  wv(K.diserang, 35.68, 139.69, 0.16, 1.2, 0.004);
+  wv(K.mississippi + 0.2, 32.3, -90.18, 0.08, 1.4, 0.003);
+  if (t >= S[23] && t < S[24]) [0, 1, 2].forEach((i) => wv(S[23] + 1.4 + i * 0.45, 3.6, 109.5, 0.1, 1.2, 0.004));
+  wv(K.lumpuh, 34, 112, 1.0, 1.4, 0.016);
+
+  // ribbons
+  jpArcs.forEach((r, i) => { const a = K.n495 + i * 0.1; arc(r, t, a, 0.7, inB(t, S[8], S[9] + 0.3), 1 - seg(t, S[9], S[9] + 0.3)); if (inB(t, S[8], S[9])) spark(t, a + 0.7, JPC[i][1], JPC[i][0], 22); });
+  arc(rail, t, K.termasuk, 1.3, inB(t, S[9], S[10] + 0.3), 1 - seg(t, S[10], S[10] + 0.3));
+  arc(pac, t, S[10] + 0.1, 1.5, inB(t, S[10], S[11] + 0.6), 1 - seg(t, S[11] + 0.3, S[11] + 0.6));
+  wArcs.forEach((r, i) => { const a = S[13] + 0.2 + i * 0.16; arc(r, t, a, 0.8, inB(t, S[13], S[14] + 0.3), 1 - seg(t, S[14], S[14] + 0.3)); if (inB(t, S[13], S[14])) spark(t, a + 0.8, WT[i][0], WT[i][1], 22); });
+  myArcs.forEach((r, i) => { const a = S[16] + 0.3 + i * 0.25; arc(r, t, a, 0.8, inB(t, S[16], K.n85 + 0.4), 1 - seg(t, K.n85, K.n85 + 0.4)); });
+  shArcs.forEach((r, i) => { const a = S[23] + 1.2 + i * 0.35; const k = arc(r, t, a, 0.7, inB(t, S[23] + 1, S[24]), 1 - seg(t, S[24] - 0.3, S[24]), 0.82); if (inB(t, S[23] + 1, S[24]) && k >= 0.81) sparkV(t, a + 0.7, r.at(0.82), 46); });
+  // shield
+  shield.m.visible = inB(t, S[23], S[24] + 0.3); shield.u.prog.value = 0.62 * eout(seg(t, S[23] + 0.3, S[23] + 2.0)); shield.u.op.value = seg(t, S[23] + 0.3, S[23] + 0.7) * (1 - seg(t, S[24], S[24] + 0.3));
+
+  // hero padlock
+  let lOn = false;
+  if (t < K.berhenti + 0.1) { lOn = true; const a = seg(t, 0, 0.5), f = seg(t, S[1], K.berhenti); const gp = g.project(34, 112);
+    const x = lerp(540, gp.x, ein(f)), y = lerp(1060 + 20 * Math.sin(t * 3), gp.y, ein(f)), s = lerp(lerp(900, 640, eout(a)), 40, ein(f));
+    lock.position.set(x + (t < 0.5 ? 10 * Math.sin(t * 80) * (1 - a) : 0), -y, 0); lock.scale.setScalar(s / 2.6); lock.rotation.set(0.15 + 0.1 * Math.sin(t * 2), -0.5 + t * 0.35, 0.05 * Math.sin(t * 3)); }
+  else if (inB(t, S[25], S[26])) { lOn = true; const a = seg(t, S[25], S[25] + 0.45); lock.position.set(540, -1180, 0); lock.scale.setScalar((260 / 2.6) * eback(a) * (1 + 0.05 * Math.sin(t * 6)) * (1 - seg(t, S[26] - 0.25, S[26]))); lock.rotation.set(0.15, -0.4 + (t - S[25]) * 0.6, 0); }
+  else if (t >= S[26] + 0.4) { lOn = true; const a = seg(t, S[26] + 0.4, S[26] + 0.9); lock.position.set(540, -1060, 0); lock.scale.setScalar((150 / 2.6) * eback(a)); lock.rotation.set(0.12, -0.3 + t * 0.5, 0); }
+  lock.visible = lOn;
+  pMat.uniforms.op.value = 0.45;
+  for (let i = 0; i < PN; i++) { const [x0, y0, , vx, vy] = pBase[i]; pPos[i * 3] = ((x0 + vx * t) % W + W) % W; pPos[i * 3 + 1] = -(((y0 + vy * t) % H + H) % H); pPos[i * 3 + 2] = -100; }
+  pg.attributes.position.needsUpdate = true;
+  renderer.clear(); renderer.render(scene, camera); renderer.clearDepth(); renderer.render(hero, heroCam);
+
+  // ---------- UI ----------
+  flash.style.opacity = 0.6 * (1 - seg(t, K.berhenti, K.berhenti + 0.25)) * (t >= K.berhenti ? 1 : 0) + 0.3 * (1 - seg(t, K.lumpuh, K.lumpuh + 0.2)) * (t >= K.lumpuh ? 1 : 0);
+  const gl = [[0, 0.6], [K.berhenti, K.berhenti + 0.3], [K.serangan, K.serangan + 0.2], [K.diserang, K.diserang + 0.2], [S[25], S[25] + 0.3]].some(([a, b]) => inB(t, a, b));
+  glitches.forEach((el, i) => { el.style.display = gl ? "" : "none"; el.style.opacity = gl ? 0.5 + 0.5 * Math.sin(t * 50 + i) : 0; el.style.transform = `translateX(${30 * Math.sin(t * 70 + i * 2)}px)`; });
+  // bar
+  let chi = 0; CHT.forEach((c, i) => { if (t >= c) chi = i; });
+  show(bar, t, S[3] + 0.1, S[25], "none"); dashes.forEach((d, i) => d.classList.toggle("on", i <= chi));
+  const nextAt = CHT[chi + 1] ?? 1e9; chapLb.innerHTML = t > nextAt - 1.2 && chi < 5 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[chi + 1]}` : CH[chi];
+
+  // shots 1-3
+  show(kickLock, t, 0.1, 1.45, "rise");
+  runHeadline(hook1, t, 1.45, S[2], K.berhenti);
+  PLANTS.forEach(([la, lo], i) => { const el = facs[i], on = inB(t, 0.5, S[2]); el.style.display = on ? "" : "none"; if (!on) return; const p = g.project(la, lo); if (!p.visible) { el.style.display = "none"; return; }
+    const x = t >= K.berhenti + 0.1 + i * 0.06; el.classList.toggle("x", x); el.textContent = x ? "✕" : "✓"; el.style.left = p.x + "px"; el.style.top = p.y + "px";
+    el.style.opacity = seg(t, 0.5 + i * 0.03, 0.8 + i * 0.03) * (1 - seg(t, S[2] - 0.2, S[2])); el.style.transform = `translate(-50%,-50%) scale(${x ? 1 + 0.4 * (1 - seg(t, K.berhenti + 0.1 + i * 0.06, K.berhenti + 0.3 + i * 0.06)) : 1})`; });
+  show(mogok, t, K.bukan + 0.3, S[3], "pop"); strike.style.display = inB(t, K.mogok, S[3]) ? "" : "none"; strike.style.opacity = 1 - seg(t, S[3] - 0.2, S[3]); strike.style.transform = `scaleX(${eout(seg(t, K.mogok + 0.1, K.mogok + 0.35))}) rotate(-4deg)`;
+  runHeadline(siber, t, K.serangan, S[3], K.siber);
+  if (show(binary, t, K.serangan + 0.1, S[3], "none")) { const o = Math.floor(t * 18) % BIN.length; binary.textContent = (BIN + BIN).slice(o, o + 40); }
+
+  // Korea
+  runHeadline(HL.kr, t, S[3] + 0.1, S[5], K.n15);
+  runPin(pinOC, t, K.lg, S[4], 36.64, 127.49);
+  if (show(srcKR, t, K.korea - 0.2, S[4], "card", "translateX(-50%)")) srcKRm.style.backgroundSize = `${100 * eout(seg(t, K.lg + 0.4, K.lg + 0.8))}% 100%`;
+  show(icgrid, t, S[4], S[5], "blur"); show(icSub, t, S[4] + 0.2, S[5], "rise");
+  icFi.forEach((el, i) => { const x = t >= K.hentikan + i * 0.1; el.classList.toggle("x", x); el.style.color = x ? "#E4221B" : "#7bd88f"; el.style.transform = `scale(${x ? 1 + 0.25 * (1 - seg(t, K.hentikan + i * 0.1, K.hentikan + i * 0.1 + 0.2)) : 1})`; });
+  runHeadline(HL.kr4, t, S[5], S[6], K.empat);
+  if (show(dial87, t, S[5] + 0.05, S[6], "pop")) { const k = eout(seg(t, K.hampir, K.hampir + 1.2)); dial87.arc.setAttribute("stroke-dasharray", `${1068 * k * 87 / 96} 1068`); dial87.tx.textContent = Math.round(87 * k) + "J"; dial87.sub.textContent = "HARI 1 · HARI 2 · HARI 3 · HARI 4"; }
+  show(pillKR, t, K.hampir + 0.6, S[6], "pop");
+
+  // Japan
+  runHeadline(HL.jp, t, S[6] + 0.1, S[8], K.softbank);
+  show(rack, t, S[7], S[8], "pop"); rack.classList.toggle("x", t >= K.diserang);
+  rack.querySelectorAll("b").forEach((b, i) => (b.style.opacity = t >= K.diserang ? (Math.sin(t * 14 + i) > 0 ? 1 : 0.3) : 1));
+  crack.style.display = inB(t, K.diserang, S[8]) ? "" : "none"; crack.style.opacity = 1 - seg(t, S[8] - 0.2, S[8]); crackP.style.strokeDashoffset = 520 * (1 - eout(seg(t, K.diserang, K.diserang + 0.3)));
+  show(pillJP, t, K.ransom1, S[8], "pop", "translateX(-50%)");
+  runHeadline(HL.jp495, t, S[8], S[9], K.serentak2);
+  runPin(pinTK, t, S[6] + 0.8, S[7], 35.68, 139.69); runPin(pinTK, t, S[8], S[9], 35.68, 139.69);
+  if (inB(t, S[6] + 0.8, S[7]) || inB(t, S[8], S[9])) pinTK.style.display = "";
+  runHeadline(HL.rail, t, S[9], S[10], K.kereta); show(pillRail, t, K.termasuk + 0.4, S[10], "pop");
+  show(kickPac, t, S[10] + 0.1, S[11], "rise"); runHeadline(hosp, t, K.amerika + 0.3, S[11], K.pusat - 0.3);
+
+  // numbers (one at a time)
+  let nv = null, ns = "", na = 0, nb = 0;
+  if (inB(t, S[8], S[9])) { nv = fmtN(495 * eout(seg(t, K.n495, K.n495 + 1.3))); ns = "SYARIKAT & KERAJAAN TEMPATAN · OKT 2026"; na = S[8]; nb = S[9]; }
+  else if (inB(t, K.n35 - 0.2, S[12])) { nv = fmtN(35 * eout(seg(t, K.n35, K.n35 + 0.6))); ns = "KLINIK DITUTUP · 19 FEB – 2 MAC 2026"; na = K.n35 - 0.2; nb = S[12]; }
+  else if (inB(t, K.n85 - 0.2, S[17])) { nv = fmtN(85 * eout(seg(t, K.n85, K.n85 + 1.1))); ns = "ORGANISASI DISERANG · 1 JAN–23 NOV · CYBLE"; na = K.n85 - 0.2; nb = S[17]; }
+  else if (inB(t, S[23] + 0.6, S[24])) { nv = fmtN(200000 * eout(seg(t, K.n200 - 0.4, K.n200 + 0.9))) + (t > K.n200 + 0.9 ? "+" : ""); ns = "PERCUBAAN DITANGKIS · ATM · JAN–OKT 2026"; na = S[23] + 0.6; nb = S[24]; }
+  if (nv !== null) { num.innerHTML = nv; nsub.textContent = ns; }
+  show(num, t, na, nb, "rise"); show(nsub, t, na + 0.1, nb, "rise");
+  num.style.fontSize = inB(t, S[23], S[24]) ? "150px" : ""; num.style.top = inB(t, S[23], S[24]) ? "1330px" : "580px"; nsub.style.top = inB(t, S[23], S[24]) ? "1490px" : "782px";
+
+  // US
+  runHeadline(HL.ms, t, S[11] + 0.1, S[12], K.tutup); runPin(pinJK, t, K.mississippi + 0.3, S[12], 32.3, -90.18);
+  if (show(dots35, t, K.n35 - 0.1, S[12], "rise")) d35.forEach((d, i) => d.classList.toggle("on", t < K.n35 + 0.5 + i * 0.04));
+  runHeadline(HL.rek, t, S[12], S[13], K.rekod);
+  if (show(dial11, t, S[12] + 0.05, S[13], "pop")) { const k = eout(seg(t, K.lebih + 0.2, K.lebih + 1.2)); dial11.arc.setAttribute("stroke-dasharray", `${1068 * k * 11 / 14} 1068`); dial11.tx.textContent = Math.round(11 * k); dial11.sub.textContent = "HARI DITUTUP · 19 FEB → 2 MAC"; }
+  show(pillMS, t, K.rekod + 0.3, S[13], "pop");
+
+  // world
+  runHeadline(HL.w3, t, S[13] + 0.1, S[15], K.n3);
+  if (show(bars3w, t, S[14], S[15], "rise")) { bW[0].style.height = 230 * eout(seg(t, S[14], S[14] + 0.5)) + "px"; bW[1].style.height = 700 * eout(seg(t, K.n3 - 0.1, K.n3 + 0.5)) + "px"; }
+  show(stamp3, t, K.ganda, S[15], "slam", "rotate(-8deg)");
+  runHeadline(HL.w31, t, S[15], S[16], K.n31);
+  if (show(dial31, t, S[15] + 0.05, S[16], "pop")) { const k = seg(t, K.n31, K.sehari); dial31.arc.setAttribute("stroke-dasharray", `${1068 * k} 1068`); dial31.tks.forEach((c, i) => c.setAttribute("fill", i < 31 * k ? "#ff5a4e" : "#3b3436")); dial31.tx.textContent = "31"; dial31.sub.textContent = "SATU SERANGAN · SETIAP 46 MINIT"; }
+
+  // Malaysia
+  runHeadline(HL.myq, t, S[16] + 0.1, K.n85 - 0.1, K.pula); runHeadline(HL.my85, t, K.n85, S[17], K.organisasi);
+  show(pillCy, t, K.cyble, S[17], "pop"); runPin(pinKL, t, K.n85 + 0.2, S[17], 3.14, 101.69);
+  runHeadline(HL.my2, t, S[17], S[18], K.ganda2);
+  if (show(bars3m, t, S[17], S[18], "rise")) [150, 370, 780].forEach((h, i) => (bM[i].style.height = h * eout(seg(t, S[17] + i * 0.25, S[17] + i * 0.25 + 0.6)) + "px"));
+  show(stamp2, t, K.ganda2, S[18], "slam", "rotate(-8deg)");
+  runHeadline(HL.grp, t, S[18], S[19], K.kumpulan);
+  if (show(donut, t, S[18] + 0.05, S[19], "pop")) { const k = eout(seg(t, K.n36, K.n36 + 1.0)); dA.setAttribute("stroke-dasharray", `${1194 * k * 36 / 85} 1194`); dT.textContent = Math.round(36 * k) + "/85"; donut.style.transform += ` rotate(${(1 - k) * -40}deg)`; }
+  show(dSub, t, K.n36 + 0.5, S[19], "rise", "translateX(-50%)"); show(gQ, t, K.qilin, S[19], "slam"); show(gG, t, K.gentlemen, S[19], "slam");
+  runHeadline(HL.con, t, S[19], S[20], K.pembinaan);
+  CITIES.forEach(([la, lo], i) => { const el = cranes[i], a = K.paling + i * 0.18; if (!show(el, t, a, S[20], "pop")) return; const p = g.project(la, lo); el.style.left = p.x - 55 + "px"; el.style.top = p.y - 110 + "px"; });
+  runHeadline(HL.mail, t, S[20], S[21], K.bahasa);
+  if (show(phone, t, S[20], S[21], "up", "translateX(-50%)")) { pHot.style.outline = t > K.emel ? "4px solid #E4221B" : "none"; pHot.style.transform = `scale(${t > K.emel ? 1.04 : 1})`; pMark.style.backgroundSize = `${100 * eout(seg(t, K.bahasa, K.bahasa + 0.4))}% 100%`; pMark.style.color = t > K.bahasa + 0.2 ? "#fff" : ""; }
+  show(ilu, t, S[20] + 0.4, S[21], "rise", "translateX(-50%)");
+  runHeadline(HL.voice, t, S[21], S[22], K.klon);
+  if (show(wave, t, S[21], S[22], "blur")) wvI.forEach((el, i) => (el.style.height = WVH[i] * (0.35 + 0.65 * Math.abs(Math.sin(t * 9 + i * 0.7))) + "px"));
+  show(pillAI, t, K.malah + 0.4, S[22], "pop", "translateX(-50%)");
+
+  // NACSA
+  runHeadline(HL.nac, t, S[22] + 0.05, S[23], K.sederhana);
+  if (show(gauge, t, S[22] + 0.2, S[23], "rise")) { const up = seg(t, K.sederhana - 0.3, K.sederhana + 0.5); const ang = t < K.sederhana - 0.3 ? -62 + 4 * Math.sin(t * 3) : lerp(-62, 0, eout(up)) + 5 * Math.sin((t - K.sederhana) * 10) * Math.exp(-(t - K.sederhana) * 3) * (t > K.sederhana ? 1 : 0);
+    ndl.setAttribute("transform", `rotate(${ang} 220 220)`); gres.textContent = t > K.sederhana ? "SEDERHANA" : "RENDAH"; gres.style.color = t > K.sederhana ? "#ff5a4e" : "#fff"; }
+  runHeadline(HL.atm, t, S[23], S[24], K.n200);
+  runHeadline(HL.ctrl, t, S[24], S[25], K.terkawal);
+  if (show(srcBN, t, S[24] + 0.1, S[25], "card", "translateX(-50%)")) srcBNm.style.backgroundSize = `${100 * eout(seg(t, K.terkawal - 0.2, K.terkawal + 0.3))}% 100%`;
+
+  // callback + outro
+  runHeadline(lumpuh, t, S[25] + 0.1, S[26], K.lumpuh);
+  runHeadline(outQ, t, S[26] + 0.1, DURATION + 1, K.cukup);
+  show(follow, t, K.komen + 0.1, DURATION + 1, "card", "translateX(-50%)");
+  const clicked = t > K.komen + 1.6, press = t > K.komen + 1.45 && t < K.komen + 1.65;
+  fbtn.textContent = clicked ? "Mengikuti" : "Ikuti"; fbtn.style.background = clicked ? "#2a2322" : ""; fbtn.style.transform = `scale(${press ? 0.9 : 1})`;
+  show(komen, t, K.komen, DURATION + 1, "pop", "translateX(-50%)");
+}
+
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>

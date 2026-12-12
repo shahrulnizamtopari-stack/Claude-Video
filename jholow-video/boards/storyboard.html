@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/gm.css">
+<style>
+html,body{width:1900px;height:auto;overflow:visible;background:#0D0807}
+.wrap{padding:50px 50px 40px}
+h1{font:900 60px Inter;letter-spacing:-.04em}h1 span{background:#E4221B;padding:0 12px 4px;border-radius:5px}
+.sub{font:700 20px Mono;letter-spacing:.18em;color:#8A8380;margin:14px 0 30px}
+.char{width:1800px;border-radius:12px;border:1px solid #2a1f1d;display:block;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(5,340px);gap:34px 25px}
+.c img{width:340px;height:604px;display:block;border-radius:10px;border:1px solid #2a1f1d}
+.c .t{font:700 18px Mono;color:#E4221B;letter-spacing:.12em;margin:12px 0 4px}
+.c p{font:500 18px/1.3 Inter;color:#d9d2cf}
+</style></head><body><div class="wrap">
+<h1>Lapan Tahun Lari · storyboard v1 <span>Globe Merah + karakter</span></h1>
+<div class="sub">15 SHOT · ~50 S · TUKAR SHOT SETIAP 2–4 S · KARAKTER KARTUN 3D BERGERAK (LARI, LOMPAT, TERKEJUT, MENYAMAR) · VO BELUM ADA</div>
+<img class="char" src="character.png">
+<div class="grid" id="g"></div></div>
+<script>
+const N = [
+ ["01 · 0:00", "Dia pecut masuk dari tepi skrin atas globe, duit bertabur. ”Lapan tahun dia lari.” Kiraan 2018 → 2026.", 1],
+ ["02 · 0:03", "Dia terjun ke belakang globe, hilang. Tanda ”?” berdenyut di Asia.", 2],
+ ["03 · 0:06", "Dia sengih pegang surat ”PARDON?”, cop DILAPORKAN · Bloomberg. AS menyala merah.", 3],
+ ["04 · 0:09", "Notis Merah Interpol jatuh, dia terkejut angkat tangan, kepala ‘pop’.", 4],
+ ["05 · 0:12", "Malaysia & AS menyala, arc KL → New York. Pil dakwaan $4.5B / $1.4B.", 5],
+ ["06 · 0:15", "Zoom Macau: dia lari keluar pin, garis putus ke tanah besar China, duit tercicir.", 6],
+ ["07 · 0:18", "Bali: kapal mewah, cop DIRAMPAS hentak, dia terjun dari kapal.", 7],
+ ["08 · 0:21", "Cyprus: pasport terkoyak dua, terbang dari tangan dia, cop DITARIK.", 8],
+ ["09 · 0:24", "Vila Ayia Napa, pita merah DIRAMPAS bersilang. Mahkamah Cyprus, Jun 2026.", 9],
+ ["10 · 0:27", "Shanghai: dia menyamar (cermin mata hitam + misai). Label DAKWAAN, pil ”China nafikan”.", 10],
+ ["11 · 0:31", "Duit terbang balik ke Malaysia, kiraan RM31.3 bilion.", 11],
+ ["12 · 0:34", "Bar: komitmen RM51.4B, dapat balik RM31.3B, beban bersih RM20.1B menghempap.", 12],
+ ["13 · 0:38", "Skrin belah: jeriji penjara Najib (+15 tahun) vs dia masih lari, MASIH BEBAS.", 13],
+ ["14 · 0:42", "Kad adil: dia nafikan semua salah laku, belum dibicarakan.", 14],
+ ["15 · 0:45", "Soalan: ”Dia akan tertangkap?” Butang YA / TAK, dia lari keluar frame → loop ke shot 1.", 15]];
+document.getElementById("g").innerHTML = N.map(([t, p, i]) => `<div class="c"><img src="frame-${String(i).padStart(2, "0")}.png"><div class="t">${t}</div><p>${p}</p></div>`).join("");
+Promise.all([...document.images].map((im) => im.decode())).then(() => document.body.dataset.ready = 1);
+</script></body></html>
