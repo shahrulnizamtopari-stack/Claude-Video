@@ -29,8 +29,8 @@ h1{font-family:"Inter Display";font-weight:800;font-size:34px;letter-spacing:-.5
 .check{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--blue);align-items:center;justify-content:center;font:900 8px Inter;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .mono{font-family:"DejaVu Sans Mono",monospace}
 </style></head><body>
-<h1>STORYBOARD v3: "SARA Bulanan Hangus 31.12" · style PRU16</h1>
-<div class="sub">Ikut rupa video <b>PRU16 Jaga Negara</b>, warna <b>biru, merah, hitam, putih sahaja</b>: latar hitam dengan cahaya biru di atas, grid halus, label kecil jarak luas, pill biru/merah/putih, kad kaca, kapsyen ayat penuh di tengah bawah. 1080×1920 · ±50 s.<br>
+<h1>STORYBOARD v3.1: "SARA Bulanan Hangus 31.12" · style PRU16</h1>
+<div class="sub">Ikut rupa video <b>PRU16 Jaga Negara</b>, warna <b>biru, merah, hitam, putih sahaja</b>: latar hitam dengan cahaya biru di atas, grid halus, label kecil jarak luas, pill biru/merah/putih, kad kaca, kapsyen ayat penuh di tengah bawah. 1080×1920 · ±50 s (skrip ringkas).<br>
 <b>Tambah baik:</b> (1) pill <span style="color:#e5484d">● 19 HARI LAGI</span> kekal di atas kanan sepanjang video, jadi rasa "kejar masa" tak hilang · (2) kapsyen keluar perkataan demi perkataan, perkataan semasa putih terang, kata kunci berwarna · (3) setiap babak ada satu nombor besar yang mengira (RM600, 9 JUTA, 99.7%) · (4) kamera "push-in" perlahan + whoosh lembut setiap tukar babak, pop setiap pill/✓ · (5) blob warna ikut cerita: biru = info / jalan keluar, merah = hangus · (6) <b>ending baru:</b> "hantar kat group family" (bukan undian).</div>
 <div class="grid" id="g"></div>
 <script>
@@ -51,17 +51,17 @@ function card({x=72,y=150,w=260,bal="RM600.00",col="#5b8cff",red=false}={}){
 const cap=(h)=>`<div class="cap">${h}</div>`;
 
 // 01 HOOK
-S.push({t:"01 · 0:00–0:05 · HOOK",vo:"“Kalau kau penerima STR… ada duit dalam IC kau yang akan hangus lagi sembilan belas hari.”",
+S.push({t:"01 · 0:00–0:05 · HOOK",vo:"“Penerima STR, duit SARA dalam IC kau… lagi sembilan belas hari hangus.”",
 fx:"Kad MyKad kaca naik dari bawah + tilt 3D perlahan. Baki mengira RM0 ➜ RM600 (ching kecil). Pill merah ‘HANGUS 31.12’ pop pada ‘hangus’. Pill jam di atas kanan berdenyut sekali.",
 html:`<div class="f"><div class="blob" style="left:90px;top:120px;width:220px;height:200px;background:#2f6bff;opacity:.45"></div>${TOP}
  <div class="kick">BAKI SARA BULANAN</div>
  <div class="center" style="top:94px;font:800 9px Inter;letter-spacing:1.5px;color:var(--blue2)">PENERIMA STR 2026</div>
  ${card({y:140})}
  <div class="center" style="top:330px"><span class="pill pr">HANGUS 31.12</span></div>
- ${cap(`<b>ada duit dalam IC kau yang akan</b> <span class="r">hangus</span>`)}</div>`});
+ ${cap(`<b>lagi sembilan belas hari</b> <span class="r">hangus.</span>`)}</div>`});
 
 // 02 THREADS
-S.push({t:"02 · 0:05–0:10 · RAMAI TANYA",vo:"“Kat Threads, ramai tanya: SARA bulanan ni kena habiskan ke? Ke boleh bawa ke tahun depan?”",
+S.push({t:"02 · 0:05–0:08 · RAMAI TANYA",vo:"“Ramai ingat boleh bawa ke tahun depan.”",
 fx:"Sama macam video PRU16: dua kad komen kaca slide masuk satu-satu, blob biru & merah bergerak perlahan di belakang. Nota kecil ‘*ilustrasi berdasarkan komen netizen’.",
 html:`<div class="f"><div class="blob" style="left:20px;top:150px;width:200px;height:200px;background:#2f6bff"></div><div class="blob" style="left:190px;top:300px;width:220px;height:220px;background:#c93c45;opacity:.6"></div>${TOP}
  <div class="kick">KAT THREADS, RAMAI TANYA…</div>
@@ -69,11 +69,11 @@ html:`<div class="f"><div class="blob" style="left:20px;top:150px;width:200px;he
   <div style="display:flex;gap:7px;align-items:center"><div style="width:18px;height:18px;border-radius:50%;background:#2a3557"></div><div><div style="font:700 8px Inter;color:#c9cfe2">netizen</div><div style="font:500 6.5px Inter;color:var(--dim2)">baru sahaja</div></div></div>
   <div style="font:600 11px Inter;margin-top:6px">${t}</div></div>`).join('')}
  <div class="center" style="top:350px;font:500 7px Inter;color:var(--dim2)">*ilustrasi berdasarkan komen netizen</div>
- ${cap(`<b>kena habiskan ke? Ke boleh bawa ke</b> <span class="k">tahun depan?</span>`)}</div>`});
+ ${cap(`<b>Ramai ingat boleh bawa ke</b> <span class="k">tahun depan.</span>`)}</div>`});
 
 // 03 SIAPA
 const MON=["JAN","FEB","MAC","APR","MEI","JUN","JUL","OGO","SEP","OKT","NOV","DIS"];
-S.push({t:"03 · 0:10–0:15 · SIAPA DAPAT",vo:"“SARA bulanan ni untuk hampir sembilan juta penerima STR. Masuk MyKad setiap bulan, Januari sampai Disember.”",
+S.push({t:"03 · 0:08–0:12 · SIAPA DAPAT",vo:"“SARA bulanan masuk MyKad hampir sembilan juta penerima STR, setiap bulan.”",
 fx:"Nombor 9 JUTA mengira naik (mono → Inter Black). 12 pill bulan menyala biru satu-satu dari kiri ke kanan, ‘tik’ laju. DIS menyala terakhir dengan denyut.",
 html:`<div class="f"><div class="blob" style="left:100px;top:110px;width:200px;height:160px;background:#2f6bff;opacity:.35"></div>${TOP}
  <div class="kick">SARA BULANAN 2026</div>
@@ -82,11 +82,11 @@ html:`<div class="f"><div class="blob" style="left:100px;top:110px;width:200px;h
  <div style="position:absolute;left:40px;right:40px;top:226px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
   ${MON.map((m,i)=>`<div style="height:34px;border-radius:20px;background:${i==11?'var(--blue)':'rgba(47,107,255,.22)'};border:1px solid rgba(91,140,255,.6);display:flex;align-items:center;justify-content:center;font:800 10px Inter;letter-spacing:1px;${i==11?'box-shadow:0 0 16px rgba(47,107,255,.7)':''}">${m}</div>`).join('')}
  </div>
- ${cap(`<b>Masuk MyKad setiap bulan,</b> <span class="k">Januari sampai Disember.</span>`)}</div>`});
+ ${cap(`<b>hampir 9 juta penerima STR,</b> <span class="k">setiap bulan.</span>`)}</div>`});
 
 // 04 BERAPA
 const R=[["ISI RUMAH","RM100","RM200"],["BUJANG 21–59","RM50","RM100"],["WARGA EMAS*","RM50","RM150"]];
-S.push({t:"04 · 0:15–0:22 · BERAPA SEBULAN",vo:"“Isi rumah, seratus ringgit sebulan. Bujang dan warga emas, lima puluh. Kalau dalam senarai eKasih, lebih lagi, sampai dua ratus.”",
+S.push({t:"04 · 0:12–0:17 · BERAPA SEBULAN",vo:"“Isi rumah, seratus sebulan. Bujang dan warga emas, lima puluh. eKasih dapat lebih.”",
 fx:"Tiga kad kaca slide dari kiri ikut sebutan, nombor RM mengira. Pada ‘eKasih’, pill putih pop di hujung setiap kad (stagger 0.1 s).",
 html:`<div class="f">${TOP}
  <div class="kick">BERAPA SEBULAN?</div>
@@ -94,11 +94,11 @@ html:`<div class="f">${TOP}
    <div style="flex:1"><div style="font:800 8.5px Inter;letter-spacing:2px;color:var(--dim)">${r[0]}</div><div style="font:900 26px Inter;letter-spacing:-1px">${r[1]}<span style="font:700 10px Inter;color:var(--dim)"> /bulan</span></div></div>
    <div style="text-align:center"><span class="pill pg">${r[2]}</span><div style="font:700 7px Inter;letter-spacing:1px;color:#fff;margin-top:4px">eKASIH</div></div></div>`).join('')}
  <div class="center" style="top:350px;font:500 7.5px Inter;color:var(--dim2)">*warga emas tiada pasangan · sumber: FAQ SARA 2026, LHDN</div>
- ${cap(`<b>Kalau dalam senarai</b> <span class="g">eKasih,</span> <b>sampai dua ratus.</b>`)}</div>`});
+ ${cap(`<span class="g">eKasih</span> <b>dapat lebih.</b>`)}</div>`});
 
 // 05 BERTIMBUN
 const pile=[50,100,150,200,250,300,350,400,450,500,550,600];
-S.push({t:"05 · 0:22–0:29 · BAKI BERTIMBUN",vo:"“Baki yang tak guna, memang dibawa ke bulan depan. Sebab tu ramai biar je bertimbun. Bujang yang tak pernah guna dari Januari? Dah enam ratus ringgit.”",
+S.push({t:"05 · 0:17–0:24 · BAKI BERTIMBUN",vo:"“Baki tak guna memang dibawa ke bulan depan. Jadi ramai biar bertimbun. Bujang tak pernah guna? Dah enam ratus ringgit.”",
 fx:"Pill putih ‘✓ BAKI DIBAWA KE BULAN DEPAN’ pop dulu (nampak macam berita baik). Lepas tu bar bulanan naik macam tangga, biru beransur merah; RM600 mengira naik, kamera push-in.",
 html:`<div class="f"><div class="blob" style="left:140px;top:240px;width:220px;height:200px;background:#e5484d;opacity:.25"></div>${TOP}
  <div class="kick">CONTOH: BUJANG · RM50 SEBULAN</div>
@@ -107,10 +107,10 @@ html:`<div class="f"><div class="blob" style="left:140px;top:240px;width:220px;h
  <div style="position:absolute;left:40px;right:40px;top:218px;height:130px;display:flex;align-items:flex-end;gap:6px">
   ${pile.map((v,i)=>`<div style="flex:1;height:${v/4.7}px;border-radius:4px 4px 1px 1px;background:${i<6?'var(--blue)':'var(--amber)'};opacity:${.55+i*.04}"></div>`).join('')}</div>
  <div style="position:absolute;left:40px;right:40px;top:354px;display:flex;justify-content:space-between;font:800 7.5px Inter;letter-spacing:1.5px;color:var(--dim)"><span>JAN</span><span>JUN</span><span>DIS</span></div>
- ${cap(`<b>Sebab tu ramai biar je</b> <span style="color:var(--amber)">bertimbun.</span>`)}</div>`});
+ ${cap(`<b>Jadi ramai biar</b> <span style="color:var(--amber)">bertimbun.</span>`)}</div>`});
 
 // 06 HANGUS
-S.push({t:"06 · 0:29–0:36 · JAWAPAN RASMI",vo:"“Tapi FAQ rasmi LHDN tulis jelas: baki yang tak guna sampai tiga puluh satu Disember… luput secara automatik.”",
+S.push({t:"06 · 0:24–0:30 · JAWAPAN RASMI",vo:"“Tapi FAQ LHDN jelas: tiga puluh satu Disember, semua baki luput. Automatik.”",
 fx:"Blob jadi merah. Kad MyKad goncang, baki RM600 ➜ RM0.00 laju (bunyi ‘drain’). Kad petikan kaca (gaya petikan Zahid dalam PRU16) naik dari bawah, perkataan ‘luput secara automatik’ disapu merah.",
 html:`<div class="f"><div class="blob" style="left:80px;top:110px;width:250px;height:220px;background:#c93c45;opacity:.5"></div>${TOP}
  <div class="kick">JAWAPAN RASMI</div>
@@ -120,10 +120,10 @@ html:`<div class="f"><div class="blob" style="left:80px;top:110px;width:250px;he
   <div style="font:900 26px Inter;color:var(--blue2);line-height:.6">“</div>
   <div style="font:700 11.5px Inter;line-height:1.4;text-align:center">…sebarang baki elaun yang tidak digunakan sepenuhnya pada akhir tempoh program iaitu 31 Disember 2026 <span style="color:var(--red)">akan luput secara automatik.</span></div>
   <div style="font:500 7.5px Inter;color:var(--dim);text-align:center;margin-top:6px">— FAQ SARA 2026, LHDN (HASiL)</div></div>
- ${cap(`<b>baki yang tak guna</b> <span class="r">luput secara automatik.</span>`)}</div>`});
+ ${cap(`<b>semua baki luput.</b> <span class="r">Automatik.</span>`)}</div>`});
 
 // 07 99.7
-S.push({t:"07 · 0:36–0:40 · JANGAN TERTINGGAL",vo:"“Kementerian Kewangan kata kadar penggunaan SARA dah sembilan puluh sembilan perpuluhan tujuh peratus. Jangan jadi yang tertinggal.”",
+S.push({t:"07 · 0:30–0:35 · JANGAN TERTINGGAL",vo:"“Kementerian Kewangan kata, sembilan puluh sembilan perpuluhan tujuh peratus dah guna. Jangan jadi yang tertinggal.”",
 fx:"Cincin biru melingkar ke 99.7%, nombor mengira. Serpihan 0.3% berkelip merah dan pill kecil ‘KAU?’ melekat padanya (pop + bunyi ‘tink’).",
 html:`<div class="f">${TOP}
  <div class="kick">KADAR PENGGUNAAN · SEPT 2026</div>
@@ -138,7 +138,7 @@ html:`<div class="f">${TOP}
 // 08 BELI APA
 const ic={beras:`<path d="M12 22h28l-3 32a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z"/><path d="M16 22c0-8 20-8 20 0"/>`,telur:`<path d="M26 8c9 0 15 16 15 27a15 15 0 0 1-30 0C11 24 17 8 26 8z"/>`,minyak:`<rect x="21" y="6" width="10" height="8" rx="2"/><path d="M18 14h16l3 8v32a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V22z"/>`,sabun:`<rect x="10" y="26" width="32" height="26" rx="6"/><circle cx="20" cy="16" r="4"/><circle cx="32" cy="12" r="3"/>`,beku:`<path d="M26 8v44M8 30h36M13 17l26 26M39 17L13 43"/>`,sekolah:`<path d="M10 24l16-10 16 10-16 10z"/><path d="M16 28v14c6 5 14 5 20 0V28"/><path d="M42 24v14"/>`};
 const items=[["beras","BERAS"],["telur","TELUR"],["minyak","MINYAK"],["sabun","MANDI & CUCI"],["beku","SEJUK BEKU"],["sekolah","BARANG SEKOLAH"]];
-S.push({t:"08 · 0:40–0:46 · BOLEH BELI APA",vo:"“Lima belas kategori barang asas. Beras, telur, minyak, barang mandi, frozen… barang sekolah pun boleh. Stok terus untuk sekolah tahun depan.”",
+S.push({t:"08 · 0:35–0:40 · BOLEH BELI APA",vo:"“Lima belas kategori barang asas. Beras, minyak, frozen… barang sekolah pun boleh.”",
 fx:"Jubin kaca pop satu-satu ikut sebutan, ✓ biru. ‘BARANG SEKOLAH’ terakhir, lebih besar, cahaya biru + pill ‘TIP’.",
 html:`<div class="f">${TOP}
  <div class="kick">15 KATEGORI BARANG ASAS</div>
@@ -151,7 +151,7 @@ html:`<div class="f">${TOP}
  ${cap(`<span class="k">barang sekolah</span> <b>pun boleh.</b>`)}</div>`});
 
 // 09 CARA
-S.push({t:"09 · 0:46–0:52 · 3 LANGKAH",vo:"“Semak baki kat sara.gov.my atau resit terakhir. Pergi mana-mana lima belas ribu kedai yang ada label MyKasih. Tunjuk IC kau sendiri kat kaunter. Siap.”",
+S.push({t:"09 · 0:40–0:45 · 3 LANGKAH",vo:"“Semak baki kat sara.gov.my. Cari kedai label MyKasih. Tunjuk IC. Siap.”",
 fx:"Tiga langkah turun satu-satu, garis penyambung dilukis, ✓ biru pop. Ikon kedai kecil pada langkah 2.",
 html:`<div class="f"><div class="blob" style="left:120px;top:200px;width:200px;height:200px;background:#2f6bff;opacity:.25"></div>${TOP}
  <div class="kick">SEMPAT LAGI · 3 LANGKAH</div>
@@ -160,10 +160,10 @@ html:`<div class="f"><div class="blob" style="left:120px;top:200px;width:200px;h
   <div style="width:28px;height:28px;border-radius:50%;background:rgba(47,107,255,.25);border:1px solid var(--blue2);display:flex;align-items:center;justify-content:center;font:900 10px Inter">${r[0]}</div>
   <div style="flex:1"><div style="font:800 14px Inter">${r[1]}</div><div style="font:500 9px Inter;color:var(--dim);margin-top:2px">${r[2]}</div></div>
   <span class="check">✓</span></div>`).join('')}
- ${cap(`<b>Tunjuk IC kau sendiri kat</b> <span class="g">kaunter.</span> <b>Siap.</b>`)}</div>`});
+ ${cap(`<b>Tunjuk IC.</b> <span class="g">Siap.</span>`)}</div>`});
 
 // 10 ENDING (baru)
-S.push({t:"10 · 0:52–0:58 · ENDING BARU",vo:"“Mak ayah kau pun penerima STR? Hantar video ni kat group family. Lagi sembilan belas hari je.”",
+S.push({t:"10 · 0:45–0:50 · ENDING BARU",vo:"“Mak ayah kau penerima STR? Hantar video ni kat group family.”",
 fx:"Kad chat ‘Group Family’ (generik, tiada logo apps) naik, mesej ditaip + bunyi hantar. Pill ‘SHARE KAT FAMILY ↓’ pop, pill jam di atas kanan membesar ke tengah sebagai frame akhir.",
 html:`<div class="f"><div class="blob" style="left:60px;top:140px;width:260px;height:220px;background:#2f6bff;opacity:.35"></div>${TOP}
  <div class="kick">SEBELUM 31.12</div>
