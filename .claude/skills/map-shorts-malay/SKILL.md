@@ -1,9 +1,9 @@
 ---
 name: map-shorts-malay
-description: Make a Malay 3D-map history/geopolitics Short (TikTok/FB/YouTube, 1080x1920) from one true story - facts, script, storyboard, animated relief map with 3D props, VO timing, subtitles, cover and caption. Use when SNizam asks for a map Short, a "peta" video, or a story like Brunei 97% / Perjanjian 1909.
+description: Make a Malay 3D-map history/geopolitics Short (TikTok/FB/YouTube, 1080x1920) from one true story - facts, script, storyboard, animated relief map with 3D props, VO timing, subtitles, cover and caption. The user calls this look "PETA SEJARAH". Use when SNizam says "peta sejarah", "style peta sejarah", asks for a history map Short, or a story like Brunei 97% / Perjanjian 1909 ("macam video Brunei tu"). For current-affairs map videos ("map animation", plain "style peta", "macam video LCS") use map-animation instead.
 ---
 
-# Map Shorts (Malay) - SNizam's 3D map history Shorts
+# PETA SEJARAH (map-shorts-malay) - SNizam's 3D map history Shorts
 
 Everything is code: Natural Earth vectors + numpy/OpenCV relief texture + a 3D camera (homography) + skia overlays + three.js props. No AI image/video generator, no downloaded map pictures. The working scripts are in `scripts/`; `scripts/example_brunei/` is the finished Brunei episode ("Brunei pernah hilang 97% tanah dia") to copy from.
 

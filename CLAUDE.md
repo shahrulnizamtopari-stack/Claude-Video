@@ -15,11 +15,11 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **Map animation (PETA) videos:** geopolitics / current affairs on a dark satellite 3D globe (flag fills, pins, news cards,
   zoom punches, small B-roll windows). When the user says "map animation", "style peta" or "macam video LCS", use the
   `map-animation` skill (`.claude/skills/map-animation/SKILL.md`). Reference project: `lcs-video/` ("Laut Yang Direbut").
-- **Map Shorts sejarah (relief map, Python):** history / old-border stories told on a tropical relief 3D map with three.js
-  props (e.g. "Brunei pernah hilang 97%", "Perjanjian 1909"). Use the `map-shorts-malay` skill
-  (`.claude/skills/map-shorts-malay/SKILL.md`); its code is in `scripts/`, finished example in `scripts/example_brunei/`.
-  When the user just says "map animation" / "style peta" for current affairs, it stays `map-animation`; for a history
-  "map Short" or the Brunei-style look, use `map-shorts-malay`. If unclear, ask which one.
+- **PETA SEJARAH videos (relief map, Python):** history / old-border stories told on a tropical relief 3D map with three.js
+  props (e.g. "Brunei pernah hilang 97%", "Perjanjian 1909"). When the user says "peta sejarah", "style peta sejarah" or
+  "macam video Brunei tu", use the `map-shorts-malay` skill (`.claude/skills/map-shorts-malay/SKILL.md`); its code is in
+  `scripts/`, finished example in `scripts/example_brunei/`. Plain "map animation" / "style peta" stays `map-animation`.
+  If unclear, ask which one.
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).

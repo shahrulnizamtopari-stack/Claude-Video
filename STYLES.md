@@ -62,7 +62,7 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ---
 
-## 🗺️ Map Shorts Sejarah (peta relief, kisah sejarah)
+## 🗺️ PETA SEJARAH (peta relief, kisah sejarah)
 
 **Rupa:** peta relief tropika 3D (bukit, laut biru firus ke biru gelap, awan), kamera tak pernah berhenti, punch-zoom
 bila sebut kata kunci. Negara dalam cerita warna emas bercahaya, pihak yang ambil warna merah, British warna krim.
@@ -74,7 +74,7 @@ dengan garis emas, sari kata Inter dengan perkataan semasa warna emas pucat. Mas
 **Contoh:** episod Brunei ("Brunei pernah hilang 97% tanah dia"), dalam skill `map-shorts-malay`.
 
 **Cara minta:**
-> "Buat **map Short** pasal [kisah sejarah]."
+> "Buat video [kisah sejarah] guna style **peta sejarah**."
 > "Macam video **Brunei 97%** tu."
 
 ---
