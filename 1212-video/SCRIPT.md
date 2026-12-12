@@ -1,9 +1,40 @@
 # Skrip VO: "12.12.2026: 24 Jam Di Seluruh Dunia" (skrip pengguna, 12 Dis 2026)
 
-Gaya MAP ANIMATION (PETA). Skrip ditulis pengguna, ~175 patah perkataan, ~65–70 s mentah.
-Satu kamera terbang: KL ➜ Seri Kembangan ➜ Pulau Pinang ➜ Sarawak ➜ Hangzhou ➜ Milwaukee ➜ Israel ➜ Gaza.
-Jam "24 JAM" di penjuru atas mengira turun sepanjang video, dan setiap tempat yang dilawati jadi pin di glob.
+Gaya **GLOBE MERAH** (rujukan `perijove-video/`). Skrip ditulis pengguna. VO Cartesia (speed 1.1), tidak dicepatkan: 73.4 s, filem 76.5 s.
+Storyboard Globe Merah dari still filem sebenar: `boards/storyboard.jpg` (28 shot). Storyboard PETA lama: `boards/peta/`.
 (Draf rangkuman 5 berita yang lama ada dalam sejarah git, commit 96f1645.)
+
+## Senarai shot (Globe Merah)
+
+| # | Babak | Visual |
+|---|---|---|
+| 01–03 | HOOK | **12.12 / 2026** slam, jam 3D besar · "Apa jadi di seluruh dunia?" + 7 ping · "24 jam terakhir": jam berpusing, arka penuh |
+| 04–09 | MALAYSIA | Jam terjun ke KL ➜ pin Bukit Jalil + FOTO stadium · grid lightstick ungu · **2 MALAM** · arka ke MIECC, ± 4 KM · plat Amy / Ziana / Cakra · kad pentas *A Night of Soul* (FOTO konsert) |
+| 10–12 | P. PINANG | Pulau Pinang merah + jambatan + FOTO · jam 3D 11 mlm ➜ 11 pg, cop **DITUTUP** · pelari + **25,495** |
+| 13–15 | SARAWAK | Kapal terbang 3D ke Kuching · FOTO DUN Sarawak ➜ peti undi 3D · hemisfera 82 kerusi, **29** menyala |
+| 16–18 | CHINA | China merah dari Hangzhou + FOTO · papan skor 18–21, 17–21 · cop **TERSINGKIR** · pill BWF |
+| 19–21 | AMERIKA | Arka Pasifik + kapal terbang · FOTO Milwaukee ➜ pin masjid · **1** besar + sumber Anadolu |
+| 22–23 | ISRAEL | Arka Atlantik ➜ Israel merah · FOTO Netanyahu dipangkah ➜ FOTO Eisenkot, pill KERAJAAN MINORITI |
+| 24–27 | GAZA | **10** + kad The National · FOTO runtuhan (arkib) + ping serangan · **+4** + kad NST · callback "PM dah bertukar." |
+| 28 | OUTRO | "Sampai bila Palestin perlu menderita?" · glob tarik keluar · IKUTI + KOMEN |
+
+## Kredit foto (Wikimedia Commons, `assets/photos/`)
+
+| Fail | Sumber | Lesen · pengarang |
+|---|---|---|
+| bj.jpg | Bukit Jalil National Stadium at night | CC BY-SA 4.0 · Pak Misai |
+| crowd.jpg | A large crowd enjoys a music concert… (ilustrasi) | CC BY 2.0 · Shixart1985 |
+| pen.jpg | Second Penang Bridge 1 | CC0 · Slleong |
+| swk.jpg | Sarawak New Parliament Building at night | CC BY-SA 4.0 · Damian Pankowiec |
+| hz.jpg | Hangzhou Olympic Sports Center Stadium | CC BY-SA 4.0 · Yveltal |
+| mke.jpg | Milwaukee March 2024 4 | CC BY-SA 4.0 · Michael Barera |
+| bn.jpg | Benjamin Netanyahu, February 2023 (head cropped) | CC BY-SA 3.0 · Avi Ohayon |
+| ge.jpg | Gadi Eizenkot, November 2020 (cropped) | CC BY-SA 3.0 · Mark Neyman |
+| gz.jpg | Destruction in Al-Maqousi quarter, Gaza Strip (arkib) | CC BY-SA 3.0 IGO · Abedallah Alhaj |
+
+Bunyi: `tools/make_sfx.py` ➜ `assets/sfx.wav`; muzik latar dijana sendiri (tiada hak cipta): `tools/make_music.py` ➜ `assets/music.wav`.
+
+## Babak asal (plan PETA, untuk rujukan)
 
 | # | Babak | VO | Visual |
 |---|---|---|---|
@@ -44,7 +75,7 @@ Perdana Menteri dah bertukar. Tapi sampai bila rakyat Palestin perlu terus mende
 - "Sepuluh nyawa, hari pertama penuh" ✅ (The National, Dawn, Arab News). Al Jazeera kira 9 di Gaza + 1 di Tebing Barat ⚠️
 - "Empat lagi hari ini, termasuk wanita hamil" ✅ (pertahanan awam Gaza, NST). Ada sumber kata 5 ⚠️
 
-## B-roll AI (FLOW), pilihan
+## B-roll AI (FLOW), pilihan (plan PETA lama; kini guna foto Commons)
 
 1. Stadium malam dari atas, lautan lampu ungu, tiada logo (babak 02)
 2. Pelari maraton atas jambatan panjang waktu subuh (babak 04)

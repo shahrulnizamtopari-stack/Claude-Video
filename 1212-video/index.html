@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}
+#ov{position:absolute;inset:0;overflow:hidden}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.head{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(228,34,27,.95)}
+.spark{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ff6b60 40%,transparent 70%)}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen;pointer-events:none}
+.ping{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #E4221B;box-shadow:0 0 18px rgba(228,34,27,.6)}
+.tag{position:absolute;transform:translate(-50%,-50%);font:700 20px Mono;letter-spacing:.14em;background:#000;border:2px solid #E4221B;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.stamp{position:absolute;font:900 120px/1 Inter;letter-spacing:-.05em;color:var(--red);border:12px solid var(--red);border-radius:26px;padding:4px 30px 14px;box-shadow:0 0 60px rgba(228,34,27,.4);background:rgba(13,8,7,.7);white-space:nowrap}
+.crowd{position:absolute;left:90px;top:700px;width:900px;display:grid;grid-template-columns:repeat(15,1fr);gap:14px}
+.crowd i{display:block;width:36px;height:36px;border-radius:50%;background:#2b2321;margin:auto}
+.stage{position:absolute;left:50%;width:900px;height:620px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3a1512,#120b0a 70%);box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid #2f2422}
+.stage .cone{position:absolute;top:-40px;width:260px;height:720px;background:linear-gradient(180deg,rgba(255,240,230,.55),rgba(255,200,180,0) 85%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);mix-blend-mode:screen}
+.stage .tt{position:absolute;left:0;right:0;top:200px;text-align:center;font:italic 900 104px/1 Inter;letter-spacing:-.04em;text-shadow:0 0 40px rgba(228,34,27,.6)}
+.stage .st{position:absolute;left:0;right:0;top:340px;text-align:center;font:700 24px Mono;letter-spacing:.24em;color:#d9d2cf}
+.stage .fl{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(0deg,#000,transparent)}
+.np{position:absolute;left:66px;right:66px;display:flex;align-items:center;gap:26px;background:rgba(20,13,12,.94);border:1px solid #2f2422;border-left:10px solid var(--red);border-radius:16px;padding:22px 28px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.np b{font:900 64px Inter;letter-spacing:-.04em}.np span{margin-left:auto;font:700 20px Mono;letter-spacing:.16em;color:var(--grey);text-align:right}
+.np .no{font:900 40px Mono;color:var(--red)}
+.score{position:absolute;left:50%;width:900px;background:#1A0F0D;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);border:1px solid #2a1d1b}
+.score .h{background:#000;display:flex;justify-content:space-between;padding:18px 24px;font:700 22px Mono;letter-spacing:.14em}
+.score .h b{color:var(--red)}
+.score .r{display:flex;align-items:center;gap:20px;padding:26px 26px;font:800 40px Inter;letter-spacing:-.02em;border-top:1px solid #2a1d1b}
+.score .r .f{width:78px;height:52px;border-radius:4px;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff}.score .r .f svg{width:100%;height:100%;display:block}
+.score .r .nm{flex:1;line-height:1.05}.score .r .nm small{display:block;font:700 18px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.score .r u{text-decoration:none;font:900 64px Mono;width:110px;text-align:center}
+.score .r.lo{opacity:.55}.score .r.wi u{color:var(--red)}
+.seats{position:absolute;left:50%;width:940px;text-align:center;background:rgba(20,13,12,.94);border:1px solid #2f2422;border-radius:20px;padding:26px 30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.seats .lg{display:flex;justify-content:center;gap:40px;font:700 22px Mono;letter-spacing:.12em;color:#d9d2cf;margin-top:8px}.seats .lg i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:10px;vertical-align:-2px}
+.swap{position:absolute;left:60px;right:60px;display:flex;align-items:center;gap:20px}
+.swap .pc{flex:1;background:rgba(20,13,12,.95);border:1px solid #2f2422;border-radius:18px;padding:26px 18px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative}
+.swap .ci{width:170px;height:170px;margin:0 auto 16px;border-radius:50%;background:#2a2322;border:5px solid #fff;display:grid;place-items:center;overflow:hidden}
+.swap .pc b{display:block;font:900 44px Inter;letter-spacing:-.03em}.swap .pc span{display:block;font:700 19px Mono;letter-spacing:.14em;color:var(--grey);margin-top:8px}
+.swap .pc.nw{border:3px solid var(--red);box-shadow:0 0 40px rgba(228,34,27,.35)}.swap .pc.nw .ci{border-color:var(--red)}.swap .pc.nw span{color:#ff8a82}
+.swap .ar{font:900 80px Inter;color:var(--red)}
+.swap .strk{position:absolute;left:30px;right:30px;top:290px;height:10px;background:var(--red);box-shadow:0 0 14px var(--red);transform-origin:0 50%}
+.date{position:absolute;left:0;right:0;text-align:center;font:900 250px/1 Inter;letter-spacing:-.07em}
+.date span{color:var(--red)}
+.broll .m{height:330px;overflow:hidden;position:relative;padding:0}.broll .cr{position:absolute;right:10px;bottom:8px;font:700 13px Mono;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:4px}.broll .m img{transform-origin:50% 50%}
+.swap .ci img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.swap .cr{position:absolute;left:0;right:0;bottom:-40px;font:700 15px Mono;letter-spacing:.12em;color:var(--grey);text-align:center}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.7) sepia(.35) hue-rotate(-20deg)}
+.runner{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="76.5" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="73.4" data-track-index="5" data-volume="1"></audio>
+  <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="76.5" data-track-index="7" data-volume="0.3"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="76.5" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="76.5" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="76.5" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="flash"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe, loadWorld, ll } from "./assets/globe.js";
+import { makeWaves, makePlane, rng } from "./assets/props.js";
+import { DURATION, K, S } from "./assets/story.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const stj = await fetch("assets/geo/states-10m.json").then((r) => r.json());
+const usStates = topojson.feature(stj, stj.objects.states).features;
+const myStates = (await fetch("assets/geo/my-states.json").then((r) => r.json())).features;
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { MY: 458, CN: 156, US: 840, IL: 376, PS: 275, KR: 410 };
+const MYS = (n) => myStates.find((f) => f.properties.name === n);
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ov = document.getElementById("ov");
+const E = (html) => { ov.insertAdjacentHTML("beforeend", html); const el = ov.lastElementChild; el.style.opacity = 0; return el; };
+const fmtN = (x) => Math.round(x).toLocaleString("en-US");
+const inB = (t, a, b) => t >= a && t < b;
+
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.45 : 0.3)), kout = seg(t, b - 0.22, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "slam") { tr += ` scale(${lerp(2.2, 1, eout(kin))})`; op = Math.min(1, kin * 3) * (1 - kout); }
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "up") tr += ` translateY(${700 * (1 - eout(kin))}px)`;
+  if (kind === "left") tr += ` translateX(${-500 * (1 - eout(kin))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+function headline(setup, punch, cls = "hl") {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="${cls}">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.07, a + i * 0.07 + 0.2)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.07 + 0.05, kk = seg(t, ka, ka + 0.15);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.1 - 0.1 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+const hookText = (setup, punch, top, size) => { const el = headline(setup, punch, "hook"); el.style.cssText += `;top:${top}px;font-size:${size}px`; el.k.insertAdjacentHTML("beforebegin", "<br>"); return el; };
+
+// ---------- layers ----------
+const worldL = g.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+function detailWith(L, feats, extra, lw = 3, elw = 2) { L.detail(feats, { lw }); const c = L.ctx; c.strokeStyle = "#4a4144"; c.lineWidth = elw; for (const f of extra) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const SEAF = world.f10.filter((x) => [458, 360, 764, 702, 96, 608].includes(+x.id));
+const myD = g.layer("myD", 1, { lon0: 96, lon1: 122, lat0: -3, lat1: 9, ppd: 110 }); detailWith(myD, SEAF, myStates, 3, 1.6);
+const myR = g.layer("myR", 2, { lon0: 96, lon1: 122, lat0: -3, lat1: 9, ppd: 110 });
+function lines(L, feats, extra, red = null) { const c = L.ctx; c.clearRect(0, 0, L.c.width, L.c.height); if (red) L.red(red, { lw: 5, glow: 30, alpha: 0.9 }); c.lineJoin = "round"; c.strokeStyle = "#6a5f62"; c.lineWidth = 5; for (const f of feats) { L.path(f.geometry); c.stroke(); } c.strokeStyle = "rgba(255,190,180,.35)"; c.lineWidth = 4; for (const f of extra) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const klD = g.layer("klD", 3, { lon0: 100.9, lon1: 102.5, lat0: 2.3, lat1: 3.9, ppd: 1100 }); lines(klD, SEAF, myStates, by(458, 1).geometry);
+const penD = g.layer("penD", 5, { lon0: 99.7, lon1: 100.9, lat0: 4.7, lat1: 5.9, ppd: 1100 }); lines(penD, SEAF, myStates);
+const penR = g.layer("penR", 4, { lon0: 99.7, lon1: 100.9, lat0: 4.7, lat1: 5.9, ppd: 1100 });
+const cnD = g.layer("cnD", 1, { lon0: 95, lon1: 140, lat0: 12, lat1: 48, ppd: 45 }); cnD.detail(world.f10.filter((x) => [156, 158, 410, 408, 392, 496, 704, 418, 104, 356, 643, 608].includes(+x.id)), { lw: 2 });
+const cnR = g.layer("cnR", 2, { lon0: 95, lon1: 140, lat0: 12, lat1: 48, ppd: 45 });
+const usD = g.layer("usD", 1, { lon0: -125, lon1: -65, lat0: 18, lat1: 50, ppd: 40 }); usD.detail(usStates, { lw: 2 });
+const usR = g.layer("usR", 2, { lon0: -125, lon1: -65, lat0: 18, lat1: 50, ppd: 40 });
+const meD = g.layer("meD", 1, { lon0: 31.5, lon1: 37.5, lat0: 28.5, lat1: 34.5, ppd: 260 }); meD.detail(world.f10.filter((x) => [376, 275, 818, 400, 422, 760, 682].includes(+x.id)), { lw: 3 });
+const meR = g.layer("meR", 2, { lon0: 31.5, lon1: 37.5, lat0: 28.5, lat1: 34.5, ppd: 260 });
+for (const L of [myR, cnR, usR, meR, penR]) L.style = { lw: 4, glow: 22 };
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3, keep = null } = {}) {
+  const ck = key + Math.round(p * 200); if (cache[L.c.width + "x" + L.R.lon0] === ck) return; cache[L.c.width + "x" + L.R.lon0] = ck;
+  L.clear(); if (keep) L.red(keep, { ...L.style, alpha: 0.55 }); if (p <= 0) { L.tex.needsUpdate = true; return; }
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, L.style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, L.style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = "#ff5a4a"; ctx.shadowColor = "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+function worldFill(list) {
+  const ck = list.map(([k, a]) => k + Math.round(a * 20)).join(); if (cache.world === ck) return; cache.world = ck;
+  worldL.clear(); for (const [k, a] of list) if (a > 0.01) worldL.red(by(ID[k]).geometry, { lw: 2, glow: 10, alpha: a });
+}
+
+// ---------- places ----------
+const BJ = [101.6915, 3.0546], MIECC = [101.7065, 3.0255], KL = [101.69, 3.14];
+const PEN1 = [100.2935, 5.2835], PEN2 = [100.418, 5.239], GTN = [100.33, 5.41];
+const KCH = [110.344, 1.553], HZ = [120.15, 30.27], MKE = [-87.91, 43.04], JLM = [35.21, 31.77], GZ = [34.39, 31.45], KY = [34.3, 31.35];
+const PLACES = [BJ, GTN, KCH, HZ, MKE, JLM, GZ];
+
+// ---------- 3D ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x301010, 1.3));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-2, 3, 4); scene.add(sun);
+const waves = makeWaves(scene, 12);
+const planes = [0, 1].map(() => { const p = makePlane(); p.visible = false; scene.add(p); return p; });
+const rPenSwk = g.ribbon([GTN, [105.5, 3.6], KCH], { width: 0.45, glow: 1.5, seg: 120, lift: 0.006 });
+const rBjMi = g.ribbon([BJ, MIECC], { width: 0.12, glow: 1.6, seg: 40, lift: 0.0008 });
+const rBridge = g.ribbon([PEN1, [100.355, 5.262], PEN2], { width: 0.5, glow: 1.7, seg: 60 });
+const rPac = g.ribbon([HZ, [180, 48], MKE], { width: 0.7, glow: 1.6, seg: 200, lift: 0.14 });
+const rAtl = g.ribbon([MKE, [-30, 50], JLM], { width: 0.7, glow: 1.6, seg: 200, lift: 0.12 });
+const rHook = PLACES.slice(0, -1).map((p, i) => g.ribbon([p, PLACES[i + 1]], { width: 0.35, glow: 1.4, seg: 90, lift: 0.05 }));
+
+// hero scene (screen space, pixel units)
+const hero = new THREE.Scene();
+const heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+hero.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.3));
+const hk = new THREE.DirectionalLight(0xffffff, 2.8); hk.position.set(-2, 3, 4); hero.add(hk);
+const hr = new THREE.DirectionalLight(0xff5a4a, 2.6); hr.position.set(3, -1, -2); hero.add(hr);
+// clock (radius 1)
+function makeClock() {
+  const grp = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0x1a0f0d, roughness: 0.6 })); face.rotation.x = Math.PI / 2; grp.add(face);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.09, 20, 80), new THREE.MeshStandardMaterial({ color: 0xe4221b, roughness: 0.35, emissive: 0x5a0a06 })); grp.add(ring);
+  const tm = new THREE.MeshStandardMaterial({ color: 0xf2efee, roughness: 0.4, emissive: 0x333030 });
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, big = i % 3 === 0; const tk = new THREE.Mesh(new THREE.BoxGeometry(big ? 0.07 : 0.04, big ? 0.2 : 0.12, 0.05), tm); tk.position.set(0.82 * Math.sin(a), 0.82 * Math.cos(a), 0.08); tk.rotation.z = -a; grp.add(tk); }
+  const arcMat = new THREE.MeshBasicMaterial({ color: 0xe4221b, transparent: true, opacity: 0.85 });
+  const arc = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.68, 64, 1, Math.PI / 2, 0.001), arcMat); arc.position.z = 0.065; arc.scale.x = -1; grp.add(arc);
+  const hand = (len, w, col) => { const p = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.05), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, emissive: col === 0xe4221b ? 0x5a0a06 : 0x333030 })); m.position.y = len / 2 - 0.06; p.add(m); p.position.z = 0.12; grp.add(p); return p; };
+  const hh = hand(0.5, 0.08, 0xf2efee), mh = hand(0.74, 0.05, 0xe4221b);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 20), tm); cap.rotation.x = Math.PI / 2; cap.position.z = 0.16; grp.add(cap);
+  return { grp, hh, mh, setArc(f) { arc.geometry.dispose(); arc.geometry = new THREE.RingGeometry(0.3, 0.68, 64, 1, Math.PI / 2, Math.max(0.001, f * Math.PI * 2)); }, arcMat };
+}
+const clock = makeClock(); hero.add(clock.grp); clock.grp.visible = false;
+// ballot box
+function makeBallot() {
+  const grp = new THREE.Group();
+  const glass = new THREE.MeshStandardMaterial({ color: 0xf2efee, roughness: 0.3, transparent: true, opacity: 0.85, emissive: 0x2a2626 });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.1, 1.0), glass); grp.add(box);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.26, 1.02), new THREE.MeshStandardMaterial({ color: 0xe4221b, roughness: 0.5, emissive: 0x400806 })); band.position.y = 0.1; grp.add(band);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 1.1), new THREE.MeshStandardMaterial({ color: 0x2a2322, roughness: 0.6 })); lid.position.y = 0.6; grp.add(lid);
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.04, 0.1), new THREE.MeshBasicMaterial({ color: 0x000000 })); slot.position.y = 0.66; grp.add(slot);
+  const paper = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.7, 0.02), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, emissive: 0x444040 })); grp.add(paper);
+  const x = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.03), new THREE.MeshBasicMaterial({ color: 0xe4221b })); x.rotation.z = 0.8; paper.add(x); const x2 = x.clone(); x2.rotation.z = -0.8; paper.add(x2);
+  x.position.z = x2.position.z = 0.02;
+  return { grp, paper };
+}
+const ballot = makeBallot(); hero.add(ballot.grp); ballot.grp.visible = false;
+const PN = 150, pr = rng(11), pBase = [];
+const pg = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSize = new Float32Array(PN);
+for (let i = 0; i < PN; i++) { pBase.push([pr() * W, pr() * H, 0, (pr() - 0.5) * 14, -6 - pr() * 18]); pSize[i] = 3 + pr() * 9; }
+pg.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pg.setAttribute("size", new THREE.BufferAttribute(pSize, 1));
+const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0.5 }, px: { value: scale } },
+  vertexShader: "attribute float size; uniform float px; void main(){ gl_PointSize=size*px*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float op; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,.0,r); gl_FragColor=vec4(vec3(.89,.2,.15)*a*op,1.); }" });
+hero.add(new THREE.Points(pg, pMat));
+renderer.autoClear = false;
+
+// ---------- overlay ----------
+const CH = ["MALAYSIA", "P. PINANG", "SARAWAK", "CHINA", "AMERIKA", "ISRAEL", "GAZA"], CHT = [S[3], S[9], S[12], S[15], S[18], S[21], S[23]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>12.12.2026</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.2 10.1,4.8 9.6,6.4 9.1,4.8 7.4,5.2 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  CN: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="5,2 6.2,5.6 10,5.6 7,7.8 8.1,11.4 5,9.2 1.9,11.4 3,7.8 0,5.6 3.8,5.6" fill="#ffde00"/></svg>`,
+  US: `<svg viewBox="0 0 38 20">${[...Array(13)].map((_, i) => `<rect y="${i * 20 / 13}" width="38" height="${20 / 13}" fill="${i % 2 ? "#fff" : "#b22234"}"/>`).join("")}<rect width="16" height="10.8" fill="#3c3b6e"/></svg>`,
+  IL: `<svg viewBox="0 0 30 22"><rect width="30" height="22" fill="#fff"/><rect y="2.5" width="30" height="3" fill="#0038b8"/><rect y="16.5" width="30" height="3" fill="#0038b8"/><polygon points="15,6.5 18.5,12.5 11.5,12.5" fill="none" stroke="#0038b8" stroke-width="1"/><polygon points="15,15 18.5,9 11.5,9" fill="none" stroke="#0038b8" stroke-width="1"/></svg>`,
+  PS: `<svg viewBox="0 0 30 15"><rect width="30" height="5" fill="#000"/><rect y="5" width="30" height="5" fill="#fff"/><rect y="10" width="30" height="5" fill="#007a3d"/><polygon points="0,0 10,7.5 0,15" fill="#ce1126"/></svg>`,
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, [lon, lat], stem = 150) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.22, b)) * (p.visible ? 1 : 0);
+  const sh = stem * eout(seg(t, a, a + 0.3)); el.st.style.height = sh + "px"; el.lab.style.bottom = sh + "px"; if (el.fl) el.fl.style.bottom = sh - 54 + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg) scaleX(${0.94 + 0.06 * Math.sin(t * 7 + 1)})`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+const SP = [...Array(30)].map(() => E(`<div class="spark"></div>`)); let spi = 0;
+function spark(t, at, [lon, lat], size = 26, per = 1.1) { if (spi >= SP.length) return; const el = SP[spi++]; if (t < at) return; const p = g.project(lat, lon); if (!p.visible) return;
+  const k = ((t - at) % per) / per; el.style.display = ""; el.style.opacity = 1 - 0.6 * k; el.style.left = p.x + "px"; el.style.top = p.y + "px"; el.style.width = el.style.height = size * (1 + 0.8 * (1 - k)) + "px"; }
+const HD = [...Array(10)].map(() => E(`<div class="head"></div>`)); let hdi = 0;
+function head(r, k, on) { if (hdi >= HD.length) return; const el = HD[hdi++]; if (!on || k <= 0 || k >= 1) return; const p = g.projectV(r.at(k)); el.style.display = ""; el.style.opacity = 1; el.style.left = p.x + "px"; el.style.top = p.y + "px"; }
+function arc(r, t, a, d, on, op = 1) { const k = eio(seg(t, a, a + d)); r.mesh.visible = on && t >= a; r.u.prog.value = k; r.u.op.value = op; head(r, k, on && t < a + d); return k; }
+const PG = PLACES.map(() => E(`<div class="ping"></div>`));
+const GP = [...Array(6)].map(() => E(`<div class="ping"></div>`));
+function gping(el, t, at, [lon, lat], per = 1.0, max = 150) { if (t < at) { el.style.display = "none"; return; } const q = g.project(lat, lon); const k = ((t - at) % per) / per; el.style.display = ""; el.style.left = q.x + "px"; el.style.top = q.y + "px"; el.style.width = el.style.height = 20 + max * k + "px"; el.style.opacity = 1 - k; el.style.borderWidth = 6 - 4 * k + "px"; }
+const RN = [...Array(9)].map(() => E(`<div class="runner"></div>`));
+
+// hook
+const glitches = [[620, 14], [900, 30], [1310, 10], [1460, 22], [760, 8]].map(([y, h]) => E(`<div class="glitch" style="top:${y}px;height:${h}px"></div>`));
+const kick0 = E(`<div class="kick" style="top:440px;color:#ff5a4e;font-size:30px">● SABTU · 12 DISEMBER ●</div>`);
+const date = E(`<div class="date" style="top:520px">12.12<br><span>2026</span></div>`);
+const hookQ = hookText("Apa jadi di", "seluruh dunia?", 500, 112);
+const hook24 = hookText("Dalam", "24 jam terakhir.", 470, 112);
+const HL = {
+  bj: headline("Bukit Jalil:", "konsert BTS."), bts2: headline("BTS World Tour:", "dua malam."),
+  seri: headline("Tak jauh:", "Seri Kembangan."), trio: headline("Satu pentas:", "tiga suara."), soul: headline("Malam ini:", "A Night of Soul."),
+  pen: headline("Pulau Pinang:", "Jambatan Kedua."), tutup: headline("Jambatan Kedua:", "ditutup 12 jam."), mar: headline("Sebabnya:", "maraton antarabangsa."),
+  swk: headline("Terbang ke", "Sarawak."), undi: headline("Sarawak:", "hari mengundi."), gps: headline("GPS:", "29 tanpa bertanding."),
+  cn: headline("China:", "Hangzhou."), bwf: headline("Sze Fei–Izzuddin:", "tersingkir."), bwf2: headline("Separuh akhir:", "BWF World Tour."),
+  us: headline("Amerika:", "tragedi berdarah."), mke: headline("Milwaukee:", "masjid diserang."), mangsa: headline("Korban:", "seorang mangsa."),
+  il: headline("Israel:", "PM baharu."), swap: headline("Eisenkot", "ganti Netanyahu."), gz10: headline("Hari pertama:", "10 nyawa."),
+  gzS: headline("Serangan", "di Gaza."), gz4: headline("Hari ini:", "4 lagi terkorban."), pm: headline("PM", "dah bertukar."),
+};
+const pinBJ = pinEl("BUKIT JALIL", "TM STADIUM NASIONAL", "MY", "l");
+const pinMI = pinEl("MIECC", "SERI KEMBANGAN", "");
+const tagKm = E(`<div class="tag">± 4 KM</div>`);
+const crowd = E(`<div class="crowd">${[...Array(90)].map(() => "<i></i>").join("")}</div>`), crowdI = [...crowd.children];
+const crowdSub = E(`<div class="msub" style="left:50%;top:1190px">LAUTAN LIGHTSTICK · TM STADIUM NASIONAL</div>`);
+const num = E(`<div class="num" style="top:600px"></div>`), nsub = E(`<div class="nsub" style="top:802px"></div>`);
+const pill2 = E(`<div class="pill" style="left:66px;top:880px;font-size:34px">12 & 13 DIS · 7.30 MLM</div>`);
+const NAMES = [["AMY SEARCH", "ROCK · MALAYSIA"], ["ZIANA ZAIN", "POP · MALAYSIA"], ["CAKRA KHAN", "SOUL · INDONESIA"]];
+const plates = NAMES.map(([n, s], i) => E(`<div class="np" style="top:${700 + i * 190}px"><span class="no">0${i + 1}</span><b>${n}</b><span>${s}</span></div>`));
+const stage = E(`<div class="stage" style="top:680px"><img class="bg" src="assets/photos/crowd.jpg"><div class="cone" style="left:80px"></div><div class="cone" style="left:560px"></div><div class="cone" style="left:320px"></div><div class="tt">A Night of Soul</div><div class="st">MIECC · SERI KEMBANGAN · 8 MLM</div><div class="fl"></div><div class="msub" style="right:18px;bottom:14px;font-size:14px">ILUSTRASI · SHIXART1985 · CC BY 2.0</div></div>`);
+const stBg = stage.querySelector(".bg");
+const cones = [...stage.querySelectorAll(".cone")];
+const pinPen = pinEl("PULAU PINANG", "JAMBATAN KEDUA", "MY", "l");
+const stampTutup = E(`<div class="stamp" style="left:250px;top:1230px">DITUTUP</div>`);
+const clkSub = E(`<div class="msub" style="left:50%;top:1170px">11 MLM 12 DIS → 11 PG 13 DIS · THE STAR</div>`);
+const pinKCH = pinEl("KUCHING", "PRN SARAWAK", "MY");
+const pillUndi = E(`<div class="pill" style="left:66px;top:640px;font-size:34px">53 KERUSI DIUNDI HARI INI</div>`);
+const SEAT_ROWS = [14, 18, 22, 28], seatPts = [];
+SEAT_ROWS.forEach((n, r) => { const R = 170 + r * 64; for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; seatPts.push({ a, x: 440 + R * Math.cos(a), y: 390 - R * Math.sin(a) }); } });
+seatPts.sort((p, q) => q.a - p.a);
+const seats = E(`<div class="seats" style="top:760px"><svg width="880" height="410" viewBox="0 0 880 410">${seatPts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="17" fill="#2b2321" stroke="#5b5250" stroke-width="2"/>`).join("")}
+  <text x="440" y="380" text-anchor="middle" font-family="Inter" font-weight="900" font-size="170" letter-spacing="-8" fill="#fff">29</text></svg>
+  <div class="lg"><span><i style="background:#E4221B"></i>GPS · TANPA BERTANDING</span><span><i style="background:#2b2321;border:2px solid #5b5250"></i>DIUNDI</span></div>
+  <div class="msub" style="position:static;margin-top:18px">82 KERUSI DUN · REKOD (LAMA: 19 PADA 1996) · SPR</div></div>`);
+const seatC = [...seats.querySelectorAll("circle")], seatT = seats.querySelector("text");
+const pinHZ = pinEl("HANGZHOU", "BWF WORLD TOUR FINALS", "CN", "l");
+const score = E(`<div class="score" style="top:700px"><div class="h"><span>SEPARUH AKHIR · BEREGU LELAKI</span><b>● TAMAT</b></div>
+  <div class="r lo"><div class="f">${FLAG.MY}</div><div class="nm">Sze Fei / Izzuddin<small>MALAYSIA</small></div><u class="s1">0</u><u class="s2">0</u></div>
+  <div class="r wi"><div class="f">${FLAG.CN}</div><div class="nm">Chen Bo Yang / Liu Yi<small>CHINA · TIDAK DIPILIH</small></div><u class="s1">0</u><u class="s2">0</u></div></div>`);
+const scU = [...score.querySelectorAll("u")];
+const stampOut = E(`<div class="stamp" style="left:140px;top:1150px;font-size:104px">TERSINGKIR</div>`);
+const pillBWF = E(`<div class="pill" style="left:66px;top:640px;font-size:32px">18–21 · 17–21 · 49 MINIT</div>`);
+const pinMKE = pinEl("MILWAUKEE", "PUSAT DAKWAH ISLAM", "US");
+const srcAA = E(`<div class="src" style="top:1180px"><div class="h"><span class="chip">ANADOLU</span><span class="dt">12 DIS 2026</span></div><div class="b">Tembakan di pusat Islam Milwaukee: <mark>serangan bersasar</mark> terhadap komuniti Muslim</div><div class="f">PARAFRASA · KENYATAAN POLIS</div></div>`);
+const srcAAm = srcAA.querySelector("mark");
+const pinIL = pinEl("ISRAEL", "PARLIMEN · 11 DIS", "IL");
+const SIL = (c) => `<svg viewBox="0 0 100 100" width="130" height="130"><circle cx="50" cy="38" r="20" fill="${c}"/><path d="M12 100c4-26 19-36 38-36s34 10 38 36z" fill="${c}"/></svg>`;
+const swap = E(`<div class="swap" style="top:720px"><div class="pc ol"><div class="ci"><img src="assets/photos/bn.jpg"></div><b>NETANYAHU</b><span>BEKAS PM</span><div class="strk"></div><div class="cr">FOTO: AVI OHAYON · CC BY-SA 3.0</div></div><div class="ar">→</div><div class="pc nw"><div class="ci"><img src="assets/photos/ge.jpg"></div><b>EISENKOT</b><span>PM BAHARU · 11 DIS</span><div class="cr">FOTO: MARK NEYMAN · CC BY-SA 3.0</div></div></div>`);
+const swOld = swap.querySelector(".ol"), swNew = swap.querySelector(".nw"), swStrk = swap.querySelector(".strk"), swAr = swap.querySelector(".ar");
+const pillGov = E(`<div class="pill" style="left:50%;top:1200px;font-size:32px;background:#000;border:2px solid #E4221B">KERAJAAN MINORITI · DILULUSKAN PARLIMEN</div>`);
+const pinGZ = pinEl("GAZA", "SEMENTARA GENCATAN SENJATA", "PS", "l");
+const srcTN = E(`<div class="src" style="top:1150px"><div class="h"><span class="chip">THE NATIONAL</span><span class="dt">12 DIS 2026</span></div><div class="b">Israeli strikes kill at least 10 in Gaza on Eisenkot's <mark>first full day</mark> as PM</div><div class="f">TAJUK ASAL · THENATIONALNEWS.COM</div></div>`);
+const srcTNm = srcTN.querySelector("mark");
+const srcNST = E(`<div class="src" style="top:1150px"><div class="h"><span class="chip">NST</span><span class="dt">12 DIS 2026</span></div><div class="b"><mark>Pregnant woman</mark>, husband among four killed in Israeli strikes on Gaza</div><div class="f">TAJUK ASAL · NST.COM.MY</div></div>`);
+const srcNSTm = srcNST.querySelector("mark");
+const outQ = hookText("Sampai bila Palestin", "perlu menderita?", 430, 96);
+const follow = E(`<div class="follow" style="top:1290px"><div class="av"></div><div><b>Jangan terlepas</b><span>Rangkuman dunia seterusnya</span></div><div class="btn">Ikuti</div></div>`);
+const fbtn = follow.querySelector(".btn");
+const komen = E(`<div class="pill" style="left:50%;top:1480px;font-size:46px">KOMEN ↓</div>`);
+const flash = document.getElementById("flash"), worldEl = document.getElementById("world");
+const BR = (img, label, credit, top = 620, pos = '50% 50%') => { const el = E(`<div class="broll" style="top:${top}px"><div class="h"><b>${label}</b><i>FOTO</i></div><div class="m"><img src="assets/photos/${img}.jpg" style="object-position:${pos}"><span class="cr">${credit}</span></div></div>`); el.img = el.querySelector('img'); return el; };
+function runBR(el, t, a, b, dir = 1) { if (!show(el, t, a, b, 'blur', 'translateX(-50%)')) return; const k = seg(t, a, b); el.img.style.transform = `scale(${1.08 + 0.12 * k}) translateX(${dir * (12 - 24 * k)}px)`; }
+const brBJ = BR('bj', 'TM STADIUM NASIONAL', 'PAK MISAI · CC BY-SA 4.0');
+const brPEN = BR('pen', 'JAMBATAN KEDUA', 'SLLEONG · CC0', 620, '50% 70%');
+const brSWK = BR('swk', 'DUN SARAWAK · KUCHING', 'D. PANKOWIEC · CC BY-SA 4.0', 620, '50% 40%');
+const brHZ = BR('hz', 'HANGZHOU · STADIUM OLIMPIK', 'YVELTAL · CC BY-SA 4.0', 640, '50% 60%');
+const brMKE = BR('mke', 'MILWAUKEE · WISCONSIN', 'M. BARERA · CC BY-SA 4.0', 620, '50% 60%');
+const brGZ = BR('gz', 'GAZA · GAMBAR ARKIB', 'A. ALHAJ · CC BY-SA 3.0 IGO', 620, '20% 55%');
+
+// ---------- camera ----------
+const VW = {
+  hook: { lat: 22, lon: 60, dist: 4.4, yShift: -0.2, tilt: 0 },
+  my: { lat: 4, lon: 106, dist: 1.4, yShift: -0.14, tilt: 0 },
+  kl: { lat: 3.1, lon: 101.7, dist: 0.16, yShift: -0.1, tilt: 14 },
+  seri: { lat: 3.04, lon: 101.7, dist: 0.024, yShift: -0.12, tilt: 16 },
+  pen: { lat: 5.31, lon: 100.36, dist: 0.075, yShift: -0.12, tilt: 14 },
+  swk: { lat: 3.2, lon: 106.5, dist: 0.85, yShift: -0.12, tilt: 6 },
+  swkc: { lat: 2.6, lon: 112.8, dist: 0.62, yShift: -0.12, tilt: 10 },
+  cn: { lat: 29, lon: 117, dist: 1.5, yShift: -0.12, tilt: 6 },
+  pac: { lat: 45, lon: 195, dist: 3.8, yShift: -0.1, tilt: 0 },
+  us: { lat: 41.5, lon: 272, dist: 0.95, yShift: -0.12, tilt: 10 },
+  atl: { lat: 45, lon: 330, dist: 3.6, yShift: -0.1, tilt: 0 },
+  me: { lat: 31.6, lon: 395, dist: 0.5, yShift: -0.12, tilt: 8 },
+  gz: { lat: 31.42, lon: 394.45, dist: 0.13, yShift: -0.12, tilt: 12 },
+  out: { lat: 25, lon: 380, dist: 4.4, yShift: -0.04, tilt: 0 },
+};
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: lerp(a.tilt, b.tilt, k) });
+const hop = (a, b, k, up = 1.6) => { const v = mixV(a, b, k); v.dist *= 1 + up * Math.sin(Math.PI * k) * 0.5; return v; };
+const CUTS = [S[9], S[15], S[23], S[27]];
+const ZP = [[K.y2026, -0.08], [K.n24, -0.08], [K.bts, -0.06], [K.amy, -0.05], [K.ditutup, -0.08], [K.n29, -0.08], [K.tersingkir, -0.08], [K.tragedi, -0.06], [K.diserang, -0.1], [K.baharu, -0.07], [K.sepuluh, -0.08], [K.empat, -0.07], [K.hamil, -0.06], [K.menderita, -0.08]];
+// shots where the map sits blurred behind a full-screen object
+const DIM = [[S[4], S[6]], [S[7], S[9]], [S[14], S[15]], [S[16], S[18]], [S[20], S[21]], [S[22], S[23]], [S[26], S[27]]];
+function view(t) {
+  let v;
+  if (t < S[3] - 0.6) v = { ...VW.hook, lon: lerp(40, 98, seg(t, 0, S[3] - 0.6)), dist: lerp(5.2, 4.2, eout(seg(t, 0, 2))) };
+  else if (t < S[4]) { v = mixV({ ...VW.hook, lon: 98 }, VW.kl, eio(seg(t, S[3] - 0.6, S[3] + 1.2))); }
+  else if (t < S[6]) v = { ...VW.kl, lon: lerp(101.68, 101.72, seg(t, S[4], S[6])) };
+  else if (t < S[9]) { v = mixV(VW.kl, VW.seri, eio(seg(t, S[6], S[6] + 1.2))); }
+  else if (t < S[12]) { v = hop(VW.seri, VW.pen, eio(seg(t, S[9] - 0.3, S[9] + 1.0)), 1.4); v.dist *= 1 - 0.1 * seg(t, S[9] + 1, S[12]); }
+  else if (t < S[13]) { const k = eio(seg(t, S[12], S[13] + 0.2)); v = k < 0.5 ? mixV(VW.pen, VW.swk, k * 2) : mixV(VW.swk, VW.swkc, k * 2 - 1); }
+  else if (t < S[15]) v = { ...VW.swkc, dist: lerp(0.62, 0.55, seg(t, S[13], S[15])) };
+  else if (t < S[18]) { v = hop(VW.swkc, VW.cn, eio(seg(t, S[15] - 0.3, S[15] + 0.9)), 1.2); v.dist *= 1 - 0.08 * seg(t, S[15] + 0.9, S[18]); }
+  else if (t < S[19]) { const k = eio(seg(t, S[18], S[19] + 0.1)); v = k < 0.5 ? mixV(VW.cn, VW.pac, k * 2) : mixV(VW.pac, VW.us, k * 2 - 1); }
+  else if (t < S[21]) v = { ...VW.us, dist: lerp(0.95, 0.85, seg(t, S[19], S[21])) };
+  else if (t < S[22]) { const k = eio(seg(t, S[21], K.israel - 0.1)); v = k < 0.5 ? mixV(VW.us, VW.atl, k * 2) : mixV(VW.atl, VW.me, k * 2 - 1); }
+  else if (t < S[23]) v = { ...VW.me, dist: lerp(0.5, 0.45, seg(t, S[22], S[23])) };
+  else if (t < S[26]) { v = mixV(VW.me, VW.gz, eio(seg(t, S[23], S[23] + 1.3))); v.dist *= 1 - 0.1 * seg(t, S[23] + 1.3, S[26]); }
+  else if (t < S[27]) v = { ...VW.gz };
+  else v = mixV(VW.gz, VW.out, eio(seg(t, S[27], S[27] + 2.4)));
+  for (const c of CUTS) if (t >= c && t < c + 1.0) v.dist *= 1 + 0.3 * (1 - eout(seg(t, c, c + 1.0)));
+  for (const [zt, a] of ZP) { const e = t < zt ? 0 : t < zt + 0.22 ? eout(seg(t, zt, zt + 0.22)) : 1 - eio(seg(t, zt + 0.5, zt + 1.6)); v.dist *= 1 + a * e; }
+  v.dist *= 1 + 0.012 * Math.sin(t * 0.9);
+  const shake = (at, dur, amp) => { if (t > at && t < at + dur) v.yShift += amp * (1 - seg(t, at, at + dur)) * Math.sin(t * 90); };
+  shake(S[3] - 0.05, 0.5, 0.007); shake(K.diserang, 0.4, 0.005); shake(K.sepuluh, 0.3, 0.004);
+  return v;
+}
+function cutFx(t) { let k = 0; for (const c of CUTS) { if (t >= c - 0.25 && t < c) k = Math.max(k, eio(seg(t, c - 0.25, c))); if (t >= c && t < c + 0.45) k = Math.max(k, 1 - eout(seg(t, c, c + 0.45))); } return k; }
+function dimFx(t) { let k = 0; for (const [a, b] of DIM) if (t >= a - 0.2 && t < b + 0.2) k = Math.max(k, Math.min(a <= 0 ? 1 : seg(t, a - 0.2, a + 0.15), 1 - seg(t, b - 0.15, b + 0.2))); return k; }
+
+// clock pose helper: centre x,y (px), radius px
+function placeClock(x, y, r, rotY = 0) { clock.grp.visible = true; clock.grp.position.set(x, -y, 0); clock.grp.scale.setScalar(r); clock.grp.rotation.set(0.12, rotY, 0); }
+function setHands(hours) { clock.hh.rotation.z = -(hours / 12) * Math.PI * 2; clock.mh.rotation.z = -(hours % 1) * Math.PI * 2; }
+
+// ---------- per-frame ----------
+function renderAt(t) {
+  spi = 0; hdi = 0; SP.forEach((e) => (e.style.display = "none")); HD.forEach((e) => (e.style.display = "none"));
+  const v = view(t); g.setView(v);
+  const ck = cutFx(t), dk = dimFx(t) * (t < S[3] ? 0.45 : 1);
+  worldEl.style.filter = ck + dk > 0.01 ? `blur(${16 * Math.max(ck, dk)}px) brightness(${1 - 0.6 * Math.max(ck, 0.75 * dk)})` : "";
+
+  // layers
+  const myOn = inB(t, S[3] - 0.4, S[15] + 0.5);
+  myD.mesh.visible = myR.mesh.visible = myOn;
+  klD.mesh.visible = inB(t, S[3] + 1.5, S[9] + 0.6);
+  penD.mesh.visible = penR.mesh.visible = inB(t, S[9] - 0.3, S[13]);
+  cnD.mesh.visible = cnR.mesh.visible = inB(t, S[15] - 0.2, S[19]);
+  usD.mesh.visible = usR.mesh.visible = inB(t, S[18] + 0.8, S[22]);
+  meD.mesh.visible = meR.mesh.visible = inB(t, S[21] + 0.3, DURATION + 1);
+  const MYg = by(ID.MY, 1).geometry, SWK = MYS("Sarawak").geometry, PNG = MYS("Pulau Pinang").geometry;
+  if (myOn) { if (t < S[12]) spread(myR, "my", MYg, KL, seg(t, S[3] - 0.1, S[3] + 1.6), 14, { seed: 2 });
+    else spread(myR, "swk", SWK, KCH, seg(t, S[13] - 0.2, S[13] + 1.4), 6, { seed: 5 }); }
+  if (penR.mesh.visible) spread(penR, "pen", PNG, GTN, seg(t, S[9] + 0.2, S[9] + 1.3), 0.5, { seed: 4 });
+  if (cnR.mesh.visible) spread(cnR, "cn", by(ID.CN, 1).geometry, HZ, seg(t, K.china - 0.1, K.china + 1.4), 28, { seed: 6 });
+  if (usR.mesh.visible) spread(usR, "wi", usStates.find((s) => s.id === "55").geometry, MKE, seg(t, K.milwaukee - 0.6, K.milwaukee + 0.4), 5, { seed: 3, keep: null });
+  const PSg = by(ID.PS, 1).geometry, ILg = by(ID.IL, 1).geometry;
+  if (meR.mesh.visible) { if (t < S[23]) spread(meR, "il", ILg, JLM, seg(t, K.israel - 0.2, K.israel + 0.8), 3, { seed: 2 });
+    else spread(meR, "ps", PSg, GZ, seg(t, S[23] + 0.6, S[23] + 1.6), 1.6, { seed: 7 }); }
+  worldL.mesh.visible = true;
+  if (t < S[3] + 0.5) worldFill([["MY", 0.5 * seg(t, 3.05, 3.4)], ["CN", 0.5 * seg(t, 3.9, 4.2)], ["US", 0.5 * seg(t, 4.2, 4.5)], ["IL", 0.6 * seg(t, 4.5, 4.8)], ["PS", 0.6 * seg(t, 4.8, 5.1)]]);
+  else if (t >= S[27]) worldFill([["MY", 0.35], ["CN", 0.35], ["US", 0.35], ["IL", 0.45], ["PS", 1]]);
+  else worldFill([]);
+
+  // waves
+  waves.reset(); let wi = 0;
+  const wv = ([lon, lat], a, maxAng, dur, width = 0.012) => { if (t >= a && t < a + dur) { const k = seg(t, a, a + dur); waves.set(wi++, { lat, lon, ang: maxAng * eout(k), width: width * (1 + k), op: 1 - k }); } };
+  wv(KL, S[3] - 0.05, 0.25, 1.4, 0.01); wv(KL, S[3] + 0.1, 0.12, 1.2, 0.006);
+  wv(MKE, K.diserang, 0.1, 1.3, 0.004); wv(MKE, K.diserang + 0.25, 0.05, 1.1, 0.003);
+  wv(JLM, K.israel, 0.09, 1.1, 0.003);
+
+  // ribbons + planes
+  rHook.forEach((r, i) => arc(r, t, 3.0 + i * 0.32, 0.5, t < S[3] - 0.6, 0.9 * (1 - seg(t, S[3] - 1.0, S[3] - 0.6))));
+  arc(rBjMi, t, K.tak + 0.2, 0.9, inB(t, S[6], S[7] + 0.3), 1 - seg(t, S[7], S[7] + 0.3));
+  arc(rBridge, t, K.jambatan - 0.1, 0.8, inB(t, S[9], S[12]), t > K.ditutup ? 0.6 + 0.4 * Math.sin(t * 12) : 1);
+  const kPS = arc(rPenSwk, t, S[12] + 0.05, 1.5, inB(t, S[12], S[13] + 0.6), 0.9 * (1 - seg(t, S[13] + 0.3, S[13] + 0.6)));
+  const kPac = arc(rPac, t, S[18] + 0.05, 2.4, inB(t, S[18], S[19] + 0.6), 0.9 * (1 - seg(t, S[19] + 0.3, S[19] + 0.6)));
+  arc(rAtl, t, S[21] + 0.05, 1.15, inB(t, S[21], S[22] + 0.5), 0.9 * (1 - seg(t, S[22] + 0.2, S[22] + 0.5)));
+  const fly = (P, r, k, on, sz) => { P.visible = on && k > 0 && k < 1; if (!P.visible) return; const p = r.at(k), p2 = r.at(Math.min(1, k + 0.01)); const n = p.clone().normalize(); P.position.copy(p.clone().multiplyScalar(1.004)); P.up.copy(n); P.lookAt(p2.clone().multiplyScalar(1.004)); P.scale.setScalar(sz); };
+  fly(planes[0], rPenSwk, kPS, inB(t, S[12], S[13] + 0.3), 0.05 * v.dist / 0.8);
+  fly(planes[1], rPac, kPac, inB(t, S[18], S[19] + 0.3), 0.05 * v.dist / 1.2);
+
+  // hero objects
+  let cOn = false;
+  if (t < S[3]) { cOn = true;
+    const a = seg(t, 0, 0.7); let x = 540, y = lerp(980, 1240, eout(a)), r = lerp(620, 190, eout(a)), ry = 0.35 * Math.sin(t * 0.9);
+    if (t > S[2]) { const k = seg(t, S[2], S[2] + 0.4); x = 540; y = lerp(1240, 1130, eout(k)); r = lerp(190, 260, eout(k)); }
+    const f = seg(t, S[3] - 0.55, S[3] - 0.05); if (f > 0) { const gp = g.project(KL[1], KL[0]); x = lerp(540, gp.x, ein(f)); y = lerp(1130, gp.y, ein(f)); r = lerp(260, 20, ein(f)); }
+    placeClock(x + (t < 0.5 ? 10 * Math.sin(t * 80) * (1 - a) : 0), y, r, ry);
+    setHands(t < S[2] ? t * 6 : 6 + seg(t, S[2], S[3] - 0.6) * 24); clock.setArc(t < S[2] ? 0 : eout(seg(t, K.n24 - 0.2, S[3] - 0.7)));
+  } else if (inB(t, S[10], S[11])) { cOn = true; const a = seg(t, S[10], S[10] + 0.45);
+    placeClock(540, 900, 230 * eback(a) * (1 - seg(t, S[11] - 0.25, S[11])), 0.3 * Math.sin((t - S[10]) * 1.2));
+    const k = eio(seg(t, K.ditutup, K.n12 + 0.6)); setHands(11 + 12 * k); clock.setArc(0.5 * k); }
+  clock.grp.visible = cOn;
+  const bOn = inB(t, S[13] + 0.3, S[14]);
+  ballot.grp.visible = bOn;
+  if (bOn) { const a = seg(t, S[13] + 0.3, S[13] + 0.75); ballot.grp.position.set(790, -1170, 0); ballot.grp.scale.setScalar(130 * eback(a) * (1 - seg(t, S[14] - 0.25, S[14]))); ballot.grp.rotation.set(0.35, -0.6 + (t - S[13]) * 0.4, 0);
+    const d = seg(t, K.mengundi - 0.2, K.mengundi + 0.5); ballot.paper.position.set(0, lerp(1.4, 0.3, ein(d)), 0); ballot.paper.visible = d < 0.98; }
+  pMat.uniforms.op.value = 0.45;
+  for (let i = 0; i < PN; i++) { const [x0, y0, , vx, vy] = pBase[i]; pPos[i * 3] = ((x0 + vx * t) % W + W) % W; pPos[i * 3 + 1] = -(((y0 + vy * t) % H + H) % H); pPos[i * 3 + 2] = -100; }
+  pg.attributes.position.needsUpdate = true;
+  renderer.clear(); renderer.render(scene, camera); renderer.clearDepth(); renderer.render(hero, heroCam);
+
+  // ---------- UI ----------
+  const fl = (a, amp, d = 0.25) => amp * (1 - seg(t, a, a + d)) * (t >= a ? 1 : 0);
+  flash.style.opacity = Math.max(fl(K.date, 0.4), fl(S[3] - 0.05, 0.6), fl(K.diserang, 0.35), fl(K.sepuluh, 0.25));
+  const gl = [[0, 0.5], [K.y2026, K.y2026 + 0.2], [S[3] - 0.05, S[3] + 0.25], [K.tersingkir, K.tersingkir + 0.2], [K.tragedi, K.tragedi + 0.25], [K.baharu, K.baharu + 0.2], [S[24], S[24] + 0.25]].some(([a, b]) => inB(t, a, b));
+  glitches.forEach((el, i) => { el.style.display = gl ? "" : "none"; el.style.opacity = gl ? 0.5 + 0.5 * Math.sin(t * 50 + i) : 0; el.style.transform = `translateX(${30 * Math.sin(t * 70 + i * 2)}px)`; });
+  // bar
+  let chi = 0; CHT.forEach((c, i) => { if (t >= c) chi = i; });
+  show(bar, t, S[3] + 0.1, S[27], "none"); dashes.forEach((d, i) => d.classList.toggle("on", i <= chi));
+  const nextAt = CHT[chi + 1] ?? 1e9; chapLb.innerHTML = t > nextAt - 1.2 && chi < CH.length - 1 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[chi + 1]}` : CH[chi];
+
+  // hook
+  show(kick0, t, 0.1, S[1], "rise");
+  if (show(date, t, K.date, S[1], "slam")) date.querySelector("span").style.opacity = seg(t, K.y2026, K.y2026 + 0.15);
+  runHeadline(hookQ, t, S[1], S[2], K.dunia);
+  runHeadline(hook24, t, S[2], S[3] - 0.5, K.n24);
+  PLACES.forEach((p, i) => { const el = PG[i], a = 3.0 + i * 0.32; if (!inB(t, a, S[3] - 0.6)) { el.style.display = "none"; return; } const q = g.project(p[1], p[0]); if (!q.visible) { el.style.display = "none"; return; }
+    const k = ((t - a) % 0.9) / 0.9; el.style.display = ""; el.style.left = q.x + "px"; el.style.top = q.y + "px"; el.style.width = el.style.height = 20 + 50 * k + "px"; el.style.opacity = (1 - k) * (1 - seg(t, S[3] - 1.0, S[3] - 0.6)); spark(t, a, p, 22); });
+
+  // Malaysia
+  runHeadline(HL.bj, t, S[3] + 0.3, S[4], K.konsert); runPin(pinBJ, t, K.bukit + 0.3, S[4], BJ);
+  runHeadline(HL.bts2, t, S[4], S[6], K.dua);
+  if (show(crowd, t, S[4], S[5] + 0.3, "blur")) crowdI.forEach((el, i) => { const c = i % 15, r = Math.floor(i / 15); const w = Math.sin(t * 6 - c * 0.55 + r * 0.3); const on = t > K.bts + c * 0.03; el.style.background = on ? (w > 0.2 ? "#b06cff" : "#5b2a8a") : "#2b2321"; el.style.boxShadow = on && w > 0.2 ? "0 0 18px #b06cff" : "none"; el.style.transform = `translateY(${on ? -8 * Math.max(0, w) : 0}px)`; });
+  show(crowdSub, t, S[4] + 0.3, S[5] + 0.3, "rise", "translateX(-50%)");
+  // numbers (one at a time)
+  let nv = null, ns = "", na = 0, nb = 0;
+  if (inB(t, S[5], S[6])) { nv = Math.round(2 * eout(seg(t, S[5], K.dua + 0.2))) + '<small> MALAM</small>'; ns = "BTS WORLD TOUR 'ARIRANG' · LIVE NATION"; na = S[5]; nb = S[6]; }
+  else if (inB(t, K.maraton - 0.3, S[12])) { nv = fmtN(25495 * eout(seg(t, K.maraton - 0.2, K.maraton + 1.1))); ns = "PESERTA · 54 NEGARA · THE STAR"; na = K.maraton - 0.3; nb = S[12]; }
+  else if (inB(t, S[20], S[21])) { nv = "1"; ns = "MANGSA · PENEMBAK TURUT MAUT · ANADOLU"; na = S[20]; nb = S[21]; }
+  else if (inB(t, K.sepuluh - 0.3, S[24])) { nv = fmtN(10 * eout(seg(t, K.sepuluh - 0.2, K.sepuluh + 0.6))); ns = "NYAWA · HARI PERTAMA PENUH · 11 DIS"; na = K.sepuluh - 0.3; nb = S[24]; }
+  else if (inB(t, K.empat - 0.3, S[26])) { nv = "+" + Math.round(4 * eout(seg(t, K.empat - 0.2, K.empat + 0.4))); ns = "TERKORBAN HARI INI · KHAN YOUNIS · NST"; na = K.empat - 0.3; nb = S[26]; }
+  if (nv !== null) { num.innerHTML = nv; nsub.textContent = ns; }
+  show(num, t, na, nb, "rise"); show(nsub, t, na + 0.1, nb, "rise");
+  const big1 = inB(t, S[20], S[21]); num.style.fontSize = big1 ? "420px" : ""; num.style.top = big1 ? "620px" : "600px"; nsub.style.top = big1 ? "1060px" : "802px";
+  show(pill2, t, K.malam, S[6], "pop");
+
+  runHeadline(HL.seri, t, S[6], S[7], K.seri); runPin(pinMI, t, K.seri, S[7], MIECC, 70);
+  if (inB(t, S[6], S[7])) runPin(pinBJ, t, S[6], S[7], BJ, 230);
+  if (show(tagKm, t, K.tak + 1.0, S[7], "pop")) { const a = g.project(BJ[1], BJ[0]), b = g.project(MIECC[1], MIECC[0]); tagKm.style.left = (a.x + b.x) / 2 + 90 + "px"; tagKm.style.top = (a.y + b.y) / 2 + "px"; tagKm.style.transform = "translate(-50%,-50%)" + tagKm.style.transform; }
+  runHeadline(HL.trio, t, S[7], S[8], K.cakra);
+  plates.forEach((el, i) => show(el, t, [K.amy, K.ziana, K.cakra][i] - 0.1, S[8], "left"));
+  runHeadline(HL.soul, t, S[8], S[9], K.night);
+  if (show(stage, t, S[8], S[9], "card", "translateX(-50%)")) stBg.style.transform = `scale(${1.05 + 0.1 * seg(t, S[8], S[9])})`, cones.forEach((c, i) => (c.style.transform = `rotate(${18 * Math.sin(t * 1.6 + i * 2)}deg)`));
+
+  // Penang
+  runHeadline(HL.pen, t, S[9] + 0.1, S[10], K.jambatan); runPin(pinPen, t, K.pulau + 0.3, S[10], GTN);
+  runHeadline(HL.tutup, t, S[10], S[11], K.ditutup);
+  show(clkSub, t, S[10] + 0.4, S[11], "rise", "translateX(-50%)"); show(stampTutup, t, K.n12, S[11], "slam", "rotate(-7deg)");
+  runHeadline(HL.mar, t, S[11], S[12], K.maraton);
+  RN.forEach((el, i) => { const on = inB(t, S[11], S[12]); el.style.display = on ? "" : "none"; if (!on) return; const k = ((t - S[11]) * 0.25 + i / 9) % 1; const p = g.projectV(rBridge.at(k)); el.style.left = p.x + "px"; el.style.top = p.y + "px"; el.style.opacity = 1 - seg(t, S[12] - 0.2, S[12]); });
+
+  // Sarawak
+  runHeadline(HL.swk, t, S[12] + 0.05, S[13], K.sarawak);
+  runHeadline(HL.undi, t, S[13], S[14], K.mengundi); runPin(pinKCH, t, S[13] + 0.2, S[14], KCH);
+  show(pillUndi, t, K.mengundi + 0.2, S[14], "pop");
+  runHeadline(HL.gps, t, S[14], S[15], K.n29);
+  if (show(seats, t, S[14], S[15], "card", "translateX(-50%)")) { seatC.forEach((c, i) => { const on = i < 29 && t > K.n29 - 0.3 + i * 0.025; c.setAttribute("fill", on ? "#E4221B" : "#2b2321"); c.setAttribute("stroke", on ? "#ff6b60" : "#5b5250"); }); seatT.textContent = Math.round(29 * eout(seg(t, K.n29 - 0.3, K.n29 + 0.6))); }
+
+  // China
+  runHeadline(HL.cn, t, S[15] + 0.05, S[16], K.china); runPin(pinHZ, t, K.china + 0.2, S[16], HZ);
+  runHeadline(HL.bwf, t, S[16], S[17], K.tersingkir);
+  if (show(score, t, K.szefei - 0.3, S[18], "card", "translateX(-50%)")) { const k1 = eout(seg(t, K.szefei, K.izzuddin + 0.4)), k2 = eout(seg(t, K.izzuddin, K.tersingkir)); [[18, 17], [21, 21]].forEach(([a, b], r) => { scU[r * 2].textContent = Math.round(a * k1); scU[r * 2 + 1].textContent = Math.round(b * k2); }); }
+  show(stampOut, t, K.tersingkir, S[18], "slam", "rotate(-6deg)");
+  runHeadline(HL.bwf2, t, S[17], S[18], K.bwf); show(pillBWF, t, K.separuh, S[18], "pop");
+
+  // US
+  runHeadline(HL.us, t, S[18] + 0.1, S[19], K.tragedi);
+  runHeadline(HL.mke, t, S[19], S[20], K.diserang); runPin(pinMKE, t, K.masjid, S[20], MKE);
+  if (show(srcAA, t, K.diserang + 0.1, S[20], "card", "translateX(-50%)")) srcAAm.style.backgroundSize = "100% 100%";
+  runHeadline(HL.mangsa, t, S[20], S[21], K.mangsa);
+
+  // Israel
+  runHeadline(HL.il, t, S[21] + 0.1, S[22], K.baharu); runPin(pinIL, t, K.israel, S[22], JLM);
+  runHeadline(HL.swap, t, S[22], S[23], K.menggantikan);
+  if (show(swap, t, S[22], S[23], "card")) { swNew.style.opacity = seg(t, K.gadi, K.gadi + 0.3); swNew.style.transform = `scale(${0.6 + 0.4 * eback(seg(t, K.gadi, K.gadi + 0.4))})`; swAr.style.opacity = seg(t, K.menggantikan, K.menggantikan + 0.2);
+    swStrk.style.transform = `scaleX(${eout(seg(t, K.netanyahu, K.netanyahu + 0.3))}) rotate(-6deg)`; swOld.style.opacity = t > K.netanyahu + 0.2 ? 0.55 : 1; }
+  show(pillGov, t, K.netanyahu + 0.3, S[23], "pop", "translateX(-50%)");
+
+  // Gaza
+  runHeadline(HL.gz10, t, S[23] + 0.1, S[24], K.sepuluh); runPin(pinGZ, t, S[23] + 0.7, S[24], GZ);
+  if (show(srcTN, t, K.sepuluh + 0.6, S[24], "card", "translateX(-50%)")) srcTNm.style.backgroundSize = "100% 100%";
+  runHeadline(HL.gzS, t, S[24], S[25], K.gaza);
+  GP.forEach((el) => (el.style.display = "none"));
+  [0, 1, 2, 3, 4].forEach((i) => { const p = [GZ[0] + (i % 2 ? 0.06 : -0.05), GZ[1] - i * 0.06]; if (inB(t, S[24], S[25])) { spark(t, S[24] + 0.15 + i * 0.4, p, 34, 0.9); gping(GP[i], t, S[24] + 0.15 + i * 0.4, p); } });
+  if (inB(t, S[25], S[26])) gping(GP[5], t, K.empat, KY, 1.1, 180);
+  runHeadline(HL.gz4, t, S[25], S[26], K.empat);
+  if (show(srcNST, t, K.wanita - 0.1, S[26], "card", "translateX(-50%)")) srcNSTm.style.backgroundSize = "100% 100%";
+  if (inB(t, S[25], S[26])) spark(t, K.empat, KY, 40, 1.0);
+  runHeadline(HL.pm, t, S[26], S[27], K.bertukar);
+  if (inB(t, S[26], S[27])) { show(swap, t, S[26], S[27], "card"); swNew.style.opacity = 1; swNew.style.transform = ""; swAr.style.opacity = 1; swStrk.style.transform = "rotate(-6deg)"; swOld.style.opacity = 0.55; }
+
+  runBR(brBJ, t, K.kpop - 0.2, S[4]); runBR(brPEN, t, K.jambatan + 0.2, S[10], -1); runBR(brSWK, t, S[13] + 0.1, K.mengundi - 0.05);
+  runBR(brHZ, t, K.china + 0.1, K.szefei - 0.3); runBR(brMKE, t, S[19] - 0.1, K.masjid + 0.15, -1); runBR(brGZ, t, S[24] + 0.1, S[25]);
+
+  // outro
+  runHeadline(outQ, t, S[27] + 0.1, DURATION + 1, K.palestin);
+  show(follow, t, K.komen + 0.1, DURATION + 1, "card", "translateX(-50%)");
+  const clicked = t > K.komen + 1.6, press = t > K.komen + 1.45 && t < K.komen + 1.65;
+  fbtn.textContent = clicked ? "Mengikuti" : "Ikuti"; fbtn.style.background = clicked ? "#2a2322" : ""; fbtn.style.transform = `scale(${press ? 0.9 : 1})`;
+  show(komen, t, K.komen, DURATION + 1, "pop", "translateX(-50%)");
+}
+
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>
