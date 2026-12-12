@@ -146,10 +146,10 @@ def vector_layer(cam, river_glow=()):
                                      StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(48, 118, 150, 210)))
             k = glow.get(key, 0)
             if k > 0:
-                c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w * 5, StrokeCap=skia.Paint.kRound_Cap,
-                                         Color=skia.Color(120, 220, 255, int(110 * k)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4)))
-                c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w * 1.2, StrokeCap=skia.Paint.kRound_Cap,
-                                         Color=skia.Color(215, 248, 255, int(255 * k))))
+                c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w * 3.2, StrokeCap=skia.Paint.kRound_Cap,
+                                         Color=skia.Color(90, 190, 235, int(60 * k)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3)))
+                c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w * 1.05, StrokeCap=skia.Paint.kRound_Cap,
+                                         Color=skia.Color(130, 205, 240, int(190 * k))))
     for P, _ in VEC.get("borders", []):
         p = path_of(P)
         if p is None: continue

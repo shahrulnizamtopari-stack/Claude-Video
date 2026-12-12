@@ -201,7 +201,7 @@ def ground(img, cam, t):
         img = G(img, cam, "Kuala Lumpur", 101.6962, 3.1445, wkm * 0.055, 0.92 * ramp(t, T("kl3"), 0.5) * w)
     w = _win(t, T("t1880"), T("setahun") + 0.2)
     if w > 0:
-        img = G(img, cam, "Selangor", 101.48, 3.25, wkm * 0.07, 0.9 * ramp(t, T("selangor"), 0.5) * w)
+        img = G(img, cam, "Selangor", 101.567, 3.20, wkm * 0.07, 0.9 * ramp(t, T("selangor"), 0.5) * w)
         img = G(img, cam, "Selat Melaka", 101.22, 2.95, wkm * 0.045, 0.7 * w, serif=True, track=0.06)
     w = ramp(t, T("lahir"), 0.6)
     if w > 0:
