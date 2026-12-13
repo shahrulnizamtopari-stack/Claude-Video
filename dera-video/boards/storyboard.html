@@ -4,6 +4,7 @@
 @font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
 @font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
 @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
 @font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
 :root{--bg:#07090C;--ink:#E9EEF3;--ice:#5AD1FF;--warm:#FF9A3C;--hot:#FF3B30;--dim:#6B7785;--line:#2A3440}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,6 +37,17 @@ h1{font:800 34px Inter;letter-spacing:-.5px}
 .row .s{font:700 30px Mono;color:var(--dim);margin-top:6px}
 .field{display:flex;justify-content:space-between;border-bottom:2px solid #1B222B;padding:26px 0;font:700 32px Mono}
 .field span{color:var(--dim)}
+.S.ov{background:transparent}.S.ov::before,.S.ov::after{display:none}
+.news{position:absolute;left:80px;right:80px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);z-index:5}
+.news .hd{background:#0e1015;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:3px solid var(--hot)}
+.news .hd b{font:800 30px Inter;letter-spacing:1px}.news .hd i{font:700 28px Mono;color:#9aa3ad;font-style:normal}
+.news .bd{background:#f4f2ee;color:#111;padding:22px 28px 18px;font:700 46px/1.15 Serif}
+.news .bd mark{background:rgba(255,59,48,.35);color:#111;padding:0 3px}
+.news .ft{font:700 28px Mono;color:#7c838c;margin-top:12px}
+.photo{position:absolute;left:80px;right:80px;border:3px solid var(--line);border-radius:16px;overflow:hidden;z-index:5;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.45) brightness(.72) contrast(1.05)}
+.photo .lb{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;background:linear-gradient(0deg,rgba(7,9,12,.95),rgba(7,9,12,0));font:700 28px Mono;letter-spacing:1px}
+.photo .lb small{display:block;color:var(--dim);font-size:28px}
 </style></head><body>
 <h1>STORYBOARD: "13 JAM"</h1>
 <div class="sub">Kanak-kanak 4 tahun maut dipercayai didera bapa tiri, Ajil, Hulu Terengganu · 1080×1920 · 63.7 s (VO 61.7 s + 2 s penutup) · READOUT + 2 babak peta satelit 3D ·
@@ -59,8 +71,9 @@ html:`${hot(.32,40)}${hud("KES · HULU TERENGGANU","● 13 DIS 2026")}
  <div style="font:800 120px/.94 Inter;letter-spacing:-4px;margin-top:110px">BUDAK<br><span style="color:var(--hot)">4 TAHUN.</span></div>
 </div>${cap("Tiga belas jam. Itu je masa yang <b>tinggal</b>")}`});
 
-S.push({t:"02 · 0:06–0:11 · PETA: LOKASI", img:"map-01.png", vo:"“Jumaat lepas, kira-kira lapan malam, di Ajil, Hulu Terengganu.”",
-fx:"PETA: kamera junam dari glob ➜ Semenanjung ➜ Terengganu. Sempadan negeri menyala merah, pin ‘AJIL’ jatuh (ping). HUD ‘JUM 20:00’. Pin pada pekan sahaja, bukan rumah."});
+S.push({t:"02 · 0:06–0:11 · PETA: LOKASI", img:"map-01.png",
+ov:`<div class="news" style="top:820px"><div class="hd"><b>SINAR HARIAN</b><i>13 DIS 2026</i></div><div class="bd">Budak empat tahun maut <mark>usus pecah</mark> disyaki didera bapa tiri<div class="ft">Tajuk asal · sinarharian.com.my</div></div></div>`, vo:"“Jumaat lepas, kira-kira lapan malam, di Ajil, Hulu Terengganu.”",
+fx:"PETA: kamera junam dari glob ➜ Semenanjung ➜ Terengganu. Sempadan negeri menyala merah, pin ‘AJIL’ jatuh (ping). Pada ‘Hulu Terengganu’ kad tajuk BERITA SEBENAR (Sinar Harian) naik dari bawah, sorotan merah menyapu. Pin pada pekan sahaja, bukan rumah."});
 
 S.push({t:"03 · 0:11–0:17 · DAKWAAN", vo:"“Suspek didakwa menumbuk mangsa, memijak perut dan belakangnya, dan mengetuk kepalanya dengan batu tungku.”",
 fx:"Tiga baris ditaip ikut perkataan VO (bunyi kekunci sahaja, tiada hentakan). Cop ‘DIDAKWA’ sudut kanan. Latar gelap, tiada ilustrasi.",
@@ -82,8 +95,9 @@ html:`${hot(.18,45)}${hud("SAKSI KEJADIAN","● BAWAH UMUR")}
  <div class="tag" style="color:var(--hot);margin-top:40px">SAKSI: KAKAK</div>
 </div>${cap("berlaku depan mata <b>kakaknya</b>")}`});
 
-S.push({t:"05 · 0:21–0:30 · PETA: MALAM ➜ HOSPITAL", img:"map-02.png", vo:"“Sepanjang malam dia dilaporkan menangis menahan sakit. Pagi Sabtu, dia dibawa ke hospital. Kira-kira pukul sembilan, dia disahkan meninggal dunia.”",
-fx:"PETA dekat: langit peta gelap (malam). Jam laju 20:00 ➜ 06:00 ➜ 07:30, garis bertitik dari pin Ajil ke pin Hospital. Jam berhenti pada 09:00, skrin berkelip sekali, semua bunyi mati 1 saat."});
+S.push({t:"05 · 0:21–0:30 · PETA: MALAM ➜ HOSPITAL", img:"map-02.png",
+ov:`<div class="photo" style="top:760px;height:340px"><img src="../assets/photos/hospital-hulu-terengganu.jpg" style="object-position:50% 55%"><div class="lb">HOSPITAL HULU TERENGGANU<small>FOTO SEBENAR · WIKI FARAZI / CC0</small></div></div>`, vo:"“Sepanjang malam dia dilaporkan menangis menahan sakit. Pagi Sabtu, dia dibawa ke hospital. Kira-kira pukul sembilan, dia disahkan meninggal dunia.”",
+fx:"PETA dekat: langit peta gelap (malam). Jam laju 20:00 ➜ 06:00 ➜ 07:30, pin Hospital menyala. Pada ‘dibawa ke hospital’ FOTO SEBENAR papan tanda Hospital Hulu Terengganu masuk dalam tetingkap (ken-burns perlahan, warna dimalapkan). Jam berhenti pada 09:00, skrin berkelip sekali, semua bunyi mati 1 saat."});
 
 S.push({t:"06 · 0:30–0:35 · BEDAH SIASAT", vo:"“Bedah siasat dapati ususnya terputus, akibat hentakan objek tumpul di perut.”",
 fx:"Kad laporan ditaip baris demi baris (bunyi printer/kekunci halus). Baris ‘USUS TERPUTUS’ diserlah merah. Tiada gambar badan.",
@@ -111,15 +125,15 @@ html:`${hot(.25,40)}${hud("SUSPEK · DITAHAN","▲ 12 DIS · 16:00")}
 </div>${cap("Ujian air kencing positif <b>syabu,</b>")}`});
 
 S.push({t:"08 · 0:43–0:49 · SEKSYEN 302", vo:"“Kes disiasat bawah Seksyen tiga ratus dua, iaitu bunuh. Siasatan masih berjalan.”",
-fx:"‘302’ slam masuk (impak rendah, satu-satunya). Cop ‘SIASATAN BERJALAN’ hentak (thunk). Nota kecil: suspek belum dituduh di mahkamah.",
-html:`${hot(.3,42)}${hud("KANUN KESEKSAAN","● SIASATAN")}
-<div style="position:absolute;left:0;right:0;top:360px;text-align:center;z-index:2">
+fx:"‘302’ slam masuk (impak rendah, satu-satunya). Cop ‘SIASATAN BERJALAN’ hentak (thunk). Kad tajuk BERITA SEBENAR (Harian Metro: bapa tiri direman) naik, HUD: ‘BELUM DITUDUH DI MAHKAMAH’.",
+html:`${hot(.3,42)}${hud("BELUM DITUDUH DI MAHKAMAH","● SIASATAN")}
+<div style="position:absolute;left:0;right:0;top:250px;text-align:center;z-index:2">
  <div class="big" style="font-size:44px;letter-spacing:8px;color:var(--dim)">SEKSYEN</div>
  <div class="big" style="font-size:340px;line-height:1;color:var(--hot);text-shadow:0 0 60px rgba(255,59,48,.6)">302</div>
  <div style="font:800 80px Inter;letter-spacing:4px;margin-top:10px">BUNUH</div>
 </div>
-<div class="stamp" style="left:150px;top:900px">SIASATAN BERJALAN</div>
-<div style="position:absolute;left:80px;top:1110px;font:700 28px Mono;color:var(--dim);z-index:2">Suspek belum dituduh di mahkamah.</div>
+<div class="stamp" style="left:230px;top:780px;font-size:46px">SIASATAN BERJALAN</div>
+<div class="news" style="top:925px"><div class="hd"><b>HARIAN METRO</b><i>13 DIS 2026</i></div><div class="bd" style="font-size:42px">Kanak-kanak maut dipercayai didera, <mark>bapa tiri direman</mark><div class="ft">Tajuk asal · hmetro.com.my</div></div></div>
 ${cap("Siasatan masih <b>berjalan.</b>")}`});
 
 S.push({t:"09 · 0:49–1:04 · PENUTUP (TENANG)", vo:"“Kalau kau nampak budak yang selalu lebam, takut nak balik rumah, atau menangis setiap malam, jangan diam. Telefon Talian Kasih, satu lima sembilan sembilan sembilan. Satu panggilan boleh selamatkan satu nyawa.”",
@@ -138,6 +152,6 @@ html:`${ice(.28,62)}${hud("TANDA-TANDA DERA","● BANTUAN 24 JAM","var(--ice)")}
 </div>${cap("Satu panggilan boleh selamatkan <b>satu nyawa.</b>","ice")}`});
 
 document.getElementById("g").innerHTML = S.map(s => `<div class="cell">
- <div class="f">${s.img ? `<img src="${s.img}">` : `<div class="S">${s.html}</div>`}</div>
+ <div class="f">${s.img ? `<img src="${s.img}">${s.ov ? `<div class="S ov">${s.ov}</div>` : ""}` : `<div class="S">${s.html}</div>`}</div>
  <div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join("");
 </script></body></html>
