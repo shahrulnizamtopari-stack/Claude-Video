@@ -1,13 +1,13 @@
 [Script Info]
 ScriptType: v4.00+
-PlayResX: 360
-PlayResY: 640
+PlayResX: 1080
+PlayResY: 1920
 WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter Medium,19,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,44,64,185,1
-Style: Halo,Inter Medium,19,&HFF000000,&HFF000000,&H50000000,&HFF000000,0,0,0,0,100,100,0.4,0,1,4,0,2,44,64,185,1
+Style: Sub,Inter Medium,59,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,44,64,556,1
+Style: Halo,Inter Medium,59,&HFF000000,&HFF000000,&H50000000,&HFF000000,0,0,0,0,100,100,0.4,0,1,14,0,2,44,64,556,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
