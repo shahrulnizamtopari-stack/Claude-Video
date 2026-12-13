@@ -4,20 +4,20 @@ import json, re, os, subprocess
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = """Kuala Lumpur hari ni ada lebih dua juta orang. Tapi dia bermula dengan lapan puluh tujuh pelombong. Dan dalam masa sebulan, enam puluh sembilan daripada mereka mati.
-Lapan belas lima puluh tujuh. Raja Abdullah hantar mereka naik Sungai Klang, cari bijih timah. Mereka mendarat di kuala berlumpur, tempat Sungai Gombak bertemu Sungai Klang, lalu masuk hutan Ampang.
-Hutan tu penuh malaria. Tapi Raja Abdullah hantar seratus lima puluh orang lagi.
-Dua tahun kemudian, timah pertama keluar. Peniaga datang, kedai tumbuh, dan kuala tu dikenali sebagai Kuala Lumpur.
-Kemudian, perang saudara. Lapan belas tujuh puluh dua, Kuala Lumpur ditawan dan dibakar. Yap Ah Loy bina semula.
-Lapan belas lapan puluh, jadi ibu negeri Selangor. Setahun kemudian, terbakar lagi, lepas tu banjir. British paksa semua bangunan guna batu bata.
-Lapan puluh tujuh orang masuk hutan. Sebulan kemudian, cuma lapan belas yang tinggal. Dan dari lumpur tu, lahir ibu kota Malaysia."""
+SCRIPT = """Thailand satu-satunya negara Asia Tenggara yang tak pernah dijajah. Tapi untuk kekal bebas, Siam lepaskan tanah hampir seluas Malaysia. Dan sebahagian tanah tu, sekarang dalam Malaysia.
+Lapan belas sembilan puluh tiga. Dua kapal perang Perancis rempuh muara Chao Phraya, dan halakan meriam ke Bangkok. Raja Chulalongkorn tak ada pilihan. Siam serahkan tebing timur Sungai Mekong. Hari ni, itulah Laos.
+Tiga tahun kemudian, British dan Perancis berjanji. Lembah Chao Phraya tak boleh disentuh. Siam jadi penampan antara dua empayar. Tapi tanah di pinggir, masih boleh diambil.
+Sembilan belas empat, tebing barat Mekong. Sembilan belas tujuh, Battambang dan Siem Reap, tempat Angkor Wat berdiri.
+Sembilan belas sembilan, giliran British. Kedah, Perlis, Kelantan dan Terengganu diserahkan. Sebagai ganti, Siam dapat pinjaman untuk bina landasan kereta api. Patani kekal dalam Siam.
+Lebih tiga ratus ribu kilometer persegi terlepas. Tapi Bangkok tak pernah jatuh. Dan kalau bukan sebab perjanjian tu, Kedah dan Kelantan mungkin masih dalam Thailand hari ni."""
 
 def syl(w):
     w = w.lower()
     w = re.sub(r"(ai|au|oi)(?![aeiou])", "A", w)
     n = len(re.findall(r"[aeiouA]+", w))
-    if w in ("yap", "ah", "loy"): n = 1
     if w == "british": n = 2
+    if w == "chulalongkorn": n = 4
+    if w in ("siem", "reap", "chao"): n = 1
     return max(1, n)
 
 def envelope():
@@ -49,7 +49,7 @@ def build():
     S = []
     for s in sents:
         phrases = [p.strip() for p in re.split(r",", s) if p.strip()]
-        S.append([[w for w in re.findall(r"[A-Za-z']+", p)] for p in phrases])
+        S.append([[w for w in re.findall(r"[A-Za-z'-]+", p)] for p in phrases])
     ssyl = np.array([sum(syl(w) for ph in s for w in ph) for s in S], float)
     # DP: choose a pause for each sentence end (except the last) minimizing duration error
     speech = t_off - t_on

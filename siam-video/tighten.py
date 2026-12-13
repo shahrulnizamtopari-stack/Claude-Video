@@ -9,7 +9,7 @@ KEEP = 0.16      # pause length kept between phrases (s)
 TEMPO = 1.06
 
 def main():
-    words, bounds, _ = align.build()                       # alignment on the original voice
+    import fix_words; words = fix_words.build()           # phrase anchors on the original voice
     json.dump(words, open(os.path.join(HERE, "words_orig.json"), "w"))
     db = align.envelope()
     ps, t_on, t_off = align.pauses(db, min_len=0.22)

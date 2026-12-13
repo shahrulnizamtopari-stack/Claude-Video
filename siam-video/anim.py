@@ -1,12 +1,13 @@
-"""anim.py - KL 87 pelombong as a function of time. Every shot, colour, label, card, prop is keyed on ws()."""
+"""anim.py - Siam: tak pernah dijajah, tapi lepaskan tanah hampir seluas Malaysia. Everything is keyed on ws()."""
 import math
 import numpy as np
 import render as R, geo
-from render import Cam, GOLD, RED, CREAM, SOFTRED
+from render import Cam, GOLD, RED, CREAM
 from align import ws
 
-KUALA, AMPANG, KLANG, MOUTH = geo.KUALA, geo.AMPANG, geo.KLANG, geo.MOUTH
-AMBER = (236, 190, 90); REDA = (226, 92, 80); CREAMA = (240, 226, 196)
+B, PAKNAM, ANGKOR = geo.BANGKOK, geo.PAKNAM, geo.ANGKOR
+AMBER = (236, 190, 90); CREAMA = (240, 226, 196)
+UKPINK = (214, 118, 140); FRBLUE = (88, 108, 196); RGLOW = (255, 90, 60); GGLOW = (255, 200, 60)
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def smoother(u): u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10)
@@ -22,47 +23,47 @@ _T = {}
 def T(name):
     if not _T:
         _T.update(
-            juta=ws("juta"), orang1=ws("orang"), tapi1=ws("Tapi"), lapan1=ws("lapan"), pelombong=ws("pelombong"),
-            dan1=ws("Dan"), sebulan1=ws("sebulan"), enam=ws("enam"), mati=ws("mati"), mati_e=ws("mati", end=True),
-            t1857=ws("Lapan", 2), raja1=ws("Raja"), abdullah1=ws("Abdullah"), hantar1=ws("hantar"), sungai1=ws("Sungai"),
-            klang1=ws("Klang"), cari=ws("cari"), timah1=ws("timah"),
-            mereka3=ws("Mereka", 3), mendarat=ws("mendarat"), kuala2=ws("kuala", 2), berlumpur=ws("berlumpur"),
-            gombak=ws("Gombak"), bertemu=ws("bertemu"), klang2=ws("Klang", 2), lalu=ws("lalu"), ampang=ws("Ampang"),
-            hutan2=ws("Hutan", 2), malaria=ws("malaria"), tapi2=ws("Tapi", 2), seratus=ws("seratus"), lagi=ws("lagi"),
-            dua2=ws("Dua", 2), timah2=ws("timah", 2), keluar=ws("keluar"), peniaga=ws("Peniaga"), kedai=ws("kedai"),
-            tumbuh=ws("tumbuh"), dikenali=ws("dikenali"), kl3=ws("Kuala", 3),
-            kemudian2=ws("Kemudian", 2), perang=ws("perang"), t1872=ws("Lapan", 3), kl4=ws("Kuala", 4), ditawan=ws("ditawan"),
-            dibakar=ws("dibakar"), yap=ws("Yap"), bina=ws("bina"),
-            t1880=ws("Lapan", 4), jadi=ws("jadi"), selangor=ws("Selangor"), setahun=ws("Setahun"), terbakar=ws("terbakar"),
-            banjir=ws("banjir"), british=ws("British"), paksa=ws("paksa"), batu=ws("batu"),
-            l87=ws("Lapan", 6), masuk2=ws("masuk", 2), sebulan2=ws("Sebulan", 2), cuma=ws("cuma"), l18=ws("lapan", 7),
-            tinggal=ws("tinggal"), dan4=ws("Dan", 4), lumpur4=ws("lumpur", 4), lahir=ws("lahir"), malaysia=ws("Malaysia"),
-            malaysia_e=ws("Malaysia", end=True))
-        _T["end"] = _T["malaysia_e"] + 1.6
+            thai0=ws("Thailand"), tak1=ws("tak"), dijajah=ws("dijajah"), tapi1=ws("Tapi"), lepaskan=ws("lepaskan"), hampir=ws("hampir"),
+            seluas=ws("seluas"), malaysia1=ws("Malaysia"), dan1=ws("Dan"), sebahagian=ws("sebahagian"), sekarang=ws("sekarang"),
+            malaysia2=ws("Malaysia", 2),
+            t1893=ws("Lapan"), dua1=ws("Dua"), kapal=ws("kapal"), perancis1=ws("Perancis"), rempuh=ws("rempuh"), muara=ws("muara"),
+            dan2=ws("dan", 2), halakan=ws("halakan"), meriam=ws("meriam"), bangkok1=ws("Bangkok"), raja=ws("Raja"), chula=ws("Chulalongkorn"),
+            pilihan=ws("pilihan"), siam2=ws("Siam", 2), serahkan=ws("serahkan"), tebing1=ws("tebing"), timur=ws("timur"), mekong1=ws("Mekong"),
+            hari1=ws("Hari"), laos=ws("Laos"),
+            tiga2=ws("Tiga", 2), british1=ws("British"), perancis2=ws("Perancis", 2), berjanji=ws("berjanji"), lembah=ws("Lembah"),
+            disentuh=ws("disentuh"), siam3=ws("Siam", 3), penampan=ws("penampan"), empayar=ws("empayar"), tapi2=ws("Tapi", 2),
+            pinggir=ws("pinggir"), diambil=ws("diambil"),
+            t1904=ws("Sembilan", 2), tebing2=ws("tebing", 2), mekong2=ws("Mekong", 2),
+            t1907=ws("Sembilan", 3), battambang=ws("Battambang"), siem=ws("Siem"), angkor=ws("Angkor"), berdiri=ws("berdiri"),
+            t1909=ws("Sembilan", 4), giliran=ws("giliran"), british2=ws("British", 2), kedah1=ws("Kedah"), perlis=ws("Perlis"),
+            kelantan1=ws("Kelantan"), terengganu=ws("Terengganu"), diserahkan=ws("diserahkan"), sebagai=ws("Sebagai"),
+            siam4=ws("Siam", 4), pinjaman=ws("pinjaman"), landasan=ws("landasan"), kereta=ws("kereta"), patani=ws("Patani"), kekal=ws("kekal"),
+            siam5=ws("Siam", 5),
+            lebih=ws("Lebih"), ratus=ws("ratus"), kilometer=ws("kilometer"), terlepas=ws("terlepas"), tapi3=ws("Tapi", 3),
+            bangkok2=ws("Bangkok", 2), jatuh=ws("jatuh"), dan6=ws("Dan", 6), perjanjian=ws("perjanjian"), kedah2=ws("Kedah", 2),
+            kelantan2=ws("Kelantan", 2), thailand2=ws("Thailand", 2), last_e=ws("ni", 2, end=True))
+        _T["end"] = _T["last_e"] + 1.5
     return _T[name]
 
-# ------------------------------------------------------------------ cameras: (lon, lat, width km, tilt, heading)
-HOOK_START = (101.75, 3.6, 2600, 12, -14)
+WIDE = (101.8, 13.2, 2300, 18, 0)
 def shots():
     return [
-        dict(t=0.0, keys=[(0.0, HOOK_START), (T("orang1") - 0.3, (101.66, 3.12, 95, 29, -8)), (T("tapi1"), (101.67, 3.125, 70, 32, -5)),
-                          (T("pelombong"), (101.763, 3.148, 4.8, 45, -6)), (T("dan1") - 0.1, (101.763, 3.149, 4.2, 46, -2))]),
-        dict(t=T("dan1"), keys=[(T("dan1"), (101.763, 3.149, 4.0, 46, 0)), (T("mati"), (101.763, 3.149, 3.2, 49, 8))]),
-        dict(t=T("t1857"), keys=[(T("t1857"), (101.47, 3.035, 30, 37, 52)), (T("raja1"), (101.48, 3.04, 24, 40, 58)),
-                                 (T("cari"), (101.54, 3.05, 22, 42, 64)), (T("mereka3") - 0.1, (101.58, 3.07, 24, 41, 60))]),
-        dict(t=T("mereka3"), keys=[(T("mereka3"), (101.6965, 3.1505, 4.4, 45, 6)), (T("bertemu"), (101.6965, 3.1510, 3.0, 48, 14)),
-                                   (T("lalu") - 0.1, (101.6985, 3.1515, 3.2, 47, 8))]),
-        dict(t=T("lalu"), keys=[(T("lalu"), (101.725, 3.153, 9.5, 42, -2)), (T("ampang") + 0.4, (101.740, 3.152, 8.0, 44, -8))]),
-        dict(t=T("hutan2"), keys=[(T("hutan2"), (101.757, 3.151, 3.8, 46, -10)), (T("lagi"), (101.757, 3.150, 3.0, 49, -2))]),
-        dict(t=T("dua2"), keys=[(T("dua2"), (101.760, 3.151, 3.6, 46, -8)), (T("keluar") + 0.3, (101.758, 3.152, 4.4, 45, -3))]),
-        dict(t=T("peniaga"), keys=[(T("peniaga"), (101.6962, 3.1500, 3.0, 45, -6)), (T("kl3"), (101.6962, 3.1492, 2.2, 48, 2))]),
-        dict(t=T("kemudian2"), keys=[(T("kemudian2"), (101.6962, 3.1500, 2.8, 46, 8)), (T("dibakar"), (101.6962, 3.1498, 2.1, 48, 12))]),
-        dict(t=T("yap"), keys=[(T("yap"), (101.6962, 3.1497, 2.3, 46, -4)), (T("t1880") - 0.1, (101.6962, 3.1495, 2.0, 48, -8))]),
-        dict(t=T("t1880"), keys=[(T("t1880"), (101.57, 3.095, 50, 35, 10)), (T("selangor") + 0.3, (101.58, 3.10, 42, 38, 4))]),
-        dict(t=T("setahun"), keys=[(T("setahun"), (101.6962, 3.1497, 2.9, 46, 6)), (T("batu"), (101.6962, 3.1495, 2.3, 48, 0))]),
-        dict(t=T("l87"), keys=[(T("l87"), (101.763, 3.149, 4.6, 46, 6)), (T("tinggal"), (101.763, 3.149, 3.4, 48, 0))]),
-        dict(t=T("dan4"), keys=[(T("dan4"), (101.70, 3.16, 30, 32, 0)), (T("malaysia"), (101.80, 3.55, 520, 24, -6)),
-                                (T("end"), (101.90, 3.70, 640, 22, -10))]),
+        dict(t=0.0, keys=[(0.0, (101.6, 12.6, 3400, 8, -8)), (T("tak1"), WIDE), (T("dijajah") + 0.6, (101.8, 13.1, 2200, 19, 0))]),
+        dict(t=T("tapi1"), keys=[(T("tapi1"), (101.9, 13.0, 2250, 18, 0)), (T("malaysia1") + 0.6, (102.0, 13.0, 2050, 20, 2))]),
+        dict(t=T("dan1"), keys=[(T("dan1"), (101.6, 4.7, 800, 24, 0)), (T("malaysia2") + 0.6, (101.5, 5.0, 680, 26, 0))]),
+        dict(t=T("t1893"), keys=[(T("t1893"), (100.585, 13.565, 8.5, 54, 0)), (T("muara"), (100.584, 13.580, 6.6, 56, 4)),
+                                 (T("dan2") - 0.1, (100.582, 13.588, 6.2, 57, 6))]),
+        dict(t=T("dan2"), keys=[(T("dan2"), (100.499, 13.735, 11.0, 46, -6)), (T("pilihan") + 0.4, (100.497, 13.740, 8.0, 50, 2))]),
+        dict(t=T("siam2"), keys=[(T("siam2"), (103.2, 16.4, 1350, 28, 0)), (T("laos") + 0.4, (103.6, 16.9, 1100, 32, 0))]),
+        dict(t=T("tiga2"), keys=[(T("tiga2"), (101.0, 16.0, 1800, 24, 0)), (T("empayar") + 0.4, (100.9, 16.0, 1550, 28, 0))]),
+        dict(t=T("tapi2"), keys=[(T("tapi2"), (102.4, 16.2, 1150, 28, 0)), (T("mekong2") + 0.4, (102.6, 16.9, 920, 31, 0))]),
+        dict(t=T("t1907"), keys=[(T("t1907"), (103.3, 13.1, 360, 36, 0)), (T("berdiri") + 0.4, (103.45, 13.25, 280, 40, 0))]),
+        dict(t=T("t1909"), keys=[(T("t1909"), (101.4, 6.2, 640, 28, 0)), (T("diserahkan") + 0.4, (101.5, 5.9, 540, 31, 0))]),
+        dict(t=T("sebagai"), keys=[(T("sebagai"), (100.25, 7.75, 210, 40, 0)), (T("kereta") + 0.5, (100.36, 7.15, 180, 42, 0))]),
+        dict(t=T("patani"), keys=[(T("patani"), (101.15, 6.55, 330, 34, 0)), (T("siam5") + 0.3, (101.2, 6.6, 300, 36, 0))]),
+        dict(t=T("lebih"), keys=[(T("lebih"), (101.9, 13.0, 2400, 17, 0)), (T("jatuh") + 0.5, (101.6, 13.2, 2150, 19, 0))]),
+        dict(t=T("dan6"), keys=[(T("dan6"), (101.3, 6.1, 760, 25, 0)), (T("thailand2"), (101.3, 6.0, 660, 27, 0)),
+                                (T("end"), (101.3, 6.05, 700, 26, 0))]),
     ]
 
 SH = None
@@ -114,8 +115,8 @@ def cam_params(t):
     return _in_shot(S[i], t)
 
 def impacts():
-    return [T(k) for k in ("juta", "pelombong", "mati", "t1857", "bertemu", "seratus", "timah2", "kl3", "dibakar", "jadi", "banjir",
-                           "batu", "tinggal", "malaysia")]
+    return [T(k) for k in ("tak1", "lepaskan", "sebahagian", "t1893", "rempuh", "meriam", "timur", "laos", "penampan", "t1904",
+                           "battambang", "t1909", "diserahkan", "patani", "terlepas", "jatuh", "kedah2")]
 
 def camera(t, W, H):
     lon, lat, w, tilt, hd = cam_params(t)
@@ -123,49 +124,88 @@ def camera(t, W, H):
         d = t - ti
         if 0 <= d < 0.8:
             e = math.exp(-d * 7)
-            w *= 1 - 0.08 * math.sin(min(d, 0.12) / 0.12 * math.pi / 2) * e
-            hd += 1.2 * math.sin(d * 55) * e
-            lat += w * 0.0011 * math.sin(d * 43) * e / 111 * 10
-            tilt += 0.7 * math.sin(d * 37) * e
+            w *= 1 - 0.06 * math.sin(min(d, 0.12) / 0.12 * math.pi / 2) * e
+            hd += 1.0 * math.sin(d * 55) * e
+            tilt += 0.6 * math.sin(d * 37) * e
     return Cam(lon, lat, w, tilt, hd, W=W, H=H)
 
 # ------------------------------------------------------------------ map state
 def today(t):
-    return (1 - ramp(t, T("tapi1"), 0.7)) if t < T("dan4") else ramp(t, T("dan4") + 0.2, 0.9)
+    if T("dan1") <= t < T("t1893"): return ramp(t, T("dan1") + 0.1, 0.5) * (1 - ramp(t, T("t1893") - 0.3, 0.3))
+    if t >= T("dan6"): return ramp(t, T("dan6") + 0.1, 0.6)
+    return 0.0
+
+def colonies(a, uk=1.0, fr=1.0):
+    return [("burma", UKPINK, a * uk), ("malaya_brit", UKPINK, a * uk), ("indochina", FRBLUE, a * fr)]
 
 def map_state(t):
-    L = []; glow = None; rg = []; fire = None; flood = None
-    td = today(t)
-    if td > 0.01:
-        L.append(("wpkl", GOLD, 0.32 * td)); glow = ("wpkl", (255, 200, 60), 1.0 * td + (0.8 * math.exp(-(t - T("malaysia")) * 3) if t > T("malaysia") else 0))
-    # the river journey
-    if T("raja1") - 0.3 <= t < T("hutan2"):
-        k = ramp(t, T("sungai1") - 0.2, 0.5) * (1 - ramp(t, T("ampang") + 0.3, 0.6))
-        rg.append(("riv_klang", k))
-        if t >= T("gombak") - 0.2: rg.append(("riv_gombak", ramp(t, T("gombak") - 0.2, 0.4) * (1 - ramp(t, T("ampang") + 0.3, 0.6))))
-    if T("peniaga") <= t < T("t1880"):
-        rg += [("riv_klang", 0.35), ("riv_gombak", 0.35)]
-    # 1872 fire, 1881 fire + flood
-    if T("ditawan") - 0.1 <= t < T("yap") + 0.6:
-        fire = (KUALA, 0.5 * ease_out((t - T("ditawan") + 0.1) / 1.0), 0.9 * (1 - ramp(t, T("yap") + 0.1, 0.5)))
-    if T("terbakar") - 0.1 <= t < T("banjir") + 0.2:
-        fire = (KUALA, 0.45 * ease_out((t - T("terbakar") + 0.1) / 0.8), 0.85 * (1 - ramp(t, T("banjir") - 0.2, 0.4)))
-    if T("banjir") - 0.15 <= t < T("l87"):
-        flood = (KUALA, 0.65 * ease_out((t - T("banjir") + 0.15) / 0.9), 0.85 * (1 - ramp(t, T("batu"), 0.8)))
-    if T("t1880") - 0.2 <= t < T("setahun") + 0.3:
-        a = ramp(t, T("jadi") - 0.2, 0.5) * (1 - ramp(t, T("setahun") - 0.2, 0.4))
-        L.append(("selangor_old", GOLD, 0.2 * a)); glow = ("selangor_old", (255, 200, 60), 0.8 * a)
-        rg.append(("riv_klang", 0.6))
-    return dict(layers=L, waves=[], glow=glow, empire_ghost=0.0, river_glow=rg, today=td, fire=fire, flood=flood)
+    L = []; glow = None; rg = []
+    if t < T("dan1"):
+        a = ramp(t, 0.4, 0.8)
+        L += colonies(0.5 * ramp(t, 0.9, 0.8))
+        lost = ramp(t, T("lepaskan"), 0.6)
+        L.append(("thailand", GOLD, 0.58 * a))
+        L.append(("lost", GOLD, 0.58 * a * (1 - lost)))
+        if lost > 0: L.append(("lost", RED, 0.75 * lost))
+        glow = ("lost", RGLOW, lost * 1.1) if lost > 0.05 else ("siam_old", GGLOW, 0.9 * ramp(t, T("tak1") - 0.3, 0.6))
+    elif t < T("t1893"):
+        L += [("malaysia", CREAM, 0.25), ("malay4", RED, 0.72 * ramp(t, T("sebahagian"), 0.5))]
+        glow = ("malay4", RGLOW, 1.1 * ramp(t, T("sebahagian"), 0.5))
+    elif t < T("siam2"):
+        rg.append(("riv_chao", 0.55))
+    elif t < T("tiga2"):
+        k = ramp(t, T("timur"), 0.5)
+        L += [("thailand", GOLD, 0.45), ("west_bank", GOLD, 0.45), ("cam1907", GOLD, 0.45), ("east_bank", GOLD, 0.45 * (1 - k))]
+        if k > 0: L.append(("east_bank", RED, 0.72 * k))
+        glow = ("east_bank", RGLOW, 1.1 * k)
+        rg.append(("riv_mekong", ramp(t, T("mekong1") - 0.2, 0.5)))
+    elif t < T("tapi2"):
+        L += colonies(0.6, ramp(t, T("british1") - 0.1, 0.4), ramp(t, T("perancis2") - 0.1, 0.4))
+        L += [("east_bank", FRBLUE, 0.6 * ramp(t, T("perancis2") - 0.1, 0.4)), ("thailand", GOLD, 0.35), ("west_bank", GOLD, 0.35),
+              ("cam1907", GOLD, 0.35), ("malay4", GOLD, 0.35)]
+        m = ramp(t, T("lembah"), 0.5)
+        L.append(("menam", GOLD, 0.55 * m)); glow = ("menam", (255, 236, 170), 1.2 * m)
+    elif t < T("t1907"):
+        k = ramp(t, T("tebing2") - 0.1, 0.5)
+        L += [("east_bank", FRBLUE, 0.55), ("thailand", GOLD, 0.45), ("cam1907", GOLD, 0.45), ("west_bank", GOLD, 0.45 * (1 - k))]
+        if k > 0: L.append(("west_bank", RED, 0.75 * k))
+        if t < T("t1904"):
+            p = 0.5 + 0.5 * math.sin((t - T("tapi2")) * 7)
+            glow = ("west_bank", GGLOW, (0.5 + 0.6 * p) * ramp(t, T("pinggir") - 0.2, 0.4))
+        else:
+            glow = ("west_bank", RGLOW, 1.1 * k)
+        rg.append(("riv_mekong", 0.7 * ramp(t, T("mekong2") - 0.2, 0.4)))
+    elif t < T("t1909"):
+        k = ramp(t, T("battambang") - 0.1, 0.5)
+        L += [("indochina", FRBLUE, 0.5), ("east_bank", FRBLUE, 0.5), ("thailand", GOLD, 0.45), ("cam1907", GOLD, 0.45 * (1 - k))]
+        if k > 0: L.append(("cam1907", RED, 0.72 * k))
+        glow = ("cam1907", RGLOW, 1.1 * k)
+    elif t < T("lebih"):
+        L += [("malaya_brit", UKPINK, 0.5), ("thailand", GOLD, 0.45), ("patani", GOLD, 0.55)]
+        for st, key in (("kedah", "kedah1"), ("perlis", "perlis"), ("kelantan", "kelantan1"), ("terengganu", "terengganu")):
+            k = ramp(t, T(key) - 0.1, 0.4)
+            L.append((st, GOLD, 0.5 * (1 - k)))
+            if k > 0: L.append((st, RED, 0.72 * k))
+        if t < T("patani"):
+            glow = ("malay4", RGLOW, 1.1 * ramp(t, T("kedah1") - 0.1, 0.5))
+        else:
+            glow = ("patani", GGLOW, 1.2 * ramp(t, T("patani"), 0.4))
+    elif t < T("dan6"):
+        L += colonies(0.35) + [("thailand", GOLD, 0.6), ("lost", RED, 0.68 * ramp(t, T("lebih"), 0.6))]
+        glow = ("lost", RGLOW, 1.1 * (1 - ramp(t, T("tapi3"), 0.5))) if t < T("tapi3") + 0.5 else ("thailand", GGLOW, 1.3 * ramp(t, T("tapi3"), 0.5))
+    else:
+        k = ramp(t, T("kedah2") - 0.2, 0.5)
+        L += [("malaysia", (232, 214, 170), 0.35), ("thailand", (120, 150, 210), 0.25), ("malay4", GOLD, 0.62 * k)]
+        glow = ("malay4", GGLOW, 1.2 * k)
+    return dict(layers=L, waves=[], glow=glow, empire_ghost=0.0, river_glow=rg, today=0.0, fire=None, flood=None)
 
 # ------------------------------------------------------------------ years
 YEARS = None
 def year_at(t):
     global YEARS
     if YEARS is None:
-        YEARS = [(0.0, "Hari ini", 2026), (T("tapi1") + 0.3, "1857", 1857), (T("hutan2"), "1858", 1858), (T("dua2"), "1859", 1859),
-                 (T("peniaga"), "1860-an", 1862), (T("t1872"), "1872", 1872), (T("yap"), "1873", 1873), (T("t1880"), "1880", 1880),
-                 (T("setahun"), "1881", 1881), (T("l87"), "1857", 1857), (T("dan4") + 0.3, "Hari ini", 2026)]
+        YEARS = [(0.0, "1893–1909", 1900), (T("dan1") + 0.2, "Hari ini", 2026), (T("t1893"), "1893", 1893), (T("tiga2"), "1896", 1896),
+                 (T("t1904"), "1904", 1904), (T("t1907"), "1907", 1907), (T("t1909"), "1909", 1909), (T("dan6") + 0.2, "Hari ini", 2026)]
     prev = cur = YEARS[0]
     for y in YEARS:
         if y[0] <= t: prev, cur = cur, y
@@ -175,43 +215,52 @@ def year_at(t):
 def era(t):
     past = 1 - today(t)
     fl = 0.0
-    for tt in (T("tapi1"), T("dan4") + 0.2, T("dibakar"), T("terbakar")):
+    for tt in (T("dan1") + 0.1, T("t1893"), T("dan6") + 0.1, T("meriam")):
         d = t - tt
-        if 0 <= d < 0.35: fl = max(fl, (1 - d / 0.35) ** 2 * (0.6 if tt in (T("dibakar"), T("terbakar")) else 1))
+        if 0 <= d < 0.35: fl = max(fl, (1 - d / 0.35) ** 2 * (0.5 if tt == T("meriam") else 1))
     return past, fl
 
 # ------------------------------------------------------------------ names on the ground (perspective)
 def ground(img, cam, t):
     wkm = cam.km_per_px * cam.W
     G = R.ground_text
-    w = _win(t, 0.3, T("tapi1") + 0.3)
+    w = _win(t, 0.6, T("dan1"))
     if w > 0:
-        img = G(img, cam, "Kuala Lumpur", 101.66, 3.06, wkm * 0.05, 0.9 * ramp(t, 0.6, 0.5) * w)
-        img = G(img, cam, "Selat Melaka", 101.33, 2.95, wkm * 0.04, 0.75 * w, serif=True, track=0.06)
-    w = _win(t, T("t1857"), T("mereka3") + 0.2)
+        img = G(img, cam, "Siam", 100.6, 15.8, wkm * 0.055, 0.9 * ramp(t, T("thai0") + 0.5, 0.5) * w)
+        img = G(img, cam, "Burma", 96.0, 21.5, wkm * 0.04, 0.8 * ramp(t, 1.2, 0.5) * w)
+        img = G(img, cam, "Indochina", 106.2, 14.8, wkm * 0.035, 0.8 * ramp(t, 1.4, 0.5) * w)
+    w = _win(t, T("dan1"), T("t1893"))
     if w > 0:
-        img = G(img, cam, "Sungai Klang", 101.585, 3.040, wkm * 0.04, 0.85 * ramp(t, T("sungai1"), 0.4) * w, serif=True, track=0.05, color=(225, 245, 255))
-        img = G(img, cam, "Selat Melaka", 101.30, 3.02, wkm * 0.04, 0.7 * w, serif=True, track=0.06)
-    w = _win(t, T("mereka3"), T("lalu") + 0.3)
+        img = G(img, cam, "Kedah", 100.65, 5.85, wkm * 0.032, 0.9 * w)
+        img = G(img, cam, "Kelantan", 101.95, 5.45, wkm * 0.03, 0.9 * w)
+        img = G(img, cam, "Terengganu", 103.05, 4.55, wkm * 0.028, 0.9 * w)
+    w = _win(t, T("t1893"), T("dan2"))
+    if w > 0: img = G(img, cam, "Teluk Siam", 100.60, 13.47, wkm * 0.06, 0.8 * w, serif=True, track=0.06)
+    w = _win(t, T("siam2"), T("tiga2"))
     if w > 0:
-        img = G(img, cam, "Sg. Gombak", 101.6855, 3.1655, wkm * 0.075, 0.85 * ramp(t, T("gombak"), 0.4) * w, serif=True, track=0.05, color=(225, 245, 255))
-        img = G(img, cam, "Sg. Klang", 101.7095, 3.1655, wkm * 0.075, 0.85 * ramp(t, T("klang2"), 0.4) * w, serif=True, track=0.05, color=(225, 245, 255))
-    w = _win(t, T("dikenali"), T("kemudian2") + 0.2)
+        img = G(img, cam, "Laos", 104.2, 18.6, wkm * 0.06, 0.95 * ramp(t, T("laos") - 0.1, 0.4) * w)
+        img = G(img, cam, "Siam", 101.4, 15.2, wkm * 0.05, 0.85 * w)
+    w = _win(t, T("tiga2"), T("tapi2"))
     if w > 0:
-        img = G(img, cam, "Kuala Lumpur", 101.6962, 3.1445, wkm * 0.055, 0.92 * ramp(t, T("kl3"), 0.5) * w)
-    w = _win(t, T("t1880"), T("setahun") + 0.2)
+        img = G(img, cam, "Burma", 96.0, 21.5, wkm * 0.04, 0.8 * ramp(t, T("british1"), 0.4) * w)
+        img = G(img, cam, "Laos", 103.8, 19.4, wkm * 0.04, 0.8 * ramp(t, T("perancis2"), 0.4) * w)
+    w = _win(t, T("tapi2"), T("t1907"))
+    if w > 0: img = G(img, cam, "Laos", 104.0, 18.9, wkm * 0.05, 0.85 * w)
+    w = _win(t, T("t1907"), T("t1909"))
+    if w > 0: img = G(img, cam, "Tonle Sap", 104.0, 12.75, wkm * 0.035, 0.8 * w, serif=True, track=0.06)
+    w = _win(t, T("t1909"), T("sebagai"))
     if w > 0:
-        img = G(img, cam, "Selangor", 101.567, 3.20, wkm * 0.07, 0.9 * ramp(t, T("selangor"), 0.5) * w)
-        img = G(img, cam, "Selat Melaka", 101.22, 2.95, wkm * 0.045, 0.7 * w, serif=True, track=0.06)
-    w = ramp(t, T("lahir"), 0.6)
+        img = G(img, cam, "Kedah", 100.7, 5.75, wkm * 0.034, 0.9 * ramp(t, T("kedah1"), 0.3) * w)
+        img = G(img, cam, "Kelantan", 101.95, 5.4, wkm * 0.034, 0.9 * ramp(t, T("kelantan1"), 0.3) * w)
+        img = G(img, cam, "Terengganu", 103.0, 4.6, wkm * 0.03, 0.9 * ramp(t, T("terengganu"), 0.3) * w)
+    w = ramp(t, T("dan6") + 0.2, 0.6)
     if w > 0:
-        img = G(img, cam, "Semenanjung", 102.15, 4.35, wkm * 0.045, 0.85 * w)
-        img = G(img, cam, "Selat Melaka", 100.5, 2.9, wkm * 0.045, 0.7 * w, serif=True, track=0.06)
+        img = G(img, cam, "Kedah", 100.65, 5.85, wkm * 0.032, 0.9 * ramp(t, T("kedah2"), 0.3) * w)
+        img = G(img, cam, "Kelantan", 102.0, 5.25, wkm * 0.032, 0.9 * ramp(t, T("kelantan2"), 0.3) * w)
+        img = G(img, cam, "Thailand", 101.6, 7.15, wkm * 0.034, 0.9 * ramp(t, T("thailand2"), 0.3) * w)
     return img
 
 # ------------------------------------------------------------------ overlays (sharp, after blur)
-PATH_AMPANG = [KUALA, (101.712, 3.158), (101.728, 3.160), (101.744, 3.156), AMPANG]
-
 def path_point(pts, u):
     seg = [math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)]
     L = sum(seg); d = clamp(u) * L
@@ -257,193 +306,155 @@ def _name_tag(o, cam, ll, t0, text, px, t, until, accent=AMBER):
     x, y = cam.ll(*ll)
     if x is None: return
     k = ramp(t, t0, 0.3) * (1 - ramp(t, until - 0.3, 0.3))
-    s = cam.km_per_px / (cam.W / 360) if hasattr(cam, "c") else 1
     R.place_label(o, x, y - px - 4, text, scale=k, pin=False, accent=accent)
+
+def _label(o, cam, ll, text, k, accent=(255, 255, 255), dx=0, dy=0, pin=True):
+    if k <= 0.01: return
+    x, y = cam.ll(*ll)
+    if x is not None: R.place_label(o, x + dx, y + dy, text, scale=k, accent=accent, pin=pin)
+
+RAIL = [(99.95, 8.05), (100.12, 7.70), (100.30, 7.35), (100.47, 7.01), (100.40, 6.84), (100.32, 6.66)]   # south line to Padang Besar
+RIVER_DOWN = None
+def _river_up():
+    global RIVER_DOWN
+    if RIVER_DOWN is None:
+        RIVER_DOWN = list(reversed(geo.RIVERS["riv_chao"][0]))       # from the mouth upstream
+    return RIVER_DOWN
 
 def overlays(o, cam, t, events):
     P = lambda ll: cam.ll(*ll)
-    def fade(t0, d=0.35): return ramp(t, t0, d)
     CW = o.W / 2
-    # hook: KL today, count-up to 2,075,600
-    w = 1 - ramp(t, T("tapi1") - 0.1, 0.3)
-    if w > 0 and t >= T("juta") - 0.6:
-        n = 2075600 * ease_out((t - (T("juta") - 0.6)) / 1.0)
-        R.stat_card(o, CW, 128, f"{int(round(n)):,}", "penduduk KL hari ini", k=fade(T("juta") - 0.6, 0.3) * w)
-    w = _win(t, T("lapan1"), T("dan1") + 0.1, 0.25, 0.25)
-    if w > 0: R.stat_card(o, CW, 128, "87", "pelombong cina", k=w)
-    w = _win(t, T("enam"), T("t1857") + 0.1, 0.25, 0.3)
+    w = _win(t, T("tak1") - 0.2, T("tapi1") + 0.1, 0.3, 0.3)
+    if w > 0: R.stat_card(o, CW, 128, "Tak dijajah", "satu-satunya di asia tenggara", k=w)
+    w = _win(t, T("hampir") - 0.2, T("dan1") + 0.1, 0.3, 0.3)
     if w > 0:
-        n = 69 * ease_out((t - T("enam")) / (T("mati") - T("enam") + 0.2))
-        R.stat_card(o, CW, 128, f"{int(round(n))}", "mati dalam sebulan", k=w)
-    # the river journey
-    w = _win(t, T("t1857"), T("mereka3"), 0.3, 0.25)
+        n = 310000 * ease_out((t - T("hampir") + 0.2) / 1.0)
+        R.stat_card(o, CW, 128, f"{int(round(n / 1000) * 1000):,} km²", "anggaran · hampir seluas malaysia", k=w)
+    w = _win(t, T("dan1"), T("t1893"), 0.3, 0.3)
+    if w > 0: _label(o, cam, (100.2, 6.47), "Perlis", w * ramp(t, T("sebahagian"), 0.3), accent=CREAMA)
+    w = _win(t, T("t1893"), T("dan2"), 0.3, 0.25)
+    if w > 0: _label(o, cam, PAKNAM, "Kubu Paknam", w * ramp(t, T("muara") - 0.3, 0.3), accent=AMBER, dx=-70)
+    w = _win(t, T("dan2"), T("siam2"), 0.3, 0.25)
     if w > 0:
-        x, y = P(KLANG); R.place_label(o, x, y, "Klang", scale=fade(T("t1857") + 0.2) * w)
-        _name_tag(o, cam, (KLANG[0] - 0.012, KLANG[1] + 0.014), T("abdullah1"), "Raja Abdullah", 70, t, T("mereka3"))
-    w = _win(t, T("mereka3"), T("lalu") + 0.2, 0.3, 0.25)
+        _label(o, cam, (B[0] - 0.012, B[1] - 0.008), "Bangkok", w * ramp(t, T("bangkok1") - 0.2, 0.3), accent=CREAMA)
+        _name_tag(o, cam, (B[0] - 0.006, B[1] + 0.004), T("chula") - 0.1, "Raja Chulalongkorn", 96, t, T("siam2"))
+    w = _win(t, T("serahkan"), T("hari1") + 0.2, 0.3, 0.3)
+    if w > 0: R.stat_card(o, CW, 128, "Tebing timur", "sungai mekong → perancis", k=w)
+    w = _win(t, T("penampan") - 0.15, T("tapi2") + 0.1, 0.3, 0.3)
+    if w > 0: R.stat_card(o, CW, 128, "Penampan", "lembah chao phraya dilindungi", k=w)
+    w = _win(t, T("tebing2") - 0.1, T("t1907"), 0.3, 0.25)
     if w > 0:
-        x, y = P(KUALA)
-        if t >= T("bertemu"): R.ripple(o, x, y, (t - T("bertemu")) * 0.8)
-        R.place_label(o, x, y, "Kuala", scale=fade(T("kuala2")) * w, accent=AMBER)
-    w = _win(t, T("lalu"), T("hutan2"), 0.3, 0.25)
+        _label(o, cam, (101.6, 18.4), "Sainyabuli", w, accent=CREAMA)
+        _label(o, cam, (105.6, 14.6), "Champasak", w, accent=CREAMA, dx=-40)
+    w = _win(t, T("t1907"), T("t1909"), 0.3, 0.25)
     if w > 0:
-        dashed_path(o, cam, PATH_AMPANG, k=ease_out((t - T("lalu")) / 1.0) * w)
-        x, y = P(KUALA); R.place_label(o, x, y, "Kuala", scale=w)
-        x, y = P(AMPANG)
-        if t >= T("ampang"): R.ripple(o, x, y, (t - T("ampang")) * 0.8)
-        R.place_label(o, x, y, "Ampang", scale=fade(T("ampang")) * w, accent=AMBER)
-    w = _win(t, T("seratus"), T("dua2") + 0.1, 0.25, 0.3)
-    if w > 0: R.stat_card(o, CW, 128, "+150", "orang lagi dihantar", k=w)
-    w = _win(t, T("timah2"), T("peniaga") + 0.1, 0.25, 0.3)
+        _label(o, cam, (103.2, 13.1), "Battambang", w * ramp(t, T("battambang") - 0.1, 0.3), accent=CREAMA)
+        _name_tag(o, cam, ANGKOR, T("angkor") - 0.1, "Angkor Wat", 60, t, T("t1909"))
+    w = _win(t, T("diserahkan") - 0.1, T("sebagai") + 0.1, 0.3, 0.3)
+    if w > 0: R.stat_card(o, CW, 128, "4 negeri", "ke british · 10 mac 1909", k=w)
+    w = _win(t, T("perlis") - 0.1, T("sebagai"), 0.3, 0.3)
+    if w > 0: _label(o, cam, (100.2, 6.47), "Perlis", w, accent=CREAMA)
+    w = _win(t, T("sebagai"), T("patani"), 0.3, 0.25)
     if w > 0:
-        R.stat_card(o, CW, 128, "Timah", "pertama dieksport", k=w)
-        x, y = P(AMPANG); R.place_label(o, x + 40, y + 60, "Ampang", scale=w, accent=AMBER, pin=False)
-    w = _win(t, T("perang"), T("ditawan"), 0.25, 0.3)
-    if w > 0: R.stat_card(o, CW, 128, "1867–74", "perang saudara selangor", k=w)
-    _name_tag(o, cam, (101.6966, 3.1484), T("yap"), "Yap Ah Loy", 70, t, T("t1880"))
-    w = _win(t, T("t1880"), T("setahun"), 0.3, 0.25)
+        dashed_path(o, cam, RAIL, k=ease_out((t - T("sebagai")) / 1.6) * w, color=(240, 226, 196))
+        if t >= T("pinjaman") - 0.2: R.stat_card(o, CW, 128, "Pinjaman", "untuk landasan kereta api selatan", k=ramp(t, T("pinjaman") - 0.2, 0.3) * w)
+    w = _win(t, T("patani") - 0.1, T("lebih"), 0.3, 0.25)
     if w > 0:
-        arrow(o, cam, KLANG, KUALA, k=ease_out((t - T("t1880") - 0.2) / 0.9) * w)
-        x, y = P(KLANG); R.place_label(o, x, y, "Klang", scale=w)
-        x, y = P(KUALA); R.place_label(o, x - 6, y + 34, "Kuala Lumpur", scale=fade(T("jadi")) * w, accent=AMBER, pin=False)
-        R.stat_card(o, CW, 128, "Ibu negeri", "selangor", k=_win(t, T("jadi"), T("setahun") + 0.1, 0.25, 0.3))
-    _name_tag(o, cam, (101.6990, 3.1478), T("british"), "Swettenham", 70, t, T("l87"), accent=CREAMA)
-    w = _win(t, T("batu"), T("l87") + 0.1, 0.25, 0.3)
-    if w > 0: R.stat_card(o, CW, 128, "Batu bata", "lepas kebakaran + banjir", k=w)
-    w = _win(t, T("l18"), T("dan4") + 0.1, 0.25, 0.3)
-    if w > 0: R.stat_card(o, CW, 128, "18", "yang tinggal", k=w)
-    if t >= T("lahir") - 0.2:
-        w = ramp(t, T("lahir") - 0.2, 0.4)
-        x, y = P(KUALA)
-        R.ripple(o, x, y, (t - T("lahir")) * 0.7, color=(255, 226, 160))
-        R.place_label(o, x + 4, y + 40, "Kuala Lumpur", scale=w, accent=AMBER, pin=False)
-        R.stat_card(o, CW, 128, "87 → 2 juta", "dari lumpur ke ibu kota", k=fade(T("malaysia") - 0.2, 0.3))
+        x, y = P(geo.PATANI)
+        if x is not None:
+            R.ripple(o, x, y, (t - T("patani")) * 0.8)
+            R.place_label(o, x, y, "Patani", scale=w, accent=AMBER)
+        R.stat_card(o, CW, 128, "Kekal", "patani dalam siam", k=_win(t, T("kekal") - 0.1, T("lebih"), 0.3, 0.3))
+    w = _win(t, T("lebih") - 0.1, T("tapi3") + 0.05, 0.3, 0.3)
+    if w > 0:
+        n = 300000 * ease_out((t - T("lebih") + 0.1) / (T("terlepas") - T("lebih") + 0.2))
+        R.stat_card(o, CW, 128, f"{int(round(n / 1000) * 1000):,}+ km²", "terlepas, 1893–1909", k=w)
+    w = _win(t, T("tapi3"), T("dan6") + 0.1, 0.3, 0.3)
+    if w > 0:
+        x, y = P(B)
+        if x is not None:
+            R.ripple(o, x, y, (t - T("bangkok2")) * 0.8)
+            R.place_label(o, x - 60, y + 30, "Bangkok", scale=w * ramp(t, T("bangkok2") - 0.1, 0.3), accent=AMBER, pin=False)
+        R.stat_card(o, CW, 128, "Merdeka", "bangkok tak pernah jatuh", k=w * ramp(t, T("jatuh") - 0.4, 0.3))
+    w = ramp(t, T("perjanjian") - 0.1, 0.3)
+    if w > 0: R.stat_card(o, CW, 128, "1909", "perjanjian yang ubah sempadan", k=w)
     cur, prev, k, dot = year_at(t)
     R.year_title(o, cur, prev=prev, k=k)
     R.timeline2(o, dot)
 
 # ------------------------------------------------------------------ 3D props
-def _group(c, n, r_km, seed):
-    rng = np.random.default_rng(seed); out = []
-    for i in range(n):
-        a = rng.random() * 6.283; d = r_km * math.sqrt(rng.random())
-        out.append((c[0] + d * math.cos(a) / 111.0, c[1] + d * math.sin(a) / 111.0 * 0.85, float(rng.uniform(-40, 40))))
-    return out
-
-G14 = None
 def _drop(t, t0, h=1.2):
     d = t - t0
     if d < 0: return None
     return max(0.0, 1 - ease_out(d / 0.35)) * h + abs(math.sin(d * 14)) * 0.05 * h * math.exp(-d * 6)
 
-def _miners87(t, t_in, t_die, t_gone):
-    out = []
-    grp = _group((AMPANG[0] + 0.002, AMPANG[1] + 0.001), 14, 0.8, 1)
-    dies = [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 13]
-    for i, (lo, la, yaw) in enumerate(grp):
-        z = _drop(t, t_in + 0.06 * i, 0.35)
-        if z is None: continue
-        down = i in dies and t >= t_die + 0.11 * dies.index(i)
-        sc = 1.0
-        if down and t_gone is not None: sc = 1 - ramp(t, t_gone - 0.1, 0.4)
-        if sc <= 0.02: continue
-        pose = "down" if down else ["stand", "carry", "dig", "stand"][i % 4]
-        out.append(dict(type="person", char=("miner", "miner2")[i % 2], pose=pose, lon=lo, lat=la, px=48 * sc, phase=i * 0.7, yaw_deg=yaw, z_km=z))
-    return out
+def _flag(out, t, t0, kind, ll, px, t_end=None):
+    if t_end is not None and t >= t_end: return
+    k = popk(t, t0)
+    if k > 0.01: out.append(dict(type="flag", kind=kind, lon=ll[0], lat=ll[1], px=px * k))
 
-RIVER_UP = [KLANG, (101.48, 3.052), (101.515, 3.045), (101.545, 3.035), (101.575, 3.045), (101.60, 3.065), (101.625, 3.080),
-            (101.650, 3.090), (101.668, 3.103), (101.678, 3.117), (101.688, 3.131), (101.694, 3.142), KUALA]
+def _boat(t, u, px, fire=False):
+    pts = _river_up()
+    a = path_point(pts, u); b = path_point(pts, min(1, u + 0.01))
+    yaw = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))
+    return dict(type="gunboat", lon=a[0], lat=a[1], px=px, abs_yaw=yaw - 90, fire=fire, flag="france")
 
 def props(t):
     out = []
-    # hook -> 87 miners drop in at Ampang, then most of them fall
-    if T("tapi1") + 0.2 <= t < T("t1857") + 0.3:
-        out += _miners87(t, T("lapan1"), T("enam"), None)
-        if t >= T("sebulan1") - 0.2:
-            out.append(dict(type="mosquito", lon=AMPANG[0] + 0.002, lat=AMPANG[1] + 0.003, px=100 * ramp(t, T("sebulan1") - 0.2, 0.4) + 0.01, n=40))
-    # 1857: Raja Abdullah at Klang, sampan up the Klang river to the confluence
-    if T("t1857") - 0.2 <= t < T("lalu") + 0.2:
-        if t < T("mereka3") + 0.2:
-            z = _drop(t, T("raja1") - 0.1, 3.0)
-            if z is not None:
-                out.append(dict(type="person", char="abdullah", pose="point" if t >= T("hantar1") else "stand",
-                                lon=KLANG[0] - 0.012, lat=KLANG[1] + 0.014, px=70, yaw_deg=30, z_km=z))
-        u = 0.04 + 0.92 * ramp(t, T("hantar1"), T("mendarat") + 0.6 - T("hantar1"))
-        if t >= T("hantar1") - 0.3:
-            # position along the river; heading follows the river
-            a = path_point(RIVER_UP, u); b = path_point(RIVER_UP, min(1, u + 0.01))
-            yaw = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))
-            px = 28 if t < T("mereka3") else 32
-            out.append(dict(type="sampan", lon=a[0], lat=a[1], px=px, crew=4, yaw_deg=0, abs_yaw=yaw))
-    # walking to Ampang
-    if T("lalu") - 0.1 <= t < T("hutan2") + 0.2:
-        u = ease_out((t - T("lalu")) / 1.4)
-        for i in range(5):
-            p = path_point(PATH_AMPANG, max(0, 0.15 + 0.7 * u - i * 0.08))
-            out.append(dict(type="person", char=("miner", "miner2")[i % 2], pose="carry", lon=p[0], lat=p[1], px=34, phase=i, yaw_deg=-80))
-    # malaria + 150 more
-    if T("hutan2") - 0.2 <= t < T("dua2") + 0.2:
-        for i, (lo, la, yaw) in enumerate(_group(AMPANG, 8, 0.6, 3)):
-            out.append(dict(type="person", char=("miner", "miner2")[i % 2], pose=["down", "stand", "down", "dig"][i % 4], lon=lo, lat=la, px=46, phase=i, yaw_deg=yaw))
-        out.append(dict(type="mosquito", lon=AMPANG[0], lat=AMPANG[1] + 0.003, px=120, n=40))
-        for i, (lo, la, yaw) in enumerate(_group((AMPANG[0] - 0.006, AMPANG[1] - 0.006), 9, 0.4, 4)):
-            z = _drop(t, T("seratus") + 0.07 * i, 0.35)
-            if z is not None:
-                out.append(dict(type="person", char=("miner", "miner2")[i % 2], pose=["carry", "stand"][i % 2], lon=lo, lat=la, px=46, phase=i, yaw_deg=yaw, z_km=z))
-    # 1859 tin
-    if T("dua2") - 0.2 <= t < T("peniaga") + 0.2:
-        for i, (lo, la, yaw) in enumerate(_group((AMPANG[0] + 0.001, AMPANG[1] + 0.002), 6, 0.45, 5)):
-            out.append(dict(type="person", char=("miner", "miner2")[i % 2], pose=["dig", "carry"][i % 2], lon=lo, lat=la, px=46, phase=i, yaw_deg=yaw))
-        k = popk(t, T("timah2"))
-        if k > 0.01: out.append(dict(type="ingot", lon=AMPANG[0] - 0.003, lat=AMPANG[1] - 0.002, px=40 * k, n=6))
-    # shops at the confluence: grow, burn, rebuilt, burn again, brick
-    SHOPS = [(101.6948, 3.1512, 3, 10), (101.6981, 3.1503, 2, -15), (101.6962, 3.1468, 3, 0)]
-    if T("peniaga") - 0.2 <= t < T("l87") + 0.1:
-        for j, (lo, la, n, yaw) in enumerate(SHOPS):
-            if t < T("kemudian2"):
-                k = popk(t, T("kedai") + 0.15 * j)
-            elif t < T("yap"):
-                k = 1.0
-            elif t < T("setahun"):
-                k = popk(t, T("bina") - 0.1 + 0.12 * j) if j < 2 else 0.0
-            else:
-                k = 1.0 if j < 2 else 0.0
-            if k <= 0.01: continue
-            burn = (T("dibakar") - 0.1 <= t < T("yap")) or (T("terbakar") - 0.1 <= t < T("banjir"))
-            brick = t >= T("batu") - 0.1
-            if brick: k = popk(t, T("batu") - 0.1 + 0.15 * j)
-            out.append(dict(type="shop", lon=lo, lat=la, px=(34 if brick else 30) * max(k, 0.01), n=n, yaw_deg=yaw, burn=burn, brick=brick))
-    if T("yap") - 0.2 <= t < T("t1880") + 0.1:
-        z = _drop(t, T("yap"), 0.4)
-        if z is not None: out.append(dict(type="person", char="yap", pose="wave", lon=101.6966, lat=3.1484, px=70, z_km=z))
-    if T("t1880") - 0.2 <= t < T("setahun") + 0.2:
-        k = popk(t, T("jadi"))
-        if k > 0.01: out.append(dict(type="flag", kind="uk", lon=KUALA[0], lat=KUALA[1], px=62 * k))
-    if T("setahun") - 0.2 <= t < T("l87") + 0.1:
-        z = _drop(t, T("british"), 0.4)
-        if z is not None: out.append(dict(type="person", char="swettenham", pose="point", lon=101.6990, lat=3.1478, px=70, yaw_deg=-20, z_km=z))
-        out.append(dict(type="flag", kind="uk", lon=101.6930, lat=3.1480, px=56))
-    # 87 -> 18 left: the same group falls again, the fallen fade away, three stand
-    if T("l87") - 0.2 <= t < T("dan4") + 0.3:
-        out += _miners87(t, T("l87"), T("sebulan2"), T("l18"))
-    if t >= T("malaysia") - 0.2:
-        k = popk(t, T("malaysia") - 0.1)
-        if k > 0.01: out.append(dict(type="flag", kind="malaysia", lon=KUALA[0], lat=KUALA[1] + 0.05, px=72 * k))
+    if t < T("dan1") + 0.1:
+        _flag(out, t, T("thai0") + 0.6, "siam", B, 58)
+        _flag(out, t, 1.3, "uk", (97.4, 17.0), 48); _flag(out, t, 1.5, "france", (106.6, 12.0), 48)
+    if T("t1893") - 0.2 <= t < T("dan2") + 0.2:
+        u1 = 0.02 + 0.16 * ramp(t, T("dua1"), T("dan2") - T("dua1"))
+        fire = any(0 <= t - x < 0.18 for x in (T("rempuh"), T("rempuh") + 0.5, T("muara") + 0.3))
+        out.append(_boat(t, u1, 78, fire))
+        out.append(_boat(t, max(0.0, u1 - 0.09), 70, False))
+    if T("dan2") - 0.2 <= t < T("siam2") + 0.2:
+        z = _drop(t, T("raja") - 0.1, 0.4)
+        if z is not None: out.append(dict(type="person", char="king", pose="stand", lon=B[0] - 0.006, lat=B[1] + 0.004, px=96, yaw_deg=10, z_km=z))
+        out.append(dict(type="flag", kind="siam", lon=B[0] - 0.024, lat=B[1] + 0.006, px=62))
+        fire = any(0 <= t - x < 0.2 for x in (T("meriam"), T("meriam") + 0.45))
+        out.append(dict(type="gunboat", lon=100.4925, lat=13.7395, px=46, abs_yaw=-60 - 90 + 90, fire=fire, flag="france"))
+    if T("siam2") - 0.2 <= t < T("tiga2") + 0.2:
+        _flag(out, t, T("laos") - 0.1, "france", (105.3, 16.6), 56)
+    if T("tiga2") - 0.2 <= t < T("tapi2") + 0.2:
+        _flag(out, t, T("british1"), "uk", (97.4, 17.0), 54); _flag(out, t, T("perancis2"), "france", (105.0, 17.0), 54)
+        _flag(out, t, T("lembah"), "siam", (100.4, 15.6), 50)
+    if T("tapi2") - 0.2 <= t < T("t1907") + 0.2:
+        _flag(out, t, T("tebing2"), "france", (101.55, 18.95), 48)
+    if T("t1907") - 0.2 <= t < T("t1909") + 0.2:
+        k = popk(t, T("angkor") - 0.15)
+        if k > 0.01: out.append(dict(type="angkor", lon=ANGKOR[0], lat=ANGKOR[1], px=60 * k))
+        _flag(out, t, T("battambang"), "france", (103.0, 13.6), 46)
+    if T("t1909") - 0.2 <= t < T("sebagai") + 0.2:
+        _flag(out, t, T("diserahkan"), "uk", geo.ALOR_SETAR, 52); _flag(out, t, T("diserahkan") + 0.12, "uk", geo.KOTA_BHARU, 52)
+    if T("sebagai") - 0.2 <= t < T("patani") + 0.2:
+        u = 0.05 + 0.85 * ramp(t, T("siam4"), T("patani") - T("siam4") + 0.2)
+        a = path_point(RAIL, u); b = path_point(RAIL, min(1, u + 0.02))
+        yaw = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))
+        k = popk(t, T("siam4") - 0.3)
+        if k > 0.01: out.append(dict(type="train", lon=a[0], lat=a[1], px=24 * k, abs_yaw=yaw - 90, cars=2))
+    if T("patani") - 0.2 <= t < T("lebih") + 0.2:
+        _flag(out, t, T("kekal"), "siam", (geo.PATANI[0] + 0.25, geo.PATANI[1] + 0.05), 54)
+    if T("lebih") - 0.2 <= t < T("dan6") + 0.2:
+        _flag(out, t, T("bangkok2") - 0.1, "siam", B, 60)
+    if t >= T("dan6"):
+        _flag(out, t, T("kedah2"), "malaysia", (101.9, 5.4), 60)
+        _flag(out, t, T("thailand2") - 0.1, "thailand", (101.0, 6.75), 56)
     return out
 
 def sfx_events():
-    ev = [("pop", 0.6), ("boom", T("juta"))]
-    t0, t1 = T("juta") - 0.6, T("juta") + 0.4
+    ev = [("pop", T("thai0") + 0.6), ("boom", T("tak1")), ("thud", T("lepaskan"))]
+    t0, t1 = T("hampir") - 0.2, T("hampir") + 0.8
     ev += [("tick", t0 + (t1 - t0) * k / 10) for k in range(10)]
-    ev += [("thud", T("tapi1")), ("boom", T("pelombong"))]
-    ev += [("pop", T("lapan1") + 0.06 * i) for i in range(0, 14, 2)]
-    t0, t1 = T("enam"), T("mati")
-    ev += [("tick", t0 + (t1 - t0) * k / 10) for k in range(10)]
-    ev += [("boom", T("mati")), ("boom", T("t1857")), ("pop", T("raja1")), ("pop", T("kuala2")), ("boom", T("bertemu")),
-           ("pop", T("ampang")), ("thud", T("malaria")), ("boom", T("seratus"))]
-    ev += [("pop", T("seratus") + 0.07 * i) for i in range(0, 9, 3)]
-    ev += [("chime", T("timah2")), ("coin", T("keluar")), ("pop", T("kedai")), ("pop", T("kedai") + 0.15), ("pop", T("kedai") + 0.3),
-           ("boom", T("kl3")), ("thud", T("perang")), ("boom", T("dibakar")), ("pop", T("yap")), ("pop", T("bina")),
-           ("boom", T("jadi")), ("pop", T("jadi") + 0.1), ("boom", T("terbakar")), ("thud", T("banjir")), ("pop", T("british")),
-           ("thud", T("batu")), ("thud", T("sebulan2") + 0.3), ("boom", T("tinggal")), ("pop", T("lahir")), ("boom", T("malaysia")), ("chime", T("malaysia") + 0.1)]
+    ev += [("boom", T("sebahagian")), ("boom", T("t1893")), ("thud", T("rempuh")), ("thud", T("muara") + 0.3), ("boom", T("meriam")),
+           ("pop", T("raja")), ("boom", T("timur")), ("pop", T("laos")), ("pop", T("british1")), ("pop", T("perancis2")),
+           ("chime", T("lembah")), ("boom", T("penampan")), ("thud", T("t1904")), ("boom", T("tebing2")), ("thud", T("t1907")),
+           ("boom", T("battambang")), ("chime", T("angkor")), ("boom", T("t1909"))]
+    ev += [("pop", T(k)) for k in ("kedah1", "perlis", "kelantan1", "terengganu")]
+    ev += [("boom", T("diserahkan")), ("coin", T("pinjaman")), ("pop", T("patani"))]
+    t0, t1 = T("lebih") - 0.1, T("terlepas") + 0.1
+    ev += [("tick", t0 + (t1 - t0) * k / 12) for k in range(12)]
+    ev += [("boom", T("terlepas")), ("boom", T("jatuh")), ("chime", T("jatuh") + 0.1), ("pop", T("kedah2")), ("boom", T("perjanjian")),
+           ("chime", T("thailand2"))]
     return ev

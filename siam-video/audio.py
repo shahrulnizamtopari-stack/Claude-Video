@@ -113,9 +113,10 @@ def build(total=None):
     duck = 1 - 0.35 * np.clip(env / 0.08, 0, 1)
     mix += m[:n] * 0.6 * duck
     import anim
-    mix += pulse(total, anim.T("juta"), anim.T("t1857"))[:n]
-    mix += pulse(total, anim.T("kemudian2"), anim.T("yap"), bpm=84)[:n] * 0.8
-    mix += pulse(total, anim.T("l87"), anim.T("dan4"), bpm=76)[:n] * 0.6
+    mix += pulse(total, anim.T("tak1"), anim.T("dan1"))[:n]
+    mix += pulse(total, anim.T("t1893"), anim.T("laos"), bpm=92)[:n] * 0.8
+    mix += pulse(total, anim.T("t1909"), anim.T("patani"), bpm=84)[:n] * 0.7
+    mix += pulse(total, anim.T("lebih"), anim.T("dan6"), bpm=76)[:n] * 0.6
     for kind, t in events():
         s = SFX[kind](); i = int(t * SR)
         if 0 <= i < n: mix[i:i + len(s)] += s[:n - i]

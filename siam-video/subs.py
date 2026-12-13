@@ -3,9 +3,8 @@ usage: python3 subs.py preview|final  -> burns subs onto <name>_clean.mp4 -> <na
 import json, os, sys, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NUMS = [("lapan belas lima puluh tujuh", "1857"), ("lapan belas tujuh puluh dua", "1872"), ("lapan belas lapan puluh", "1880"),
-        ("seratus lima puluh", "150"), ("lapan puluh tujuh", "87"), ("enam puluh sembilan", "69"), ("lapan belas", "18"),
-        ("dua juta", "2 juta")]
+NUMS = [("lapan belas sembilan puluh tiga", "1893"), ("sembilan belas empat", "1904"), ("sembilan belas tujuh", "1907"),
+        ("sembilan belas sembilan", "1909"), ("tiga ratus ribu", "300,000")]
 
 def tokens():
     W = json.load(open(os.path.join(HERE, "words.json")))
@@ -22,12 +21,12 @@ def tokens():
             out.append(dict(w=W[i]["w"], s=W[i]["s"], e=W[i]["e"], raw=W[i]["w"].lower())); i += 1
     return out
 
-GOLDW = {"97%", "brunei", "1841", "1846", "1877", "1890", "1929", "minyak", "terkaya", "upahnya?"}
-REDW = {"malaysia", "sarawak", "sabah", "labuan", "limbang", "hilang", "british", "inggeris", "brooke", "terbelah"}
+GOLDW = {"thailand", "siam", "bebas", "bangkok", "chulalongkorn", "penampan", "patani", "kekal", "angkor", "300,000"}
+REDW = {"dijajah", "lepaskan", "perancis", "british", "meriam", "laos", "diserahkan", "terlepas", "kedah", "perlis", "kelantan", "terengganu", "jatuh"}
 
 def _punct():
     import re, align
-    toks = re.findall(r"([A-Za-z']+)([.,?]?)", align.SCRIPT)
+    toks = re.findall(r"([A-Za-z'-]+)([.,?]?)", align.SCRIPT)
     return [p for _, p in toks]
 
 def chunks(tk, maxw=5, maxc=30):
