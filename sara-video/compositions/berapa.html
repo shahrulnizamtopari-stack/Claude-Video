@@ -1,0 +1,54 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#root .row { position:absolute; left:90px; width:900px; height:176px; }
+#root .row .lb { position:absolute; left:44px; top:34px; font:900 24px "Inter"; letter-spacing:6px; color:#8a93ad; }
+#root .row .am { position:absolute; left:44px; top:68px; font:900 78px "Inter"; letter-spacing:-3px; }
+#root .row .pm { font:700 28px "Inter"; letter-spacing:0; color:#8a93ad; }
+#root .row .ek { position:absolute; right:40px; top:30px; text-align:center; width:220px; }
+#root .row .ek .pill { font-size:36px; padding:16px 34px; }
+#root .row .ek .el { font:900 28px "Inter"; letter-spacing:5px; color:#fff; margin-top:14px; }
+#berapa-note { top:1060px; }
+</style>
+<div id="root" data-composition-id="berapa" data-width="1080" data-height="1920" data-start="0" data-duration="5.65">
+<div class="cam" id="berapa-cam" data-layout-allow-overlap>
+<div class="kick" id="berapa-k">BERAPA SEBULAN?</div>
+<div class="glass row" id="berapa-r0" style="top:420px"><div class="lb">ISI RUMAH</div><div class="am"><span id="berapa-a0">RM0</span><span class="pm"> /bulan</span></div><div class="ek" id="berapa-e0"><span class="pill pw">RM200</span><div class="el">eKASIH</div></div></div>
+<div class="glass row" id="berapa-r1" style="top:626px"><div class="lb">BUJANG 21–59</div><div class="am"><span id="berapa-a1">RM0</span><span class="pm"> /bulan</span></div><div class="ek" id="berapa-e1"><span class="pill pw">RM100</span><div class="el">eKASIH</div></div></div>
+<div class="glass row" id="berapa-r2" style="top:832px"><div class="lb">WARGA EMAS*</div><div class="am"><span id="berapa-a2">RM0</span><span class="pm"> /bulan</span></div><div class="ek" id="berapa-e2"><span class="pill pw">RM150</span><div class="el">eKASIH</div></div></div>
+<div class="note" id="berapa-note">*warga emas tiada pasangan · sumber: FAQ SARA 2026, LHDN</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#berapa-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#berapa-cam",{scale:1.035,duration:5.35,ease:"none"},0.28);
+tl.to("#berapa-cam",{opacity:0,duration:.16},5.480);
+tl.fromTo("#berapa-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.fromTo("#berapa-r0",{opacity:0,x:-120},{opacity:1,x:0,duration:.45,ease:"power3.out"},0.05);
+{const el=document.querySelector("#berapa-a0");const o={v:0};tl.fromTo(o,{v:0},{v:100,duration:0.6,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v);}},0.1);}
+tl.set("#berapa-e0",{opacity:0},0);tl.fromTo("#berapa-e0",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},4.4);
+tl.fromTo("#berapa-r1",{opacity:0,x:-120},{opacity:1,x:0,duration:.45,ease:"power3.out"},1.94);
+{const el=document.querySelector("#berapa-a1");const o={v:0};tl.fromTo(o,{v:0},{v:50,duration:0.6,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v);}},2.04);}
+tl.set("#berapa-e1",{opacity:0},0);tl.fromTo("#berapa-e1",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},4.54);
+tl.fromTo("#berapa-r2",{opacity:0,x:-120},{opacity:1,x:0,duration:.45,ease:"power3.out"},2.69);
+{const el=document.querySelector("#berapa-a2");const o={v:0};tl.fromTo(o,{v:0},{v:50,duration:0.6,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v);}},2.79);}
+tl.set("#berapa-e2",{opacity:0},0);tl.fromTo("#berapa-e2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},4.68);
+tl.fromTo("#berapa-note",{opacity:0},{opacity:1,duration:.3},3.0);
+
+window.__timelines["berapa"] = tl;
+})();
+</script>
+</template>

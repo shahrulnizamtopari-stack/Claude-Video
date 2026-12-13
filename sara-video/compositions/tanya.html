@@ -1,0 +1,46 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#root .cm { position:absolute; width:800px; padding:30px 36px; }
+#root .cm .h { display:flex; gap:20px; align-items:center; }
+#root .cm .av { width:58px; height:58px; border-radius:50%; background:#2a3557; }
+#root .cm .n { font:700 28px "Inter"; color:#c9cfe2; } #root .cm .s { font:400 24px "Inter"; color:#5b6582; margin-top:2px; }
+#root .cm .t { font:700 40px "Inter"; margin-top:18px; line-height:1.25; }
+#tanya-note { top:1080px; }
+</style>
+<div id="root" data-composition-id="tanya" data-width="1080" data-height="1920" data-start="0" data-duration="2.18">
+<div class="cam" id="tanya-cam" data-layout-allow-overlap>
+<div class="kick" id="tanya-k">KAT THREADS, RAMAI INGAT…</div>
+<div class="glass cm" id="tanya-c0" style="left:100px;top:430px"><div class="h"><div class="av"></div><div><div class="n">netizen</div><div class="s">baru sahaja</div></div></div><div class="t">SARA bulanan tu kena habiskan ke?</div></div>
+<div class="glass cm" id="tanya-c1" style="left:190px;top:640px"><div class="h"><div class="av"></div><div><div class="n">netizen</div><div class="s">baru sahaja</div></div></div><div class="t">Tak habis, bawa ke tahun depan kot?</div></div>
+<div class="glass cm" id="tanya-c2" style="left:120px;top:850px"><div class="h"><div class="av"></div><div><div class="n">netizen</div><div class="s">baru sahaja</div></div></div><div class="t">Simpan dulu la, tahun depan guna.</div></div>
+<div class="note" id="tanya-note">*ilustrasi berdasarkan komen netizen</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tanya-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#tanya-cam",{scale:1.035,duration:1.88,ease:"none"},0.28);
+tl.to("#tanya-cam",{opacity:0,duration:.16},2.010);
+tl.fromTo("#tanya-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.fromTo("#tanya-c0",{opacity:0,x:-90,scale:.96},{opacity:1,x:0,scale:1,duration:.4,ease:"power3.out"},0.0);
+tl.fromTo("#tanya-c1",{opacity:0,x:90,scale:.96},{opacity:1,x:0,scale:1,duration:.4,ease:"power3.out"},0.4);
+tl.fromTo("#tanya-c2",{opacity:0,x:-90,scale:.96},{opacity:1,x:0,scale:1,duration:.4,ease:"power3.out"},0.85);
+tl.fromTo("#tanya-note",{opacity:0},{opacity:1,duration:.3},0.5);
+
+window.__timelines["tanya"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,54 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#guna-svg { position:absolute; left:240px; top:410px; overflow:visible; }
+#guna-n { position:absolute; left:240px; width:600px; top:655px; text-align:center; font:900 108px "Inter"; letter-spacing:-5px; line-height:1; }
+#guna-kau { position:absolute; left:600px; top:368px; }
+#guna-note { top:1090px; }
+</style>
+<div id="root" data-composition-id="guna" data-width="1080" data-height="1920" data-start="0" data-duration="5.70">
+<div class="cam" id="guna-cam" data-layout-allow-overlap>
+
+<div class="kick" id="guna-k">KADAR PENGGUNAAN · SEPT 2026</div>
+<svg id="guna-svg" width="600" height="600" viewBox="0 0 600 600">
+ <circle cx="300" cy="300" r="240" stroke="#1a2240" stroke-width="40" fill="none"/>
+ <circle id="guna-gap" cx="300" cy="300" r="240" stroke="#e5484d" stroke-width="40" fill="none" opacity="0"/>
+ <circle id="guna-arc" cx="300" cy="300" r="240" stroke="#2f6bff" stroke-width="40" fill="none" stroke-dasharray="1508.0 1508.0" stroke-dashoffset="1508.0" transform="rotate(-90 300 300)"/>
+</svg>
+<div id="guna-n">0.0%</div>
+<div id="guna-kau"><span class="pill pr">KAU?</span></div>
+<div class="note" id="guna-note">RM5.2 BILION DIBELANJA · KEMENTERIAN KEWANGAN</div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#guna-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#guna-cam",{scale:1.035,duration:5.40,ease:"none"},0.28);
+tl.to("#guna-cam",{opacity:0,duration:.16},5.530);
+tl.fromTo("#guna-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.fromTo("#guna-svg",{opacity:0,y:40},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0);
+tl.fromTo("#guna-n",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.1);
+tl.fromTo("#guna-arc",{strokeDashoffset:1508.0},{strokeDashoffset:22.6,duration:1.4,ease:"power2.out"},1.5);
+{const el=document.querySelector("#guna-n");const o={v:0};tl.fromTo(o,{v:0},{v:99.7,duration:1.4,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent=v.toFixed(1)+"%";}},1.5);}
+tl.to("#guna-gap",{opacity:1,duration:.2},2.9);
+tl.to("#guna-gap",{opacity:.35,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"},3.3);
+tl.set("#guna-kau",{opacity:0},0);tl.fromTo("#guna-kau",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},4.25);
+tl.fromTo("#guna-note",{opacity:0},{opacity:1,duration:.3},2.6);
+
+window.__timelines["guna"] = tl;
+})();
+</script>
+</template>
