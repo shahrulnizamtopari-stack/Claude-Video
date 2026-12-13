@@ -1,6 +1,6 @@
 # LENTERA · SATU KATA #01: "Qarīb" (Al-Baqarah 2:186)
 
-Status: **draf skrip, tunggu kelulusan.** Anggaran panjang: ~190 patah perkataan ≈ 75-85 s + 3 s kad penutup.
+Status: **draf skrip, tunggu kelulusan.** Anggaran panjang: ~230 patah perkataan ≈ 80-90 s + 3 s kad penutup.
 
 ## Skrip VO (satu perenggan, untuk rakam)
 
