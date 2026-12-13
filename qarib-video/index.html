@@ -61,6 +61,10 @@
   #cap .k svg { position: absolute; left: -4%; width: 108%; bottom: -14px; height: 22px; overflow: visible; }
   #cap .k path { stroke-dasharray: 120; }
 
+  /* two-layer render: ?layer=clean (no captions) / ?layer=caps (captions only, transparent) */
+  body.clean #cap { display: none; }
+  html.caps, body.caps { background: transparent; }
+  body.caps #c, body.caps #grain, body.caps #vig, body.caps #top, body.caps #ayat, body.caps #tape, body.caps #kk, body.caps #end { display: none; }
   #wm { position: absolute; left: 70px; top: 1560px; font: 700 24px/1 Jakarta, sans-serif; color: rgba(239,228,204,.7); letter-spacing: .08em; display: flex; gap: 12px; align-items: center; }
   #wm .lamp { width: 16px; height: 22px; border-radius: 4px 4px 7px 7px; background: var(--gold); box-shadow: 0 0 12px rgba(242,181,68,.9); }
 
@@ -104,7 +108,6 @@
       <div class="qurban" id="qurban"><span class="ar">قُرْبَان</span> &nbsp;<em>qurbān</em> → korban</div>
     </div>
     <div id="cap"></div>
-    <div id="wm"><div class="lamp"></div>@lentera.kata</div>
     <div id="end">
       <div class="frame"></div>
       <div class="tag">AMALAN MALAM NI</div>
@@ -114,7 +117,6 @@
       <h1 id="e1">Malam ni, minta <em>satu</em> benda pada Allah.</h1>
       <p id="e2">Dalam bahasa kau sendiri. <b>Dia dekat.</b></p>
       <div class="share" id="e3">Hantar pada seseorang yang<br/>tengah tunggu jawapan doa.</div>
-      <div class="wm2">@lentera.kata</div>
     </div>
   </div>
 </div>
@@ -123,6 +125,8 @@ import { createWorld } from "./assets/world.js";
 import { CAPS } from "./assets/story.js";
 import { DURATION, WARMTH, SRC, CAM } from "./assets/beats.js";
 import { buildProps, animateProps } from "./assets/props.js";
+const LAYER = new URLSearchParams(location.search).get("layer") || "";
+if (LAYER) { document.body.classList.add(LAYER); document.documentElement.classList.add(LAYER); }
 const world = createWorld(document.getElementById("c"), 1080, 1920);
 
 { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const im = g.createImageData(256, 256);
@@ -166,9 +170,8 @@ window.__renderAt = async (t) => {
   if (!props) { await document.fonts.ready; await Promise.all(["800 60px Jakarta", "700 60px Jakarta", "700 60px Amiri", "600 30px Literata"].map((f) => document.fonts.load(f))); props = buildProps(world); }
   const warmth = keyed(t, WARMTH);
   const cam = { push: t / DURATION, ly: keyed(t, CAM.ly), dz: keyed(t, CAM.dz) };
-  animateProps(props, t);
-  world.render(t, warmth, cam);
-  setCaption(t);
+  if (LAYER !== "caps") { animateProps(props, t); world.render(t, warmth, cam); }
+  setCaption(t); capEl.style.opacity = 1 - env(t, 41.95, 0.4);
   // top band
   $("series").style.opacity = env(t, 3.3, 0.5);
   const s = SRC.find((x) => t >= x[0] && t < x[1]);
