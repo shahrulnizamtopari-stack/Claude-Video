@@ -20,6 +20,10 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   "macam video Brunei tu", use the `map-shorts-malay` skill (`.claude/skills/map-shorts-malay/SKILL.md`); its code is in
   `scripts/`, finished example in `scripts/example_brunei/`. Plain "map animation" / "style peta" stays `map-animation`.
   If unclear, ask which one.
+- **Islamic page, "LENTERA":** ayat / hadith / doa / adab explainers in a lantern-lit 3D papercut diorama (light follows
+  meaning, KATA KUNCI card, source chip on every claim, faceless figures, no music). When the user says "style lentera",
+  "video islamik" or "page islamik", use the `lentera-style` skill (`.claude/skills/lentera-style/SKILL.md`).
+  Reference project: `lentera-style/`. Accuracy rules there are non-negotiable (verified ayat text, graded hadith).
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).

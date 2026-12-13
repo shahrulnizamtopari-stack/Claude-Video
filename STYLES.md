@@ -117,6 +117,28 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 
 ---
 
+## 🏮 LENTERA (page Islamik: ayat, hadis, doa, adab)
+
+![Lentera](docs/styles/lentera-doa.jpg)
+
+**Rupa:** diorama kertas potong 3D sebenar (lapisan kertas dengan bayang lembut) dalam masjid malam, diterangi pelita.
+**Cahaya ikut makna:** biru sejuk masa lalai / sedih, bertukar emas hangat bila sampai rahmah / jawapan Allah. Ayat Arab
+emas dengan satu perkataan dibulatkan dakwat, kad kertas **KATA KUNCI** (perkataan, sebutan, maksud, akar), manik tasbih
+sebagai progress, cip sumber (surah:ayat / no. hadis + taraf) setiap kali ada dalil. Watak tanpa muka, dari belakang.
+Penutup kad kertas krim **AMALAN MALAM NI** + ayat "hantar pada seseorang". Tanpa muzik (bunyi bilik, pelita, kertas).
+
+**Sesuai untuk:** satu ayat / satu kata Al-Quran, hadis, doa harian, adab Nabi ﷺ, ayat untuk waktu susah.
+Sasaran 61-90 saat (syarat bayaran TikTok Creator Rewards: lebih 1 minit).
+
+**Contoh projek:** `lentera-style/` (style board + demo 12 s, Al-Baqarah 2:186). Kajian 4 video rujukan:
+`research/islamik-analisis-rujukan.md`.
+
+**Cara minta:**
+> "Buat video [topik] guna style **lentera**."
+> "Video **islamik** pasal [ayat / doa / adab]."
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
