@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+:root{--bg:#07090C;--ink:#E9EEF3;--ice:#5AD1FF;--warm:#FF9A3C;--hot:#FF3B30;--dim:#6B7785;--line:#2A3440}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:var(--ink)}
+#world,#ui{position:absolute;inset:0}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block;filter:saturate(.55) brightness(.8)}
+#mshade{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,9,12,.96) 12%,rgba(7,9,12,.55) 24%,rgba(7,9,12,0) 34%,rgba(7,9,12,0) 56%,rgba(7,9,12,.7) 64%,var(--bg) 72%)}
+#bgc{position:absolute;inset:0;background:var(--bg)}
+#dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.6px,transparent 2px);background-size:36px 36px}
+.glow{position:absolute;inset:0}
+#g-hot{background:radial-gradient(ellipse 80% 45% at 50% 40%,rgba(255,59,48,.26),transparent 70%)}
+#g-ice{background:radial-gradient(ellipse 80% 45% at 50% 55%,rgba(90,209,255,.2),transparent 70%);opacity:0}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.65))}
+#glitch{position:absolute;inset:0;opacity:0}
+#glitch i{position:absolute;left:0;right:0;display:block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute}
+.hud{position:absolute;left:80px;right:80px;top:196px;height:40px;font:700 28px Mono;color:var(--dim);letter-spacing:2px}
+.hud .l{position:absolute;left:0;top:0}.hud .r{position:absolute;right:0;top:0;text-align:right}
+.title{position:absolute;left:80px;top:250px;font:800 116px/.94 Inter;letter-spacing:-4px}
+.hot{color:var(--hot)}.ice{color:var(--ice)}.dim{color:var(--dim)}
+.big{font-family:Mono;font-weight:700}
+.tag{display:inline-block;font:700 28px Mono;letter-spacing:3px;padding:10px 16px;border:2px solid currentColor;border-radius:6px}
+.stamp{position:absolute;font:800 64px Inter;letter-spacing:3px;color:var(--hot);border:7px solid var(--hot);padding:14px 26px;border-radius:12px;background:rgba(7,9,12,.6);white-space:nowrap}
+.row{position:absolute;left:80px;right:80px;height:150px;border:2px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:30px;padding:0 34px;background:rgba(7,9,12,.5)}
+.row .n{font:700 30px Mono;color:var(--dim)}
+.row .t{font:800 52px Inter;letter-spacing:-1px}
+.row .s{font:700 30px Mono;color:var(--dim);margin-top:6px}
+.field{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1B222B;padding:24px 0;font:700 32px Mono;min-height:96px}
+.field span{color:var(--dim)}
+/* map pins */
+.pin{position:absolute;display:none;align-items:center;gap:16px}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px rgba(255,59,48,.3),0 0 30px var(--hot);flex:none}
+.dot.i{background:var(--ice);box-shadow:0 0 0 6px rgba(90,209,255,.3),0 0 30px var(--ice)}
+.lab{font:700 30px Mono;letter-spacing:2px;background:rgba(7,9,12,.88);border:2px solid var(--line);padding:10px 14px;border-radius:8px;white-space:nowrap}
+.lab small{display:block;font-size:28px;color:var(--hot);margin-top:4px}
+.lab small.i{color:var(--ice)}
+/* news card + photo */
+.news{position:absolute;left:80px;right:80px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.news .hd{background:#0e1015;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:3px solid var(--hot)}
+.news .hd b{font:800 30px Inter;letter-spacing:1px}.news .hd i{font:700 28px Mono;color:#9aa3ad;font-style:normal}
+.news .bd{background:#f4f2ee;color:#111;padding:22px 28px 18px;font:700 46px/1.15 Serif}
+.news .bd mark{color:#111;background:linear-gradient(rgba(255,59,48,.38),rgba(255,59,48,.38)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px}
+.news .ft{font:700 28px Mono;color:#7c838c;margin-top:12px}
+.photo{position:absolute;left:80px;right:80px;border:3px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);background:#000}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;filter:saturate(.45) brightness(.72) contrast(1.05)}
+.photo .lb{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;background:linear-gradient(0deg,rgba(7,9,12,.95),rgba(7,9,12,0));font:700 28px Mono;letter-spacing:1px}
+.photo .lb small{display:block;color:var(--dim);font-size:28px}
+/* captions */
+#cap{position:absolute;left:80px;right:80px;top:1196px;display:none}
+#cap .box{display:inline-block;white-space:pre;font:700 46px Mono;color:var(--ink);background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:16px 26px;line-height:1.15}
+#cap .w{display:none}
+#cap .cur{margin-left:4px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="64.08" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="64.08" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <div id="bgc"></div>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="mshade"></div>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="64.08" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div id="dots"></div>
+    <div class="glow" id="g-hot"></div>
+    <div class="glow" id="g-ice"></div>
+
+    <!-- 1 HOOK -->
+    <div class="sc" id="s1">
+      <div class="hud"><span class="l">KES · HULU TERENGGANU</span><span class="r hot">● 13 DIS 2026</span></div>
+      <div class="el" style="left:0;right:0;top:420px;text-align:center">
+        <div class="tag hot" id="h-tag">MASA TERSISA</div>
+        <div class="big" id="h-clk" style="font-size:186px;color:var(--hot);margin-top:30px;text-shadow:0 0 60px rgba(255,59,48,.65)">13:00:00</div>
+        <div style="width:760px;height:14px;background:#1B222B;border-radius:7px;margin:40px auto 0;overflow:hidden"><div id="h-bar" style="width:100%;height:100%;background:var(--hot);transform-origin:0 50%"></div></div>
+      </div>
+      <div class="el" id="h-t1" style="left:0;right:0;top:850px;text-align:center;font:800 120px/.94 Inter;letter-spacing:-4px">BUDAK</div>
+      <div class="el hot" id="h-t2" style="left:0;right:0;top:963px;text-align:center;font:800 120px/.94 Inter;letter-spacing:-4px">4 TAHUN.</div>
+    </div>
+
+    <!-- 2 MAP: LOKASI (overlay) -->
+    <div class="sc" id="s2">
+      <div class="hud"><span class="l">LOKASI KEJADIAN</span><span class="r hot">● JUM 20:00</span></div>
+      <div class="title" id="m-t">AJIL,<br><span class="hot">HULU TRG.</span></div>
+      <div class="news" id="m-news" style="top:820px"><div class="hd"><b>SINAR HARIAN</b><i>13 DIS 2026</i></div><div class="bd">Budak empat tahun maut <mark>usus pecah</mark> disyaki didera bapa tiri<div class="ft">Tajuk asal · sinarharian.com.my</div></div></div>
+    </div>
+
+    <!-- 3 DAKWAAN -->
+    <div class="sc" id="s3">
+      <div class="hud"><span class="l">DAKWAAN · KETERANGAN SAKSI</span><span class="r hot">▲ KES 302</span></div>
+      <div class="title" id="d-t">APA YANG<br><span class="hot">DIDAKWA.</span></div>
+      <div class="row" id="d-r1" style="top:560px"><div class="n">01</div><div><div class="t">DITUMBUK</div></div></div>
+      <div class="row" id="d-r2" style="top:745px"><div class="n">02</div><div><div class="t">DIPIJAK</div><div class="s" id="d-s2">PERUT &amp; BELAKANG</div></div></div>
+      <div class="row" id="d-r3" style="top:930px"><div class="n">03</div><div><div class="t" id="d-t3">KEPALA DIKETUK</div><div class="s" id="d-s3">BATU TUNGKU</div></div></div>
+      <div class="stamp" id="d-st" style="right:70px;top:300px;font-size:52px">DIDAKWA</div>
+    </div>
+
+    <!-- 4 SAKSI -->
+    <div class="sc" id="s4">
+      <div class="hud"><span class="l">SAKSI KEJADIAN</span><span class="r hot">● BAWAH UMUR</span></div>
+      <div class="el" style="left:0;right:0;top:330px;text-align:center">
+        <svg id="k-eye" width="300" height="170" viewBox="0 0 300 170" fill="none" stroke="#E9EEF3" stroke-width="7"><path d="M12 85 Q150 -20 288 85 Q150 190 12 85Z"/><circle cx="150" cy="85" r="40"/><circle cx="150" cy="85" r="12" fill="#FF3B30" stroke="none"/></svg>
+        <div class="big" id="k-n" style="font-size:330px;line-height:1;margin-top:20px">0</div>
+        <div class="big dim" id="k-u" style="font-size:44px;letter-spacing:6px">TAHUN</div>
+        <div style="margin-top:40px"><span class="tag hot" id="k-tag">SAKSI: KAKAK</span></div>
+      </div>
+    </div>
+
+    <!-- 5 MAP: MALAM -> HOSPITAL (overlay) -->
+    <div class="sc" id="s5">
+      <div class="hud"><span class="l">GARIS MASA</span><span class="r hot">▲ KRITIKAL</span></div>
+      <div class="el" style="right:80px;top:250px;text-align:right">
+        <div class="big dim" id="c-day" style="font-size:28px;letter-spacing:3px">JUM · 11 DIS</div>
+        <div class="big" id="c-clk" style="font-size:150px;line-height:1;color:var(--hot);text-shadow:0 0 40px rgba(255,59,48,.6)">20:00</div>
+        <div class="big" id="c-lab" style="font-size:28px;letter-spacing:2px;margin-top:8px">MENANGIS KESAKITAN</div>
+      </div>
+      <div class="photo" id="c-ph" style="top:760px;height:340px"><img id="c-img" src="assets/photos/hospital-hulu-terengganu.jpg" style="object-position:50% 55%"><div class="lb">HOSPITAL HULU TERENGGANU<small>FOTO SEBENAR · WIKI FARAZI / CC0</small></div></div>
+    </div>
+
+    <!-- 6 BEDAH SIASAT -->
+    <div class="sc" id="s6">
+      <div class="hud"><span class="l">LAPORAN BEDAH SIASAT</span><span class="r hot">● FORENSIK</span></div>
+      <div class="title" id="b-t">PUNCA<br><span class="hot">KEMATIAN.</span></div>
+      <div class="el" id="b-card" style="left:80px;right:80px;top:600px;border:2px solid var(--line);border-radius:16px;padding:20px 40px;background:rgba(14,18,24,.85)">
+        <div class="field" id="b-f0"><span>MANGSA</span>LELAKI · 4 THN</div>
+        <div class="field" id="b-f1"><span>PUNCA</span><b class="hot">USUS TERPUTUS</b></div>
+        <div class="field" id="b-f2"><span>SEBAB</span>HENTAKAN OBJEK TUMPUL</div>
+        <div class="field" id="b-f3"><span>LOKASI</span>PERUT</div>
+        <div class="field" id="b-f4" style="border:0"><span>TEMPOH</span>≤ 2 HARI SEBELUM</div>
+      </div>
+    </div>
+
+    <!-- 7 SUSPEK -->
+    <div class="sc" id="s7">
+      <div class="hud"><span class="l">SUSPEK · DITAHAN</span><span class="r hot">▲ 12 DIS · 16:00</span></div>
+      <div class="title" id="p-t">BAPA<br><span class="hot">TIRI.</span></div>
+      <div class="el" id="p-sil" style="right:80px;top:250px;width:260px;height:320px;border:2px solid var(--line);border-radius:14px;background:#0e1218;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+        <svg width="220" height="270" viewBox="0 0 220 270"><circle cx="110" cy="95" r="62" fill="#2A3440"/><path d="M10 270 Q10 170 110 170 Q210 170 210 270Z" fill="#2A3440"/><text x="110" y="118" text-anchor="middle" font-family="Mono" font-weight="700" font-size="70" fill="#6B7785">?</text></svg>
+      </div>
+      <div class="el" style="left:80px;right:80px;top:640px">
+        <div class="field" id="p-f0"><span>UMUR</span><b class="big" id="p-age" style="font-size:60px">0</b></div>
+        <div class="field" id="p-f1"><span>STATUS</span><b>DITAHAN</b></div>
+        <div class="field" id="p-f2"><span>UJIAN AIR KENCING</span><b class="hot" id="p-pos">+ METHAMPHETAMINE</b></div>
+        <div class="field" id="p-f3" style="border:0"><span>REKOD LAMPAU</span><b class="big hot" style="font-size:60px"><span id="p-two" style="display:inline-block;color:var(--hot)">2</span> <small id="p-dd" style="font-size:30px;color:var(--hot)">DADAH</small></b></div>
+      </div>
+    </div>
+
+    <!-- 8 SEKSYEN 302 -->
+    <div class="sc" id="s8">
+      <div class="hud"><span class="l">BELUM DITUDUH DI MAHKAMAH</span><span class="r hot">● SIASATAN</span></div>
+      <div class="el" style="left:0;right:0;top:250px;text-align:center">
+        <div class="big dim" id="l-sek" style="font-size:44px;letter-spacing:8px">SEKSYEN</div>
+        <div class="big" id="l-302" style="font-size:340px;line-height:1;color:var(--hot);text-shadow:0 0 60px rgba(255,59,48,.6)">302</div>
+        <div id="l-bun" style="font:800 80px Inter;letter-spacing:4px;margin-top:10px">BUNUH</div>
+      </div>
+      <div class="stamp" id="l-st" style="left:230px;top:780px;font-size:46px">SIASATAN BERJALAN</div>
+      <div class="news" id="l-news" style="top:925px"><div class="hd"><b>HARIAN METRO</b><i>13 DIS 2026</i></div><div class="bd" style="font-size:42px">Kanak-kanak maut dipercayai didera, <mark>bapa tiri direman</mark><div class="ft">Tajuk asal · hmetro.com.my</div></div></div>
+    </div>
+
+    <!-- 9 PENUTUP -->
+    <div class="sc" id="s9">
+      <div class="hud"><span class="l">TANDA-TANDA DERA</span><span class="r ice">● BANTUAN 24 JAM</span></div>
+      <div class="title" id="e-t0">KALAU<br><span class="ice">KAU NAMPAK…</span></div>
+      <div class="title" id="e-t">JANGAN<br><span class="ice">DIAM.</span></div>
+      <div class="el" style="left:80px;right:80px;top:560px;font:700 44px Mono;line-height:1.9">
+        <div id="e-c0"><span class="ice">✓</span> selalu lebam</div>
+        <div id="e-c1"><span class="ice">✓</span> takut nak balik rumah</div>
+        <div id="e-c2"><span class="ice">✓</span> menangis setiap malam</div>
+      </div>
+      <div class="el" id="e-box" style="left:80px;right:80px;top:880px;border:3px solid var(--ice);border-radius:16px;padding:22px 34px;background:rgba(90,209,255,.07)">
+        <div class="big ice" style="font-size:30px;letter-spacing:5px">TALIAN KASIH</div>
+        <div class="big ice" id="e-num" style="font-size:150px;line-height:1.05;text-shadow:0 0 40px rgba(90,209,255,.5);min-height:158px"></div>
+        <div class="big dim" id="e-wa" style="font-size:28px">WhatsApp 019-261 5999 · Kecemasan 999</div>
+      </div>
+    </div>
+
+    <div id="pins"></div>
+    <div id="cap"></div>
+    <div id="scan"></div>
+    <div id="vig"></div>
+    <div id="glitch"><i style="top:420px;height:26px;background:rgba(255,59,48,.55)"></i><i style="top:760px;height:10px;background:rgba(0,229,255,.5)"></i><i style="top:1010px;height:40px;background:rgba(255,255,255,.18)"></i><i style="top:1240px;height:8px;background:rgba(255,42,109,.6)"></i></div>
+    <div id="flash"></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="61.68" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="64.08" data-track-index="6" data-volume="0.5"></audio>
+</div>
+
+<script>
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld;
+  window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, T, CUT, CAPS } from "./assets/story.js";
+
+await Promise.all(["700 40px Inter", "800 40px Inter", "700 20px Mono", "700 40px Serif"].map((f) => document.fonts.load(f)));
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const e4 = (x) => 1 - Math.pow(1 - clamp(x), 4);
+const backOut = (x) => { x = clamp(x); const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = 0.2, fo = 0.2) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+// element helpers (each element uses one of them)
+const fin = (el, t, a, dy = 24, d = 0.3) => { const u = clamp((t - a) / d); el.style.opacity = u; el.style.transform = `translateY(${dy * (1 - eout(u))}px)`; };
+const slam = (el, t, a, s0 = 1.4, d = 0.24, rot = 0) => { const u = clamp((t - a) / d); el.style.opacity = clamp((t - a) / 0.06); el.style.transform = `rotate(${rot}deg) scale(${s0 - (s0 - 1) * e4(u)})`; };
+const slideX = (el, t, a, dx = -40, d = 0.3) => { const u = clamp((t - a) / d); el.style.opacity = u; el.style.transform = `translateX(${dx * (1 - eout(u))}px)`; };
+const shake = (t, a, n = 0.35, amp = 9) => (t > a && t < a + n ? amp * Math.sin((t - a) * 160) * (1 - (t - a) / n) : 0);
+const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+
+// ---------------- globe ----------------
+const W = 1080, H = 1920;
+const g = await createGlobe($("gl"), { W, H, base: "assets/" });
+const ST = (await (await fetch("assets/geo/my-states.json")).json()).features;
+const TRG = ST.find((f) => f.properties.name === "Terengganu");
+const lines = g.layer("states", 4, { lon0: 99, lon1: 105, lat0: 0.8, lat1: 7, ppd: 400 });
+{ const c = lines.ctx; c.lineJoin = "round"; c.strokeStyle = "rgba(233,238,243,.35)"; c.lineWidth = 2; for (const f of ST) { lines.path(f.geometry); c.stroke(); } lines.tex.needsUpdate = true; }
+const fill = g.layer("trg", 5, { lon0: 101.8, lon1: 104, lat0: 3.8, lat1: 6, ppd: 900 });
+{ const L = fill, c = L.ctx; c.save(); L.path(TRG.geometry); c.clip("evenodd");
+  c.fillStyle = "rgba(255,59,48,.18)"; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(255,59,48,.08)"; for (let y = 0; y < L.OH; y += 20) c.fillRect(0, y, L.OW, 6); c.restore();
+  c.shadowColor = "#FF3B30"; c.shadowBlur = 40; c.strokeStyle = "#ff6a5f"; c.lineWidth = 10; L.path(TRG.geometry); c.stroke(); c.shadowBlur = 0; L.tex.needsUpdate = true; }
+fill.mesh.material.opacity = 0;
+const AJIL = [5.082, 103.086], HOSP = [5.0755, 103.0443];
+// camera keys: [t, lat, lon, dist, tilt, yShift]
+const K = [
+  [CUT.s2, 4.2, 104.6, 1.75, 6, 0.04], [T.malam1 + 0.2, 4.75, 102.9, 0.3, 18, 0.09], [CUT.s3, 4.78, 102.95, 0.27, 18, 0.09],
+  [CUT.s5, 4.8, 102.95, 0.3, 18, 0.1], [CUT.s5 + 1.6, 5.02, 103.0, 0.09, 22, 0.1], [CUT.s6, 5.03, 103.02, 0.08, 22, 0.1],
+];
+function cam(t) {
+  const seg = t < (CUT.s3 + CUT.s5) / 2 ? [0, 1, 2] : [3, 4, 5];
+  let i = seg[0]; if (t > K[seg[1]][0]) i = seg[1];
+  const A = K[i], B = K[Math.min(i + 1, seg[2])], u = ease(clamp((t - A[0]) / Math.max(0.01, B[0] - A[0])));
+  const Lp = (k) => A[k] + (B[k] - A[k]) * u;
+  const d = Math.exp(Math.log(A[3]) + (Math.log(B[3]) - Math.log(A[3])) * u);
+  return { lat: Lp(1), lon: Lp(2), dist: d * (1 - 0.02 * Math.sin(t * 0.8)), tilt: Lp(4), yShift: Lp(5) };
+}
+const pinWrap = $("pins");
+const mkPin = (txt, sub, ice, left) => { const e = document.createElement("div"); e.className = "pin";
+  if (left) e.style.flexDirection = "row-reverse";
+  e.innerHTML = `<div class="dot ${ice ? "i" : ""}"></div><div class="lab">${txt}${sub ? `<small class="${ice ? "i" : ""}">${sub}</small>` : ""}</div>`; pinWrap.appendChild(e); return e; };
+const PINS = [
+  { ll: AJIL, el: mkPin("AJIL", "HULU TERENGGANU"), a: T.ajil - 0.1, b: CUT.s3 },
+  { ll: AJIL, el: mkPin("AJIL", "JUM · 8 MLM"), a: CUT.s5 + 1.2, b: CUT.s6 },
+  { ll: HOSP, el: mkPin("HOSPITAL", "SAB · 9 PG", true, true), a: T.hospital - 0.15, b: CUT.s6, left: true },
+];
+
+// ---------------- captions ----------------
+const capEl = $("cap");
+const capBox = CAPS.map((c) => { const box = document.createElement("span"); box.className = "box";
+  const ws = c.w.map((w, i) => { const s = document.createElement("span"); s.className = "w"; s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); box.appendChild(s); return s; });
+  const cur = document.createElement("span"); cur.className = "cur"; cur.textContent = "▌"; box.appendChild(cur); return { box, ws, cur }; });
+const accent = (t) => (t >= CUT.s9 ? "#5AD1FF" : "#FF3B30");
+
+const SC = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].map((id, i, a) => ({ el: $(id), a: CUT[id], b: i + 1 < a.length ? CUT[a[i + 1]] : CUT.end }));
+const CUTS = [CUT.s2, CUT.s3, CUT.s4, CUT.s5, CUT.s6, CUT.s7, CUT.s8, CUT.s9];
+const markSweep = (el, t, a, b) => el.querySelectorAll("mark").forEach((m) => (m.style.backgroundSize = `${100 * clamp((t - a) / (b - a))}% 100%`));
+
+// clock for scene 5: real hours through the night, stops at 09:00
+const CLK = [[CUT.s5, 20 * 60], [T.menangis, 23 * 60 + 40], [T.pagi - 0.2, 30 * 60], [T.dibawa, 31 * 60 + 30], [T.pukul9, 33 * 60]];
+function clockAt(t) {
+  if (t <= CLK[0][0]) return CLK[0][1];
+  for (let i = 0; i < CLK.length - 1; i++) { const [a, va] = CLK[i], [b, vb] = CLK[i + 1]; if (t <= b) return va + (vb - va) * ease(clamp((t - a) / (b - a))); }
+  return CLK[CLK.length - 1][1];
+}
+
+function renderAt(t) {
+  // scene visibility with short fades
+  for (const s of SC) { const k = win(t, s.a, s.b, 0.12, 0.12); s.el.style.display = k > 0 ? "block" : "none"; s.el.style.opacity = s.a === 0 ? (t < s.b ? 1 - clamp((t - s.b + 0.12) / 0.12) : 0) : k; }
+  const map2 = t >= CUT.s2 - 0.05 && t < CUT.s3 + 0.12, map5 = t >= CUT.s5 - 0.05 && t < CUT.s6 + 0.12, mapOn = map2 || map5;
+  $("gl").style.display = mapOn ? "block" : "none"; $("mshade").style.display = mapOn ? "block" : "none";
+  $("dots").style.opacity = mapOn ? 0 : 1;
+  if (mapOn) {
+    g.setView(cam(t));
+    fill.mesh.material.opacity = map2 ? clamp((t - T.malam1) / 0.6) : 0.55;
+    g.render();
+  }
+  for (const p of PINS) {
+    const k = win(t, p.a, p.b, 0.2, 0.1);
+    if (k <= 0 || !mapOn) { p.el.style.display = "none"; continue; }
+    const s = g.project(p.ll[0], p.ll[1]);
+    p.el.style.display = "flex"; p.el.style.left = s.x + "px"; p.el.style.top = s.y + "px"; p.el.style.opacity = k;
+    const sc = 0.6 + 0.4 * backOut((t - p.a) / 0.3);
+    p.el.style.transform = p.left ? `translate(calc(-100% + 16px),-50%) scale(${sc})` : `translate(-16px,-50%) scale(${sc})`;
+    p.el.style.transformOrigin = p.left ? "100% 50%" : "0 50%";
+  }
+  // glows: red for the case, ice for the close
+  const ic = clamp((t - CUT.s9) / 1.2);
+  $("g-hot").style.opacity = 1 - ic; $("g-ice").style.opacity = ic;
+  // glitch on cuts
+  let gl = 0; for (const c of CUTS) if (t > c - 0.05 && t < c + 0.12) gl = 1;
+  $("glitch").style.opacity = gl; $("glitch").style.transform = `translateX(${gl && t % 0.1 > 0.05 ? 18 : 0}px)`;
+  $("flash").style.opacity = 0.35 * win(t, T.pukul9 - 0.02, T.pukul9 + 0.05, 0.02, 0.25);
+  $("fade").style.opacity = clamp((t - (DURATION - 0.5)) / 0.45);
+
+  // ---- 1 HOOK
+  if (t < CUT.s2 + 0.2) {
+    $("h-tag").style.opacity = 1;
+    $("h-clk").style.transform = `scale(${1 + 0.18 * (1 - e4((t - T.j13 + 0.02) / 0.26)) * (t >= T.j13 - 0.02 ? 1 : 0)})`;
+    const left = 13 * 3600 - Math.max(0, t - T.itu);
+    $("h-clk").textContent = `${pad(left / 3600)}:${pad((left % 3600) / 60)}:${pad(left % 60)}`;
+    $("h-clk").style.marginLeft = shake(t, T.j13, 0.35, 10) + "px";
+    $("h-bar").style.transform = `scaleX(${1 - 0.06 * clamp(t / 6.4)})`;
+    fin($("h-t1"), t, T.budak1 - 0.05, 30);
+    slam($("h-t2"), t, T.empat - 0.03, 1.35, 0.24);
+  }
+  // ---- 2 MAP overlay
+  if (map2) {
+    fin($("m-t"), t, T.jumaat, 24);
+    const nk = clamp((t - T.hulu + 0.1) / 0.35); $("m-news").style.opacity = nk; $("m-news").style.transform = `translateY(${60 * (1 - eout(nk))}px)`;
+    markSweep($("m-news"), t, T.hulu + 0.3, T.hulu + 1.0);
+  }
+  // ---- 3 DAKWAAN
+  if (t > CUT.s3 - 0.1 && t < CUT.s4 + 0.2) {
+    fin($("d-t"), t, T.suspek - 0.05, 24);
+    slam($("d-st"), t, T.didakwa2, 1.6, 0.22, -9);
+    slideX($("d-r1"), t, T.menumbuk - 0.05); slideX($("d-r2"), t, T.memijak - 0.05); slideX($("d-r3"), t, T.mengetuk - 0.05);
+    $("d-s2").style.opacity = clamp((t - T.perut + 0.05) / 0.2);
+    $("d-s3").style.opacity = clamp((t - T.batu + 0.05) / 0.2);
+    const r3 = clamp((t - T.batu) / 0.3);
+    $("d-r3").style.borderColor = r3 > 0 ? "#FF3B30" : "#2A3440"; $("d-r3").style.background = `rgba(255,59,48,${0.12 * r3})`;
+    $("d-t3").style.color = r3 > 0 ? "#FF3B30" : "#E9EEF3"; $("d-s3").style.color = r3 > 0 ? "#FF3B30" : "#6B7785";
+  }
+  // ---- 4 SAKSI
+  if (t > CUT.s4 - 0.1 && t < CUT.s5 + 0.2) {
+    fin($("k-eye"), t, T.semua, 16, 0.4);
+    const n = clamp((t - (T.t13 - 0.55)) / 0.55); $("k-n").textContent = Math.round(13 * eout(n));
+    $("k-n").style.opacity = clamp((t - T.depan) / 0.3);
+    $("k-u").style.opacity = clamp((t - T.tahun13 + 0.05) / 0.2);
+    slam($("k-tag"), t, T.kakak - 0.05, 1.3, 0.22);
+  }
+  // ---- 5 MAP overlay: clock + hospital photo
+  if (map5) {
+    const m = clockAt(t), h = Math.floor(m / 60) % 24;
+    $("c-clk").textContent = `${pad(h)}:${pad(m % 60)}`;
+    $("c-day").textContent = m >= 24 * 60 ? "SAB · 12 DIS" : "JUM · 11 DIS";
+    $("c-lab").textContent = t >= T.pukul9 ? "DISAHKAN MENINGGAL" : t >= T.dibawa - 0.1 ? "DIBAWA KE HOSPITAL" : "MENANGIS KESAKITAN";
+    $("c-lab").style.color = t >= T.pukul9 ? "#FF3B30" : "#E9EEF3";
+    const pk = win(t, T.hospital - 0.1, CUT.s6, 0.35, 0.1); $("c-ph").style.opacity = pk; $("c-ph").style.transform = `scale(${0.92 + 0.08 * eout(pk)})`;
+    $("c-img").style.transform = `scale(${1.04 + 0.05 * clamp((t - T.hospital) / 4)})`;
+    $("c-clk").style.transform = `scale(${t >= T.pukul9 ? 1 + 0.12 * (1 - e4((t - T.pukul9) / 0.3)) : 1})`; $("c-clk").style.transformOrigin = "100% 50%";
+  }
+  // ---- 6 BEDAH SIASAT
+  if (t > CUT.s6 - 0.1 && t < CUT.s7 + 0.2) {
+    fin($("b-t"), t, T.bedah - 0.05);
+    fin($("b-card"), t, T.bedah + 0.2, 30);
+    [[0, T.bedah + 0.4], [1, T.terputus - 0.1], [2, T.hentakan - 0.05], [3, T.diperut - 0.05], [4, T.diperut + 0.4]].forEach(([i, a]) => slideX($("b-f" + i), t, a, -20, 0.2));
+    $("b-f1").style.background = `rgba(255,59,48,${0.12 * win(t, T.terputus, CUT.s7, 0.2, 0.1)})`;
+  }
+  // ---- 7 SUSPEK
+  if (t > CUT.s7 - 0.1 && t < CUT.s8 + 0.2) {
+    fin($("p-t"), t, T.bapak2 - 0.05);
+    fin($("p-sil"), t, T.bapak2 + 0.3, 20, 0.4);
+    slideX($("p-f0"), t, T.t32 - 0.15, -20, 0.2); $("p-age").textContent = Math.round(32 * eout((t - T.t32 + 0.1) / 0.5));
+    slideX($("p-f1"), t, T.ditahan - 0.05, -20, 0.2);
+    slideX($("p-f2"), t, T.ujian - 0.05, -20, 0.2);
+    $("p-pos").style.opacity = t < T.positif ? 0 : (t < T.positif + 0.6 ? (Math.floor((t - T.positif) * 10) % 2 ? 0.3 : 1) : 1);
+    slideX($("p-f3"), t, T.rekod - 0.6, -20, 0.2);
+    $("p-two").style.transform = `scale(${t < T.dua ? 0 : 1.6 - 0.6 * e4((t - T.dua) / 0.22)})`;
+    $("p-dd").style.opacity = clamp((t - T.dadah + 0.05) / 0.2);
+  }
+  // ---- 8 SEKSYEN 302
+  if (t > CUT.s8 - 0.1 && t < CUT.s9 + 0.2) {
+    fin($("l-sek"), t, T.seksyen - 0.1, 12);
+    slam($("l-302"), t, T.s302 - 0.03, 1.45, 0.25); $("l-302").style.marginLeft = shake(t, T.s302 + 0.2, 0.3, 9) + "px";
+    fin($("l-bun"), t, T.bunuh - 0.05, 16);
+    const nk = clamp((t - T.bunuh - 0.4) / 0.35); $("l-news").style.opacity = nk; $("l-news").style.transform = `translateY(${60 * (1 - eout(nk))}px)`;
+    markSweep($("l-news"), t, T.bunuh + 0.8, T.bunuh + 1.5);
+    slam($("l-st"), t, T.siasatan - 0.03, 1.7, 0.22, -9);
+  }
+  // ---- 9 PENUTUP
+  if (t > CUT.s9 - 0.1) {
+    const t0 = $("e-t0"); fin(t0, t, T.kalau, 20); if (t > T.jangan - 0.1) t0.style.opacity = 0;
+    slam($("e-t"), t, T.jangan - 0.05, 1.3, 0.25); if (t < T.jangan - 0.05) $("e-t").style.opacity = 0;
+    slideX($("e-c0"), t, T.lebam - 0.15, -20, 0.25); slideX($("e-c1"), t, T.takut - 0.05, -20, 0.25); slideX($("e-c2"), t, T.menangis2 - 0.05, -20, 0.25);
+    fin($("e-box"), t, T.telefon - 0.05, 30, 0.35);
+    $("e-num").textContent = "15999".slice(0, Math.max(0, Math.min(5, Math.floor((t - T.n15999 + 0.05) / 0.16) + 1)));
+    $("e-wa").style.opacity = clamp((t - T.n15999 - 1.2) / 0.3);
+  }
+
+  // ---- captions (terminal typing)
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0) capEl.style.display = "none";
+  else {
+    capEl.style.display = "block";
+    const cb = capBox[ci];
+    if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capEl.appendChild(cb.box); capEl.dataset.i = ci; }
+    const ac = accent(CAPS[ci].a);
+    let last = -1; CAPS[ci].w.forEach((w, j) => { if (t >= w.at - 0.03) last = j; });
+    CAPS[ci].w.forEach((w, j) => { const s = cb.ws[j]; s.style.display = j <= last || j === 0 ? "inline" : "none"; s.style.color = j === last ? ac : "#E9EEF3"; });
+    cb.cur.style.color = ac; cb.cur.style.opacity = Math.floor((t - CAPS[ci].a) / 0.4) % 2 ? 0 : 1;
+  }
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DURATION }, 0);
+window.__timelines["main"] = tl;
+renderAt(0);
+resolveWorld();
+</script>
+</body>
+</html>
