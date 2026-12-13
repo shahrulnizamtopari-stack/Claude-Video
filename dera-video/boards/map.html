@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+:root{--bg:#07090C;--ink:#E9EEF3;--ice:#5AD1FF;--warm:#FF9A3C;--hot:#FF3B30;--dim:#6B7785;--line:#2A3440}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;font-family:Inter;color:var(--ink)}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;filter:saturate(.55) brightness(.8)}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,var(--bg) 0%,rgba(7,9,12,.96) 12%,rgba(7,9,12,.55) 24%,rgba(7,9,12,0) 34%,rgba(7,9,12,0) 56%,rgba(7,9,12,.7) 64%,var(--bg) 72%)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
+#ov{position:absolute;inset:0}
+.hud{position:absolute;left:80px;right:80px;top:196px;display:flex;justify-content:space-between;font:700 28px Mono;color:var(--dim);letter-spacing:2px}
+.title{position:absolute;left:80px;top:250px;font:800 104px/.94 Inter;letter-spacing:-4px}
+.pin{position:absolute;display:flex;align-items:center;gap:16px;transform:translate(-16px,-50%)}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px rgba(255,59,48,.3),0 0 30px var(--hot)}
+.dot.ice{background:var(--ice);box-shadow:0 0 0 6px rgba(90,209,255,.3),0 0 30px var(--ice)}
+.lab{font:700 30px Mono;letter-spacing:2px;background:rgba(7,9,12,.88);border:2px solid var(--line);padding:10px 14px;border-radius:8px;white-space:nowrap}
+.lab small{display:block;font-size:28px;color:var(--hot);margin-top:4px}
+.lab small.ice{color:var(--ice)}
+.cap{position:absolute;left:80px;top:1196px;max-width:920px;font:700 46px/1.25 Mono;background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:18px 24px}
+.cap b{color:var(--hot)} .cap i{font-style:normal;color:var(--hot)}
+.clock{position:absolute;right:80px;top:250px;text-align:right}
+.clock .k{font:700 28px Mono;color:var(--dim);letter-spacing:3px}
+.clock .n{font:700 150px/1 Mono;color:var(--hot);text-shadow:0 0 40px rgba(255,59,48,.6)}
+.note{position:absolute;left:80px;top:1112px;font:700 28px Mono;color:var(--dim);letter-spacing:1px}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="shade"></div><div class="scan"></div>
+<div id="ov"></div>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script type="module">
+import { createGlobe } from "../assets/globe.js";
+const F = +(new URLSearchParams(location.search).get("f") || 1);
+const g = await createGlobe(document.getElementById("gl"), { W: 1080, H: 1920, base: "../assets/" });
+const ST = (await (await fetch("../assets/geo/my-states.json")).json()).features;
+const TRG = ST.find((f) => f.properties.name === "Terengganu");
+const L = g.layer("states", 4, { lon0: 99, lon1: 105, lat0: 0.8, lat1: 7, ppd: 400 });
+function states(fill) {
+  const c = L.ctx; c.lineJoin = "round";
+  c.strokeStyle = "rgba(233,238,243,.35)"; c.lineWidth = 2; for (const f of ST) { L.path(f.geometry); c.stroke(); }
+  c.save(); L.path(TRG.geometry); c.clip("evenodd");
+  c.fillStyle = `rgba(255,59,48,${fill})`; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(255,59,48,.08)"; for (let y = 0; y < L.OH; y += 10) c.fillRect(0, y, L.OW, 3); c.restore();
+  c.shadowColor = "#FF3B30"; c.shadowBlur = 26; c.strokeStyle = "#ff6a5f"; c.lineWidth = 5; L.path(TRG.geometry); c.stroke(); c.shadowBlur = 0;
+  L.tex.needsUpdate = true;
+}
+const ov = document.getElementById("ov");
+const html = (s) => ov.insertAdjacentHTML("beforeend", s);
+function pin(lat, lon, label, sub, ice, left = false, dy = 0) {
+  const p = g.project(lat, lon);
+  html(`<div class="pin" style="left:${p.x}px;top:${p.y + dy}px;${left ? "flex-direction:row-reverse;transform:translate(calc(-100% + 16px),-50%)" : ""}"><div class="dot ${ice ? "ice" : ""}"></div><div class="lab">${label}${sub ? `<small class="${ice ? "ice" : ""}">${sub}</small>` : ""}</div></div>`);
+  return p;
+}
+const AJIL = [5.082, 103.086], HOSP = [5.0755, 103.0443];
+const FR = {
+  // Scene 2: dive from Malaysia to Terengganu, pin Ajil
+  1() {
+    g.setView({ lat: 4.75, lon: 102.9, dist: 0.3, tilt: 18, yShift: 0.09 }); states(.2);
+    html(`<div class="hud"><span>LOKASI KEJADIAN</span><span style="color:var(--hot)">● JUM 20:00</span></div>`);
+    html(`<div class="title">AJIL,<br><span style="color:var(--hot)">HULU TRG.</span></div>`);
+    pin(...AJIL, "AJIL", "HULU TERENGGANU");
+    html(`<div class="cap">Jumaat lepas, kira-kira <b>lapan malam</b>, di Ajil, <i>Hulu Terengganu.</i>▌</div>`);
+  },
+  // Scene 5: close-up, home town -> hospital, clock stops at 09:00
+  2() {
+    g.setView({ lat: 5.02, lon: 103.0, dist: 0.09, tilt: 22, yShift: 0.1 }); states(.1);
+    html(`<div class="hud"><span>GARIS MASA</span><span style="color:var(--hot)">▲ KRITIKAL</span></div>`);
+    html(`<div class="clock"><div class="k">SAB · 12 DIS</div><div class="n">09:00</div></div>`);
+    pin(...AJIL, "AJIL", "JUM · 8 MLM", false, false, 0);
+    pin(...HOSP, "HOSPITAL", "SAB · 9 PG", true, true, 0);
+    html(`<div class="note">20:00 ─ 06:00 ─ 07:30 ─ <span style="color:var(--hot)">09:00</span></div>`);
+    html(`<div class="cap">Kira-kira pukul sembilan, dia disahkan <b>meninggal dunia.</b>▌</div>`);
+  },
+};
+FR[F]();
+g.render();
+document.body.dataset.ready = "1";
+</script></body></html>

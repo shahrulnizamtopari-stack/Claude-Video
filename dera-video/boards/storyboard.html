@@ -1,0 +1,143 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+:root{--bg:#07090C;--ink:#E9EEF3;--ice:#5AD1FF;--warm:#FF9A3C;--hot:#FF3B30;--dim:#6B7785;--line:#2A3440}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111418;font-family:Inter;color:var(--ink);padding:40px;width:1360px}
+h1{font:800 34px Inter;letter-spacing:-.5px}
+.sub{color:#8b96a3;margin:6px 0 10px;font-size:15px;line-height:1.5}
+.rules{color:#c9d0d8;font:700 13px Mono;margin-bottom:28px;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(3,405px);gap:36px 32px}
+.no{font:700 13px Mono;color:#8b96a3;margin:12px 0 4px}
+.vo{font-size:14px;line-height:1.45;color:#d6dde4}
+.fx{font-size:12px;line-height:1.4;color:#7f8b98;margin-top:5px}
+.cell .f{width:405px;height:720px;overflow:hidden;border-radius:6px;position:relative;background:var(--bg)}
+.cell .f>img{width:405px;height:720px;display:block}
+/* each frame is drawn at 1080x1920 and scaled down */
+.S{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.375);transform-origin:0 0;background:var(--bg);overflow:hidden}
+.S::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:36px 36px}
+.S::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px),radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.glow{position:absolute;inset:0}
+.hud{position:absolute;left:80px;right:80px;top:196px;display:flex;justify-content:space-between;font:700 28px Mono;color:var(--dim);letter-spacing:2px;z-index:2}
+.title{position:absolute;left:80px;top:250px;font:800 116px/.94 Inter;letter-spacing:-4px;z-index:2}
+.cap{position:absolute;left:80px;top:1196px;max-width:920px;font:700 46px/1.25 Mono;background:rgba(7,9,12,.84);border:2px solid var(--line);border-radius:12px;padding:18px 24px;z-index:3}
+.cap b{color:var(--hot);font-weight:700}
+.cap.ice b{color:var(--ice)}
+.big{font-family:Mono;font-weight:700}
+.tag{display:inline-block;font:700 28px Mono;letter-spacing:3px;padding:10px 16px;border:2px solid currentColor;border-radius:6px}
+.stamp{position:absolute;font:800 64px Inter;letter-spacing:3px;color:var(--hot);border:7px solid var(--hot);padding:14px 26px;border-radius:12px;transform:rotate(-9deg);z-index:4;background:rgba(7,9,12,.6)}
+.row{position:absolute;left:80px;right:80px;height:150px;border:2px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:30px;padding:0 34px;z-index:2}
+.row .n{font:700 30px Mono;color:var(--dim)}
+.row .t{font:800 52px Inter;letter-spacing:-1px}
+.row .s{font:700 30px Mono;color:var(--dim);margin-top:6px}
+.field{display:flex;justify-content:space-between;border-bottom:2px solid #1B222B;padding:26px 0;font:700 32px Mono}
+.field span{color:var(--dim)}
+</style></head><body>
+<h1>STORYBOARD: "13 JAM"</h1>
+<div class="sub">Kanak-kanak 4 tahun maut dipercayai didera bapa tiri, Ajil, Hulu Terengganu · 1080×1920 · ±55–60 s · READOUT + 2 babak peta satelit 3D ·
+warna: merah sepanjang kes ➜ biru tenang di penutup</div>
+<div class="rules">TIADA NAMA / GAMBAR MANGSA · TIADA BUTIRAN KAKAK 13 THN SELAIN "SAKSI" · SUSPEK SENTIASA "DIDAKWA" · TIADA LAKONAN SEMULA · TIADA BUNYI HENTAKAN PADA BABAK 3</div>
+<div class="grid" id="g"></div>
+<script>
+const S = [];
+const hot = (a=.35, y=45) => `<div class="glow" style="background:radial-gradient(circle at 50% ${y}%,rgba(255,59,48,${a}) 0,transparent 55%)"></div>`;
+const ice = (a=.3, y=45) => `<div class="glow" style="background:radial-gradient(circle at 50% ${y}%,rgba(90,209,255,${a}) 0,transparent 55%)"></div>`;
+const hud = (l, r, c="var(--hot)") => `<div class="hud"><span>${l}</span><span style="color:${c}">${r}</span></div>`;
+const cap = (t, cls="") => `<div class="cap ${cls}">${t}▌</div>`;
+
+S.push({t:"01 · 0:00–0:06 · HOOK", vo:"“Tiga belas jam. Itu je masa yang tinggal untuk budak empat tahun ni, lepas dia didakwa dipukul bapa tiri sendiri.”",
+fx:"Jam 13:00:00 slam masuk dengan glitch RGB, terus kira turun (detik jam perlahan, macam degupan). ‘4 TAHUN’ ditaip di bawah. Bar masa menyusut.",
+html:`${hot(.32,40)}${hud("KES · HULU TERENGGANU","● 13 DIS 2026")}
+<div style="position:absolute;left:0;right:0;top:420px;text-align:center;z-index:2">
+ <div class="tag" style="color:var(--hot)">MASA TERSISA</div>
+ <div class="big" style="font-size:220px;color:var(--hot);margin-top:30px;text-shadow:0 0 60px rgba(255,59,48,.65)">13:00:00</div>
+ <div style="width:760px;height:14px;background:#1B222B;border-radius:7px;margin:40px auto 0;overflow:hidden"><div style="width:100%;height:100%;background:var(--hot)"></div></div>
+ <div style="font:800 120px/.94 Inter;letter-spacing:-4px;margin-top:110px">BUDAK<br><span style="color:var(--hot)">4 TAHUN.</span></div>
+</div>${cap("Tiga belas jam. Itu je masa yang <b>tinggal</b>")}`});
+
+S.push({t:"02 · 0:06–0:11 · PETA: LOKASI", img:"map-01.png", vo:"“Jumaat lepas, kira-kira lapan malam, di Ajil, Hulu Terengganu.”",
+fx:"PETA: kamera junam dari glob ➜ Semenanjung ➜ Terengganu. Sempadan negeri menyala merah, pin ‘AJIL’ jatuh (ping). HUD ‘JUM 20:00’. Pin pada pekan sahaja, bukan rumah."});
+
+S.push({t:"03 · 0:11–0:19 · DAKWAAN", vo:"“Suspek didakwa menumbuk mangsa, memijak perut dan belakangnya, dan mengetuk kepalanya dengan batu tungku.”",
+fx:"Tiga baris ditaip ikut perkataan VO (bunyi kekunci sahaja, tiada hentakan). Cop ‘DIDAKWA’ sudut kanan. Latar gelap, tiada ilustrasi.",
+html:`${hot(.22,55)}${hud("DAKWAAN · KETERANGAN SAKSI","▲ KES 302")}
+<div class="title">APA YANG<br><span style="color:var(--hot)">DIDAKWA.</span></div>
+${[["01","DITUMBUK",""],["02","DIPIJAK","PERUT & BELAKANG"],["03","KEPALA DIKETUK","BATU TUNGKU"]].map((r,i)=>`
+<div class="row" style="top:${560+i*185}px;${i==2?'border-color:var(--hot);background:rgba(255,59,48,.10)':''}">
+ <div class="n">${r[0]}</div><div><div class="t" style="${i==2?'color:var(--hot)':''}">${r[1]}</div>${r[2]?`<div class="s">${r[2]}</div>`:''}</div></div>`).join('')}
+<div class="stamp" style="right:70px;top:300px;font-size:52px">DIDAKWA</div>
+${cap("dan mengetuk kepalanya dengan <b>batu tungku.</b>")}`});
+
+S.push({t:"04 · 0:19–0:23 · SAKSI", vo:"“Semua tu berlaku depan mata kakaknya, yang baru tiga belas tahun.”",
+fx:"Nombor 13 kira naik 0 ➜ 13, ikon mata bergaris nipis. Senyap seketika selepas ayat ni (rehat 0.4 s).",
+html:`${hot(.18,45)}${hud("SAKSI KEJADIAN","● BAWAH UMUR")}
+<div style="position:absolute;left:0;right:0;top:330px;text-align:center;z-index:2">
+ <svg width="300" height="170" viewBox="0 0 300 170" fill="none" stroke="#E9EEF3" stroke-width="7"><path d="M12 85 Q150 -20 288 85 Q150 190 12 85Z"/><circle cx="150" cy="85" r="40"/><circle cx="150" cy="85" r="12" fill="#FF3B30" stroke="none"/></svg>
+ <div class="big" style="font-size:330px;line-height:1;color:var(--ink);margin-top:20px">13</div>
+ <div class="big" style="font-size:44px;letter-spacing:6px;color:var(--dim)">TAHUN</div>
+ <div class="tag" style="color:var(--hot);margin-top:40px">SAKSI: KAKAK</div>
+</div>${cap("berlaku depan mata <b>kakaknya</b>")}`});
+
+S.push({t:"05 · 0:23–0:33 · PETA: MALAM ➜ HOSPITAL", img:"map-02.png", vo:"“Sepanjang malam dia dilaporkan menangis menahan sakit. Pagi Sabtu, dia dibawa ke hospital. Kira-kira pukul sembilan, dia disahkan meninggal dunia.”",
+fx:"PETA dekat: langit peta gelap (malam). Jam laju 20:00 ➜ 06:00 ➜ 07:30, garis bertitik dari pin Ajil ke pin Hospital. Jam berhenti pada 09:00, skrin berkelip sekali, semua bunyi mati 1 saat."});
+
+S.push({t:"06 · 0:33–0:38 · BEDAH SIASAT", vo:"“Bedah siasat dapati ususnya terputus, akibat hentakan objek tumpul di perut.”",
+fx:"Kad laporan ditaip baris demi baris (bunyi printer/kekunci halus). Baris ‘USUS TERPUTUS’ diserlah merah. Tiada gambar badan.",
+html:`${hot(.2,50)}${hud("LAPORAN BEDAH SIASAT","● FORENSIK")}
+<div class="title">PUNCA<br><span style="color:var(--hot)">KEMATIAN.</span></div>
+<div style="position:absolute;left:80px;right:80px;top:600px;border:2px solid var(--line);border-radius:16px;padding:20px 40px;background:rgba(14,18,24,.85);z-index:2">
+ <div class="field"><span>MANGSA</span>LELAKI · 4 THN</div>
+ <div class="field" style="color:var(--hot)"><span>PUNCA</span>USUS TERPUTUS</div>
+ <div class="field"><span>SEBAB</span>HENTAKAN OBJEK TUMPUL</div>
+ <div class="field"><span>LOKASI</span>PERUT</div>
+ <div class="field" style="border:0"><span>TEMPOH</span>≤ 2 HARI SEBELUM</div>
+</div>${cap("ususnya <b>terputus,</b> akibat hentakan")}`});
+
+S.push({t:"07 · 0:38–0:46 · SUSPEK", vo:"“Bapa tirinya, tiga puluh dua tahun, ditahan petang itu juga. Ujian air kencing positif syabu, dan dia ada dua rekod lampau kes dadah.”",
+fx:"Siluet tanpa wajah (bukan gambar suspek). Medan kad muncul ikut VO: 32 kira naik, ‘POSITIF’ berkelip merah, ‘2’ slam masuk. Bunyi beep pada setiap medan.",
+html:`${hot(.25,40)}${hud("SUSPEK · DITAHAN","▲ 12 DIS · 16:00")}
+<div class="title">BAPA<br><span style="color:var(--hot)">TIRI.</span></div>
+<div style="position:absolute;right:80px;top:250px;width:260px;height:320px;border:2px solid var(--line);border-radius:14px;background:#0e1218;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+ <svg width="220" height="270" viewBox="0 0 220 270"><circle cx="110" cy="95" r="62" fill="#2A3440"/><path d="M10 270 Q10 170 110 170 Q210 170 210 270Z" fill="#2A3440"/><text x="110" y="118" text-anchor="middle" font-family="Mono" font-weight="700" font-size="70" fill="#6B7785">?</text></svg></div>
+<div style="position:absolute;left:80px;right:80px;top:640px;z-index:2">
+ <div class="field"><span>UMUR</span><b class="big" style="font-size:60px">32</b></div>
+ <div class="field"><span>UJIAN AIR KENCING</span><b style="color:var(--hot)">+ METHAMPHETAMINE</b></div>
+ <div class="field"><span>REKOD LAMPAU</span><b class="big" style="font-size:60px;color:var(--hot)">2 <small style="font-size:30px">DADAH</small></b></div>
+ <div class="field" style="border:0"><span>STATUS</span><b>DITAHAN · DIREMAN</b></div>
+</div>${cap("Ujian air kencing positif <b>syabu,</b>")}`});
+
+S.push({t:"08 · 0:46–0:51 · SEKSYEN 302", vo:"“Kes disiasat bawah Seksyen tiga ratus dua, iaitu bunuh. Siasatan masih berjalan.”",
+fx:"‘302’ slam masuk (impak rendah, satu-satunya). Cop ‘SIASATAN BERJALAN’ hentak (thunk). Nota kecil: suspek belum dituduh di mahkamah.",
+html:`${hot(.3,42)}${hud("KANUN KESEKSAAN","● SIASATAN")}
+<div style="position:absolute;left:0;right:0;top:360px;text-align:center;z-index:2">
+ <div class="big" style="font-size:44px;letter-spacing:8px;color:var(--dim)">SEKSYEN</div>
+ <div class="big" style="font-size:340px;line-height:1;color:var(--hot);text-shadow:0 0 60px rgba(255,59,48,.6)">302</div>
+ <div style="font:800 80px Inter;letter-spacing:4px;margin-top:10px">BUNUH</div>
+</div>
+<div class="stamp" style="left:150px;top:900px">SIASATAN BERJALAN</div>
+<div style="position:absolute;left:80px;top:1110px;font:700 28px Mono;color:var(--dim);z-index:2">Suspek belum dituduh di mahkamah.</div>
+${cap("Siasatan masih <b>berjalan.</b>")}`});
+
+S.push({t:"09 · 0:51–1:02 · PENUTUP (TENANG)", vo:"“Kalau kau nampak budak yang selalu lebam, takut nak balik rumah, atau menangis setiap malam, jangan diam. Telefon Talian Kasih, satu lima sembilan sembilan sembilan. Satu panggilan boleh selamatkan satu nyawa.”",
+fx:"Warna beralih merah ➜ biru (glow crossfade). Tanda ✓ muncul satu-satu ikut VO. 15999 ditaip besar. Ayat akhir kekal 2+ s, nada lembut. Tiada muzik dramatik.",
+html:`${ice(.28,62)}${hud("TANDA-TANDA DERA","● BANTUAN 24 JAM","var(--ice)")}
+<div class="title">JANGAN<br><span style="color:var(--ice)">DIAM.</span></div>
+<div style="position:absolute;left:80px;right:80px;top:560px;z-index:2;font:700 44px Mono;line-height:1.9">
+ <div><span style="color:var(--ice)">✓</span> selalu lebam</div>
+ <div><span style="color:var(--ice)">✓</span> takut nak balik rumah</div>
+ <div><span style="color:var(--ice)">✓</span> menangis setiap malam</div>
+</div>
+<div style="position:absolute;left:80px;right:80px;top:880px;z-index:2;border:3px solid var(--ice);border-radius:16px;padding:22px 34px;background:rgba(90,209,255,.07)">
+ <div class="big" style="font-size:30px;letter-spacing:5px;color:var(--ice)">TALIAN KASIH</div>
+ <div class="big" style="font-size:150px;line-height:1.05;color:var(--ice);text-shadow:0 0 40px rgba(90,209,255,.5)">15999</div>
+ <div class="big" style="font-size:28px;color:var(--dim)">WhatsApp 019-261 5999 · Kecemasan 999</div>
+</div>${cap("Satu panggilan boleh selamatkan <b>satu nyawa.</b>","ice")}`});
+
+document.getElementById("g").innerHTML = S.map(s => `<div class="cell">
+ <div class="f">${s.img ? `<img src="${s.img}">` : `<div class="S">${s.html}</div>`}</div>
+ <div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join("");
+</script></body></html>
