@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<title>Cover - Satu Kata #01 Qarib</title>
+<style>
+  @font-face { font-family: "Amiri Quran"; src: url(assets/fonts/AmiriQuran-400-arabic.woff2) format("woff2"); }
+  @font-face { font-family: "Literata"; font-weight: 500 700; src: url(assets/fonts/Literata-500-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Jakarta"; font-weight: 500 800; src: url(assets/fonts/PlusJakartaSans-500-latin.woff2) format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #grain { position: absolute; inset: 0; opacity: .10; mix-blend-mode: overlay; background-size: 256px; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 50%, rgba(5,8,12,.6) 100%); }
+  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(to bottom, rgba(10,12,16,0), rgba(10,12,16,.85) 45%, rgba(10,12,16,.95)); }
+  #ar { position: absolute; top: 345px; left: 0; right: 0; text-align: center; direction: rtl; font: 400 230px/1.3 "Amiri Quran", serif; color: #fff3d6;
+        text-shadow: 0 0 40px rgba(242,181,68,.75), 0 0 90px rgba(242,181,68,.45), 0 4px 0 rgba(0,0,0,.35); }
+  #ar span { position: relative; display: inline-block; }
+  #ar svg { position: absolute; left: -60px; top: 40px; width: calc(100% + 120px); height: 90%; overflow: visible; }
+  #series { position: absolute; top: 255px; left: 0; right: 0; text-align: center; font: 800 28px/1 Jakarta, sans-serif; letter-spacing: .3em; color: rgba(239,228,204,.85); }
+  #txt { position: absolute; left: 70px; right: 70px; top: 1290px; text-align: center; color: #efe4cc; }
+  #txt .a { font: 700 54px/1.2 Jakarta, sans-serif; color: rgba(239,228,204,.88); }
+  #txt h1 { margin: 12px 0 0; font: 700 112px/1.02 Literata, serif; letter-spacing: -.015em; text-shadow: 0 4px 30px rgba(0,0,0,.8); }
+  #txt h1 em { font-style: normal; color: #f2b544; position: relative; }
+  #txt h1 em svg { position: absolute; left: -3%; width: 106%; bottom: -16px; height: 28px; overflow: visible; }
+  #chip { position: absolute; top: 1610px; left: 0; right: 0; display: flex; justify-content: center; }
+  #chip div { font: 600 28px/1 Literata, serif; letter-spacing: .14em; color: #efe4cc; padding: 14px 24px 13px; border: 2px solid rgba(242,181,68,.75); border-radius: 6px; background: rgba(15,26,36,.6); }
+  #chip b { color: #f2b544; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="grain"></div><div id="vig"></div><div id="shade"></div>
+  <div id="series">SATU KATA &nbsp;·&nbsp; #01</div>
+  <div id="ar"><span>قَرِيبٌ<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M18 58 C 10 22, 70 6, 120 10 C 182 15, 196 52, 168 78 C 140 98, 40 96, 22 70 C 14 58, 30 40, 52 34" fill="none" stroke="#f2b544" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></div>
+  <div id="txt">
+    <div class="a">Soalan ni, Allah jawab</div>
+    <h1><em>sendiri.<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 12 C 25 6, 60 16, 98 8" stroke="#f2b544" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/></svg></em></h1>
+  </div>
+  <div id="chip"><div><b>AL-BAQARAH</b> 2:186</div></div>
+</div>
+<script type="module">
+import { createWorld } from "./assets/world.js";
+const world = createWorld(document.getElementById("c"), 1080, 1920);
+{ const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const im = g.createImageData(256, 256);
+  let s = 9; for (let i = 0; i < im.data.length; i += 4) { s = (s * 1664525 + 1013904223) >>> 0; const v = s >>> 24; im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; }
+  g.putImageData(im, 0, 0); document.getElementById("grain").style.backgroundImage = `url(${c.toDataURL()})`; }
+window.__renderAt = async (t) => { await document.fonts.ready; world.render(t, 1, { push: 0.55, ly: 0.05, dz: 0 }); };
+await window.__renderAt(0);
+</script>
+</body>
+</html>
