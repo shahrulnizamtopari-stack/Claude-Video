@@ -1,0 +1,297 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter Medium,59,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.4,0,1,0,0,2,44,64,556,1
+Style: Halo,Inter Medium,59,&HFF000000,&HFF000000,&H50000000,&HFF000000,0,0,0,0,100,100,0.4,0,1,14,0,2,44,64,556,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:00.35,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Thailand satu-satunya negara
+Dialogue: 1,0:00:00.05,0:00:00.35,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Thailand{\c&HFFFFFF&} satu-satunya negara
+Dialogue: 0,0:00:00.35,0:00:01.10,Halo,,0,0,0,,{\blur9}Thailand satu-satunya negara
+Dialogue: 1,0:00:00.35,0:00:01.10,Sub,,0,0,0,,Thailand {\c&H8AD6F2&}satu-satunya{\c&HFFFFFF&} negara
+Dialogue: 0,0:00:01.10,0:00:01.56,Halo,,0,0,0,,{\blur9}Thailand satu-satunya negara
+Dialogue: 1,0:00:01.10,0:00:01.56,Sub,,0,0,0,,Thailand satu-satunya {\c&H8AD6F2&}negara{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.56,0:00:01.86,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:01.56,0:00:01.86,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Asia{\c&HFFFFFF&} Tenggara yang tak pernah dijajah
+Dialogue: 0,0:00:01.86,0:00:02.31,Halo,,0,0,0,,{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:01.86,0:00:02.31,Sub,,0,0,0,,Asia {\c&H8AD6F2&}Tenggara{\c&HFFFFFF&} yang tak pernah dijajah
+Dialogue: 0,0:00:02.31,0:00:02.46,Halo,,0,0,0,,{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:02.31,0:00:02.46,Sub,,0,0,0,,Asia Tenggara {\c&H8AD6F2&}yang{\c&HFFFFFF&} tak pernah dijajah
+Dialogue: 0,0:00:02.46,0:00:02.61,Halo,,0,0,0,,{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:02.46,0:00:02.61,Sub,,0,0,0,,Asia Tenggara yang {\c&H8AD6F2&}tak{\c&HFFFFFF&} pernah dijajah
+Dialogue: 0,0:00:02.61,0:00:02.92,Halo,,0,0,0,,{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:02.61,0:00:02.92,Sub,,0,0,0,,Asia Tenggara yang tak {\c&H8AD6F2&}pernah{\c&HFFFFFF&} dijajah
+Dialogue: 0,0:00:02.92,0:00:03.81,Halo,,0,0,0,,{\blur9}Asia Tenggara yang tak pernah dijajah
+Dialogue: 1,0:00:02.92,0:00:03.81,Sub,,0,0,0,,Asia Tenggara yang tak pernah {\c&H8AD6F2&}dijajah{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.81,0:00:04.10,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tapi untuk kekal bebas
+Dialogue: 1,0:00:03.81,0:00:04.10,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tapi{\c&HFFFFFF&} untuk kekal bebas
+Dialogue: 0,0:00:04.10,0:00:04.38,Halo,,0,0,0,,{\blur9}Tapi untuk kekal bebas
+Dialogue: 1,0:00:04.10,0:00:04.38,Sub,,0,0,0,,Tapi {\c&H8AD6F2&}untuk{\c&HFFFFFF&} kekal bebas
+Dialogue: 0,0:00:04.38,0:00:04.67,Halo,,0,0,0,,{\blur9}Tapi untuk kekal bebas
+Dialogue: 1,0:00:04.38,0:00:04.67,Sub,,0,0,0,,Tapi untuk {\c&H8AD6F2&}kekal{\c&HFFFFFF&} bebas
+Dialogue: 0,0:00:04.67,0:00:05.12,Halo,,0,0,0,,{\blur9}Tapi untuk kekal bebas
+Dialogue: 1,0:00:04.67,0:00:05.12,Sub,,0,0,0,,Tapi untuk kekal {\c&H8AD6F2&}bebas{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.12,0:00:05.30,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Siam lepaskan tanah hampir
+Dialogue: 1,0:00:05.12,0:00:05.30,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Siam{\c&HFFFFFF&} lepaskan tanah hampir
+Dialogue: 0,0:00:05.30,0:00:05.83,Halo,,0,0,0,,{\blur9}Siam lepaskan tanah hampir
+Dialogue: 1,0:00:05.30,0:00:05.83,Sub,,0,0,0,,Siam {\c&H8AD6F2&}lepaskan{\c&HFFFFFF&} tanah hampir
+Dialogue: 0,0:00:05.83,0:00:06.19,Halo,,0,0,0,,{\blur9}Siam lepaskan tanah hampir
+Dialogue: 1,0:00:05.83,0:00:06.19,Sub,,0,0,0,,Siam lepaskan {\c&H8AD6F2&}tanah{\c&HFFFFFF&} hampir
+Dialogue: 0,0:00:06.19,0:00:06.54,Halo,,0,0,0,,{\blur9}Siam lepaskan tanah hampir
+Dialogue: 1,0:00:06.19,0:00:06.54,Sub,,0,0,0,,Siam lepaskan tanah {\c&H8AD6F2&}hampir{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.54,0:00:06.90,Halo,,0,0,0,,{\fad(140,0)}{\blur9}seluas Malaysia
+Dialogue: 1,0:00:06.54,0:00:06.90,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}seluas{\c&HFFFFFF&} Malaysia
+Dialogue: 0,0:00:06.90,0:00:07.86,Halo,,0,0,0,,{\blur9}seluas Malaysia
+Dialogue: 1,0:00:06.90,0:00:07.86,Sub,,0,0,0,,seluas {\c&H8AD6F2&}Malaysia{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.86,0:00:07.99,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dan sebahagian tanah tu
+Dialogue: 1,0:00:07.86,0:00:07.99,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dan{\c&HFFFFFF&} sebahagian tanah tu
+Dialogue: 0,0:00:07.99,0:00:08.49,Halo,,0,0,0,,{\blur9}Dan sebahagian tanah tu
+Dialogue: 1,0:00:07.99,0:00:08.49,Sub,,0,0,0,,Dan {\c&H8AD6F2&}sebahagian{\c&HFFFFFF&} tanah tu
+Dialogue: 0,0:00:08.49,0:00:08.75,Halo,,0,0,0,,{\blur9}Dan sebahagian tanah tu
+Dialogue: 1,0:00:08.49,0:00:08.75,Sub,,0,0,0,,Dan sebahagian {\c&H8AD6F2&}tanah{\c&HFFFFFF&} tu
+Dialogue: 0,0:00:08.75,0:00:09.09,Halo,,0,0,0,,{\blur9}Dan sebahagian tanah tu
+Dialogue: 1,0:00:08.75,0:00:09.09,Sub,,0,0,0,,Dan sebahagian tanah {\c&H8AD6F2&}tu{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.09,0:00:09.42,Halo,,0,0,0,,{\fad(140,0)}{\blur9}sekarang dalam Malaysia
+Dialogue: 1,0:00:09.09,0:00:09.42,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}sekarang{\c&HFFFFFF&} dalam Malaysia
+Dialogue: 0,0:00:09.42,0:00:09.64,Halo,,0,0,0,,{\blur9}sekarang dalam Malaysia
+Dialogue: 1,0:00:09.42,0:00:09.64,Sub,,0,0,0,,sekarang {\c&H8AD6F2&}dalam{\c&HFFFFFF&} Malaysia
+Dialogue: 0,0:00:09.64,0:00:10.35,Halo,,0,0,0,,{\blur9}sekarang dalam Malaysia
+Dialogue: 1,0:00:09.64,0:00:10.35,Sub,,0,0,0,,sekarang dalam {\c&H8AD6F2&}Malaysia{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.35,0:00:12.19,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1893
+Dialogue: 1,0:00:10.35,0:00:12.19,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1893{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.19,0:00:12.38,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dua kapal perang Perancis
+Dialogue: 1,0:00:12.19,0:00:12.38,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dua{\c&HFFFFFF&} kapal perang Perancis
+Dialogue: 0,0:00:12.38,0:00:12.75,Halo,,0,0,0,,{\blur9}Dua kapal perang Perancis
+Dialogue: 1,0:00:12.38,0:00:12.75,Sub,,0,0,0,,Dua {\c&H8AD6F2&}kapal{\c&HFFFFFF&} perang Perancis
+Dialogue: 0,0:00:12.75,0:00:13.12,Halo,,0,0,0,,{\blur9}Dua kapal perang Perancis
+Dialogue: 1,0:00:12.75,0:00:13.12,Sub,,0,0,0,,Dua kapal {\c&H8AD6F2&}perang{\c&HFFFFFF&} Perancis
+Dialogue: 0,0:00:13.12,0:00:13.68,Halo,,0,0,0,,{\blur9}Dua kapal perang Perancis
+Dialogue: 1,0:00:13.12,0:00:13.68,Sub,,0,0,0,,Dua kapal perang {\c&H8AD6F2&}Perancis{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.68,0:00:14.05,Halo,,0,0,0,,{\fad(140,0)}{\blur9}rempuh muara Chao Phraya
+Dialogue: 1,0:00:13.68,0:00:14.05,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}rempuh{\c&HFFFFFF&} muara Chao Phraya
+Dialogue: 0,0:00:14.05,0:00:14.42,Halo,,0,0,0,,{\blur9}rempuh muara Chao Phraya
+Dialogue: 1,0:00:14.05,0:00:14.42,Sub,,0,0,0,,rempuh {\c&H8AD6F2&}muara{\c&HFFFFFF&} Chao Phraya
+Dialogue: 0,0:00:14.42,0:00:14.61,Halo,,0,0,0,,{\blur9}rempuh muara Chao Phraya
+Dialogue: 1,0:00:14.42,0:00:14.61,Sub,,0,0,0,,rempuh muara {\c&H8AD6F2&}Chao{\c&HFFFFFF&} Phraya
+Dialogue: 0,0:00:14.61,0:00:15.14,Halo,,0,0,0,,{\blur9}rempuh muara Chao Phraya
+Dialogue: 1,0:00:14.61,0:00:15.14,Sub,,0,0,0,,rempuh muara Chao {\c&H8AD6F2&}Phraya{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.14,0:00:15.30,Halo,,0,0,0,,{\fad(140,0)}{\blur9}dan halakan meriam ke Bangkok
+Dialogue: 1,0:00:15.14,0:00:15.30,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}dan{\c&HFFFFFF&} halakan meriam ke Bangkok
+Dialogue: 0,0:00:15.30,0:00:15.79,Halo,,0,0,0,,{\blur9}dan halakan meriam ke Bangkok
+Dialogue: 1,0:00:15.30,0:00:15.79,Sub,,0,0,0,,dan {\c&H8AD6F2&}halakan{\c&HFFFFFF&} meriam ke Bangkok
+Dialogue: 0,0:00:15.79,0:00:16.12,Halo,,0,0,0,,{\blur9}dan halakan meriam ke Bangkok
+Dialogue: 1,0:00:15.79,0:00:16.12,Sub,,0,0,0,,dan halakan {\c&H8AD6F2&}meriam{\c&HFFFFFF&} ke Bangkok
+Dialogue: 0,0:00:16.12,0:00:16.29,Halo,,0,0,0,,{\blur9}dan halakan meriam ke Bangkok
+Dialogue: 1,0:00:16.12,0:00:16.29,Sub,,0,0,0,,dan halakan meriam {\c&H8AD6F2&}ke{\c&HFFFFFF&} Bangkok
+Dialogue: 0,0:00:16.29,0:00:17.18,Halo,,0,0,0,,{\blur9}dan halakan meriam ke Bangkok
+Dialogue: 1,0:00:16.29,0:00:17.18,Sub,,0,0,0,,dan halakan meriam ke {\c&H8AD6F2&}Bangkok{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.18,0:00:17.50,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Raja Chulalongkorn tak ada pilihan
+Dialogue: 1,0:00:17.18,0:00:17.50,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Raja{\c&HFFFFFF&} Chulalongkorn tak ada pilihan
+Dialogue: 0,0:00:17.50,0:00:18.20,Halo,,0,0,0,,{\blur9}Raja Chulalongkorn tak ada pilihan
+Dialogue: 1,0:00:17.50,0:00:18.20,Sub,,0,0,0,,Raja {\c&H8AD6F2&}Chulalongkorn{\c&HFFFFFF&} tak ada pilihan
+Dialogue: 0,0:00:18.20,0:00:18.30,Halo,,0,0,0,,{\blur9}Raja Chulalongkorn tak ada pilihan
+Dialogue: 1,0:00:18.20,0:00:18.30,Sub,,0,0,0,,Raja Chulalongkorn {\c&H8AD6F2&}tak{\c&HFFFFFF&} ada pilihan
+Dialogue: 0,0:00:18.30,0:00:18.51,Halo,,0,0,0,,{\blur9}Raja Chulalongkorn tak ada pilihan
+Dialogue: 1,0:00:18.30,0:00:18.51,Sub,,0,0,0,,Raja Chulalongkorn tak {\c&H8AD6F2&}ada{\c&HFFFFFF&} pilihan
+Dialogue: 0,0:00:18.51,0:00:19.01,Halo,,0,0,0,,{\blur9}Raja Chulalongkorn tak ada pilihan
+Dialogue: 1,0:00:18.51,0:00:19.01,Sub,,0,0,0,,Raja Chulalongkorn tak ada {\c&H8AD6F2&}pilihan{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.01,0:00:19.19,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Siam serahkan tebing timur
+Dialogue: 1,0:00:19.01,0:00:19.19,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Siam{\c&HFFFFFF&} serahkan tebing timur
+Dialogue: 0,0:00:19.19,0:00:19.74,Halo,,0,0,0,,{\blur9}Siam serahkan tebing timur
+Dialogue: 1,0:00:19.19,0:00:19.74,Sub,,0,0,0,,Siam {\c&H8AD6F2&}serahkan{\c&HFFFFFF&} tebing timur
+Dialogue: 0,0:00:19.74,0:00:20.10,Halo,,0,0,0,,{\blur9}Siam serahkan tebing timur
+Dialogue: 1,0:00:19.74,0:00:20.10,Sub,,0,0,0,,Siam serahkan {\c&H8AD6F2&}tebing{\c&HFFFFFF&} timur
+Dialogue: 0,0:00:20.10,0:00:20.47,Halo,,0,0,0,,{\blur9}Siam serahkan tebing timur
+Dialogue: 1,0:00:20.10,0:00:20.47,Sub,,0,0,0,,Siam serahkan tebing {\c&H8AD6F2&}timur{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.47,0:00:20.83,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Sungai Mekong
+Dialogue: 1,0:00:20.47,0:00:20.83,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Sungai{\c&HFFFFFF&} Mekong
+Dialogue: 0,0:00:20.83,0:00:21.39,Halo,,0,0,0,,{\blur9}Sungai Mekong
+Dialogue: 1,0:00:20.83,0:00:21.39,Sub,,0,0,0,,Sungai {\c&H8AD6F2&}Mekong{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.39,0:00:21.66,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Hari ni
+Dialogue: 1,0:00:21.39,0:00:21.66,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Hari{\c&HFFFFFF&} ni
+Dialogue: 0,0:00:21.66,0:00:21.97,Halo,,0,0,0,,{\blur9}Hari ni
+Dialogue: 1,0:00:21.66,0:00:21.97,Sub,,0,0,0,,Hari {\c&H8AD6F2&}ni{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.97,0:00:22.51,Halo,,0,0,0,,{\fad(140,0)}{\blur9}itulah Laos
+Dialogue: 1,0:00:21.97,0:00:22.51,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}itulah{\c&HFFFFFF&} Laos
+Dialogue: 0,0:00:22.51,0:00:22.87,Halo,,0,0,0,,{\blur9}itulah Laos
+Dialogue: 1,0:00:22.51,0:00:22.87,Sub,,0,0,0,,itulah {\c&H8AD6F2&}Laos{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.87,0:00:23.13,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tiga tahun kemudian
+Dialogue: 1,0:00:22.87,0:00:23.13,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tiga{\c&HFFFFFF&} tahun kemudian
+Dialogue: 0,0:00:23.13,0:00:23.39,Halo,,0,0,0,,{\blur9}Tiga tahun kemudian
+Dialogue: 1,0:00:23.13,0:00:23.39,Sub,,0,0,0,,Tiga {\c&H8AD6F2&}tahun{\c&HFFFFFF&} kemudian
+Dialogue: 0,0:00:23.39,0:00:23.91,Halo,,0,0,0,,{\blur9}Tiga tahun kemudian
+Dialogue: 1,0:00:23.39,0:00:23.91,Sub,,0,0,0,,Tiga tahun {\c&H8AD6F2&}kemudian{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.91,0:00:24.26,Halo,,0,0,0,,{\fad(140,0)}{\blur9}British dan Perancis berjanji
+Dialogue: 1,0:00:23.91,0:00:24.26,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}British{\c&HFFFFFF&} dan Perancis berjanji
+Dialogue: 0,0:00:24.26,0:00:24.44,Halo,,0,0,0,,{\blur9}British dan Perancis berjanji
+Dialogue: 1,0:00:24.26,0:00:24.44,Sub,,0,0,0,,British {\c&H8AD6F2&}dan{\c&HFFFFFF&} Perancis berjanji
+Dialogue: 0,0:00:24.44,0:00:24.96,Halo,,0,0,0,,{\blur9}British dan Perancis berjanji
+Dialogue: 1,0:00:24.44,0:00:24.96,Sub,,0,0,0,,British dan {\c&H8AD6F2&}Perancis{\c&HFFFFFF&} berjanji
+Dialogue: 0,0:00:24.96,0:00:25.88,Halo,,0,0,0,,{\blur9}British dan Perancis berjanji
+Dialogue: 1,0:00:24.96,0:00:25.88,Sub,,0,0,0,,British dan Perancis {\c&H8AD6F2&}berjanji{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.88,0:00:26.24,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:25.88,0:00:26.24,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Lembah{\c&HFFFFFF&} Chao Phraya tak boleh disentuh
+Dialogue: 0,0:00:26.24,0:00:26.43,Halo,,0,0,0,,{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:26.24,0:00:26.43,Sub,,0,0,0,,Lembah {\c&H8AD6F2&}Chao{\c&HFFFFFF&} Phraya tak boleh disentuh
+Dialogue: 0,0:00:26.43,0:00:26.85,Halo,,0,0,0,,{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:26.43,0:00:26.85,Sub,,0,0,0,,Lembah Chao {\c&H8AD6F2&}Phraya{\c&HFFFFFF&} tak boleh disentuh
+Dialogue: 0,0:00:26.85,0:00:27.00,Halo,,0,0,0,,{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:26.85,0:00:27.00,Sub,,0,0,0,,Lembah Chao Phraya {\c&H8AD6F2&}tak{\c&HFFFFFF&} boleh disentuh
+Dialogue: 0,0:00:27.00,0:00:27.29,Halo,,0,0,0,,{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:27.00,0:00:27.29,Sub,,0,0,0,,Lembah Chao Phraya tak {\c&H8AD6F2&}boleh{\c&HFFFFFF&} disentuh
+Dialogue: 0,0:00:27.29,0:00:28.12,Halo,,0,0,0,,{\blur9}Lembah Chao Phraya tak boleh disentuh
+Dialogue: 1,0:00:27.29,0:00:28.12,Sub,,0,0,0,,Lembah Chao Phraya tak boleh {\c&H8AD6F2&}disentuh{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.12,0:00:28.29,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:28.12,0:00:28.29,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Siam{\c&HFFFFFF&} jadi penampan antara dua empayar
+Dialogue: 0,0:00:28.29,0:00:28.62,Halo,,0,0,0,,{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:28.29,0:00:28.62,Sub,,0,0,0,,Siam {\c&H8AD6F2&}jadi{\c&HFFFFFF&} penampan antara dua empayar
+Dialogue: 0,0:00:28.62,0:00:29.12,Halo,,0,0,0,,{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:28.62,0:00:29.12,Sub,,0,0,0,,Siam jadi {\c&H8AD6F2&}penampan{\c&HFFFFFF&} antara dua empayar
+Dialogue: 0,0:00:29.12,0:00:29.62,Halo,,0,0,0,,{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:29.12,0:00:29.62,Sub,,0,0,0,,Siam jadi penampan {\c&H8AD6F2&}antara{\c&HFFFFFF&} dua empayar
+Dialogue: 0,0:00:29.62,0:00:29.79,Halo,,0,0,0,,{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:29.62,0:00:29.79,Sub,,0,0,0,,Siam jadi penampan antara {\c&H8AD6F2&}dua{\c&HFFFFFF&} empayar
+Dialogue: 0,0:00:29.79,0:00:30.66,Halo,,0,0,0,,{\blur9}Siam jadi penampan antara dua empayar
+Dialogue: 1,0:00:29.79,0:00:30.66,Sub,,0,0,0,,Siam jadi penampan antara dua {\c&H8AD6F2&}empayar{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.66,0:00:30.96,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tapi tanah di pinggir
+Dialogue: 1,0:00:30.66,0:00:30.96,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tapi{\c&HFFFFFF&} tanah di pinggir
+Dialogue: 0,0:00:30.96,0:00:31.25,Halo,,0,0,0,,{\blur9}Tapi tanah di pinggir
+Dialogue: 1,0:00:30.96,0:00:31.25,Sub,,0,0,0,,Tapi {\c&H8AD6F2&}tanah{\c&HFFFFFF&} di pinggir
+Dialogue: 0,0:00:31.25,0:00:31.40,Halo,,0,0,0,,{\blur9}Tapi tanah di pinggir
+Dialogue: 1,0:00:31.25,0:00:31.40,Sub,,0,0,0,,Tapi tanah {\c&H8AD6F2&}di{\c&HFFFFFF&} pinggir
+Dialogue: 0,0:00:31.40,0:00:31.89,Halo,,0,0,0,,{\blur9}Tapi tanah di pinggir
+Dialogue: 1,0:00:31.40,0:00:31.89,Sub,,0,0,0,,Tapi tanah di {\c&H8AD6F2&}pinggir{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.89,0:00:32.20,Halo,,0,0,0,,{\fad(140,0)}{\blur9}masih boleh diambil
+Dialogue: 1,0:00:31.89,0:00:32.20,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}masih{\c&HFFFFFF&} boleh diambil
+Dialogue: 0,0:00:32.20,0:00:32.52,Halo,,0,0,0,,{\blur9}masih boleh diambil
+Dialogue: 1,0:00:32.20,0:00:32.52,Sub,,0,0,0,,masih {\c&H8AD6F2&}boleh{\c&HFFFFFF&} diambil
+Dialogue: 0,0:00:32.52,0:00:33.23,Halo,,0,0,0,,{\blur9}masih boleh diambil
+Dialogue: 1,0:00:32.52,0:00:33.23,Sub,,0,0,0,,masih boleh {\c&H8AD6F2&}diambil{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.23,0:00:34.16,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1904
+Dialogue: 1,0:00:33.23,0:00:34.16,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1904{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.16,0:00:34.48,Halo,,0,0,0,,{\fad(140,0)}{\blur9}tebing barat Mekong
+Dialogue: 1,0:00:34.16,0:00:34.48,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}tebing{\c&HFFFFFF&} barat Mekong
+Dialogue: 0,0:00:34.48,0:00:34.79,Halo,,0,0,0,,{\blur9}tebing barat Mekong
+Dialogue: 1,0:00:34.48,0:00:34.79,Sub,,0,0,0,,tebing {\c&H8AD6F2&}barat{\c&HFFFFFF&} Mekong
+Dialogue: 0,0:00:34.79,0:00:35.42,Halo,,0,0,0,,{\blur9}tebing barat Mekong
+Dialogue: 1,0:00:34.79,0:00:35.42,Sub,,0,0,0,,tebing barat {\c&H8AD6F2&}Mekong{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.42,0:00:36.39,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1907
+Dialogue: 1,0:00:35.42,0:00:36.39,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1907{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.39,0:00:37.01,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Battambang dan Siem Reap
+Dialogue: 1,0:00:36.39,0:00:37.01,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Battambang{\c&HFFFFFF&} dan Siem Reap
+Dialogue: 0,0:00:37.01,0:00:37.22,Halo,,0,0,0,,{\blur9}Battambang dan Siem Reap
+Dialogue: 1,0:00:37.01,0:00:37.22,Sub,,0,0,0,,Battambang {\c&H8AD6F2&}dan{\c&HFFFFFF&} Siem Reap
+Dialogue: 0,0:00:37.22,0:00:37.42,Halo,,0,0,0,,{\blur9}Battambang dan Siem Reap
+Dialogue: 1,0:00:37.22,0:00:37.42,Sub,,0,0,0,,Battambang dan {\c&H8AD6F2&}Siem{\c&HFFFFFF&} Reap
+Dialogue: 0,0:00:37.42,0:00:37.89,Halo,,0,0,0,,{\blur9}Battambang dan Siem Reap
+Dialogue: 1,0:00:37.42,0:00:37.89,Sub,,0,0,0,,Battambang dan Siem {\c&H8AD6F2&}Reap{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.89,0:00:38.20,Halo,,0,0,0,,{\fad(140,0)}{\blur9}tempat Angkor Wat berdiri
+Dialogue: 1,0:00:37.89,0:00:38.20,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}tempat{\c&HFFFFFF&} Angkor Wat berdiri
+Dialogue: 0,0:00:38.20,0:00:38.51,Halo,,0,0,0,,{\blur9}tempat Angkor Wat berdiri
+Dialogue: 1,0:00:38.20,0:00:38.51,Sub,,0,0,0,,tempat {\c&H8AD6F2&}Angkor{\c&HFFFFFF&} Wat berdiri
+Dialogue: 0,0:00:38.51,0:00:38.66,Halo,,0,0,0,,{\blur9}tempat Angkor Wat berdiri
+Dialogue: 1,0:00:38.51,0:00:38.66,Sub,,0,0,0,,tempat Angkor {\c&H8AD6F2&}Wat{\c&HFFFFFF&} berdiri
+Dialogue: 0,0:00:38.66,0:00:39.50,Halo,,0,0,0,,{\blur9}tempat Angkor Wat berdiri
+Dialogue: 1,0:00:38.66,0:00:39.50,Sub,,0,0,0,,tempat Angkor Wat {\c&H8AD6F2&}berdiri{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.50,0:00:40.56,Halo,,0,0,0,,{\fad(140,0)}{\blur9}1909
+Dialogue: 1,0:00:39.50,0:00:40.56,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}1909{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.56,0:00:41.11,Halo,,0,0,0,,{\fad(140,0)}{\blur9}giliran British
+Dialogue: 1,0:00:40.56,0:00:41.11,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}giliran{\c&HFFFFFF&} British
+Dialogue: 0,0:00:41.11,0:00:41.64,Halo,,0,0,0,,{\blur9}giliran British
+Dialogue: 1,0:00:41.11,0:00:41.64,Sub,,0,0,0,,giliran {\c&H8AD6F2&}British{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.64,0:00:42.22,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kedah Perlis
+Dialogue: 1,0:00:41.64,0:00:42.22,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kedah{\c&HFFFFFF&} Perlis
+Dialogue: 0,0:00:42.22,0:00:42.85,Halo,,0,0,0,,{\blur9}Kedah Perlis
+Dialogue: 1,0:00:42.22,0:00:42.85,Sub,,0,0,0,,Kedah {\c&H8AD6F2&}Perlis{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.85,0:00:43.26,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kelantan dan Terengganu diserahkan
+Dialogue: 1,0:00:42.85,0:00:43.26,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kelantan{\c&HFFFFFF&} dan Terengganu diserahkan
+Dialogue: 0,0:00:43.26,0:00:43.40,Halo,,0,0,0,,{\blur9}Kelantan dan Terengganu diserahkan
+Dialogue: 1,0:00:43.26,0:00:43.40,Sub,,0,0,0,,Kelantan {\c&H8AD6F2&}dan{\c&HFFFFFF&} Terengganu diserahkan
+Dialogue: 0,0:00:43.40,0:00:43.95,Halo,,0,0,0,,{\blur9}Kelantan dan Terengganu diserahkan
+Dialogue: 1,0:00:43.40,0:00:43.95,Sub,,0,0,0,,Kelantan dan {\c&H8AD6F2&}Terengganu{\c&HFFFFFF&} diserahkan
+Dialogue: 0,0:00:43.95,0:00:44.85,Halo,,0,0,0,,{\blur9}Kelantan dan Terengganu diserahkan
+Dialogue: 1,0:00:43.95,0:00:44.85,Sub,,0,0,0,,Kelantan dan Terengganu {\c&H8AD6F2&}diserahkan{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.85,0:00:45.25,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Sebagai ganti
+Dialogue: 1,0:00:44.85,0:00:45.25,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Sebagai{\c&HFFFFFF&} ganti
+Dialogue: 0,0:00:45.25,0:00:45.76,Halo,,0,0,0,,{\blur9}Sebagai ganti
+Dialogue: 1,0:00:45.25,0:00:45.76,Sub,,0,0,0,,Sebagai {\c&H8AD6F2&}ganti{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.76,0:00:45.91,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Siam dapat pinjaman untuk bina
+Dialogue: 1,0:00:45.76,0:00:45.91,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Siam{\c&HFFFFFF&} dapat pinjaman untuk bina
+Dialogue: 0,0:00:45.91,0:00:46.21,Halo,,0,0,0,,{\blur9}Siam dapat pinjaman untuk bina
+Dialogue: 1,0:00:45.91,0:00:46.21,Sub,,0,0,0,,Siam {\c&H8AD6F2&}dapat{\c&HFFFFFF&} pinjaman untuk bina
+Dialogue: 0,0:00:46.21,0:00:46.66,Halo,,0,0,0,,{\blur9}Siam dapat pinjaman untuk bina
+Dialogue: 1,0:00:46.21,0:00:46.66,Sub,,0,0,0,,Siam dapat {\c&H8AD6F2&}pinjaman{\c&HFFFFFF&} untuk bina
+Dialogue: 0,0:00:46.66,0:00:46.97,Halo,,0,0,0,,{\blur9}Siam dapat pinjaman untuk bina
+Dialogue: 1,0:00:46.66,0:00:46.97,Sub,,0,0,0,,Siam dapat pinjaman {\c&H8AD6F2&}untuk{\c&HFFFFFF&} bina
+Dialogue: 0,0:00:46.97,0:00:47.27,Halo,,0,0,0,,{\blur9}Siam dapat pinjaman untuk bina
+Dialogue: 1,0:00:46.97,0:00:47.27,Sub,,0,0,0,,Siam dapat pinjaman untuk {\c&H8AD6F2&}bina{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.27,0:00:47.72,Halo,,0,0,0,,{\fad(140,0)}{\blur9}landasan kereta api
+Dialogue: 1,0:00:47.27,0:00:47.72,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}landasan{\c&HFFFFFF&} kereta api
+Dialogue: 0,0:00:47.72,0:00:48.18,Halo,,0,0,0,,{\blur9}landasan kereta api
+Dialogue: 1,0:00:47.72,0:00:48.18,Sub,,0,0,0,,landasan {\c&H8AD6F2&}kereta{\c&HFFFFFF&} api
+Dialogue: 0,0:00:48.18,0:00:48.65,Halo,,0,0,0,,{\blur9}landasan kereta api
+Dialogue: 1,0:00:48.18,0:00:48.65,Sub,,0,0,0,,landasan kereta {\c&H8AD6F2&}api{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.65,0:00:49.15,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Patani kekal dalam Siam
+Dialogue: 1,0:00:48.65,0:00:49.15,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Patani{\c&HFFFFFF&} kekal dalam Siam
+Dialogue: 0,0:00:49.15,0:00:49.48,Halo,,0,0,0,,{\blur9}Patani kekal dalam Siam
+Dialogue: 1,0:00:49.15,0:00:49.48,Sub,,0,0,0,,Patani {\c&H8AD6F2&}kekal{\c&HFFFFFF&} dalam Siam
+Dialogue: 0,0:00:49.48,0:00:49.81,Halo,,0,0,0,,{\blur9}Patani kekal dalam Siam
+Dialogue: 1,0:00:49.48,0:00:49.81,Sub,,0,0,0,,Patani kekal {\c&H8AD6F2&}dalam{\c&HFFFFFF&} Siam
+Dialogue: 0,0:00:49.81,0:00:50.32,Halo,,0,0,0,,{\blur9}Patani kekal dalam Siam
+Dialogue: 1,0:00:49.81,0:00:50.32,Sub,,0,0,0,,Patani kekal dalam {\c&H8AD6F2&}Siam{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.32,0:00:50.63,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Lebih 300,000 kilometer
+Dialogue: 1,0:00:50.32,0:00:50.63,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Lebih{\c&HFFFFFF&} 300,000 kilometer
+Dialogue: 0,0:00:50.63,0:00:51.56,Halo,,0,0,0,,{\blur9}Lebih 300,000 kilometer
+Dialogue: 1,0:00:50.63,0:00:51.56,Sub,,0,0,0,,Lebih {\c&H8AD6F2&}300,000{\c&HFFFFFF&} kilometer
+Dialogue: 0,0:00:51.56,0:00:52.18,Halo,,0,0,0,,{\blur9}Lebih 300,000 kilometer
+Dialogue: 1,0:00:51.56,0:00:52.18,Sub,,0,0,0,,Lebih 300,000 {\c&H8AD6F2&}kilometer{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.18,0:00:52.64,Halo,,0,0,0,,{\fad(140,0)}{\blur9}persegi terlepas
+Dialogue: 1,0:00:52.18,0:00:52.64,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}persegi{\c&HFFFFFF&} terlepas
+Dialogue: 0,0:00:52.64,0:00:53.43,Halo,,0,0,0,,{\blur9}persegi terlepas
+Dialogue: 1,0:00:52.64,0:00:53.43,Sub,,0,0,0,,persegi {\c&H8AD6F2&}terlepas{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.43,0:00:53.76,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Tapi Bangkok tak pernah jatuh
+Dialogue: 1,0:00:53.43,0:00:53.76,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Tapi{\c&HFFFFFF&} Bangkok tak pernah jatuh
+Dialogue: 0,0:00:53.76,0:00:54.08,Halo,,0,0,0,,{\blur9}Tapi Bangkok tak pernah jatuh
+Dialogue: 1,0:00:53.76,0:00:54.08,Sub,,0,0,0,,Tapi {\c&H8AD6F2&}Bangkok{\c&HFFFFFF&} tak pernah jatuh
+Dialogue: 0,0:00:54.08,0:00:54.24,Halo,,0,0,0,,{\blur9}Tapi Bangkok tak pernah jatuh
+Dialogue: 1,0:00:54.08,0:00:54.24,Sub,,0,0,0,,Tapi Bangkok {\c&H8AD6F2&}tak{\c&HFFFFFF&} pernah jatuh
+Dialogue: 0,0:00:54.24,0:00:54.56,Halo,,0,0,0,,{\blur9}Tapi Bangkok tak pernah jatuh
+Dialogue: 1,0:00:54.24,0:00:54.56,Sub,,0,0,0,,Tapi Bangkok tak {\c&H8AD6F2&}pernah{\c&HFFFFFF&} jatuh
+Dialogue: 0,0:00:54.56,0:00:55.26,Halo,,0,0,0,,{\blur9}Tapi Bangkok tak pernah jatuh
+Dialogue: 1,0:00:54.56,0:00:55.26,Sub,,0,0,0,,Tapi Bangkok tak pernah {\c&H8AD6F2&}jatuh{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.26,0:00:55.41,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Dan kalau bukan sebab
+Dialogue: 1,0:00:55.26,0:00:55.41,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Dan{\c&HFFFFFF&} kalau bukan sebab
+Dialogue: 0,0:00:55.41,0:00:55.72,Halo,,0,0,0,,{\blur9}Dan kalau bukan sebab
+Dialogue: 1,0:00:55.41,0:00:55.72,Sub,,0,0,0,,Dan {\c&H8AD6F2&}kalau{\c&HFFFFFF&} bukan sebab
+Dialogue: 0,0:00:55.72,0:00:56.02,Halo,,0,0,0,,{\blur9}Dan kalau bukan sebab
+Dialogue: 1,0:00:55.72,0:00:56.02,Sub,,0,0,0,,Dan kalau {\c&H8AD6F2&}bukan{\c&HFFFFFF&} sebab
+Dialogue: 0,0:00:56.02,0:00:56.33,Halo,,0,0,0,,{\blur9}Dan kalau bukan sebab
+Dialogue: 1,0:00:56.02,0:00:56.33,Sub,,0,0,0,,Dan kalau bukan {\c&H8AD6F2&}sebab{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.33,0:00:56.79,Halo,,0,0,0,,{\fad(140,0)}{\blur9}perjanjian tu
+Dialogue: 1,0:00:56.33,0:00:56.79,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}perjanjian{\c&HFFFFFF&} tu
+Dialogue: 0,0:00:56.79,0:00:57.09,Halo,,0,0,0,,{\blur9}perjanjian tu
+Dialogue: 1,0:00:56.79,0:00:57.09,Sub,,0,0,0,,perjanjian {\c&H8AD6F2&}tu{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.09,0:00:57.42,Halo,,0,0,0,,{\fad(140,0)}{\blur9}Kedah dan Kelantan mungkin
+Dialogue: 1,0:00:57.09,0:00:57.42,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}Kedah{\c&HFFFFFF&} dan Kelantan mungkin
+Dialogue: 0,0:00:57.42,0:00:57.58,Halo,,0,0,0,,{\blur9}Kedah dan Kelantan mungkin
+Dialogue: 1,0:00:57.42,0:00:57.58,Sub,,0,0,0,,Kedah {\c&H8AD6F2&}dan{\c&HFFFFFF&} Kelantan mungkin
+Dialogue: 0,0:00:57.58,0:00:58.06,Halo,,0,0,0,,{\blur9}Kedah dan Kelantan mungkin
+Dialogue: 1,0:00:57.58,0:00:58.06,Sub,,0,0,0,,Kedah dan {\c&H8AD6F2&}Kelantan{\c&HFFFFFF&} mungkin
+Dialogue: 0,0:00:58.06,0:00:58.38,Halo,,0,0,0,,{\blur9}Kedah dan Kelantan mungkin
+Dialogue: 1,0:00:58.06,0:00:58.38,Sub,,0,0,0,,Kedah dan Kelantan {\c&H8AD6F2&}mungkin{\c&HFFFFFF&}
+Dialogue: 0,0:00:58.38,0:00:58.70,Halo,,0,0,0,,{\fad(140,0)}{\blur9}masih dalam Thailand hari ni
+Dialogue: 1,0:00:58.38,0:00:58.70,Sub,,0,0,0,,{\fad(140,0)}{\c&H8AD6F2&}masih{\c&HFFFFFF&} dalam Thailand hari ni
+Dialogue: 0,0:00:58.70,0:00:59.02,Halo,,0,0,0,,{\blur9}masih dalam Thailand hari ni
+Dialogue: 1,0:00:58.70,0:00:59.02,Sub,,0,0,0,,masih {\c&H8AD6F2&}dalam{\c&HFFFFFF&} Thailand hari ni
+Dialogue: 0,0:00:59.02,0:00:59.35,Halo,,0,0,0,,{\blur9}masih dalam Thailand hari ni
+Dialogue: 1,0:00:59.02,0:00:59.35,Sub,,0,0,0,,masih dalam {\c&H8AD6F2&}Thailand{\c&HFFFFFF&} hari ni
+Dialogue: 0,0:00:59.35,0:00:59.67,Halo,,0,0,0,,{\blur9}masih dalam Thailand hari ni
+Dialogue: 1,0:00:59.35,0:00:59.67,Sub,,0,0,0,,masih dalam Thailand {\c&H8AD6F2&}hari{\c&HFFFFFF&} ni
+Dialogue: 0,0:00:59.67,0:01:00.07,Halo,,0,0,0,,{\blur9}masih dalam Thailand hari ni
+Dialogue: 1,0:00:59.67,0:01:00.07,Sub,,0,0,0,,masih dalam Thailand hari {\c&H8AD6F2&}ni{\c&HFFFFFF&}
