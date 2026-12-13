@@ -50,6 +50,18 @@ decorative card text.
 - **Ending**: not a poll. A share card ("Group Family" chat with a typed message + reply) and `SHARE KAT FAMILY ↓`,
   then the deadline pill. Any topic: end on a reason to send it to someone.
 
+### Politics add-ons (`bersatu-video/`, "Bersatu Kosong", Dec 2026)
+
+- **Malaysia state map** in 4 colours: `bersatu-video/tools/make_map.py` turns `assets/geo/my-states.json` into an inset
+  layout (Peninsula drawn larger, Borneo smaller bottom-right) → `assets/geo/map.json`; `malaysia()` in `tools/build.py`
+  draws it with one id per state so GSAP can tween `fill`. Party colours: lead party blue, second white, small ones
+  `#8a93ad` / `#5b6582`, the losing party red. Numbered tags pop on each state; a view box zooms to the Peninsula.
+- **Portrait circles** (`portrait()`): real photos, greyscale (keeps the 4-colour rule), ring colour = their side (red =
+  dropped, white = the new man, blue = neutral). Photos from Wikimedia Commons (Commons API rate-limits this machine:
+  space requests ~10 s apart, `upload.wikimedia.org/.../960px-` thumbs work) or from the user.
+- **Ending for a question VO:** A/B glass cards + `KAU RASA A ATAU B? KOMEN ↓` instead of the share card.
+- The user said "proceed final" after the storyboard: skip the 540×960 preview when they say so.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if
