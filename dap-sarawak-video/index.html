@@ -336,7 +336,7 @@ const pop = (el, t, a, b, disp = "block") => { const k = win(t, a, b, 0.15, 0.25
 const hy = (txt, col = "#ffcf4a") => { const e = mk(cardWrap, "hypo", txt); e.style.color = col; e.style.fontSize = "30px"; return e; };
 const stamp = (txt, fs, extra = {}) => { const e = mk(cardWrap, "stamp2", txt); e.style.fontSize = fs + "px"; Object.assign(e.style, extra); return e; };
 const NAMES = { chong: "CHONG CHIENG JEN", alice: "ALICE LAU" };
-const fig = (k, h) => mk(cardWrap, "hs", HAS[k] ? `<img src="assets/leaders/${k}-fig.png" style="height:${h}px;display:block">`
+const fig = (k, h) => mk(cardWrap, "hs", HAS[k] ? `<img src="assets/leaders/${k}-fig.png" style="height:${h}px;display:block;${k === "chong" ? "transform:scaleX(-1)" : ""}">`
   : `<div class="ph" style="position:relative;width:${Math.round(h * 0.56)}px;height:${h}px;font-size:${Math.round(h / 20)}px">KARIKATUR<br>${NAMES[k]}<br><span style="font:700 ${Math.round(h / 34)}px Mono;color:#ffcf4a">(anda jana)</span></div>`);
 const plate = (name, role, right, roleBg) => { const e = mk(cardWrap, "np2" + (right ? " r" : ""), `<b>${name}</b><i style="${roleBg ? `background:${roleBg};color:#fff` : ""}">${role}</i>`); return e; };
 // S1 hook
@@ -346,7 +346,7 @@ const npC = plate("CHONG CHIENG JEN", "PENGERUSI DAP SARAWAK"), npA = plate("ALI
 // S2 Kota Sentosa
 const hy2 = hy("PRN SARAWAK KE-13 · 12 DIS 2026");
 const fC2 = fig("chong", 470), npC2 = plate("CHONG CHIENG JEN", "DAP", false, DAPC);
-const bq2 = mk(cardWrap, "bq", "Nak rampas balik Kota Sentosa!"), stGagal = stamp("GAGAL", 110);
+const bq2 = mk(cardWrap, "bq", "MISI: RAMPAS BALIK KOTA SENTOSA"), stGagal = stamp("GAGAL", 110);
 // S3 timeline
 const tl = mk(cardWrap, "tl4", `<div class="d"><b></b><i>2006</i><u>CHONG · DAP</u></div><div class="d"><b></b><i>2011</i><u>CHONG · DAP</u></div><div class="d"><b></b><i>2016</i><u>CHONG · DAP</u></div><div class="d g"><b></b><i>2021</i><u>GPS</u></div><div class="d g"><b></b><i>2026</i><u>GPS KEKAL</u></div>`), tlD = [...tl.children];
 const tag3 = mk(cardWrap, "chip2", "3 PENGGAL BERTURUT-TURUT");
@@ -357,7 +357,7 @@ const res1 = mk(cardWrap, "res", `<div class="k">N12 KOTA SENTOSA · KEPUTUSAN R
   <div class="maj">MAJORITI <b>0</b> UNDI</div><div class="src">Sumber: SPR via Berita Harian</div>`);
 const r1rows = [...res1.querySelectorAll(".row")], r1maj = res1.querySelector(".maj b");
 // S5/6 Alice
-const fA2 = fig("alice", 470), npA2 = plate("ALICE LAU", "DAP", true, DAPC), bang = mk(cardWrap, "bigq", "!");
+const fA2 = fig("alice", 470), npA2 = plate("ALICE LAU", "DAP", false, DAPC), bang = mk(cardWrap, "bigq", "!");
 const vs6 = mk(cardWrap, "duel", `<div class="k">N53 BAWANG ASSAN · <b>1 LAWAN 1</b></div><div class="pp"><div class="p d"><span>ALICE LAU</span><i>DAP</i></div><div class="vv">VS</div><div class="p g"><span>KEVIN LAU</span><i>GPS</i></div></div>
   <div class="maj">KALAH DENGAN MAJORITI</div><div class="big">0</div><div class="src">UNDI · Sumber: SPR via Berita Harian</div>`), vsBig = vs6.querySelector(".big"), vsP = [...vs6.querySelectorAll(".p")];
 const stTewas = stamp("TEWAS", 80);
@@ -403,8 +403,8 @@ function renderAt(t) {
     p.el.style.transform = `translate(-13px,-50%) scale(${0.7 + 0.3 * eout((t - p.a) / 0.25)})`; }
   // S1 hook
   if (show(t1, t, 0.05, T.dalam - 0.2, 250) > 0) { const s = t1.children[1]; s.style.opacity = clamp((t - T.tumbang + 0.1) / 0.1); s.style.transform = `scale(${1.6 - 0.6 * eout((t - T.tumbang + 0.1) / 0.3)}) rotate(-3deg)`; }
-  figure(fC, t, T.pengerusi - 0.6, T.dalam + 0.6, 50, 640, T.dalam - 0.5, -1);
-  figure(fA, t, T.timbalan - 0.7, T.dalam + 0.6, 650, 640, T.dalam - 0.4, 1);
+  figure(fC, t, T.pengerusi - 0.6, T.dalam + 0.6, 150, 620, T.dalam - 0.5, -1);
+  figure(fA, t, T.timbalan - 0.7, T.dalam + 0.6, 640, 620, T.dalam - 0.4, 1);
   { const kc = win(t, T.pengerusi - 0.4, T.dalam - 0.5, 0.25, 0.2), ka = win(t, T.timbalan - 0.5, T.dalam - 0.4, 0.25, 0.2);
     npC.style.display = kc > 0 ? "flex" : "none"; npC.style.opacity = kc; at(npC, 40, 1250); npA.style.display = ka > 0 ? "flex" : "none"; npA.style.opacity = ka; npA.style.left = ""; npA.style.right = "40px"; npA.style.top = "1250px"; }
   tint.style.opacity = Math.max(0.5 * win(t, T.tumbang - 0.05, T.tumbang + 0.4, 0.1, 0.6), 0.55 * win(t, T.n7 - 0.05, T.n7 + 1.2, 0.1, 0.8), 0.3 * win(t, T.gagal - 0.05, T.gagal + 0.3, 0.1, 0.5));
@@ -423,9 +423,9 @@ function renderAt(t) {
     r1rows.forEach((r, i) => { r.querySelector(".bb div").style.width = (vals[i] / 12500 * 100 * u) + "%"; r.querySelector(".v").textContent = num(vals[i] * u); });
     r1maj.textContent = num(875 * eout((t - T.n875 + 0.2) / 0.8)); }
   // S5/6
-  figure(fA2, t, T.alice - 0.4, T.tapi - 0.2, 600, 380 + 320 * (1 - eout((t - T.pertandingan + 0.4) / 0.5)), T.tewas2 - 0.1, 1);
-  { const k = win(t, T.alice - 0.2, T.pertandingan - 0.3, 0.25, 0.2); npA2.style.display = k > 0 ? "flex" : "none"; npA2.style.opacity = k; npA2.style.left = ""; npA2.style.right = "50px"; npA2.style.top = "1200px"; }
-  { const q = pop(bang, t, T.mengejutkan - 0.1, T.pertandingan - 0.2); if (q) { bang.style.left = "120px"; bang.style.right = "auto"; bang.style.top = "520px"; bang.style.fontSize = "460px"; bang.style.transform = `scale(${1.5 - 0.5 * clamp(q)}) rotate(${-8 + 4 * Math.sin(t * 6)}deg)`; } }
+  figure(fA2, t, T.alice - 0.4, T.tapi - 0.2, 90, 380 + 320 * (1 - eout((t - T.pertandingan + 0.4) / 0.5)), T.tewas2 - 0.1, -1);
+  { const k = win(t, T.alice - 0.2, T.pertandingan - 0.3, 0.25, 0.2); npA2.style.display = k > 0 ? "flex" : "none"; npA2.style.opacity = k; npA2.style.right = ""; at(npA2, 60, 1200); }
+  { const q = pop(bang, t, T.mengejutkan - 0.1, T.pertandingan - 0.2); if (q) { bang.style.left = "640px"; bang.style.right = "auto"; bang.style.top = "520px"; bang.style.fontSize = "460px"; bang.style.transform = `scale(${1.5 - 0.5 * clamp(q)}) rotate(${-8 + 4 * Math.sin(t * 6)}deg)`; } }
   if (show(vs6, t, T.pertandingan - 0.2, T.tapi - 0.1, 860) > 0) { vsP.forEach((p, i) => p.style.transform = `scale(${0.6 + 0.4 * eback((t - (i ? T.lawan + 0.2 : T.pertandingan + 0.3)) / 0.35)})`);
     vs6.querySelector(".vv").style.transform = `scale(${1 + 0.4 * win(t, T.lawan, T.lawan + 0.4, 0.1, 0.3)})`;
     vsP[0].style.filter = t > T.tewas2 ? "grayscale(1) brightness(.6)" : ""; vsP[1].style.boxShadow = t > T.tewas2 ? "0 0 0 5px #fff,0 0 40px rgba(80,140,255,.8)" : "";
