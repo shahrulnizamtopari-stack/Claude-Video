@@ -1,21 +1,16 @@
 # LENTERA · SATU KATA #01: "Qarīb" (Al-Baqarah 2:186)
 
-Status: **draf skrip, tunggu kelulusan.** Anggaran panjang: ~230 patah perkataan ≈ 80-90 s + 3 s kad penutup.
+Status: **draf skrip, tunggu kelulusan.** Anggaran panjang: ~125 patah perkataan ≈ 55-60 s (baca tenang) + 3 s kad penutup = lepas 1 minit.
 
-## Skrip VO (satu perenggan, untuk rakam)
+## Skrip VO (versi pendek, satu perenggan, untuk rakam)
 
-Kau dah lama berdoa. Tapi rasa macam tak ada siapa dengar. Ada satu ayat dalam Al-Quran yang jawab perasaan ni, dan cara
-dia jawab lain daripada ayat-ayat lain. Dalam Al-Quran, bila orang tanya Nabi sesuatu, Allah suruh Nabi jawab dengan satu
-perkataan dulu: "Qul". Katakanlah. Orang tanya pasal anak bulan: katakanlah. Tanya pasal arak: katakanlah. Tanya pasal
-roh: katakanlah. Tapi dalam Surah Al-Baqarah ayat 186, orang tanya pasal Allah sendiri. Dan kali ni, tak ada
-"katakanlah". Allah jawab terus. *Fa innī qarīb.* Sesungguhnya Aku dekat. Qarīb. Akar dia qaf, ra, ba. Akar yang sama
-dengan perkataan yang kita semua kenal: korban. Korban tu benda yang kita bawa untuk mendekat dengan Allah. Dan Allah tak
-kata "Aku akan datang". Dia kata, Aku dah dekat. Sekarang. Lepas tu ayat ni sambung: Aku perkenankan doa orang yang
-berdoa, bila dia berdoa kepada-Ku. Habis tu, kenapa doa aku macam tak jadi? Nabi sallallahu alaihi wasallam pernah
-jawab. Setiap doa yang bukan untuk dosa, dan bukan untuk putus saudara, Allah balas dengan salah satu daripada tiga.
-Dia bagi sekarang. Atau Dia simpan untuk akhirat. Atau Dia jauhkan satu keburukan yang sama besar daripada kau. Maksudnya,
-tak ada doa yang hilang. Cuma kadang-kadang jawapan dia datang dalam bentuk yang kita tak nampak. Malam ni, sebelum tidur,
-minta satu benda pada Allah. Dalam bahasa kau sendiri. Dia dah cakap: Dia dekat.
+Kau dah lama berdoa, tapi rasa macam tak ada siapa dengar. Dalam Al-Quran, bila orang tanya Nabi sesuatu, Allah suruh
+Nabi jawab: "Katakanlah." Tanya pasal anak bulan, arak, roh: katakanlah. Tapi bila orang tanya pasal Allah sendiri, tak
+ada "katakanlah". Allah jawab terus. *Fa innī qarīb.* Aku dekat. Qarīb. Akar dia sama dengan "korban": benda yang kita
+bawa untuk mendekat dengan Allah. Dan Dia tak kata "Aku akan datang". Dia dah dekat. Sekarang. Habis, kenapa doa aku
+macam tak jadi? Nabi sallallahu alaihi wasallam kata, setiap doa yang baik, Allah balas dengan salah satu daripada tiga.
+Dia bagi sekarang. Dia simpan untuk akhirat. Atau Dia tolak satu musibah daripada kau. Tak ada doa yang hilang. Malam ni,
+minta satu benda pada Allah. Dalam bahasa kau sendiri. Dia dekat.
 
 ## Beat sheet (visual)
 
@@ -29,7 +24,6 @@ minta satu benda pada Allah. Dalam bahasa kau sendiri. Dia dah cakap: Dia dekat.
 | 6 | *Fa innī qarīb.* Sesungguhnya Aku dekat. | **Momen utama:** pelita menyala, mihrab keemasan, debu dalam cahaya | 0 → 1 | Ayat Arab emas, **قَرِيبٌ** dibulatkan dakwat; maksud di bawah |
 | 7 | Qarīb. Akar qaf, ra, ba… korban. | Kad KATA KUNCI turun dengan pita | 1 | قَرِيب / qarīb / dekat / akar ق ر ب, lepas tu baris kecil `qurbān → korban` |
 | 8 | Allah tak kata "Aku akan datang"… Sekarang. | Kamera zoom-punch kecil ke mihrab | 1 | Kata kunci caption: **sekarang** |
-| 9 | Aku perkenankan doa… | Tangan lelaki naik sedikit, cahaya lembut atas tangan | 1 | Sambungan ayat (Arab) `أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ` |
 | 10 | Habis tu, kenapa doa aku macam tak jadi? | Cahaya malap sikit (keraguan) | 0.6 | Cip `MUSNAD AHMAD 11133 · HASAN SAHIH` |
 | 11 | Salah satu daripada tiga… | **Manik tasbih 1, 2, 3 menyala** satu-satu; tiga prop kertas: hadiah dibuka (sekarang), kotak berkunci (akhirat), payung (tolak keburukan) | 0.6 → 1 | Label kecil bawah setiap prop |
 | 12 | Tak ada doa yang hilang… tak nampak. | Ketiga-tiga prop masuk ke dalam cahaya mihrab | 1 | Kata kunci: **hilang** (dicoret) |
