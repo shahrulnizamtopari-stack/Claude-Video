@@ -283,7 +283,7 @@ function clockAt(t) {
 
 function renderAt(t) {
   // scene visibility with short fades
-  for (const s of SC) { const k = win(t, s.a, s.b, 0.12, 0.12); s.el.style.display = k > 0 ? "block" : "none"; s.el.style.opacity = s.a === 0 ? (t < s.b ? 1 - clamp((t - s.b + 0.12) / 0.12) : 0) : k; }
+  for (const s of SC) { const k = win(t, s.a, s.b, 0.12, 0.12); s.el.style.display = k > 0 || (s.a === 0 && t < s.b + 0.12) ? "block" : "none"; s.el.style.opacity = s.a === 0 ? (t < s.b ? 1 - clamp((t - s.b + 0.12) / 0.12) : 0) : k; }
   const map2 = t >= CUT.s2 - 0.05 && t < CUT.s3 + 0.12, map5 = t >= CUT.s5 - 0.05 && t < CUT.s6 + 0.12, mapOn = map2 || map5;
   $("gl").style.display = mapOn ? "block" : "none"; $("mshade").style.display = mapOn ? "block" : "none";
   $("dots").style.opacity = mapOn ? 0 : 1;
