@@ -20,6 +20,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   "macam video Brunei tu", use the `map-shorts-malay` skill (`.claude/skills/map-shorts-malay/SKILL.md`); its code is in
   `scripts/`, finished example in `scripts/example_brunei/`. Plain "map animation" / "style peta" stays `map-animation`.
   If unclear, ask which one.
+- **MERAH BIRU EXPLAINER** (dark screen, blue/red/black/white only, glass cards, counting numbers, persistent deadline pill,
+  one-line captions, share ending): when the user says "merah biru", "style merah biru", "style PRU16" or "macam video SARA tu",
+  use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).

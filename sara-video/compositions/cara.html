@@ -1,0 +1,49 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#root .st { position:absolute; left:90px; width:900px; height:172px; }
+#root .st .no { position:absolute; left:40px; top:48px; width:76px; height:76px; text-align:center; border-radius:50%; border:3px solid #5b8cff; background:rgba(47,107,255,.22); font:900 28px "Inter"; line-height:70px; }
+#root .st .tt { position:absolute; left:150px; top:38px; font:900 46px "Inter"; letter-spacing:-1px; }
+#root .st .ss { position:absolute; left:150px; top:100px; font:700 26px "Inter"; color:#8a93ad; }
+#root .st .ck { position:absolute; right:44px; top:63px; }
+#root .ln { position:absolute; left:166px; width:4px; height:48px; background:#2a3863; transform-origin:50% 0; }
+</style>
+<div id="root" data-composition-id="cara" data-width="1080" data-height="1920" data-start="0" data-duration="6.15">
+<div class="cam" id="cara-cam" data-layout-allow-overlap>
+<div class="kick" id="cara-k">SEMPAT LAGI · 3 LANGKAH</div>
+<div class="glass st" id="cara-s0" style="top:420px"><div class="no">01</div><div class="tt">Semak baki</div><div class="ss">sara.gov.my · resit terakhir</div><div class="ck" id="cara-c0"><span class="check">✓</span></div></div><div class="ln" id="cara-l0" style="top:592px"></div>
+<div class="glass st" id="cara-s1" style="top:640px"><div class="no">02</div><div class="tt">Cari label MyKasih</div><div class="ss">15,000+ kedai & pasar raya</div><div class="ck" id="cara-c1"><span class="check">✓</span></div></div><div class="ln" id="cara-l1" style="top:812px"></div>
+<div class="glass st" id="cara-s2" style="top:860px"><div class="no">03</div><div class="tt">Tunjuk IC sendiri</div><div class="ss">di kaunter · lebih baki, bayar sendiri</div><div class="ck" id="cara-c2"><span class="check">✓</span></div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cara-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#cara-cam",{scale:1.035,duration:5.85,ease:"none"},0.28);
+tl.to("#cara-cam",{opacity:0,duration:.16},5.980);
+tl.fromTo("#cara-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.set("#cara-s0",{opacity:0},0);tl.fromTo("#cara-s0",{opacity:0,y:70},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.05);
+tl.set("#cara-c0",{opacity:0},0);tl.fromTo("#cara-c0",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},2.34);
+tl.fromTo("#cara-l0",{scaleY:0},{scaleY:1,duration:.3},2.44);
+tl.set("#cara-s1",{opacity:0},0);tl.fromTo("#cara-s1",{opacity:0,y:70},{opacity:1,y:0,duration:0.45,ease:"power3.out"},2.59);
+tl.set("#cara-c1",{opacity:0},0);tl.fromTo("#cara-c1",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},4.02);
+tl.fromTo("#cara-l1",{scaleY:0},{scaleY:1,duration:.3},4.119999999999999);
+tl.set("#cara-s2",{opacity:0},0);tl.fromTo("#cara-s2",{opacity:0,y:70},{opacity:1,y:0,duration:0.45,ease:"power3.out"},4.43);
+tl.set("#cara-c2",{opacity:0},0);tl.fromTo("#cara-c2",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},5.4);
+
+window.__timelines["cara"] = tl;
+})();
+</script>
+</template>

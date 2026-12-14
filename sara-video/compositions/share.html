@@ -1,0 +1,58 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#share-h { top:392px; font:900 66px "Inter"; letter-spacing:-2px; }
+#share-chat { left:100px; width:880px; top:520px; height:470px; }
+#share-chat .hd { position:absolute; left:34px; right:34px; top:26px; height:90px; border-bottom:2px solid rgba(255,255,255,.09); }
+#share-chat .av { position:absolute; left:0; top:4px; width:68px; height:68px; border-radius:50%; background:#2f6bff; font:900 22px "Inter"; line-height:68px; text-align:center; }
+#share-chat .gn { position:absolute; left:90px; top:6px; font:900 32px "Inter"; }
+#share-chat .gm { position:absolute; left:90px; top:46px; font:700 26px "Inter"; color:#8a93ad; }
+#share-out { position:absolute; right:34px; top:146px; width:560px; background:#2f6bff; border-radius:30px 30px 6px 30px; padding:24px 30px; font:700 32px "Inter"; line-height:1.35; }
+#share-in { position:absolute; left:34px; top:350px; background:#253055; border-radius:30px 30px 30px 6px; padding:22px 30px; font:700 32px "Inter"; }
+#share-p1 { top:1050px; } #share-p2 { top:1170px; }
+#share-glow { position:absolute; left:100px; top:400px; width:880px; height:800px; background:radial-gradient(ellipse at center,rgba(47,107,255,.32),transparent 65%); }
+</style>
+<div id="root" data-composition-id="share" data-width="1080" data-height="1920" data-start="0" data-duration="6.25">
+<div class="cam" id="share-cam" data-layout-allow-overlap>
+
+<div id="share-glow"></div>
+<div class="kick" id="share-k">SEBELUM 31.12</div>
+<div class="c" id="share-h">Mak ayah kau dah guna?</div>
+<div class="glass" id="share-chat"><div class="hd"><div class="av">FAM</div><div class="gn">Group Family</div><div class="gm">Mak, Abah, Along +4</div></div>
+ <div id="share-out"><span id="share-msg">Mak, abah, baki SARA dalam IC tu dah guna? Lepas 31 Dis hangus.</span></div>
+ <div id="share-in">Ye ke? Esok mak pergi.</div></div>
+<div class="c" id="share-p1"><span class="pill pb" style="font-size:40px;padding:24px 54px">SHARE KAT FAMILY ↓</span></div>
+<div class="c" id="share-p2"><span class="pill pr">● 19 HARI LAGI</span></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#share-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#share-cam",{scale:1.035,duration:5.95,ease:"none"},0.28);
+tl.fromTo("#share-k",{opacity:0},{opacity:1,duration:.25},0);
+tl.fromTo("#share-h",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.05);
+tl.fromTo("#share-chat",{opacity:0,y:100},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.65);
+tl.set("#share-out",{opacity:0},0);tl.fromTo("#share-out",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.1);
+{const el=document.querySelector("#share-msg");const full="Mak, abah, baki SARA dalam IC tu dah guna? Lepas 31 Dis hangus.";const o={v:0};tl.fromTo(o,{v:0},{v:full.length,duration:.9,ease:"none",onUpdate:()=>{el.textContent=full.slice(0,Math.round(o.v));}},1.1);}
+tl.set("#share-in",{opacity:0},0);tl.fromTo("#share-in",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.5);
+tl.set("#share-p1",{opacity:0},0);tl.fromTo("#share-p1",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},1.7);
+tl.set("#share-p2",{opacity:0},0);tl.fromTo("#share-p2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},3.25);
+tl.fromTo("#share-p1",{scale:1},{scale:1.06,duration:.5,yoyo:true,repeat:3,ease:"sine.inOut"},3.7);
+
+window.__timelines["share"] = tl;
+})();
+</script>
+</template>

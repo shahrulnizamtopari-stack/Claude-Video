@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+#bar-p { top:1240px; }</style>
+<div id="root" data-composition-id="bar" data-width="1080" data-height="1920" data-start="0" data-duration="2.00">
+<div class="cam" id="bar-cam" data-layout-allow-overlap>
+<div class="kick">PENGERUSI IKUT PARTI</div><div id="bar-b0" style="position:absolute;left:90px;top:554px;width:140px;height:576px;border-radius:18px 18px 6px 6px;background:#2f6bff;box-shadow:0 0 40px #2f6bff55;transform-origin:50% 100%"></div><div id="bar-v0" style="position:absolute;left:70px;top:414px;width:180px;text-align:center;font:900 80px Inter;line-height:1.2;color:#fff">8</div><div style="position:absolute;left:60px;top:1154px;width:200px;text-align:center;font:900 24px Inter;line-height:1;letter-spacing:3px;color:#8a93ad">PAS</div><div id="bar-b1" style="position:absolute;left:276px;top:914px;width:140px;height:216px;border-radius:18px 18px 6px 6px;background:#eef0ff;box-shadow:0 0 40px #eef0ff55;transform-origin:50% 100%"></div><div id="bar-v1" style="position:absolute;left:256px;top:774px;width:180px;text-align:center;font:900 80px Inter;line-height:1.2;color:#fff">3</div><div style="position:absolute;left:246px;top:1154px;width:200px;text-align:center;font:900 24px Inter;line-height:1;letter-spacing:3px;color:#8a93ad">WAWASAN</div><div id="bar-b2" style="position:absolute;left:462px;top:1058px;width:140px;height:72px;border-radius:18px 18px 6px 6px;background:#8a93ad;box-shadow:0 0 40px #8a93ad55;transform-origin:50% 100%"></div><div id="bar-v2" style="position:absolute;left:442px;top:918px;width:180px;text-align:center;font:900 80px Inter;line-height:1.2;color:#fff">1</div><div style="position:absolute;left:432px;top:1154px;width:200px;text-align:center;font:900 24px Inter;line-height:1;letter-spacing:3px;color:#8a93ad">PEJUANG</div><div id="bar-b3" style="position:absolute;left:648px;top:1058px;width:140px;height:72px;border-radius:18px 18px 6px 6px;background:#5b6582;box-shadow:0 0 40px #5b658255;transform-origin:50% 100%"></div><div id="bar-v3" style="position:absolute;left:628px;top:918px;width:180px;text-align:center;font:900 80px Inter;line-height:1.2;color:#fff">1</div><div style="position:absolute;left:618px;top:1154px;width:200px;text-align:center;font:900 24px Inter;line-height:1;letter-spacing:3px;color:#8a93ad">GERAKAN</div><div id="bar-b4" style="position:absolute;left:834px;top:1070px;width:140px;height:60px;border-radius:18px;border:4px dashed #e5484d"></div><div id="bar-v4" style="position:absolute;left:814px;top:920px;width:180px;text-align:center;font:900 110px Inter;line-height:1.2;color:#e5484d">0</div><div style="position:absolute;left:804px;top:1154px;width:200px;text-align:center;font:900 24px Inter;line-height:1;letter-spacing:3px;color:#e5484d">BERSATU</div><div class="c" id="bar-p"><span class="pill pr">SATU PUN TAK ADA</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#bar-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#bar-cam",{scale:1.035,duration:1.70,ease:"none"},0.28);
+tl.to("#bar-cam",{opacity:0,duration:.16},1.830);
+tl.fromTo("#bar-b0",{scaleY:0},{scaleY:1,duration:.4,ease:"back.out(1.4)"},0.05);
+tl.set("#bar-v0",{opacity:0},0);tl.fromTo("#bar-v0",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.35);
+tl.fromTo("#bar-b1",{scaleY:0},{scaleY:1,duration:.4,ease:"back.out(1.4)"},0.13);
+tl.set("#bar-v1",{opacity:0},0);tl.fromTo("#bar-v1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.43);
+tl.fromTo("#bar-b2",{scaleY:0},{scaleY:1,duration:.4,ease:"back.out(1.4)"},0.21000000000000002);
+tl.set("#bar-v2",{opacity:0},0);tl.fromTo("#bar-v2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.51);
+tl.fromTo("#bar-b3",{scaleY:0},{scaleY:1,duration:.4,ease:"back.out(1.4)"},0.29);
+tl.set("#bar-v3",{opacity:0},0);tl.fromTo("#bar-v3",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.59);
+tl.set("#bar-b4",{opacity:0},0);tl.to("#bar-b4",{opacity:1,duration:.2},0.1);
+tl.set("#bar-v4",{opacity:0},0);tl.fromTo("#bar-v4",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.8);
+tl.set("#bar-p",{opacity:0},0);tl.fromTo("#bar-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.85);
+
+window.__timelines["bar"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,57 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; letter-spacing:2px; color:#fff; padding:18px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .check { display:inline-block; width:46px; height:46px; text-align:center; border-radius:50%; background:#2f6bff; font:900 24px "Inter"; line-height:46px; color:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.85); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+
+#hook-sub { top:372px; font:900 26px "Inter"; letter-spacing:4px; color:#5b8cff; }
+#hook-p { top:1030px; }
+#hook-glow { position:absolute; left:140px; top:380px; width:800px; height:700px; background:radial-gradient(ellipse at center,rgba(47,107,255,.35),transparent 65%); }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="4.62">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+
+<div id="hook-glow"></div>
+<div class="kick" id="hook-k">BAKI SARA BULANAN</div>
+<div class="c" id="hook-sub">PENERIMA STR 2026</div>
+<div class="glass mycard" id="hook-card" style="left:160px;top:480px;width:760px;height:479px;border-radius:41px;border-color:rgba(91,140,255,.6);
+ background:linear-gradient(135deg,rgba(32,46,86,.95),rgba(12,17,34,.95));box-shadow:0 0 110px rgba(47,107,255,.35),0 40px 100px rgba(0,0,0,.55)">
+ <div style="position:absolute;left:41px;top:35px;font:900 22px Inter;letter-spacing:6px;color:#8a93ad">KAD PENGENALAN</div>
+ <div style="position:absolute;left:47px;top:105px;width:99px;height:76px;border-radius:15px;background:linear-gradient(135deg,#e9edf7,#8a93ad)"></div>
+ <div style="position:absolute;right:47px;top:88px;width:146px;height:175px;border-radius:18px;background:#1d2948;overflow:hidden"><svg width="100%" height="100%" viewBox="0 0 50 60"><circle cx="25" cy="22" r="10" fill="#33456f"/><path d="M6 60c2-14 9-19 19-19s17 5 19 19" fill="#33456f"/></svg></div>
+ <div style="position:absolute;left:47px;top:216px;width:292px;height:15px;border-radius:9px;background:#2a3863"></div>
+ <div style="position:absolute;left:47px;top:246px;width:205px;height:15px;border-radius:9px;background:#2a3863"></div>
+ <div style="position:absolute;left:47px;bottom:35px;font:700 25px 'JetBrains Mono';color:#3e4d77">XXXXXX-XX-XXXX</div>
+ <div style="position:absolute;right:35px;bottom:23px;text-align:right"><div style="font:900 20px Inter;letter-spacing:6px;color:#8a93ad">BAKI SARA</div>
+  <div class="bal" id="hook-card-bal" style="font:900 58px Inter;letter-spacing:-1px;color:#fff">RM0.00</div></div>
+</div>
+<div class="c" id="hook-p"><span class="pill pr" style="font-size:40px;padding:22px 50px">HANGUS 31.12</span></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:4.32,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},4.450);
+tl.set("#hook-card",{x:0,y:0,rotationX:0,rotationY:-6,transformPerspective:1400},0);
+tl.to("#hook-card",{scale:1.04,duration:3.9,ease:"none"},0);
+tl.to("#hook-card",{rotationY:6,duration:3.8,ease:"sine.inOut"},0.8);
+{const el=document.querySelector("#hook-card-bal");const o={v:0};tl.fromTo(o,{v:0},{v:600,duration:1.6,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+v.toFixed(2);}},0.45);}
+tl.fromTo("#hook-glow",{opacity:.4},{opacity:1,duration:1.6},0.45);
+tl.fromTo("#hook-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.6);
+tl.to("#hook-card-bal",{color:"#e5484d",duration:.2},3.98);
+tl.to("#hook-card",{x:12,duration:.04,yoyo:true,repeat:7,ease:"none"},4.0);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>
