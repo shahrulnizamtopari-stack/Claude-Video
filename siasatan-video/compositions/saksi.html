@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#sk-s1, #sk-s2 { position:absolute; width:400px; text-align:center; top:910px; }
+#sk-line { position:absolute; left:0; top:990px; overflow:visible; }
+#sk-c { top:1150px; }
+</style>
+<div id="root" data-composition-id="saksi" data-width="1080" data-height="1920" data-start="0" data-duration="4.84">
+<div class="cam" id="saksi-cam" data-layout-allow-overlap>
+<div class="kick">BOLEH DIPANGGIL BERI KETERANGAN</div><div class="por" id="sk-e" style="left:90px;top:460px;width:400px;height:400px;box-shadow:0 0 0 10px #2f6bff,0 0 133px #2f6bff88"><img src="../assets/photos/eisenkot-sq.jpg"></div><div class="por" id="sk-n" style="left:590px;top:460px;width:400px;height:400px;box-shadow:0 0 0 10px #e5484d,0 0 133px #e5484d88"><img src="../assets/photos/netanyahu-sq.jpg"></div><div id="sk-s1" style="left:90px"><span class="pill pw">SAKSI?</span></div><div id="sk-s2" style="left:590px"><span class="pill pw">SAKSI?</span></div><svg id="sk-line" width="1080" height="160"><path id="sk-path" d="M290 10 C290 90 540 60 540 140 M790 10 C790 90 540 60 540 140" fill="none" stroke="#5b6582" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="c" id="sk-c"><span class="pill" style="background:rgba(14,18,32,.9);border:2px solid rgba(255,255,255,.18);font-size:28px">SURUHANJAYA SIASATAN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#saksi-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#saksi-cam",{scale:1.035,duration:4.54,ease:"none"},0.28);
+tl.to("#saksi-cam",{opacity:0,duration:.16},4.670);
+tl.set("#sk-e",{opacity:0},0);tl.fromTo("#sk-e",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.7000000000000001);
+tl.set("#sk-n",{opacity:0},0);tl.fromTo("#sk-n",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.24);
+tl.set("#sk-s1",{opacity:0},0);tl.fromTo("#sk-s1",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},1.84);
+tl.set("#sk-s2",{opacity:0},0);tl.fromTo("#sk-s2",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},2.04);
+tl.set("#sk-line",{opacity:0},0);tl.to("#sk-line",{opacity:1,duration:.3},3.5300000000000002);
+tl.fromTo("#sk-path",{strokeDashoffset:0},{strokeDashoffset:-112,duration:2,ease:"none"},3.5300000000000002);
+tl.set("#sk-c",{opacity:0},0);tl.fromTo("#sk-c",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.73);
+
+window.__timelines["saksi"] = tl;
+})();
+</script>
+</template>

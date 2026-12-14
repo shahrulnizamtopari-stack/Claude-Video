@@ -62,6 +62,19 @@ decorative card text.
 - **Ending for a question VO:** A/B glass cards + `KAU RASA A ATAU B? KOMEN ↓` instead of the share card.
 - The user said "proceed final" after the storyboard: skip the 540×960 preview when they say so.
 
+### World-region map add-on (`siasatan-video/`, "Siasat Diri Sendiri?", Dec 2026)
+
+- `siasatan-video/tools/make_map.py` cuts any countries out of world-atlas `countries-10m.json` (copy in
+  `sabah-video/assets/geo/`) into SVG paths with an equirectangular box (x scaled by cos(lat)) → `assets/geo/map.json`,
+  plus points of interest. Palestine is split into Gaza / West Bank by longitude.
+- Look: neighbours `#0c1226` with faint white borders, the main country `#16224a` with a glowing `#5b8cff` outline,
+  the hot spot filled red, red pulse rings, white city dot. Labels Inter 900 ≥ 28 px, letter-spacing 5.
+- Zoom punch = scale a wrapper around the hot spot; labels sit OUTSIDE the zoom: the full-map labels fade out as the
+  zoom starts and a second set placed at zoomed positions (`ZP()`) fades in. Start the zoom on a later word than the
+  scene cut, or it fights the labels' fade-in.
+- A year can count DOWN (2023 → 2014) over the map to show an inquiry's scope going back.
+- The user said "proceed terus final" with a VO: build, check, snapshot, render delivery, no preview stop.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if

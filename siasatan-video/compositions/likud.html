@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#lk-card { left:80px; top:720px; width:920px; height:330px; }
+#lk-qm { position:absolute; left:130px; top:740px; font:900 150px "Inter"; color:#2f6bff; line-height:1; }
+#lk-q { top:820px; font:900 86px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#lk-red { color:#fff; }
+#lk-h { top:1090px; font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#lk-p { top:1170px; }
+</style>
+<div id="root" data-composition-id="likud" data-width="1080" data-height="1920" data-start="0" data-duration="7.58">
+<div class="cam" id="likud-cam" data-layout-allow-overlap>
+<div class="kick">PARTI LIKUD · NETANYAHU</div><div class="por" id="lk-por" style="left:420px;top:400px;width:240px;height:240px;box-shadow:0 0 0 6px #e5484d"><img src="../assets/photos/netanyahu-sq.jpg"></div><div id="lk-qb"><div class="glass" id="lk-card"></div><div id="lk-qm">“</div><div class="c" id="lk-q">siasatan ni <span id="lk-red">berat<br>sebelah</span></div></div><div class="c" id="lk-h">KETUA HAKIM → LANTIK PANEL</div><div class="c" id="lk-p"><span class="pill pw">DAKWAAN · BELUM DIBUKTIKAN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#likud-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#likud-cam",{scale:1.035,duration:7.28,ease:"none"},0.28);
+tl.to("#likud-cam",{opacity:0,duration:.16},7.410);
+tl.set("#lk-por",{opacity:0},0);tl.fromTo("#lk-por",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.1);
+tl.set("#lk-qb",{opacity:0},0);tl.fromTo("#lk-qb",{opacity:0,y:90},{opacity:1,y:0,duration:0.45,ease:"power3.out"},1.12);
+tl.to("#lk-red",{color:"#e5484d",duration:.2},1.82);
+tl.set("#lk-h",{opacity:0},0);tl.fromTo("#lk-h",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},4.0600000000000005);
+tl.set("#lk-p",{opacity:0},0);tl.fromTo("#lk-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},5.0);
+tl.to("#lk-qb",{opacity:.45,duration:.3},5.0);
+
+window.__timelines["likud"] = tl;
+})();
+</script>
+</template>

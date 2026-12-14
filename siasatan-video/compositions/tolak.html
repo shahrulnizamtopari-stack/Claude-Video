@@ -1,0 +1,40 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+</style>
+<div id="root" data-composition-id="tolak" data-width="1080" data-height="1920" data-start="0" data-duration="6.47">
+<div class="cam" id="tolak-cam" data-layout-allow-overlap>
+<div class="kick">SIASATAN NEGARA · 7 OKTOBER</div><div id="tl-r0" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="glass" style="left:90px;top:430px;width:900px;height:145px;"></div><div style="position:absolute;left:140px;top:468px;font:900 64px Inter;line-height:1;color:#8a93ad">2023</div><div style="position:absolute;left:330px;top:486px;font:700 30px Inter;line-height:1;color:#8a93ad">siasatan negara</div></div><div id="tl-s0" style="position:absolute;right:140px;top:468px"><span class="pill pr">DITOLAK</span></div><div id="tl-r1" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="glass" style="left:90px;top:605px;width:900px;height:145px;"></div><div style="position:absolute;left:140px;top:643px;font:900 64px Inter;line-height:1;color:#8a93ad">2024</div><div style="position:absolute;left:330px;top:661px;font:700 30px Inter;line-height:1;color:#8a93ad">siasatan negara</div></div><div id="tl-s1" style="position:absolute;right:140px;top:643px"><span class="pill pr">DITOLAK</span></div><div id="tl-r2" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="glass" style="left:90px;top:780px;width:900px;height:145px;"></div><div style="position:absolute;left:140px;top:818px;font:900 64px Inter;line-height:1;color:#8a93ad">2025</div><div style="position:absolute;left:330px;top:836px;font:700 30px Inter;line-height:1;color:#8a93ad">siasatan negara</div></div><div id="tl-s2" style="position:absolute;right:140px;top:818px"><span class="pill pr">DITOLAK</span></div><div id="tl-r3" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="glass" style="left:90px;top:955px;width:900px;height:145px;border-color:rgba(91,140,255,.7);box-shadow:0 0 60px rgba(47,107,255,.3)"></div><div style="position:absolute;left:140px;top:993px;font:900 64px Inter;line-height:1;color:#eef0ff">2026</div><div style="position:absolute;left:330px;top:1011px;font:700 30px Inter;line-height:1;color:#8a93ad">siasatan negara</div></div><div id="tl-s3" style="position:absolute;right:140px;top:993px"><span class="pill pb">LULUS</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tolak-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#tolak-cam",{scale:1.035,duration:6.17,ease:"none"},0.28);
+tl.to("#tolak-cam",{opacity:0,duration:.16},6.300);
+tl.set("#tl-r0",{opacity:0},0);tl.fromTo("#tl-r0",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},0.100);
+tl.set("#tl-s0",{opacity:0},0);tl.fromTo("#tl-s0",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},2.440);
+tl.set("#tl-r1",{opacity:0},0);tl.fromTo("#tl-r1",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},0.350);
+tl.set("#tl-s1",{opacity:0},0);tl.fromTo("#tl-s1",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},2.660);
+tl.set("#tl-r2",{opacity:0},0);tl.fromTo("#tl-r2",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},0.600);
+tl.set("#tl-s2",{opacity:0},0);tl.fromTo("#tl-s2",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},2.880);
+tl.set("#tl-r3",{opacity:0},0);tl.fromTo("#tl-r3",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},3.980);
+tl.set("#tl-s3",{opacity:0},0);tl.fromTo("#tl-s3",{opacity:0,scale:2.2,rotation:-8},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},5.310);
+
+window.__timelines["tolak"] = tl;
+})();
+</script>
+</template>
