@@ -3,12 +3,10 @@ usage: python3 subs.py preview|final  -> burns subs onto <name>_clean.mp4 -> <na
 import json, os, sys, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NUMS = [("sembilan puluh tujuh peratus", "97%"), ("lapan belas empat puluh satu", "1841"),
-        ("lapan belas empat puluh enam", "1846"), ("lapan belas tujuh puluh tujuh", "1877"),
-        ("lapan belas sembilan puluh", "1890"), ("sembilan belas dua puluh sembilan", "1929")]
-BREAK_AFTER = {"dia", "tu", "malaysia", "dulu", "borneo", "luzon", "datang", "brooke", "sarawak", "upahnya", "sendiri",
-               "british", "eropah", "mara", "sungai", "limbang", "dua", "darat", "peta", "seria", "ditubuhkan",
-               "sertai", "asia"}
+NUMS = [("sembilan belas enam puluh tiga", "1963"), ("sembilan belas enam puluh lima", "1965"), ("dua puluh tiga", "23"),
+        ("tiga puluh enam", "36"), ("enam belas", "16"), ("sembilan ogos", "9 Ogos")]
+PROPER = {"Malaysia", "Brunei", "British", "Sultan", "September", "Malaya", "Singapura", "Sabah", "Sarawak", "Indonesia",
+          "Konfrontasi", "Filipina", "Johor", "Kuala", "Lumpur", "Jun", "Tunku", "London", "Ogos", "9 Ogos", "Parlimen", "Lee", "Kuan", "Yew"}
 
 def tokens():
     W = json.load(open(os.path.join(HERE, "words.json")))
@@ -30,7 +28,7 @@ REDW = {"malaysia", "sarawak", "sabah", "labuan", "limbang", "hilang", "british"
 
 def _punct():
     import re, align
-    toks = re.findall(r"([A-Za-z']+)([.,?]?)", align.SCRIPT)
+    toks = re.findall(r"([A-Za-z']+)([.,?:]?)", align.SCRIPT)
     return [p for _, p in toks]
 
 def chunks(tk, maxw=5, maxc=30):
@@ -60,8 +58,7 @@ def chunks(tk, maxw=5, maxc=30):
     for c in merged:
         for x in c:
             if prev in (".", "?") and x["w"][0].isalpha(): x["w"] = x["w"][0].upper() + x["w"][1:]
-            elif x["w"] not in ("Brunei", "Malaysia", "Borneo", "Sulu", "Luzon", "Inggeris", "James", "Brooke", "Sarawak", "Labuan",
-                                "British", "Sabah", "Eropah", "Charles", "Limbang", "Seria", "Asia") and x["w"][0].isalpha():
+            elif x["w"] not in PROPER and x["w"][0].isalpha():
                 x["w"] = x["w"][0].lower() + x["w"][1:]
             prev = x["p"]
     return merged
