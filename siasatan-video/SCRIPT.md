@@ -35,4 +35,4 @@ Baru empat hari jadi Perdana Menteri Israel… dan dia dah lulus satu siasatan y
 
 ## Gambar
 - `assets/photos/netanyahu.jpg`: Wikimedia Commons "Benjamin Netanyahu, February 2023.jpg". ⚠️ Sahkan lesen dan kredit sebelum render.
-- Eisenkot: API Commons kena had kadar masa ni (siluet dalam storyboard). Ambil semula sebelum build, atau kau bagi foto.
+- `assets/photos/eisenkot.jpg`: foto daripada pengguna (588×330, resolusi rendah: lembut sikit bila besar). ⚠️ Sumber/kredit belum diketahui.

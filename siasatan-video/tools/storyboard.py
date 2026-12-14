@@ -192,9 +192,9 @@ cells = "".join(
     f'<div class="cell"><div class="wrap"><div class="f">{b}</div></div><div class="no">{no} · {t} · {ti}</div>'
     f'<div class="vo">{vo}</div><div class="fx">{fx}</div></div>' for no, t, ti, vo, fx, b in F)
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<h1>STORYBOARD v1: "Siasat Diri Sendiri?" · style MERAH BIRU</h1>
+<h1>STORYBOARD v1.1: "Siasat Diri Sendiri?" · style MERAH BIRU</h1>
 <div class="sub">Ikut rupa video <b>SARA / Bersatu</b> (merah biru explainer): latar hitam cahaya biru, grid halus, <b>biru, merah, hitam, putih sahaja</b>, kad kaca, pill, satu nombor besar setiap babak, kapsyen satu baris di tengah bawah. 1080×1920 · ±55 s (masa sebenar ikut VO).<br>
-<b>Untuk topik ni:</b> <span style="color:#5b8cff">biru = Eisenkot / kerajaan baharu / siasatan</span>, <span style="color:#e5484d">merah = Netanyahu / Likud / bantahan</span> · potret hitam-putih dalam bulatan (Eisenkot siluet dulu, foto belum dapat) · pill atas kanan ‘● HARI KE-4’ bertukar merah ‘● SKOP SEJAK 2014’ di babak 4 · ending: pilih A/B dan komen.</div>
+<b>Untuk topik ni:</b> <span style="color:#5b8cff">biru = Eisenkot / kerajaan baharu / siasatan</span>, <span style="color:#e5484d">merah = Netanyahu / Likud / bantahan</span> · potret hitam-putih dalam bulatan · pill atas kanan ‘● HARI KE-4’ bertukar merah ‘● SKOP SEJAK 2014’ di babak 4 · ending: pilih A/B dan komen.</div>
 <div class="grid">{cells}</div></body></html>"""
 open(f"{ROOT}/boards/storyboard.html", "w").write(html)
 print("ok", len(F), "frames")
