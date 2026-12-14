@@ -69,7 +69,7 @@ def pill(x, y, text, fill, emoji=None, fs=31):
     R.draw_tracked(c, text, tx, y + h / 2 + fs * 0.36, font, 0, P(20, 20, 20) if fill[1] > 150 else P(255, 255, 255))
     return w
 
-tags = [("16.9.1963", (255, 204, 64), "\U0001F91D"), ("9.8.1965", (255, 204, 64), "✂️"), ("SIAPA PUTUSKAN?", (225, 30, 55), None)]
+tags = [("16.9.1963", (255, 204, 64), "\U0001F91D"), ("9.8.1965", (255, 204, 64), "✂"), ("SIAPA PUTUSKAN?", (225, 30, 55), None)]
 ws_ = [pill_w(t, e) for t, _, e in tags]
 gap = 12; x = (W - sum(ws_) - gap * (len(ws_) - 1)) / 2
 for (t, fill, e), w in zip(tags, ws_):
