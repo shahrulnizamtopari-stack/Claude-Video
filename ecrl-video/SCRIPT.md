@@ -1,3 +1,19 @@
+# Skrip VO: draf 2 "RM50 Bilion, Pintu Tak Buka" (versi lagi panas)
+
+Rangka storyboard sama. Yang berubah: hook buka dengan angka RM50 bilion, dan ending A/B jadi
+"CUKUP MOHON MAAF?" vs "MESTI ADA YANG BERTANGGUNGJAWAB?".
+
+## Versi satu perenggan (untuk Cartesia / ElevenLabs)
+
+Lima puluh bilion ringgit. Tu kos bina ECRL. Tapi baru dua hari beroperasi… pintu tren pun tak boleh buka. Isnin, pukul sembilan lima puluh empat pagi, tren ME32 berhenti di Stesen Kuala Terengganu. Bayangkan, beg dah pegang, dah berdiri depan pintu. Pintu nombor dua, koc pertama… tak terbuka. Pintu lain elok je. Tren jalan semula. Lima belas penumpang terbawa lebih sejam lagi, sampai Kota Bharu. Stesen yang mereka beli tiket, depan mata, tapi tak dapat turun. Jawapan MRL? Mohon maaf. Bagi makan tengah hari percuma, duduk ruang VIP. Lepas tu tunggu tren pukul dua belas dua puluh, patah balik ke Kuala Terengganu. Lebih tiga jam hilang macam tu je. Punca? Masih disiasat. Lima puluh bilion… dan benda paling asas, buka pintu, pun gagal. Kalau jadi kat kau, cukup ke sekadar mohon maaf?
+
+## Semakan fakta tambahan (draf 2)
+- ✅ RM50.27 bilion = kos pembinaan (Loke di Parlimen; RTM, The Star, The Edge). Jumlah kos projek RM74.96 bilion.
+- ⚠️ "Lebih tiga jam hilang": anggaran (sampai KT 9.54 pg, M33 bertolak KB 12.20 tgh, KB–KT ~1 jam → sampai ~1.20 ptg).
+- ⚠️ "Beg dah pegang, berdiri depan pintu": gambaran ("bayangkan"), bukan laporan saksi.
+
+---
+
 # Skrip VO: "Pintu Tak Buka" (draf 1, style MERAH BIRU + peta laluan)
 
 Gaya: skill `merah-biru-style` (macam `siasatan-video/`, SARA, Bersatu) + peta Semenanjung dengan laluan ECRL yang
