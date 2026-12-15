@@ -1,0 +1,50 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#tk-card { left:90px; top:470px; width:900px; height:560px; border-color:rgba(91,140,255,.55); box-shadow:0 0 70px rgba(47,107,255,.25); }
+#tk-cut { position:absolute; left:90px; top:850px; width:900px; height:0; border-top:4px dashed rgba(255,255,255,.18); }
+#tk-l1 { position:absolute; left:150px; top:530px; }
+#tk-ke { position:absolute; left:150px; top:600px; font:700 34px "Inter"; color:#8a93ad; }
+#tk-dst { position:absolute; left:146px; top:650px; font:900 84px "Inter"; line-height:1.02; letter-spacing:-2px; color:#fff; }
+#tk-row { position:absolute; left:150px; top:890px; display:flex; gap:70px; }
+#tk-row div b { display:block; font:900 44px "Inter"; line-height:1; color:#fff; margin-top:12px; letter-spacing:0; }
+#tk-st { position:absolute; left:170px; top:640px; padding:24px 34px; border:9px solid #e5484d; border-radius:22px; font:900 78px "Inter"; line-height:1; letter-spacing:2px; color:#e5484d; background:rgba(14,18,32,.55); box-shadow:0 0 50px rgba(229,72,77,.45), inset 0 0 40px rgba(229,72,77,.2); white-space:nowrap; }
+#tk-eye { top:1140px; }
+</style>
+<div id="root" data-composition-id="tiket" data-width="1080" data-height="1920" data-start="0" data-duration="3.76">
+<div class="cam" id="tiket-cam" data-layout-allow-overlap>
+<div class="kick">MEREKA DAH BAYAR</div><div class="glass" id="tk-card"></div><div id="tk-cut"></div><div id="tk-l1" class="lbl">TIKET ECRL · 14 DIS 2026</div><div id="tk-ke">destinasi</div><div id="tk-dst"><span style="color:#5b8cff">KUALA</span><br>TERENGGANU</div><div id="tk-row"><div class="lbl">TREN<b>ME32</b></div><div class="lbl">TIBA<b>9:54 PG</b></div><div class="lbl">PINTU<b style="color:#e5484d">2 · KOC 1</b></div></div><div id="tk-st">TAK DAPAT TURUN</div><div class="c" id="tk-eye"><span class="pill pw">STESEN DEPAN MATA</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tiket-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#tiket-cam",{scale:1.035,duration:3.46,ease:"none"},0.28);
+tl.to("#tiket-cam",{opacity:0,duration:.16},3.590);
+tl.fromTo("#tk-card",{opacity:0,y:80},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.0);
+tl.set("#tk-l1",{opacity:0},0);tl.fromTo("#tk-l1",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.2);
+tl.set("#tk-ke",{opacity:0},0);tl.fromTo("#tk-ke",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.3);
+tl.set("#tk-dst",{opacity:0},0);tl.fromTo("#tk-dst",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.35);
+tl.set("#tk-row",{opacity:0},0);tl.fromTo("#tk-row",{opacity:0,y:20},{opacity:1,y:0,duration:0.35,ease:"power3.out"},0.98);
+tl.fromTo("#tk-card",{scale:1},{scale:1.03,duration:.15,yoyo:true,repeat:1},0.98);
+tl.set("#tk-eye",{opacity:0},0);tl.fromTo("#tk-eye",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.74);
+tl.set("#tk-st",{opacity:0},0);tl.fromTo("#tk-st",{opacity:0,scale:2.2,rotation:-15},{opacity:1,scale:1,rotation:-9,duration:.22,ease:"power4.in"},2.59);
+tl.to("#tk-dst",{opacity:.4,duration:.2},2.79);
+
+window.__timelines["tiket"] = tl;
+})();
+</script>
+</template>

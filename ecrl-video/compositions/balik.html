@@ -1,0 +1,52 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#bl-card { left:90px; top:420px; width:900px; height:300px; }
+#bl-l1 { position:absolute; left:140px; top:470px; } #bl-l2 { position:absolute; right:140px; top:470px; }
+#bl-m33 { position:absolute; left:136px; top:515px; font:900 96px "Inter"; line-height:1; letter-spacing:-2px; }
+#bl-t { position:absolute; right:136px; top:515px; font:900 96px "Inter"; line-height:1; letter-spacing:-2px; color:#5b8cff; }
+#bl-rt { position:absolute; left:140px; top:640px; font:900 34px "Inter"; line-height:1; letter-spacing:1px; }
+#bl-bar { position:absolute; left:140px; top:820px; width:800px; height:26px; border-radius:13px; background:#1d2948; }
+#bl-fill { position:absolute; left:140px; top:820px; width:800px; height:26px; border-radius:13px; background:#e5484d; box-shadow:0 0 40px rgba(229,72,77,.6); transform-origin:0 50%; }
+#bl-a { position:absolute; left:140px; top:870px; } #bl-b { position:absolute; right:140px; top:870px; text-align:right; }
+#bl-n { top:950px; color:#e5484d; text-shadow:0 0 80px rgba(229,72,77,.5); font-size:230px; }
+#bl-np { top:1190px; }
+</style>
+<div id="root" data-composition-id="balik" data-width="1080" data-height="1920" data-start="0" data-duration="6.14">
+<div class="cam" id="balik-cam" data-layout-allow-overlap>
+<div class="kick">PERJALANAN BALIK</div><div class="glass" id="bl-card"></div><div id="bl-l1" class="lbl">TREN</div><div id="bl-l2" class="lbl">BERTOLAK</div><div id="bl-m33">M33</div><div id="bl-t">12:20</div><div id="bl-rt">KOTA BHARU <span style="color:#5b8cff">→ KUALA TERENGGANU</span></div><div id="bl-bar"></div><div id="bl-fill"></div><div id="bl-a" class="lbl">9:54 PG<br><span style="color:#5b6582;font-size:28px;letter-spacing:3px">PATUT TURUN</span></div><div id="bl-b" class="lbl">±1:20 PTG<br><span style="color:#5b6582;font-size:28px;letter-spacing:3px">SAMPAI SEMULA</span></div><div class="c big" id="bl-n">3+</div><div class="c" id="bl-np"><span class="pill pr" style="font-size:38px;padding:22px 44px">JAM HILANG</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#balik-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#balik-cam",{scale:1.035,duration:5.84,ease:"none"},0.28);
+tl.to("#balik-cam",{opacity:0,duration:.16},5.970);
+tl.fromTo("#bl-card",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.0);
+tl.set("#bl-m33",{opacity:0},0);tl.fromTo("#bl-m33",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.56);
+tl.set("#bl-t",{opacity:0},0);tl.fromTo("#bl-t",{opacity:0},{opacity:1,duration:.1},1.2799999999999998);
+{const el=document.querySelector("#bl-t");const o={v:0};tl.fromTo(o,{v:0},{v:20,duration:0.5,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="12:"+String(Math.round(v)).padStart(2,"0");}},1.2799999999999998);}
+tl.set("#bl-rt",{opacity:0},0);tl.fromTo("#bl-rt",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.42);
+tl.set("#bl-bar",{opacity:0},0);tl.set("#bl-a",{opacity:0},0);tl.set("#bl-b",{opacity:0},0);tl.fromTo("#bl-bar,#bl-a,#bl-b",{opacity:0},{opacity:1,duration:.3},2.82);
+tl.fromTo("#bl-fill",{scaleX:0},{scaleX:1,duration:0.63,ease:"power1.inOut"},4.00);
+tl.set("#bl-n",{opacity:0},0);tl.fromTo("#bl-n",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},4.3);
+{const el=document.querySelector("#bl-n");const o={v:0};tl.fromTo(o,{v:0},{v:3,duration:0.45,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent=Math.round(v)+"+";}},4.3);}
+tl.set("#bl-np",{opacity:0},0);tl.fromTo("#bl-np",{opacity:0,scale:2.2,rotation:-9},{opacity:1,scale:1,rotation:-3,duration:.22,ease:"power4.in"},4.83);
+
+window.__timelines["balik"] = tl;
+})();
+</script>
+</template>

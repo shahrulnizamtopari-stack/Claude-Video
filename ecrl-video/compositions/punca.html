@@ -1,0 +1,38 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#pc-ring { position:absolute; left:340px; top:470px; overflow:visible; }
+#pc-q { position:absolute; left:340px; top:470px; width:400px; height:400px; text-align:center; font:900 230px "Inter"; line-height:400px; }
+#pc-p { top:960px; }
+</style>
+<div id="root" data-composition-id="punca" data-width="1080" data-height="1920" data-start="0" data-duration="1.97">
+<div class="cam" id="punca-cam" data-layout-allow-overlap>
+<div class="kick">PUNCA SEBENAR?</div><svg id="pc-ring" width="400" height="400" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="none" stroke="#1d2948" stroke-width="20"/><circle id="pc-arc" cx="200" cy="200" r="180" fill="none" stroke="#2f6bff" stroke-width="20" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 200 200)" style="filter:drop-shadow(0 0 16px #2f6bff)"/></svg><div id="pc-q">?</div><div class="c" id="pc-p"><span class="pill pb" style="font-size:40px;padding:24px 48px">MASIH DISIASAT</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#punca-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#punca-cam",{scale:1.035,duration:1.67,ease:"none"},0.28);
+tl.to("#punca-cam",{opacity:0,duration:.16},1.800);
+tl.to("#pc-arc",{strokeDashoffset:.12,duration:1.4,ease:"power2.out"},0.05);
+tl.set("#pc-q",{opacity:0},0);tl.fromTo("#pc-q",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},0.15);
+tl.set("#pc-p",{opacity:0},0);tl.fromTo("#pc-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.58);
+
+window.__timelines["punca"] = tl;
+})();
+</script>
+</template>

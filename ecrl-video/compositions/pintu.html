@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#pt-tag { top:410px; }
+#pt-x { position:absolute; left:380px; top:560px; overflow:visible; }
+#pt-p { top:1180px; }
+</style>
+<div id="root" data-composition-id="pintu" data-width="1080" data-height="1920" data-start="0" data-duration="3.69">
+<div class="cam" id="pintu-cam" data-layout-allow-overlap>
+<div class="kick">ECRL · BEROPERASI 12 DIS 2026</div><div class="c" id="pt-tag"><span class="pill pw" style="font-size:34px;padding:20px 40px">BARU 2 HARI BEROPERASI</span></div><div id="pt-d" style="position:absolute;left:330px;top:500px;width:420px;height:600px"><div style="position:absolute;inset:0;background:#0a0f1e;border-radius:16px"></div><div id="pt-d-in" style="position:absolute;inset:0;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,rgba(140,175,255,.85),rgba(47,107,255,.25) 70%);opacity:0"></div><div id="pt-d-who" style="position:absolute;inset:0"></div><div id="pt-d-l" style="position:absolute;left:0;top:0;width:210px;height:600px;border:12px solid #1d2948;border-right-width:6px;background:linear-gradient(160deg,rgba(170,195,255,0.24) 0,rgba(120,150,255,0.16) 30%,rgba(90,120,220,0.096) 31%,rgba(120,150,255,0.16) 60%);border-radius:16px 0 0 16px"></div><div id="pt-d-r" style="position:absolute;right:0;top:0;width:210px;height:600px;border:12px solid #1d2948;border-left-width:6px;background:linear-gradient(160deg,rgba(170,195,255,0.24) 0,rgba(120,150,255,0.16) 30%,rgba(90,120,220,0.096) 31%,rgba(120,150,255,0.16) 60%);border-radius:0 16px 16px 0"></div></div><svg id="pt-x" width="320" height="320" viewBox="0 0 100 100"><path id="pt-x1" d="M18 18L82 82" stroke="#e5484d" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 10px #e5484d)"/><path id="pt-x2" d="M82 18L18 82" stroke="#e5484d" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 10px #e5484d)"/></svg><div class="c" id="pt-p"><span class="pill pr" style="font-size:40px;padding:24px 48px">PINTU TAK BUKA</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pintu-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#pintu-cam",{scale:1.035,duration:3.39,ease:"none"},0.28);
+tl.to("#pintu-cam",{opacity:0,duration:.16},3.520);
+tl.set("#pt-tag",{opacity:0},0);tl.fromTo("#pt-tag",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.49);
+tl.fromTo("#pt-d",{opacity:0,y:80},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.05);
+tl.to("#pt-d-l",{x:-16,duration:.09,yoyo:true,repeat:5,ease:"power1.inOut"},2.14);
+tl.to("#pt-d-r",{x:16,duration:.09,yoyo:true,repeat:5,ease:"power1.inOut"},2.14);
+tl.set("#pt-x1",{opacity:0},0);tl.set("#pt-x2",{opacity:0},0);tl.set("#pt-x1",{opacity:1},2.87);
+tl.set("#pt-x2",{opacity:1},3.0700000000000003);
+tl.to("#pt-x1",{strokeDashoffset:0,duration:.18,ease:"power2.out"},2.87);
+tl.to("#pt-x2",{strokeDashoffset:0,duration:.18,ease:"power2.out"},3.0700000000000003);
+tl.to("#pt-d",{boxShadow:"0 0 80px rgba(229,72,77,.6)",duration:.2},2.87);
+tl.set("#pt-p",{opacity:0},0);tl.fromTo("#pt-p",{opacity:0,scale:2.2,rotation:-10},{opacity:1,scale:1,rotation:-4,duration:.22,ease:"power4.in"},3.31);
+
+window.__timelines["pintu"] = tl;
+})();
+</script>
+</template>
