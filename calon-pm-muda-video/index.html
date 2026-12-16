@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0a0d1f; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#bg { position:absolute; inset:0; background:#0a0d1f; }
+.glow { position:absolute; inset:0; }
+#g-blue { background:radial-gradient(ellipse 85% 48% at 50% 40%,#22348a 0,rgba(10,13,31,0) 75%); }
+#g-red { background:radial-gradient(ellipse 85% 48% at 50% 40%,#6a0b24 0,rgba(10,13,31,0) 75%); opacity:0; }
+#g-gold { background:radial-gradient(ellipse 85% 48% at 50% 40%,#6a4a08 0,rgba(10,13,31,0) 75%); opacity:0; }
+#stripes { position:absolute; left:-600px; top:-600px; width:2400px; height:3200px; }
+#stripes i { position:absolute; inset:0; display:block; background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 36px,transparent 36px 120px); }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.7)); z-index:21; }
+#flash { position:absolute; inset:0; z-index:22; background:#ff2d55; opacity:0; }
+#glitch { position:absolute; inset:0; z-index:23; opacity:0; }
+#glitch i { position:absolute; left:0; right:0; display:block; }
+#captions { z-index:30; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60.5" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div class="glow" id="g-blue" data-layout-ignore></div>
+  <div class="glow" id="g-red" data-layout-ignore></div>
+  <div class="glow" id="g-gold" data-layout-ignore></div>
+  <div id="stripes" data-layout-ignore><i></i></div>
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="11.900" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="fahmi" data-composition-id="fahmi" data-composition-src="compositions/fahmi.html" data-start="11.9" data-duration="8.000" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="akmal" data-composition-id="akmal" data-composition-src="compositions/akmal.html" data-start="19.9" data-duration="8.150" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="afnan" data-composition-id="afnan" data-composition-src="compositions/afnan.html" data-start="28.05" data-duration="7.050" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="rafizi" data-composition-id="rafizi" data-composition-src="compositions/rafizi.html" data-start="35.1" data-duration="7.850" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="syed" data-composition-id="syed" data-composition-src="compositions/syed.html" data-start="42.95" data-duration="11.250" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="54.2" data-duration="6.300" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="60.5" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="vig" data-layout-ignore></div>
+  <div id="flash" data-layout-ignore></div>
+  <div id="glitch" data-layout-ignore><i style="top:420px;height:26px;background:rgba(255,45,85,.55)"></i><i style="top:760px;height:12px;background:rgba(79,216,255,.5)"></i><i style="top:1010px;height:40px;background:rgba(255,255,255,.16)"></i><i style="top:1240px;height:8px;background:rgba(255,200,61,.6)"></i></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="58.04" data-track-index="4" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="60.5" data-track-index="5" data-volume="0.5"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#stripes",{x:0},{x:-480,duration:60.5,ease:"none"},0);
+tl.set("#glitch",{opacity:0,x:0},0);
+tl.set("#flash",{opacity:0},0);
+[[9.33, 11.9], [26.44, 28.05], [41.11, 42.95], [48.13, 51.5]].forEach(([a,b]) => {
+  tl.to("#g-red",{opacity:1,duration:.3},a); tl.to("#g-blue",{opacity:0,duration:.3},a);
+  tl.to("#flash",{opacity:.45,duration:.04},a); tl.to("#flash",{opacity:0,duration:.35},a+.05);
+  tl.to("#g-red",{opacity:0,duration:.3},b); tl.to("#g-blue",{opacity:1,duration:.3},b);
+});
+[[33.12, 35.1], [51.54, 54.2]].forEach(([a,b]) => {
+  tl.to("#g-gold",{opacity:1,duration:.3},a); tl.to("#g-blue",{opacity:0,duration:.3},a);
+  tl.to("#g-gold",{opacity:0,duration:.4},b); tl.to("#g-blue",{opacity:1,duration:.4},b);
+});
+[11.9, 19.9, 28.05, 35.1, 42.95, 54.2, 44.23].forEach(t => {
+  tl.to("#glitch",{opacity:1,duration:.03},t-0.05);
+  tl.to("#glitch",{x:18,duration:.03},t-0.02);
+  tl.set("#glitch",{x:0},t+0.12);
+  tl.to("#glitch",{opacity:0,duration:.05},t+0.07);
+});
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
