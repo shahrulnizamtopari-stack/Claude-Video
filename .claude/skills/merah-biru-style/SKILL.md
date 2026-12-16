@@ -75,6 +75,18 @@ decorative card text.
 - A year can count DOWN (2023 → 2014) over the map to show an inquiry's scope going back.
 - The user said "proceed terus final" with a VO: build, check, snapshot, render delivery, no preview stop.
 
+### Route map + 2D character add-on (`ecrl-video/`, "RM50 Bilion, Pintu Tak Buka", Dec 2026)
+
+- Route map: `ecrl-video/tools/make_map.py` adds a schematic line (stations with lon/lat, `route`, `route_len`,
+  `route_at`) to the Peninsula states. `map_svg()` in `tools/build.py` draws the lit route (dashoffset tween) and a red
+  train dot moved with `getPointAtLength()` in a GSAP `onUpdate`; stations pop when the line reaches them.
+- 2D character (watak scene): flat SVG person (blue shirt, red suitcase, skin `#e6cdb6`) behind the glass of a train door;
+  bob, blink, frown, sweat, "?!" / "BUKA LA!!" bubbles, knocking arm, then the train slides out carrying them. Wrap the
+  character in an outer `<g transform>` and animate the inner group. The user asked for this ("karakter pegang beg").
+- "Buat lagi org marah": angrier script through framing and real numbers (RM50.27 bilion cost, 3+ hours lost), never
+  invented claims; dramatisation starts with "Bayangkan".
+- Portable write-up of the whole style (for other assistants): `docs/MERAH-BIRU-EXPLAINER-SKILL.md`.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if
