@@ -1,23 +1,22 @@
-# PILIH CALON · PM BAWAH 50 — skrip VO (v1)
+# PILIH CALON · PM BAWAH 50 — skrip VO (v2, 50–60 s)
 
-Kalau Malaysia nak Perdana Menteri bawah umur 50, siapa yang layak?
-Anwar sekarang 79 tahun. PM paling muda dalam sejarah, Tun Razak, umur 48.
-Ni lima nama muda dari semua parti. Dan nama terakhir, pernah hampir masuk penjara!
+Kalau Malaysia nak Perdana Menteri bawah umur 50, siapa layak? PM termuda dalam sejarah, Tun Razak, umur 48. Ni lima nama muda. Dan nama terakhir, pernah hampir masuk penjara!
 
-Pertama, Fahmi Fadzil. 45 tahun. Menteri Komunikasi, muka kerajaan setiap minggu. Tapi setiap isu panas, dia yang kena jawab dulu.
+Pertama, Fahmi Fadzil, 45. Menteri Komunikasi, muka kerajaan. Tapi setiap isu panas, dia yang kena jawab.
 
-Kedua, Akmal Saleh. 38 tahun. Ketua Pemuda UMNO. Baru menang besar di Merlimau, majoriti lebih lapan ribu. Lantang, pantang dicabar. Tapi dia belum pun Ahli Parlimen.
+Kedua, Akmal Saleh, 38. Ketua Pemuda UMNO, lantang, baru menang besar di Merlimau. Tapi belum pun Ahli Parlimen.
 
-Ketiga, Afnan Hamimi. 45 tahun. Ketua Pemuda PAS, Ahli Parlimen Alor Setar. Dialah yang paling kuat desak PAS dan UMNO bersatu. Tapi PAS sendiri mengaku, susah nak pikat pengundi muda.
+Ketiga, Afnan Hamimi, 45. Ketua Pemuda PAS, paling kuat desak PAS dan UMNO bersatu.
 
-Keempat, Rafizi Ramli. Bawah 50. Bekas Menteri Ekonomi. Mei lalu dia keluar PKR, lepaskan kerusi Pandan, dan pimpin parti baru, Bersama. Berani, atau bunuh diri politik?
+Keempat, Rafizi Ramli. Keluar PKR, lepaskan kerusi Pandan, pimpin parti baru. Berani, atau bunuh diri politik?
 
-Dan terakhir… Syed Saddiq! 34 tahun. Bekas menteri paling muda. Tahun 2023 mahkamah jatuhkan penjara tujuh tahun. Tapi rayuan dia menang, dan Julai lalu Mahkamah Persekutuan kekalkan dia bebas. Dari hampir penjara, ke calon PM?
+Dan terakhir… Syed Saddiq, 34! Tahun 2023 dijatuhkan penjara tujuh tahun. Tapi Mahkamah Persekutuan kekalkan dia bebas. Dari hampir penjara, ke calon PM?
 
-Muda, berani, tapi cukup ke pengalaman? Kalau kau pilih, siapa? Satu sampai lima. Komen sekarang.
+Kalau kau pilih, siapa? Satu sampai lima. Komen sekarang.
+
 
 ---
-Anggaran: ~205 patah perkataan ≈ 65–70 s pada speed 1.2.
+Anggaran: 125 patah perkataan ≈ 55 s pada speed 1.2 (VO PH: 129 patah = 58 s).
 
 ## Nota visual (gaya PILIH CALON)
 - Hook: 5 siluet + "UMUR" meter: Anwar 79 ▸ Tun Razak 48 (rekod) ▸ garisan "BAWAH 50".
