@@ -1,0 +1,41 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#kk-q { top:420px; }
+#kk-note { top:1150px; font:700 28px "Inter"; color:#5b6582; }
+</style>
+<div id="root" data-composition-id="kira" data-width="1080" data-height="1920" data-start="0" data-duration="4.64">
+<div class="cam" id="kira-cam" data-layout-allow-overlap>
+<div class="kick">KIRA DIVIDEN KAU</div><div class="c" id="kk-q"><span class="pill pw" style="font-size:36px">KAU DAPAT BERAPA?</span></div><div id="kr-r0" style="position:absolute;inset:0"><div class="glass" id="kr-g0" style="left:90px;top:560px;width:900px;height:160px;"></div><div style="position:absolute;left:140px;top:590px;font:700 26px Inter;letter-spacing:4px;color:#8a93ad;line-height:1">SIMPAN</div><div style="position:absolute;left:140px;top:632px;font:900 54px Inter;line-height:1">RM10,000</div><div style="position:absolute;left:480px;top:636px;font:900 44px Inter;color:#5b6582;line-height:1">→</div><div id="kr-v0" style="position:absolute;right:140px;top:624px;font:900 66px Inter;line-height:1;color:#5b8cff;text-align:right">RM0</div></div><div id="kr-r1" style="position:absolute;inset:0"><div class="glass" id="kr-g1" style="left:90px;top:750px;width:900px;height:160px;"></div><div style="position:absolute;left:140px;top:780px;font:700 26px Inter;letter-spacing:4px;color:#8a93ad;line-height:1">SIMPAN</div><div style="position:absolute;left:140px;top:822px;font:900 54px Inter;line-height:1">RM50,000</div><div style="position:absolute;left:480px;top:826px;font:900 44px Inter;color:#5b6582;line-height:1">→</div><div id="kr-v1" style="position:absolute;right:140px;top:814px;font:900 66px Inter;line-height:1;color:#5b8cff;text-align:right">RM0</div></div><div id="kr-r2" style="position:absolute;inset:0"><div class="glass" id="kr-g2" style="left:90px;top:940px;width:900px;height:160px;border-color:rgba(91,140,255,.7);box-shadow:0 0 60px rgba(47,107,255,.3)"></div><div style="position:absolute;left:140px;top:970px;font:700 26px Inter;letter-spacing:4px;color:#8a93ad;line-height:1">SIMPAN · HAD MAKSIMUM</div><div style="position:absolute;left:140px;top:1012px;font:900 54px Inter;line-height:1">RM300,000</div><div style="position:absolute;left:480px;top:1016px;font:900 44px Inter;color:#5b6582;line-height:1">→</div><div id="kr-v2" style="position:absolute;right:140px;top:1004px;font:900 66px Inter;line-height:1;color:#5b8cff;text-align:right">RM0</div></div><div class="c" id="kk-note">*andaian baki penuh sepanjang tahun</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#kira-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#kira-cam",{scale:1.035,duration:4.34,ease:"none"},0.28);
+tl.to("#kira-cam",{opacity:0,duration:.16},4.470);
+tl.set("#kk-q",{opacity:0},0);tl.fromTo("#kk-q",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.1);
+tl.set("#kr-r0",{opacity:0},0);tl.fromTo("#kr-r0",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},0.29);
+{const el=document.querySelector("#kr-v0");const o={v:0};tl.fromTo(o,{v:0},{v:600,duration:0.5,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v).toLocaleString("en-US");}},1.41);}
+tl.set("#kr-r1",{opacity:0},0);tl.fromTo("#kr-r1",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},2.72);
+{const el=document.querySelector("#kr-v1");const o={v:0};tl.fromTo(o,{v:0},{v:3000,duration:0.5,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v).toLocaleString("en-US");}},3.7);}
+tl.set("#kr-r2",{opacity:0},0);tl.fromTo("#kr-r2",{opacity:0,x:-120},{opacity:1,x:0,duration:.4,ease:"power3.out"},4.10);
+{const el=document.querySelector("#kr-v2");const o={v:0};tl.fromTo(o,{v:0},{v:18000,duration:0.5,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v).toLocaleString("en-US");}},4.25);}
+
+window.__timelines["kira"] = tl;
+})();
+</script>
+</template>

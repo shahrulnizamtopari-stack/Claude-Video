@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#jm-n { top:400px; font:900 160px "Inter"; line-height:1; letter-spacing:-6px; text-shadow:0 0 80px rgba(47,107,255,.55); }
+#jm-n small { font-size:80px; color:#5b8cff; vertical-align:56px; letter-spacing:-2px; margin-right:6px; }
+#jm-b { top:580px; }
+#jm-card { position:absolute; left:250px; top:690px; width:580px; padding:12px; background:#fff; border-radius:12px; box-shadow:0 30px 90px rgba(0,0,0,.6); transform:rotate(1.5deg); }
+#jm-card img { display:block; width:556px; border-radius:6px; }
+#jm-cred { position:absolute; left:250px; top:1245px; width:580px; text-align:right; font:700 28px "Inter"; color:#5b6582; }
+#jm-p { top:1300px; }
+</style>
+<div id="root" data-composition-id="jumlah" data-width="1080" data-height="1920" data-start="0" data-duration="6.18">
+<div class="cam" id="jumlah-cam" data-layout-allow-overlap>
+<div class="kick">JUMLAH AGIHAN</div><div class="c" id="jm-n"><small>RM</small><span id="jm-v">0.0</span></div><div class="c" id="jm-b"><span class="pill pb" style="font-size:38px;padding:20px 46px">BILION</span></div><div id="jm-card"><img src="../assets/news/asnb-trend.jpg"></div><div id="jm-cred">Infografik: ASNB (via Kosmo!)</div><div class="c" id="jm-p"><span class="pill pw" style="font-size:32px">11.9 JUTA PEMEGANG UNIT</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#jumlah-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#jumlah-cam",{scale:1.035,duration:5.88,ease:"none"},0.28);
+tl.to("#jumlah-cam",{opacity:0,duration:.16},6.010);
+tl.set("#jm-n",{opacity:0},0);tl.fromTo("#jm-n",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},.05);
+{const el=document.querySelector("#jm-v");const o={v:0};tl.fromTo(o,{v:0},{v:11.3,duration:1.22,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent=v.toFixed(1);}},1.13);}
+tl.set("#jm-b",{opacity:0},0);tl.fromTo("#jm-b",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.35);
+tl.fromTo("#jm-card",{opacity:0,y:120,rotation:8},{opacity:1,y:0,rotation:1.5,duration:.5,ease:"back.out(1.4)"},0.49);
+tl.set("#jm-cred",{opacity:0},0);tl.fromTo("#jm-cred",{opacity:0},{opacity:1,duration:.3},0.89);
+tl.set("#jm-p",{opacity:0},0);tl.fromTo("#jm-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},4.64);
+
+window.__timelines["jumlah"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,44 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#kr-card { position:absolute; left:110px; top:440px; width:860px; padding:14px; background:#fff; border-radius:12px; box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 70px rgba(47,107,255,.25); transform:rotate(-2deg); }
+#kr-card img { display:block; width:832px; border-radius:6px; }
+#kr-cred { position:absolute; left:110px; top:1050px; width:860px; text-align:right; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+#kr-head { position:absolute; left:70px; top:1100px; width:940px; padding:22px 30px; background:#eef0ff; color:#0a0f1f; border-left:12px solid #2f6bff; border-radius:8px; transform:rotate(1.2deg); box-shadow:0 20px 60px rgba(0,0,0,.5); }
+#kr-head b { display:block; font:900 40px "Inter"; line-height:1.15; letter-spacing:-.5px; }
+#kr-head span { display:block; margin-top:10px; font:900 24px "Inter"; letter-spacing:4px; color:#2f6bff; line-height:1; }
+#kr-p { position:absolute; right:90px; top:1262px; }
+</style>
+<div id="root" data-composition-id="kerat" data-width="1080" data-height="1920" data-start="0" data-duration="3.26">
+<div class="cam" id="kerat-cam" data-layout-allow-overlap>
+<div class="kick">KENYATAAN RASMI ASNB · 17 DIS 2026</div><div id="kr-card"><img src="../assets/news/asnb-infografik.jpg"></div><div id="kr-cred">Infografik: ASNB (via Kosmo!)</div><div id="kr-head"><b>ASB isytihar agihan pendapatan 6.00 sen seunit, tertinggi dalam tujuh tahun</b><span>UTUSAN MALAYSIA · 17 DIS 2026</span></div><div id="kr-p"><span class="pill pb" style="font-size:40px;padding:22px 44px">+0.25 SEN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#kerat-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#kerat-cam",{scale:1.035,duration:2.96,ease:"none"},0.28);
+tl.to("#kerat-cam",{opacity:0,duration:.16},3.090);
+tl.fromTo("#kr-card",{opacity:0,y:120,rotation:-8},{opacity:1,y:0,rotation:-2,duration:.5,ease:"back.out(1.4)"},0.05);
+tl.fromTo("#kr-cred",{opacity:0},{opacity:1,duration:.3},.4);
+tl.to("#kr-card",{scale:1.05,duration:3,ease:"none"},.55);
+tl.set("#kr-head",{opacity:0},0);tl.fromTo("#kr-head",{opacity:0,x:-160,rotation:-3},{opacity:1,x:0,rotation:1.2,duration:.4,ease:"power3.out"},0.44);
+tl.set("#kr-p",{opacity:0},0);tl.fromTo("#kr-p",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.67);
+
+window.__timelines["kerat"] = tl;
+})();
+</script>
+</template>

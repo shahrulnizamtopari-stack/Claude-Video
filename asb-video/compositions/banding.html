@@ -1,0 +1,47 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#bd-a { position:absolute; left:200px; top:560px; width:240px; height:600px; border-radius:24px 24px 0 0; background:#2f6bff; box-shadow:0 0 80px rgba(47,107,255,.55); transform-origin:50% 100%; }
+#bd-b { position:absolute; left:640px; top:965px; width:240px; height:195px; border-radius:24px 24px 0 0; background:#2a3352; transform-origin:50% 100%; }
+#bd-al, #bd-bl, #bd-an, #bd-bn { position:absolute; width:280px; text-align:center; line-height:1; }
+#bd-an { left:180px; top:470px; font:900 72px "Inter"; }
+#bd-bn { left:620px; top:880px; font:900 64px "Inter"; color:#8a93ad; }
+#bd-al { left:180px; top:1185px; font:900 32px "Inter"; letter-spacing:4px; }
+#bd-bl { left:620px; top:1185px; font:900 30px "Inter"; letter-spacing:3px; color:#8a93ad; }
+#bd-p { position:absolute; left:640px; top:640px; }
+</style>
+<div id="root" data-composition-id="banding" data-width="1080" data-height="1920" data-start="0" data-duration="2.96">
+<div class="cam" id="banding-cam" data-layout-allow-overlap>
+<div class="kick">BANDING SIMPANAN TETAP</div><div id="bd-a"></div><div id="bd-b"></div><div id="bd-an">6.00%</div><div id="bd-bn">±1.95%</div><div id="bd-al">ASB</div><div id="bd-bl">FD 12 BULAN</div><div id="bd-p"><span class="pill pb" style="font-size:38px">±3X GANDA</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#banding-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#banding-cam",{scale:1.035,duration:2.66,ease:"none"},0.28);
+tl.to("#banding-cam",{opacity:0,duration:.16},2.790);
+tl.fromTo("#bd-a",{scaleY:0},{scaleY:1,duration:.5,ease:"back.out(1.3)"},.1);
+tl.set("#bd-an",{opacity:0},0);tl.fromTo("#bd-an",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.45);
+tl.fromTo("#bd-al",{opacity:0},{opacity:1,duration:.3},.2);
+tl.set("#bd-b",{opacity:0},0);tl.fromTo("#bd-b",{opacity:1,scaleY:0},{opacity:1,scaleY:1,duration:.45,ease:"back.out(1.3)"},1.39);
+tl.set("#bd-bn",{opacity:0},0);tl.fromTo("#bd-bn",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},1.79);
+tl.set("#bd-bl",{opacity:0},0);tl.fromTo("#bd-bl",{opacity:0},{opacity:1,duration:.3},1.59);
+tl.set("#bd-p",{opacity:0},0);tl.fromTo("#bd-p",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.2800000000000002);
+
+window.__timelines["banding"] = tl;
+})();
+</script>
+</template>

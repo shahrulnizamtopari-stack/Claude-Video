@@ -1,0 +1,41 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#lp-tag { top:430px; }
+#lp-n { top:600px; font:900 190px "Inter"; line-height:1; letter-spacing:-7px; color:#fff; text-shadow:0 0 90px rgba(47,107,255,.6); }
+#lp-p { top:850px; }
+#lp-note { top:990px; font:700 30px "Inter"; line-height:1.4; color:#8a93ad; }
+</style>
+<div id="root" data-composition-id="lapan" data-width="1080" data-height="1920" data-start="0" data-duration="3.20">
+<div class="cam" id="lapan-cam" data-layout-allow-overlap>
+<div class="kick">KALAU SIMPAN PENUH</div><div class="c" id="lp-tag"><span class="pill pw" style="font-size:36px">SIMPAN RM300,000 · HAD MAKSIMUM</span></div><div class="c" id="lp-n">RM0</div><div class="c" id="lp-p"><span class="pill pb" style="font-size:42px;padding:24px 52px">SETAHUN</span></div><div class="c" id="lp-note">*andaian baki RM300,000 penuh sepanjang tahun<br>6.00 sen × 300,000 unit</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#lapan-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#lapan-cam",{scale:1.035,duration:2.90,ease:"none"},0.28);
+tl.to("#lapan-cam",{opacity:0,duration:.16},3.030);
+tl.set("#lp-tag",{opacity:0},0);tl.fromTo("#lp-tag",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.1);
+{const el=document.querySelector("#lp-n");const o={v:0};tl.fromTo(o,{v:0},{v:18000,duration:1.1899999999999995,ease:"power2.out",onUpdate:()=>{const v=o.v;el.textContent="RM"+Math.round(v).toLocaleString("en-US");}},1.38);}
+tl.fromTo("#lp-n",{scale:1},{scale:1.08,duration:.14,yoyo:true,repeat:1},2.67);
+tl.set("#lp-p",{opacity:0},0);tl.fromTo("#lp-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.67);
+tl.set("#lp-note",{opacity:0},0);tl.fromTo("#lp-note",{opacity:0},{opacity:1,duration:.4},1.78);
+
+window.__timelines["lapan"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#hk-7 { top:420px; font:900 150px "Inter"; line-height:1; letter-spacing:-5px; color:#e5484d; text-shadow:0 0 70px rgba(229,72,77,.45); }
+#hk-7 small { font-size:70px; letter-spacing:6px; margin-left:16px; vertical-align:36px; }
+#hk-yr { top:590px; }
+#hk-6 { top:700px; font:900 270px "Inter"; line-height:1; letter-spacing:-12px; text-shadow:0 0 100px rgba(47,107,255,.65); }
+#hk-sen { top:975px; font:900 92px "Inter"; line-height:1; letter-spacing:16px; }
+#hk-p { top:1110px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="3.63">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="kick">AMANAH SAHAM BUMIPUTERA</div><div class="c" id="hk-7">7<small>TAHUN</small></div><div class="c" id="hk-yr"><span class="pill" style="background:rgba(229,72,77,.16);border:2px solid rgba(229,72,77,.7);font-size:34px" id="hk-yrt">2019</span></div><div class="c" id="hk-6">6.00</div><div class="c" id="hk-sen">SEN</div><div class="c" id="hk-p"><span class="pill pb" style="font-size:42px;padding:24px 52px">TEMBUS 6 SEN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:3.33,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},3.460);
+tl.fromTo("#hk-7",{scale:1},{scale:1.08,duration:.14,yoyo:true,repeat:1},0.1);
+{const el=document.querySelector("#hk-yrt");const o={v:2019};tl.fromTo(o,{v:2019},{v:2026,duration:1.0999999999999999,ease:"power1.inOut",onUpdate:()=>{const v=o.v;el.textContent=Math.round(v)+(Math.round(v)>=2026?"":"");}},0.15);}
+tl.to("#hk-7,#hk-yr",{opacity:.35,scale:.9,duration:.3},2.15);
+tl.set("#hk-6",{opacity:0},0);tl.fromTo("#hk-6",{opacity:0,scale:1.9},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},2.30);
+tl.set("#hk-sen",{opacity:0},0);tl.fromTo("#hk-sen",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.9);
+tl.set("#hk-p",{opacity:0},0);tl.fromTo("#hk-p",{opacity:0,scale:2.2,rotation:-10},{opacity:1,scale:1,rotation:-4,duration:.22,ease:"power4.in"},3.15);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>
