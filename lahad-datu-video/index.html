@@ -116,7 +116,7 @@ html.caps #world,html.caps #broll,html.caps #fx,html.caps .vig,html.caps #tint,h
 #fade{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none}
 
 .phc{position:absolute;width:330px;background:#fff;padding:10px 10px 8px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
-.phc img{width:310px;height:220px;object-fit:cover;display:block;border-radius:5px}.phc b{display:block;font:800 22px Inter;color:#111;margin-top:8px}.phc i{display:block;font:700 12px Mono;color:#8a929b;font-style:normal;letter-spacing:1px;margin-top:3px}
+.phc .im{width:310px;height:220px;background-size:cover;background-position:center;border-radius:5px}.phc b{display:block;font:800 22px Inter;color:#111;margin-top:8px}.phc i{display:block;font:700 12px Mono;color:#8a929b;font-style:normal;letter-spacing:1px;margin-top:3px}
 .km{transform:translate(-50%,-50%);font:800 44px Inter;color:#fff;background:#0b0d12;padding:8px 16px;border-radius:8px;border:3px solid #fff;white-space:nowrap}
 .km.red{border-color:#ff2d46;color:#fff;background:#ff2d46}
 .cmp{left:50%;transform:translateX(-50%);text-align:center;font:700 20px/1.3 Mono;letter-spacing:2px;color:#9aa3ad;background:rgba(10,12,17,.92);padding:20px 28px;border-radius:12px}
@@ -301,7 +301,7 @@ const HL = [[C.mm, T.pintas + 0.3, T.pintas + 1.3], [C.star, T.dua2 - 0.2, T.dua
   [Q2, T.trauma, T.trauma + 1.6], [C.fmt, T.k15, T.k15 + 0.9], [C.fmt2, T.rayu - 0.2, T.rayu + 1.2]];
 
 // real photos (Wikimedia Commons, credited)
-const photo = (src, lab, cr) => mk(cardWrap, "phc", `<img src="assets/photos/${src}"><b>${lab}</b><i>FOTO SEBENAR · ${cr} · WIKIMEDIA</i>`);
+const photo = (src, lab, cr) => mk(pinWrap, "phc", `<div class="im" style="background-image:url(assets/photos/${src})"></div><b>${lab}</b><i>FOTO SEBENAR · ${cr} · WIKIMEDIA</i>`);
 const PHO = [[photo("sitangkai_from_tumindao_channel.jpg", "SITANGKAI", "E. MALICDEM"), T.sitangkai, T.tapi1 - 0.2, 60, 830, -3],
   [photo("bud_bongao.jpg", "BONGAO", "E. MALICDEM"), T.bongao1, T.tapi1 - 0.2, 690, 800, 3]];
 
@@ -390,7 +390,7 @@ function renderAt(t) {
 
   for (const [el, a, b, top] of SCH) show(el, t, a, b, top);
   for (const [el, a, b] of HL) for (const m of el.querySelectorAll("mark")) m.style.backgroundSize = `${100 * clamp((t - a) / (b - a))}% 100%`;
-  for (const [el, a, b, x, y, r] of PHO) { const kk = show(el, t, a, b, y); if (kk > 0) { el.style.left = x + "px"; el.style.transform = `rotate(${r}deg) scale(${0.85 + 0.15 * eout((t - a) / 0.35)})`; } }
+  for (const [el, a, b, x, y, r] of PHO) { const kk = show(el, t, a, b, y); if (kk > 0) { el.style.left = x + "px"; { const u = eout((t - a) / 0.35); el.style.transform = u >= 1 ? "none" : `scale(${0.85 + 0.15 * u})`; } } }
 
   if (show(arms, t, T.dalam1, T.polis2 - 0.2, 560) > 0) {
     popIcons(rif, t, T.senapang - 0.35, 0.12); popIcons(pis, t, T.pistol - 0.35, 0.12); popIcons(mags, t, T.k34 - 0.2, 0.025);
