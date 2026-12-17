@@ -178,3 +178,8 @@ ducked under the voice, final −13 LUFS, TP −1). The remix only touches audio
 - Several SVGs with the same gradient `id` break when the first one is hidden: give each a unique id.
 - Killing a shell that runs a render chain also cancels the running render ("render_cancelled_parent_exited").
 - `at()` must strip the punctuation used in FIX (`.,?:`), or words like "Maphilindo:" are not found.
+- **Black block in the render only (not in Playwright stills):** photo polaroids (`.phc`) inside `#cards` next to a news card
+  made the HyperFrames renderer paint an opaque dark rectangle (card-sized, shifted up). Fix: put photo cards in `#pins`
+  (another container), not `#cards`. Always check a frame strip of the final render, not only browser stills (`lahad-datu-video/`).
+- **Real photos:** Pexels key may fail; Wikimedia Commons (CC BY / BY-SA) works: credit "FOTO SEBENAR · author · WIKIMEDIA" on the
+  card and the full credit in `TIKTOK.txt`. Never download news-agency photos of the case itself.
