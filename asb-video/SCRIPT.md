@@ -1,3 +1,17 @@
+# Skrip VO: draf 2 "ASB Tembus 6 Sen" (hook A, DIGUNA)
+
+## Versi satu perenggan (untuk Cartesia)
+
+Tujuh tahun tunggu… akhirnya ASB tembus enam sen. Simpan penuh, kau dapat lapan belas ribu ringgit setahun. Enam sen seunit, naik suku sen dari tahun lepas. Jumlah dibayar, sebelas perpuluhan tiga bilion ringgit, untuk hampir dua belas juta pemegang unit. Simpan sepuluh ribu, dapat enam ratus ringgit. Lima puluh ribu, tiga ribu. Tapi ingat, dia kira ikut purata baki minimum setiap bulan. Duit masuk lewat, tak dapat penuh. Banding simpanan tetap bank, sekitar dua peratus je. Satu lagi. Dua puluh enam sampai tiga puluh satu Disember, semua transaksi ASB dibeku. Buka balik satu Januari kat myASNB. Ada family yang simpan ASB? Share kat dia.
+
+Hook visual: "7 TAHUN" merah kira 2019→2026, lepas tu "6.00 SEN" biru meletup + pill "TEMBUS 6 SEN";
+"RM18,000" kira naik (bunyi duit) dengan nota "*baki RM300k penuh setahun". Babak lain ikut storyboard v1
+(baris RM300k dalam babak "kira" kekal sebagai visual).
+
+Fakta hook: kali terakhir ASB ≥ 6 sen ialah 2018 (7.00 sen); had ASB RM300,000 → 6% = RM18,000 (andaian baki penuh).
+
+---
+
 # Skrip VO: "ASB 6 Sen" (draf 1, style MERAH BIRU)
 
 Topik: ASNB umum agihan pendapatan ASB 6.00 sen seunit untuk tahun kewangan 2026 (17 Dis 2026).
