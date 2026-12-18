@@ -2,11 +2,11 @@
 
 PRU16 makin dekat. UMNO dan PAS desak bubar Parlimen awal. Tiga blok, satu kerusi. Siapa final boss?
 
-Pusingan satu, BN. Zahid Hamidi, Timbalan Perdana Menteri. Sapu Johor, menang Melaka bersama PN. Tapi kes Akalbudi, dia dilepas, bukan dibebaskan.
+Wakil BN, Zahid Hamidi, Timbalan Perdana Menteri. Sapu Johor, menang Melaka bersama PN. Tapi kes Akalbudi, dia dilepas, bukan dibebaskan.
 
-Pusingan dua, PN. Samsuri, Pengerusi PN. PAS parti paling banyak kerusi. Tapi PN dah tak ada Bersatu.
+Wakil PN, Samsuri, Pengerusi PN. PAS parti paling banyak kerusi. Tapi PN dah tak ada Bersatu.
 
-Pusingan tiga, PH. Anwar Ibrahim, Perdana Menteri sekarang. Kuasa bubar Parlimen di tangan dia. Tapi PH cuma menang empat kerusi di Melaka.
+Wakil PH, Anwar Ibrahim, Perdana Menteri sekarang. Kuasa bubar Parlimen di tangan dia. Tapi PH cuma menang empat kerusi di Melaka.
 
 Dan tunggu dulu. Sarawak baru mengundi. GPS sapu tujuh puluh tujuh daripada lapan puluh dua kerusi. Kalau semua seri, Abang Jo yang tentukan siapa jadi PM.
 
