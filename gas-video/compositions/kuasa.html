@@ -1,0 +1,53 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .ph { position:absolute; overflow:hidden; border-radius:32px; border:2px solid rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#070a14; }
+#root .ph img, #root .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(1.7) brightness(.62) contrast(1.12); }
+#root .ph .tint { position:absolute; inset:0; background:linear-gradient(180deg,rgba(3,4,7,0) 45%,rgba(3,4,7,.75)); }
+#root .ph .cr { position:absolute; left:24px; bottom:20px; font:700 20px "Inter"; line-height:1; letter-spacing:2px; color:rgba(238,240,255,.7); }
+#root .ph .tag { position:absolute; left:24px; top:24px; font:900 22px "Inter"; line-height:1; letter-spacing:4px; color:#fff; padding:12px 18px; border-radius:40px; background:rgba(229,72,77,.92); }
+#root .ph .tag i { display:inline-block; width:10px; height:10px; border-radius:50%; background:#fff; margin-right:10px; vertical-align:1px; }
+
+#ks-r { top:420px; }
+#ks-1 { top:560px; font:900 96px "Inter"; line-height:1; letter-spacing:2px; }
+#ks-2 { top:680px; font:900 220px "Inter"; line-height:1; letter-spacing:-6px; color:#5b8cff; text-shadow:0 0 80px rgba(47,107,255,.6); }
+#ks-pipe { position:absolute; left:0; top:930px; width:1080px; height:60px; overflow:visible; }
+#ks-3 { top:1030px; font:900 96px "Inter"; line-height:1; letter-spacing:2px; }
+#ks-4 { top:1150px; font:900 220px "Inter"; line-height:1; letter-spacing:-6px; color:#e5484d; text-shadow:0 0 80px rgba(229,72,77,.6); }
+</style>
+<div id="root" data-composition-id="kuasa" data-width="1080" data-height="1920" data-start="0" data-duration="4.65">
+<div class="cam" id="kuasa-cam" data-layout-allow-overlap>
+<div class="kick">BILA RUNDING SEMULA…</div><div class="c" id="ks-r"><span class="pill pw" style="font-size:30px;padding:16px 32px">KONTRAK TAMAT 2028</span></div><div class="c" id="ks-1">SIAPA PEGANG</div><div class="c" id="ks-2">PAIP</div><svg id="ks-pipe" viewBox="0 0 1080 60"><path d="M60 30H1020" stroke="rgba(91,140,255,.2)" stroke-width="26" stroke-linecap="round"/><path id="ks-pl" d="M60 30H1020" stroke="#5b8cff" stroke-width="18" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" style="filter:drop-shadow(0 0 14px #2f6bff)"/><path id="ks-pf" d="M60 30H1020" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 40" opacity="0"/></svg><div class="c" id="ks-3">DIA PEGANG</div><div class="c" id="ks-4">KUASA</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#kuasa-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#kuasa-cam",{scale:1.035,duration:4.35,ease:"none"},0.28);
+tl.to("#kuasa-cam",{opacity:0,duration:.16},4.480);
+tl.set("#ks-r",{opacity:0},0);tl.fromTo("#ks-r",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.09);
+tl.set("#ks-1",{opacity:0},0);tl.fromTo("#ks-1",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.19);
+tl.set("#ks-2",{opacity:0},0);tl.fromTo("#ks-2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.89);
+tl.to("#ks-pl",{strokeDashoffset:0,duration:.6,ease:"power2.out"},2.89);
+tl.to("#ks-pf",{opacity:1,duration:.2},3.29);
+tl.fromTo("#ks-pf",{strokeDashoffset:0},{strokeDashoffset:-540,duration:4.65,ease:"none"},0);
+tl.set("#ks-3",{opacity:0},0);tl.fromTo("#ks-3",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},3.3);
+tl.set("#ks-4",{opacity:0},0);tl.fromTo("#ks-4",{opacity:0,scale:2.2,rotation:-6},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},4.02);
+tl.to("#ks-pl",{stroke:"#e5484d",duration:.3},4.02);
+
+window.__timelines["kuasa"] = tl;
+})();
+</script>
+</template>

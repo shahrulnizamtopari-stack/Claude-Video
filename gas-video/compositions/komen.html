@@ -1,0 +1,47 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .ph { position:absolute; overflow:hidden; border-radius:32px; border:2px solid rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,0,0,.55); background:#070a14; }
+#root .ph img, #root .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(1.7) brightness(.62) contrast(1.12); }
+#root .ph .tint { position:absolute; inset:0; background:linear-gradient(180deg,rgba(3,4,7,0) 45%,rgba(3,4,7,.75)); }
+#root .ph .cr { position:absolute; left:24px; bottom:20px; font:700 20px "Inter"; line-height:1; letter-spacing:2px; color:rgba(238,240,255,.7); }
+#root .ph .tag { position:absolute; left:24px; top:24px; font:900 22px "Inter"; line-height:1; letter-spacing:4px; color:#fff; padding:12px 18px; border-radius:40px; background:rgba(229,72,77,.92); }
+#root .ph .tag i { display:inline-block; width:10px; height:10px; border-radius:50%; background:#fff; margin-right:10px; vertical-align:1px; }
+
+#km-a .glass { border-color:rgba(91,140,255,.7); box-shadow:0 0 70px rgba(47,107,255,.3); }
+#km-b .glass { border-color:rgba(229,72,77,.7); box-shadow:0 0 70px rgba(229,72,77,.3); }
+#root .ab { position:absolute; left:110px; width:110px; height:110px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 60px "Inter"; line-height:110px; text-align:center; }
+#root .at { position:absolute; left:260px; font:900 64px "Inter"; line-height:1.05; letter-spacing:-1px; }
+#root .af { position:absolute; right:110px; border-radius:10px; overflow:hidden; box-shadow:0 0 0 4px rgba(255,255,255,.2); }
+#km-end { top:1250px; }
+</style>
+<div id="root" data-composition-id="komen" data-width="1080" data-height="1920" data-start="0" data-duration="3.93">
+<div class="cam" id="komen-cam" data-layout-allow-overlap>
+<div class="kick">KAU RASA SIAPA MENANG?</div><div id="km-a" style="position:absolute;inset:0"><div class="glass" style="left:60px;top:450px;width:960px;height:330px"></div><div class="ab" style="top:560px;background:#2f6bff">A</div><div class="at" style="top:545px">SINGAPURA<br><span style="color:#5b8cff;font-size:44px">PEGANG DUIT</span></div><div class="af" style="top:572px"><svg width="130" height="87" viewBox="0 0 30 20"><rect width="30" height="10" fill="#e5484d"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.4" fill="#fff"/><circle cx="8.4" cy="5" r="3.2" fill="#e5484d"/><circle cx="10.20" cy="3.40" r=".55" fill="#fff"/><circle cx="11.72" cy="4.51" r=".55" fill="#fff"/><circle cx="11.14" cy="6.29" r=".55" fill="#fff"/><circle cx="9.26" cy="6.29" r=".55" fill="#fff"/><circle cx="8.68" cy="4.51" r=".55" fill="#fff"/></svg></div></div><div id="km-b" style="position:absolute;inset:0"><div class="glass" style="left:60px;top:830px;width:960px;height:330px"></div><div class="ab" style="top:940px;background:#e5484d">B</div><div class="at" style="top:925px">INDONESIA<br><span style="color:#e5484d;font-size:44px">PEGANG PAIP</span></div><div class="af" style="top:952px"><svg width="130" height="87" viewBox="0 0 30 20"><rect width="30" height="10" fill="#e5484d"/><rect y="10" width="30" height="10" fill="#fff"/></svg></div></div><div class="c" id="km-end"><span class="pill pw" style="font-size:36px">A ATAU B? KOMEN ↓</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#komen-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#komen-cam",{scale:1.035,duration:3.63,ease:"none"},0.28);
+tl.set("#km-a",{opacity:0},0);tl.fromTo("#km-a",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.1);
+tl.set("#km-b",{opacity:0},0);tl.fromTo("#km-b",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.35);
+tl.set("#km-end",{opacity:0},0);tl.fromTo("#km-end",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},0.69);
+tl.fromTo("#km-end",{scale:1},{scale:1.07,duration:.45,yoyo:true,repeat:3,ease:"sine.inOut"},1.29);
+
+window.__timelines["komen"] = tl;
+})();
+</script>
+</template>
