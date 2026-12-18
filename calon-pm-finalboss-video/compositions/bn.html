@@ -1,0 +1,71 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="bn" data-width="1080" data-height="1920" data-start="0" data-duration="9.700">
+
+<div class="hud"><span class="l">ROUND 1 · WAKIL BN</span><span class="r" id="bn-hr">HP <span id="bn-hv">100</span>%</span></div>
+<div class="num" id="bn-num" data-layout-ignore>BN</div>
+<div class="ph" id="bn-ph" data-layout-allow-overlap><img id="bn-img" src="assets/photos/zahid-cut.png" alt=""></div>
+<div class="k" id="bn-rd" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:170px;color:#ffc83d;text-shadow:0 10px 0 #000,0 0 60px rgba(0,0,0,.8)" data-layout-allow-overlap>ROUND 1</div>
+<div class="chip" id="bn-c0" style="left:60px;top:740px;color:#2ecc71">✓ JOHOR · 48/56 KERUSI</div><div class="chip" id="bn-c1" style="left:60px;top:830px;color:#2ecc71">✓ MELAKA · 24/28 (BN + PN)</div><div id="bn-stamp" style="position:absolute;right:70px;top:500px" data-layout-allow-overlap><div class="stamp" style="position:relative;font-size:56px">BUKAN BEBAS</div></div>
+<div class="plate" id="bn-plate" data-layout-allow-overlap><div class="sk" style="border-color:#2f7bff"></div><div class="in">
+ <div class="k nm" style="font-size:92px">ZAHID HAMIDI</div><div class="role" id="bn-role">TIMBALAN PERDANA MENTERI · UMNO</div>
+ <div class="stat" id="bn-st"><span class="lb">HP · BN</span><span class="bar"><i id="bn-hp" style="width:100%;background:#2ecc71"></i></span></div></div></div>
+<div class="tapi" id="bn-tapi" data-layout-allow-overlap><div class="bg"></div><div class="tx"><div class="t">TAPI…</div><div class="m">KES AKALBUDI</div><div class="s" id="bn-ts">DILEPAS ≠ DIBEBASKAN (DNAA)</div></div></div>
+
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#bn-rd",{opacity:0,scale:2},{opacity:1,scale:1,duration:.25,ease:"power4.out"},0.05);
+tl.to("#bn-rd",{opacity:0,scale:.8,duration:.2},0.950);
+tl.fromTo("#bn-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#bn-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#bn-ph",{scale:1},{scale:1.05,duration:9.25,ease:"none"},0.45);
+tl.fromTo("#bn-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},0.7);
+tl.fromTo("#bn-role",{opacity:0},{opacity:1,duration:.2},2.1);
+tl.fromTo("#bn-st",{opacity:0},{opacity:1,duration:.15},0.95);
+tl.fromTo("#bn-hp",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},1.05);
+tl.fromTo("#bn-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},6.23);
+tl.to("#bn-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},6.430000000000001);
+tl.to("#bn-hp",{scaleX:0.55,backgroundColor:"#ff2d55",duration:.35,ease:"power3.in"},6.28);
+tl.to("#bn-ph",{x:-14,duration:.04,yoyo:true,repeat:5,ease:"none"},6.28);
+tl.to("#bn-hr",{color:"#ff2d55",duration:.1},6.28);
+const Hbn={v:100};const hebn=document.getElementById("bn-hv");tl.fromTo(Hbn,{v:100},{v:55,duration:.4,ease:"power3.in",onUpdate:()=>{hebn.textContent=Math.round(Hbn.v);}},6.28);
+tl.fromTo("#bn-ts",{opacity:0},{opacity:1,duration:.15},7.64);
+tl.fromTo("#bn-c0",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},3.55);
+tl.fromTo("#bn-c1",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},4.27);
+tl.fromTo("#bn-stamp",{opacity:0,scale:1.8,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.22,ease:"power4.out"},8.43);
+
+window.__timelines["bn"] = tl;
+})();
+</script>
+</template>
