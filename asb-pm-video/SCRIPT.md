@@ -12,7 +12,7 @@ Anwar. Lima perpuluhan enam. Paling rendah atas kertas…
 tapi lima tahun tak pernah turun, dan tahun ni tembus enam sen.
 Tapi jangan cepat melatah. Zaman sembilan puluhan, FD bank pun bagi tujuh lapan peratus.
 Dividen ASB ikut pasaran saham dan untung PNB, bukan ikut siapa duduk Putrajaya.
-So, zaman siapa paling kaw untuk kau? Komen nama PM. Jangan gaduh.
+Tapi jujur la… zaman PM mana yang kau paling rindu? Komen. Jangan gaduh.
 
 ## Data (jumlah dividen + bonus, sen seunit; tahun kewangan ikut PM masa pengumuman Disember)
 | Era | Tahun kewangan | Angka | Purata |
