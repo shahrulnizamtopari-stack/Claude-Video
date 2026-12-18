@@ -19,27 +19,27 @@ Menegak 1080×1920, ~115 s, ilustrasi 2D flat, suara BM (rakaman kau sendiri).
 | Masa | Babak | Voiceover (kau rakam) |
 |---|---|---|
 | 0–9 s | **HOOK.** Kamera atas laluan 7 pintu gerbang bernombor yang menjauh ke kabus pagi. Watak berjalan ke pintu 1. Caption besar tengah. | "Ramai orang Malaysia tersangkut kat soalan empat, dan hampir takde siapa dapat soalan tujuh. Jom uji, berapa kenal kau dengan negara sendiri." |
-| 9–21 s | **LEVEL 1.** Latar: gunung berkabus waktu subuh. Kad tajuk "LEVEL 1" → soalan. | "Level satu. Apakah gunung paling tinggi di Malaysia?" · *A Gunung Tahan · B Gunung Kinabalu · C Gunung Trus Madi · D Gunung Mulu* · "Tiga, dua, satu." · "**Gunung Kinabalu**, 4,095 meter." |
-| 21–33 s | **LEVEL 2.** Latar: hutan hujan + sungai + rumah panjang. | "Level dua. Negeri mana paling besar di Malaysia?" · *A Pahang · B Sabah · C Sarawak · D Perak* · "Tiga, dua, satu." · "**Sarawak**." |
-| 33–45 s | **LEVEL 3.** Latar: malam Merdeka, bunga api, Jalur Gemilang berkibar. | "Level tiga. Ada berapa jalur merah dan putih pada Jalur Gemilang?" · *A 13 · B 14 · C 15 · D 16* · "Tiga, dua, satu." · "**Empat belas**, wakil 13 negeri dan Kerajaan Persekutuan." |
-| 45–58 s | **LEVEL 4.** Latar: istana berkubah emas, taman. | "Level empat. Siapakah Yang di-Pertuan Agong yang pertama?" · *A Tuanku Abdul Rahman · B Sultan Hisamuddin Alam Shah · C Tuanku Syed Putra · D Sultan Ismail Nasiruddin* · "Tiga, dua, satu." · "**Tuanku Abdul Rahman**, dari Negeri Sembilan." |
+| 9–21 s | **LEVEL 1.** Latar: Stadium Merdeka 1957, orang ramai, warna sepia. | "Level satu. Masa umum kemerdekaan, Tunku Abdul Rahman laung 'Merdeka' berapa kali?" · *A 3 · B 5 · C 7 · D 10* · "Tiga, dua, satu." · "**Tujuh kali**." |
+| 21–33 s | **LEVEL 2.** Latar: sungai besar berliku dalam hutan Borneo. | "Level dua. Sungai mana paling panjang di Malaysia?" · *A Sungai Pahang · B Sungai Kinabatangan · C Sungai Rajang · D Sungai Perak* · "Tiga, dua, satu." · "**Sungai Rajang**, kat Sarawak. Bukan Sungai Pahang." |
+| 33–45 s | **LEVEL 3.** Latar: malam, bunga api, peta Malaysia bercahaya. | "Level tiga. Bilakah Malaysia ditubuhkan?" · *A 31 Ogos 1957 · B 31 Ogos 1963 · C 16 September 1963 · D 9 Ogos 1965* · "Tiga, dua, satu." · "**16 September 1963**. 31 Ogos tu merdeka Tanah Melayu." |
+| 45–58 s | **LEVEL 4.** Latar: wang kertas gergasi melayang, latar hijau lembut. | "Level empat. Wajah siapa ada pada semua wang kertas Malaysia?" · *A Tunku Abdul Rahman · B Tuanku Abdul Rahman · C Tun Abdul Razak · D Sultan Hisamuddin Alam Shah* · "Tiga, dua, satu." · "**Tuanku Abdul Rahman**, Agong pertama. Bukan Tunku, Perdana Menteri pertama." |
 | 58–62 s | **REHAT.** Balik ke laluan pintu gerbang, watak dah sampai pintu 4. | "Masih betul semua? Tiga soalan terakhir ni, hampir takde siapa dapat." |
-| 62–75 s | **LEVEL 5.** Latar: pantai bakau senja, papan tanda di hujung tanjung. | "Level lima. Titik paling selatan tanah besar benua Asia terletak di Malaysia. Apa namanya?" · *A Tanjung Tuan · B Tanjung Piai · C Tanjung Bidara · D Tanjung Balau* · "Tiga, dua, satu." · "**Tanjung Piai**, di Johor." |
-| 75–89 s | **LEVEL 6.** Latar: gua gelap raksasa, sinar cahaya dari atas, kelawar. | "Level enam. Ruang gua paling luas di dunia ada di Sarawak. Apa namanya?" · *A Gua Niah · B Deer Cave · C Sarawak Chamber · D Gua Angin* · "Tiga, dua, satu." · "**Sarawak Chamber**, dalam Taman Negara Gunung Mulu." |
-| 89–103 s | **LEVEL 7.** Latar: pekan lama tepi sungai, rumah kedai kayu, perahu, warna sepia. | "Level tujuh. Sebelum Kuala Lumpur, bandar manakah ibu negeri Selangor?" · *A Kuala Selangor · B Jugra · C Klang · D Shah Alam* · "Tiga, dua, satu." · "**Klang**. Ibu negeri dipindah ke Kuala Lumpur pada tahun 1880." |
+| 62–75 s | **LEVEL 5.** Latar: istana lama, notasi muzik terapung. | "Level lima. Lagu Negaraku asalnya dari lagu negeri mana?" · *A Johor · B Selangor · C Perak · D Kedah* · "Tiga, dua, satu." · "**Perak**. Lagu negeri Perak, 'Allah Lanjutkan Usia Sultan'." |
+| 75–89 s | **LEVEL 6.** Latar: Jalur Gemilang besar berkibar, satu jalur bercahaya. | "Level enam. Masa Malaysia ditubuhkan, jalur keempat belas pada Jalur Gemilang mewakili negeri mana?" · *A Brunei · B Singapura · C Sabah · D Wilayah Persekutuan* · "Tiga, dua, satu." · "**Singapura**. Lepas Singapura keluar tahun 1965, jalur tu kini wakili Kerajaan Persekutuan." |
+| 89–103 s | **LEVEL 7.** Latar: rumah adat bumbung gonjong, senja. | "Level tujuh. Kat satu negeri, raja tak semestinya anak raja sebelumnya. Dia dipilih oleh empat pembesar adat. Negeri mana?" · *A Perlis · B Perak · C Negeri Sembilan · D Kelantan* · "Tiga, dua, satu." · "**Negeri Sembilan**. Yang di-Pertuan Besar dipilih oleh empat Undang." |
 | 103–115 s | **OUTRO.** Balik ke laluan, watak depan pintu 7, gelembung cakap "?/7". | "Tulis markah kau dengan jujur kat komen, dan hantar video ni kat kawan yang rasa dia boleh kalahkan kau." |
 
 Masa di atas anggaran; caption, kiraan dan jawapan akan disync ikut rakaman sebenar kau.
 
 ## Fakta (semak)
 
-1. Gunung Kinabalu, 4,095 m: gunung tertinggi Malaysia.
-2. Sarawak (~124,450 km²): negeri terbesar.
-3. Jalur Gemilang: 14 jalur merah-putih + bintang 14 bucu.
-4. Agong pertama: Tuanku Abdul Rahman ibni Tuanku Muhammad (1957–1960). Sultan Hisamuddin ke-2, Tuanku Syed Putra ke-3, Sultan Ismail Nasiruddin ke-4.
-5. Tanjung Piai, Pontian: hujung paling selatan tanah besar Asia (benua Eurasia).
-6. Sarawak Chamber, Gunung Mulu: ruang gua terbesar di dunia ikut keluasan lantai.
-7. Ibu negeri Selangor berpindah dari Klang ke Kuala Lumpur pada 1880 (zaman Residen British).
+1. 31 Ogos 1957, Stadium Merdeka: Tunku laung "Merdeka!" tujuh kali.
+2. Sungai Rajang (~563 km) paling panjang di Malaysia; Sungai Pahang (~459 km) paling panjang di Semenanjung.
+3. Malaysia ditubuhkan 16 September 1963; 31 Ogos 1957 kemerdekaan Persekutuan Tanah Melayu; 9 Ogos 1965 Singapura keluar.
+4. Semua siri wang kertas Malaysia memaparkan Tuanku Abdul Rahman, Yang di-Pertuan Agong pertama.
+5. Negaraku diambil daripada lagu negeri Perak ("Allah Lanjutkan Usia Sultan").
+6. 1963: 14 jalur = 14 negeri termasuk Singapura. Kini: 13 negeri + Kerajaan Persekutuan.
+7. Yang di-Pertuan Besar Negeri Sembilan dipilih oleh empat Undang (Sungai Ujong, Jelebu, Johol, Rembau).
 
 ## Bunyi
 
