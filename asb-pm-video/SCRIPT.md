@@ -1,14 +1,15 @@
-# ASB: kenapa makin kurang? skrip draf 2 (MERAH BIRU)
+# ASB: kenapa makin kurang? skrip draf 3 (santai)
 
 ## VO (~45 s)
-Tahun sembilan puluh, ASB bagi empat belas sen seunit. Tahun ni, enam. Mana pergi lapan sen tu?
-Sebab satu. Kadar faedah satu Malaysia turun. Pertengahan sembilan puluhan, FD bagi tujuh peratus. Sekarang, dua peratus je. Semua pelaburan pulangan turun, bukan ASB sorang.
-Sebab dua. ASB dah jadi gergasi. Sekarang dana dia lebih seratus lapan puluh bilion ringgit. Duit sebesar tu tak boleh lagi cari untung laju macam dana kecil.
-Sebab tiga. Bonus makin kecil. Tahun sembilan puluh, bonus je enam sen. Tahun lepas, tak sampai satu sen.
-Sebab empat. Krisis. Sembilan lapan. Covid. Tahun dua ribu dua puluh, lima sen, paling rendah dalam sejarah.
-Tapi ni yang orang tak perasan. Kadar turun, tapi duit yang dibayar naik. Tahun ni sebelas perpuluhan tiga bilion, paling banyak sejak ASB wujud.
-Dan banding FD, dulu ASB dua kali ganda. Sekarang, tiga kali ganda.
-Tapi jujur la… zaman PM mana yang kau paling rindu? Komen. Jangan gaduh.
+Dulu ASB bagi empat belas sen. Sekarang, enam je. Hilang mana?
+Okay, ada empat sebab.
+Satu. Semua benda bagi untung kurang sekarang. Dulu simpan FD pun dapat tujuh peratus. Sekarang? Dua peratus je.
+Dua. ASB dah terlalu besar. Duit dalam tu dah lebih seratus lapan puluh bilion. Kapal besar, memang susah nak pecut.
+Tiga. Bonus dah kecut. Dulu bonus je dah enam sen. Tahun lepas? Tak sampai satu sen pun.
+Empat. Kena hentam krisis. Covid paling teruk. Tahun tu ASB dapat lima sen je.
+Tapi ni yang ramai tak tahu. Tahun ni ASB bayar sebelas bilion lebih. Paling banyak dalam sejarah.
+Dan kalau banding FD, ASB sekarang tiga kali ganda. Dulu, dua kali je.
+So jujur la… zaman PM mana yang kau paling rindu? Komen. Jangan gaduh.
 
 ## Fakta
 - 1990: 8.00 dividen + 6.00 bonus = 14.00 sen (malaysiatercinta.com; 1990-2005 satu sumber sahaja).
