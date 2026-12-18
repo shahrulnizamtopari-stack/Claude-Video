@@ -23,6 +23,10 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **MERAH BIRU EXPLAINER** (dark screen, blue/red/black/white only, glass cards, counting numbers, persistent deadline pill,
   one-line captions, share ending): when the user says "merah biru", "style merah biru", "style PRU16" or "macam video SARA tu",
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
+- **KUIZ LEVEL videos** (7-level quiz, 2D illustrated, boy walking a path of numbered arches, question card + A-D
+  options, 4 s 3-2-1 countdown, green answer reveal, "?/7" ending): when the user says "style kuiz", "kuiz level",
+  "kuiz 7 level" or "macam video kuiz Malaysia tu", use the `kuiz-level-style` skill (`.claude/skills/kuiz-level-style/SKILL.md`).
+  Reference project: `kuiz-malaysia-video/` ("Kau Kenal Malaysia?").
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).

@@ -139,6 +139,26 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 
 ---
 
+## ❓ KUIZ LEVEL (kuiz 7 level, ilustrasi 2D)
+
+| Hook | Jawapan |
+|---|---|
+| ![Kuiz: hook](docs/styles/kuiz-malaysia-hook.jpg) | ![Kuiz: jawapan](docs/styles/kuiz-malaysia-jawapan.jpg) |
+
+**Rupa:** lukisan 2D flat yang bertukar ikut soalan, budak berbaju Melayu berjalan atas laluan 7 pintu gerbang bernombor
+(pintu 7 emas). Pil "LEVEL N" dengan 7 titik, kad soalan gelap (perkataan yang disebut jadi oren), pilihan A–D,
+cincin kiraan oren 3-2-1 (**4 saat**), jawapan betul jadi hijau ✓ dengan nama jawapan besar. Penutup "?/7".
+
+**Sesuai untuk:** kuiz / trivia apa-apa topik (Malaysia, agama, sains, sejarah). Setiap soalan ada jawapan "perangkap".
+
+**Contoh projek:** `kuiz-malaysia-video/` ("Kau Kenal Malaysia?")
+
+**Cara minta:**
+> "Buat video kuiz [topik] guna **style kuiz**."
+> "Macam video **kuiz Malaysia** tu."
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
