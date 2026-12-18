@@ -1,0 +1,35 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+</style>
+<div id="root" data-composition-id="ganda" data-width="1080" data-height="1920" data-start="0" data-duration="5.32">
+<div class="cam" id="ganda-cam" data-layout-allow-overlap>
+<div class="kick">BANDING FD</div><div class="glass" id="gd-s-g" style="left:90px;top:470px;width:900px;height:300px;border-color:rgba(91,140,255,.6)"></div><div id="gd-s-l" style="position:absolute;left:140px;top:510px;font:900 30px Inter;letter-spacing:5px;color:#5b8cff;line-height:1">SEKARANG · 2026</div><div id="gd-s-a" style="position:absolute;left:140px;top:580px;font:900 40px Inter;line-height:1.5;color:#eef0ff">ASB 6.00 sen<br><span style="color:#8a93ad">FD ±1.95%</span></div><div id="gd-s-x" style="position:absolute;right:140px;top:540px;padding:24px 40px;border-radius:30px;background:#2f6bff;font:900 120px Inter;line-height:1;box-shadow:0 0 70px rgba(47,107,255,.55)">3X</div><div class="glass" id="gd-d-g" style="left:90px;top:830px;width:900px;height:300px;border-color:rgba(255,255,255,.09)"></div><div id="gd-d-l" style="position:absolute;left:140px;top:870px;font:900 30px Inter;letter-spacing:5px;color:#8a93ad;line-height:1">DULU · 1995</div><div id="gd-d-a" style="position:absolute;left:140px;top:940px;font:900 40px Inter;line-height:1.5;color:#eef0ff">ASB 13.00 sen<br><span style="color:#8a93ad">FD 6.89%</span></div><div id="gd-d-x" style="position:absolute;right:140px;top:900px;padding:24px 40px;border-radius:30px;background:#2a3352;font:900 120px Inter;line-height:1;color:#8a93ad">2X</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#ganda-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#ganda-cam",{scale:1.035,duration:5.02,ease:"none"},0.28);
+tl.to("#ganda-cam",{opacity:0,duration:.16},5.150);
+tl.fromTo("#gd-s-g,#gd-s-l,#gd-s-a",{opacity:0,y:50},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.55);
+tl.set("#gd-s-x",{opacity:0},0);tl.fromTo("#gd-s-x",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},2.27);
+tl.set("#gd-d-g",{opacity:0},0);tl.set("#gd-d-l",{opacity:0},0);tl.set("#gd-d-a",{opacity:0},0);tl.fromTo("#gd-d-g,#gd-d-l,#gd-d-a",{opacity:0,y:50},{opacity:1,y:0,duration:0.4,ease:"power3.out"},3.32);
+tl.set("#gd-d-x",{opacity:0},0);tl.fromTo("#gd-d-x",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.87);
+
+window.__timelines["ganda"] = tl;
+})();
+</script>
+</template>

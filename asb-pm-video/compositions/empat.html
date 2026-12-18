@@ -1,0 +1,39 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#root .tile { position:absolute; width:400px; height:300px; border-radius:32px; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); box-shadow:0 24px 70px rgba(0,0,0,.45); text-align:center; }
+#root .tile b { display:block; margin-top:46px; font:900 130px "Inter"; line-height:1; color:#5b8cff; }
+#root .tile span { display:block; margin-top:24px; font:900 34px "Inter"; line-height:1; letter-spacing:6px; }
+</style>
+<div id="root" data-composition-id="empat" data-width="1080" data-height="1920" data-start="0" data-duration="1.56">
+<div class="cam" id="empat-cam" data-layout-allow-overlap>
+<div class="kick">KENAPA MAKIN KURANG?</div><div class="tile" id="em-0" style="left:110px;top:480px"><b>1</b><span>FAEDAH</span></div><div class="tile" id="em-1" style="left:570px;top:480px"><b>2</b><span>SAIZ</span></div><div class="tile" id="em-2" style="left:110px;top:830px"><b>3</b><span>BONUS</span></div><div class="tile" id="em-3" style="left:570px;top:830px"><b>4</b><span>KRISIS</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#empat-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#empat-cam",{scale:1.035,duration:1.26,ease:"none"},0.28);
+tl.to("#empat-cam",{opacity:0,duration:.16},1.390);
+tl.set("#em-0",{opacity:0},0);tl.fromTo("#em-0",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},0.51);
+tl.set("#em-1",{opacity:0},0);tl.fromTo("#em-1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},0.65);
+tl.set("#em-2",{opacity:0},0);tl.fromTo("#em-2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},0.79);
+tl.set("#em-3",{opacity:0},0);tl.fromTo("#em-3",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.28,ease:"back.out(2.2)"},0.93);
+
+window.__timelines["empat"] = tl;
+})();
+</script>
+</template>

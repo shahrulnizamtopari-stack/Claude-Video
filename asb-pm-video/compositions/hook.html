@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#hk-tag, #hk-tag2 { top:430px; }
+#hk-n { top:540px; font:900 330px "Inter"; line-height:1; letter-spacing:-14px; text-shadow:0 0 110px rgba(47,107,255,.6); }
+#hk-sen { top:880px; font:900 92px "Inter"; line-height:1; letter-spacing:16px; }
+#hk-st { position:absolute; left:300px; top:1040px; width:480px; text-align:center; padding:16px 0; border:8px solid #e5484d; border-radius:22px; color:#e5484d; background:rgba(14,18,32,.75); font:900 76px "Inter"; line-height:1; box-shadow:0 0 50px rgba(229,72,77,.45); }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="4.51">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="kick">AMANAH SAHAM BUMIPUTERA</div><div class="c" id="hk-tag"><span class="pill pw" style="font-size:36px">DULU · 1990</span></div><div class="c" id="hk-tag2"><span class="pill pb" style="font-size:36px">SEKARANG · 2026</span></div><div class="c" id="hk-n">14</div><div class="c" id="hk-sen">SEN</div><div id="hk-st">−8 SEN</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:4.21,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},4.340);
+tl.set("#hk-n",{opacity:0},0);tl.fromTo("#hk-n",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},0.97);
+tl.set("#hk-sen",{opacity:0},0);tl.fromTo("#hk-sen",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},1.27);
+tl.set("#hk-tag",{opacity:0},0);tl.fromTo("#hk-tag",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.15);
+tl.to("#hk-tag",{opacity:0,duration:.1},2.03);
+tl.set("#hk-tag2",{opacity:0},0);tl.fromTo("#hk-tag2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.13);
+{const el=document.querySelector("#hk-n");const o={v:14};tl.fromTo(o,{v:14},{v:6,duration:0.8000000000000002,ease:"power2.in",onUpdate:()=>{const v=o.v;el.textContent=Math.round(v);}},2.1799999999999997);}
+tl.fromTo("#hk-n",{y:0},{y:24,duration:.12,yoyo:true,repeat:1},2.93);
+tl.set("#hk-st",{opacity:0},0);tl.fromTo("#hk-st",{opacity:0,scale:2.2,rotation:-12},{opacity:1,scale:1,rotation:-6,duration:.22,ease:"power4.in"},3.61);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

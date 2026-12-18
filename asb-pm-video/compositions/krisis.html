@@ -1,0 +1,40 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#kr-l98 { position:absolute; left:340px; top:600px; }
+#kr-l20 { position:absolute; left:330px; top:1080px; }
+</style>
+<div id="root" data-composition-id="krisis" data-width="1080" data-height="1920" data-start="0" data-duration="5.84">
+<div class="cam" id="krisis-cam" data-layout-allow-overlap>
+<div class="kick">SEBAB 4 · KENA HENTAM KRISIS</div><svg style="position:absolute;left:0;top:0;overflow:visible" width="1080" height="1920"><line x1="120" x2="960" y1="1169" y2="1169" stroke="rgba(255,255,255,.07)" stroke-width="2"/><text x="104" y="1179" text-anchor="end" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">5</text><line x1="120" x2="960" y1="865" y2="865" stroke="rgba(255,255,255,.07)" stroke-width="2"/><text x="104" y="875" text-anchor="end" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">10</text><line x1="120" x2="960" y1="560" y2="560" stroke="rgba(255,255,255,.07)" stroke-width="2"/><text x="104" y="570" text-anchor="end" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">15</text><polyline id="kr-line" points="120.0,620.9 143.3,712.3 166.7,712.3 190.0,651.4 213.3,620.9 236.7,681.8 260.0,666.6 283.3,773.2 306.7,834.1 330.0,742.7 353.3,758.0 376.7,864.5 400.0,925.5 423.3,910.2 446.7,910.2 470.0,925.5 493.3,952.9 516.7,925.5 540.0,940.7 563.3,952.9 586.7,940.7 610.0,937.6 633.3,931.5 656.7,943.7 680.0,955.9 703.3,1001.6 726.7,1032.0 750.0,971.1 773.3,1047.3 796.7,1138.6 820.0,1169.1 843.3,1169.1 866.7,1163.0 890.0,1153.9 913.3,1123.4 936.7,1123.4 960.0,1108.2" fill="none" stroke="#5b8cff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1646" stroke-dashoffset="1646"/><circle id="kr-d98" cx="306.7" cy="834.1" r="16" fill="#e5484d"/><circle id="kr-d20" cx="820.0" cy="1169.1" r="20" fill="#e5484d"/><text x="120" y="1280" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">1990</text><text x="353" y="1280" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">2000</text><text x="587" y="1280" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">2010</text><text x="820" y="1280" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">2020</text><text x="960" y="1280" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#5b6582">2026</text></svg><div id="kr-l98"><span class="pill pr" style="font-size:28px;padding:14px 26px">1998 · KRISIS ASIA</span></div><div id="kr-l20"><span class="pill pr" style="font-size:30px;padding:16px 28px">2020 · COVID · 5 SEN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#krisis-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#krisis-cam",{scale:1.035,duration:5.54,ease:"none"},0.28);
+tl.to("#krisis-cam",{opacity:0,duration:.16},5.670);
+tl.fromTo("#kr-line",{strokeDashoffset:1646},{strokeDashoffset:0,duration:2.28,ease:"power1.inOut"},.1);
+tl.set("#kr-d98",{opacity:0},0);tl.fromTo("#kr-d98",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.3,svgOrigin:"306.7 834.1"},1.59);
+tl.set("#kr-l98",{opacity:0},0);tl.fromTo("#kr-l98",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.6900000000000002);
+tl.set("#kr-d20",{opacity:0},0);tl.fromTo("#kr-d20",{opacity:0,scale:2.6},{opacity:1,scale:1,duration:.3,svgOrigin:"820.0 1169.1"},2.48);
+tl.to("#kr-d20",{scale:1.5,duration:.2,yoyo:true,repeat:1,svgOrigin:"820.0 1169.1"},4.98);
+tl.set("#kr-l20",{opacity:0},0);tl.fromTo("#kr-l20",{opacity:0,scale:2.2,rotation:-9},{opacity:1,scale:1,rotation:-3,duration:.22,ease:"power4.in"},4.880000000000001);
+
+window.__timelines["krisis"] = tl;
+})();
+</script>
+</template>

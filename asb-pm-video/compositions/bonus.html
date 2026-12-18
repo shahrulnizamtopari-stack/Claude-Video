@@ -1,0 +1,44 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .mlab { position:absolute; font:900 30px "Inter"; line-height:1; letter-spacing:4px; white-space:nowrap; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+
+#root .bl { position:absolute; width:300px; text-align:center; line-height:1; }
+#bn-ln { position:absolute; left:120px; top:1200px; width:840px; border-top:3px solid rgba(255,255,255,.15); }
+#bn-p { top:1300px; }
+</style>
+<div id="root" data-composition-id="bonus" data-width="1080" data-height="1920" data-start="0" data-duration="6.28">
+<div class="cam" id="bonus-cam" data-layout-allow-overlap>
+<div class="kick">SEBAB 3 · BONUS DAH KECUT</div><div id="bn-a-d" style="position:absolute;left:190px;top:800px;width:240px;height:400px;background:#2a3352;border-radius:0 0 0 0;transform-origin:50% 100%"></div><div id="bn-a-b" style="position:absolute;left:190px;top:500px;width:240px;height:300px;background:#2f6bff;border-radius:18px 18px 0 0;box-shadow:0 0 60px rgba(47,107,255,.55);transform-origin:50% 100%"></div><div id="bn-b-d" style="position:absolute;left:650px;top:940.0px;width:240px;height:260.0px;background:#2a3352;border-radius:0 0 0 0;transform-origin:50% 100%"></div><div id="bn-b-b" style="position:absolute;left:650px;top:912.5px;width:240px;height:27.500000000000004px;background:#2f6bff;border-radius:18px 18px 0 0;box-shadow:0 0 60px rgba(47,107,255,.55);transform-origin:50% 100%"></div><div id="bn-ln"></div><div class="bl" id="bn-at" style="left:160px;top:400px;font:900 64px Inter;color:#5b8cff">+6.00</div><div class="bl" id="bn-ad" style="left:160px;top:982px;font:900 34px Inter;color:#8a93ad">DIVIDEN 8.00</div><div class="bl" id="bn-bt" style="left:620px;top:812px;font:900 64px Inter;color:#e5484d">+0.55</div><div class="bl" id="bn-bd" style="left:620px;top:1052px;font:900 34px Inter;color:#8a93ad">DIVIDEN 5.20</div><div class="bl" style="left:160px;top:1225px;font:900 34px Inter;letter-spacing:4px">1990</div><div class="bl" id="bn-by" style="left:620px;top:1225px;font:900 34px Inter;letter-spacing:4px">2025</div><div class="c" id="bn-p" style="top:1300px"><span class="pill pr" style="font-size:36px">BONUS: TAK SAMPAI 1 SEN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#bonus-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#bonus-cam",{scale:1.035,duration:5.98,ease:"none"},0.28);
+tl.to("#bonus-cam",{opacity:0,duration:.16},6.110);
+tl.fromTo("#bn-a-d",{scaleY:0},{scaleY:1,duration:.4,ease:"power3.out"},.1);
+tl.set("#bn-ad",{opacity:0},0);tl.fromTo("#bn-ad",{opacity:0},{opacity:1,duration:.3},.4);
+tl.fromTo("#bn-a-b",{scaleY:0},{scaleY:1,duration:.45,ease:"back.out(1.4)"},2.16);
+tl.set("#bn-at",{opacity:0},0);tl.fromTo("#bn-at",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.06);
+tl.set("#bn-b-d",{opacity:0},0);tl.set("#bn-by",{opacity:0},0);tl.set("#bn-bd",{opacity:0},0);tl.fromTo("#bn-b-d",{opacity:1,scaleY:0},{opacity:1,scaleY:1,duration:.4,ease:"power3.out"},3.74);
+tl.fromTo("#bn-by,#bn-bd",{opacity:0},{opacity:1,duration:.3},3.84);
+tl.set("#bn-b-b",{opacity:0},0);tl.fromTo("#bn-b-b",{opacity:1,scaleY:0},{opacity:1,scaleY:1,duration:.3},4.69);
+tl.set("#bn-bt",{opacity:0},0);tl.fromTo("#bn-bt",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},4.69);
+tl.set("#bn-p",{opacity:0},0);tl.fromTo("#bn-p",{opacity:0,scale:2.2,rotation:-9},{opacity:1,scale:1,rotation:-3,duration:.22,ease:"power4.in"},5.19);
+
+window.__timelines["bonus"] = tl;
+})();
+</script>
+</template>
