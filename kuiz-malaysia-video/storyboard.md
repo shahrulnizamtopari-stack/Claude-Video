@@ -21,7 +21,7 @@ Menegak 1080×1920, ~115 s, ilustrasi 2D flat, suara BM (rakaman kau sendiri).
 | 0–9 s | **HOOK.** Kamera atas laluan 7 pintu gerbang bernombor yang menjauh ke kabus pagi. Watak berjalan ke pintu 1. Caption besar tengah. | "Ramai orang Malaysia tersangkut kat soalan empat, dan hampir takde siapa dapat soalan tujuh. Jom uji, berapa kenal kau dengan negara sendiri." |
 | 9–21 s | **LEVEL 1.** Latar: Stadium Merdeka 1957, orang ramai, warna sepia. | "Level satu. Masa umum kemerdekaan, Tunku Abdul Rahman laung 'Merdeka' berapa kali?" · *A 3 · B 5 · C 7 · D 10* · "Tiga, dua, satu." · "**Tujuh kali**." |
 | 21–33 s | **LEVEL 2.** Latar: sungai besar berliku dalam hutan Borneo. | "Level dua. Sungai mana paling panjang di Malaysia?" · *A Sungai Pahang · B Sungai Kinabatangan · C Sungai Rajang · D Sungai Perak* · "Tiga, dua, satu." · "**Sungai Rajang**, kat Sarawak. Bukan Sungai Pahang." |
-| 33–45 s | **LEVEL 3.** Latar: malam, bunga api, peta Malaysia bercahaya. | "Level tiga. Bilakah Malaysia ditubuhkan?" · *A 31 Ogos 1957 · B 31 Ogos 1963 · C 16 September 1963 · D 9 Ogos 1965* · "Tiga, dua, satu." · "**16 September 1963**. 31 Ogos tu merdeka Tanah Melayu." |
+| 33–45 s | **LEVEL 3.** Latar: senja, menara KL di kiri, kubah Putrajaya di kanan. | "Level tiga. Apakah ibu negara Malaysia?" · *A Putrajaya · B Kuala Lumpur · C Shah Alam · D Cyberjaya* · "Tiga, dua, satu." · "**Kuala Lumpur**. Putrajaya cuma pusat pentadbiran kerajaan persekutuan." |
 | 45–58 s | **LEVEL 4.** Latar: wang kertas gergasi melayang, latar hijau lembut. | "Level empat. Wajah siapa ada pada semua wang kertas Malaysia?" · *A Tunku Abdul Rahman · B Tuanku Abdul Rahman · C Tun Abdul Razak · D Sultan Hisamuddin Alam Shah* · "Tiga, dua, satu." · "**Tuanku Abdul Rahman**, Agong pertama. Bukan Tunku, Perdana Menteri pertama." |
 | 58–62 s | **REHAT.** Balik ke laluan pintu gerbang, watak dah sampai pintu 4. | "Masih betul semua? Tiga soalan terakhir ni, hampir takde siapa dapat." |
 | 62–75 s | **LEVEL 5.** Latar: istana lama, notasi muzik terapung. | "Level lima. Lagu Negaraku asalnya dari lagu negeri mana?" · *A Johor · B Selangor · C Perak · D Kedah* · "Tiga, dua, satu." · "**Perak**. Lagu negeri Perak, 'Allah Lanjutkan Usia Sultan'." |
@@ -35,7 +35,7 @@ Masa di atas anggaran; caption, kiraan dan jawapan akan disync ikut rakaman sebe
 
 1. 31 Ogos 1957, Stadium Merdeka: Tunku laung "Merdeka!" tujuh kali.
 2. Sungai Rajang (~563 km) paling panjang di Malaysia; Sungai Pahang (~459 km) paling panjang di Semenanjung.
-3. Malaysia ditubuhkan 16 September 1963; 31 Ogos 1957 kemerdekaan Persekutuan Tanah Melayu; 9 Ogos 1965 Singapura keluar.
+3. Ibu negara Malaysia ialah Kuala Lumpur; Putrajaya pusat pentadbiran kerajaan persekutuan sejak 1999, bukan ibu negara.
 4. Semua siri wang kertas Malaysia memaparkan Tuanku Abdul Rahman, Yang di-Pertuan Agong pertama.
 5. Negaraku diambil daripada lagu negeri Perak ("Allah Lanjutkan Usia Sultan").
 6. 1963: 14 jalur = 14 negeri termasuk Singapura. Kini: 13 negeri + Kerajaan Persekutuan.
