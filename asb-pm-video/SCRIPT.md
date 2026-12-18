@@ -1,6 +1,27 @@
-# ASB ikut zaman PM: skrip draf 1 (MERAH BIRU)
+# ASB: kenapa makin kurang? skrip draf 2 (MERAH BIRU)
 
 ## VO (~45 s)
+Tahun sembilan puluh, ASB bagi empat belas sen seunit. Tahun ni, enam. Mana pergi lapan sen tu?
+Sebab satu. Kadar faedah satu Malaysia turun. Pertengahan sembilan puluhan, FD bagi tujuh peratus. Sekarang, dua peratus je. Semua pelaburan pulangan turun, bukan ASB sorang.
+Sebab dua. ASB dah jadi gergasi. Sekarang dana dia lebih seratus lapan puluh bilion ringgit. Duit sebesar tu tak boleh lagi cari untung laju macam dana kecil.
+Sebab tiga. Bonus makin kecil. Tahun sembilan puluh, bonus je enam sen. Tahun lepas, tak sampai satu sen.
+Sebab empat. Krisis. Sembilan lapan. Covid. Tahun dua ribu dua puluh, lima sen, paling rendah dalam sejarah.
+Tapi ni yang orang tak perasan. Kadar turun, tapi duit yang dibayar naik. Tahun ni sebelas perpuluhan tiga bilion, paling banyak sejak ASB wujud.
+Dan banding FD, dulu ASB dua kali ganda. Sekarang, tiga kali ganda.
+Tapi jujur la… zaman PM mana yang kau paling rindu? Komen. Jangan gaduh.
+
+## Fakta
+- 1990: 8.00 dividen + 6.00 bonus = 14.00 sen (malaysiatercinta.com; 1990-2005 satu sumber sahaja).
+- 2026: 6.00 sen, RM11.3b, ±11.9 juta pemegang unit (ASNB 17 Dis 2026). 2025: RM10.4b, "bayaran tahunan tertinggi sejak ditubuhkan" (The Edge); 2026 lebih tinggi lagi.
+- Bonus 2025: 0.55 sen (5.20 + 0.55).
+- Saiz dana: RM11.3b ÷ 6 sen = ±RM188b unit (dikira atas purata baki minimum, jadi sebenar ≥ ini) -> "lebih RM180 bilion".
+- PNB (2020): saiz dana besar + ekonomi tak stabil + Covid antara sebab dividen rendah (Says/Sinar).
+- 2020: 5.00 sen, terendah sejak 1990 (2021 sama, 5.00).
+- FD 12 bulan: 6.89% (1995), 7.26% (1996), 7.83% (1997), 8.57% (1998), BNM via MOF. 2026 ±1.95% (Maybank).
+- Nisbah: 1995 13.00/6.89 = 1.9x; 2026 6.00/1.95 = 3.1x.
+
+## Draf 1 (ikut zaman PM), disimpan
+### VO
 Zaman PM mana ASB paling masyuk? Jawapan dia, confirm ada orang panas.
 Kita kira purata dividen dan bonus ASB, ikut PM masa ASNB umum.
 Mahathir, penggal pertama. Purata dua belas sen. Tak pernah bawah sembilan.
