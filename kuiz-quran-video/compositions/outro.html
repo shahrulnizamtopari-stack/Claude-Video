@@ -1,0 +1,78 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#fff; font-family:"Inter",sans-serif; overflow:hidden; }
+#root .cam { position:absolute; inset:0; }
+#root .bgw { position:absolute; inset:0; transform-origin:50% 45%; }
+#root .bgsvg { position:absolute; left:0; top:0; }
+#root .shade { position:absolute; left:0; right:0; bottom:0; height:1200px; background:linear-gradient(to bottom,rgba(8,8,14,0),rgba(8,8,14,.55) 45%,rgba(8,8,14,.82)); }
+#root .hud { position:absolute; left:60px; top:150px; display:flex; align-items:center; gap:18px; padding:12px 24px; border-radius:40px;
+  background:rgba(10,10,16,.62); border:2px solid rgba(255,255,255,.14); font:800 26px "Inter"; letter-spacing:3px; }
+#root .hud .dots { display:flex; gap:9px; }
+#root .hud .d { width:14px; height:14px; border-radius:50%; border:2px solid rgba(255,255,255,.55); }
+#root .hud .d.on { background:#ff9a2e; border-color:#ff9a2e; }
+#root .hud .d.cur { border-color:#ff9a2e; box-shadow:0 0 0 3px rgba(255,154,46,.35); }
+#root .ttl { position:absolute; left:0; right:0; top:470px; height:300px; text-align:center; }
+#root .ttl .blob { position:absolute; left:140px; right:140px; top:20px; bottom:20px; border-radius:50%; background:radial-gradient(ellipse at center,rgba(10,8,8,.72),rgba(10,8,8,0) 70%); }
+#root .ttl .tx { position:relative; top:70px; font:900 150px "Inter"; letter-spacing:4px; color:#fff; text-shadow:0 8px 30px rgba(0,0,0,.5); }
+#root .ttl svg { position:absolute; left:290px; top:232px; }
+#root .stack { position:absolute; left:64px; right:64px; top:700px; display:flex; flex-direction:column; align-items:stretch; }
+#root .slot { position:relative; height:220px; }
+#root .ring { position:absolute; left:50%; top:52px; width:150px; height:150px; margin-left:-75px; }
+#root .ring .disc { position:absolute; inset:0; border-radius:50%; background:rgba(12,12,18,.85); }
+#root .ring svg { position:absolute; inset:0; }
+#root .ring .num { position:absolute; inset:0; text-align:center; font:900 84px/150px "Inter"; color:#fff; }
+#root .ban { position:absolute; left:0; right:0; top:0; text-align:center; }
+#root .ban .bt { display:inline-block; font:900 76px "Inter"; color:#ffb85c; padding:6px 34px 12px; border-radius:26px;
+  background:rgba(12,10,8,.82); border:3px solid #ff9a2e; box-shadow:0 0 50px rgba(255,154,46,.45); letter-spacing:-.5px; white-space:nowrap; }
+#root .ban .bn { font:800 34px "Inter"; color:#fff; margin-top:14px; text-shadow:0 3px 14px rgba(0,0,0,.9); }
+#root .card { background:rgba(14,15,22,.88); border:2px solid rgba(255,255,255,.14); border-radius:30px; padding:34px 40px 38px;
+  text-align:center; font:800 50px/1.28 "Inter"; box-shadow:0 26px 70px rgba(0,0,0,.5); }
+#root .card .qw { padding:0 2px; border-radius:4px; white-space:nowrap; display:inline-block; }
+#root .opts { margin-top:26px; display:flex; flex-direction:column; gap:16px; }
+#root .opt { position:relative; display:flex; align-items:center; gap:22px; height:84px; padding:0 22px; border-radius:44px;
+  background:rgba(14,15,22,.86); border:2px solid rgba(255,255,255,.16); font:700 38px "Inter"; }
+#root .opt .lt { width:52px; height:52px; border-radius:50%; background:#ff9a2e; color:#1a1208; font:900 30px/52px "Inter"; text-align:center; flex:none; }
+#root .opt .ck { position:absolute; right:22px; top:16px; width:52px; height:52px; border-radius:50%; background:#fff; color:#2fb36b; font:900 34px/52px "Inter"; text-align:center; opacity:0; }
+#root .mark { position:absolute; right:52px; top:126px; padding:12px 14px 10px; border-radius:24px; background:rgba(10,10,16,.55); border:2px solid rgba(255,255,255,.12); }
+#root .mark img { display:block; width:118px; height:auto; }
+</style>
+<div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-start="0" data-duration="7.78">
+<div class="cam" id="outro-cam" data-layout-allow-overlap data-layout-allow-overflow>
+<div class="bgw" id="outro-bgw"><svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a33"/><stop offset="0.55" stop-color="#4e6168"/><stop offset="1" stop-color="#8a9a98"/></linearGradient><linearGradient id="pk-walk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f5a52"/><stop offset="1" stop-color="#a59d8f"/></linearGradient><linearGradient id="pk-arch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc8b9"/><stop offset="1" stop-color="#9f978a"/></linearGradient><radialGradient id="pk-fog" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#dfe6e3" stop-opacity="0.55"/><stop offset="1" stop-color="#dfe6e3" stop-opacity="0"/></radialGradient><radialGradient id="pk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ffb347" stop-opacity="0.35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+<g id="outro-far"><rect width="1080" height="1920" fill="url(#pk-sky)"/><circle cx="223" cy="51" r="2.3" fill="#fff" opacity="0.24"/><circle cx="925" cy="90" r="1.7" fill="#fff" opacity="0.15"/><circle cx="124" cy="431" r="3.3" fill="#fff" opacity="0.17"/><circle cx="677" cy="265" r="1.2" fill="#fff" opacity="0.29"/><circle cx="89" cy="145" r="3.2" fill="#fff" opacity="0.35"/><circle cx="263" cy="478" r="1.9" fill="#fff" opacity="0.28"/><circle cx="1009" cy="43" r="2.1" fill="#fff" opacity="0.17"/><circle cx="115" cy="421" r="3.1" fill="#fff" opacity="0.15"/><circle cx="605" cy="369" r="1.2" fill="#fff" opacity="0.25"/><circle cx="778" cy="529" r="3.3" fill="#fff" opacity="0.34"/><circle cx="80" cy="408" r="1.6" fill="#fff" opacity="0.32"/><circle cx="556" cy="579" r="2.5" fill="#fff" opacity="0.20"/><circle cx="299" cy="280" r="2.7" fill="#fff" opacity="0.14"/><circle cx="608" cy="490" r="1.4" fill="#fff" opacity="0.21"/><circle cx="740" cy="261" r="3.4" fill="#fff" opacity="0.32"/><circle cx="272" cy="552" r="1.3" fill="#fff" opacity="0.34"/><circle cx="541" cy="404" r="2.8" fill="#fff" opacity="0.24"/><circle cx="749" cy="355" r="2.4" fill="#fff" opacity="0.14"/><circle cx="930" cy="152" r="1.7" fill="#fff" opacity="0.18"/><circle cx="254" cy="151" r="3.3" fill="#fff" opacity="0.29"/><circle cx="178" cy="570" r="1.2" fill="#fff" opacity="0.35"/><circle cx="533" cy="407" r="3.1" fill="#fff" opacity="0.27"/><circle cx="849" cy="448" r="2.0" fill="#fff" opacity="0.16"/><circle cx="212" cy="234" r="2.0" fill="#fff" opacity="0.15"/><circle cx="980" cy="500" r="3.1" fill="#fff" opacity="0.26"/><circle cx="470" cy="557" r="1.2" fill="#fff" opacity="0.35"/><circle cx="592" cy="488" r="3.3" fill="#fff" opacity="0.31"/><circle cx="908" cy="78" r="1.7" fill="#fff" opacity="0.19"/><circle cx="990" cy="397" r="2.4" fill="#fff" opacity="0.14"/><circle cx="451" cy="222" r="2.8" fill="#fff" opacity="0.22"/><circle cx="396" cy="38" r="1.3" fill="#fff" opacity="0.33"/><circle cx="42" cy="360" r="3.4" fill="#fff" opacity="0.33"/><circle cx="700" cy="405" r="1.4" fill="#fff" opacity="0.23"/><circle cx="868" cy="492" r="2.8" fill="#fff" opacity="0.14"/><circle cx="996" cy="256" r="2.4" fill="#fff" opacity="0.18"/><circle cx="533" cy="409" r="1.6" fill="#fff" opacity="0.30"/><circle cx="317" cy="567" r="3.3" fill="#fff" opacity="0.35"/><circle cx="70" cy="177" r="1.2" fill="#fff" opacity="0.27"/><circle cx="921" cy="345" r="3.1" fill="#fff" opacity="0.16"/><circle cx="771" cy="352" r="2.1" fill="#fff" opacity="0.16"/><path d="M-200,1920 L-200,462 L-179,450 L-159,457 L-138,480 L-118,510 L-97,541 L-77,566 L-56,586 L-36,604 L-15,622 L6,639 L26,650 L47,648 L67,631 L88,602 L108,570 L129,545 L149,533 L170,536 L191,548 L211,564 L232,578 L252,593 L273,611 L293,634 L314,661 L334,684 L355,696 L376,690 L396,666 L417,631 L437,596 L458,568 L478,549 L499,537 L519,528 L540,519 L561,514 L581,517 L602,533 L622,559 L643,589 L663,615 L684,626 L704,620 L725,601 L746,576 L766,552 L787,532 L807,514 L828,495 L848,475 L869,456 L889,446 L910,452 L931,475 L951,510 L972,548 L992,578 L1013,597 L1033,604 L1054,604 L1074,602 L1095,600 L1116,594 L1136,580 L1157,558 L1177,531 L1198,509 L1218,499 L1239,506 L1259,530 L1280,562 L1280,1920 Z" fill="#3a4b52"/><path d="M-200,1920 L-200,682 L-179,699 L-159,709 L-138,706 L-118,694 L-97,676 L-77,659 L-56,647 L-36,642 L-15,640 L6,639 L26,640 L47,643 L67,653 L88,670 L108,694 L129,720 L149,741 L170,751 L191,750 L211,741 L232,729 L252,717 L273,706 L293,696 L314,683 L334,669 L355,656 L376,649 L396,652 L417,666 L437,687 L458,707 L478,721 L499,726 L519,725 L540,720 L561,713 L581,706 L602,695 L622,679 L643,657 L663,633 L684,612 L704,602 L725,603 L746,614 L766,630 L787,646 L807,658 L828,666 L848,674 L869,682 L889,689 L910,693 L931,688 L951,674 L972,653 L992,631 L1013,615 L1033,609 L1054,612 L1074,622 L1095,634 L1116,646 L1136,658 L1157,673 L1177,692 L1198,713 L1218,731 L1239,741 L1259,739 L1280,727 L1280,1920 Z" fill="#2f3e44"/><ellipse cx="540" cy="790" rx="900" ry="120" fill="url(#pk-fog)"/></g><g id="outro-mid"><rect y="780" width="1080" height="1140" fill="#26343a"/><path d="M526,780 L554,780 L980,1920 L100,1920 Z" fill="url(#pk-walk)"/><line x1="338" y1="1283" x2="742" y2="1283" stroke="#4d483f" stroke-width="4.6" opacity=".6"/><line x1="387" y1="1151" x2="693" y2="1151" stroke="#4d483f" stroke-width="3.9" opacity=".6"/><line x1="416" y1="1074" x2="664" y2="1074" stroke="#4d483f" stroke-width="3.5" opacity=".6"/><line x1="435" y1="1024" x2="645" y2="1024" stroke="#4d483f" stroke-width="3.2" opacity=".6"/><line x1="448" y1="988" x2="632" y2="988" stroke="#4d483f" stroke-width="3.1" opacity=".6"/><line x1="458" y1="961" x2="622" y2="961" stroke="#4d483f" stroke-width="2.9" opacity=".6"/><line x1="466" y1="941" x2="614" y2="941" stroke="#4d483f" stroke-width="2.8" opacity=".6"/><line x1="472" y1="924" x2="608" y2="924" stroke="#4d483f" stroke-width="2.7" opacity=".6"/><line x1="477" y1="911" x2="603" y2="911" stroke="#4d483f" stroke-width="2.7" opacity=".6"/><line x1="481" y1="900" x2="599" y2="900" stroke="#4d483f" stroke-width="2.6" opacity=".6"/><line x1="485" y1="891" x2="595" y2="891" stroke="#4d483f" stroke-width="2.6" opacity=".6"/><line x1="488" y1="883" x2="592" y2="883" stroke="#4d483f" stroke-width="2.5" opacity=".6"/><line x1="490" y1="876" x2="590" y2="876" stroke="#4d483f" stroke-width="2.5" opacity=".6"/><ellipse cx="540" cy="1107" rx="558" ry="602" fill="url(#pk-glow)"/><rect x="300" y="1030" width="480" height="550" fill="#e7b04a"/><path d="M300,1030 A240,240 0 0 1 780,1030 Z" fill="#e7b04a"/><line x1="540" y1="804" x2="540" y2="1580" stroke="#b07a1e" stroke-width="6.0"/><path d="M230,1580 L230,1030 A310,310 0 0 1 850,1030 L850,1580 L780,1580 L780,1030 A240,240 0 0 0 300,1030 L300,1580 Z" fill="url(#pk-arch)" stroke="#6f685c" stroke-width="4.0"/><rect x="220" y="1550" width="90" height="30" fill="#8d8578"/><rect x="770" y="1550" width="90" height="30" fill="#8d8578"/><circle cx="540" cy="716" r="44" fill="#3b3a36" stroke="#ff9a2e" stroke-width="6.0"/><text x="540" y="734" text-anchor="middle" font-family="Inter" font-weight="900" font-size="50" fill="#ffb85c">7</text><ellipse cx="540" cy="1408" rx="558" ry="60" fill="url(#pk-fog)" opacity=".5"/></g><g id="outro-near"><ellipse cx="540" cy="1880" rx="900" ry="160" fill="url(#pk-fog)" opacity=".5"/></g></svg></div>
+<svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><g id="outro-boy"><g transform="translate(540,1720) scale(1.0)">
+<ellipse cx="0" cy="4" rx="70" ry="14" fill="#000" opacity=".28"/>
+<rect x="-34" y="-110" width="26" height="110" rx="10" fill="#f3efe6"/><rect x="8" y="-110" width="26" height="110" rx="10" fill="#f3efe6"/>
+<rect x="-38" y="-14" width="32" height="16" rx="7" fill="#2a2320"/><rect x="6" y="-14" width="32" height="16" rx="7" fill="#2a2320"/>
+<path d="M-58,-250 Q-62,-150 -54,-96 L54,-96 Q62,-150 58,-250 Q0,-272 -58,-250 Z" fill="#f3efe6"/>
+<path d="M-56,-170 L56,-170 L60,-92 L-60,-92 Z" fill="#7b2233"/><path d="M-56,-170 L56,-170 L56,-160 L-56,-160 Z" fill="#c9a44a" opacity=".8"/>
+<path d="M-58,-250 Q-86,-200 -80,-140" stroke="#f3efe6" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M58,-250 Q86,-200 80,-140" stroke="#f3efe6" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M-2,-250 L-2,-100" stroke="#d8d2c4" stroke-width="3"/>
+<circle cx="-80" cy="-136" r="11" fill="#c98f62"/><circle cx="80" cy="-136" r="11" fill="#c98f62"/>
+<rect x="-14" y="-282" width="28" height="22" fill="#b97f55"/>
+<ellipse cx="0" cy="-318" rx="44" ry="46" fill="#2a1d16"/>
+<ellipse cx="-44" cy="-310" rx="8" ry="12" fill="#c98f62"/><ellipse cx="44" cy="-310" rx="8" ry="12" fill="#c98f62"/>
+<path d="M-42,-336 L-38,-382 Q0,-392 38,-382 L42,-336 Q0,-344 -42,-336 Z" fill="#151515"/>
+<path d="M-38,-382 Q0,-392 38,-382" stroke="#333" stroke-width="3" fill="none"/>
+</g></g></svg>
+<div class="mark"><img src="assets/animoro-logo.png" alt="animoro studio"></div>
+<div class="hud"><span>LEVEL 7</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div><div id="outro-bub" style="position:absolute;left:650px;top:700px;width:240px;height:150px;border-radius:34px;background:#fff;color:#1a1208;
+font:900 84px/150px 'Inter';text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)">?/7<div style="position:absolute;left:30px;bottom:-26px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:34px solid #fff"></div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#outro-far",{y:0},{y:-14,duration:7.78,ease:"none"},0);
+tl.fromTo("#outro-mid",{y:0,scale:1,svgOrigin:"540 900"},{y:-28,scale:1.03,duration:7.78,ease:"none"},0);
+tl.fromTo("#outro-near",{y:0,scale:1,svgOrigin:"540 1200"},{y:-46,scale:1.06,duration:7.78,ease:"none"},0);
+tl.fromTo("#outro-bgw",{scale:1},{scale:1.08,duration:7.78,ease:"sine.inOut"},0);
+tl.fromTo("#outro-cam",{opacity:0},{opacity:1,duration:.3},0);
+tl.fromTo("#outro-bub",{opacity:0,scale:.3,rotation:-12},{opacity:1,scale:1,rotation:0,duration:.45,ease:"back.out(2.6)"},0.45);
+tl.fromTo("#outro-bub",{y:0},{y:-14,duration:.7,yoyo:true,repeat:9,ease:"sine.inOut"},0.95);
+
+window.__timelines["outro"] = tl;
+})();
+</script>
+</template>

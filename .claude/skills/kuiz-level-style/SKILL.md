@@ -98,6 +98,11 @@ Use it whenever the picture would answer the question. Real objects that are gen
 
 ## 5. Pitfalls already solved
 
+- Islam topics (`kuiz-quran-video/`): never draw prophets, companions or any religious figure; Arabic is never faked,
+  use geometric patterns (`girih`, `star8`) and abstract text lines (`mushaf()`). Answer hints go in the reveal layer
+  (parted sea for Nabi Musa, the hoopoe with a letter for An-Naml).
+- Card words are `white-space:nowrap` inline-blocks, so "Al-Quran" never breaks at its hyphen.
+
 - Scale pulses on the ring must go on the inner `.ri` wrapper; the outer `.ring` owns the entrance (else GSAP overlap lint).
 - Selectors inside a sub-composition use the scene ids (`#l6-cam .glowstripe`), never `#l6 …` (the host id is not in the template).
 - Long questions (level 7 ran 5 lines) still fit with the 220 px slot; keep options ≤ 30 characters.
