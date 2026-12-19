@@ -5,16 +5,19 @@ description: House style "KUIZ LEVEL" for vertical 7-level quiz videos (flat 2D 
 
 # KUIZ LEVEL
 
-Reference film: `kuiz-malaysia-video/` ("Kau Kenal Malaysia?", 18 Dis 2026), 1080×1920, 92 s, Cartesia Malay voiceover
+Reference films: `kuiz-badan-video/` ("Kau Kenal Badan Sendiri?", 19 Dis 2026, 116 s, the newest: start new videos as
+a copy of it) and `kuiz-malaysia-video/` ("Kau Kenal Malaysia?", 18 Dis 2026), 1080×1920, 92 s, Cartesia Malay voiceover
 (`sonic-3.6`, male, speed 1.2). Format taken from an English Islamic quiz short the user liked (7 levels, illustrated, by
 another creator): we keep only the **format**; questions, art and branding are our own. Watermark: **animoro studio**.
 Sample stills: `docs/styles/kuiz-malaysia-hook.jpg`, `docs/styles/kuiz-malaysia-jawapan.jpg`. Cover: `kuiz-malaysia-video/cover.jpg`.
 
 ## 0. The user's standing preferences
 
-- **Countdown = 4 s** (from "tiga" to the answer, one beat every 1.33 s). The first video's 1.6 s TTS countdown felt
-  too fast. Always run `tools/pad_vo.py` on the voiceover before timing anything (§4 step 3).
-- Questions need a **trap answer** (the option most people think is right): "soalan tak best" was the verdict on plain
+- **Countdown = 4 s** (from "tiga" to the answer, one beat every 1.33 s) and **answer held 1.5 s longer** before the next
+  level ("slow kan sikit masa nak jawab"). The first video's 1.6 s TTS countdown felt too fast. Always run
+  `tools/pad_vo.py … --count 4 --hold 1.5` on the voiceover before timing anything (§4 step 3).
+- Questions must be **relatable** (things people feel or do every day: wrinkly fingers, sneezing, cracking knuckles,
+  blinking) and need a **trap answer** (the option most people think is right): "soalan tak best" was the verdict on plain
   fact questions. Good traps: Tunku vs Tuanku, Putrajaya vs Kuala Lumpur, Sungai Pahang vs Sungai Rajang.
 - The user gives the VO script to a TTS. Give the **VO-only text** for copy-paste: no headings, no "LEVEL 1" labels, no options.
 - The user may say "proceed terus final": then skip the preview stop and render straight to MP4.
@@ -74,13 +77,14 @@ real objects (banknotes carry an "*ILUSTRASI, BUKAN REKA BENTUK SEBENAR" note). 
 3. Copy `kuiz-malaysia-video/` to `<topic>-video/` (drop `renders/`, `.hyperframes/`). Transcribe with faster-whisper
    (`small`, `language='ms'`, `word_timestamps=True`; feed a numpy array, the `av` decoder in this container is broken),
    save `[[start,end,word],…]`, then **pad the countdowns**:
-   `python3 tools/pad_vo.py vo.wav words.json assets/voiceover.mp3 assets/transcript.json --count 4`
+   `python3 tools/pad_vo.py vo.wav words.json assets/voiceover.mp3 assets/transcript.json --count 4 --hold 1.5`
+   (whisper may write the countdown as "3, 2, 1." — the tool accepts digits; check it reports 21 + 7 gaps padded)
 4. Edit `tools/build.py` from the **padded** transcript: `VO_LEN`, `TOTAL` (VO + ~1.8 s), `LEVELS` (lvl = "Level" word,
    qs = first question word, qe ≈ end of question, cnt = the three number words, ans = first answer word, notes),
-   the break scene start (`"rehat"`, just before "Masih"), the outro start, `CAPS` (hook/break/outro words + times),
-   `KEY`, `ENDS`, and the outro bubble time. Add or swap `bg_*` art per level (`BGS` dict).
-5. Edit `tools/make_audio.py`: hard-coded hook/break/outro times (keyword pops, footsteps, riser end, bubble pop,
-   send whoosh, end button) and the music gain keys for the break and outro.
+   `REHAT_ST` (just before "Masih"), `OUTRO_ST` (just before "Tulis"), `CAPS` (hook/break/outro words + times),
+   `KEY`, `ENDS`. Add or swap `bg_*` art per level (`BGS` dict); per-background motion (blink, heartbeat, bubbles)
+   sits in `level_scene` under `if L["bg"] == …`.
+5. `tools/make_audio.py` (in kuiz-badan-video) reads every time from `tools/timing.json`, written by build.py: no edits needed.
 6. `python3 tools/build.py && python3 tools/make_audio.py`, then `npx --yes hyperframes@0.9.6 check --json` and
    snapshots (`snapshot --at …`) of every title, countdown and reveal. Fix overlaps.
 7. Preview 540×960 unless told "terus final"; final: `npx --yes hyperframes@0.9.6 render -q delivery -o renders/<name>.mp4`
