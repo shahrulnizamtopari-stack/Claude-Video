@@ -1,19 +1,20 @@
-# Skrip VO: "Paling Keji?" (draf 1, 19 Dis 2026)
+# Skrip VO: "Paling Keji?" (draf 2, 19 Dis 2026: ending lebih emosi)
 
-Gaya MERAH BIRU EXPLAINER. ~128 patah perkataan (~50 s pada Cartesia speed 1.1). Fakta: `research/padilla-7-filipina-2026.md`.
-Warna: **biru = Malaysia / undang-undang**, **merah = senjata / tuduhan Padilla**. Pill atas kanan: `● 15 TAHUN` (merah).
+Gaya MERAH BIRU EXPLAINER. ~140 patah perkataan (~55 s pada Cartesia speed 1.1). Fakta: `research/padilla-7-filipina-2026.md`.
+Warna: **biru = Malaysia / undang-undang**, **merah = senjata / tuduhan Padilla / 2013**. Pill atas kanan: `● 15 TAHUN` (merah).
 
 | # | Babak | VO | Visual |
 |---|---|---|---|
-| 01 | HOOK | Seorang senator Filipina tulis dalam Bahasa Melayu… dan panggil Malaysia “paling keji”. | Potret Padilla (kelabu, cincin merah) · kad petikan, “PALING KEJI” disapu merah |
-| 02 | KES | Puncanya, lapan Disember, tujuh lelaki dari Tawi-Tawi ditahan di perairan Lahad Datu. | Peta Sabah + Tawi-Tawi · bot dari Sitangkai ke Tanjung Batu · pin merah · “7” besar |
-| 03 | SENJATA | Dalam bot mereka: pistol Glock, Colt, dan raifal termasuk AR-15. | Baris kaca: PISTOL (Taurus · Colt · Glock) / RAIFAL (Galil · Bushmaster · AR-15), pop merah |
-| 04 | HUKUMAN | Semua mengaku salah. Sepuluh tahun, tambah empat, tambah satu. Lima belas tahun seorang. Lima orang disebat dua puluh empat kali. | Tangga bar 10 + 4 + 1 → nombor 15 mengira · pill `24 SEBATAN × 5` |
-| 05 | RAYUAN | Tawi-Tawi kata bot mereka hanyut. Dua daripadanya dilaporkan polis Filipina. | Kad kaca “HANYUT DIBAWA ARUS” (Gabenor Tawi-Tawi) · 2 ikon orang dengan pill `POLIS? *dilaporkan` |
-| 06 | PADILLA | Tapi Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah. | Peta: Sabah biru, garis putus merah merayap dari Sulu · pill `DIPERTIKAIKAN?` · tag `MAC 2026` |
-| 07 | FAKTA | Hakikatnya, Lahad Datu dalam Sabah. Sabah dalam Malaysia sejak 1963. Mahkamah cuma jalankan undang-undang. | “1963” biru mengira · 3 jubin ✓ biru (LAHAD DATU · SABAH · MALAYSIA) |
-| 08 | ENDING | Korang rasa: hukuman ni adil… atau terlalu berat? Komen kat bawah. | Kad A/B: `A · ADIL` biru / `B · TERLALU BERAT` merah · `KOMEN ↓` |
+| 01 | HOOK | Seorang senator Filipina tulis dalam Bahasa Melayu… dan panggil Malaysia “paling keji”. | Potret Padilla (kelabu, cincin merah) · kad petikan, “paling keji” disapu merah |
+| 02 | KES | Puncanya, lapan Disember, tujuh lelaki dari Tawi-Tawi ditahan di perairan Lahad Datu. | Peta Sabah + Tawi-Tawi · bot Sitangkai → Tanjung Batu · pin merah · “7” |
+| 03 | SENJATA | Dalam bot mereka: pistol Glock, Colt, dan raifal AR-15. | Baris kaca PISTOL / RAIFAL, pop merah |
+| 04 | HUKUMAN | Semua mengaku salah. Lima belas tahun penjara seorang. Lima orang disebat. | Bar 10 + 4 + 1 → “15” mengira · pill `24 SEBATAN × 5` |
+| 05 | POLIS | Tawi-Tawi kata bot mereka hanyut. Tapi polis Filipina sendiri sahkan, dua daripadanya anggota mereka. | Kad “HANYUT” · 7 ikon orang, 2 jadi merah · pill `PNP SAHKAN: 2 ANGGOTA POLIS` |
+| 06 | PADILLA | Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah. | Peta: garis putus merah Sulu → Sabah · `DIPERTIKAIKAN?` · `MAC 2026` |
+| 07 | PERANG? | Jadi, Filipina nak isytihar perang ke? Tak. Takde kenyataan perang dari Manila. Yang marah, seorang senator. Tawi-Tawi sendiri merayu, dan kata mereka hormat undang-undang Malaysia. | “PERANG?” merah dipangkah → “TAK” biru · 3 baris: SENATOR = MARAH (merah), GABENOR = MERAYU, AHLI PARLIMEN BANGSAMORO = HORMAT UNDANG-UNDANG (biru) |
+| 08 | 2013 | Tapi ingat. Tahun 2013, sepuluh anggota keselamatan kita gugur dalam pencerobohan Lahad Datu. Jadi bila bot bawa raifal masuk lagi, apa pun niatnya… undang-undang kita tak boleh lembut. | Skrin gelap, “10” putih perlahan · 10 lilin/bintang biru menyala satu-satu · pin Lahad Datu · tiada gambar mangsa |
+| 09 | ENDING | Sabah bukan untuk dirunding. Setuju? Tulis “Sabah kita” kat komen. | “SABAH KITA” besar biru · pill `SEJAK 1963` · kotak komen kaca, teks ditaip `Sabah kita` · `KOMEN ↓` |
 
 ## Versi satu perenggan (untuk rakam VO)
 
-Seorang senator Filipina tulis dalam Bahasa Melayu… dan panggil Malaysia “paling keji”. Puncanya, lapan Disember, tujuh lelaki dari Tawi-Tawi ditahan di perairan Lahad Datu. Dalam bot mereka: pistol Glock, Colt, dan raifal termasuk AR-15. Semua mengaku salah. Sepuluh tahun, tambah empat, tambah satu. Lima belas tahun seorang. Lima orang disebat dua puluh empat kali. Tawi-Tawi kata bot mereka hanyut. Dua daripadanya dilaporkan polis Filipina. Tapi Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah. Hakikatnya, Lahad Datu dalam Sabah. Sabah dalam Malaysia sejak 1963. Mahkamah cuma jalankan undang-undang. Korang rasa: hukuman ni adil… atau terlalu berat? Komen kat bawah.
+Seorang senator Filipina tulis dalam Bahasa Melayu… dan panggil Malaysia “paling keji”. Puncanya, lapan Disember, tujuh lelaki dari Tawi-Tawi ditahan di perairan Lahad Datu. Dalam bot mereka: pistol Glock, Colt, dan raifal AR-15. Semua mengaku salah. Lima belas tahun penjara seorang. Lima orang disebat. Tawi-Tawi kata bot mereka hanyut. Tapi polis Filipina sendiri sahkan, dua daripadanya anggota mereka. Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah. Jadi, Filipina nak isytihar perang ke? Tak. Takde kenyataan perang dari Manila. Yang marah, seorang senator. Tawi-Tawi sendiri merayu, dan kata mereka hormat undang-undang Malaysia. Tapi ingat. Tahun 2013, sepuluh anggota keselamatan kita gugur dalam pencerobohan Lahad Datu. Jadi bila bot bawa raifal masuk lagi, apa pun niatnya… undang-undang kita tak boleh lembut. Sabah bukan untuk dirunding. Setuju? Tulis “Sabah kita” kat komen.

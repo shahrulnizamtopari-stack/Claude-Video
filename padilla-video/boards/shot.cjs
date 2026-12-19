@@ -3,7 +3,7 @@ const path = require('path');
 (async () => {
   const [src, out, scale] = process.argv.slice(2);
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1900, height: 1000 }, deviceScaleFactor: Number(scale || 1) });
+  const p = await b.newPage({ viewport: { width: 2325, height: 1000 }, deviceScaleFactor: Number(scale || 1) });
   await p.goto('file://' + path.resolve(src));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);

@@ -7,7 +7,7 @@ MAP = json.load(open(f"{ROOT}/assets/geo/map.json"))
 CSS = r"""
 :root{--blue:#2f6bff;--blue2:#5b8cff;--red:#e5484d;--ink:#eef0ff;--dim:#8a93ad;--dim2:#5b6582}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0d16;font-family:Inter,sans-serif;color:var(--ink);padding:40px;width:1820px}
+body{background:#0a0d16;font-family:Inter,sans-serif;color:var(--ink);padding:40px;width:2245px}
 h1{font-weight:900;font-size:34px;letter-spacing:-.5px}
 .sub{color:#8b96a3;margin:6px 0 28px;font-size:15px;line-height:1.55;max-width:2100px}
 .grid{display:grid;grid-template-columns:repeat(5,405px);gap:36px 32px}
@@ -104,7 +104,7 @@ frame("02", "0:05–0:11", "PETA: TANJUNG BATU", "“Puncanya, lapan Disember, t
 
 # 03 SENJATA
 rows = [("PISTOL", "TAURUS · COLT · GLOCK"), ("RAIFAL", "GALIL ACE · BUSHMASTER"), ("RAIFAL", "COLT AR-15"), ("+", "PELURU & PERALATAN")]
-frame("03", "0:11–0:16", "DALAM BOT", "“Dalam bot mereka: pistol Glock, Colt, dan raifal termasuk AR-15.”",
+frame("03", "0:11–0:15", "DALAM BOT", "“Dalam bot mereka: pistol Glock, Colt, dan raifal AR-15.”",
       "Empat baris kaca meluncur dari kiri satu per satu, setiap satu bunyi pop. Pill merah kiri (jenis), nama senjata putih. "
       "Nota kecil: ‘*bilangan tidak didedahkan’. Tiada gambar senjata sebenar, hanya teks.",
       blob(RED, 540, 800, 460, .45) + top() + kick("APA ADA DALAM BOT") +
@@ -113,7 +113,7 @@ frame("03", "0:11–0:16", "DALAM BOT", "“Dalam bot mereka: pistol Glock, Colt
               f'<div style="position:absolute;left:{330 if a!="+" else 210}px;top:{430+i*170+48}px;font:900 42px Inter;line-height:1;color:#fff;letter-spacing:1px">{b}</div>'
               for i, (a, b) in enumerate(rows)) +
       f'<div class="c" style="top:1140px;font:700 28px Inter;color:{DIM2}">*bilangan senjata tidak didedahkan · sumber: The Star</div>' +
-      cap("<b>dan raifal termasuk</b> <span class='r'>AR-15.</span>"))
+      cap("<b>pistol Glock, Colt, dan raifal</b> <span class='r'>AR-15.</span>"))
 
 # 04 HUKUMAN
 bars = [(10, "AKTA SENJATA API\\n(PENALTI LEBIH BERAT)"), (4, "AKTA SENJATA\\n1960"), (1, "IMIGRESEN\\n(MASUK HARAM)")]
@@ -121,8 +121,8 @@ bh = "".join(f'<div style="position:absolute;left:{110+i*200}px;top:{1080-v*52}p
              f'<div style="position:absolute;left:{110+i*200}px;top:{1080-v*52-66}px;width:150px;text-align:center;font:900 54px Inter;line-height:1">{v}</div>'
              f'<div style="position:absolute;left:{90+i*200}px;top:1100px;width:190px;text-align:center;font:900 18px Inter;line-height:1.3;letter-spacing:1px;color:{DIM}">{t.replace(chr(92)+"n","<br>")}</div>'
              for i, (v, t) in enumerate(bars))
-frame("04", "0:16–0:25", "15 TAHUN", "“Semua mengaku salah. Sepuluh tahun, tambah empat, tambah satu. Lima belas tahun seorang. Lima orang disebat dua puluh empat kali.”",
-      "Bar tumbuh satu-satu pada ‘sepuluh’, ‘empat’, ‘satu’ (tik). Pada ‘lima belas’ nombor 15 di kanan mengira 0→15 (ching + hit). "
+frame("04", "0:15–0:20", "15 TAHUN", "“Semua mengaku salah. Lima belas tahun penjara seorang. Lima orang disebat.”",
+      "Bar 10 / 4 / 1 tumbuh cepat satu-satu sebaik ‘mengaku salah’ (tik). Pada ‘lima belas’ nombor 15 di kanan mengira 0→15 (ching + hit). "
       "Pill merah ‘24 SEBATAN × 5 ORANG’ pop; pill kecil ‘2 DIKECUALIKAN (UMUR)’.",
       blob(RED, 760, 760, 420, .5) + blob(BLUE, 300, 700, 360) + top() + kick("MAHKAMAH SESYEN LAHAD DATU · 17 DIS") +
       f'<div class="c" style="top:410px">{pill("7 / 7 MENGAKU SALAH", "pw")}</div>' + bh +
@@ -130,24 +130,24 @@ frame("04", "0:16–0:25", "15 TAHUN", "“Semua mengaku salah. Sepuluh tahun, t
       f'<div style="font:900 40px Inter;letter-spacing:6px;margin-top:10px">TAHUN</div><div style="font:700 28px Inter;color:{DIM};margin-top:8px">SEORANG</div></div>'
       f'<div class="c" style="top:1200px">{pill("24 SEBATAN × 5 ORANG", "pr")}</div>'
       f'<div class="c" style="top:1300px;font:700 28px Inter;color:{DIM}">2 dikecualikan sebab umur</div>' +
-      cap("<span class='r'>Lima belas tahun</span> <b>seorang.</b>"))
+      cap("<span class='r'>Lima belas tahun</span> <b>penjara seorang.</b>"))
 
 # 05 RAYUAN
-frame("05", "0:25–0:31", "RAYUAN TAWI-TAWI", "“Tawi-Tawi kata bot mereka hanyut. Dua daripadanya dilaporkan polis Filipina.”",
+frame("05", "0:20–0:27", "POLIS FILIPINA", "“Tawi-Tawi kata bot mereka hanyut. Tapi polis Filipina sendiri sahkan, dua daripadanya anggota mereka.”",
       "Kad kaca petikan Gabenor Tawi-Tawi ‘bot hanyut, dibawa arus’ dengan ikon ombak biru. Bawah: 7 ikon orang kelabu; 2 bertukar merah "
-      "dengan pill ‘POLIS?’ pada ‘polis Filipina’. Nota ‘*dilaporkan media, belum disahkan’.",
+      "pada ‘sahkan’ (hit), pill ‘PNP SAHKAN: 2 ANGGOTA POLIS’. Sumber kecil: Malay Mail 17 Dis.",
       blob(BLUE, 540, 640, 480) + top() + kick("VERSI FILIPINA") +
       '<div class="glass" style="left:80px;top:420px;width:920px;height:330px"></div>'
       f'<div style="position:absolute;left:120px;top:410px;font:900 150px Inter;color:{BLUE};line-height:1">“</div>'
       f'<div style="position:absolute;left:150px;top:500px;width:780px;font:900 64px Inter;line-height:1.15">Bot <span style="color:{BLUE2}">hanyut</span>,<br>dibawa arus.</div>'
       f'<div style="position:absolute;left:150px;top:680px;font:700 26px Inter;color:{DIM};letter-spacing:3px">GABENOR TAWI-TAWI · 17 DIS</div>' +
       "".join(person(70 + i * 135, 880, .8, RED if i in (0, 1) else DIM2) for i in range(7)) +
-      f'<div style="position:absolute;left:100px;top:1060px">{pill("POLIS FILIPINA?", "pr")}</div>'
-      f'<div style="position:absolute;left:100px;top:1160px;font:700 28px Inter;color:{DIM}">*dilaporkan media, belum disahkan</div>' +
-      cap("<b>Dua daripadanya dilaporkan</b>"))
+      f'<div style="position:absolute;left:100px;top:1060px">{pill("PNP SAHKAN: 2 ANGGOTA POLIS", "pr")}</div>'
+      f'<div style="position:absolute;left:100px;top:1160px;font:700 28px Inter;color:{DIM}">sumber: Malay Mail, 17 Dis</div>' +
+      cap("<b>Tapi polis Filipina sendiri</b> <span class='r'>sahkan,</span>"))
 
 # 06 PADILLA
-frame("06", "0:31–0:38", "DIPERTIKAIKAN?", "“Tapi Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah.”",
+frame("06", "0:27–0:33", "DIPERTIKAIKAN?", "“Padilla kata perairan tu dipertikaikan. Senator sama yang Mac lalu gesa Filipina tuntut semula Sabah.”",
       "Peta penuh Sabah + Sulu. Garis putus merah merayap dari Jolo ke Sabah (whoosh), Sabah berkelip merah sekejap. "
       "Pill merah ‘DIPERTIKAIKAN?’; potret kecil Padilla atas kanan; tag putih ‘MAC 2026: GESA TUNTUT SABAH’.",
       blob(RED, 760, 700, 420, .4) + blob(BLUE, 300, 900, 420) + top() + kick("KATA PADILLA") +
@@ -158,45 +158,51 @@ frame("06", "0:31–0:38", "DIPERTIKAIKAN?", "“Tapi Padilla kata perairan tu d
       f'<div class="c" style="top:1180px">{pill("MAC 2026 · GESA TUNTUT SABAH", "pw")}</div>' +
       cap("<b>Padilla kata perairan tu</b> <span class='r'>dipertikaikan.</span>"))
 
-# 07 FAKTA
-tiles = ["LAHAD DATU", "SABAH", "MALAYSIA"]
-frame("07", "0:38–0:46", "HAKIKATNYA", "“Hakikatnya, Lahad Datu dalam Sabah. Sabah dalam Malaysia sejak 1963. Mahkamah cuma jalankan undang-undang.”",
-      "Blob merah padam, biru penuh. Tiga jubin bersambung dengan anak panah ‘dalam’, ✓ biru pop setiap satu. "
-      "‘1963’ biru mengira dari 1900. Pill putih ‘MAHKAMAH IKUT UNDANG-UNDANG’ pada ayat akhir.",
-      blob(BLUE, 540, 760, 560, .65) + top() + kick("HAKIKATNYA") +
-      "".join(f'<div class="glass" style="left:{60+i*330}px;top:430px;width:300px;height:200px"></div>'
-              f'<div style="position:absolute;left:{60+i*330}px;top:510px;width:300px;text-align:center;font:900 36px Inter;line-height:1">{t}</div>'
-              + check(60 + i * 330 + 115, 395, 70) + (f'<div style="position:absolute;left:{60+i*330+300}px;top:515px;width:30px;text-align:center;font:900 30px Inter;color:{DIM}">›</div>' if i < 2 else "")
-              for i, t in enumerate(tiles)) +
-      f'<div class="c" style="top:700px;font:900 34px Inter;letter-spacing:8px;color:{DIM}">DALAM MALAYSIA SEJAK</div>'
-      f'<div class="c big" style="top:770px;color:{BLUE2};font-size:230px;text-shadow:0 0 80px rgba(47,107,255,.6)">1963</div>'
-      f'<div class="c" style="top:1060px">{pill("MAHKAMAH IKUT UNDANG-UNDANG", "pb")}</div>' +
-      cap("<b>Sabah dalam Malaysia</b> <span class='k'>sejak 1963.</span>"))
+# 07 PERANG?
+rows7 = [("SENATOR PADILLA", "MARAH", "pr"), ("GABENOR TAWI-TAWI", "MERAYU", "pb"), ("AHLI PARLIMEN", "HORMAT UNDANG-UNDANG", "pb")]
+frame("07", "0:33–0:42", "ISYTIHAR PERANG?", "“Jadi, Filipina nak isytihar perang ke? Tak. Takde kenyataan perang dari Manila. Yang marah, seorang senator. Tawi-Tawi sendiri merayu, dan kata mereka hormat undang-undang Malaysia.”",
+      "‘PERANG?’ merah gergasi hentak masuk (hit + gegar kecil). Pada ‘Tak.’ garis putih memangkah, ‘TAK’ biru pop di bawah (ding). "
+      "Tiga baris kaca meluncur: siapa → reaksi; hanya baris senator merah. Pill kecil ‘MANILA: TIADA KENYATAAN PERANG’.",
+      blob(RED, 540, 560, 420, .45) + blob(BLUE, 540, 1050, 460) + top() + kick("FILIPINA NAK PERANG?") +
+      f'<div class="c big" style="top:400px;color:{RED};font-size:160px;text-shadow:0 0 80px rgba(229,72,77,.5)">PERANG?</div>'
+      '<div style="position:absolute;left:90px;top:470px;width:900px;height:14px;background:#fff;border-radius:8px;transform:rotate(-6deg);box-shadow:0 0 30px #fff8"></div>'
+      f'<div class="c" style="top:600px">{pill("TAK. MANILA TIADA KENYATAAN PERANG", "pb")}</div>' +
+      "".join(f'<div class="glass" style="left:70px;top:{720+i*150}px;width:940px;height:124px"></div>'
+              f'<div style="position:absolute;left:110px;top:{720+i*150+46}px;font:900 30px Inter;line-height:1;letter-spacing:2px;color:{DIM}">{a}</div>'
+              f'<div style="position:absolute;right:110px;top:{720+i*150+32}px">{pill(b, c)}</div>' for i, (a, b, c) in enumerate(rows7)) +
+      cap("<b>Yang marah,</b> <span class='r'>seorang senator.</span>"))
 
-# 08 ENDING
-frame("08", "0:46–0:52", "KORANG RASA?", "“Korang rasa: hukuman ni adil… atau terlalu berat? Komen kat bawah.”",
-      "Dua kad A/B pop berselang. A biru ‘ADIL’ (✓), B merah ‘TERLALU BERAT’. Teks ‘KAU RASA A ATAU B? KOMEN ↓’ berdenyut. "
-      "Pill atas kanan kekal ‘● 15 TAHUN’.",
-      blob(BLUE, 300, 760, 420) + blob(RED, 780, 760, 420, .45) + top() + kick("15 TAHUN + SEBATAN") +
-      f'<div class="glass" style="left:70px;top:440px;width:450px;height:520px;border-color:{BLUE};box-shadow:0 0 50px rgba(47,107,255,.4)"></div>'
-      f'<div class="glass" style="left:560px;top:440px;width:450px;height:520px;border-color:{RED};box-shadow:0 0 50px rgba(229,72,77,.35)"></div>'
-      f'<div style="position:absolute;left:70px;top:500px;width:450px;text-align:center;font:900 150px Inter;line-height:1;color:{BLUE2}">A</div>'
-      f'<div style="position:absolute;left:560px;top:500px;width:450px;text-align:center;font:900 150px Inter;line-height:1;color:{RED}">B</div>'
-      f'<div style="position:absolute;left:70px;top:720px;width:450px;text-align:center;font:900 56px Inter;line-height:1.1">ADIL</div>'
-      f'<div style="position:absolute;left:560px;top:720px;width:450px;text-align:center;font:900 56px Inter;line-height:1.1">TERLALU<br>BERAT</div>'
-      f'<div style="position:absolute;left:70px;top:870px;width:450px;text-align:center;font:700 26px Inter;color:{DIM}">undang-undang tetap</div>'
-      f'<div style="position:absolute;left:560px;top:870px;width:450px;text-align:center;font:700 26px Inter;color:{DIM}">mereka kata hanyut</div>'
-      f'<div class="c" style="top:1060px;font:900 52px Inter;letter-spacing:2px">KAU RASA A ATAU B?</div>'
-      f'<div class="c" style="top:1150px">{pill("KOMEN ↓", "pw")}</div>' +
-      cap("<b>adil… atau</b> <span class='r'>terlalu berat?</span>"))
+# 08 2013
+frame("08", "0:42–0:51", "INGAT 2013", "“Tapi ingat. Tahun 2013, sepuluh anggota keselamatan kita gugur dalam pencerobohan Lahad Datu. Jadi bila bot bawa raifal masuk lagi, apa pun niatnya… undang-undang kita tak boleh lembut.”",
+      "Tempo perlahan: blob padam, bunyi drone rendah, tiada pop. ‘2013’ kecil, kemudian ‘10’ putih besar naik perlahan. Sepuluh bintang biru menyala satu-satu (bunyi loceng lembut). "
+      "Tiada gambar mangsa. Pada ‘tak boleh lembut’ pill putih pop + hit.",
+      blob(BLUE, 540, 800, 380, .35) + top() + kick("LAHAD DATU · 2013") +
+      f'<div class="c big" style="top:440px;font-size:300px;color:#fff;text-shadow:0 0 90px rgba(91,140,255,.55)">10</div>'
+      f'<div class="c" style="top:740px;font:900 34px Inter;letter-spacing:6px;line-height:1.4">ANGGOTA KESELAMATAN<br><span style="color:{BLUE2}">GUGUR</span></div>'
+      + "".join(f'<svg style="position:absolute;left:{105+i*90}px;top:880px" width="60" height="60" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="{BLUE}" style="filter:drop-shadow(0 0 8px {BLUE})"/></svg>' for i in range(10)) +
+      f'<div class="c" style="top:1040px">{pill("UNDANG-UNDANG TAK BOLEH LEMBUT", "pw")}</div>'
+      f'<div class="c" style="top:1140px;font:700 28px Inter;color:{DIM}">apa pun niat mereka · polis tidak ulas motif</div>' +
+      cap("<b>sepuluh anggota keselamatan kita</b> <span class='k'>gugur</span>"))
+
+# 09 ENDING
+frame("09", "0:51–0:56", "SABAH KITA", "“Sabah bukan untuk dirunding. Setuju? Tulis ‘Sabah kita’ kat komen.”",
+      "Blob biru penuh. ‘SABAH KITA’ besar biru pop per perkataan, pill ‘SEJAK 1963’. Kotak komen kaca, teks ‘Sabah kita’ ditaip huruf demi huruf + kursor, butang hantar biru (swoosh). ‘KOMEN ↓’ berdenyut.",
+      blob(BLUE, 540, 760, 560, .7) + top() + kick("BUKAN UNTUK DIRUNDING") +
+      f'<div class="c big" style="top:450px;color:{BLUE2};font-size:190px;line-height:1;text-shadow:0 0 80px rgba(47,107,255,.6)">SABAH<br><span style="color:#fff">KITA</span></div>'
+      f'<div class="c" style="top:850px">{pill("DALAM MALAYSIA SEJAK 1963", "pw")}</div>'
+      '<div class="glass" style="left:90px;top:980px;width:900px;height:130px;border-radius:70px"></div>'
+      f'<div style="position:absolute;left:150px;top:1025px;font:700 44px Inter;line-height:1">Sabah kita<span style="color:{BLUE2}">|</span></div>'
+      f'<div style="position:absolute;left:870px;top:995px;width:100px;height:100px;border-radius:50%;background:{BLUE};font:900 46px Inter;line-height:100px;text-align:center;box-shadow:0 0 30px {BLUE}">↑</div>'
+      f'<div class="c" style="top:1180px">{pill("KOMEN ↓", "pb")}</div>' +
+      cap("<b>Setuju? Tulis</b> <span class='k'>“Sabah kita”</span> <b>kat komen.</b>"))
 
 cells = "".join(f'<div class="cell"><div class="wrap"><div class="f">{b}</div></div><div class="no">{no} · {t} · {ti}</div>'
                 f'<div class="vo">{vo}</div><div class="fx">{fx}</div></div>' for no, t, ti, vo, fx, b in F)
 html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-        '<h1>STORYBOARD v1: "Paling Keji?" · style MERAH BIRU</h1>'
-        '<div class="sub">Rupa SARA / ECRL: latar hitam cahaya biru, grid halus, <b>biru, merah, hitam, putih sahaja</b>, kad kaca, pill, satu nombor besar setiap babak, kapsyen satu baris. 1080×1920 · ±50 s (ikut VO).<br>'
+        '<h1>STORYBOARD v2: "Paling Keji?" · style MERAH BIRU</h1>'
+        '<div class="sub">Rupa SARA / ECRL: latar hitam cahaya biru, grid halus, <b>biru, merah, hitam, putih sahaja</b>, kad kaca, pill, satu nombor besar setiap babak, kapsyen satu baris. 1080×1920 · ±56 s (ikut VO).<br>'
         '<b>Topik:</b> <span style="color:#5b8cff">biru = Malaysia / undang-undang</span>, <span style="color:#e5484d">merah = senjata, hukuman, tuduhan Padilla</span> · '
-        'peta Sabah + Tawi-Tawi (babak 2, 6) · pill atas kanan ‘● 15 TAHUN’ · potret Padilla kelabu (Wikimedia) · poster “AI content” Mayor Odet tak diguna · ending A/B komen.</div>'
-        f'<div class="grid" style="grid-template-columns:repeat(4,405px)">{cells}</div></body></html>')
+        'peta Sabah + Tawi-Tawi (babak 2, 6) · pill atas kanan ‘● 15 TAHUN’ · potret Padilla kelabu (Wikimedia) · poster “AI content” Mayor Odet tak diguna · ending ‘SABAH KITA’ komen.</div>'
+        f'<div class="grid" style="grid-template-columns:repeat(5,405px)">{cells}</div></body></html>')
 open(f"{ROOT}/boards/storyboard.html", "w").write(html)
 print("frames", len(F))
