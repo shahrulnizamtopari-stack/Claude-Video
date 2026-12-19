@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .mlab { position:absolute; font-family:"Inter"; font-weight:900; line-height:1; letter-spacing:5px; white-space:nowrap; }
+#root .q { position:absolute; font:900 150px "Inter"; line-height:1; color:#2f6bff; }
+
+#root .row { position:absolute; left:70px; width:940px; height:140px; }
+#root .rp { position:absolute; left:40px; top:40px; }
+#root .rt { position:absolute; top:48px; font:900 42px "Inter"; line-height:1; letter-spacing:1px; color:#fff; white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="senjata" data-width="1080" data-height="1920" data-start="0" data-duration="4.95">
+<div class="cam" id="senjata-cam" data-layout-allow-overlap>
+<div class="kick">APA ADA DALAM BOT</div><div class="row glass" id="sj-r0" style="top:430px"><div class="rp"><span class="pill pr">PISTOL</span></div><div class="rt" style="left:260px">TAURUS · COLT · GLOCK</div></div><div class="row glass" id="sj-r1" style="top:600px"><div class="rp"><span class="pill pr">RAIFAL</span></div><div class="rt" style="left:260px">GALIL ACE · BUSHMASTER</div></div><div class="row glass" id="sj-r2" style="top:770px"><div class="rp"><span class="pill pr">RAIFAL</span></div><div class="rt" style="left:260px">COLT AR-15</div></div><div class="row glass" id="sj-r3" style="top:940px"><div class="rp"><span class="pill pw">+</span></div><div class="rt" style="left:170px">PELURU & PERALATAN</div></div><div class="note" id="sj-n" style="top:1140px">*bilangan senjata tidak didedahkan · sumber: The Star</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#senjata-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#senjata-cam",{scale:1.035,duration:4.65,ease:"none"},0.28);
+tl.to("#senjata-cam",{opacity:0,duration:.16},4.780);
+tl.set("#sj-r0",{opacity:0},0);tl.fromTo("#sj-r0",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},1.44);
+tl.set("#sj-r1",{opacity:0},0);tl.fromTo("#sj-r1",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},3.37);
+tl.set("#sj-r2",{opacity:0},0);tl.fromTo("#sj-r2",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},3.8600000000000003);
+tl.set("#sj-r3",{opacity:0},0);tl.fromTo("#sj-r3",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},4.41);
+tl.fromTo("#sj-r2",{scale:1},{scale:1.05,duration:.14,yoyo:true,repeat:1},4.21);
+tl.set("#sj-n",{opacity:0},0);tl.to("#sj-n",{opacity:1,duration:.4},4.71);
+
+window.__timelines["senjata"] = tl;
+})();
+</script>
+</template>

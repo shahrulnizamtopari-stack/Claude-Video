@@ -1,0 +1,49 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .mlab { position:absolute; font-family:"Inter"; font-weight:900; line-height:1; letter-spacing:5px; white-space:nowrap; }
+#root .q { position:absolute; font:900 150px "Inter"; line-height:1; color:#2f6bff; }
+
+#pr-w { top:400px; font:900 160px "Inter"; line-height:1; letter-spacing:-4px; color:#e5484d; text-shadow:0 0 80px rgba(229,72,77,.5); }
+#pr-x { position:absolute; left:90px; top:470px; width:900px; height:14px; background:#fff; border-radius:8px; transform:rotate(-6deg); transform-origin:0 50%; box-shadow:0 0 30px rgba(255,255,255,.5); }
+#pr-p { top:600px; }
+#root .r7 { position:absolute; left:70px; width:940px; height:124px; }
+#root .r7 b { position:absolute; left:40px; top:46px; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#8a93ad; }
+#root .r7 span.pill { position:absolute; right:30px; top:32px; }
+</style>
+<div id="root" data-composition-id="perang" data-width="1080" data-height="1920" data-start="0" data-duration="10.89">
+<div class="cam" id="perang-cam" data-layout-allow-overlap>
+<div class="kick">FILIPINA NAK PERANG?</div><div class="c" id="pr-w">PERANG?</div><div id="pr-x"></div><div class="c" id="pr-p"><span class="pill pb">TAK. MANILA TIADA KENYATAAN PERANG</span></div><div class="r7 glass" id="pr-r0" style="top:720px"><b>SENATOR PADILLA</b><span class="pill pr">MARAH</span></div><div class="r7 glass" id="pr-r1" style="top:870px"><b>GABENOR TAWI-TAWI</b><span class="pill pb">MERAYU</span></div><div class="r7 glass" id="pr-r2" style="top:1020px"><b>AHLI PARLIMEN</b><span class="pill pb">HORMAT UNDANG-UNDANG</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#perang-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#perang-cam",{scale:1.035,duration:10.59,ease:"none"},0.28);
+tl.to("#perang-cam",{opacity:0,duration:.16},10.720);
+tl.set("#pr-w",{opacity:0},0);tl.fromTo("#pr-w",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.22,ease:"power4.in"},1.39);
+tl.fromTo("#pr-w",{x:0},{x:12,duration:.05,yoyo:true,repeat:5},1.6099999999999999);
+tl.fromTo("#pr-x",{scaleX:0},{scaleX:1,duration:.2,ease:"power3.out"},2.39);
+tl.to("#pr-w",{opacity:.45,duration:.3},2.5900000000000003);
+tl.set("#pr-p",{opacity:0},0);tl.fromTo("#pr-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.87);
+tl.set("#pr-r0",{opacity:0},0);tl.fromTo("#pr-r0",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},5.09);
+tl.set("#pr-r1",{opacity:0},0);tl.fromTo("#pr-r1",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},7.67);
+tl.set("#pr-r2",{opacity:0},0);tl.fromTo("#pr-r2",{opacity:0,x:-120},{opacity:1,x:0,duration:0.4,ease:"power3.out"},9.01);
+tl.fromTo("#pr-r0",{scale:1},{scale:1.04,duration:.14,yoyo:true,repeat:1},6.19);
+
+window.__timelines["perang"] = tl;
+})();
+</script>
+</template>
