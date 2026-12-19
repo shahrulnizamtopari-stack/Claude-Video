@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#080808; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#080808; }
+#glow { position:absolute; left:40px; top:300px; width:1000px; height:1000px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,80,10,.55) 0, rgba(255,80,10,.12) 38%, transparent 66%); opacity:0; }
+#stage { mix-blend-mode:screen; position:absolute; left:40px; top:430px; width:1000px; height:1000px; }
+#stage svg { width:1000px; height:1000px; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1080" data-height="1920" data-fps="30">
+  <div id="glow" data-layout-ignore></div>
+  <div id="stage">
+    <svg viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg"><g filter="url(#knock)">
+      <defs>
+        <filter id="knock" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feComponentTransfer><feFuncR type="linear" slope="1.05" intercept="-0.05"/><feFuncG type="linear" slope="1.05" intercept="-0.05"/><feFuncB type="linear" slope="1.05" intercept="-0.05"/></feComponentTransfer>
+        </filter>
+        <!-- piece regions (image coords) -->
+        <clipPath id="c1"><polygon points="215,835 402,835 648,325 752,182 742,150 495,150"/></clipPath>
+        <clipPath id="c2"><polygon points="653,328 742,178 800,170 935,500 912,537 765,537"/></clipPath>
+        <clipPath id="c3"><polygon points="548,536 914,536 900,566 724,671 478,676"/></clipPath>
+        <clipPath id="c4"><polygon points="721,669 905,547 1025,835 785,835"/></clipPath>
+        <!-- reveal strokes: each draws along the ribbon -->
+        <mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+          <rect id="r1" x="0" y="840" width="1254" height="1000" fill="#fff"/>
+        </mask>
+        <mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+          <path id="s2" d="M705 150 L895 575" stroke="#fff" stroke-width="340" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </mask>
+        <mask id="m3" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+          <path id="s3" d="M940 605 L460 605" stroke="#fff" stroke-width="200" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </mask>
+        <mask id="m4" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+          <path id="s4" d="M780 535 L920 850" stroke="#fff" stroke-width="360" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </mask>
+        <!-- glint only where the logo is lit -->
+        <mask id="mlogo" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+          <image href="assets/animoro.png" width="1254" height="1254"/>
+        </mask>
+        <linearGradient id="gband" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#ffd9b8" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <!-- letter windows -->
+        <clipPath id="w0"><rect x="150" y="862" width="167" height="140"/></clipPath>
+        <clipPath id="w1"><rect x="312" y="862" width="140" height="140"/></clipPath>
+        <clipPath id="w2"><rect x="458" y="862" width="52" height="140"/></clipPath>
+        <clipPath id="w3"><rect x="515" y="862" width="167" height="140"/></clipPath>
+        <clipPath id="w4"><rect x="679" y="862" width="152" height="140"/></clipPath>
+        <clipPath id="w5"><rect x="830" y="862" width="122" height="140"/></clipPath>
+        <clipPath id="w6"><rect x="951" y="862" width="150" height="140"/></clipPath>
+        <clipPath id="t0"><rect x="314" y="1022" width="60" height="60"/></clipPath>
+        <clipPath id="t1"><rect x="425" y="1022" width="58" height="60"/></clipPath>
+        <clipPath id="t2"><rect x="538" y="1022" width="59" height="60"/></clipPath>
+        <clipPath id="t3"><rect x="655" y="1022" width="62" height="60"/></clipPath>
+        <clipPath id="t4"><rect x="775" y="1022" width="31" height="60"/></clipPath>
+        <clipPath id="t5"><rect x="866" y="1022" width="68" height="60"/></clipPath>
+      </defs>
+
+      <g id="mark">
+        <g clip-path="url(#c1)"><g mask="url(#m1)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g>
+        <g clip-path="url(#c2)"><g mask="url(#m2)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g>
+        <g clip-path="url(#c3)"><g mask="url(#m3)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g>
+        <g clip-path="url(#c4)"><g mask="url(#m4)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g>
+        <g mask="url(#mlogo)"><g clip-path="url(#c2)"><rect id="glint" x="-400" y="100" width="220" height="1000" fill="url(#gband)" transform="rotate(20 600 600)"/></g></g>
+      </g>
+
+      <g id="word">
+        <g clip-path="url(#w0)"><g class="lw"><g clip-path="url(#w0)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w1)"><g class="lw"><g clip-path="url(#w1)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w2)"><g class="lw"><g clip-path="url(#w2)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w3)"><g class="lw"><g clip-path="url(#w3)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w4)"><g class="lw"><g clip-path="url(#w4)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w5)"><g class="lw"><g clip-path="url(#w5)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g clip-path="url(#w6)"><g class="lw"><g clip-path="url(#w6)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+      </g>
+      <g id="studio">
+        <g><g class="ls" data-dx="-90"><g clip-path="url(#t0)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g><g class="ls" data-dx="-54"><g clip-path="url(#t1)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g><g class="ls" data-dx="-18"><g clip-path="url(#t2)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g><g class="ls" data-dx="18"><g clip-path="url(#t3)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g><g class="ls" data-dx="54"><g clip-path="url(#t4)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+        <g><g class="ls" data-dx="90"><g clip-path="url(#t5)"><image href="assets/animoro.png" width="1254" height="1254"/></g></g></g>
+      </g>
+    </g></svg>
+  </div>
+
+  <audio id="sfx-swoosh1" class="clip" src="assets/audio/whoosh.mp3" data-start="0.12" data-duration="0.57" data-volume="0.7"></audio>
+  <audio id="sfx-swoosh2" class="clip" src="assets/audio/whoosh-short.mp3" data-start="0.78" data-duration="0.57" data-volume="0.55"></audio>
+  <audio id="sfx-impact" class="clip" src="assets/audio/impact-bass-1.mp3" data-start="1.3" data-duration="2.1" data-volume="0.8"></audio>
+  <audio id="sfx-word" class="clip" src="assets/audio/whoosh-short.mp3" data-start="1.5" data-duration="0.57" data-volume="0.4"></audio>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // camera: settle in, small kick on impact, slow push
+  tl.fromTo("#stage", { scale: 0.84, y: 120 }, { scale: 1.0, y: 0, duration: 1.28, ease: "expo.out" }, 0);
+  tl.to("#stage", { scale: 1.035, duration: 0.12, ease: "power2.out" }, 1.3);
+  tl.to("#stage", { scale: 1.0, duration: 0.5, ease: "back.out(2)" }, 1.42);
+  tl.to("#stage", { scale: 1.04, duration: 2.58, ease: "none" }, 1.92);
+
+  // ribbon draws itself: left leg up, fold to orange down, crossbar sweeps left, right leg drops
+  tl.to("#r1", { attr: { y: 140 }, duration: 0.55, ease: "power3.inOut" }, 0.12);
+  tl.to("#s2", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.inOut" }, 0.58);
+  tl.to("#s3", { attr: { "stroke-dashoffset": 0 }, duration: 0.38, ease: "power2.inOut" }, 0.92);
+  tl.to("#s4", { attr: { "stroke-dashoffset": 0 }, duration: 0.32, ease: "power3.out" }, 1.08);
+
+  // warm glow blooms on impact
+  tl.fromTo("#glow", { opacity: 0, scale: 0.6 }, { opacity: 0.55, scale: 1.05, duration: 0.25, ease: "power2.out" }, 1.3);
+  tl.to("#glow", { opacity: 0.18, scale: 1.0, duration: 1.2, ease: "power2.out" }, 1.55);
+
+  // glint across the orange
+  tl.fromTo("#glint", { x: -300 }, { x: 1500, duration: 0.9, ease: "power2.inOut" }, 2.1);
+
+  // ANIMORO rises letter by letter
+  tl.fromTo(".lw", { y: 150 }, { y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05 }, 1.42);
+
+  // STUDIO opens out from the centre
+  document.querySelectorAll(".ls").forEach((el, i) => {
+    const dx = -parseFloat(el.dataset.dx) * 0.9;
+    tl.fromTo(el, { x: dx, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.9 + Math.abs(i - 2.5) * 0.04);
+  });
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
