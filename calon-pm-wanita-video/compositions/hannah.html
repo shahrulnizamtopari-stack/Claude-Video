@@ -1,0 +1,64 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="hannah" data-width="1080" data-height="1920" data-start="0" data-duration="9.500">
+
+<div class="hud"><span class="l">CALON 04 · PH · DAP</span><span class="r" id="hannah-hr">⚠ DISERANG</span></div>
+<div class="num" id="hannah-num" data-layout-ignore>04</div>
+<div class="ph" id="hannah-ph" style="height:720px" data-layout-allow-overlap><img id="hannah-img" src="assets/photos/hannah-cut.png" alt=""></div>
+<div class="plate" id="hannah-plate" data-layout-allow-overlap><div class="sk" style="border-color:#2f7bff"></div><div class="in">
+ <div class="k nm" style="font-size:92px">HANNAH YEOH</div><div class="role" id="hannah-role">MENTERI WILAYAH · DAP</div>
+ <div id="hannah-stats"><div class="stat" id="hannah-st0"><span class="lb">PENGALAMAN</span><span class="bar"><i id="hannah-b0" style="width:80%;background:#4fd8ff"></i></span></div><div class="stat" id="hannah-st1"><span class="lb">SERANGAN</span><span class="bar"><i id="hannah-b1" style="width:100%;background:#ff2d55"></i></span></div></div></div></div>
+<div class="tapi" id="hannah-tapi" data-layout-allow-overlap><div class="bg" style="background:#ff2d55"></div><div class="tx" style="color:#ffffff"><div class="t" style="color:#ffffff">TAPI…</div><div class="m">SPRM PANGGIL PEMBANTU DIA</div><div class="s" id="hannah-ts" style="color:#ffffff">PAJAKAN DEWAN HIMPUNAN CINA KL</div></div></div>
+<div class="chip" id="hannah-c0" style="left:60px;top:740px;color:#ff2d55">⚠ ISU TAHANAN RUMAH NAJIB</div><div class="chip" id="hannah-c1" style="left:60px;top:830px;color:#ff2d55">⚠ ISU PAJAKAN RM1,000</div><div class="stamp" id="hn-ok" style="left:560px;top:560px;color:#2ecc71;border-color:#2ecc71" data-layout-allow-overlap>BERSIH ✓</div><div class="mono" id="hn-ok2" style="position:absolute;left:60px;right:60px;top:1515px;text-align:center;font-size:32px;color:#2ecc71;letter-spacing:2px">SPRM: TIADA CAMPUR TANGAN</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#hannah-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#hannah-ph",{x:-900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#hannah-ph",{scale:1},{scale:1.05,duration:9.50,ease:"none"},0.45);
+tl.fromTo("#hannah-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},1.01);
+tl.fromTo("#hannah-st0",{opacity:0},{opacity:1,duration:.15},1.31);
+tl.fromTo("#hannah-b0",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},2.34);
+tl.fromTo("#hannah-st1",{opacity:0},{opacity:1,duration:.15},1.31);
+tl.fromTo("#hannah-b1",{scaleX:0},{scaleX:1,duration:0.5,ease:"power2.out"},5.43);
+tl.fromTo("#hannah-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},6.02);
+tl.to("#hannah-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},6.22);
+tl.fromTo("#hannah-c0",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},4.22);
+tl.fromTo("#hannah-c1",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},4.92);
+tl.fromTo("#hannah-ts",{opacity:0},{opacity:1,duration:.15},6.76);
+tl.fromTo("#hn-ok",{opacity:0,scale:1.8,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.22,ease:"power4.out"},8.07);
+tl.fromTo("#hn-ok2",{opacity:0,y:20},{opacity:1,y:0,duration:.2},7.5);
+window.__timelines["hannah"] = tl;
+})();
+</script>
+</template>

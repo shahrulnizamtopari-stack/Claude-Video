@@ -1,0 +1,69 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#f4f6ff; font-family:"Inter",sans-serif; }
+#root .hud { position:absolute; left:64px; right:64px; top:196px; height:36px; font:700 28px "JetBrains Mono",monospace; letter-spacing:3px; color:#7c86a8; }
+#root .hud .l { position:absolute; left:0; top:0; }
+#root .hud .r { position:absolute; right:0; top:0; color:#ffc83d; }
+#root .k { font-family:"Inter",sans-serif; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-3px; line-height:.9; }
+#root .mono { font-family:"JetBrains Mono",monospace; font-weight:700; }
+#root .ph { position:absolute; left:0; right:0; bottom:830px; height:720px; }
+#root .ph img { position:absolute; left:50%; bottom:0; height:100%; margin-left:-50%; width:100%; object-fit:contain; object-position:50% 100%; }
+#root .num { position:absolute; right:40px; top:300px; font:900 italic 420px "Inter"; color:transparent; -webkit-text-stroke:5px rgba(255,255,255,.16); line-height:.8; letter-spacing:-10px; }
+#root .plate { position:absolute; left:40px; right:120px; top:1030px; height:235px; }
+#root .plate .sk { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,13,31,.97),rgba(10,13,31,.78)); border-left:14px solid #4fd8ff; transform:skewX(-8deg); }
+#root .plate .in { position:absolute; left:46px; right:30px; top:22px; }
+#root .plate .nm { font-size:92px; }
+#root .plate .role { font:700 28px "JetBrains Mono"; letter-spacing:2px; color:#ffc83d; margin-top:12px; white-space:nowrap; }
+#root .stat { position:relative; height:34px; margin-top:12px; font:700 28px "JetBrains Mono"; color:#9aa3c4; }
+#root .stat .lb { position:absolute; left:0; top:0; width:250px; }
+#root .stat .bar { position:absolute; left:255px; right:10px; top:6px; height:22px; background:#1b2140; }
+#root .stat .bar .mk { position:absolute; top:-8px; bottom:-8px; width:5px; margin-left:-2px; background:#fff; box-shadow:0 0 10px #fff; }
+#root .stat .bar i { position:absolute; left:0; top:0; bottom:0; display:block; transform-origin:0 50%; }
+#root .tapi { position:absolute; left:40px; right:120px; top:1290px; }
+#root .tapi .bg { position:absolute; inset:0; background:#ff2d55; transform:rotate(-3deg); box-shadow:0 20px 70px rgba(255,45,85,.5); }
+#root .tapi .tx { position:relative; padding:16px 26px 24px 34px; transform:rotate(-3deg); }
+#root .tapi .t { font:900 italic 32px "Inter"; letter-spacing:6px; color:#ffffff; }
+#root .tapi .m { font:900 italic 52px "Inter"; text-transform:uppercase; line-height:1; margin-top:6px; letter-spacing:-1.5px; }
+#root .tapi .s { font:700 28px "JetBrains Mono"; margin-top:8px; color:#fff; }
+#root .stamp { position:absolute; font:900 70px "Inter"; letter-spacing:6px; color:#ff2d55; border:10px solid #ff2d55; padding:14px 30px; border-radius:16px; background:rgba(10,6,12,.55); white-space:nowrap; }
+#root .chip { position:absolute; font:700 30px "JetBrains Mono"; letter-spacing:2px; padding:12px 20px; border:3px solid currentColor; background:rgba(10,13,31,.85); white-space:nowrap; }
+</style>
+<div id="root" data-composition-id="nurul" data-width="1080" data-height="1920" data-start="0" data-duration="11.200">
+
+<div class="hud"><span class="l">CALON 05 · NAMA TERAKHIR</span><span class="r" id="nurul-hr"></span></div>
+<div class="num" id="nurul-num" data-layout-ignore>05</div>
+<div class="ph" id="nurul-ph" style="height:720px" data-layout-allow-overlap><img id="nurul-img" src="assets/photos/nurul-cut.png" alt=""><img id="nurul-sil" src="assets/photos/nurul-sil.png" alt=""></div>
+<div class="plate" id="nurul-plate" data-layout-allow-overlap><div class="sk" style="border-color:#4fd8ff"></div><div class="in">
+ <div class="k nm" style="font-size:92px">NURUL IZZAH</div><div class="role" id="nurul-role">BEKAS TIMBALAN PRESIDEN PKR</div>
+ <div id="nurul-stats"><div class="stat" id="nurul-st0"><span class="lb">AKTIF POLITIK</span><span class="bar"><i id="nurul-b0" style="width:10%;background:#ff2d55"></i></span></div></div></div></div>
+<div class="tapi" id="nurul-tapi" data-layout-allow-overlap><div class="bg" style="background:#ff2d55"></div><div class="tx" style="color:#ffffff"><div class="t" style="color:#ffffff">TAPI…</div><div class="m">OGOS 2026: UNDUR</div><div class="s" id="nurul-ts" style="color:#ffffff">NAK SAMBUNG BELAJAR</div></div></div>
+<div class="k" id="nu-q" style="position:absolute;left:0;right:0;top:420px;text-align:center;font-size:420px;color:rgba(255,45,85,.55)" data-layout-allow-overlap>?</div><div class="mono" id="nu-un" style="position:absolute;right:64px;top:196px;font-size:28px;letter-spacing:3px;color:#ff2d55">⚠ KONTROVERSI</div><div class="chip" id="nurul-c0" style="left:60px;top:740px;color:#ff5fa2">“BAKAL PM WANITA PERTAMA”</div><div class="chip" id="nurul-c1" style="left:60px;top:830px;color:#2ecc71">✓ MENANG TIMB. PRESIDEN PKR</div><div class="chip" id="nurul-c2" style="left:60px;top:920px;color:#2ecc71">✓ KALAHKAN RAFIZI · 2025</div><div class="stamp" id="nu-st" style="left:540px;top:860px" data-layout-allow-overlap>UNDUR</div>
+
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#nurul-num",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#nurul-ph",{x:900,opacity:0},{x:0,opacity:1,duration:.45,ease:"power4.out"},0.0);
+tl.fromTo("#nurul-ph",{scale:1},{scale:1.05,duration:11.20,ease:"none"},0.45);
+tl.fromTo("#nurul-plate",{x:-1000},{x:0,duration:.4,ease:"power4.out"},8.129999999999999);
+tl.fromTo("#nurul-st0",{opacity:0},{opacity:1,duration:.15},8.43);
+tl.fromTo("#nurul-b0",{scaleX:0},{scaleX:1,duration:0.25,ease:"power2.out"},9.52);
+tl.fromTo("#nurul-tapi",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.22,ease:"power4.out"},7.0);
+tl.to("#nurul-tapi",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},7.2);
+tl.fromTo("#nurul-c0",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},1.35);
+tl.fromTo("#nurul-c1",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},3.8);
+tl.fromTo("#nurul-c2",{opacity:0,x:-60},{opacity:1,x:0,duration:.2,ease:"power3.out"},5.84);
+tl.fromTo("#nurul-ts",{opacity:0},{opacity:1,duration:.15},10.04);
+tl.fromTo("#nurul-img",{opacity:0},{opacity:1,duration:.25},8.18);
+tl.fromTo("#nurul-sil",{opacity:1},{opacity:0,duration:.25},8.18);
+tl.fromTo("#nu-q",{opacity:1,scale:1},{opacity:0,scale:1.6,duration:.3},8.18);
+tl.fromTo("#nu-un",{opacity:0},{opacity:1,duration:.15},8.18);
+tl.to(["#nurul-c0","#nurul-c1","#nurul-c2"],{opacity:.35,duration:.2},7.0);
+tl.to(["#nurul-c0","#nurul-c1","#nurul-c2"],{opacity:0,duration:.2},8.0);
+tl.fromTo("#nu-st",{opacity:0,scale:1.8,rotation:-8},{opacity:1,scale:1,rotation:-8,duration:.22,ease:"power4.out"},9.52);
+tl.to("#nu-st",{x:12,duration:.04,yoyo:true,repeat:5,ease:"none"},9.75);
+window.__timelines["nurul"] = tl;
+})();
+</script>
+</template>
