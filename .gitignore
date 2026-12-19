@@ -44,3 +44,4 @@ ecrl-video/assets/vo.wav
 # animation-engine story renders and scratch audio
 stories/*/out/
 stories/*/.cache/
+stories/*/vo-original.wav

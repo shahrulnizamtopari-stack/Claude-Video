@@ -82,7 +82,7 @@ class Renderer:
         self.h = width * 16 // 9
         ctx = self.ctx = gl.create_standalone_context(require=330)
         print(ctx.info["GL_RENDERER"], flush=True)
-        size = {540: (810, 1440), 1080: (1350, 2400), 2160: (2700, 4800)}[width]
+        size = {540: (810, 1440), 720: (900, 1600), 1080: (1350, 2400), 2160: (2700, 4800)}[width]
         scale = 2 if width == 2160 else 1
 
         def target():
