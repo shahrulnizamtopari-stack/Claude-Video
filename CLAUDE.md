@@ -38,4 +38,6 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **Approval stops:** always show a storyboard, then wait. Then show a 540×960 preview, then wait. Only after that, render the final 1080×1920.
 - **Final render in two layers:** a clean plate (no captions) plus a transparent captions layer, composited with ffmpeg,
   so subtitles can change without re-rendering the 3D. Details in the `explainer-style` skill, §5 step 4.
+- **Brand logo (animoro studio):** `brand/animoro-logo.png` (transparent). Put it in every new video (top-right,
+  small, on a dark glass chip) and on every cover, without being asked. Details in `brand/README.md`.
 - Talk to the user in casual Malay if they write in Malay.

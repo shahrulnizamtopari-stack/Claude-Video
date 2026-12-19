@@ -51,7 +51,7 @@ VO per level: "Level N. [soalan]" / "Tiga… dua… satu." / "[Jawapan]. [satu a
 | title | Inter 900 150 px white at top 470 on a dark radial blob, orange brush underline draws in |
 | answer banner | Inter 900 76 px `#ffb85c` on `rgba(12,10,8,.82)`, 3 px orange border, glow; notes Inter 800 34 px white below |
 | HUD | top 150 left 60: dark pill "LEVEL N" + 7 dots (done = filled orange, current = orange ring) |
-| watermark | "animoro studio", Inter 800 28 px, top 160 right 60 |
+| logo | `assets/animoro-logo.png` (from `brand/`), 118 px wide, top 126 right 52, on a dark glass chip (`.mark`); cover: 186 px top-centre |
 | captions (hook/break/outro) | Inter 900 82 px white, top 1080, keywords orange with 8 px orange underline + scale pop |
 | shade | bottom 1200 px gradient to `rgba(8,8,14,.82)` behind the card |
 

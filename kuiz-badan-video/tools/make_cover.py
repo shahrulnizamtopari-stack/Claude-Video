@@ -27,12 +27,12 @@ svg{{position:absolute;left:0;top:0}}
 .bub{{position:absolute;left:640px;top:1230px;width:250px;height:156px;border-radius:36px;background:#fff;color:#1a1208;font:900 88px/156px Inter;
   text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);transform:rotate(6deg)}}
 .bub i{{position:absolute;left:34px;bottom:-28px;border-left:24px solid transparent;border-right:24px solid transparent;border-top:36px solid #fff}}
-.mark{{position:absolute;right:60px;top:160px;font:800 28px Inter;letter-spacing:3px;color:rgba(255,255,255,.8)}}
+.mark{{position:absolute;left:0;right:0;top:96px;text-align:center}}.mark img{{width:186px;height:auto}}
 </style></head><body>
 <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs>{defs}</defs>
 <g transform="translate(540 1080) scale(1.08) translate(-540 -900)">{far}{mid}{near}</g>{boy}</svg>
 <div class="shade"></div>
-<div class="mark">animoro studio</div>
+<div class="mark"><img src="../assets/animoro-logo.png"></div>
 <div class="pill"><span>KUIZ 7 LEVEL</span></div>
 <div class="t">KAU KENAL<br><b>BADAN</b><br><b>SENDIRI?</b></div>
 <div class="s">Ramai tersangkut kat <u>soalan 4</u></div>

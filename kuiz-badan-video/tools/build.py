@@ -523,7 +523,8 @@ BASE_CSS = r"""
   background:rgba(14,15,22,.86); border:2px solid rgba(255,255,255,.16); font:700 38px "Inter"; }
 #root .opt .lt { width:52px; height:52px; border-radius:50%; background:#ff9a2e; color:#1a1208; font:900 30px/52px "Inter"; text-align:center; flex:none; }
 #root .opt .ck { position:absolute; right:22px; top:16px; width:52px; height:52px; border-radius:50%; background:#fff; color:#2fb36b; font:900 34px/52px "Inter"; text-align:center; opacity:0; }
-#root .mark { position:absolute; right:60px; top:160px; font:800 28px "Inter"; letter-spacing:3px; color:rgba(255,255,255,.8); text-shadow:0 2px 10px rgba(0,0,0,.6); }
+#root .mark { position:absolute; right:52px; top:126px; padding:12px 14px 10px; border-radius:24px; background:rgba(10,10,16,.55); border:2px solid rgba(255,255,255,.12); }
+#root .mark img { display:block; width:118px; height:auto; }
 """
 
 
@@ -549,7 +550,7 @@ def level_scene(L):
     html = f'''<div class="bgw" id="{sid}-bgw">{bg_block(sid, BGS[L["bg"]]())}</div>
 <div class="shade"></div>
 {hud(L["n"], L["n"] - 1)}
-<div class="mark">animoro studio</div>
+<div class="mark"><img src="assets/animoro-logo.png" alt="animoro studio"></div>
 <div class="ttl" id="{sid}-ttl"><div class="blob"></div><div class="tx">LEVEL {L["n"]}</div>
 <svg width="500" height="40" viewBox="0 0 500 40"><path id="{sid}-ul" d="M10,26 Q160,6 300,18 T490,14" stroke="#ff9a2e" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/></svg></div>
 <div class="stack" id="{sid}-stk">
@@ -634,7 +635,7 @@ def path_scene(sid, front, extra_html="", extra_js="", walk=True, push=1.12):
     boy = person_back(540, 1720, 1.0)
     html = f'''<div class="bgw" id="{sid}-bgw">{bg_block(sid, bg_path(front))}</div>
 <svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0"><g id="{sid}-boy">{boy}</g></svg>
-<div class="mark">animoro studio</div>
+<div class="mark"><img src="assets/animoro-logo.png" alt="animoro studio"></div>
 {extra_html}'''
     js = parallax_js(sid, dur, push)
     if walk:
