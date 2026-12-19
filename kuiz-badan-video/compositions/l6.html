@@ -35,10 +35,10 @@
 #root .opt .ck { position:absolute; right:22px; top:16px; width:52px; height:52px; border-radius:50%; background:#fff; color:#2fb36b; font:900 34px/52px "Inter"; text-align:center; opacity:0; }
 #root .mark { position:absolute; right:60px; top:160px; font:800 28px "Inter"; letter-spacing:3px; color:rgba(255,255,255,.8); text-shadow:0 2px 10px rgba(0,0,0,.6); }
 </style>
-<div id="root" data-composition-id="l6" data-width="1080" data-height="1920" data-start="0" data-duration="14.82">
+<div id="root" data-composition-id="l6" data-width="1080" data-height="1920" data-start="0" data-duration="13.32">
 <div class="cam" id="l6-cam" data-layout-allow-overlap data-layout-allow-overflow>
 <div class="bgw" id="l6-bgw"><svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ht-bg" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#1f5a5a" stop-opacity="1"/><stop offset="1" stop-color="#0a1f24" stop-opacity="1"/></radialGradient><radialGradient id="ht-gl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffb36b" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient></defs>
-<g id="l6-far"><rect width="1080" height="1920" fill="url(#ht-bg)"/><ellipse cx="540" cy="520" rx="520" ry="380" fill="url(#ht-gl)"/></g><g id="l6-mid"><g transform="translate(540,520)"><path d="M-330,-60 C-320,-200 -80,-230 120,-200 C280,-180 340,-120 320,-60 C290,40 120,120 -40,180 C-180,230 -320,140 -330,-60 Z" fill="#9b3b2f"/><path d="M-330,-60 C-320,-200 -80,-230 120,-200 C60,-120 0,20 -40,180 C-180,230 -320,140 -330,-60 Z" fill="#b5493a"/><path d="M-260,-120 C-200,-170 -80,-180 20,-170" stroke="#e07a5f" stroke-width="18" fill="none" stroke-linecap="round" opacity=".7"/></g></g><g id="l6-near"><path d="M970,520 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M755,806 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M325,806 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M110,520 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M325,234 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M755,234 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><circle cx="540" cy="520" r="420" fill="none" stroke="#7fe0a8" stroke-width="6" stroke-dasharray="30 24" opacity=".7"/><text x="540" y="1000" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#7fe0a8" letter-spacing="6">25% &#8594; 100%</text></g></svg></div>
+<g id="l6-far"><rect width="1080" height="1920" fill="url(#ht-bg)"/><ellipse cx="540" cy="520" rx="520" ry="380" fill="url(#ht-gl)"/></g><g id="l6-mid"></g><g id="l6-near"><path d="M970,520 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M755,806 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M325,806 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M110,520 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M325,234 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><path d="M755,234 l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/><circle cx="540" cy="520" r="420" fill="none" stroke="#7fe0a8" stroke-width="6" stroke-dasharray="30 24" opacity=".7"/><text x="540" y="1000" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#7fe0a8" letter-spacing="6">25% &#8594; 100%</text><g id="l6-neu"><text x="540" y="600" text-anchor="middle" font-family="Inter" font-weight="900" font-size="260" fill="#7fe0a8" opacity=".9">?</text></g><g id="l6-rev" opacity="0"><g transform="translate(540,520)"><path d="M-330,-60 C-320,-200 -80,-230 120,-200 C280,-180 340,-120 320,-60 C290,40 120,120 -40,180 C-180,230 -320,140 -330,-60 Z" fill="#9b3b2f"/><path d="M-330,-60 C-320,-200 -80,-230 120,-200 C60,-120 0,20 -40,180 C-180,230 -320,140 -330,-60 Z" fill="#b5493a"/><path d="M-260,-120 C-200,-170 -80,-180 20,-170" stroke="#e07a5f" stroke-width="18" fill="none" stroke-linecap="round" opacity=".7"/></g></g></g></svg></div>
 <div class="shade"></div>
 <div class="hud"><span>LEVEL 6</span><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d cur"></div><div class="d"></div></div></div>
 <div class="mark">animoro studio</div>
@@ -60,12 +60,12 @@
 <script>
 (function(){
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#l6-far",{y:0},{y:-14,duration:14.82,ease:"none"},0);
-tl.fromTo("#l6-mid",{y:0,scale:1,svgOrigin:"540 900"},{y:-28,scale:1.03,duration:14.82,ease:"none"},0);
-tl.fromTo("#l6-near",{y:0,scale:1,svgOrigin:"540 1200"},{y:-46,scale:1.06,duration:14.82,ease:"none"},0);
-tl.fromTo("#l6-bgw",{scale:1},{scale:1.06,duration:14.82,ease:"sine.inOut"},0);
+tl.fromTo("#l6-far",{y:0},{y:-14,duration:13.32,ease:"none"},0);
+tl.fromTo("#l6-mid",{y:0,scale:1,svgOrigin:"540 900"},{y:-28,scale:1.03,duration:13.32,ease:"none"},0);
+tl.fromTo("#l6-near",{y:0,scale:1,svgOrigin:"540 1200"},{y:-46,scale:1.06,duration:13.32,ease:"none"},0);
+tl.fromTo("#l6-bgw",{scale:1},{scale:1.06,duration:13.32,ease:"sine.inOut"},0);
 tl.fromTo("#l6-cam",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.34,ease:"power2.out"},0);
-tl.to("#l6-cam",{opacity:0,duration:.18},14.630);
+tl.to("#l6-cam",{opacity:0,duration:.18},13.130);
 tl.fromTo("#l6-ttl",{opacity:0,scale:.72},{opacity:1,scale:1,duration:.34,ease:"back.out(2)"},0.16);
 tl.to("#l6-ul",{strokeDashoffset:0,duration:.35,ease:"power2.out"},0.310);
 tl.to("#l6-ttl",{opacity:0,y:-80,scale:.9,duration:.3,ease:"power2.in"},0.99);
@@ -104,6 +104,8 @@ tl.to("#l6-o1",{backgroundColor:"#2fb36b",borderColor:"#7fe0a8",duration:.18},9.
 tl.to("#l6-o2",{opacity:.32,duration:.25},9.24);
 tl.to("#l6-o3",{opacity:.32,duration:.25},9.24);
 tl.fromTo("#l6-ban",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.34,ease:"back.out(2.2)"},9.24);
+tl.to("#l6-neu",{opacity:0,scale:.8,svgOrigin:"540 560",duration:.2,ease:"power2.in"},9.190);
+tl.fromTo("#l6-rev",{opacity:0,scale:.7,svgOrigin:"540 560"},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},9.290);
 tl.fromTo("#l6-n0",{opacity:0,y:16},{opacity:1,y:0,duration:.25,ease:"power2.out"},10.150);
 
 window.__timelines["l6"] = tl;

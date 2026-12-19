@@ -9,8 +9,8 @@ import json, os, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(ROOT, "assets", "transcript.json")))  # [start, end, word]
-VO_LEN = 114.36
-TOTAL = 116.2
+VO_LEN = 103.86
+TOTAL = 105.8
 OR, OR2, GREEN = "#ff9a2e", "#ffb85c", "#2fb36b"
 
 
@@ -20,35 +20,35 @@ def words_between(t0, t1):
 
 # ------------------------------------------------------------------ level data (times from the transcript)
 LEVELS = [
-    dict(n=1, lvl=7.20, qs=8.38, qe=10.9, cnt=(11.08, 12.41, 13.75), ans=15.08, bg="kulit",
+    dict(n=1, lvl=7.20, qs=8.38, qe=10.90, cnt=(11.08, 12.41, 13.75), ans=15.08, bg="kulit",
          q="Apakah organ paling besar dalam badan manusia?",
          opts=["Hati", "Paru-paru", "Kulit", "Usus"], ok=2, banner="Kulit", notes=[(15.68, "Bukan hati")]),
-    dict(n=2, lvl=18.26, qs=19.38, qe=21.7, cnt=(21.90, 23.23, 24.57), ans=25.90, bg="telinga",
+    dict(n=2, lvl=16.76, qs=17.88, qe=20.20, cnt=(20.40, 21.73, 23.07), ans=24.40, bg="telinga",
          q="Tulang paling kecil dalam badan kita ada kat mana?",
          opts=["Jari kaki", "Hidung", "Dalam telinga", "Pergelangan tangan"], ok=2,
-         banner="Dalam telinga", notes=[(27.12, "Namanya tulang sanggurdi")]),
-    dict(n=3, lvl=30.38, qs=31.16, qe=34.0, cnt=(34.18, 35.51, 36.85), ans=38.18, bg="air",
+         banner="Dalam telinga", notes=[(25.62, "Namanya tulang sanggurdi")]),
+    dict(n=3, lvl=27.38, qs=28.16, qe=31.00, cnt=(31.18, 32.51, 33.85), ans=35.18, bg="air",
          q="Kenapa jari kita berkedut lepas lama sangat dalam air?",
          opts=["Kulit serap air", "Saraf kecutkan salur darah", "Kulit mengelupas", "Darah mengalir laju"], ok=1,
-         banner="Sebab saraf", notes=[(39.98, "Bukan kulit serap air"), (41.38, "Jari lebih mencengkam masa basah")]),
-    dict(n=4, lvl=48.28, qs=49.02, qe=51.8, cnt=(51.98, 53.31, 54.65), ans=55.98, bg="jantung",
+         banner="Sebab saraf", notes=[(36.98, "Bukan kulit serap air"), (38.38, "Jari lebih mencengkam masa basah")]),
+    dict(n=4, lvl=43.78, qs=44.52, qe=47.30, cnt=(47.48, 48.81, 50.15), ans=51.48, bg="jantung",
          q="Betul ke jantung kita berhenti sekejap masa bersin?",
          opts=["Ya, berhenti sekejap", "Tak, itu mitos", "Ya, sampai 3 saat", "Hanya bila bersin kuat"], ok=1,
-         banner="TAK, MITOS", notes=[(57.76, "Rentak cuma berubah sikit"), (59.66, "Jantung tak berhenti")]),
-    dict(n=5, lvl=66.74, qs=67.86, qe=71.2, cnt=(71.38, 72.71, 74.05), ans=75.38, bg="sendi",
+         banner="TAK, MITOS", notes=[(53.26, "Rentak cuma berubah sikit"), (55.16, "Jantung tak berhenti")]),
+    dict(n=5, lvl=60.74, qs=61.86, qe=65.20, cnt=(65.38, 66.71, 68.05), ans=69.38, bg="sendi",
          q="Bunyi “krak” masa kita petik jari tu, sebenarnya bunyi apa?",
          opts=["Tulang berlaga", "Gelembung gas dalam sendi", "Urat tergeliat", "Tulang rawan haus"], ok=1,
-         banner="Gelembung gas", notes=[(76.16, "Dalam cecair sendi, pecah"), (78.20, "Bukan tulang berlaga")]),
-    dict(n=6, lvl=81.08, qs=81.98, qe=85.9, cnt=(86.08, 87.41, 88.75), ans=90.08, bg="hati",
+         banner="Gelembung gas", notes=[(70.16, "Dalam cecair sendi, pecah"), (72.20, "Bukan tulang berlaga")]),
+    dict(n=6, lvl=73.58, qs=74.48, qe=78.40, cnt=(78.58, 79.91, 81.25), ans=82.58, bg="hati",
          q="Organ mana boleh tumbuh semula walaupun tinggal 25% je?",
          opts=["Jantung", "Hati", "Buah pinggang", "Paru-paru"], ok=1,
-         banner="Hati", notes=[(91.04, "Satu-satunya organ yang tumbuh balik")]),
-    dict(n=7, lvl=95.90, qs=96.84, qe=99.6, cnt=(99.84, 101.17, 102.51), ans=103.84, bg="mata",
+         banner="Hati", notes=[(83.54, "Satu-satunya organ yang tumbuh balik")]),
+    dict(n=7, lvl=86.90, qs=87.84, qe=90.60, cnt=(90.84, 92.17, 93.51), ans=94.84, bg="mata",
          q="Dalam sehari, lebih kurang berapa kali kita berkelip mata?",
          opts=["1,000 kali", "5,000 kali", "15,000 kali", "100,000 kali"], ok=2,
-         banner="±15,000 KALI", notes=[(105.86, "Dan kau tak perasan pun")]),
+         banner="±15,000 KALI", notes=[(96.86, "Dan kau tak perasan pun")]),
 ]
-REHAT_ST, OUTRO_ST = 62.30, 108.20
+REHAT_ST, OUTRO_ST = 56.30, 97.80
 
 SCENES = [("hook", 0.0)]
 for L in LEVELS:
@@ -363,7 +363,8 @@ def bg_kulit():
         near += f'<path d="M{x},230 Q{x+10},170 {x-10},120" stroke="#5a3a2a" stroke-width="6" fill="none"/><ellipse cx="{x+4}" cy="440" rx="14" ry="40" fill="#c96a6a"/><line x1="{x+4}" y1="400" x2="{x}" y2="230" stroke="#5a3a2a" stroke-width="5"/>'
     near += ''.join(f'<path d="M420,{430 + k*40} q60,-20 120,0 t120,0 t120,0 t120,0 t120,0" stroke="#d65a6a" stroke-width="5" fill="none" opacity=".7"/>' for k in range(3))
     near += '</g><circle cx="720" cy="520" r="296" fill="none" stroke="#fff" stroke-width="12"/><line x1="500" y1="740" x2="400" y2="860" stroke="#fff" stroke-width="22" stroke-linecap="round"/></g>'
-    return defs, far, mid, near
+    neu = '<g transform="translate(680,640) scale(.82) translate(-720,-520)">' + qlens(720, 520, 290) + '</g>'
+    return defs, far, mid, '', neu, near
 
 
 def bg_telinga():
@@ -381,7 +382,9 @@ def bg_telinga():
              '<path d="M-120,-30 Q-90,-80 -50,-40 L-40,40 Q-70,60 -90,30 Z"/>'
              '<path d="M-40,-20 Q0,-70 30,-20 L20,40 Q-10,60 -30,30 Z"/>'
              '<path d="M40,-40 L120,-50 L120,40 L40,30 Z" fill="none" stroke-width="14"/><rect x="110" y="-60" width="20" height="110" rx="8"/></g>')
-    return defs, far, mid, near
+    neu = ('<g transform="translate(300,180)" fill="#8f86e0" opacity=".45"><circle cx="0" cy="80" r="70"/>'
+           '<path d="M-90,170 Q0,140 90,170 L110,470 L60,480 L50,800 L10,800 L0,520 L-10,800 L-50,800 L-60,480 L-110,470 Z"/></g>') + qlens(720, 520, 250)
+    return defs, far, '', '', neu, mid + near
 
 
 def bg_air():
@@ -422,13 +425,14 @@ def bg_sendi():
     far = '<rect width="1080" height="1920" fill="url(#sd-bg)"/>' + stars(30, 4, 900, .35)
     # knuckle joint cross-section: two bone ends, capsule with fluid and gas bubbles
     mid = '<g transform="translate(540,560)">'
-    mid += '<ellipse cx="0" cy="0" rx="330" ry="210" fill="#5ec8e0" opacity=".35" stroke="#bdf0ff" stroke-width="8"/>'
     mid += '<path d="M-520,-90 L-120,-90 Q-40,-90 -40,0 Q-40,90 -120,90 L-520,90 Z" fill="#f4ead8" stroke="#c9b79a" stroke-width="6"/>'
     mid += '<path d="M520,-90 L140,-90 Q60,-90 60,0 Q60,90 140,90 L520,90 Z" fill="#f4ead8" stroke="#c9b79a" stroke-width="6"/>'
     mid += '</g>'
-    near = ''.join(f'<circle class="bubble" cx="{530 + (i*29)%60 - 30}" cy="{470 + (i*47)%180}" r="{10 + (i*7)%18}" fill="#fff" opacity=".85" stroke="#bdf0ff" stroke-width="3"/>' for i in range(9))
+    rev = '<ellipse cx="540" cy="560" rx="330" ry="210" fill="#5ec8e0" opacity=".35" stroke="#bdf0ff" stroke-width="8"/>'
+    rev += ''.join(f'<circle class="bubble" cx="{530 + (i*29)%60 - 30}" cy="{470 + (i*47)%180}" r="{10 + (i*7)%18}" fill="#fff" opacity=".85" stroke="#bdf0ff" stroke-width="3"/>' for i in range(9))
+    near = '<text x="540" y="560" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" fill="#fff" opacity=".9">?</text>'
     near += '<text x="770" y="430" text-anchor="middle" font-family="Inter" font-weight="900" font-size="100" fill="#ffd25e" transform="rotate(-8 770 430)">KRAK!</text>'
-    return defs, far, mid, near
+    return defs, far, mid, near, '', rev
 
 
 def bg_hati():
@@ -440,7 +444,8 @@ def bg_hati():
     near = ''.join(f'<path d="M{540 + 430*__import__("math").cos(a/6*6.283):.0f},{520 + 330*__import__("math").sin(a/6*6.283):.0f} l30,-14 l-6,34 Z" fill="#7fe0a8" opacity=".9"/>' for a in range(6))
     near += '<circle cx="540" cy="520" r="420" fill="none" stroke="#7fe0a8" stroke-width="6" stroke-dasharray="30 24" opacity=".7"/>'
     near += '<text x="540" y="1000" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#7fe0a8" letter-spacing="6">25% &#8594; 100%</text>'
-    return defs, far, mid, near
+    neu = '<text x="540" y="600" text-anchor="middle" font-family="Inter" font-weight="900" font-size="260" fill="#7fe0a8" opacity=".9">?</text>'
+    return defs, far, '', near, neu, mid
 
 
 def bg_mata():
@@ -456,11 +461,22 @@ def bg_mata():
     return defs, far, mid, near
 
 
+def qlens(cx, cy, r):
+    """Neutral 'magnifier with a question mark' shown while the question is open."""
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" opacity=".92"/><circle cx="{cx}" cy="{cy}" r="{r-4}" fill="none" stroke="#fff" stroke-width="12"/>'
+            f'<line x1="{cx - r*.72:.0f}" y1="{cy + r*.72:.0f}" x2="{cx - r*1.05:.0f}" y2="{cy + r*1.1:.0f}" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
+            f'<text x="{cx}" y="{cy + r*.36:.0f}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="{r*1.05:.0f}" fill="#ff9a2e">?</text>')
+
+
 BGS = dict(kulit=bg_kulit, telinga=bg_telinga, air=bg_air, jantung=bg_jantung, sendi=bg_sendi, hati=bg_hati, mata=bg_mata)
 
 
 def bg_block(sid, art):
-    defs, far, mid, near = art
+    """art = (defs, far, mid, near) or (defs, far, mid, near, neutral, reveal): the reveal art (which would give the
+    answer away) stays hidden until the answer; the neutral art shows while the question is open."""
+    defs, far, mid, near = art[:4]
+    if len(art) == 6:
+        near += f'<g id="{sid}-neu">{art[4]}</g><g id="{sid}-rev" opacity="0">{art[5]}</g>'
     return f'''<svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs>
 <g id="{sid}-far">{far}</g><g id="{sid}-mid">{mid}</g><g id="{sid}-near">{near}</g></svg>'''
 
@@ -605,6 +621,9 @@ def level_scene(L):
         else:
             js += f'tl.to("#{sid}-o{i}",{{opacity:.32,duration:.25}},{ans});\n'
     js += f'tl.fromTo("#{sid}-ban",{{opacity:0,scale:1.5}},{{opacity:1,scale:1,duration:.34,ease:"back.out(2.2)"}},{ans});\n'
+    if len(BGS[L["bg"]]()) == 6:  # answer art appears only on the reveal
+        js += f'tl.to("#{sid}-neu",{{opacity:0,scale:.8,svgOrigin:"540 560",duration:.2,ease:"power2.in"}},{ans - .05:.3f});\n'
+        js += f'tl.fromTo("#{sid}-rev",{{opacity:0,scale:.7,svgOrigin:"540 560"}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{ans + .05:.3f});\n'
     for i, (t, _) in enumerate(L["notes"]):
         js += f'tl.fromTo("#{sid}-n{i}",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.25,ease:"power2.out"}},{loc(t) - .05:.3f});\n'
     return sid, html, js, dur
@@ -662,24 +681,24 @@ BUILT.append(path_scene("outro", 7, hud(7, 7) + bubble,
 
 # ------------------------------------------------------------------ CAPTIONS (hook, break, outro): phrase groups, word-by-word
 CAPS = [  # (text, start of each word) from the transcript
-    [("Ramai", 0.0), ("orang", .34)],
-    [("tersangkut", .48), ("kat", 1.02), ("soalan", 1.14), ("4", 1.38)],
+    [("Ramai", 0.0), ("orang", 0.34)],
+    [("tersangkut", 0.48), ("kat", 1.02), ("soalan", 1.14), ("4", 1.38)],
     [("dan", 1.7), ("hampir", 2.16), ("takde", 2.5), ("siapa", 2.88)],
     [("dapat", 3.24), ("soalan", 3.38), ("7", 3.7)],
     [("Jom", 4.46), ("uji,", 4.8)],
     [("berapa", 5.14), ("kenal", 5.32), ("kau", 5.7)],
     [("dengan", 5.88), ("badan", 6.06), ("sendiri?", 6.32)],
-    [("Masih", 62.52), ("betul", 62.74), ("semua?", 62.96)],
-    [("Tiga", 63.56), ("soalan", 63.88), ("terakhir", 64.18), ("ni,", 64.6)],
-    [("hampir", 65.08), ("takde", 65.38), ("siapa", 65.84), ("dapat.", 66.08)],
-    [("Tulis", 108.42), ("markah", 109.22), ("kau", 109.56)],
-    [("dengan", 109.7), ("jujur", 109.88), ("kat", 110.28), ("komen", 110.42)],
-    [("dan", 110.66), ("hantar", 111.26), ("video", 111.78), ("ni", 112.0)],
-    [("kat", 112.2), ("kawan", 112.34), ("yang", 112.66), ("rasa", 112.8)],
-    [("dia", 113.14), ("boleh", 113.32), ("kalahkan", 113.48), ("kau.", 114.0)],
+    [("Masih", 56.52), ("betul", 56.74), ("semua?", 56.96)],
+    [("Tiga", 57.56), ("soalan", 57.88), ("terakhir", 58.18), ("ni,", 58.6)],
+    [("hampir", 59.08), ("takde", 59.38), ("siapa", 59.84), ("dapat.", 60.08)],
+    [("Tulis", 97.92), ("markah", 98.72), ("kau", 99.06)],
+    [("dengan", 99.2), ("jujur", 99.38), ("kat", 99.78), ("komen", 99.92)],
+    [("dan", 100.16), ("hantar", 100.76), ("video", 101.28), ("ni", 101.5)],
+    [("kat", 101.7), ("kawan", 101.84), ("yang", 102.16), ("rasa", 102.3)],
+    [("dia", 102.64), ("boleh", 102.82), ("kalahkan", 102.98), ("kau.", 103.5)],
 ]
 KEY = {"4", "7", "badan", "sendiri?", "terakhir", "markah", "komen", "kawan", "kalahkan"}
-ENDS = {6: 6.92, 9: 66.45, 14: TOTAL - .1}  # last caption of hook / break / outro
+ENDS = {6: 6.92, 9: 60.45, 14: TOTAL - .1}  # last caption of hook / break / outro
 cap_html, cap_js = [], []
 for gi, g in enumerate(CAPS):
     g0 = max(0.02, g[0][1] - 0.06)

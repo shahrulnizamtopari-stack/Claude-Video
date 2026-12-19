@@ -13,9 +13,12 @@ Sample stills: `docs/styles/kuiz-malaysia-hook.jpg`, `docs/styles/kuiz-malaysia-
 
 ## 0. The user's standing preferences
 
-- **Countdown = 4 s** (from "tiga" to the answer, one beat every 1.33 s) and **answer held 1.5 s longer** before the next
-  level ("slow kan sikit masa nak jawab"). The first video's 1.6 s TTS countdown felt too fast. Always run
-  `tools/pad_vo.py … --count 4 --hold 1.5` on the voiceover before timing anything (§4 step 3).
+- **Countdown = 4 s** (from "tiga" to the answer, one beat every 1.33 s). The first video's 1.6 s TTS countdown felt
+  too fast. Always run `tools/pad_vo.py … --count 4` on the voiceover before timing anything (§4 step 3).
+  **No extra hold after the answer** (`--hold` stays 0): a 1.5 s hold was tried and the user found the move to the
+  next question too slow.
+- **The background must never give the answer away** while the question is open (the first badan cut showed the ear
+  bones during "tulang paling kecil ada kat mana?"). Art that shows the answer goes in the reveal layer (§2).
 - Questions must be **relatable** (things people feel or do every day: wrinkly fingers, sneezing, cracking knuckles,
   blinking) and need a **trap answer** (the option most people think is right): "soalan tak best" was the verdict on plain
   fact questions. Good traps: Tunku vs Tuanku, Putrajaya vs Kuala Lumpur, Sungai Pahang vs Sungai Rajang.
@@ -55,7 +58,9 @@ VO per level: "Level N. [soalan]" / "Tiga… dua… satu." / "[Jawapan]. [satu a
 Backgrounds are hand-written SVG in `tools/build.py` (`bg_*` functions), three parallax groups (far / mid / near)
 plus a slow push. One background per level, chosen for the question's subject (stadium, river, skyline, banknotes,
 palace, flag, adat house…). Flat shapes, 3–5 colours, soft gradients, no outlines. Draw only generic versions of
-real objects (banknotes carry an "*ILUSTRASI, BUKAN REKA BENTUK SEBENAR" note). The Jalur Gemilang is drawn exactly
+real objects. A `bg_*` may return six parts `(defs, far, mid, near, neutral, reveal)`: `neutral` (e.g. `qlens()`, a
+magnifier with an orange "?") shows during the question, `reveal` (the art that names the answer) pops in on the answer.
+Use it whenever the picture would answer the question. Real objects that are generic (banknotes carry an "*ILUSTRASI, BUKAN REKA BENTUK SEBENAR" note). The Jalur Gemilang is drawn exactly
 (`flag_svg`: 14 stripes, canton over 8 stripes, crescent + 14-point star).
 
 ## 3. Motion and sound
@@ -77,8 +82,8 @@ real objects (banknotes carry an "*ILUSTRASI, BUKAN REKA BENTUK SEBENAR" note). 
 3. Copy `kuiz-malaysia-video/` to `<topic>-video/` (drop `renders/`, `.hyperframes/`). Transcribe with faster-whisper
    (`small`, `language='ms'`, `word_timestamps=True`; feed a numpy array, the `av` decoder in this container is broken),
    save `[[start,end,word],…]`, then **pad the countdowns**:
-   `python3 tools/pad_vo.py vo.wav words.json assets/voiceover.mp3 assets/transcript.json --count 4 --hold 1.5`
-   (whisper may write the countdown as "3, 2, 1." — the tool accepts digits; check it reports 21 + 7 gaps padded)
+   `python3 tools/pad_vo.py vo.wav words.json assets/voiceover.mp3 assets/transcript.json --count 4`
+   (whisper may write the countdown as "3, 2, 1." — the tool accepts digits; check it reports 21 gaps padded)
 4. Edit `tools/build.py` from the **padded** transcript: `VO_LEN`, `TOTAL` (VO + ~1.8 s), `LEVELS` (lvl = "Level" word,
    qs = first question word, qe ≈ end of question, cnt = the three number words, ans = first answer word, notes),
    `REHAT_ST` (just before "Masih"), `OUTRO_ST` (just before "Tulis"), `CAPS` (hook/break/outro words + times),

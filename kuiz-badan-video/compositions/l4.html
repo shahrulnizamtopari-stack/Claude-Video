@@ -35,7 +35,7 @@
 #root .opt .ck { position:absolute; right:22px; top:16px; width:52px; height:52px; border-radius:50%; background:#fff; color:#2fb36b; font:900 34px/52px "Inter"; text-align:center; opacity:0; }
 #root .mark { position:absolute; right:60px; top:160px; font:800 28px "Inter"; letter-spacing:3px; color:rgba(255,255,255,.8); text-shadow:0 2px 10px rgba(0,0,0,.6); }
 </style>
-<div id="root" data-composition-id="l4" data-width="1080" data-height="1920" data-start="0" data-duration="14.26">
+<div id="root" data-composition-id="l4" data-width="1080" data-height="1920" data-start="0" data-duration="12.76">
 <div class="cam" id="l4-cam" data-layout-allow-overlap data-layout-allow-overflow>
 <div class="bgw" id="l4-bgw"><svg class="bgsvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="jt-bg" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8a8a" stop-opacity="1"/><stop offset="1" stop-color="#7a1426" stop-opacity="1"/></radialGradient></defs>
 <g id="l4-far"><rect width="1080" height="1920" fill="url(#jt-bg)"/></g><g id="l4-mid"><g transform="translate(540,580) scale(.82)"><g id="jt-heart"><path d="M0,200 C-260,40 -300,-160 -160,-230 C-70,-270 -10,-210 0,-160 C10,-210 70,-270 160,-230 C300,-160 260,40 0,200 Z" fill="#e0323f"/><path d="M-160,-200 C-230,-160 -240,-60 -190,10" stroke="#ff8f96" stroke-width="22" fill="none" stroke-linecap="round" opacity=".8"/><rect x="-40" y="-330" width="40" height="120" rx="18" fill="#b8202d"/><rect x="20" y="-310" width="34" height="100" rx="16" fill="#3a6fd8"/></g></g></g><g id="l4-near"><path d="M0,860 L300,860 L340,800 L380,940 L420,700 L470,1000 L510,860 L1080,860" stroke="#fff" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".9"/><text x="800" y="440" text-anchor="middle" font-family="Inter" font-weight="900" font-size="80" fill="#fff" opacity=".9" transform="rotate(-10 800 440)">HACHUM!</text><circle cx="700" cy="480" r="6" fill="#fff" opacity=".6"/><circle cx="753" cy="517" r="10" fill="#fff" opacity=".6"/><circle cx="806" cy="554" r="14" fill="#fff" opacity=".6"/><circle cx="859" cy="591" r="6" fill="#fff" opacity=".6"/><circle cx="912" cy="508" r="10" fill="#fff" opacity=".6"/><circle cx="965" cy="545" r="14" fill="#fff" opacity=".6"/><circle cx="718" cy="582" r="6" fill="#fff" opacity=".6"/><circle cx="771" cy="499" r="10" fill="#fff" opacity=".6"/><circle cx="824" cy="536" r="14" fill="#fff" opacity=".6"/><circle cx="877" cy="573" r="6" fill="#fff" opacity=".6"/></g></svg></div>
@@ -60,13 +60,13 @@
 <script>
 (function(){
 const tl = gsap.timeline({ paused: true });
-tl.fromTo("#l4-far",{y:0},{y:-14,duration:14.26,ease:"none"},0);
-tl.fromTo("#l4-mid",{y:0,scale:1,svgOrigin:"540 900"},{y:-28,scale:1.03,duration:14.26,ease:"none"},0);
-tl.fromTo("#l4-near",{y:0,scale:1,svgOrigin:"540 1200"},{y:-46,scale:1.06,duration:14.26,ease:"none"},0);
-tl.fromTo("#l4-bgw",{scale:1},{scale:1.06,duration:14.26,ease:"sine.inOut"},0);
-tl.fromTo("#jt-heart",{scale:1,svgOrigin:"540 580"},{scale:1.06,duration:.35,yoyo:true,repeat:41,ease:"sine.inOut"},0);
+tl.fromTo("#l4-far",{y:0},{y:-14,duration:12.76,ease:"none"},0);
+tl.fromTo("#l4-mid",{y:0,scale:1,svgOrigin:"540 900"},{y:-28,scale:1.03,duration:12.76,ease:"none"},0);
+tl.fromTo("#l4-near",{y:0,scale:1,svgOrigin:"540 1200"},{y:-46,scale:1.06,duration:12.76,ease:"none"},0);
+tl.fromTo("#l4-bgw",{scale:1},{scale:1.06,duration:12.76,ease:"sine.inOut"},0);
+tl.fromTo("#jt-heart",{scale:1,svgOrigin:"540 580"},{scale:1.06,duration:.35,yoyo:true,repeat:37,ease:"sine.inOut"},0);
 tl.fromTo("#l4-cam",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.34,ease:"power2.out"},0);
-tl.to("#l4-cam",{opacity:0,duration:.18},14.070);
+tl.to("#l4-cam",{opacity:0,duration:.18},12.570);
 tl.fromTo("#l4-ttl",{opacity:0,scale:.72},{opacity:1,scale:1,duration:.34,ease:"back.out(2)"},0.16);
 tl.to("#l4-ul",{strokeDashoffset:0,duration:.35,ease:"power2.out"},0.310);
 tl.to("#l4-ttl",{opacity:0,y:-80,scale:.9,duration:.3,ease:"power2.in"},0.99);
