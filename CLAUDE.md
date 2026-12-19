@@ -29,6 +29,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   `LICENSE` and `NOTICE`). In a fresh cloud session `.venv` is missing: run `bash animation-engine/install.sh` first.
   The container has no display: prefix every engine command with `xvfb-run -a` (CPU rendering via Mesa, drafts fine, 4K slow).
   The user supplies the VO manually (no ElevenLabs key): use the "existing recording" route in the skill.
+  Workflow: 540p draft for review, then the final render at 1080p (about 2 h per minute of video on CPU; 720p also works).
 - **Reference project:** `ricecooker-video/` (v3 studio look, "Periuk Nasi Boleh Ditipu"). New topics start as a copy of it.
   For beautiful physical subjects use the v4 cinematic look: `lebah-video/` (skill §0b).
   Older looks: `lift-video/` (v2), `plane-video/` (v1).
