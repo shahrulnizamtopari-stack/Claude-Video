@@ -1,0 +1,58 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .h { position:absolute; left:50px; right:50px; text-align:center; font:900 76px "Inter"; line-height:1.04; letter-spacing:-2px; }
+#root .xb, #root .tk { position:absolute; border-radius:50%; color:#fff; text-align:center; font-family:"Inter"; font-weight:900; }
+#root .xb { background:#e5484d; box-shadow:0 0 0 6px #fff,0 0 40px #e5484d; }
+#root .tk { background:#2f6bff; box-shadow:0 0 0 6px #fff,0 0 40px #2f6bff; }
+
+#ak-h1 { top:400px; font-size:56px; color:#8a93ad; letter-spacing:-1px; }
+#ak-h2 { top:500px; font-size:112px; line-height:1; }
+#ak-st { position:relative; display:inline-block; color:#fff; isolation:isolate; }
+#ak-sw { position:absolute; left:-10px; right:-10px; bottom:-6px; height:18px; background:#2f6bff; z-index:-1; border-radius:6px; transform-origin:0 50%; }
+#ak-chat { left:110px; top:780px; width:860px; height:420px; }
+#root .bub { position:absolute; max-width:600px; padding:22px 30px; font:700 34px "Inter"; line-height:1.25; }
+#ak-m1 { left:150px; top:860px; border-radius:28px 28px 28px 8px; background:rgba(255,255,255,.1); }
+#ak-m2 { right:150px; top:1000px; border-radius:28px 28px 8px 28px; background:#2f6bff; }
+#ak-end { top:1250px; }
+</style>
+<div id="root" data-composition-id="akhir" data-width="1080" data-height="1920" data-start="0" data-duration="9.26">
+<div class="cam" id="akhir-cam" data-layout-allow-overlap>
+<div class="kick">TREN DAH BERTARAF DUNIA</div><div class="h" id="ak-h2">ADAB PUN<br>BIAR <span id="ak-st"><span id="ak-sw"></span>SETARAF</span></div><div class="glass" id="ak-chat"></div><div id="ak-cl" style="position:absolute;left:150px;top:812px;font:900 26px Inter;letter-spacing:4px;color:#8a93ad">GROUP FAMILY · 8 AHLI</div><div class="bub" id="ak-m1">Cuti ni jom bawa budak-budak naik ECRL!</div><div class="bub" id="ak-m2">Jom. Tapi tengok video ni dulu ↓</div><div id="ak-rd" style="position:absolute;right:150px;top:1130px;font:700 24px Inter;color:#8a93ad">✓✓ dibaca</div><div class="c" id="ak-end"><span class="pill pw" style="font-size:36px">HANTAR KAT GROUP FAMILY ↓</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#akhir-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#akhir-cam",{scale:1.035,duration:8.96,ease:"none"},0.28);
+tl.set("#ak-h2",{opacity:0},0);
+tl.fromTo("#ak-h2",{opacity:0,y:50},{opacity:1,y:0,duration:0.45,ease:"power3.out"},1.110);
+tl.fromTo("#ak-sw",{scaleX:0},{scaleX:1,duration:.4,ease:"power2.out"},2.30);
+tl.fromTo("#ak-st",{scale:1},{scale:1.1,duration:.15,yoyo:true,repeat:1},2.30);
+tl.set("#ak-chat",{opacity:0},0);
+tl.set("#ak-cl",{opacity:0},0);
+tl.fromTo("#ak-chat",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},2.840);
+tl.fromTo("#ak-cl",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.940);
+tl.set("#ak-m1",{opacity:0},0);
+tl.fromTo("#ak-m1",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.240);
+tl.set("#ak-m2",{opacity:0},0);
+tl.fromTo("#ak-m2",{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:"power3.out"},5.450);
+tl.set("#ak-rd",{opacity:0},0);
+tl.fromTo("#ak-rd",{opacity:0},{opacity:1,duration:.2},6.15);
+tl.set("#ak-end",{opacity:0},0);
+tl.fromTo("#ak-end",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.35,ease:"back.out(2.2)"},6.956);
+tl.fromTo("#ak-end",{scale:1},{scale:1.06,duration:.45,yoyo:true,repeat:1,ease:"sine.inOut"},7.46);
+
+window.__timelines["akhir"] = tl;
+})();
+</script>
+</template>

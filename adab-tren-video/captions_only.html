@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:transparent; }
+#root { position:relative; background:transparent; width:1080px; height:1920px; overflow:hidden; font-family:"Inter",sans-serif; }
+#bg { position:absolute; inset:0; background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%); }
+#grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px); background-size:54px 54px; }
+.blob { position:absolute; width:1100px; height:1100px; border-radius:50%; }
+#b-blue { left:-240px; top:200px; background:radial-gradient(circle,rgba(47,107,255,.38),transparent 62%); }
+#b-red { left:300px; top:700px; background:radial-gradient(circle,rgba(201,60,69,.42),transparent 62%); opacity:0; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.6)); z-index:20; }
+#topbar { position:absolute; left:64px; top:236px; font:900 28px "Inter"; line-height:1; letter-spacing:5px; color:#8a93ad; z-index:12; }
+#topbar i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#e5484d; margin-right:14px; vertical-align:2px; }
+.clk { position:absolute; right:56px; top:220px; font:900 28px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:14px 22px; border-radius:60px; z-index:12; white-space:nowrap; opacity:0; }
+.clk i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; vertical-align:2px; }
+.cb { background:rgba(47,107,255,.16); border:2px solid rgba(91,140,255,.65); } .cb i { background:#5b8cff; }
+.cr { background:rgba(229,72,77,.18); border:2px solid rgba(229,72,77,.75); } .cr i { background:#e5484d; }
+#captions-host { z-index:15; display:var(--caps, block); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.16" data-width="1080" data-height="1920" data-fps="30">
+    <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="85.16" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

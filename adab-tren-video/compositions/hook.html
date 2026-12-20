@@ -1,0 +1,43 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .h { position:absolute; left:50px; right:50px; text-align:center; font:900 76px "Inter"; line-height:1.04; letter-spacing:-2px; }
+#root .xb, #root .tk { position:absolute; border-radius:50%; color:#fff; text-align:center; font-family:"Inter"; font-weight:900; }
+#root .xb { background:#e5484d; box-shadow:0 0 0 6px #fff,0 0 40px #e5484d; }
+#root .tk { background:#2f6bff; box-shadow:0 0 0 6px #fff,0 0 40px #2f6bff; }
+
+#hk-lines { position:absolute; left:0; top:420px; width:1080px; height:340px; }
+#hk-lines .ln { position:absolute; border-radius:6px; background:#5b8cff; }
+#hk-rm { top:470px; font:900 300px "Inter"; line-height:1; letter-spacing:-12px; text-shadow:0 0 100px rgba(47,107,255,.6); }
+#hk-rm small { font-size:140px; letter-spacing:-4px; vertical-align:110px; margin-right:12px; color:#5b8cff; }
+#hk-bil { top:790px; font:900 110px "Inter"; line-height:1; letter-spacing:18px; }
+#hk-p { top:960px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="2.93">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="kick">ECRL · ERA BAHARU</div><div id="hk-lines"><div class="ln" style="top:60px;width:260px;left:0px;height:4px;opacity:0.20"></div><div class="ln" style="top:107px;width:313px;left:131px;height:7px;opacity:0.30"></div><div class="ln" style="top:154px;width:366px;left:262px;height:10px;opacity:0.40"></div><div class="ln" style="top:201px;width:419px;left:393px;height:4px;opacity:0.50"></div><div class="ln" style="top:248px;width:472px;left:524px;height:7px;opacity:0.20"></div><div class="ln" style="top:295px;width:305px;left:655px;height:10px;opacity:0.30"></div><div class="ln" style="top:82px;width:358px;left:786px;height:4px;opacity:0.40"></div><div class="ln" style="top:129px;width:411px;left:917px;height:7px;opacity:0.50"></div><div class="ln" style="top:176px;width:464px;left:1048px;height:10px;opacity:0.20"></div><div class="ln" style="top:223px;width:297px;left:99px;height:4px;opacity:0.30"></div><div class="ln" style="top:270px;width:350px;left:230px;height:7px;opacity:0.40"></div><div class="ln" style="top:317px;width:403px;left:361px;height:10px;opacity:0.50"></div></div><div class="c" id="hk-rm"><small>RM</small>50</div><div class="c" id="hk-bil">BILION</div><div class="c" id="hk-p"><span class="pill pb" style="font-size:42px;padding:26px 50px">KOS BINA ECRL</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:2.63,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},2.760);
+tl.fromTo("#hk-lines .ln",{x:0},{x:-1500,duration:2.93,ease:"none"},0);
+tl.fromTo("#hk-rm",{scale:1},{scale:1.08,duration:.14,yoyo:true,repeat:1},0.2);
+tl.fromTo("#hk-bil",{scale:1},{scale:1.12,duration:.14,yoyo:true,repeat:1},0.50);
+tl.set("#hk-p",{opacity:0},0);
+tl.fromTo("#hk-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},1.690);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

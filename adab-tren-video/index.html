@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#030407; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter",sans-serif; }
+#bg { position:absolute; inset:0; background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%); }
+#grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px); background-size:54px 54px; }
+.blob { position:absolute; width:1100px; height:1100px; border-radius:50%; }
+#b-blue { left:-240px; top:200px; background:radial-gradient(circle,rgba(47,107,255,.38),transparent 62%); }
+#b-red { left:300px; top:700px; background:radial-gradient(circle,rgba(201,60,69,.42),transparent 62%); opacity:0; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.6)); z-index:20; }
+#topbar { position:absolute; left:64px; top:236px; font:900 28px "Inter"; line-height:1; letter-spacing:5px; color:#8a93ad; z-index:12; }
+#topbar i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#e5484d; margin-right:14px; vertical-align:2px; }
+.clk { position:absolute; right:56px; top:220px; font:900 28px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:14px 22px; border-radius:60px; z-index:12; white-space:nowrap; opacity:0; }
+.clk i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; vertical-align:2px; }
+.cb { background:rgba(47,107,255,.16); border:2px solid rgba(91,140,255,.65); } .cb i { background:#5b8cff; }
+.cr { background:rgba(229,72,77,.18); border:2px solid rgba(229,72,77,.75); } .cr i { background:#e5484d; }
+#captions-host { z-index:15; display:var(--caps, block); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.16" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div id="grid" data-layout-ignore></div>
+  <div class="blob" id="b-blue" data-layout-ignore></div>
+  <div class="blob" id="b-red" data-layout-ignore></div>
+  <div id="topbar"><i></i>ECRL · ADAB TREN</div>
+  <div class="clk cb" id="clk-0"><i></i>10 ADAB TREN</div><div class="clk cr" id="clk-1"><i></i>JANGAN 1/10</div><div class="clk cr" id="clk-2"><i></i>JANGAN 2/10</div><div class="clk cr" id="clk-3"><i></i>JANGAN 3/10</div><div class="clk cr" id="clk-4"><i></i>JANGAN 4/10</div><div class="clk cr" id="clk-5"><i></i>JANGAN 5/10</div><div class="clk cr" id="clk-6"><i></i>JANGAN 6/10</div><div class="clk cr" id="clk-7"><i></i>JANGAN 7/10</div><div class="clk cr" id="clk-8"><i></i>JANGAN 8/10</div><div class="clk cr" id="clk-9"><i></i>JANGAN 9/10</div><div class="clk cr" id="clk-10"><i></i>JANGAN 10/10</div><div class="clk cb" id="clk-ok"><i></i>10/10 ✓</div>
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="2.93" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="watak" data-composition-id="watak" data-composition-src="compositions/watak.html" data-start="2.93" data-duration="9.52" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="tiktok" data-composition-id="tiktok" data-composition-src="compositions/tiktok.html" data-start="12.45" data-duration="5.00" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i1" data-composition-id="i1" data-composition-src="compositions/i1.html" data-start="17.45" data-duration="5.00" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i2" data-composition-id="i2" data-composition-src="compositions/i2.html" data-start="22.45" data-duration="5.47" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i3" data-composition-id="i3" data-composition-src="compositions/i3.html" data-start="27.92" data-duration="5.41" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i4" data-composition-id="i4" data-composition-src="compositions/i4.html" data-start="33.33" data-duration="5.16" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i5" data-composition-id="i5" data-composition-src="compositions/i5.html" data-start="38.49" data-duration="4.52" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i6" data-composition-id="i6" data-composition-src="compositions/i6.html" data-start="43.01" data-duration="4.91" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i7" data-composition-id="i7" data-composition-src="compositions/i7.html" data-start="47.92" data-duration="5.03" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i8" data-composition-id="i8" data-composition-src="compositions/i8.html" data-start="52.95" data-duration="4.06" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i9" data-composition-id="i9" data-composition-src="compositions/i9.html" data-start="57.01" data-duration="6.00" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="i10" data-composition-id="i10" data-composition-src="compositions/i10.html" data-start="63.01" data-duration="5.00" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="ajar" data-composition-id="ajar" data-composition-src="compositions/ajar.html" data-start="68.01" data-duration="7.89" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="akhir" data-composition-id="akhir" data-composition-src="compositions/akhir.html" data-start="75.9" data-duration="9.26" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="captions-host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="85.16" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="vig" data-layout-ignore></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="82.76" data-track-index="4" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="85.16" data-track-index="5" data-volume="0.5"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#b-blue",{x:0,y:0},{x:260,y:-120,duration:21.29,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#b-red",{x:0,y:0},{x:-220,y:160,duration:21.29,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.to("#b-red",{opacity:0.45,duration:.4},4.17);
+tl.to("#b-red",{opacity:0.2,duration:.4},12.45);
+tl.to("#b-red",{opacity:0.55,duration:.4},17.45);
+tl.to("#b-red",{opacity:0.3,duration:.4},68.01);
+tl.to("#b-red",{opacity:0,duration:.4},72.45);
+tl.to("#b-red",{opacity:0.4,duration:.4},75.27);
+tl.to("#b-red",{opacity:0,duration:.4},75.90);
+tl.set("#clk-0",{opacity:1},0);
+tl.set("#clk-1",{opacity:0},0);
+tl.set("#clk-2",{opacity:0},0);
+tl.set("#clk-3",{opacity:0},0);
+tl.set("#clk-4",{opacity:0},0);
+tl.set("#clk-5",{opacity:0},0);
+tl.set("#clk-6",{opacity:0},0);
+tl.set("#clk-7",{opacity:0},0);
+tl.set("#clk-8",{opacity:0},0);
+tl.set("#clk-9",{opacity:0},0);
+tl.set("#clk-10",{opacity:0},0);
+tl.set("#clk-ok",{opacity:0},0);
+tl.set("#clk-0",{opacity:0},17.55);
+tl.fromTo("#clk-1",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},17.55);
+tl.set("#clk-1",{opacity:0},22.55);
+tl.fromTo("#clk-2",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},22.55);
+tl.set("#clk-2",{opacity:0},28.02);
+tl.fromTo("#clk-3",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},28.02);
+tl.set("#clk-3",{opacity:0},33.43);
+tl.fromTo("#clk-4",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},33.43);
+tl.set("#clk-4",{opacity:0},38.59);
+tl.fromTo("#clk-5",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},38.59);
+tl.set("#clk-5",{opacity:0},43.11);
+tl.fromTo("#clk-6",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},43.11);
+tl.set("#clk-6",{opacity:0},48.02);
+tl.fromTo("#clk-7",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},48.02);
+tl.set("#clk-7",{opacity:0},53.05);
+tl.fromTo("#clk-8",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},53.05);
+tl.set("#clk-8",{opacity:0},57.11);
+tl.fromTo("#clk-9",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},57.11);
+tl.set("#clk-9",{opacity:0},63.11);
+tl.fromTo("#clk-10",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},63.11);
+tl.set("#clk-10",{opacity:0},72.45);
+tl.fromTo("#clk-ok",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},72.45);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
