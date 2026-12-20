@@ -63,17 +63,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
 #credit{left:56px;top:248px;font:400 15px Inter;color:rgba(255,255,255,.55);letter-spacing:.3px}
 
 /* lower third */
-#card{left:70px;right:70px;top:1310px}
+#card{left:50px;right:50px;top:1300px}
 .cd{position:absolute;left:0;right:0;display:flex;align-items:stretch;background:rgba(8,12,18,.72);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;
  box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .cd .ac{width:8px;background:var(--c);flex:none}
-.cd .num{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid rgba(255,255,255,.12)}
+.cd .num{flex:none;width:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid rgba(255,255,255,.12)}
 .cd .num small{font:700 15px Mono;letter-spacing:4px;color:rgba(255,255,255,.5)}
-.cd .num b{font:800 76px/1 Inter;color:#fff;letter-spacing:-3px}
+.cd .num b{font:800 64px/1 Inter;color:#fff;letter-spacing:-3px}
 .cd .tx{flex:1;padding:26px 30px 26px}
-.cd .nm{font:800 50px/1.04 Inter;color:#fff;letter-spacing:-1.5px}
+.cd .nm{font:800 46px/1.04 Inter;color:#fff;letter-spacing:-1.5px}
 .cd .ar{font:400 27px Inter;color:rgba(255,255,255,.66);margin-top:10px}
-.cd .yr{flex:none;display:flex;align-items:center;padding:0 30px;font:700 34px Mono;color:var(--c);letter-spacing:2px;border-left:1px solid rgba(255,255,255,.12)}
+.cd .yr{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 30px;border-left:1px solid rgba(255,255,255,.12);background:rgba(255,181,71,.10)}
+.cd .yr small{font:700 15px Mono;letter-spacing:5px;color:rgba(255,255,255,.55)}
+.cd .yr b{font:800 70px/1 Inter;color:var(--c);letter-spacing:-2px;margin-top:4px;text-shadow:0 0 30px rgba(255,181,71,.35)}
 .cd.gold{background:linear-gradient(120deg,rgba(40,24,6,.85),rgba(20,12,4,.85));border-color:rgba(255,200,110,.5);box-shadow:0 0 50px rgba(255,180,80,.25),0 24px 60px rgba(0,0,0,.5)}
 .cd .shine{position:absolute;top:0;bottom:0;width:180px;left:-220px;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,235,190,.28),rgba(255,255,255,0))}
 
@@ -100,16 +102,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
 #end .b em{font-style:normal;color:var(--acc)}
 #end .ln{height:4px;background:var(--acc);width:0;margin-top:26px}
 #fade{inset:0;background:#000;opacity:0}
+#bye{left:0;right:0;top:640px;text-align:center}
+#byebg{inset:0;opacity:0;background:radial-gradient(70% 30% at 50% 43%,rgba(0,0,0,.55),rgba(0,0,0,0) 100%)}
+#bye .k{font:700 30px Mono;letter-spacing:14px;color:var(--acc)}
+#bye .a{font:800 150px/0.95 Inter;color:#fff;letter-spacing:-6px;margin-top:22px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+#bye .b{display:flex;justify-content:center;align-items:center;gap:26px;font:800 132px/0.95 Inter;color:#fff;letter-spacing:-5px;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+#bye .flag{width:150px;height:75px;border-radius:6px;box-shadow:0 0 0 3px #fff,0 10px 30px rgba(0,0,0,.5);flex:none}
+#bye .c{margin-top:34px;font:700 26px Mono;letter-spacing:4px;color:rgba(255,255,255,.75)}
 </style>
 <script src="assets/lib/topojson-client.min.js"></script>
 <script src="assets/lib/gsap.min.js"></script>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="30">
-  <div id="world" class="clip" data-start="0" data-duration="30" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="43" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
     <canvas id="gl" width="1080" height="1920"></canvas>
   </div>
-  <div id="ui" class="clip ui" data-start="0" data-duration="30" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+  <div id="ui" class="clip ui" data-start="0" data-duration="43" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
     <div id="vig" class="el"></div>
     <div id="shade" class="el"></div>
     <div id="warm" class="el"></div>
@@ -124,12 +133,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c;font-fam
     <div id="note" class="el"><i></i><span>±2 km je. Pindah sebelah.</span></div>
     <div id="card" class="el"></div>
     <div id="photo" class="el"><img src="assets/photos/labis.jpg"><div class="cap">Kemas barang lagi.<span>LABIS · 2024</span></div></div>
+    <div id="byebg" class="el"></div>
+    <div id="bye" class="el"><div class="k">AND NOW…</div><div class="a">GOODBYE,</div><div class="b"><svg class="flag" viewBox="0 0 28 14"><g id="st"></g></svg>MALAYSIA.</div><div class="c">10 TAHUN · 5 RUMAH · 2 NEGERI</div></div>
     <div id="tease" class="el"><div class="k">KELUAR NEGARA</div><div class="a">…dan rumah ke-6?</div></div>
     <div id="end" class="el"><div class="k">RUMAH #6 · 2026</div><div class="a">6 DAH.</div><div class="b">Lagi <em>4</em> sebelum 40.</div><div class="ln"></div></div>
     <div id="barT" class="el bar"></div><div id="barB" class="el bar"></div>
     <div id="fade" class="el"></div>
   </div>
-  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="30" data-track-index="2" data-volume="0.9"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="43" data-track-index="2" data-volume="0.9"></audio>
 </div>
 
 <script>
@@ -143,7 +154,7 @@ import * as THREE from "./assets/lib/three.module.min.js";
 
 const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
 const SCALE = Number(vars.previewScale) || 1;
-const DURATION = 30;
+const DURATION = 43, STORY = 33, SPD = DURATION / STORY; // real seconds per story second (slower pace)
 const W = 1080, H = 1920, D = Math.PI / 180;
 await Promise.all(["400 40px Inter", "600 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono"].map((f) => document.fonts.load(f)));
 
@@ -175,7 +186,7 @@ HOMES.forEach((h) => { h.x = X(h.lon); h.z = Z(h.lat); h.c = h.gold ? GOLD : ACC
 
 const T = {
   hookIn: 0.2, h1: 3.0, go2: 5.6, h2: 7.05, go3: 8.6, h3: 9.35, go4: 11.4, h4: 14.35, go5: 15.6, h5: 16.75,
-  tease: 18.9, fly: 20.0, land: 23.9, h6: 24.55, end: 26.2,
+  bye: 18.9, tease: 21.9, fly: 23.0, land: 26.9, h6: 27.55, end: 29.2,
 };
 const LEGS = [
   { a: 0, b: 1, t0: T.go2, t1: T.h2 - 0.1, bend: 0.14 },
@@ -346,14 +357,16 @@ const K = [
   [16.2, 102.93, 2.45, 70, 42, -4],
   [16.9, 103.02, 2.386, 44, 48, 2],
   [18.4, 103.02, 2.386, 38, 50, 8],
-  [20.3, 106.2, -1.5, 2300, 22, 0],
-  [22.4, 112.4, -5.6, 1300, 28, 0],
-  [23.4, 114.4, -7.8, 420, 34, -4],
-  [24.0, 115.15, -8.45, 120, 42, -8],
-  [24.9, 115.262, -8.52, 42, 50, -10],
-  [26.1, 115.262, -8.52, 36, 53, 10],
-  [27.8, 108.9, -1.2, 5400, 10, 0],
-  [30.0, 108.9, -1.2, 5100, 10, 0],
+  [20.3, 102.6, 3.9, 1650, 18, 0],
+  [21.8, 102.75, 3.7, 1450, 20, 0],
+  [23.3, 106.2, -1.5, 2300, 22, 0],
+  [25.4, 112.4, -5.6, 1300, 28, 0],
+  [26.4, 114.4, -7.8, 420, 34, -4],
+  [27.0, 115.15, -8.45, 120, 42, -8],
+  [27.9, 115.262, -8.52, 42, 50, -10],
+  [29.1, 115.262, -8.52, 36, 53, 10],
+  [30.8, 108.9, -1.2, 5400, 10, 0],
+  [33.1, 108.9, -1.2, 5100, 10, 0],
 ];
 function camAt(t) {
   let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
@@ -362,7 +375,7 @@ function camAt(t) {
   const lz = Math.abs(Math.log(b[3] / a[3])) > 1.5 ? (b[3] > a[3] ? Math.pow(k, 0.55) : Math.pow(k, 2.2)) : k;
   return { lon: lerp(a[1], b[1], lz), lat: lerp(a[2], b[2], lz), dist, tilt: lerp(a[4], b[4], k), head: lerp(a[5], b[5], k) };
 }
-const ZP = [[T.h1, -0.07], [T.h2, -0.07], [T.h3, -0.08], [T.h4, -0.08], [T.h5, -0.07], [T.h6, -0.1], [T.tease, 0.06]];
+const ZP = [[T.h1, -0.07], [T.h2, -0.07], [T.h3, -0.08], [T.h4, -0.08], [T.h5, -0.07], [T.h6, -0.1], [T.bye, 0.08], [T.tease, 0.05]];
 function setCam(t) {
   const c = camAt(t);
   let z = 1; for (const [tp, a] of ZP) { const d = t - tp; if (d > 0 && d < 1.8) z *= 1 + a * (d < 0.3 ? eout(d / 0.3) : 1 - ease((d - 0.3) / 1.5)); }
@@ -398,16 +411,39 @@ const distEls = LEGS.map((L) => { const d = document.createElement("div"); d.cla
 $("segs").innerHTML = Array.from({ length: 10 }, () => "<i></i>").join("");
 const segs = [...$("segs").children];
 const cards = HOMES.map((h) => { const d = document.createElement("div"); d.className = "cd" + (h.gold ? " gold" : ""); d.style.setProperty("--c", h.c); d.style.opacity = 0;
-  d.innerHTML = `<div class="ac"></div><div class="num"><small>RUMAH</small><b>${pad(h.n)}</b></div><div class="tx"><div class="nm">${h.name}</div><div class="ar">${h.area}</div></div><div class="yr">${h.yr}</div>${h.gold ? '<div class="shine"></div>' : ""}`;
+  d.innerHTML = `<div class="ac"></div><div class="num"><small>RUMAH</small><b>${pad(h.n)}</b></div><div class="tx"><div class="nm">${h.name}</div><div class="ar">${h.area}</div></div><div class="yr"><small>TAHUN</small><b>${h.yr}</b></div>${h.gold ? '<div class="shine"></div>' : ""}`;
   $("card").appendChild(d); return d; });
 const plane = $("planeIcon");
+// Jalur Gemilang (simplified) for the goodbye beat
+(() => {
+  let g = ""; for (let i = 0; i < 14; i++) g += `<rect x="0" y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`;
+  g += `<rect x="0" y="0" width="14" height="8" fill="#010066"/><circle cx="5.6" cy="4" r="3" fill="#fc0"/><circle cx="6.4" cy="4" r="2.55" fill="#010066"/>`;
+  let st = ""; for (let i = 0; i < 28; i++) { const r = i % 2 ? 0.95 : 2.3, a = i / 28 * Math.PI * 2 - Math.PI / 2; st += `${(10.3 + Math.cos(a) * r).toFixed(2)},${(4 + Math.sin(a) * r).toFixed(2)} `; }
+  g += `<polygon points="${st}" fill="#fc0"/>`; $("st").innerHTML = g;
+})();
+// glowing Malaysia shape for the goodbye beat
+const MYGLOW = (() => {
+  const R = { lon0: 98, lon1: 121, lat0: -1, lat1: 9 }, ppd = 120;
+  const c = document.createElement("canvas"); c.width = (R.lon1 - R.lon0) * ppd; c.height = (R.lat1 - R.lat0) * ppd;
+  const ctx = c.getContext("2d"); const ox = (lo) => (lo - R.lon0) * ppd, oy = (la) => (R.lat1 - la) * ppd;
+  const f = countries.find((f) => +f.id === 458); const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const path = () => { ctx.beginPath(); for (const p of polys) for (const r of p) { r.forEach(([lo, la], i) => (i ? ctx.lineTo(ox(lo), oy(la)) : ctx.moveTo(ox(lo), oy(la)))); ctx.closePath(); } };
+  path(); ctx.fillStyle = "rgba(255,181,71,.22)"; ctx.fill();
+  ctx.lineJoin = "round"; ctx.shadowColor = "rgba(255,190,90,1)"; ctx.shadowBlur = 30;
+  ctx.strokeStyle = "rgba(255,200,110,.9)"; ctx.lineWidth = 7; ctx.stroke(); ctx.shadowBlur = 0; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const geo = new THREE.PlaneGeometry((R.lon1 - R.lon0) * KM, (R.lat1 - R.lat0) * KM); geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+  m.position.set(X((R.lon0 + R.lon1) / 2), 0, Z((R.lat0 + R.lat1) / 2)); m.renderOrder = 9; scene.add(m); return m;
+})();
 
 const fx = $("fx").getContext("2d");
 const SP = Array.from({ length: 46 }, (_, i) => { const r = rng(900 + i); return { a: r() * Math.PI * 2, d: 80 + r() * 320, s: 2 + r() * 5, ph: r() * 6, sp: 0.3 + r() * 0.7 }; });
 
 // ---------- per-frame ----------
-const goldK = (t) => clamp((t - 21.4) / 2.2) * clamp((29.5 - t) / 1.5);
-function renderAt(t) {
+const goldK = (t) => clamp((t - 24.4) / 2.2) * clamp((32.5 - t) / 1.5);
+function renderAt(tr) {
+  const t = tr / SPD;
   const dist = setCam(t);
   const far = clamp((Math.log(dist) - Math.log(180)) / (Math.log(450) - Math.log(180)));
 
@@ -420,7 +456,8 @@ function renderAt(t) {
     const p = t - homeAt[i]; const on = p > 0;
     const s = dist * 0.016 * (h.gold ? 1.3 : 1);
     h.g.visible = on; h.g.scale.set(s, 1, s);
-    const k = eout5(p / 0.5), fade = 1 - far * 0.85;
+    const byeK = win(t, T.bye + 0.3, T.tease - 0.2, 0.3, 0.4); const k = eout5(p / 0.5), fade = (1 - far * 0.85) * (1 - 0.85 * byeK);
+    h.core.material.opacity = h.ringO.material.opacity = 1 - 0.8 * byeK;
     h.core.scale.setScalar(Math.max(1e-3, k)); h.ringO.scale.setScalar(Math.max(1e-3, k));
     h.glow.material.uniforms.op.value = k * fade * (0.8 + 0.2 * Math.sin(t * 3));
     h.pulses.forEach((pl, j) => { const ph = ((p * 0.65 + j / 3) % 1); pl.scale.setScalar(0.6 + ph * 3.2); pl.material.opacity = (1 - ph) * 0.7 * k * fade; });
@@ -438,7 +475,7 @@ function renderAt(t) {
   CL.forEach((cl, i) => {
     const a = HOMES[cl.ids[0]], b = HOMES[cl.ids[cl.ids.length - 1]];
     const q = proj((a.x + b.x) / 2, 0, (a.z + b.z) / 2);
-    dotEls[i].style.cssText = `left:${q.x}px;top:${q.y - 44}px;opacity:${t > homeAt[cl.ids[0]] ? far : 0}`;
+    dotEls[i].style.cssText = `left:${q.x}px;top:${q.y - 44}px;opacity:${(t > homeAt[cl.ids[0]] ? far : 0) * (1 - win(t, T.bye + 0.3, T.tease - 0.2, 0.3, 0.4))}`;
   });
 
   // routes
@@ -474,12 +511,14 @@ function renderAt(t) {
     head.visible = false;
   } else plane.style.opacity = 0;
 
+  const myk = win(t, T.bye + 0.4, T.tease + 0.6, 0.8, 0.8);
+  MYGLOW.material.opacity = myk * (0.85 + 0.15 * Math.sin(t * 4)); MYGLOW.visible = myk > 0;
   renderer.render(scene, camera);
 
   LABELS.forEach(([, la, lo, , d0, d1], i) => {
     const q = proj(X(lo), 0, Z(la));
     const o = Math.min(clamp((Math.log(dist) - Math.log(d0)) / 0.4), clamp((Math.log(d1) - Math.log(dist)) / 0.4));
-    lblEls[i].style.cssText = `left:${q.x}px;top:${q.y}px;opacity:${0.9 * o * (q.ok ? 1 : 0) * clamp((t - 2.4) / 0.4)}`;
+    lblEls[i].style.cssText = `left:${q.x}px;top:${q.y}px;opacity:${0.9 * o * (q.ok ? 1 : 0) * clamp((t - 2.4) / 0.4) * (1 - win(t, T.bye + 0.3, T.tease - 0.2, 0.3, 0.4))}`;
   });
 
   // hook (clean, typographic)
@@ -498,7 +537,7 @@ function renderAt(t) {
   $("credit").style.opacity = clamp((T.end + 0.2 - t) / 0.3);
 
   // lower thirds
-  const leave = [T.go2, T.go3, T.go4, T.go5, T.tease - 0.25, T.end];
+  const leave = [T.go2, T.go3, T.go4, T.go5, T.bye - 0.2, T.end];
   cards.forEach((c, i) => {
     const a = homeAt[i] + 0.35, b = leave[i];
     const k = eout5((t - a) / 0.6), o = win(t, a, b, 0.25, 0.25);
@@ -512,16 +551,23 @@ function renderAt(t) {
   nt.style.transform = `translateX(${-30 * (1 - eout5((t - na) / 0.5))}px)`;
 
   // photo at Labis
-  const ph = $("photo"), pa = T.h5 + 0.6, pb = T.tease - 0.15;
+  const ph = $("photo"), pa = T.h5 + 0.6, pb = T.bye - 0.1;
   const pk = eout5((t - pa) / 0.7);
   ph.style.opacity = win(t, pa, pb + 0.35, 0.2, 0.35);
   ph.style.transform = `translateY(${40 * (1 - pk) - 40 * clamp((t - pb) / 0.35)}px) rotate(${lerp(6, 3, pk)}deg) scale(${lerp(0.94, 1, pk)})`;
+
+  // goodbye Malaysia
+  const by = $("bye"), bu = t - T.bye, bc = by.children;
+  by.style.opacity = win(t, T.bye, T.tease - 0.15, 0.2, 0.4); $("byebg").style.opacity = win(t, T.bye + 0.5, T.tease - 0.1, 0.5, 0.4);
+  const rise3 = (el, t0, dy) => { const k = eout5((bu - t0) / 0.6); el.style.opacity = clamp((bu - t0) / 0.25); el.style.transform = `translateY(${dy * (1 - k)}px)`; el.style.clipPath = `inset(-20% 0 ${(1 - k) * 100}% 0)`; };
+  rise3(bc[0], 0.2, 20); rise3(bc[1], 0.75, 80); rise3(bc[2], 1.1, 80); rise3(bc[3], 1.7, 20);
+  by.style.transform = `scale(${1 + 0.03 * clamp(bu / 3)})`;
 
   // tease + cinematic
   const te = $("tease"); te.style.opacity = win(t, T.tease, T.fly + 1.2, 0.35, 0.45);
   te.children[0].style.opacity = clamp((t - T.tease) / 0.3); te.children[1].style.opacity = clamp((t - T.tease - 0.25) / 0.35);
   te.style.transform = `scale(${1.04 - 0.04 * eout((t - T.tease) / 2)})`;
-  const cine = clamp((t - (T.tease - 0.3)) / 0.7) * clamp((T.end + 0.8 - t) / 0.7);
+  const cine = clamp((t - (T.bye - 0.2)) / 0.7) * clamp((T.end + 0.8 - t) / 0.7);
   $("barT").style.transform = $("barB").style.transform = `scaleY(${ease(cine)})`;
   const g = goldK(t);
   $("warm").style.opacity = g; $("flare").style.opacity = 0.75 * g; $("flare").style.transform = `scale(${1 + 0.04 * Math.sin(t * 0.8)})`;
@@ -545,7 +591,7 @@ function renderAt(t) {
   en.style.opacity = clamp(eu / 0.3);
   const rise2 = (el, t0, dy) => { const k = eout5((eu - t0) / 0.6); el.style.opacity = clamp((eu - t0) / 0.25); el.style.transform = `translateY(${dy * (1 - k)}px)`; };
   rise2(ec[0], 0, 20); rise2(ec[1], 0.15, 60); rise2(ec[2], 0.5, 30); ec[3].style.width = `${eout5((eu - 0.8) / 0.8) * 300}px`;
-  $("fade").style.opacity = clamp((t - (DURATION - 0.4)) / 0.4);
+  $("fade").style.opacity = clamp((t - (STORY - 0.35)) / 0.3);
 }
 window.__renderAt = renderAt;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));

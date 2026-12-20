@@ -1,11 +1,12 @@
-"""Synth SFX track for the film (every sound on a visible event). -> assets/sfx.wav (48 kHz stereo, 30 s)"""
+"""Synth SFX track for the film (every sound on a visible event). -> assets/sfx.wav (48 kHz stereo, 43 s)"""
 import numpy as np, wave, os
-SR = 48000; DUR = 30.0; N = int(SR * DUR)
+SR = 48000; DUR = 43.0; SPD = 43 / 33  # story seconds -> real seconds
+N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(3)
-T = dict(h1=3.0, go2=5.6, h2=7.05, go3=8.6, h3=9.35, go4=11.4, h4=14.35, go5=15.6, h5=16.75, tease=18.9, morph=19.5, fly=20.0, land=23.9, h6=24.55, end=26.2)
+T = dict(h1=3.0, go2=5.6, h2=7.05, go3=8.6, h3=9.35, go4=11.4, h4=14.35, go5=15.6, h5=16.75, bye=18.9, tease=21.9, morph=22.5, fly=23.0, land=26.9, h6=27.55, end=29.2)
 def add(sig, t, gain=1.0, pan=0.0):
-    i = int(t * SR); sig = sig[: max(0, N - i)]
+    i = int(t * SPD * SR); sig = sig[: max(0, N - i)]
     L[i:i + len(sig)] += sig * gain * (1 - max(0, pan)); R[i:i + len(sig)] += sig * gain * (1 + min(0, pan))
 def env(n, a=0.005, r=0.2):
     t = np.arange(n) / SR; e = np.minimum(1, t / a) * np.exp(-t / r); return e
@@ -81,13 +82,15 @@ add(whoosh(1.3, 150, 1500), 1.7, 0.5)                                  # dive
 for i, h in enumerate(["h1", "h2", "h3", "h4", "h5"]):
     add(blip(990), T[h], 0.55); add(boom()[: int(0.8 * SR)], T[h], 0.25); add(blip(1320), T[h] + 0.4, 0.25)
 for a, b in [("go2", "h2"), ("go3", "h3"), ("go4", "h4"), ("go5", "h5")]:
-    add(whoosh(T[b] - T[a] + 0.2, 200, 2500), T[a] - 0.1, 0.35)
+    add(whoosh((T[b] - T[a] + 0.2) * SPD, 200, 2500), T[a] - 0.1, 0.35)
 add(whoosh(1.0, 150, 2000), 11.3, 0.5); add(whoosh(0.8, 300, 2500), 13.7, 0.4)
 add(blip(1500), T["h3"] + 0.4, 0.2)
 add(whoosh(0.5, 400, 3000), T["h5"] + 0.6, 0.3); add(blip(2200), T["h5"] + 0.7, 0.2)   # photo in
-add(riser(1.6), T["tease"] - 1.6, 0.55); add(boom(), T["tease"], 0.9)
-add(jet(T["land"] - T["fly"] + 0.6), T["fly"] - 0.2, 0.5); add(pad_(9.0), T["tease"] + 0.2, 0.35)
-add(whoosh(1.6, 150, 1500), 23.0, 0.45)
+add(blip(660), T["bye"] + 0.2, 0.35); add(whoosh(1.6, 150, 1500), T["bye"] - 0.3, 0.5)
+add(boom(), T["bye"] + 0.75, 0.9); add(blip(990), T["bye"] + 1.1, 0.3); add(pad_(5.0, (196, 247, 294, 392)), T["bye"] + 0.6, 0.3)
+add(riser(1.8), T["tease"] - 1.4, 0.5); add(boom(), T["tease"], 0.7)
+add(jet((T["land"] - T["fly"] + 0.6) * SPD), T["fly"] - 0.2, 0.5); add(pad_(10.0), T["tease"] + 0.2, 0.35)
+add(whoosh(1.6, 150, 1500), 26.0, 0.45)
 add(chime(), T["h6"], 0.55); add(shimmer(2.5), T["h6"] + 0.1, 0.4); add(boom(), T["h6"], 0.5)
 add(whoosh(1.4, 150, 1800), T["end"], 0.4); add(boom(), T["end"] + 1.3, 0.6); add(blip(880), T["end"] + 1.3, 0.3)
 
