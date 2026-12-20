@@ -45,12 +45,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2f4a;font-fam
 .dot span{font:800 30px Mont;color:#fff;background:var(--c);padding:6px 14px 5px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 
 /* hook */
-#hook{left:0;right:0;top:330px;text-align:center}
+#hook{left:0;right:0;top:300px;text-align:center}
 #hook .a{font:800 220px/0.9 Mont;color:#ffd84a;-webkit-text-stroke:10px #173b57;paint-order:stroke fill;letter-spacing:-4px;
  text-shadow:0 14px 0 #173b57}
 #hook .b{display:inline-block;margin-top:18px;font:800 76px Mont;color:#173b57;background:#fff;padding:14px 34px 10px;border-radius:24px;
  box-shadow:0 12px 0 #173b57}
-#hook .c{margin-top:30px;font:600 34px Lexend;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+#hook .k{display:inline-block;font:800 54px Mont;color:#fff;background:#ff6b5b;padding:10px 28px 6px;border-radius:18px;transform:rotate(-4deg);box-shadow:0 8px 0 #173b57;margin-bottom:22px}
+#hook .c{margin-top:34px;font:800 70px Mont;color:#fff;-webkit-text-stroke:6px #173b57;paint-order:stroke fill;text-shadow:0 8px 0 #173b57}
 
 /* counter */
 #counter{right:60px;top:236px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:40px;padding:12px 24px 12px 14px;
@@ -110,7 +111,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2f4a;font-fam
     <div id="badges" class="el" style="inset:0"></div>
     <canvas id="fx" width="1080" height="1920"></canvas>
     <div id="vig" class="el"></div>
-    <div id="hook" class="el"><div class="a">6 KALI</div><div class="b">PINDAH RUMAH</div><div class="c">jom tengok perjalanan kami</div></div>
+    <div id="hook" class="el"><div class="k">TARGET:</div><div class="a">10 KALI</div><div class="b">PINDAH RUMAH</div><div class="c">BEFORE 40s 😂</div></div>
     <div id="counter" class="el"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></div><div class="n" id="cn">1<small>/6</small></div><div class="pips" id="pips"></div></div>
     <div id="card" class="el"></div>
     <div id="quip" class="el"><div class="q">pindah sebelah je pun 😂</div><div class="t"></div></div>
@@ -367,7 +368,7 @@ function along(L, u) { const f = clamp(u) * (L.pts.length - 1), i = Math.min(L.p
 const K = [
   [0.0, 102.9, 3.3, 1150, 16, 0],
   [1.5, 102.6, 3.3, 950, 20, 0],
-  [2.3, 101.70, 3.06, 120, 30, -4],
+  [2.6, 101.70, 3.06, 120, 30, -4],
   [3.0, 101.65, 3.035, 34, 46, -8],
   [5.4, 101.65, 3.035, 27, 48, -12],
   [6.3, 101.73, 3.01, 46, 44, -6],
@@ -512,11 +513,13 @@ function renderAt(t) {
   });
 
   // hook
-  const hk = $("hook"), hu = t - T.hookIn;
-  hk.style.opacity = Math.min(clamp(hu / 0.15), clamp((2.5 - t) / 0.3));
-  hk.children[0].style.transform = `scale(${lerp(1.8, 1, back(hu / 0.45))}) rotate(${-4 * (1 - eout(hu / 0.5))}deg)`;
-  hk.children[1].style.transform = `translateY(${60 * (1 - back((hu - 0.25) / 0.45))}px)`; hk.children[1].style.opacity = clamp((hu - 0.25) / 0.15);
-  hk.children[2].style.opacity = clamp((hu - 0.7) / 0.3);
+  const hk = $("hook"), hu = t - T.hookIn, hc = hk.children;
+  hk.style.opacity = Math.min(clamp(hu / 0.12), clamp((2.6 - t) / 0.3));
+  hc[0].style.opacity = clamp(hu / 0.1); hc[0].style.transform = `rotate(-4deg) scale(${back(hu / 0.35)})`;
+  const ha = hu - 0.25; hc[1].style.opacity = clamp(ha / 0.1);
+  hc[1].style.transform = `scale(${lerp(1.8, 1, back(ha / 0.45))}) rotate(${-4 * (1 - eout(ha / 0.5))}deg)`;
+  hc[2].style.transform = `translateY(${60 * (1 - back((hu - 0.5) / 0.45))}px)`; hc[2].style.opacity = clamp((hu - 0.5) / 0.15);
+  hc[3].style.opacity = clamp((hu - 0.85) / 0.12); hc[3].style.transform = `scale(${lerp(1.6, 1, back((hu - 0.85) / 0.4))})`;
 
   // counter
   let n = 0; homeAt.forEach((ta) => { if (t > ta) n++; });
