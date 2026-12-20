@@ -1,0 +1,90 @@
+[
+ {
+  "name": "base",
+  "lon0": 90.0,
+  "lon1": 128.0,
+  "lat0": -18.0,
+  "lat1": 14.0,
+  "order": 1
+ },
+ {
+  "name": "semenanjung",
+  "lon0": 99.5,
+  "lon1": 105.0,
+  "lat0": 0.5,
+  "lat1": 7.0,
+  "order": 2
+ },
+ {
+  "name": "jawa-bali",
+  "lon0": 110.5,
+  "lon1": 117.5,
+  "lat0": -10.0,
+  "lat1": -5.5,
+  "order": 2
+ },
+ {
+  "name": "kl-johor",
+  "lon0": 101.1,
+  "lon1": 103.5,
+  "lat0": 1.9,
+  "lat1": 3.6,
+  "order": 3
+ },
+ {
+  "name": "klang",
+  "lon0": 101.3,
+  "lon1": 102.05,
+  "lat0": 2.7,
+  "lat1": 3.35,
+  "order": 4
+ },
+ {
+  "name": "segamat-labis",
+  "lon0": 102.55,
+  "lon1": 103.25,
+  "lat0": 2.15,
+  "lat1": 2.75,
+  "order": 4
+ },
+ {
+  "name": "bali",
+  "lon0": 114.35,
+  "lon1": 115.85,
+  "lat0": -9.0,
+  "lat1": -7.95,
+  "order": 4
+ },
+ {
+  "name": "kinrara-kajang",
+  "lon0": 101.56,
+  "lon1": 101.9,
+  "lat0": 2.93,
+  "lat1": 3.1,
+  "order": 5
+ },
+ {
+  "name": "segamat",
+  "lon0": 102.75,
+  "lon1": 102.91,
+  "lat0": 2.44,
+  "lat1": 2.6,
+  "order": 5
+ },
+ {
+  "name": "labis",
+  "lon0": 102.95,
+  "lon1": 103.09,
+  "lat0": 2.31,
+  "lat1": 2.46,
+  "order": 5
+ },
+ {
+  "name": "ubud",
+  "lon0": 115.17,
+  "lon1": 115.35,
+  "lat0": -8.62,
+  "lat1": -8.42,
+  "order": 5
+ }
+]
