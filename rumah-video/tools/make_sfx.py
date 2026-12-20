@@ -59,22 +59,37 @@ def shimmer(d):
         y[s:s + len(tt)] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.08) * 0.12
     return y
 
-# hook: slam per line
-for k, tt in enumerate([0.2, 0.45, 0.7, 1.05]): add(thump() if k == 1 else pop(400 + 120 * k), tt, 0.9 if k == 1 else 0.5)
-add(whoosh(1.2, 200, 2000), 1.6, 0.55)                      # dive to Puchong
-for i, h in enumerate(["h1", "h2", "h3", "h4", "h5"]):         # house pops + badge + card
-    add(boing(260 + 40 * i), T[h], 0.6); add(pop(900), T[h] + 0.15, 0.35); add(pop(650), T[h] + 0.3, 0.3)
+def blip(f=880):   # clean UI tick: short sine + soft sub
+    d = 0.35; n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) * np.exp(-t / 0.05) * 0.6 + np.sin(2 * np.pi * f / 4 * t) * np.exp(-t / 0.12) * 0.5) * np.minimum(1, t / 0.002)
+def riser(d):
+    n = int(d * SR); t = np.arange(n) / SR; x = noise(d); k = t / d
+    y = (x - lp(x, 600)) * k ** 2 * 0.5 + np.sin(2 * np.pi * np.cumsum(200 + 600 * k ** 2) / SR) * k ** 3 * 0.25
+    return y * np.minimum(1, (d - t) / 0.02)
+def boom():
+    d = 2.5; n = int(d * SR); t = np.arange(n) / SR
+    fr = 38 + 60 * np.exp(-t / 0.08); y = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t / 0.9)
+    return y + lp(noise(d), 200) * np.exp(-t / 0.3) * 1.5
+def pad_(d, fs=(220, 277, 330, 440)):
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for f in fs: y += np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * 0.3 * t)) * 0.18
+    return y * np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.0)
+
+for k, tt in enumerate([0.2, 0.35, 0.55, 0.9]): add(blip(660 + 110 * k), tt, 0.35)
+add(boom(), 0.35, 0.45)
+add(whoosh(1.3, 150, 1500), 1.7, 0.5)                                  # dive
+for i, h in enumerate(["h1", "h2", "h3", "h4", "h5"]):
+    add(blip(990), T[h], 0.55); add(boom()[: int(0.8 * SR)], T[h], 0.25); add(blip(1320), T[h] + 0.4, 0.25)
 for a, b in [("go2", "h2"), ("go3", "h3"), ("go4", "h4"), ("go5", "h5")]:
-    add(engine(T[b] - T[a] + 0.2), T[a] - 0.1, 0.35); add(honk(), T[a] - 0.05, 0.6)
-add(whoosh(1.0, 200, 3000), 11.3, 0.6); add(whoosh(0.8, 300, 2500), 13.7, 0.5)  # zoom out / punch in
-add(pop(500), T["h3"] + 0.2, 0.5); add(boing(520), T["h3"] + 0.25, 0.4)          # quip
-add(whoosh(0.5, 400, 3000), T["h5"] + 0.55, 0.45); add(pop(300), T["h5"] + 1.0, 0.4)  # polaroid in
-add(whoosh(0.5, 300, 2000), T["tease"] - 0.05, 0.4)
-add(thump(), T["tease"], 0.8)                                  # cinematic hit
-add(pop(1200), T["morph"], 0.4); add(jet(T["land"] - T["fly"] + 0.6), T["fly"] - 0.2, 0.55)
-add(whoosh(1.6, 150, 1500), 23.0, 0.5)
-add(chime(), T["h6"], 0.7); add(shimmer(2.5), T["h6"] + 0.1, 0.6); add(thump(), T["h6"], 0.5)
-add(whoosh(1.4, 150, 1800), T["end"], 0.45); add(thump(), T["end"] + 1.4, 0.6); add(pop(700), T["end"] + 1.9, 0.4)
+    add(whoosh(T[b] - T[a] + 0.2, 200, 2500), T[a] - 0.1, 0.35)
+add(whoosh(1.0, 150, 2000), 11.3, 0.5); add(whoosh(0.8, 300, 2500), 13.7, 0.4)
+add(blip(1500), T["h3"] + 0.4, 0.2)
+add(whoosh(0.5, 400, 3000), T["h5"] + 0.6, 0.3); add(blip(2200), T["h5"] + 0.7, 0.2)   # photo in
+add(riser(1.6), T["tease"] - 1.6, 0.55); add(boom(), T["tease"], 0.9)
+add(jet(T["land"] - T["fly"] + 0.6), T["fly"] - 0.2, 0.5); add(pad_(9.0), T["tease"] + 0.2, 0.35)
+add(whoosh(1.6, 150, 1500), 23.0, 0.45)
+add(chime(), T["h6"], 0.55); add(shimmer(2.5), T["h6"] + 0.1, 0.4); add(boom(), T["h6"], 0.5)
+add(whoosh(1.4, 150, 1800), T["end"], 0.4); add(boom(), T["end"] + 1.3, 0.6); add(blip(880), T["end"] + 1.3, 0.3)
 
 # quiet before tease: duck everything from h5+1.6 .. tease
 st = np.stack([L, R], 1); pk = np.abs(st).max(); st = st / pk * 0.85
