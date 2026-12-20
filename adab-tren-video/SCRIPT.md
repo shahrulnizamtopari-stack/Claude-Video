@@ -1,3 +1,26 @@
+# Skrip VO: draf 2 "Bukan Trampolin" (hook kaw, santai, ada lawak)
+
+Rangka storyboard sama (Merah Biru, templat 10 item). Yang berubah: hook buka dengan RM50 bilion + "trampolin",
+punchline tiap item lebih kelakar, ending "jangan tunggu kena tegur".
+Anggaran ~175 patah perkataan, lebih kurang 60–65 saat (10 item memang makan masa).
+
+## Versi satu perenggan (untuk Cartesia / ElevenLabs)
+
+Lima puluh bilion ringgit… bina ECRL. Ada budak, guna jadi trampolin. Mak ayah rakam, gelak, upload. Comel kan? Tapi penumpang sebelah… tengah tarik nafas panjang, istighfar dalam hati. Okey. Sebelum kau pulak yang masuk TikTok orang, ni sepuluh benda jangan buat dalam tren. Satu. Pusing kerusi sesuka hati. Kau bukan bos, ni bukan kerusi pejabat. Dua. Duduk ikut nombor tiket. Jangan sampai tuan kerusi kena merayu, macam minta hutang. Tiga. Biar anak lompat atas kerusi, siap pakai kasut. Ni tren, bukan taman permainan. Empat. Tertumpah air? Lap. Jangan tinggal kejutan basah untuk orang lepas kau. Lima. Calit tahi hidung kat kerusi. Bro… tisu dah lama wujud. Enam. Sembang kuat-kuat. Satu gerabak tak perlu tahu masalah kau dengan mak mertua. Tujuh. Jalan ulang-alik sampai orang tak boleh lalu. Ni bukan waktu melawat wad. Lapan. Lepas makan, jangan tinggal lantai macam lepas kenduri kahwin. Sembilan. Tengok drama tanpa fon telinga. Kami tak nak tahu siapa curang dengan siapa. Sepuluh. Letak kaki atas kerusi. Tu tempat punggung orang, bukan tempat tapak kaki kau. Budak memang teruja, biasa la tu. Tapi yang dewasa kena ajar. Jangan tunggu orang lain tegur, lepas tu kita pulak yang merajuk. Tren dah bertaraf dunia. Adab pun, biar setaraf. Hantar kat group family, sebelum cuti ni naik ECRL.
+
+## Perubahan babak (draf 2)
+- **01 Hook:** "RM50 BILION" putih besar mengira naik, lepas tu jubin kerusi biru dengan budak melompat dan pill merah "BUKAN TRAMPOLIN" hentak masuk (bunyi boing + hit).
+- **02:** "MAK AYAH: COMEL 😂" jadi pill biru "MAK AYAH: COMEL", penumpang sebelah dengan pill merah "ISTIGHFAR…".
+- **03:** "Sebelum kau masuk TikTok orang": bingkai telefon merah dengan titik REC kejap, lepas tu "10".
+- Punchline pill tiap item ikut ayat baharu (BUKAN BOS · MACAM MINTA HUTANG · BUKAN TAMAN PERMAINAN · KEJUTAN BASAH · TISU DAH WUJUD · BUKAN HAL MAK MERTUA · BUKAN MELAWAT WAD · BUKAN KENDURI KAHWIN · KAMI TAK NAK TAHU · TEMPAT PUNGGUNG ORANG).
+- **Ending:** baris "jangan tunggu orang tegur" atas jubin ✕→✓, lepas tu kad Group Family + "HANTAR KAT GROUP FAMILY ↓".
+
+## Semakan fakta tambahan (draf 2)
+- ✅ RM50.27 bilion = kos pembinaan ECRL (Loke di Parlimen; RTM, The Star, The Edge), sama macam `ecrl-video/`.
+- ⚠️ "Mak ayah rakam, gelak, upload": dramatisasi dari kapsyen Public Health Malaysia ("berkongsi gelagat anaknya"), bukan laporan.
+
+---
+
 # Skrip VO: "Adab Pun Biar Setaraf" (draf 1, style MERAH BIRU)
 
 Sumber: poster dan kapsyen **Public Health Malaysia** ("Kereta api bertaraf dunia, adab pun biar setaraf",
