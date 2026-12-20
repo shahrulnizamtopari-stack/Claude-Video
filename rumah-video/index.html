@@ -60,7 +60,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2f4a;font-fam
 #counter .n{font:800 40px Mont;color:#173b57}
 #counter .n small{font:800 28px Mont;color:#8aa3b3}
 #counter .pips{display:flex;gap:6px;margin-left:4px}
-#counter .pips i{width:14px;height:14px;border-radius:50%;background:#dbe6ec}
+#counter .pips i{width:11px;height:11px;border-radius:50%;background:#dbe6ec}
 
 /* house card */
 #card{left:50%;top:1300px;width:860px;transform:translateX(-50%)}
@@ -91,7 +91,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2f4a;font-fam
 /* end */
 #end{left:0;right:0;top:1380px;text-align:center}
 #end .a{font:800 150px/0.95 Mont;color:#fff3c4;letter-spacing:-3px;text-shadow:0 0 40px rgba(255,190,80,.8),0 8px 0 #5a3400}
-#end .b{margin-top:26px;font:600 40px Lexend;color:#fff;letter-spacing:6px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+#end .b{margin-top:26px;font:800 58px Mont;color:#fff;letter-spacing:1px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
 #fade{inset:0;background:#000;opacity:0}
 </style>
 <script src="assets/lib/topojson-client.min.js"></script>
@@ -112,11 +112,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d2f4a;font-fam
     <canvas id="fx" width="1080" height="1920"></canvas>
     <div id="vig" class="el"></div>
     <div id="hook" class="el"><div class="k">TARGET:</div><div class="a">10 KALI</div><div class="b">PINDAH RUMAH</div><div class="c">BEFORE 40s 😂</div></div>
-    <div id="counter" class="el"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></div><div class="n" id="cn">1<small>/6</small></div><div class="pips" id="pips"></div></div>
+    <div id="counter" class="el"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#fff"/></svg></div><div class="n" id="cn">1<small>/10</small></div><div class="pips" id="pips"></div></div>
     <div id="card" class="el"></div>
     <div id="quip" class="el"><div class="q">pindah sebelah je pun 😂</div><div class="t"></div></div>
     <div id="tease" class="el">…dan rumah ke-6?<span class="s">KELUAR NEGARA</span></div>
-    <div id="end" class="el"><div class="a">RUMAH<br>#6</div><div class="b">6 RUMAH · 1 PERJALANAN</div></div>
+    <div id="end" class="el"><div class="a">RUMAH<br>#6</div><div class="b">6 DAH… 4 LAGI 😂</div></div>
     <div id="credit" class="el">Imej satelit: Esri, Maxar, Earthstar Geographics</div>
     <div id="barT" class="el bar"></div><div id="barB" class="el bar"></div>
     <div id="fade" class="el"></div>
@@ -154,12 +154,12 @@ const X = (lon) => (lon - LON0) * KM, Z = (lat) => -(lat - LAT0) * KM;
 
 // ---------- the six homes ----------
 const HOMES = [
-  { n: 1, name: "Bandar Kinrara", area: "Puchong, Selangor", lat: 3.040, lon: 101.650, yr: "20XX", c: "#ff6b5b", roof: 0xff6b5b },
-  { n: 2, name: "Prima Saujana", area: "Kajang, Selangor", lat: 2.988, lon: 101.806, yr: "20XX", c: "#3fa9f5", roof: 0x3fa9f5 },
-  { n: 3, name: "Mutiara Heights", area: "Kajang, Selangor", lat: 3.006, lon: 101.786, yr: "20XX", c: "#8c6cf2", roof: 0x8c6cf2 },
-  { n: 4, name: "Bandar IOI Segamat", area: "Segamat, Johor", lat: 2.522, lon: 102.840, yr: "20XX", c: "#22b07d", roof: 0x22b07d },
-  { n: 5, name: "Perumahan Awam Labis", area: "Labis, Johor", lat: 2.385, lon: 103.021, yr: "20XX", c: "#ff9f1c", roof: 0xff9f1c },
-  { n: 6, name: "Bali", area: "Indonesia", lat: -8.515, lon: 115.262, yr: "20XX", c: "#f6c24a", roof: 0xf6c24a, gold: true },
+  { n: 1, name: "Bandar Kinrara", area: "Puchong, Selangor", lat: 3.040, lon: 101.650, yr: "2016", c: "#ff6b5b", roof: 0xff6b5b },
+  { n: 2, name: "Prima Saujana", area: "Kajang, Selangor", lat: 2.988, lon: 101.806, yr: "2018", c: "#3fa9f5", roof: 0x3fa9f5 },
+  { n: 3, name: "Mutiara Heights", area: "Kajang, Selangor", lat: 3.006, lon: 101.786, yr: "2020", c: "#8c6cf2", roof: 0x8c6cf2 },
+  { n: 4, name: "Bandar IOI Segamat", area: "Segamat, Johor", lat: 2.522, lon: 102.840, yr: "2024", c: "#22b07d", roof: 0x22b07d },
+  { n: 5, name: "Perumahan Awam Labis", area: "Labis, Johor", lat: 2.385, lon: 103.021, yr: "2024", c: "#ff9f1c", roof: 0xff9f1c },
+  { n: 6, name: "Bali", area: "Indonesia", lat: -8.515, lon: 115.262, yr: "2026", c: "#f6c24a", roof: 0xf6c24a, gold: true },
 ];
 HOMES.forEach((h) => { h.x = X(h.lon); h.z = Z(h.lat); });
 
@@ -430,7 +430,7 @@ const lblEls = LABELS.map(([t, , , cls]) => { const d = document.createElement("
 const badgeEls = HOMES.map((h) => { const d = document.createElement("div"); d.className = "badge" + (h.gold ? " gold" : ""); d.style.setProperty("--c", h.c); d.innerHTML = `<div class="b">${h.n}</div><div class="s"></div>`; $("badges").appendChild(d); return d; });
 const CL = [{ ids: [0, 1, 2], c: "#ff6b5b" }, { ids: [3, 4], c: "#22b07d" }, { ids: [5], c: "#f6c24a" }];
 const dotEls = CL.map((cl) => { const d = document.createElement("div"); d.className = "dot"; d.style.setProperty("--c", cl.c); d.innerHTML = `<i></i><span>${cl.ids.map((i) => i + 1).join(" · ")}</span>`; $("badges").appendChild(d); return d; });
-$("pips").innerHTML = HOMES.map(() => "<i></i>").join("");
+$("pips").innerHTML = Array.from({ length: 10 }, () => "<i></i>").join("");
 const pips = [...$("pips").children];
 const cards = HOMES.map((h) => { const d = document.createElement("div"); d.style.position = "absolute"; d.style.inset = "0"; d.style.opacity = 0;
   d.innerHTML = `<div class="cd${h.gold ? " gold" : ""}" style="--c:${h.c}"><div class="bx"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="${h.gold ? "#5a3400" : "#fff"}"/></svg><b>#${h.n}</b></div><div class="tx"><div class="k">RUMAH #${h.n}</div><div class="nm">${h.name}</div><div class="ar">${h.area}</div></div><div class="yr">${h.yr}</div>${h.gold ? '<div class="shine"></div>' : ""}</div>`;
@@ -524,7 +524,7 @@ function renderAt(t) {
   // counter
   let n = 0; homeAt.forEach((ta) => { if (t > ta) n++; });
   const ct = $("counter"); ct.style.opacity = clamp((t - T.h1 + 0.1) / 0.3) * clamp((T.end + 0.2 - t) / 0.3);
-  $("cn").innerHTML = `${Math.max(1, n)}<small>/6</small>`;
+  $("cn").innerHTML = `${Math.max(1, n)}<small>/10</small>`;
   const lastA = homeAt[Math.max(0, n - 1)]; ct.style.transform = `scale(${1 + 0.18 * Math.max(0, 1 - (t - lastA) / 0.3) * (t > lastA ? 1 : 0)})`;
   pips.forEach((p, i) => (p.style.background = i < n ? HOMES[i].c : "#dbe6ec"));
 
