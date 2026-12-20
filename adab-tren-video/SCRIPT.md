@@ -10,7 +10,7 @@ Lima puluh bilion ringgit… bina ECRL. Ada budak, guna jadi trampolin. Mak ayah
 
 ## Perubahan babak (draf 2)
 - **01 Hook:** "RM50 BILION" putih besar mengira naik, lepas tu jubin kerusi biru dengan budak melompat dan pill merah "BUKAN TRAMPOLIN" hentak masuk (bunyi boing + hit).
-- **02:** "MAK AYAH: COMEL 😂" jadi pill biru "MAK AYAH: COMEL", penumpang sebelah dengan pill merah "ISTIGHFAR…".
+- **02:** pill biru "MAK AYAH: COMEL" (dulu "KELUARGA: COMEL"), penumpang sebelah dengan pill merah "ISTIGHFAR…".
 - **03:** "Sebelum kau masuk TikTok orang": bingkai telefon merah dengan titik REC kejap, lepas tu "10".
 - Punchline pill tiap item ikut ayat baharu (BUKAN BOS · MACAM MINTA HUTANG · BUKAN TAMAN PERMAINAN · KEJUTAN BASAH · TISU DAH WUJUD · BUKAN HAL MAK MERTUA · BUKAN MELAWAT WAD · BUKAN KENDURI KAHWIN · KAMI TAK NAK TAHU · TEMPAT PUNGGUNG ORANG).
 - **Ending:** baris "jangan tunggu orang tegur" atas jubin ✕→✓, lepas tu kad Group Family + "HANTAR KAT GROUP FAMILY ↓".
