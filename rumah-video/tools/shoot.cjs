@@ -14,6 +14,7 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".json": "applica
   p.on("pageerror", (e) => console.log("pageerror:", e.message));
   await p.goto("http://local/index.html");
   await p.waitForSelector("body[data-ready]", { timeout: 120000 });
+  if (process.env.HIDE) await p.addStyleTag({ content: `${process.env.HIDE}{visibility:hidden!important}` });
   for (const t of ts) {
     await p.evaluate((t) => window.__renderAt(+t), t);
     await p.screenshot({ path: `${out}/f-${t}.png` });
