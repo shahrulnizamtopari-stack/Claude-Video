@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25},{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions), 2 captions only (transparent)","default":0,"min":0,"max":2,"step":1}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#world,#ui{position:absolute;inset:0}
+#ui{z-index:2}
+html.clean #cap{display:none!important}
+html.caps,html.caps body{background:transparent}
+html.caps #world,html.caps #fx,html.caps .vig,html.caps #tint,html.caps #pins,html.caps #cards,html.caps #hook,html.caps #outro,html.caps #fade{visibility:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.85) 6%,rgba(5,7,11,.1) 18%,rgba(5,7,11,0) 34%,rgba(5,7,11,0) 52%,rgba(5,7,11,.6) 72%,rgba(5,7,11,.9) 90%,#05070b 100%)}
+#tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.55) 100%);opacity:0}
+.el{position:absolute;display:none}
+/* captions: bottom band */
+#cap{position:absolute;top:1490px;left:60px;right:60px;text-align:center;font:700 52px/1.15 Inter;letter-spacing:-.5px;z-index:5;
+ text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#cap span{white-space:pre}
+#cap::before{content:"";position:absolute;left:-20px;right:-20px;top:-18px;bottom:-18px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.55) 30%,rgba(5,7,11,.55) 70%,rgba(5,7,11,0));z-index:-1;border-radius:20px}
+/* top bar */
+#bar{position:absolute;top:150px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center}
+#bar .l{font:700 20px Mono;letter-spacing:3px;color:#c9d0d8}#bar .l:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:1px}
+#bar .r{font:700 20px Mono;letter-spacing:2px;color:#fff;background:#ff2d46;padding:8px 14px 7px;border-radius:4px}
+/* pins */
+.pin{transform:translate(-50%,-100%);flex-direction:column;align-items:center;gap:6px}
+.lpin{flex-direction:row;align-items:center;gap:0}
+.lab{font:700 24px/1 Mono;letter-spacing:2px;color:#fff;background:#0b0d12;padding:8px 11px 7px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 19px/1 Mono;letter-spacing:1.5px;color:#0b0d12;background:#fff;padding:6px 9px 5px;border-radius:3px;white-space:nowrap}
+.sub.red{background:#ff2d46;color:#fff}
+.dot{width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff;margin-right:10px;flex:none}
+.dot.red{border-color:#ff2d46}
+.ring{position:absolute;width:30px;height:30px;border-radius:50%;border:4px solid #ff2d46;transform:translate(-50%,-50%)}
+.tag{font:700 18px Mono;letter-spacing:3px;color:rgba(255,255,255,.6);transform:translate(-50%,-50%);white-space:nowrap}
+/* news card */
+.card{left:150px;width:780px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.hd b{font:800 26px Inter;letter-spacing:.5px}.hd b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 18px Mono;letter-spacing:2px;color:#9aa3ad;font-style:normal}
+.bd{position:relative;background:#fff;color:#111;padding:22px 28px 16px;font:400 48px/1.17 Serif}
+.bd mark{color:#111;background:linear-gradient(rgba(255,64,110,.45),rgba(255,64,110,.45)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.ft{font:700 15px Mono;color:#8a929b;letter-spacing:1px;margin-top:12px}
+/* stat card */
+.stat{left:150px;width:780px;background:rgba(10,12,17,.94);border-radius:16px;padding:30px 40px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stat .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8}
+.stat .n{position:relative;display:inline-block;font:italic 700 200px/1 Serif;color:#ff2d46;margin:10px 0 4px}
+.stat .u{font:800 40px Inter;color:#fff;letter-spacing:.5px}
+.stat .s2{font:700 18px Mono;color:#8a929b;letter-spacing:1.5px;margin-top:12px}
+.stat .bar{height:5px;background:#2a2f38;margin-top:22px;border-radius:3px;overflow:hidden}.stat .bar div{height:100%;background:#ff2d46;width:0}
+.stamp{position:absolute;font:800 64px Inter;letter-spacing:3px;color:#ff2d46;border:7px solid #ff2d46;border-radius:10px;padding:8px 22px;background:rgba(10,12,17,.88);transform:rotate(-8deg);white-space:nowrap}
+/* victims / people */
+.ppl{position:absolute;left:130px;width:820px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.ppl .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8;margin-bottom:20px}
+.ppl .row{display:flex;justify-content:center;gap:34px;align-items:flex-end}
+.ppl .one{display:flex;flex-direction:column;align-items:center;gap:10px;width:220px}
+.ppl .one b{font:800 30px Inter}.ppl .one i{font:700 17px Mono;font-style:normal;letter-spacing:1.5px;padding:5px 9px 4px;border-radius:3px;background:#fff;color:#0b0d12}
+.ppl .one i.red{background:#ff2d46;color:#fff}
+.ppl .ft2{font:700 17px Mono;color:#8a929b;letter-spacing:1px;margin-top:18px}
+.ppl .grp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ppl .ic{display:flex;gap:10px;justify-content:center}
+.ppl .gl{font:800 30px Inter}
+.pair{position:absolute;left:0;right:0;top:-6px;height:8px}
+.pill{display:inline-block;font:700 19px Mono;letter-spacing:1.5px;padding:7px 12px 6px;border-radius:4px;margin-top:16px}
+/* steps (status) */
+.steps{position:absolute;left:130px;width:820px;background:rgba(10,12,17,.94);border-radius:16px;padding:26px 30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.steps .k{font:700 22px Mono;letter-spacing:4px;color:#c9d0d8;text-align:center;margin-bottom:18px}
+.st{display:flex;align-items:center;gap:20px;padding:14px 6px;border-top:1px solid #222832}
+.st .c{width:44px;height:44px;border-radius:50%;background:#ff2d46;display:flex;align-items:center;justify-content:center;font:800 24px Inter;flex:none}
+.st b{font:800 36px Inter;display:block}.st u{text-decoration:none;font:700 18px Mono;color:#9aa3ad;letter-spacing:1px}
+/* hook + final + outro */
+#hook{top:330px;left:0;right:0;text-align:center}
+#hook .b{font:800 250px/1 Inter;letter-spacing:-8px;color:#ff2d46}
+#hook .c{font:800 64px Inter;letter-spacing:8px;margin-top:6px}
+#hook .a{font:800 50px Inter;letter-spacing:3px;margin-top:22px;color:#fff}
+#hook .a span{color:#ff2d46}
+#hook .ln{width:560px;height:6px;background:#ff2d46;margin:26px auto 0;transform-origin:center}
+#final{top:1010px;left:0;right:0;text-align:center}
+#final .a{font:700 24px Mono;letter-spacing:6px;color:#c9d0d8}
+#final .b{font:800 120px/1 Inter;letter-spacing:-3px;margin-top:14px}
+#final .c{font:700 18px Mono;letter-spacing:1.5px;color:#8a929b;margin-top:22px}
+#outro{inset:0;background:rgba(5,7,11,.72)}
+#outro .box{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;color:#fff;margin-left:-40px}
+#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .fol .h{font:800 30px Inter}
+#outro .fol .btn{font:800 28px Inter;background:#ff2d46;border-radius:10px;padding:14px 28px;min-width:190px;text-align:center}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="62.68" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="62.68" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="62.68" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="vig"></div>
+    <div id="tint"></div>
+    <div id="pins"></div>
+    <div id="bar" class="el"><span class="l">JENAYAH · PAGOH, MUAR</span><span class="r" id="barR">9 DIS 2026</span></div>
+    <div id="cards"></div>
+    <div id="cap"></div>
+    <div id="hook" class="el"><div class="b">76</div><div class="c">TAHUN</div><div class="a">DIIKAT. DIPUKUL.<br><span>DALAM RUMAH SENDIRI.</span></div><div class="ln"></div></div>
+    <div id="final" class="el"><div class="a">SEORANG NENEK · 76 TAHUN</div><div class="b">DIA LAYAK<br>DAPAT <span style="color:#ff2d46">KEADILAN</span></div><div class="c">*Suspek belum didakwa · Sumber: PDRM via NST, Buletin TV3, Harian Metro</div></div>
+    <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">ISU SEMASA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="59.71" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="62.68" data-track-index="6" data-volume="0.5"></audio>
+</div>
+
+<script>
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld;
+  window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, T, CAPS } from "./assets/story.js";
+
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const LAYER = Number(vars.layer) || 0;
+if (LAYER === 1) document.documentElement.classList.add("clean");
+if (LAYER === 2) document.documentElement.classList.add("caps");
+const scale = LAYER === 2 ? 0.25 : Number(vars.previewScale) || 1;
+await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px Serif", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const g = await createGlobe(document.getElementById("gl"), { W, H, base: "assets/", scale });
+if (LAYER === 2) g.render = () => {};
+const topo = await (await fetch("assets/geo/countries-10m.json")).json();
+const countries = topojson.feature(topo, topo.objects.countries).features;
+const ST = (await (await fetch("assets/geo/my-states.json")).json()).features;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const win = (t, a, b, fi = 0.35, fo = 0.35) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+
+// ---------------- overlay layers ----------------
+const borders = g.layer("borders", 0, { lon0: 92, lon1: 140, lat0: -6, lat1: 34, ppd: 80 });
+{ const L = borders, c = L.ctx; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.lineJoin = "round";
+  for (const f of countries) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const stl = g.layer("states", 1, { lon0: 99, lon1: 105, lat0: 0.8, lat1: 7, ppd: 300 });
+{ const L = stl, c = L.ctx; c.lineJoin = "round"; c.strokeStyle = "rgba(255,255,255,.42)"; c.lineWidth = 1.4; for (const f of ST) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+// Johor: red scanline fill + glowing outline (fades in on its beats)
+const JOHOR = ST.find((f) => f.properties.name === "Johor");
+const jl = g.layer("johor", 2, { lon0: 102.3, lon1: 104.5, lat0: 1.2, lat1: 2.95, ppd: 900 });
+{ const L = jl, c = L.ctx; c.save(); L.path(JOHOR.geometry); c.clip("evenodd"); c.fillStyle = "rgba(255,45,70,.16)"; c.fillRect(0, 0, L.OW, L.OH);
+  c.fillStyle = "rgba(255,45,70,.10)"; for (let y = 0; y < L.OH; y += 18) c.fillRect(0, y, L.OW, 7); c.restore();
+  c.strokeStyle = "rgba(255,90,110,.95)"; c.lineWidth = 4; L.path(JOHOR.geometry); c.stroke(); L.tex.needsUpdate = true; }
+jl.mesh.material.opacity = 0;
+
+// ---------------- places ----------------
+const PAGOH = [2.148, 102.77], MUAR = [2.045, 102.568], KL = [3.139, 101.687];
+// police trail Pagoh -> KL (approximate straight line, labelled as such: no route was published)
+const trail = { core: g.ribbon([[PAGOH[1], PAGOH[0]], [KL[1], KL[0]]], { color: 0xffffff, width: 1.1, dash: 26, seg: 16, order: 41 }),
+                glow: g.ribbon([[PAGOH[1], PAGOH[0]], [KL[1], KL[0]]], { color: 0xff2d46, width: 5, glow: 0.6, seg: 16, order: 40 }) };
+
+// ---------------- camera ----------------
+const K = [
+  [0, 4.2, 106.5, 1.9, 6, 0.0], [T.n76, 3.6, 104.6, 1.35, 8, 0.0], [T.sembilan - 0.3, 3.0, 103.4, 0.85, 10, 0.05],
+  [T.pagoh - 0.2, 2.15, 102.77, 0.13, 22, 0.16], [T.suami - 0.2, 2.15, 102.77, 0.10, 24, 0.18], [T.bedah - 0.2, 2.15, 102.77, 0.10, 24, 0.18],
+  [T.bedah + 0.8, 2.15, 102.77, 0.16, 18, 0.2], [T.polis - 0.1, 2.15, 102.77, 0.16, 18, 0.2],
+  [T.n48, 2.65, 102.25, 0.34, 12, 0.2], [T.kl - 0.3, 2.75, 102.15, 0.34, 12, 0.2],
+  [T.empat, 3.14, 101.69, 0.14, 20, 0.2], [T.tapi - 0.2, 3.14, 101.69, 0.12, 22, 0.2],
+  [T.tapi + 0.9, 3.4, 102.4, 0.75, 8, 0.12], [T.kelima - 0.2, 3.4, 102.4, 0.72, 8, 0.12],
+  [T.kelima + 0.8, 2.6, 102.3, 0.4, 12, 0.18], [T.seorang2 - 0.2, 2.5, 102.4, 0.36, 12, 0.18],
+  [T.seorang2 + 0.8, 2.15, 102.77, 0.12, 22, 0.05], [DURATION, 2.15, 102.77, 0.16, 18, 0.05],
+];
+const ZP = [
+  [T.n76, -0.14, 0.5], [T.diikat1, -0.08, 0.3], [T.dipukul1, -0.10, 0.4], [T.mati, -0.12, 0.5],
+  [T.n80, -0.08, 0.4], [T.dipukul2, -0.10, 0.4], [T.bernyawa, -0.12, 0.5], [T.kecederaan, -0.08, 0.4], [T.kejam1, -0.16, 0.6],
+  [T.n48, -0.08, 0.4], [T.rohingya, -0.10, 0.5], [T.unhcr, -0.08, 0.4], [T.darah, -0.12, 0.5], [T.positif, -0.10, 0.4],
+  [T.sepuluh1, -0.10, 0.4], [T.sepuluh2, -0.18, 0.6], [T.bebas, 0.10, 0.5], [T.jawab, -0.10, 0.5], [T.direman, -0.10, 0.4],
+  [T.pendakwa, -0.08, 0.4], [T.kejam2, -0.12, 0.5], [T.keadilan, -0.10, 0.6],
+];
+function zoomMod(t) {
+  let m = 0;
+  for (const [a, amt, hold] of ZP) { const x = t - a + 0.08; if (x < 0 || x > hold + 1.6) continue;
+    m += amt * ease(clamp(x / 0.3)) * (1 - ease(clamp((x - 0.3 - hold) / 1.3))); }
+  return (1 + m) * (1 - 0.035 * Math.sin(t * 0.9));
+}
+function cam(t) {
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const A = K[i], B = K[i + 1], u = ease(clamp((t - A[0]) / (B[0] - A[0])));
+  const L = (k) => A[k] + (B[k] - A[k]) * u;
+  const hop = Math.sin(Math.PI * u) * Math.min(0.6, Math.hypot(B[1] - A[1], B[2] - A[2]) * 0.04) * (Math.abs(B[3] - A[3]) < 1 ? 1 : 0);
+  const d = Math.exp(Math.log(A[3]) + (Math.log(B[3]) - Math.log(A[3])) * u) + hop;
+  return { lat: L(1), lon: L(2), dist: d * zoomMod(t), tilt: L(4), yShift: L(5) };
+}
+
+// ---------------- HTML ----------------
+const pinWrap = document.getElementById("pins"), cardWrap = document.getElementById("cards");
+const mk = (parent, cls, html) => { const e = document.createElement("div"); e.className = "el " + cls; e.innerHTML = html; parent.appendChild(e); return e; };
+const loc = (txt, sub, red) => `<div class="dot ${red ? "red" : ""}"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">${txt}</div>${sub ? `<div class="sub ${red ? "red" : ""}">${sub}</div>` : ""}</div>`;
+const PINS = [
+  { ll: PAGOH, txt: "PAGOH, MUAR", sub: "9 DIS · SAMUN & BUNUH", red: 1, a: T.pagoh, b: T.suami - 0.2 },
+  { ll: PAGOH, txt: "RUMAH MANGSA", sub: "PAGOH, MUAR", red: 1, a: T.suami, b: T.polis },
+  { ll: PAGOH, txt: "PAGOH", sub: "", red: 1, a: T.polis + 0.3, b: T.tapi },
+  { ll: KL, txt: "KUALA LUMPUR", sub: "5 SUSPEK DITAHAN", red: 1, a: T.kl - 0.1, b: T.tapi + 0.6 },
+  { ll: PAGOH, txt: "PAGOH, MUAR", sub: "SIASATAN DITERUSKAN", red: 1, a: T.kelima + 0.6, b: T.seorang2 + 0.4 },
+  { ll: PAGOH, txt: "PAGOH", sub: "", red: 1, a: T.seorang2 + 0.4, b: T.end_vo },
+].map((p) => ({ ...p, el: mk(pinWrap, "pin lpin", loc(p.txt, p.sub, p.red)) }));
+const rings = [0, 1].map(() => mk(pinWrap, "ring", ""));
+const JTAG = mk(pinWrap, "tag", "JOHOR"), TTAG = mk(pinWrap, "tag", "GARIS LURUS · BUKAN LALUAN SEBENAR"), PTAG = mk(pinWrap, "tag", "SEMENANJUNG MALAYSIA");
+
+const card = (outlet, date, head, foot) => mk(cardWrap, "card", `<div class="hd"><b>${outlet}</b><i>${date}</i></div><div class="bd">${head}<div class="ft">${foot}</div></div>`);
+const C = {
+  nst: card("NEW STRAITS TIMES", "DIS 2026", `<mark>5 Rohingya arrested</mark> over robbery, murder of elderly woman in Pagoh`, "Tajuk asal · nst.com.my"),
+};
+const SCH = [[C.nst, T.suspek1 - 0.2, T.empat - 0.1, 1080]];
+const HL = [[C.nst, T.rohingya - 0.2, T.ditangkap + 0.3]];
+
+// victims card
+const person = (c, w = 64) => `<svg width="${w}" height="${w * 1.3}" viewBox="0 0 44 58"><circle cx="22" cy="14" r="11" fill="${c}"/><path d="M2 58 Q2 30 22 30 Q42 30 42 58Z" fill="${c}"/></svg>`;
+const rope = `<svg width="60" height="26" viewBox="0 0 60 26" fill="none" stroke="#c9d0d8" stroke-width="3" stroke-linecap="round"><path d="M4 8c8-6 18 6 26 0s18-6 26 0M4 18c8-6 18 6 26 0s18-6 26 0"/></svg>`;
+const VIC = mk(cardWrap, "ppl", `<div class="k">DI DALAM RUMAH · 9 DIS</div><div class="row">
+  <div class="one">${person("#c9d0d8")}<b>Suami, 80</b>${rope}<i>DIIKAT</i></div>
+  <div class="one">${person("#c9d0d8")}<b>Pembantu, 51</b>${rope}<i>DIIKAT</i></div>
+  <div class="one">${person("#ff2d46")}<b style="color:#ff2d46">Nenek, 76</b>${rope}<i class="red">MENINGGAL</i></div></div>
+  <div class="ft2">Menurut polis · NST, The Star</div>`);
+const VICo = [...VIC.querySelectorAll(".one")];
+
+// autopsy stat
+const AUT = mk(cardWrap, "stat", `<div class="k">LAPORAN BEDAH SIASAT</div><div class="u" style="font-size:54px;margin-top:22px;line-height:1.15">Kecederaan tumpul<br><span style="color:#ff2d46">di muka &amp; dada</span></div><div class="s2">KETUA POLIS DAERAH MUAR</div><div class="bar"><div></div></div>`);
+const stampK = mk(cardWrap, "stamp", "KEJAM");
+// 48 hours
+const H48 = mk(cardWrap, "stat", `<div class="k">PAGOH ➜ KUALA LUMPUR</div><div><div class="n"><span class="pre" style="font-size:120px">&lt; </span><span class="v">0</span></div></div><div class="u">JAM · 5 SUSPEK DITAHAN</div><div class="bar"><div></div></div>`);
+// suspects
+const SUS = mk(cardWrap, "ppl", `<div class="k">5 SUSPEK · ETNIK ROHINGYA</div><div class="row">
+  <div class="grp"><div class="ic">${[0, 1, 2, 3].map(() => `<span class="m">${person("#c9d0d8", 58)}</span>`).join("")}</div><div class="gl">4 LELAKI</div></div>
+  <div class="grp"><div class="ic"><span class="m">${person("#c9d0d8", 58)}</span></div><div class="gl">1 WANITA</div></div></div>
+  <div><span class="pill" style="background:#fff;color:#0b0d12" id="pairP">SEPASANG SUAMI ISTERI · KAD UNHCR</span></div>
+  <div class="ft2" id="susFt">Umur 30-an hingga 40-an · tidak bekerja</div>`);
+const SUSi = [...SUS.querySelectorAll(".m svg")], SUSk = SUS.querySelector(".k"), SUSg = [...SUS.querySelectorAll(".gl")], pairP = SUS.querySelector("#pairP"), susFt = SUS.querySelector("#susFt");
+// 10 records
+const R10 = mk(cardWrap, "stat", `<div class="k">REKOD JENAYAH &amp; DADAH</div><div><div class="n"><span class="v">0</span></div></div><div class="u">REKOD · GABUNGAN 3 SUSPEK</div><div class="s2">4/4 SUSPEK LELAKI POSITIF SYABU</div><div class="bar"><div></div></div>`);
+// question
+const Q = mk(cardWrap, "stat", `<div class="k">10 REKOD · TAPI MASIH BEBAS</div><div><div class="n" style="color:#fff">?</div></div><div class="u">SIAPA YANG PATUT JAWAB?</div>`);
+// status steps
+const STP = mk(cardWrap, "steps", `<div class="k">STATUS KES</div>
+  <div class="st"><span class="c">1</span><div><b>Reman 14 hari</b><u>KELIMA-LIMA SUSPEK</u></div></div>
+  <div class="st"><span class="c">2</span><div><b>Dirujuk Pendakwa Raya</b><u>KERTAS SIASATAN · PPN JOHOR</u></div></div>
+  <div class="st"><span class="c">3</span><div><b>Rampasan</b><u>MYVI · BARANG KEMAS · TUNAI</u></div></div>`);
+const STPs = [...STP.querySelectorAll(".st")];
+const stampB = mk(cardWrap, "stamp", "BELUM DIDAKWA"); stampB.style.fontSize = "56px";
+
+const capEl = document.getElementById("cap");
+const capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+const hook = document.getElementById("hook"), fin = document.getElementById("final"), outro = document.getElementById("outro"), fade = document.getElementById("fade"), tint = document.getElementById("tint");
+const bar = document.getElementById("bar"), barR = document.getElementById("barR");
+const fbtn = document.getElementById("fbtn"), sbtn = document.getElementById("sbtn");
+
+const show = (el, t, a, b, top, disp = "block") => {
+  const k = win(t, a, b, 0.3, 0.25);
+  if (k <= 0) { el.style.display = "none"; return 0; }
+  el.style.display = disp; el.style.opacity = k; if (top != null) el.style.top = top + 50 * (1 - eout((t - a) / 0.4)) + "px"; return k;
+};
+const popIn = (els, t, times) => els.forEach((e, i) => { const u = clamp((t - times[i]) / 0.22); e.style.opacity = u; e.style.transform = `scale(${0.5 + 0.5 * eout(u)})`; });
+const place = (el, ll, dx = 0, dy = 0) => { const s = g.project(ll[0], ll[1]); el.style.left = s.x + dx + "px"; el.style.top = s.y + dy + "px"; return s; };
+const stampAt = (el, t, a, b, x, y) => { const on = win(t, a, b, 0.05, 0.3), u = clamp((t - a) / 0.22);
+  el.style.display = on > 0 ? "block" : "none"; el.style.left = x + "px"; el.style.top = y + "px"; el.style.opacity = on;
+  el.style.transform = `rotate(-8deg) scale(${1.7 - 0.7 * eout(u)})`; };
+
+function renderAt(t) {
+  const v = cam(t); g.setView(v);
+  jl.mesh.material.opacity = Math.max(win(t, T.sembilan, T.bedah, 0.6, 0.6), 0.6 * win(t, T.kelima + 0.4, T.seorang2 + 0.4, 0.6, 0.6));
+  const tu = eout((t - T.kurang) / 1.6);
+  trail.core.u.op.value = trail.glow.u.op.value = win(t, T.kurang, T.tapi + 0.3, 0.2, 0.4);
+  trail.core.u.prog.value = trail.glow.u.prog.value = tu; trail.core.u.off.value = -t * 1.5;
+  g.render();
+
+  for (const p of PINS) {
+    const k = win(t, p.a, p.b, 0.25, 0.25);
+    if (k <= 0) { p.el.style.display = "none"; continue; }
+    const s = g.project(p.ll[0], p.ll[1]);
+    if (!s.visible) { p.el.style.display = "none"; continue; }
+    p.el.style.display = "flex"; p.el.style.left = s.x + "px"; p.el.style.top = s.y + "px"; p.el.style.opacity = k;
+    const pulse = p.red ? 1 + 0.06 * Math.sin(t * 6) : 1;
+    p.el.style.transform = `translate(-14px,-50%) scale(${(0.7 + 0.3 * eout((t - p.a) / 0.25)) * pulse})`;
+  }
+  // pulse rings on the house (Pagoh) while the crime is told, and on KL at the arrest
+  [[PAGOH, T.pagoh, T.polis], [KL, T.kl, T.tapi]].forEach(([ll, a, b], i) => { const r = rings[i], k = win(t, a, b, 0.2, 0.3);
+    if (k <= 0) { r.style.display = "none"; return; } r.style.display = "block"; place(r, ll);
+    const ph = ((t - a) * 0.9) % 1; r.style.opacity = k * (1 - ph); r.style.transform = `translate(-50%,-50%) scale(${1 + ph * 4})`; });
+  { const k = win(t, T.sembilan + 0.3, T.pagoh + 0.3, 0.3, 0.3); JTAG.style.display = k > 0 ? "block" : "none"; JTAG.style.opacity = k; place(JTAG, [1.95, 103.4]); }
+  { const k = win(t, T.n48 + 0.2, T.empat - 0.2, 0.3, 0.3); TTAG.style.display = k > 0 ? "block" : "none"; TTAG.style.opacity = k * 0.9; place(TTAG, [2.62, 102.25], 0, -40); }
+  { const k = win(t, T.tapi + 0.9, T.kelima, 0.4, 0.3); PTAG.style.display = k > 0 ? "block" : "none"; PTAG.style.opacity = k; place(PTAG, [4.6, 101.9]); }
+
+  // top bar
+  { const k = win(t, T.sembilan - 0.2, T.end_vo + 0.2, 0.3, 0.3); bar.style.display = k > 0 ? "flex" : "none"; bar.style.opacity = k;
+    barR.textContent = t >= T.direman - 0.05 ? "REMAN 14 HARI" : t >= T.ditangkap ? "5 SUSPEK DITAHAN" : "9 DIS 2026"; }
+
+  // victims
+  if (show(VIC, t, T.suami - 0.3, T.bedah - 0.15, 1010) > 0) popIn(VICo, t, [T.suami - 0.2, T.pembantu - 0.1, T.dipukul2 - 0.3]);
+  // autopsy + KEJAM stamp
+  if (show(AUT, t, T.bedah - 0.1, T.polis - 0.1, 1060) > 0) AUT.querySelector(".bar div").style.width = 100 * eout((t - T.kecederaan) / 1.2) + "%";
+  stampAt(stampK, t, T.kejam1, T.polis - 0.1, 330, 935);
+  // 48 hours
+  if (show(H48, t, T.kurang - 0.2, T.suspek1 - 0.25, 1040) > 0) { const u = eout((t - T.kurang) / 0.9);
+    H48.querySelector(".v").textContent = Math.round(48 * u); H48.querySelector(".bar div").style.width = 100 * u + "%"; }
+  // suspects
+  if (show(SUS, t, T.empat - 0.15, T.darah - 0.15, 1050) > 0) {
+    popIn(SUSi, t, [0, 1, 2, 3, 4].map((i) => (i < 4 ? T.empat + i * 0.08 : T.wanita - 0.2)));
+    SUSg[0].style.opacity = clamp((t - T.empat - 0.2) / 0.3); SUSg[1].style.opacity = clamp((t - T.wanita + 0.1) / 0.3);
+    { const u = clamp((t - T.sepasang + 0.1) / 0.25); pairP.style.opacity = u; pairP.style.transform = `scale(${1.4 - 0.4 * eout(u)})`;
+      pairP.style.background = t >= T.unhcr - 0.05 ? "#ff2d46" : "#fff"; pairP.style.color = t >= T.unhcr - 0.05 ? "#fff" : "#0b0d12";
+      susFt.style.opacity = clamp((t - T.wanita) / 0.4); }
+  }
+  // records: 4/4 syabu then count to 10
+  if (show(R10, t, T.keempat - 0.2, T.tapi - 0.1, 990) > 0) { const u = eout((t - T.sepuluh1 + 0.2) / 0.9);
+    R10.querySelector(".v").textContent = Math.round(10 * u); R10.querySelector(".bar div").style.width = 100 * u + "%";
+    R10.querySelector(".s2").style.opacity = clamp((t - T.positif) / 0.3); R10.querySelector(".s2").style.color = t >= T.positif ? "#ff2d46" : "#8a929b";
+    const p = win(t, T.sepuluh2, T.sepuluh2 + 0.25, 0.05, 0.4); R10.querySelector(".n").style.transform = `scale(${1 + 0.25 * p})`; }
+  // question
+  if (show(Q, t, T.tapi - 0.05, T.kelima - 0.15, 1040) > 0) { const n = Q.querySelector(".n"), u = clamp((t - T.siapa) / 0.3);
+    n.style.transform = `scale(${1 + 0.15 * Math.sin(Math.PI * u)})`; Q.querySelector(".u").style.opacity = 0.35 + 0.65 * clamp((t - T.siapa + 0.1) / 0.3); }
+  // status
+  if (show(STP, t, T.kelima - 0.1, T.seorang2 - 0.15, 990) > 0) popIn(STPs, t, [T.direman - 0.2, T.dirujuk - 0.2, T.pendakwa + 0.4]);
+  stampAt(stampB, t, T.pendakwa + 0.2, T.seorang2 - 0.15, 280, 900);
+
+  for (const [el, a, b, top] of SCH) show(el, t, a, b, top);
+  for (const [el, a, b] of HL) for (const m of el.querySelectorAll("mark")) m.style.backgroundSize = `${100 * clamp((t - a) / (b - a))}% 100%`;
+
+  // final line
+  { const k = win(t, T.seorang2, T.end_vo + 0.35, 0.3, 0.3); fin.style.display = k > 0 ? "block" : "none"; fin.style.opacity = k;
+    const [fa, fb, fc] = fin.children; fa.style.opacity = clamp((t - T.seorang2) / 0.3);
+    fb.style.opacity = clamp((t - T.layak + 0.1) / 0.25); fb.style.transform = `scale(${1.25 - 0.25 * eout((t - T.layak + 0.1) / 0.3)})`;
+    fc.style.opacity = clamp((t - T.keadilan) / 0.4); }
+
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > T.end_vo + 0.35) capEl.style.display = "none";
+  else {
+    capEl.style.display = "block";
+    if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capSpans[ci].forEach((s) => capEl.appendChild(s)); capEl.dataset.i = ci; }
+    CAPS[ci].w.forEach((w, j) => { const s = capSpans[ci][j]; s.style.color = t >= w.at - 0.03 ? (w.k ? "#ff2d46" : "#fff") : "rgba(255,255,255,.36)"; });
+  }
+
+  // hook (frame 0 already shows the full title so it works as a thumbnail)
+  const hk = t < 0.05 ? 1 : win(t, 0, T.sembilan - 0.3, 0.01, 0.3);
+  hook.style.display = hk > 0 ? "block" : "none"; hook.style.opacity = hk;
+  const [hb, hc, ha, hl] = hook.children;
+  const ub = t < 0.05 ? 1 : clamp((t - T.n76 + 0.05) / 0.2); hb.style.transform = `scale(${t < 0.05 ? 1 : 1.35 - 0.35 * eout(ub)})`;
+  ha.style.opacity = 1; hl.style.transform = `scaleX(${t < 0.05 ? 1 : eout((t - T.diikat1 + 0.3) / 0.5)})`;
+
+  tint.style.opacity = Math.max(0.7 * win(t, T.n76, T.n76 + 0.3, 0.05, 0.5), 0.6 * win(t, T.mati, T.mati + 0.3, 0.05, 0.6),
+    0.5 * win(t, T.bernyawa, T.bernyawa + 0.3, 0.05, 0.6), 0.6 * win(t, T.kejam1, T.kejam1 + 0.3, 0.05, 0.6),
+    0.5 * win(t, T.darah, T.darah + 0.3, 0.05, 0.6), 0.7 * win(t, T.sepuluh2, T.sepuluh2 + 0.3, 0.05, 0.7), 0.4 * win(t, T.kejam2, T.kejam2 + 0.3, 0.05, 0.6));
+
+  const ot = T.end_vo + 0.4, ok = win(t, ot, DURATION + 1, 0.4, 0.1);
+  outro.style.display = ok > 0 ? "block" : "none"; outro.style.opacity = ok;
+  outro.firstElementChild.style.transform = `translateY(${40 * (1 - eout((t - ot) / 0.5))}px)`;
+  const followed = t > ot + 1.2; fbtn.textContent = followed ? "Following" : "Follow"; fbtn.style.background = followed ? "#2a2f38" : "#ff2d46";
+  const subbed = t > ot + 1.7; sbtn.textContent = subbed ? "Subscribed" : "Subscribe"; sbtn.style.background = subbed ? "#2a2f38" : "#ff2d46";
+  fade.style.opacity = clamp((t - (DURATION - 0.45)) / 0.4);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DURATION }, 0);
+window.__timelines["main"] = tl;
+renderAt(0);
+resolveWorld();
+</script>
+</body>
+</html>
