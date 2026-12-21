@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mast;src:url(fonts/UnifrakturMaguntia-Book.ttf)}
+@font-face{font-family:Play;src:url(fonts/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:Play;src:url(fonts/PlayfairItalic.ttf);font-style:italic;font-weight:400 900}
+@font-face{font-family:Osw;src:url(fonts/Oswald.ttf);font-weight:200 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1092px;height:1440px;overflow:hidden}
+#p{position:relative;width:1092px;height:1440px;background:url(bg.png) 0 0/1092px 1440px no-repeat;color:#141210}
+.a{position:absolute}
+/* ink look: slightly soft, multiply into paper */
+.ink{mix-blend-mode:multiply}
+.red{color:#B3121B}
+.top{left:34px;right:34px;top:34px;display:flex;justify-content:space-between;font:500 15px/1 Osw;letter-spacing:.18em;text-transform:uppercase}
+.mast{left:0;right:0;top:56px;text-align:center;font:104px/1 Mast;letter-spacing:.01em}
+.sub{left:34px;right:34px;top:166px;display:flex;justify-content:space-between;font:italic 500 15px/1 Play}
+.kick{left:34px;top:226px;display:flex;align-items:center;gap:14px}
+.pill{background:#B3121B;color:#f4ecdc;font:700 22px/1 Osw;letter-spacing:.16em;padding:8px 14px 9px}
+.kick span.t{font:600 18px/1 Osw;letter-spacing:.2em;text-transform:uppercase}
+.head{left:30px;right:30px;top:268px;text-align:center;font:900 142px/0.88 Play;letter-spacing:-.02em;text-transform:uppercase}
+.deck{left:50px;right:50px;top:534px;text-align:center;font:italic 600 27px/1.2 Play}
+.deck b{font-style:normal;font-weight:900;color:#B3121B}
+.cap{left:28px;top:1103px;width:624px;padding:6px 10px;background:rgba(10,10,10,.55);color:#e9e2d4;font:400 13px/1 Osw;letter-spacing:.14em;text-transform:uppercase}
+.colh{font:700 26px/1 Osw;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.body{font:400 19px/1.36 Play;text-align:left;hyphens:auto}
+.body b{font-weight:800}
+.c1{left:668px;top:650px;width:182px}
+.c1 .body{font-size:21px;line-height:1.38}
+.c2{left:876px;top:650px;width:178px}
+.c2 .body{font-size:21px;line-height:1.38}
+.big{font:900 90px/.9 Play;color:#B3121B;letter-spacing:-.02em}
+.rule{height:2px;background:#141210;margin:14px 0}
+.b1 .body,.b2 .body,.b3 .body{font-size:24px;line-height:1.36}
+.b1 .colh,.b2 .colh,.b3 .colh{font-size:32px;margin-bottom:12px}
+.b1{left:44px;top:1172px;width:312px}
+.b2{left:390px;top:1172px;width:314px}
+.b3{left:738px;top:1172px;width:314px}
+.bigs{font:700 52px/1 Osw;color:#B3121B;margin-bottom:6px}
+.tag{left:30px;top:1381px;width:74px;height:27px;display:flex;align-items:center;justify-content:center;color:#f4ecdc;font:600 14px/1 Osw;letter-spacing:.14em}
+.foot{left:120px;top:1386px;font:italic 500 15px/1 Play}
+</style></head><body>
+<div id="p">
+  <div class="a ink top"><span>Edisi Khas</span><span>Laporan Politik</span><span>Percuma</span></div>
+  <div class="a ink mast">Suara Semasa</div>
+  <div class="a ink sub"><span>Isnin, 21 Disember 2026</span><span>Kuala Lumpur</span><span>Bil. 1 / Tergempar</span></div>
+
+  <div class="a kick"><div class="pill">TERGEMPAR</div><span class="t ink">Kerajaan Perpaduan bergoncang</span></div>
+  <div class="a ink head">BN TARIK<br>SOKONGAN</div>
+  <div class="a ink deck">Zahid umum hilang kepercayaan terhadap PMX.<br><b>Semua menteri &amp; timbalan menteri BN letak jawatan.</b></div>
+
+  <div class="a cap">Bangunan Parlimen, Kuala Lumpur · Ilustrasi</div>
+
+  <div class="a ink c1">
+    <div class="colh red">Punca</div>
+    <div class="body">Menurut Zahid, PM didakwa menghubungi seorang pemimpin kanan UMNO dan menawarkan jawatan <b>TPM</b> kepadanya, tanpa persetujuan Majlis Tertinggi UMNO.</div>
+  </div>
+  <div class="a ink c2">
+    <div class="colh">Perjanjian</div>
+    <div class="big">5&amp;9</div>
+    <div class="rule"></div>
+    <div class="body">Fasal perjanjian Kerajaan Perpaduan 2022 yang didakwa <b>dilanggar</b>, kata Zahid.</div>
+  </div>
+
+  <div class="a ink b1">
+    <div class="colh">“Tebuk Atap”</div>
+    <div class="body">Zahid tolak dakwaan cubaan tebuk atap. Katanya itu <b>naratif jahat</b>.</div>
+  </div>
+  <div class="a ink b2">
+    <div class="colh">Bubar Parlimen</div>
+    <div class="body">UMNO mahu Parlimen dibubar untuk <b>mandat baru</b> daripada rakyat.</div>
+  </div>
+  <div class="a ink b3">
+    <div class="colh red">Reaksi PH?</div>
+    <div class="body">Kenyataan rasmi PM masih <b>dinantikan</b>. Perkembangan seterusnya akan dilaporkan.</div>
+  </div>
+
+  <div class="a tag">TERKINI</div>
+</div>
+</body></html>
