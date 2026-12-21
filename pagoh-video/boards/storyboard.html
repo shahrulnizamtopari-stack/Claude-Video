@@ -1,0 +1,161 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--ink:#eef0ff;--dim:#8a93ad;--dim2:#5b6582;--blue:#2f6bff;--blue2:#5b8cff;--red:#e5484d;--glass:rgba(14,18,32,.82);--gline:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0d16;font-family:"Inter",sans-serif;color:var(--ink);padding:40px;width:1832px}
+h1{font-family:"Inter Display";font-weight:800;font-size:34px;letter-spacing:-.5px}
+.sub{color:#8b96a3;margin:6px 0 28px;font-size:15px;line-height:1.55;max-width:1740px}
+.sub b{color:#d6dde4}
+.grid{display:grid;grid-template-columns:repeat(4,405px);gap:36px 32px}
+.cell .no{font:700 13px "DejaVu Sans Mono";color:#8b96a3;margin:12px 0 4px}
+.cell .vo{font-size:14px;line-height:1.45;color:#d6dde4}
+.cell .fx{font-size:12px;line-height:1.4;color:#7f8b98;margin-top:5px}
+.f{width:405px;height:720px;position:relative;overflow:hidden;border-radius:6px;
+  background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%)}
+.f::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.f::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.45));pointer-events:none}
+.top{position:absolute;left:14px;top:50px;font:700 7.5px "Inter";letter-spacing:1.6px;color:var(--dim)}
+.top i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px}
+.clock{position:absolute;right:14px;top:45px;font:800 8px "Inter";letter-spacing:1px;color:#fff;background:rgba(229,72,77,.18);border:1px solid rgba(229,72,77,.6);padding:3px 7px;border-radius:20px}
+.kick{position:absolute;left:0;right:0;top:119px;text-align:center;font:800 10px "Inter";letter-spacing:3px;color:var(--dim)}
+.big{position:absolute;left:0;right:0;text-align:center;font:900 74px "Inter";letter-spacing:-3px;line-height:.95}
+.pill{display:inline-block;font:800 10px "Inter";letter-spacing:1px;color:#fff;padding:6px 13px;border-radius:30px;line-height:1.2}
+.pb{background:var(--blue);box-shadow:0 0 18px rgba(47,107,255,.55)}.pr{background:var(--red);box-shadow:0 0 18px rgba(229,72,77,.5)}.pw{background:#fff;color:#0a0f1f;box-shadow:0 0 16px rgba(255,255,255,.35)}
+.glass{position:absolute;background:var(--glass);border:1px solid var(--gline);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.blob{position:absolute;border-radius:50%;filter:blur(38px)}
+.cap{position:absolute;left:10px;right:10px;top:545px;text-align:center;font:700 18.5px "Inter";color:rgba(255,255,255,.36);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cap b{color:#fff;font-weight:700}.cap .k{color:var(--blue2)}.cap .r{color:var(--red)}
+.center{position:absolute;left:0;right:0;text-align:center}
+.check{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--blue);align-items:center;justify-content:center;font:900 8px Inter;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.row{position:absolute;left:30px;right:30px;height:54px;display:flex;align-items:center;gap:12px;padding:0 14px}
+.row .t1{font:800 13px Inter}.row .t2{font:500 8.5px Inter;color:var(--dim);margin-top:2px}
+.note{position:absolute;left:0;right:0;text-align:center;font:600 7.5px Inter;color:var(--dim2);letter-spacing:.5px}
+</style></head><body>
+<h1>STORYBOARD v1: "Diikat. Dipukul. Dalam Rumah Sendiri." · style MERAH BIRU</h1>
+<div class="sub">Kes samun &amp; bunuh warga emas di Pagoh, Muar (9 Dis 2026). 1080×1920 · ±55 s · warna <b>biru, merah, hitam, putih sahaja</b>. Pill merah <b>● REMAN 14 HARI</b> kekal di atas kanan. Kapsyen satu baris di tengah bawah, perkataan bertukar putih ikut VO, kata kunci merah/biru.<br>
+<b>Garis panduan:</b> tiada gambar mangsa / darah, suspek hanya siluet generik (tiada muka, tiada karikatur). Perkataan "suspek" sepanjang video, nota kecil <b>*belum dituduh / disabitkan</b> di frame akhir. Marah dihalakan pada <b>jenayah, rekod 10 kes &amp; syabu, dan soalan penguatkuasaan</b>, bukan pada satu kaum. Bangsa mangsa tidak disebut (tidak dilaporkan).</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[];
+const TOP=`<div class="top"><i></i>JENAYAH · MUAR, JOHOR</div><div class="clock">● REMAN 14 HARI</div>`;
+const cap=(h)=>`<div class="cap">${h}</div>`;
+const rope=(c='#e5484d')=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M4 8c4-3 12-3 16 0M4 12c4-3 12-3 16 0M4 16c4-3 12-3 16 0"/><path d="M9 6l6 12M15 6L9 18"/></svg>`;
+const person=(fill,w=46,woman=false)=>`<svg width="${w}" height="${w*1.3}" viewBox="0 0 40 52"><circle cx="20" cy="13" r="8.5" fill="${fill}"/>${woman?`<path d="M10 16c0-11 20-11 20 0v4c-3-2-17-2-20 0z" fill="${fill}" opacity=".85"/>`:''}<path d="M4 52c1-15 7-21 16-21s15 6 16 21z" fill="${fill}"/></svg>`;
+
+// 01 HOOK
+S.push({t:"01 · 0:00–0:06 · HOOK",vo:"“Dia dah 76 tahun. Tangan diikat, muka dipukul, dan dia mati dalam rumah sendiri.”",
+fx:"Frame 0 terus guna (thumbnail). Nombor 76 besar mengira 0 ➜ 76. Pill merah 'DIIKAT' pop pada 'diikat', 'DIPUKUL' pada 'dipukul' (bunyi hit). Ikon rumah kaca, blob bertukar biru ➜ merah pada 'mati'.",
+html:`<div class="f"><div class="blob" style="left:70px;top:150px;width:260px;height:230px;background:#c93c45;opacity:.5"></div>${TOP}
+ <div class="kick">WARGA EMAS · PAGOH</div>
+ <div class="big" style="top:150px;font-size:120px">76</div>
+ <div class="center" style="top:270px;font:900 13px Inter;letter-spacing:4px;color:var(--dim)">TAHUN</div>
+ <div class="center" style="top:306px"><span class="pill pr">DIIKAT</span> &nbsp;<span class="pill pr">DIPUKUL</span></div>
+ <div class="glass" style="left:120px;right:120px;top:356px;height:84px;display:flex;align-items:center;justify-content:center;gap:12px">
+  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#eef0ff" stroke-width="2.4" stroke-linejoin="round"><path d="M5 19L20 6l15 13"/><path d="M9 16v18h22V16"/><path d="M17 34v-9h6v9"/></svg>
+  <div style="font:800 11px Inter;line-height:1.3">DALAM RUMAH<br><span style="color:var(--red)">SENDIRI</span></div></div>
+ ${cap(`<b>dan dia mati dalam</b> <span class="r">rumah sendiri.</span>`)}</div>`});
+
+// 02 KEJADIAN
+S.push({t:"02 · 0:06–0:15 · KEJADIAN",vo:"“9 Disember, di Pagoh, Muar, rumah seorang nenek dipecah masuk. Suami dia yang dah 80 tahun diikat, pembantu rumah pun diikat, dan nenek ni dipukul sampai tak bernyawa.”",
+fx:"Peta Johor kecil (gaya peta merah biru), pin merah berdenyut di Pagoh + pill tarikh '9.12.2026'. Tiga baris kaca masuk dari kiri ikut sebutan: suami 80 (ikon tali), pembantu 51 (ikon tali), nenek 76 (pill merah MENINGGAL, hit).",
+html:`<div class="f"><div class="blob" style="left:100px;top:140px;width:200px;height:180px;background:#2f6bff;opacity:.35"></div>${TOP}
+ <div class="kick">9 DISEMBER 2026</div>
+ <svg style="position:absolute;left:112px;top:140px" width="180" height="130" viewBox="0 0 180 130">
+  <path d="M30 18 L95 8 L150 30 L168 72 L150 112 L98 124 L60 104 L38 78 L20 44 Z" fill="#16224a" stroke="#5b8cff" stroke-width="1.6" style="filter:drop-shadow(0 0 6px rgba(91,140,255,.7))"/>
+  <circle cx="58" cy="52" r="14" fill="none" stroke="#e5484d" stroke-width="1.5" opacity=".6"/><circle cx="58" cy="52" r="5" fill="#e5484d"/>
+  <text x="76" y="48" fill="#fff" font-family="Inter" font-weight="900" font-size="11" letter-spacing="1.5">PAGOH</text>
+  <text x="76" y="61" fill="#8a93ad" font-family="Inter" font-weight="800" font-size="7.5" letter-spacing="1.5">MUAR, JOHOR</text></svg>
+ ${[["Suami, 80 tahun","Diikat",false],["Pembantu rumah, 51","Diikat",false],["Nenek, 76 tahun","Dipukul",true]].map((r,i)=>`
+ <div class="glass row" style="top:${296+i*62}px;${r[2]?'border-color:rgba(229,72,77,.7);box-shadow:0 0 26px rgba(229,72,77,.35)':''}">
+  ${rope(r[2]?'#e5484d':'#8a93ad')}<div style="flex:1"><div class="t1">${r[0]}</div><div class="t2">${r[1]}</div></div>
+  <span class="pill ${r[2]?'pr':'pw'}" style="font-size:8.5px;padding:4px 9px">${r[2]?'MENINGGAL':'DIIKAT'}</span></div>`).join('')}
+ ${cap(`<b>dipukul sampai</b> <span class="r">tak bernyawa.</span>`)}</div>`});
+
+// 03 BEDAH SIASAT
+S.push({t:"03 · 0:15–0:21 · BEDAH SIASAT",vo:"“Bedah siasat sahkan kecederaan teruk di muka dan dada. Ini bukan rompakan biasa, ini kejam.”",
+fx:"Kad petikan kaca naik dari bawah, perkataan 'kecederaan tumpul pada muka dan dada' disapu merah. Pada 'kejam': zoom punch + hit, pill merah besar 'KEJAM' hempas ke bawah kad.",
+html:`<div class="f"><div class="blob" style="left:80px;top:170px;width:250px;height:220px;background:#c93c45;opacity:.45"></div>${TOP}
+ <div class="kick">LAPORAN BEDAH SIASAT</div>
+ <div class="glass" style="left:36px;right:36px;top:160px;padding:16px 18px 14px">
+  <div style="font:900 30px Inter;color:var(--blue2);line-height:.6">“</div>
+  <div style="font:700 13px Inter;line-height:1.45;text-align:center">Punca kematian disahkan akibat <span style="color:var(--red)">kecederaan tumpul pada muka dan dada.</span></div>
+  <div style="font:500 7.5px Inter;color:var(--dim);text-align:center;margin-top:8px">— KETUA POLIS DAERAH MUAR</div></div>
+ <div class="center" style="top:322px;font:800 10px Inter;letter-spacing:2px;color:var(--dim)">BUKAN ROMPAKAN BIASA</div>
+ <div class="center" style="top:350px"><span class="pill pr" style="font-size:22px;padding:10px 26px;letter-spacing:3px">KEJAM</span></div>
+ ${cap(`<b>Ini bukan rompakan biasa,</b> <span class="r">ini kejam.</span>`)}</div>`});
+
+// 04 TANGKAP
+S.push({t:"04 · 0:21–0:29 · DITANGKAP",vo:"“Polis bergerak pantas, dan dalam kurang 48 jam lima suspek etnik Rohingya ditangkap di Kuala Lumpur.”",
+fx:"Blob kembali biru. Garis biru bercahaya Muar ➜ KL (dashoffset), titik bergerak. Nombor '< 48 JAM' mengira naik (tick). Lima siluet generik pop satu-satu (pop ×5), pill putih '5 SUSPEK DITAHAN'.",
+html:`<div class="f"><div class="blob" style="left:90px;top:130px;width:230px;height:200px;background:#2f6bff;opacity:.45"></div>${TOP}
+ <div class="kick">OPERASI POLIS · D9 JOHOR</div>
+ <svg style="position:absolute;left:60px;top:146px" width="285" height="90" viewBox="0 0 285 90">
+  <path d="M30 70 C110 70 160 20 255 20" stroke="#2f6bff" stroke-width="3" fill="none" stroke-dasharray="6 5" style="filter:drop-shadow(0 0 6px rgba(47,107,255,.9))"/>
+  <circle cx="30" cy="70" r="6" fill="#e5484d"/><circle cx="255" cy="20" r="6" fill="#fff"/>
+  <text x="30" y="88" text-anchor="middle" fill="#8a93ad" font-family="Inter" font-weight="900" font-size="9" letter-spacing="1.5">MUAR</text>
+  <text x="268" y="44" text-anchor="end" fill="#fff" font-family="Inter" font-weight="900" font-size="9" letter-spacing="1.5">KUALA LUMPUR</text></svg>
+ <div class="big" style="top:246px;font-size:58px">&lt; 48 <span style="font-size:30px;letter-spacing:0">JAM</span></div>
+ <div style="position:absolute;left:0;right:0;top:318px;display:flex;justify-content:center;gap:6px">
+  ${[0,1,2,3,4].map(i=>person('#33456f',40,i==4)).join('')}</div>
+ <div class="center" style="top:384px"><span class="pill pw">5 SUSPEK DITAHAN</span></div>
+ ${cap(`<b>lima suspek</b> <span class="k">ditangkap di KL.</span>`)}</div>`});
+
+// 05 SIAPA
+S.push({t:"05 · 0:29–0:35 · PROFIL SUSPEK",vo:"“Empat lelaki dan seorang wanita, termasuk sepasang suami isteri pemegang kad UNHCR.”",
+fx:"Siluet berpecah: 4 kiri, 1 kanan (pop). Dua siluet disambung garis biru + tag 'SUAMI ISTERI'. Kad kaca generik 'KAD PELARIAN UNHCR' (tiada logo sebenar) slide masuk. Jubin fakta: 30-an–40-an · tak bekerja.",
+html:`<div class="f">${TOP}
+ <div class="kick">SIAPA MEREKA</div>
+ <div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;align-items:flex-end;gap:5px">
+  ${[0,1,2].map(()=>person('#33456f',38)).join('')}
+  <div style="position:relative;display:flex;gap:5px;margin-left:12px">${person('#5b8cff',38)}${person('#5b8cff',38,true)}
+   <div style="position:absolute;left:-4px;right:-4px;top:-22px;text-align:center"><span class="pill pb" style="font-size:7.5px;padding:3px 7px">SUAMI ISTERI</span></div></div></div>
+ <div class="center" style="top:222px;font:900 15px Inter;letter-spacing:1px">4 LELAKI · <span style="color:var(--blue2)">1 WANITA</span></div>
+ <div class="glass" style="left:96px;right:96px;top:256px;height:92px;border-color:rgba(91,140,255,.5);background:linear-gradient(135deg,rgba(32,46,86,.9),rgba(14,20,40,.9))">
+  <div style="position:absolute;left:12px;top:10px;font:800 7px Inter;letter-spacing:2px;color:var(--dim)">KAD PELARIAN</div>
+  <div style="position:absolute;left:12px;top:26px;font:900 20px Inter;color:#fff;letter-spacing:1px">UNHCR</div>
+  <div style="position:absolute;right:12px;top:12px;width:38px;height:46px;border-radius:5px;background:#1d2948"></div>
+  <div style="position:absolute;left:12px;bottom:12px;width:90px;height:5px;border-radius:3px;background:#2a3863"></div></div>
+ <div style="position:absolute;left:40px;right:40px;top:368px;display:flex;gap:10px">
+  <div class="glass" style="position:relative;flex:1;padding:10px;text-align:center"><div style="font:900 15px Inter">30-an–40-an</div><div style="font:700 7.5px Inter;color:var(--dim);letter-spacing:1px;margin-top:3px">UMUR</div></div>
+  <div class="glass" style="position:relative;flex:1;padding:10px;text-align:center"><div style="font:900 15px Inter">TAK KERJA</div><div style="font:700 7.5px Inter;color:var(--dim);letter-spacing:1px;margin-top:3px">STATUS</div></div></div>
+ ${cap(`<b>pemegang kad</b> <span class="k">UNHCR.</span>`)}</div>`});
+
+// 06 DARAH NAIK
+S.push({t:"06 · 0:35–0:43 · BUAT DARAH NAIK",vo:"“Dan ini yang buat darah naik. Keempat-empat lelaki positif syabu, dan tiga daripada mereka ada sepuluh rekod jenayah dan dadah. Sepuluh.”",
+fx:"Blob merah penuh. Pill '4/4 POSITIF SYABU' pop dengan empat titik merah menyala satu-satu (tick ×4). Nombor merah 10 mengira 0 ➜ 10 dengan tick setiap rekod, pada 'Sepuluh.' zoom punch + hit, skrin goncang sedikit.",
+html:`<div class="f"><div class="blob" style="left:60px;top:150px;width:280px;height:260px;background:#c93c45;opacity:.6"></div>${TOP}
+ <div class="kick">REKOD SUSPEK</div>
+ <div class="center" style="top:150px"><span class="pill pr" style="font-size:11px">4/4 POSITIF SYABU</span></div>
+ <div style="position:absolute;left:0;right:0;top:184px;display:flex;justify-content:center;gap:8px">${[0,1,2,3].map(()=>`<span style="width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 10px #e5484d"></span>`).join('')}</div>
+ <div class="big" style="top:206px;font-size:150px;color:var(--red);text-shadow:0 0 40px rgba(229,72,77,.5)">10</div>
+ <div class="center" style="top:350px;font:900 13px Inter;letter-spacing:3px">REKOD JENAYAH &amp; DADAH</div>
+ <div class="center" style="top:372px;font:700 9px Inter;color:var(--dim);letter-spacing:1px">GABUNGAN 3 SUSPEK LELAKI</div>
+ ${cap(`<b>ada sepuluh rekod.</b> <span class="r">Sepuluh.</span>`)}</div>`});
+
+// 07 SIAPA JAWAB
+S.push({t:"07 · 0:43–0:49 · SOALAN",vo:"“Tapi masih bebas berkeliaran sampai ada nyawa melayang. Siapa yang patut jawab?”",
+fx:"Cincin kaca: 10 segmen merah (rekod) mengelilingi tanda '?' putih besar. Pill 'MASIH BEBAS' pop. Pada 'Siapa yang patut jawab?' semua lain malap, hanya soalan kekal (jeda senyap 0.4 s sebelum frame 8).",
+html:`<div class="f"><div class="blob" style="left:110px;top:150px;width:190px;height:190px;background:#c93c45;opacity:.35"></div>${TOP}
+ <div class="kick">MACAM MANA BOLEH BEBAS?</div>
+ <svg style="position:absolute;left:112px;top:150px" width="180" height="180" viewBox="0 0 180 180">
+  ${[...Array(10)].map((_,i)=>{const a=i*36-90+3,b=a+30,r=76,p=d=>[90+r*Math.cos(d*Math.PI/180),90+r*Math.sin(d*Math.PI/180)];const [x1,y1]=p(a),[x2,y2]=p(b);return `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="#e5484d" stroke-width="12" fill="none"/>`}).join('')}
+  <text x="90" y="118" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="900" font-size="84">?</text></svg>
+ <div class="center" style="top:346px"><span class="pill pr">MASIH BEBAS</span></div>
+ <div class="center" style="top:388px;font:900 22px Inter;letter-spacing:-.5px">Siapa patut jawab?</div>
+ ${cap(`<b>Siapa yang patut</b> <span class="r">jawab?</span>`)}</div>`});
+
+// 08 ENDING
+S.push({t:"08 · 0:49–0:56 · STATUS + ENDING",vo:"“Kelima-lima suspek kini direman 14 hari dan kes dah dirujuk ke Pendakwa Raya. Seorang nenek dah pergi dengan cara paling kejam. Dia layak dapat keadilan.”",
+fx:"Tiga baris kaca dengan ✓ biru (pop setiap satu). Pada 'keadilan': pill biru besar 'KEADILAN UNTUK MANGSA', pill reman di atas kanan membesar ke tengah. 'SETUJU? KOMEN ↓' + nota kecil suspek belum disabitkan.",
+html:`<div class="f"><div class="blob" style="left:80px;top:160px;width:250px;height:220px;background:#2f6bff;opacity:.4"></div>${TOP}
+ <div class="kick">STATUS KES</div>
+ ${[["Reman 14 hari","Kelima-lima suspek"],["Barang rampasan","Myvi, barang kemas, tunai"],["Kertas siasatan","Dirujuk ke Pendakwa Raya Johor"]].map((r,i)=>`
+ <div class="glass row" style="top:${148+i*60}px"><span class="check">✓</span><div style="flex:1"><div class="t1">${r[0]}</div><div class="t2">${r[1]}</div></div></div>`).join('')}
+ <div class="center" style="top:342px"><span class="pill pb" style="font-size:12px;padding:8px 18px">KEADILAN UNTUK MANGSA</span></div>
+ <div class="center" style="top:386px;font:900 14px Inter;letter-spacing:2px">SETUJU? KOMEN ↓</div>
+ <div class="note" style="top:416px">*Suspek belum dituduh atau disabitkan kesalahan. Sumber: PDRM, NST, Buletin TV3.</div>
+ ${cap(`<b>Dia layak dapat</b> <span class="k">keadilan.</span>`)}</div>`});
+
+document.getElementById('g').innerHTML=S.map(s=>`<div class="cell">${s.html}<div class="no">${s.t}</div><div class="vo">${s.vo}</div><div class="fx">${s.fx}</div></div>`).join('');
+</script></body></html>
