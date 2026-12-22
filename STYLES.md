@@ -139,6 +139,25 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 
 ---
 
+## 🧊 Library 3D (73 style siap)
+
+| Duit dan skala | Siasatan dan kemalangan |
+|---|---|
+| ![Duit dan skala](.claude/skills/3d-styles/references/previews/group3.jpg) | ![Siasatan](.claude/skills/3d-styles/references/previews/group4.jpg) |
+
+**Rupa:** macam-macam. 73 style 3D daripada repo luar (lesen MIT), setiap satu ada demo.
+
+**Sesuai untuk:** benda yang style kita belum ada: banding saiz atau duit, bilik kejadian 3D, replay kemalangan,
+badan manusia, angkasa, belah kilang atau kabel.
+
+**Senarai penuh:** `.claude/skills/3d-styles/references/catalogue.md`
+
+**Cara minta:**
+> "Buat video [topik] guna **3d-styles wealth-scale-skyscraper**."
+> "Tunjuk style 3D yang sesuai untuk [topik]."
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
