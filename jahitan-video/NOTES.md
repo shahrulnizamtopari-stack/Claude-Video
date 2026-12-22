@@ -24,3 +24,13 @@ benang. Bila ditarik, dua tepi tu bertemu. Tapi jahitan cuma tolong pegang. Yang
   per pose (about 4 s a pose), so moving him = interpolating the pose objects in `char_main.js`.
 - `tools/shoot_char.cjs <outdir> <width> grin shock akhir`; board: `boards/story.html` -> `boards/storyboard-pak-mat.jpg`.
 - To do: animate the poses, match cut from the arm wound to the macro shot, shape the glove, stitched-arm shot.
+
+## Human version of the character (replaces the cartoon Pak Mat; the user found him too funny / not real)
+
+- `blender/build.py` -> `mat.blend`: MakeHuman body through the MPFB 2.0.18 add-on in `bpy` 5.3.1 (Python 3.13), with rig and 52 face units.
+  Core assets are CC0 (makehuman_system_assets, faceunits01 from files.makehumancommunity.org). They are NOT in the repo.
+  Install the add-on with `addon_utils.enable('bl_ext.user_default.mpfb', default_set=True)` and unzip the packs into its user data folder.
+- `blender/mat.py`: strand hair, brows, moustache, stubble (built from the deformed face, so they follow expressions), singlet cut from
+  the body, lights, Cycles settings. `blender/stall.py`: stall, durians, knife, arm IK, finger grip, eye aim, arm wound, poses.
+- `python stall.py grin shock` = quick looks (about 8 s each), `grin+face`, `grin+hand`, `shock+wound` = close-ups, `+final` = 720x1280.
+- Lessons: aim eyes from the mesh's forward axis, not the eye bone; remove the clothes' delete-mask if the clothes are removed.
