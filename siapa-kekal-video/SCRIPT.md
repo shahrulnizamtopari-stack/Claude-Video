@@ -1,6 +1,5 @@
 # Siapa Nak Kekal? (Animoro Studio)
-Style: Globe Merah. VO: 58.3 s (Cartesia, speed 1.2). Status: storyboard v1 (23 shot), menunggu kelulusan.
-Belum dibuat: `index.html`, `assets/story.js`, `tools/make_sfx.py`. Asasnya fail yang sama dalam `umno-keluar-video/`.
+Style: Globe Merah. VO dikemaskan: 58.3 s → 52.5 s (gap dibuang, perkataan "titik" tersalah sebut dibuang). Video: 56.4 s, 23 shot.
 
 1. Zahid kata semua dah letak jawatan. Tapi Anwar dedahkan ada yang masih mahu kekal! Jadi, siapa sebenarnya yang tak ikut keputusan parti?
 2. Pada 21 Disember, Zahid Hamidi mengumumkan semua menteri dan timbalan menteri Barisan Nasional meletakkan jawatan secara serentak.

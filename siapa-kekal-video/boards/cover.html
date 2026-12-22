@@ -11,15 +11,16 @@ html,body{width:1080px;height:1920px;overflow:hidden}#clip{position:absolute;ins
 .low{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,rgba(13,8,7,.92) 45%,#0D0807 70%)}
 </style><script src="../assets/lib/topojson-client.min.js"></script></head><body>
 <canvas id="gl"></canvas><div id="clip"><div class="glow"></div>
-<img class="p" src="../assets/photos/zahid-cut.png" style="left:-60px;height:760px;-webkit-mask:linear-gradient(90deg,#000 82%,transparent),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
-<img class="p" src="../assets/photos/anwar-cut.png" style="right:-70px;height:760px;-webkit-mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
+<img class="p" src="../assets/photos/zahid-cut.png" style="left:-150px;height:700px;-webkit-mask:linear-gradient(90deg,#000 82%,transparent),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
+<img class="p" src="../assets/photos/anwar-cut.png" style="right:-160px;height:700px;-webkit-mask:linear-gradient(90deg,transparent,#000 20%),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
 <div class="low"></div></div>
-<div class="tag"><i></i>POLITIK MALAYSIA · 22 DIS 2026</div>
-<div class="t" style="top:350px;font-size:270px">UMNO</div>
-<div class="t" style="top:1215px;font-size:176px"><span class="k">keluar.</span></div>
-<div class="t" style="top:1475px;font-size:92px">Kerajaan jatuh ke?</div>
+<div class="tag"><i></i>ANIMORO STUDIO · 22 DIS 2026</div>
+<div class="t" style="top:360px;font-size:230px">Siapa</div><canvas id="ch" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas>
+<div class="t" style="top:1235px;font-size:158px"><span class="k">nak kekal?</span></div>
+<div class="t" style="top:1475px;font-size:92px">Parti kata: keluar.</div>
 <script type="module">
-import { createGlobe, loadWorld } from "../assets/globe.js";
+import { createGlobe, loadWorld } from "../assets/globe.js"; import { makeChair, makeStage } from "../assets/props.js";
+const S = makeStage(document.getElementById("ch"), 1080, 1920), c = makeChair(); S.cam.position.set(0, 2.4, 17); S.cam.lookAt(0, 1.75, 0); c.rotation.y = .35; c.position.y = -.2; S.scene.add(c); S.render();
 const world = await loadWorld("../assets/"), G = await createGlobe(document.getElementById("gl"), { W: 1080, H: 1920, world });
 const L = G.layer("w", 0, { lon0: 80, lon1: 140, lat0: -25, lat1: 35, ppd: 60 }); L.mat.depthTest = false;
 L.red(world.by(world.f10, 458).geometry, { lw: 4, glow: 26 });

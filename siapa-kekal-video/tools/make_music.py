@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dramatic background score for umno-keluar-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
+"""Dramatic background score for siapa-kekal-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
 no copyright). D minor, 112 BPM, Dm-Bb-Gm-A. Intensity follows the chapters in assets/story.js (shot starts S)."""
 import os, re, wave
 import numpy as np
@@ -33,14 +33,14 @@ def hz(m): return 440 * 2 ** ((m - 69) / 12)
 # intensity per time (0..1) for each layer
 def level(t):
     # returns dict of layer gains at time t (piecewise by chapter)
-    if t < S[3]: return dict(bass=0.0, pad=0.7, arp=0.0, drum=0.5, hat=0.0)
-    if t < S[5]: return dict(bass=0.8, pad=0.7, arp=0.0, drum=0.6, hat=0.4)
-    if t < S[13]: return dict(bass=1.0, pad=0.8, arp=0.8, drum=1.0, hat=0.7)
-    if t < S[14]: return dict(bass=0.0, pad=0.6, arp=0.0, drum=0.0, hat=0.0)   # breakdown: "kerajaan jatuh?"
-    if t < S[16]: return dict(bass=0.8, pad=0.8, arp=0.4, drum=0.6, hat=0.4)
-    if t < S[19]: return dict(bass=1.0, pad=0.9, arp=0.9, drum=1.0, hat=0.8)
-    if t < S[21]: return dict(bass=0.6, pad=0.9, arp=0.3, drum=0.5, hat=0.3)
-    if t < S[22]: return dict(bass=0.9, pad=1.0, arp=0.7, drum=1.0, hat=0.6)
+    if t < S[3]: return dict(bass=0.4, pad=0.7, arp=0.0, drum=0.6, hat=0.2)
+    if t < S[7]: return dict(bass=0.9, pad=0.7, arp=0.6, drum=1.0, hat=0.6)
+    if t < S[9]: return dict(bass=1.0, pad=0.8, arp=0.8, drum=1.0, hat=0.7)
+    if t < S[10]: return dict(bass=0.0, pad=0.7, arp=0.0, drum=0.4, hat=0.0)   # "sehari kemudian": breath
+    if t < S[14]: return dict(bass=1.0, pad=0.9, arp=0.9, drum=1.0, hat=0.8)
+    if t < S[16]: return dict(bass=0.8, pad=0.8, arp=0.5, drum=0.6, hat=0.5)
+    if t < S[17]: return dict(bass=0.0, pad=0.9, arp=0.3, drum=0.4, hat=0.0)   # "misteri"
+    if t < S[22]: return dict(bass=1.0, pad=1.0, arp=0.8, drum=1.0, hat=0.7)
     return dict(bass=0.5, pad=0.9, arp=0.3, drum=0.3, hat=0.0)
 
 CH = [(50, [62, 65, 69]), (46, [62, 65, 70]), (43, [62, 67, 70]), (45, [61, 64, 69])]   # Dm Bb Gm A (root midi, triad)
@@ -100,8 +100,8 @@ def riser(t_end, d=2.0, g=0.25):
 def boom(t, g=0.9):
     n = int(2.0 * SR); tt = np.arange(n) / SR
     put("fx", np.sin(2 * np.pi * (70 * np.exp(-tt * 3) + 32) * tt) * np.exp(-tt * 1.8), t, g)
-for t in (S[3], S[5], S[9], S[14], S[19], S[22]): riser(t, 2.0, 0.22); boom(t, 0.8)
-boom(K["umno"], 1.0)
+for t in (S[3], S[7], S[9], S[11], S[17], S[21]): riser(t, 2.0, 0.22); boom(t, 0.8)
+boom(K["letak"], 0.9); boom(K["kerusi"], 1.0)
 
 mix = out["bass"] + out["pad"] + out["arp"] + out["drum"] + out["hat"] + out["fx"]
 # fade out the tail

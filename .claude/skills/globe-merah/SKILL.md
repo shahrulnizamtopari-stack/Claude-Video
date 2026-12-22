@@ -150,3 +150,13 @@ countries. The storyboard shows every shot (`ransomware-video/boards/storyboard.
 - Real photo of a public figure: once only, inside a news/wanted card, with a small credit; the cartoon reacts to it.
   Words: "dikehendaki / dilaporkan / dakwaan"; his denial on screen near the end.
 - Short VO (~36 s at speed 1.2) → 15 shots of ~2.4 s; render 3 chunks ≈ 3.5 min total.
+
+## Politics films with portraits + 3D objects (from siapa-kekal-video, "Siapa Nak Kekal?")
+- Newest template for politics stories: `siapa-kekal-video/` (23 shots, 56 s). `assets/props.js` adds `makeChair()` (minister's
+  chair; `chair.mats` can be greyed or lit per chair), `makeEnvelope()` and `makeStage(canvas,W,H)`: a transparent canvas between
+  `#under` (light beams, glows) and `#ov` (text), so 3D objects stay sharp over the blurred map.
+- `show()` clears inline `display`: put flex / grid layouts in a CSS class (`.fxc`, `.gr3`), never inline.
+- Tighten the VO first (`tools/tighten_vo.py in out 0.11 -34 0.13`), then time words with faster-whisper medium.
+  `hyperframes transcribe` only spreads words evenly over each phrase, too loose for hits.
+- Cartesia can read "…" aloud as "titik": look for it in the transcript and cut it (full stop or comma in the script avoids it).
+- Unnamed people: silhouettes with "?" and a "BILANGAN TIDAK DIDEDAHKAN" label. For the Agong, show Istana Negara, not a portrait.
