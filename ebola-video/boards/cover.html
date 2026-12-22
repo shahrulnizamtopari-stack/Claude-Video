@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/gm.css">
+<style>
+#v{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 0 70px rgba(228,34,27,.75))}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:Inter;font-weight:900;letter-spacing:-.055em;line-height:1;text-shadow:0 8px 40px rgba(0,0,0,.85)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:290px;font:800 44px Inter;letter-spacing:-.01em;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.tag i{width:22px;height:22px;border-radius:50%;background:#E4221B;box-shadow:0 0 18px #E4221B}
+.k{background:#E4221B;padding:4px 30px 18px;border-radius:12px;display:inline-block;text-shadow:none}
+.low{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,rgba(13,8,7,.88) 55%,#0D0807)}
+</style><script src="../assets/lib/topojson-client.min.js"></script></head><body>
+<canvas id="gl"></canvas><canvas id="v"></canvas><div class="low"></div>
+<div class="tag"><i></i>EBOLA · CONGO 2026</div>
+<div class="t" style="top:365px;font-size:225px">7 bulan.</div>
+<div class="t" style="top:1215px;font-size:215px">13,668 <span style="font-size:.55em">kes</span></div>
+<div class="t" style="top:1450px;font-size:106px"><span class="k">±50% meninggal</span></div>
+<script type="module">
+import { createGlobe, loadWorld } from "../assets/globe.js";
+import { makeVirus } from "../assets/props.js";
+const W = 1080, H = 1920, world = await loadWorld("../assets/");
+const G = await createGlobe(document.getElementById("gl"), { W, H, world }), { THREE } = G;
+const L = G.layer("w", 0, { lon0: -30, lon1: 70, lat0: -45, lat1: 60, ppd: 40 }); L.mat.depthTest = false;
+L.red(world.by(world.f10, 180).geometry, { lw: 4, glow: 30, fill: "#a3211b" });
+G.setView({ lat: 6, lon: 22, dist: 3.5, yShift: -.02 }); G.render();
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById("v"), alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.setClearColor(0, 0);
+const s = new THREE.Scene(), c = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+s.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.2)); const a = new THREE.DirectionalLight(0xffffff, 2.8); a.position.set(-2, 3, 4); s.add(a); const b = new THREE.DirectionalLight(0xff5a4a, 3); b.position.set(3, -1, -2); s.add(b);
+const v = makeVirus(); v.position.set(540, -915, 0); v.scale.setScalar(660 / 2.6); v.rotation.set(.8, 1.2, .1); s.add(v); r.render(s, c);
+document.body.dataset.ready = 1;
+</script></body></html>
