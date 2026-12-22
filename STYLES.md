@@ -139,6 +139,27 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 
 ---
 
+## 🚁 DRON 3D (kenapa benda ni dibina macam tu)
+
+| Hook | Punca (merah) | Jawapan (oren) |
+|---|---|---|
+| ![DRON 3D: hook](docs/styles/dron3d-hook.jpg) | ![DRON 3D: punca](docs/styles/dron3d-punca.jpg) | ![DRON 3D: jawapan](docs/styles/dron3d-jawapan.jpg) |
+
+**Rupa:** dunia 3D cerah macam mainan: rumput hijau, sungai biru, rumah kecil, kereta, pokok kelapa. Satu kamera dron yang
+**tak pernah cut**. Benda dibina, tenggelam, condong atau patah depan mata. Punca masalah kilat **merah**, jawapan kilat **oren**,
+anak panah merah di hujung. Tiada label atau carta, cuma kapsyen pil putih yang biasa.
+
+**Sesuai untuk:** "kenapa" tentang struktur dan tempat: jambatan, menara, empangan, terowong, terusan, pulau, pantai.
+Tak sesuai untuk politik, duit atau cerita orang.
+
+**Contoh:** demo "Menara Condong Teluk Intan" (25 saat) dalam skill `dron-3d`.
+
+**Cara minta:**
+> "Buat video [topik] guna style **DRON 3D**."
+> "Macam video **menara condong** tu."
+
+---
+
 ## 🧊 Library 3D (73 style siap)
 
 | Duit dan skala | Siasatan dan kemalangan |

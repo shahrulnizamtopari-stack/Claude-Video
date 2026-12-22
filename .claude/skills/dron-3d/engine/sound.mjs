@@ -1,0 +1,67 @@
+// Sound effects made from scratch (no samples, nothing to license), then mixed under the voice.
+import { spawnSync } from 'node:child_process';
+import { writeFileSync, existsSync } from 'node:fs';
+const RATE = 48000, TAU = Math.PI * 2;
+const noise = (seed) => { let s = seed * 7919 + 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2147483648 - 1; }; };
+const fade = (t, d, a, b) => Math.min(1, t / a, Math.max(0, (d - t) / b));
+/** One-pole low-pass on noise; hz can change over time. */
+const soft = (seed) => { const n = noise(seed); let y = 0; return (hz) => (y += (1 - Math.exp(-TAU * hz / RATE)) * (n() - y)); };
+
+// each maker: (length in s, seed) -> (t) => sample.   beds use from/to, hits use at
+const BEDS = {
+  angin: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(700 + 300 * Math.sin(t * 1.7)) - b(180)) * 1.1 * fade(t, d, 0.6, 0.7); },
+  air: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(1500) - b(500)) * (0.45 + 0.2 * Math.sin(t * 2.3)) * fade(t, d, 0.6, 0.7); },
+  derit: (d) => (t) => 0.35 * Math.sin(TAU * 74 * t + 4 * Math.sin(TAU * 0.6 * t)) * (0.6 + 0.4 * Math.sin(TAU * 9 * t)) * fade(t, d, 0.5, 0.3),
+  ketuk: (d, s) => { const n = noise(s); return (t) => { const k = t % 0.16; return (0.4 * Math.sin(TAU * 620 * k) + 0.2 * n()) * Math.exp(-45 * k) * fade(t, d, 0.05, 0.1); }; },
+};
+const HITS = {
+  gemuruh: [2, (d, s) => { const a = soft(s); return (t) => a(110) * 5 * fade(t, d, 0.15, 1.2); }],
+  retak: [0.4, (d, s) => { const n = noise(s); return (t) => n() * (Math.exp(-28 * t) + 0.6 * Math.exp(-40 * Math.abs(t - 0.09))) * 0.7; }],
+  hentak: [0.9, () => (t) => Math.sin(TAU * (46 * t + 5 * (1 - Math.exp(-18 * t)))) * Math.exp(-5.5 * t)],
+  percik: [1.8, (d, s) => { const a = soft(s); return (t) => a(2600 * Math.exp(-1.3 * t) + 300) * 1.8 * Math.min(1, t / 0.03) * Math.exp(-2.6 * t); }],
+  desir: [0.7, (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(400 + 5200 * t / d) - b(300)) * 0.9 * Math.sin(Math.PI * t / d) ** 2; }],
+  ting: [0.9, () => (t) => (Math.sin(TAU * 1046 * t) + 0.4 * Math.sin(TAU * 2637 * t)) * 0.28 * Math.exp(-7 * t)],
+  pop: [0.16, () => (t) => Math.sin(TAU * (320 * t + 1500 * t * t)) * 0.5 * Math.exp(-22 * t)],
+};
+export const SOUNDS = { beds: Object.keys(BEDS), hits: Object.keys(HITS) };
+
+export function synth(cues, duration, file) {
+  const mixdown = new Float32Array(Math.ceil(duration * RATE));
+  cues.forEach((c, i) => {
+    const bed = BEDS[c.type], hit = HITS[c.type];
+    if (!bed && !hit) throw new Error(`unknown sound "${c.type}". Beds: ${SOUNDS.beds}. Hits: ${SOUNDS.hits}`);
+    const start = bed ? c.from : c.at, len = bed ? c.to - c.from : (c.dur ?? hit[0]);
+    if (!(len > 0) || !(start >= 0)) throw new Error(`sound ${i} (${c.type}) needs ${bed ? 'from and to' : 'at'}`);
+    const make = (bed ?? hit[1])(len, i + 1), at = Math.round(start * RATE), gain = c.gain ?? 1;
+    for (let k = 0; k < len * RATE && at + k < mixdown.length; k++) mixdown[at + k] += make(k / RATE) * gain;
+  });
+  const pcm = Buffer.alloc(44 + mixdown.length * 2);
+  pcm.write('RIFF', 0); pcm.writeUInt32LE(36 + mixdown.length * 2, 4); pcm.write('WAVEfmt ', 8);
+  pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(1, 22); pcm.writeUInt32LE(RATE, 24);
+  pcm.writeUInt32LE(RATE * 2, 28); pcm.writeUInt16LE(2, 32); pcm.writeUInt16LE(16, 34); pcm.write('data', 36); pcm.writeUInt32LE(mixdown.length * 2, 40);
+  mixdown.forEach((v, i) => pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v * 0.5)) * 32767), 44 + i * 2));
+  writeFileSync(file, pcm);
+}
+function ff(args) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-y', ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (r.status !== 0) throw new Error('ffmpeg: ' + r.stderr.slice(-800));
+  return r.stderr;
+}
+export function loudness(file) {
+  const log = ff(['-nostats', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+  const last = (re) => +([...log.matchAll(re)].at(-1)?.[1] ?? NaN);
+  return { lufs: last(/I:\s+(-?[\d.]+) LUFS/g), peak: last(/Peak:\s+(-?[\d.]+) dBFS/g) };
+}
+/** Voice at -14 LUFS with effects about 16 dB under it. Without a voice, effects alone at -17 LUFS. */
+export function mixAudio({ voice, cues, duration, dir }) {
+  const sfx = `${dir}/sfx.wav`, out = `${dir}/audio.wav`;
+  synth(cues, duration, sfx);
+  const hasVoice = existsSync(voice), sfxLevel = loudness(sfx).lufs, audible = sfxLevel > -69;
+  const gain = (target, now) => (target - now).toFixed(2);
+  const finish = `apad=whole_dur=${duration},atrim=0:${duration},alimiter=limit=0.84:level=false`;
+  if (hasVoice) {
+    const v = gain(-14, loudness(voice).lufs), s = audible ? gain(-30, sfxLevel) : 0;
+    ff(['-i', voice, '-i', sfx, '-filter_complex', `[0]aresample=48000,aformat=channel_layouts=stereo,volume=${v}dB[a];[1]aformat=channel_layouts=stereo,volume=${s}dB[b];[a][b]amix=2:duration=longest:normalize=0,${finish}`, out]);
+  } else ff(['-i', sfx, '-af', `aformat=channel_layouts=stereo,volume=${audible ? gain(-17, sfxLevel) : 0}dB,${finish}`, out]);
+  return { file: out, hasVoice, ...loudness(out) };
+}
