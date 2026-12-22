@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/gm.css">
+<style>
+html,body{overflow:hidden}#ov{position:absolute;inset:0;overflow:hidden}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.fac{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:6px;background:#1A0F0D;border:3px solid var(--red);box-shadow:0 0 16px rgba(228,34,27,.8);display:grid;place-items:center;font:900 20px Inter;color:var(--red)}
+.fac.on{border-color:#7bd88f;color:#7bd88f;box-shadow:0 0 14px rgba(123,216,143,.6)}
+.grp{position:absolute;background:#000;border:2px solid var(--red);border-radius:10px;padding:10px 18px;font:800 34px Inter;letter-spacing:-.01em;box-shadow:0 0 24px rgba(228,34,27,.45)}
+.grp small{display:block;font:700 16px Mono;letter-spacing:.16em;color:var(--grey);margin-top:2px}
+.mail{position:absolute;left:50%;transform:translateX(-50%);width:820px;background:#f4f1ee;color:#1b1414;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.mail .h{background:#2a2322;color:#fff;display:flex;justify-content:space-between;padding:14px 22px;font:700 20px Mono;letter-spacing:.12em}
+.mail .h b{color:#ff8c84}
+.mail .b{padding:18px 24px 22px;font:500 30px/1.3 Inter}.mail .b strong{font-weight:800}
+.mail .b mark{background:var(--red);color:#fff;padding:0 6px;border-radius:4px}
+.mail .wv{display:flex;align-items:center;gap:5px;margin-top:14px}.mail .wv i{width:7px;background:var(--red);border-radius:4px}
+.mail .wv span{font:700 18px Mono;letter-spacing:.12em;color:#7a6f6d;margin-left:12px}
+.dome{position:absolute;transform:translate(-50%,-100%);border-radius:50% 50% 0 0/100% 100% 0 0;border:3px solid rgba(255,120,110,.7);border-bottom:none;
+ background:repeating-linear-gradient(60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),radial-gradient(ellipse at 50% 100%,rgba(228,34,27,.25),rgba(228,34,27,.04) 70%);box-shadow:0 0 40px rgba(228,34,27,.35)}
+.big-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 60px rgba(228,34,27,.9))}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen}
+.icgrid{position:absolute;display:grid;gap:18px}
+.icgrid .fi{width:120px;height:96px;border-radius:12px;background:#1A0F0D;border:3px solid var(--red);display:grid;place-items:center;box-shadow:0 0 18px rgba(228,34,27,.5)}
+.icgrid .fi svg{width:70px}
+.dial{position:absolute}
+.rack{position:absolute;width:300px;padding:16px;border-radius:14px;background:#141010;border:2px solid #3b3436;box-shadow:0 0 50px rgba(228,34,27,.4)}
+.rack i{display:flex;align-items:center;gap:10px;height:46px;margin:8px 0;border-radius:6px;background:#221a1a;border:1px solid #3b3436;padding:0 14px}
+.rack i b{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}.rack i em{flex:1;height:6px;background:#3b3436;border-radius:3px}
+.crack{position:absolute;width:300px;height:300px}
+.stamp{position:absolute;font:900 260px/1 Inter;letter-spacing:-.06em;color:var(--red);border:14px solid var(--red);border-radius:30px;padding:0 40px 20px;transform:rotate(-8deg);box-shadow:0 0 60px rgba(228,34,27,.4)}
+.bars3{position:absolute;display:flex;align-items:flex-end;gap:60px}
+.bars3 div{width:180px;text-align:center;font:900 64px Inter}.bars3 div b{display:block;background:linear-gradient(90deg,#8a1410,#E4221B 50%,#ff5a4e);border-radius:8px 8px 0 0;box-shadow:0 0 40px rgba(228,34,27,.45);margin-top:10px}
+.bars3 div span{display:block;font:700 26px Mono;letter-spacing:.14em;color:var(--grey);margin-top:14px}
+.phone{position:absolute;left:50%;transform:translateX(-50%);width:560px;height:1000px;border-radius:70px;background:#0b0909;border:10px solid #2a2322;box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 60px rgba(228,34,27,.25);overflow:hidden}
+.phone .top{height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font:700 22px Mono;letter-spacing:.12em;color:var(--grey)}
+.phone .ml{margin:0 22px 18px;background:#f4f1ee;color:#1b1414;border-radius:18px;padding:20px 22px;font:500 27px/1.3 Inter}
+.phone .ml b{display:block;font-weight:800}.phone .ml mark{background:var(--red);color:#fff;padding:0 6px;border-radius:4px}
+.phone .ml.dim{opacity:.35}
+.wave{position:absolute;left:60px;right:60px;display:flex;align-items:center;justify-content:center;gap:9px}.wave i{width:14px;border-radius:8px;background:var(--red);box-shadow:0 0 16px rgba(228,34,27,.7)}
+.donut{position:absolute}
+.cr{position:absolute;width:110px;height:110px;filter:drop-shadow(0 0 12px rgba(228,34,27,.8));transform:translate(-50%,-100%)}
+.spark{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ff6b60 40%,transparent 70%)}
+.hook{line-height:1.2!important}.hook .k{padding:0 18px 4px!important;line-height:1;display:inline-block}
+.pt{position:absolute;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a1a17,#1A0F0D 75%);border:3px solid #E4221B;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 34px rgba(228,34,27,.35)}
+.pt.w{border-color:#d9d2cf;background:radial-gradient(circle at 50% 30%,#4b4543,#171211 75%);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.pt.e{border-style:dashed;border-color:#8A8380;background:#120D0C;box-shadow:none}
+.pt img{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
+.pt .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);padding:14px 18px 16px;font:800 34px/1.1 Inter;letter-spacing:-.02em}
+.pt .nm small{display:block;font:700 18px Mono;letter-spacing:.1em;color:#b8b0ad;margin-top:6px}
+.pt .ph{position:absolute;inset:0 0 90px;display:grid;place-items:center}.pt .ph span{position:absolute;bottom:26px;font:700 18px Mono;letter-spacing:.12em;color:#ffb3ae}
+.lst{position:absolute;left:110px;right:110px;top:640px}.lst div{display:flex;justify-content:space-between;align-items:center;background:#1A0F0D;border:2px solid #3b3436;border-radius:14px;padding:26px 34px;margin-bottom:24px;font:800 50px Inter;letter-spacing:-.03em}.lst b{color:#fff;background:#E4221B;border-radius:8px;padding:4px 18px 8px;font-size:38px}
+.lg{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:44px;font:700 24px Mono;letter-spacing:.06em;color:#d9d2cf}.lg i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:12px;vertical-align:-3px}
+.foto{position:absolute;left:90px;width:900px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);border:1px solid #2a1d1b}.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}.foto span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.85);padding:8px 14px;font:700 17px Mono;letter-spacing:.06em;color:#d9d2cf}
+</style>
+<script src="../assets/lib/topojson-client.min.js"></script>
+</head><body>
+<canvas id="gl"></canvas><div class="shade"></div><div id="ov"></div>
+<script type="module">
+// Storyboard stills, "Siapa Nak Kekal?" (Globe Merah). boards/frame.html?f=1..23
+import { createGlobe, loadWorld } from "../assets/globe.js";
+import { makeChair, makeEnvelope, makeStage } from "../assets/props.js";
+const f = +(new URLSearchParams(location.search).get("f") || 1), W = 1080, H = 1920;
+const world = await loadWorld("../assets/");
+const G = await createGlobe(document.getElementById("gl"), { W, H, world });
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ov = document.getElementById("ov");
+const add = (h) => { ov.insertAdjacentHTML("beforeend", h); return ov.lastElementChild; };
+const ID = { CD: 180, UG: 800, KE: 404, NG: 566, FR: 250, MY: 458, GN: 324, LR: 430, SL: 694 };
+const tri = (a, b, c) => `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="${b}"/><rect width="10" height="20" fill="${a}"/><rect x="20" width="10" height="20" fill="${c}"/></svg>`;
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  CD: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#007fff"/><path d="M0 20L30 0" stroke="#f7d618" stroke-width="7"/><path d="M0 20L30 0" stroke="#ce1021" stroke-width="4.6"/><polygon points="6,1.5 7.1,4.8 10.5,4.8 7.8,6.9 8.8,10.2 6,8.2 3.2,10.2 4.2,6.9 1.5,4.8 4.9,4.8" fill="#f7d618"/></svg>`,
+  UG: `<svg viewBox="0 0 30 20">${["#000", "#fcdc04", "#d90000", "#000", "#fcdc04", "#d90000"].map((c, i) => `<rect y="${i * 20 / 6}" width="30" height="3.4" fill="${c}"/>`).join("")}<circle cx="15" cy="10" r="3.4" fill="#fff"/></svg>`,
+  KE: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#000"/><rect y="7" width="30" height="6" fill="#b00"/><rect y="14" width="30" height="6" fill="#060"/><ellipse cx="15" cy="10" rx="2.6" ry="7" fill="#b00" stroke="#fff"/></svg>`,
+  NG: tri("#008751", "#fff", "#008751"), FR: tri("#0055a4", "#fff", "#ef4135"),
+};
+const pin = (la, lo, n, s, fl, side = "") => { const p = G.project(la, lo); add(`<div class="pin ${side}" style="left:${p.x}px;top:${p.y}px"><div class="rg"></div><div class="stem"></div>${fl ? `<div class="flag">${FLAG[fl]}</div>` : ""}<div class="lab"><b>${n}</b><span>${s}</span></div><div class="tg"></div></div>`); };
+const vir = (x, y, w) => add(`<img class="vir" src="../assets/img/virus.png" style="left:${x}px;top:${y}px;width:${w}px">`);
+const virAt = (la, lo, w = 50, ring = 0) => { const p = G.project(la, lo); if (!p.visible) return; if (ring) add(`<div class="ring" style="left:${p.x}px;top:${p.y}px;width:${ring}px;height:${ring}px"></div>`); vir(p.x, p.y, w); };
+const spark = (la, lo, w = 26) => { const p = G.project(la, lo); add(`<div class="spark" style="left:${p.x}px;top:${p.y}px;width:${w}px;height:${w}px"></div>`); };
+const CH = ["KELUAR", "KEKAL?", "MISTERI", "SOALAN"];
+const bar = (c) => add(`<div class="bar"><div class="brand"><i></i>ANIMORO STUDIO</div><div class="chap">${CH.map((_, k) => `<span class="d ${k <= CH.indexOf(c) ? "on" : ""}"></span>`).join("")}<span class="lb">${c}</span></div></div>`);
+const hl = (a, b) => add(`<div class="hl">${a} <span class="k">${b}</span></div>`);
+const num = (n, s, top = 580) => add(`<div class="num" style="top:${top}px">${n}</div><div class="nsub" style="top:${top + 202}px">${s}</div>`);
+const mid = (t, top, st = "") => add(`<div class="msub" style="left:50%;transform:translateX(-50%);top:${top}px;${st}">${t}</div>`);
+const pill = (t, top, st = "left:66px") => add(`<div class="pill" style="top:${top}px;${st}">${t}</div>`);
+const C = "left:50%;transform:translateX(-50%)";
+const broll = (top, l, d, q) => add(`<div class="broll" style="top:${top}px"><div class="h"><b>${l}</b><i>GAMBAR</i></div><div class="m">${d}<em>cari: "${q}"</em></div></div>`);
+const blur = () => add(`<div style="position:absolute;inset:0;backdrop-filter:blur(14px) brightness(.55)"></div>`);
+const src = (top, chip, dt, b, ft) => add(`<div class="src" style="top:${top}px"><div class="h"><span class="chip">${chip}</span><span class="dt">${dt}</span></div><div class="b">${b}</div><div class="f">${ft}</div></div>`);
+const wl = G.layer("world", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 84, ppd: 16 });
+const reds = (ks, o = {}) => ks.forEach((k) => wl.red(by(ID[k]).geometry, { lw: 2, glow: 10, ...o }));
+const near = (g, a, b, c, d) => { const s = JSON.stringify(g.coordinates).match(/\[-?[\d.e-]+,-?[\d.e-]+\]/g); return s.some((q) => { const [x, y] = JSON.parse(q); return x > a && x < b && y > c && y < d; }); };
+const region = (nm, a, b, c, d, ppd) => { const L = G.layer(nm, 1, { lon0: a, lon1: b, lat0: c, lat1: d, ppd }); L.detail(world.f10.filter((x) => near(x.geometry, a, b, c, d)), { lw: 3 }); return L; };
+const congo = (o = {}) => { const L = region("af", -5, 55, -32, 32, 56); L.red(by(ID.CD, 1).geometry, { lw: 4, glow: 22, ...o }); return L; };
+const sea = () => { const L = region("sea", 86, 132, -14, 24, 80); L.red(by(ID.MY, 1).geometry, { lw: 4, glow: 22 }); };
+const V = { cd: { lat: -2, lon: 23.5, dist: 2.1, yShift: -0.14 }, east: { lat: 0.4, lon: 29.4, dist: 0.62, yShift: -0.1 }, my: { lat: 4, lon: 109, dist: 1.3, yShift: -0.14 } };
+const states = await fetch("../assets/geo/my-states.json").then((r) => r.json());
+const my = (dim) => { const L = region("sea", 96, 122, -3, 10, 80); if (dim) return L; L.red(by(ID.MY, 1).geometry, { lw: 4, glow: 22 }); return L; };
+const IMG = { anwar: ["anwar-cut.png", "Anwar Ibrahim", "PERDANA MENTERI"], zahid: ["zahid-cut.png", "Zahid Hamidi", "PRESIDEN UMNO · PENGERUSI BN"], khaled: ["khaled-cut.png", "Khaled Nordin", "NAIB PRESIDEN UMNO"] };
+// portrait card; people without a photo yet get a plain silhouette marked "PERLU GAMBAR"
+const pt = (k, x, y, w, h, o = {}) => { const [im, n, s] = IMG[k]; add(`<div class="pt ${o.c || ""}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${im && !o.sil ? `<img src="../assets/photos/${im}" style="height:${h - 105}px;bottom:62px;${o.im || ""}">` : `<div class="ph"><svg viewBox="0 0 100 100" width="${w * .7}"><circle cx="50" cy="34" r="19" fill="#5a5250"/><path d="M12 100c0-30 16-42 38-42s38 12 38 42z" fill="#5a5250"/></svg><span>PERLU GAMBAR</span></div>`}<div class="nm">${n}<small>${o.s || s}</small></div></div>`); };
+const foto = (n, top, h, t) => add(`<div class="foto" style="top:${top}px;height:${h}px"><img src="../assets/photos/${n}"><span>${t}</span></div>`);
+// 222 seats, half circle, filled left to right in the given groups [count, colour]
+const seats = (groups, cy = 1290) => { const rows = 7, P = []; for (let r = 0; r < rows; r++) { const R = 215 + r * 38, n = [20, 24, 28, 32, 36, 39, 43][r]; for (let i = 0; i < n; i++) { const a = Math.PI * (1 - i / (n - 1)); P.push([a, 540 + R * Math.cos(a), cy - R * Math.sin(a)]); } } P.sort((a, b) => b[0] - a[0]); let k = 0; const C2 = groups.flatMap(([n, c]) => Array(n).fill(c)); if (P.length !== 222 || C2.length !== 222) throw new Error("seats " + P.length + " " + C2.length); add(`<svg style="position:absolute;inset:0" width="1080" height="1920">${P.map(([, x, y]) => { const c = C2[k++]; return `<circle cx="${x}" cy="${y}" r="14.5" fill="${c}" ${c === "#0D0807" ? 'stroke="#5a5250" stroke-width="3"' : ""}/>`; }).join("")}</svg>`); };
+const W1 = "#f4f1ee", R1 = "#E4221B", G1 = "#5a5250", E1 = "#0D0807", P1 = "#8d2a24";
+const lg = (top, a) => add(`<div class="lg" style="top:${top}px">${a.map(([c, t]) => `<div><i style="background:${c};${c === E1 ? "border:3px solid #5a5250" : ""}"></i>${t}</div>`).join("")}</div>`);
+const ctr = (n, top, sz = 210) => add(`<div class="hook" style="top:${top}px;font-size:${sz}px">${n}</div>`);
+const bg = () => { G.setView(VM); my(); blur(); };
+const VM = { lat: 4, lon: 109, dist: 1.3, yShift: -.14 };
+const X = `<path d="M20 20L80 80M80 20L20 80" stroke="#E4221B" stroke-width="13" stroke-linecap="round"/>`;
+
+// 3D stage above the blurred map
+const stage = (z = 0) => { const c = document.createElement("canvas"); c.style.cssText = "position:absolute;inset:0;width:1080px;height:1920px"; ov.append(c); return makeStage(c, W, H); };
+const spot = (x, y, w, h, a = .5) => add(`<div style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:50%;background:radial-gradient(closest-side,rgba(228,34,27,${a}),rgba(228,34,27,0))"></div>`);
+const beam = (x, top, h, w) => add(`<div style="position:absolute;left:${x - w / 2}px;top:${top}px;width:${w}px;height:${h}px;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,225,210,.34),rgba(255,120,100,.05))"></div>`);
+const chairs = (n, per, o = {}) => { const S = stage(); S.cam.position.set(0, 13, 42); S.cam.lookAt(0, o.look ?? 2.6, 0); for (let i = 0; i < n; i++) { const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), c = makeChair(); c.position.set((i % per - (inRow - 1) / 2) * 2.35, 0, r * 3.7 - 5); o.each?.(c, i); S.scene.add(c); } S.render(); return S; };
+const ghost = (c) => { c.leather.color.set(0x3a3230); c.mats[1].color.set(0x191312); c.mats[2].color.set(0x4a423e); };
+const man = (c, w) => `<svg viewBox="0 0 30 30" width="${w}" height="${w}"><circle cx="15" cy="9" r="6" fill="${c}"/><path d="M4 29c0-9 5-12 11-12s11 3 11 12z" fill="${c}"/></svg>`;
+const ask = (x, y, w, h, t = "Menteri BN", s = "BELUM DINAMAKAN") => add(`<div class="pt e" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-color:#E4221B"><div class="ph"><svg viewBox="0 0 100 100" width="${w * .86}"><circle cx="50" cy="34" r="19" fill="#2c2321"/><path d="M12 100c0-30 16-42 38-42s38 12 38 42z" fill="#2c2321"/></svg><div style="position:absolute;font:900 ${w * .5}px Inter;color:#E4221B;text-shadow:0 0 40px rgba(228,34,27,.7)">?</div></div><div class="nm">${t}<small>${s}</small></div></div>`);
+const hook = (a, b, top, sz) => add(`<div class="hook" style="top:${top}px;font-size:${sz}px">${a}<br><span class="k">${b}</span></div>`);
+const ver = (k, n, t, top, c) => add(`<div style="position:absolute;left:90px;top:${top}px;width:900px;height:330px;border-radius:20px;background:#1A0F0D;border:3px solid ${c};overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)"><img src="../assets/photos/${k}-cut.png" style="position:absolute;left:20px;bottom:0;height:310px;width:270px;object-fit:cover;object-position:50% 0"><div style="position:absolute;left:330px;top:70px;font:700 24px Mono;letter-spacing:.14em;color:#b8b0ad">${n}</div><div style="position:absolute;left:328px;top:112px;width:550px;font:900 66px/1.05 Inter;letter-spacing:-.045em">${t}</div></div>`);
+const F = {
+1() { bg(); spot(540, 1050, 1300, 1300, .4); hook("Zahid: semua dah", "letak jawatan.", 410, 112); pt("zahid", 170, 700, 740, 800); },
+2() { bg(); hook("Anwar: ada yang", "masih mahu kekal.", 410, 108); pt("anwar", 170, 700, 740, 800, { c: "w" }); },
+3() { bg(); beam(540, 640, 900, 900); spot(540, 1500, 900, 240, .55); hook("Siapa tak ikut", "keputusan parti?", 400, 112); const S = stage(); S.cam.position.set(0, 3, 13); S.cam.lookAt(0, 1.9, 0); const c = makeChair(); c.rotation.y = .5; c.position.y = -.65; S.scene.add(c); S.render(); add(`<div style="position:absolute;left:0;right:0;top:985px;text-align:center;font:900 300px/1 Inter;color:#fff;text-shadow:0 0 70px rgba(228,34,27,1),0 8px 30px rgba(0,0,0,.7)">?</div>`); },
+4() { G.setView({ lat: 4.2, lon: 102.6, dist: .75, yShift: -.12 }); my(); bar("KELUAR"); hl("Mula di sini:", "21 Disember."); pin(3.14, 101.69, "KUALA LUMPUR", "ISNIN · 21 DIS 2026", "MY"); },
+5() { bg(); bar("KELUAR"); hl("Zahid umum:", "semua keluar."); pt("zahid", 300, 600, 480, 520); src(1160, "FMT", "22 DIS 2026", `Semua menteri dan timbalan menteri Umno sudah meletakkan jawatan <mark>secara serentak</mark>`, "KENYATAAN ZAHID · DILAPOR FMT"); },
+6() { bg(); bar("KELUAR"); hl("Menteri dan timbalan:", "13."); const g = (n, t, top, c) => add(`<div style="position:absolute;left:66px;top:${top}px;font:900 150px/1 Inter;letter-spacing:-.06em">${n} <span style="font:800 50px Inter;letter-spacing:-.03em">${t}</span></div><div style="position:absolute;left:60px;top:${top + 160}px;width:960px;display:grid;grid-template-columns:repeat(8,1fr)">${man(c, 112).repeat(n)}</div>`); g(8, "menteri", 650, R1); g(5, "timbalan menteri", 1020, "#ff7a70"); mid("KIRAAN MALAY MAIL · DIPETIK MUSTSHARENEWS", 1380); },
+7() { bg(); bar("KELUAR"); hl("Letak jawatan:", "serentak."); spot(540, 1080, 1200, 700, .3); chairs(13, 5, { each: (c, i) => { c.rotation.z = (i % 2 ? 1 : -1) * (.25 + (i * 37 % 10) / 22); c.position.y = .3 + (i * 53 % 10) / 7; c.rotation.y = (i * 29 % 10) / 8 - .6; } }); mid("MENURUT ZAHID HAMIDI", 1440); },
+8() { bg(); bar("KELUAR"); hl("Ganti Zahid:", "Khaled Nordin."); pt("zahid", 70, 700, 420, 580, { c: "w", s: "TPM · KELUAR", im: "filter:grayscale(1) brightness(.65)" }); pt("khaled", 590, 700, 420, 580, { s: "TPM · DINAMAKAN" }); add(`<svg style="position:absolute;left:475px;top:910px" width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#E4221B"/><path d="M26 50H72M54 32l19 18-19 18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></svg>`); pill("Timbalan Perdana Menteri", 1340, C); },
+9() { bg(); bar("KELUAR"); hl("Istana Negara:", "Khaled tiada."); foto("istana.jpg", 580, 400, "ISTANA NEGARA · FOTO: AZREEY · CC BY-SA 4.0"); pt("khaled", 320, 930, 440, 540, { c: "e", s: "TIDAK HADIR", im: "filter:grayscale(1);opacity:.35" }); add(`<div class="stamp" style="left:345px;top:1110px;font-size:110px;border-width:9px;background:rgba(13,8,7,.9)">TIADA</div>`); },
+10() { bg(); bar("KEKAL?"); hl("Esoknya:", "satu pendedahan."); const d = (n, h, st, red) => add(`<div style="position:absolute;width:560px;height:640px;border-radius:30px;overflow:hidden;background:${red ? "#f4f1ee" : "#3a3230"};color:${red ? "#1b1414" : "#8A8380"};text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.75);${st}"><div style="background:${red ? "#E4221B" : "#241c1a"};color:#fff;font:700 38px Mono;letter-spacing:.2em;padding:26px 0">DISEMBER</div><div style="font:900 380px/1.08 Inter;letter-spacing:-.07em;margin-left:-20px">${n}</div><div style="font:700 28px Mono;letter-spacing:.2em;margin-top:2px">${h}</div></div>`); d(21, "ISNIN", "left:130px;top:700px;transform:rotate(-9deg)"); d(22, "SELASA", "left:350px;top:740px;transform:rotate(4deg)", 1); },
+11() { bg(); bar("KEKAL?"); hl("Dua cerita:", "tak sama."); ver("zahid", "KATA ZAHID", "Semua letak jawatan", 640, "#E4221B"); ver("anwar", "KATA ANWAR", "Ada yang setuju kekal", 1040, "#d9d2cf"); add(`<div style="position:absolute;left:455px;top:920px;width:170px;height:170px;border-radius:50%;background:#E4221B;border:8px solid #0D0807;display:grid;place-items:center;font:900 120px/1 Inter">?</div>`); },
+12() { bg(); bar("KEKAL?"); hl("Kata Anwar:", "ada yang setuju."); pt("anwar", 200, 610, 680, 720, { c: "w" }); add(`<div style="position:absolute;left:0;right:0;top:1360px;display:flex;justify-content:center;gap:2px">${[...Array(13)].map((_, i) => man([2, 5, 6, 10].includes(i) ? R1 : "#4a4240", 74)).join("")}</div>`); mid("ILUSTRASI · BILANGAN SEBENAR TAK DIDEDAHKAN", 1450, "letter-spacing:.1em"); },
+13() { bg(); bar("KEKAL?"); hl("Persetujuan:", "kepada Agong."); foto("istana.jpg", 590, 430, "ISTANA NEGARA · FOTO: AZREEY · CC BY-SA 4.0"); src(1060, "FMT", "22 DIS 2026", `“…sebahagian daripada mereka telah <mark>menyatakan persetujuan kepada Tuanku</mark> untuk terus berkhidmat…”`, "ANWAR IBRAHIM · SIDANG MEDIA"); },
+14() { bg(); bar("KEKAL?"); hl("Nak terus:", "berapa orang?"); spot(540, 1080, 1200, 700, .3); chairs(13, 5, { each: (c, i) => { if (![2, 6, 10].includes(i)) ghost(c); else { c.leather.emissive.set(0x7a0c08); c.position.y = .5; } } }); mid("BILANGAN TIDAK DIDEDAHKAN", 1440, "color:#ff8c84"); },
+15() { bg(); bar("KEKAL?"); hl("Titah Agong:", "tunggu surat."); spot(540, 980, 1200, 900, .4); const S = stage(); S.cam.position.set(0, 0, 11); S.cam.lookAt(0, -.05, 0); const e = makeEnvelope(); e.scale.setScalar(1.18); e.rotation.set(-.18, -.42, .07); S.scene.add(e); S.render(); add(`<div class="lst" style="top:1300px"><div>Surat letak jawatan<b>DITUNGGU</b></div></div>`); mid("TITAH DISAMPAIKAN ANWAR · 22 DIS", 1450); },
+16() { bg(); bar("KEKAL?"); hl("Barisan Kabinet:", "ditangguh."); pt("anwar", 60, 640, 440, 620, { c: "w" }); add(`<div style="position:absolute;left:530px;top:640px;width:490px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${[...Array(12)].map(() => `<div style="height:144px;border-radius:14px;background:#1A0F0D;border:2px dashed #5a5250;display:grid;place-items:center">${man("#4a4240", 90)}</div>`).join("")}</div><div style="position:absolute;left:675px;top:850px;width:200px;height:200px;border-radius:50%;background:#E4221B;box-shadow:0 0 70px rgba(228,34,27,.8);display:flex;align-items:center;justify-content:center;gap:24px"><i style="width:30px;height:92px;background:#fff;border-radius:6px"></i><i style="width:30px;height:92px;background:#fff;border-radius:6px"></i></div>`); src(1295, "FMT", "22 DIS 2026", `“…saya <mark>menangguhkan sebarang keputusan</mark>…”`, "ANWAR IBRAHIM"); },
+17() { bg(); bar("MISTERI"); hl("Siapa mereka?", "Masih misteri."); ask(50, 780, 290, 450); ask(740, 780, 290, 450); ask(360, 680, 360, 620); mid("SETAKAT 22 DIS 2026", 1390); },
+18() { bg(); bar("SOALAN"); beam(540, 580, 900, 820); spot(540, 1430, 900, 240, .5); hl("Kalau benar:", "mahu kekal."); const S = stage(); S.cam.position.set(0, 3.4, 12); S.cam.lookAt(0, 1.75, 0); const c = makeChair(); c.rotation.y = -.6; c.position.y = -.35; S.scene.add(c); S.render(); },
+19() { bg(); bar("SOALAN"); hl("Parti pula:", "dah putus, keluar."); src(660, "UTUSAN", "23 DIS 2026", `“Semua menteri dan timbalan menteri <mark>sebulat suara</mark> bersetuju tidak akan bersama Kerajaan Perpaduan”`, "SHARKAR SHAMSUDIN · AHLI MKT UMNO"); pt("zahid", 320, 1060, 440, 450); },
+20() { G.setView({ lat: 4, lon: 109, dist: 1.3, yShift: -.14 }); my(); bar("SOALAN"); hl("Setia kepada:", "rakyat?"); for (const [a, b, r] of [[3.14, 101.69, 34], [5.41, 100.33, 24], [6.12, 102.24, 20], [1.49, 103.74, 28], [3.81, 103.33, 18], [4.6, 101.08, 20], [1.55, 110.35, 26], [2.3, 111.83, 18], [4.4, 113.99, 20], [5.98, 116.07, 26], [5.84, 118.12, 20], [4.25, 117.89, 18]]) spark(a, b, r); add(`<div style="position:absolute;left:0;right:0;top:620px;display:flex;justify-content:center;gap:4px">${man("#f4f1ee", 96).repeat(9)}</div>`); },
+21() { bg(); bar("SOALAN"); hl("Setia kepada:", "Anwar?"); pt("anwar", 190, 620, 700, 860, { c: "w" }); },
+22() { bg(); bar("SOALAN"); beam(540, 560, 960, 980); spot(540, 1480, 1000, 260, .7); hl("Atau kepada:", "kerusi sendiri?"); const S = stage(); S.cam.position.set(0, 2.1, 11); S.cam.lookAt(0, 1.75, 0); const c = makeChair(); c.rotation.y = .32; c.position.y = -.1; S.scene.add(c); S.render(); },
+23() { G.setView({ lat: 5, lon: 108, dist: 3.4, yShift: -.12 }); reds(["MY"]); add(`<div class="hook" style="top:420px;font-size:112px">Rakyat, Anwar<br><span class="k">atau kerusi?</span></div><div class="follow" style="top:740px"><div class="av"></div><div><b>Animoro Studio</b><span>Update politik seterusnya</span></div><div class="btn">Ikuti</div></div>`); pill("KOMEN ↓", 1450, C + ";font-size:46px"); },
+};
+F[f](); G.render();
+await Promise.all([...document.images].map((i) => i.decode())); document.body.dataset.ready = 1;
+</script></body></html>
