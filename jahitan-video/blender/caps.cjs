@@ -1,0 +1,2 @@
+// node caps.cjs outdir : transparent caption frames, 24 fps, 540x960
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:.5});await p.goto('file://'+path.resolve(__dirname,'caps.html'));await p.evaluate(()=>document.fonts.load('800 78px Archivo'));for(let i=0;i<168;i++){await p.evaluate(t=>at(t),i/24);await p.screenshot({path:`${process.argv[2]}/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await b.close()})()

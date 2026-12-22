@@ -43,12 +43,10 @@ class Groom:
         for name,S,mat,r0,r1 in s.sets:
             old=bpy.data.objects.get(name)
             if old: d=old.data; bpy.data.objects.remove(old); bpy.data.hair_curves.remove(d)
-            P=[];rad=[];sz=[]
-            for t,u,v,q in S:
-                T0=s.rest[s.tri[t]]; T1=deformed[s.tri[t]]
-                def fr(T): a=T[1]-T[0]; a=a/np.linalg.norm(a); n=np.cross(T[1]-T[0],T[2]-T[0]); n=n/np.linalg.norm(n); return np.stack([a,np.cross(n,a),n],1)
-                M=fr(T1)@fr(T0).T; o=T1[0]*(1-u-v)+T1[1]*u+T1[2]*v; pp=o+q@M.T; P.append(pp); sz.append(len(pp)); rad+=list(np.linspace(r0,r1,len(pp)))
-            cu=bpy.data.hair_curves.new(name); cu.add_curves(sz); cu.position_data.foreach_set('vector',np.concatenate(P).astype('f').ravel()); at=cu.attributes.get('radius') or cu.attributes.new('radius','FLOAT','POINT'); at.data.foreach_set('value',np.array(rad,'f'))
+            ti=np.array([x[0] for x in S]); uv=np.array([[x[1],x[2]] for x in S]); Q=np.stack([x[3] for x in S]); npt=Q.shape[1]
+            def fr(T): a=T[:,1]-T[:,0]; a=a/np.linalg.norm(a,axis=1)[:,None]; n=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]); n=n/np.linalg.norm(n,axis=1)[:,None]; return np.stack([a,np.cross(n,a),n],2)
+            T0=s.rest[s.tri[ti]]; T1=deformed[s.tri[ti]]; M=np.einsum('nij,nkj->nik',fr(T1),fr(T0)); w=np.stack([1-uv.sum(1),uv[:,0],uv[:,1]],1); o=np.einsum('nk,nkj->nj',w,T1); P=o[:,None]+np.einsum('nij,npj->npi',M,Q)
+            cu=bpy.data.hair_curves.new(name); cu.add_curves([npt]*len(S)); cu.position_data.foreach_set('vector',P.astype('f').ravel()); at=cu.attributes.get('radius') or cu.attributes.new('radius','FLOAT','POINT'); at.data.foreach_set('value',np.tile(np.linspace(r0,r1,npt),len(S)).astype('f'))
             cu.materials.append(mat); o=bpy.data.objects.new(name,cu); bpy.context.scene.collection.objects.link(o)
 def hair_mat(name,mel,rough=.32,grey=0.):
     m=bpy.data.materials.new(name); m.use_nodes=True; N=m.node_tree.nodes; L=m.node_tree.links; N.clear(); o=N.new('ShaderNodeOutputMaterial'); h=N.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='MELANIN'; h.inputs['Melanin'].default_value=mel; h.inputs['Melanin Redness'].default_value=.0; h.inputs['Roughness'].default_value=rough; h.inputs['Radial Roughness'].default_value=.4
@@ -137,7 +135,7 @@ def area(name,loc,to,size,power,col):
 def camera(loc,to,lens,f,focus=None):
     s=bpy.context.scene; c=s.camera
     if not c: c=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(c); s.camera=c
-    c.location=loc; c.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); c.data.lens=lens; c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.dof.use_dof=True; c.data.dof.aperture_fstop=f; c.data.dof.focus_distance=(Vector(focus or to)-Vector(loc)).length; return c
+    c.data.clip_start=.002; c.location=loc; c.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); c.data.lens=lens; c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.dof.use_dof=True; c.data.dof.aperture_fstop=f; c.data.dof.focus_distance=(Vector(focus or to)-Vector(loc)).length; return c
 def cycles(w,h,spp):
     s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=6; c.transparent_max_bounces=12; c.sample_clamp_indirect=4; s.render.resolution_x=w; s.render.resolution_y=h; s.render.resolution_percentage=100; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.render.image_settings.file_format='PNG'; s.render.use_persistent_data=True
 def world(col,st):
