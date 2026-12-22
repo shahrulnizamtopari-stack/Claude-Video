@@ -1,0 +1,64 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .bgi { position:absolute; left:-54px; top:-96px; width:1188px; height:2112px; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#c3cbe0; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#aab3c9; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+#masa-n{top:450px;font:900 196px Inter;line-height:1;letter-spacing:-8px;color:#ff5a5f;text-shadow:0 0 80px rgba(229,72,77,.6),0 6px 40px #000}#root .mo{position:absolute;width:140px;height:100px;border-radius:22px;background:#eef0ff;color:#0a0f1f;font:900 34px Inter;line-height:100px;text-align:center}#masa-l{top:1110px;font:900 32px Inter;line-height:1;letter-spacing:8px;color:#c3cbe0}#masa-t{top:1165px;font:900 150px Inter;line-height:1;letter-spacing:-5px;text-shadow:0 6px 40px #000}</style>
+<div id="root" data-composition-id="masa" data-width="1080" data-height="1920" data-start="0" data-duration="6.30">
+<div id="masa-bw" data-layout-ignore><img class="bgi" id="masa-bg" src="../assets/bg/g7.jpg"></div>
+<div class="cam" id="masa-cam" data-layout-allow-overlap>
+<div class="kick">PALING LEWAT</div><div class="c" id="masa-n">DIS 2027</div><div class="c" id="masa-p" style="top:685px"><span class="pill pr" style="font-size:40px">PARLIMEN TERBUBAR</span></div><div class="mo" id="masa-m0" style="left:80px;top:830px">JAN</div><div class="mo" id="masa-m1" style="left:236px;top:830px">FEB</div><div class="mo" id="masa-m2" style="left:392px;top:830px">MAC</div><div class="mo" id="masa-m3" style="left:548px;top:830px">APR</div><div class="mo" id="masa-m4" style="left:704px;top:830px">MEI</div><div class="mo" id="masa-m5" style="left:860px;top:830px">JUN</div><div class="mo" id="masa-m6" style="left:80px;top:946px">JUL</div><div class="mo" id="masa-m7" style="left:236px;top:946px">OGO</div><div class="mo" id="masa-m8" style="left:392px;top:946px">SEP</div><div class="mo" id="masa-m9" style="left:548px;top:946px">OKT</div><div class="mo" id="masa-m10" style="left:704px;top:946px">NOV</div><div class="mo" id="masa-m11" style="left:860px;top:946px">DIS</div><div class="c" id="masa-l">MUNGKIN TINGGAL</div><div class="c" id="masa-t">±1 TAHUN</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#masa-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#masa-cam",{scale:1.035,duration:6.00,ease:"none"},0.28);
+tl.to("#masa-cam",{opacity:0,duration:.16},6.130);
+tl.fromTo("#masa-bg",{scale:1},{scale:1.08,duration:6.30,ease:"none"},0);
+tl.fromTo("#masa-bw",{opacity:0},{opacity:1,duration:.3},0);
+tl.set("#masa-n",{opacity:0},0);tl.fromTo("#masa-n",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.2,ease:"power4.in"},2.29);
+tl.set("#masa-p",{opacity:0},0);tl.fromTo("#masa-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.3);
+tl.set("#masa-m0",{opacity:0},0);tl.fromTo("#masa-m0",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.6);
+tl.to("#masa-m0",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},3.300);
+tl.set("#masa-m1",{opacity:0},0);tl.fromTo("#masa-m1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.66);
+tl.to("#masa-m1",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},3.520);
+tl.set("#masa-m2",{opacity:0},0);tl.fromTo("#masa-m2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.72);
+tl.to("#masa-m2",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},3.740);
+tl.set("#masa-m3",{opacity:0},0);tl.fromTo("#masa-m3",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.78);
+tl.to("#masa-m3",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},3.960);
+tl.set("#masa-m4",{opacity:0},0);tl.fromTo("#masa-m4",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.84);
+tl.to("#masa-m4",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},4.180);
+tl.set("#masa-m5",{opacity:0},0);tl.fromTo("#masa-m5",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.9);
+tl.to("#masa-m5",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},4.400);
+tl.set("#masa-m6",{opacity:0},0);tl.fromTo("#masa-m6",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},0.96);
+tl.to("#masa-m6",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},4.620);
+tl.set("#masa-m7",{opacity:0},0);tl.fromTo("#masa-m7",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},1.02);
+tl.to("#masa-m7",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},4.840);
+tl.set("#masa-m8",{opacity:0},0);tl.fromTo("#masa-m8",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},1.08);
+tl.to("#masa-m8",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},5.060);
+tl.set("#masa-m9",{opacity:0},0);tl.fromTo("#masa-m9",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},1.14);
+tl.to("#masa-m9",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},5.280);
+tl.set("#masa-m10",{opacity:0},0);tl.fromTo("#masa-m10",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},1.2);
+tl.to("#masa-m10",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},5.500);
+tl.set("#masa-m11",{opacity:0},0);tl.fromTo("#masa-m11",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.25,ease:"back.out(2.2)"},1.26);
+tl.to("#masa-m11",{backgroundColor:"rgba(60,14,20,.85)",color:"#8a5560",duration:.14},5.720);
+tl.set("#masa-l",{opacity:0},0);tl.fromTo("#masa-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},4.2);
+tl.set("#masa-t",{opacity:0},0);tl.fromTo("#masa-t",{opacity:0,scale:1.7},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},4.85);
+
+window.__timelines["masa"] = tl;
+})();
+</script>
+</template>
