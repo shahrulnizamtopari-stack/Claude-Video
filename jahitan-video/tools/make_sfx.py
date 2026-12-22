@@ -39,7 +39,7 @@ for f, g in ((3120, .5), (4710, .35), (6890, .2)): t = t_(1.1); add(np.sin(2 * n
 for at, p in ((5.43, -.6), (6.05, -.1), (6.35, .1), (6.75, .6)): # through skin: pop and soft tear
     t = t_(.14); add(np.sin(2 * np.pi * (150 * t - 260 * t * t)) * np.exp(-t * 34) + .35 * noise(.14, 500, 3000) * np.exp(-t * 45), at, .55, p)
 add(noise(1.9, 1500, 5200) * env(1.9, .3, 1.2) * (.6 + .4 * np.sin(2 * np.pi * 34 * t_(1.9))), 5.5, .075)  # thread drag
-add(whoosh(.8, 700, 7000), 7.7, .28, .3)
+add(tick(3600), 8.13, .5, .3); add(tick(2900), 8.19, .6, .3); add(whoosh(.6, 700, 7000), 8.05, .30, -.2)  # snip, needle leaves
 t = t_(.8); add(np.sin(2 * np.pi * (240 * t + 330 * t * t)) * t / .8 * .35 + noise(.8, 1200, 6000) * (t / .8) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 46 * t)), 8.72, .16)  # pull tight
 add(boom(1.5), 9.45, .62)
 for k, at in enumerate((9.42, 9.62, 9.88, 10.14, 10.4)): # five knots, rising

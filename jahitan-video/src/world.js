@@ -18,7 +18,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // ---------- block dimensions (rest space: wound closed, seam on x = 0, skin at y = 0, cut face at z = 0)
 const X = 2.75, H = 5.6, Z = 7.5, WD = 2.15, ENTRY = 1.43, RING_Y = 0.05, RING_R = 1.75;
 export const T = { // beats, seconds
-  dur: 15, reveal: [1.9, 4.0], needleIn: 5.0, needleOut: 7.3, needleTop: 8.35, tight: [8.75, 10.3],
+  dur: 15, reveal: [1.9, 4.0], needleIn: 5.0, needleOut: 7.3, needleTop: 8.15, tight: [8.75, 10.3],
   heal: [11.3, 13.6], pull: [13.0, 15],
 };
 
@@ -477,10 +477,10 @@ export function createWorld(canvas, W, HH) {
 
     // needle head angle
     const head = t < T.needleOut ? lerp(-1.15, Math.PI + .12, s5(T.needleIn - .55, T.needleOut, t)) : lerp(Math.PI + .12, Math.PI * 1.5 + .25, ss(T.needleOut, T.needleTop, t));
-    const fly = ss(T.needleTop - .12, T.needleTop + .55, t), fly2 = fly * fly;
+    const fly = clamp((t - T.needleTop) / .32), fly2 = fly * fly;
     needle.visible = t > 4.3 && fly < 1;
     const inn = 1 - s5(4.3, 5.1, t); // glides in
-    needle.rotation.z = head; needle.position.set(-1.5 * inn - 5.5 * fly2, RING_Y + 1.6 * inn + 3.2 * fly2, .055 + 1.0 * inn + 2.0 * fly2);
+    needle.rotation.z = head; needle.position.set(-1.5 * inn - 7.5 * fly2, RING_Y + 1.6 * inn + 3.2 * fly2, .055 + 1.0 * inn + 2.0 * fly2);
     U.uHead.value = t < 4.6 ? -1 : (t < T.needleTop ? head : 6.6);
     U.uRingX.value = Math.abs(DJ(ENTRY, 0, 0).x);
 
@@ -495,8 +495,8 @@ export function createWorld(canvas, W, HH) {
       const pts = [];
       if (main) {
         // from the needle's tail back through the tissue to the entry, then a long free tail
-        const close = ss(T.needleTop - .15, T.tight[0] + .1, t);
-        const tipPhi = lerp(head - NL * 1.0, Math.PI * 2, close), LT = lerp(6.5, .02, ss(T.needleTop - .3, T.tight[0] + .25, t));
+        const close = ss(T.needleTop + .2, T.tight[0] + .1, t);
+        const tipPhi = lerp(head - NL * 1.0, Math.PI * 2, close), LT = lerp(6.5, .02, ss(T.needleTop + .2, T.tight[0] + .25, t));
         const nI = Math.round(SEG * .72);
         const st = Math.max(tipPhi, -1.2), e0 = Math.min(0, st);
         const off = V(needle.position.x, needle.position.y - RING_Y, needle.position.z - .055).multiplyScalar(t < T.needleTop - .12 ? 1 : 0);
@@ -524,7 +524,7 @@ export function createWorld(canvas, W, HH) {
     cam.setViewOffset(W, HH, 0, HH * .085, W, HH); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     dof.material.uniforms.foc.value = cam.position.distanceTo(tg) + c[7]; dof.material.uniforms.ap.value = c[8];
     grade.material.uniforms.ex.value = lerp(1.25, 1, ss(0, .6, t));
-    grade.material.uniforms.flash.value = .28 * Math.exp(-Math.pow((t - (T.tight[0] + .72)) / .09, 2));
+    grade.material.uniforms.flash.value = .28 * Math.exp(-Math.pow((t - (T.tight[0] + .72)) / .09, 2)) + .22 * Math.exp(-Math.pow((t - T.needleTop - .03) / .045, 2));
     grade.material.uniforms.fade.value = 1;
   }
   const _v = V();
