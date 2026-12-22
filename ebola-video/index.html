@@ -160,7 +160,8 @@ const worldL = region("world", 0, -180, 180, -60, 84, 16);
 const afD = det(region("afD", 1, -22, 68, -46, 44, 42), 2.4), afR = region("afR", 2, 10, 33, -15, 7, 80);
 const eaD = det(region("eaD", 3, 18, 42, -13, 13, 100), 4), eaR = region("eaR", 4, 18, 42, -13, 13, 100);
 const seaD = det(region("seaD", 1, 82, 136, -20, 30, 70)), seaR = region("seaR", 2, 98, 121, -1, 9, 90);
-afR.style = { lw: 4, glow: 24 }; eaR.style = { lw: 5, glow: 28, alpha: .8 }; const CLEAN = { fill: "#4d4441", edge: "#f2efee" }; seaR.style = { lw: 4, glow: 18, ...CLEAN }; // red = has cases, white = none
+afR.style = { lw: 4, glow: 24 }; eaR.style = { lw: 5, glow: 28, alpha: .8 }; for (const L of [worldL, afD, afR, eaD, eaR, seaD, seaR]) L.mat.depthTest = false; // no z-fighting with the globe at far distances (front faces only)
+const CLEAN = { fill: "#4d4441", edge: "#f2efee" }; seaR.style = { lw: 4, glow: 18, ...CLEAN }; // red = has cases, white = none
 eaR.red(by(ID.CD, 1).geometry, eaR.style);
 // spreading red: grows from an origin as a noisy blob, clipped to the country, with a glowing front
 const cache = {};
@@ -357,7 +358,7 @@ function renderAt(t) {
   const I = shotAt(t), at = (i) => S[i], end = (i) => S[i + 1] ?? DURATION + 1, on = (...x) => x.includes(I);
   g.setView(view(t)); const [bp, br] = fx(t); worldEl.style.filter = bp > .2 ? `blur(${bp}px) brightness(${br})` : "";
   const full = on(0, 1, 5, 9, 11, 18, 19, 24, 25) || (I === 3 && t < S[3] + .9) || (I === 20 && t < S[20] + .5);
-  const ea = on(8, 15) || (I === 4 && t > S[4] + .45) || (I === 14 && t > S[14] + .4), my = I >= 20 && I <= 23 && !full, af = !full && !ea && !my;
+  const ea = on(8, 15) || (I === 4 && t > S[4] + 1) || (I === 14 && t > S[14] + .85), my = I >= 20 && I <= 23 && !full, af = !full && !ea && !my;
   worldL.mesh.visible = full || I === 17; afD.mesh.visible = (af && I !== 17) || ea; afR.mesh.visible = af && I !== 17; eaD.mesh.visible = eaR.mesh.visible = ea; seaD.mesh.visible = seaR.mesh.visible = my;
   if (afR.mesh.visible) spread(afR, "cd", by(ID.CD, 1).geometry, BUN, I === 3 ? seg(t, S[3] + .8, S[3] + 3.4) : 1, 32, { seed: 2 });
   if (my) spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], seg(t, S[20] + .5, S[20] + 1.7), 24, { seed: 2 });
