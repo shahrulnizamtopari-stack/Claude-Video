@@ -17,3 +17,10 @@ benang. Bila ditarik, dua tepi tu bertemu. Tapi jahitan cuma tolong pegang. Yang
 
 - Sources for each claim, then a check by a doctor or nurse. "Hari 1-14" is a rough guide; healing time varies by body site.
 - Real voiceover, then set the word times in `C` and the beats in `T`.
+
+## Story version with a character ("Pak Mat", 36 s): storyboard, waiting for approval
+
+- `src/char.js` + `src/char_main.js` + `char.html`: Pak Mat and the night durian stall. The body is a distance field meshed
+  per pose (about 4 s a pose), so moving him = interpolating the pose objects in `char_main.js`.
+- `tools/shoot_char.cjs <outdir> <width> grin shock akhir`; board: `boards/story.html` -> `boards/storyboard-pak-mat.jpg`.
+- To do: animate the poses, match cut from the arm wound to the macro shot, shape the glove, stitched-arm shot.
