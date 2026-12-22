@@ -34,3 +34,9 @@ benang. Bila ditarik, dua tepi tu bertemu. Tapi jahitan cuma tolong pegang. Yang
   the body, lights, Cycles settings. `blender/stall.py`: stall, durians, knife, arm IK, finger grip, eye aim, arm wound, poses.
 - `python stall.py grin shock` = quick looks (about 8 s each), `grin+face`, `grin+hand`, `shock+wound` = close-ups, `+final` = 720x1280.
 - Lessons: aim eyes from the mesh's forward axis, not the eye bone; remove the clothes' delete-mask if the clothes are removed.
+
+### Opening animation, 7 s (`blender/anim.py`)
+- Render: `for k in 0 1 2 3; do python anim.py render $k 4 & done` (540x960, 24 fps, about 67 s per frame per core on 4 CPU cores), then
+  `python sfx.py o.wav`, `node caps.cjs cap/`, `finish.sh workdir out.mp4`. Captions, sound and grade change without re-rendering frames.
+- `anim.py look 1.6,4.0` = quick frames, `anim.py gap 1.55` = distance from blade to durian, in metres.
+- To do: fast swings use 3 sub-frames, which shows as triple ghosts on a few frames; use 8 or more for the final.
