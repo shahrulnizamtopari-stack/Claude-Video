@@ -8,11 +8,12 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit } from './look.js';
+export { surface, pit, camera } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
 export * from './effects.js';
+export * from './city.js';
 
 const film = document.getElementById('film');
 film.width = W; film.height = H;
@@ -60,7 +61,9 @@ export function drone(list) {
     });
   });
 }
-let focus = 100, lensNow = 1;
+let focus = 100, lensNow = 1, shadowFollow = false;
+/** Let the sun's sharp shadows travel with the drone (for worlds bigger than one square). */
+export const followShadows = () => { shadowFollow = true; };
 function fly(t) {
   let i = 0; while (i < shots.length - 2 && t >= shots[i + 1].t) i++;
   const a = shots[i], b = shots[i + 1] ?? a, h = b.t - a.t || 1, k = clamp((t - a.t) / h), k2 = k * k, k3 = k2 * k;
@@ -72,6 +75,11 @@ function fly(t) {
   if (camera.position.y < floor) camera.position.y = floor;
   camera.lookAt(mid); camera.updateMatrixWorld();
   sky.position.copy(camera.position);
+  if (shadowFollow) {   // sharp shadows wherever the drone looks; moved in whole shadow pixels so they never shimmer
+    const step = 2 * sun.shadow.camera.right / sun.shadow.mapSize.x * 8, c = mid.clone().addScaledVector(back, Math.min(focus * 0.25, 40));
+    const side = new THREE.Vector3(0, 1, 0).cross(sunDir).normalize(), rise = sunDir.clone().cross(side), a = Math.round(c.dot(side) / step) * step, b = Math.round(c.dot(rise) / step) * step;
+    sun.target.position.copy(side).multiplyScalar(a).addScaledVector(rise, b); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300); sun.target.updateMatrixWorld();
+  }
   fill.position.copy(camera.position).setY(camera.position.y + 30); fill.target.position.copy(mid);
   const against = -back.clone().setY(0).normalize().dot(sunDir.clone().setY(0).normalize());
   fill.intensity = 0.25 + 1.3 * ramp(against, -0.2, 0.9);
@@ -129,7 +137,7 @@ export async function film3d({ duration, update, overlay = () => {}, sfx = [] })
   const caps = await loadCaptions();
   const paintFrame = (t, layer = 'full') => {
     if (layer === 'captions') { pen.clearRect(0, 0, W, H); drawCaptions(pen, caps, t, W); return; }
-    update(t); fly(t);
+    fly(t); update(t);   // camera first, so a story may use its position
     if (water) water.material.uniforms.time.value = t;
     cullPlants(camera); pen.drawImage(develop(t, focus, lensNow), 0, 0); overlay(t);
     if (layer === 'full') drawCaptions(pen, caps, t, W);
@@ -141,8 +149,8 @@ export async function film3d({ duration, update, overlay = () => {}, sfx = [] })
       const cut = s.see.filter((p) => { const [x, y] = onScreen(p); return x < 0 || x > W || y < 0 || y > H; });
       if (cut.length) out.push(`${s.t}s: ${cut.length} of ${s.see.length} subject points are outside the frame`);
     }
-    const solids = scene.children.filter((o) => o !== sky && o !== water && !o.isInstancedMesh && !o.isSprite), plants = [], M = new THREE.Matrix4();
-    for (const o of scene.children) if (o.isInstancedMesh && o.instanceColor && o.layers.mask & 1) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); plants.push(new THREE.Vector3().setFromMatrixPosition(M).add(new THREE.Vector3(0, 4, 0))); }
+    const solids = scene.children.filter((o) => o !== sky && o !== water && !o.isInstancedMesh && !o.isSprite && !o.userData.skip), plants = [], M = new THREE.Matrix4();
+    for (const o of scene.children) if (o.isInstancedMesh && !o.userData.traffic && o.instanceColor && o.layers.mask & 1) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); plants.push(new THREE.Vector3().setFromMatrixPosition(M).add(new THREE.Vector3(0, 4, 0))); }
     for (let t = 0; t <= duration; t += 0.25) {
       update(t); scene.updateMatrixWorld(); fly(t); const p = camera.position;
       if (p.y < groundAt(p.x, p.z) + 2.05) out.push(`${t}s: the ground is pushing the camera up`);

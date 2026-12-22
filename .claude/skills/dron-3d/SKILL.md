@@ -15,7 +15,7 @@ The look was inspired by the "3D explainer Shorts" genre the user showed us (a s
 Engine, code and text here are our own. That zip had no licence, and **this repo is public**, so never copy files from it here.
 
 - `engine/`: `look.js` (light, sky, surfaces, lens and film finish), `land.js` (ground, water, plants), `kit.js` (building parts, town, ground cut),
-  `effects.js`, `dron.js` (camera, callouts, film), `captions.js`, `sound.mjs`, `render.mjs`, `captions.py`. Stories import everything from `'dron'`.
+  `city.js` (traffic, highway, elevated rail, terrace houses, towers), `effects.js`, `dron.js` (camera, callouts, film), `captions.js`, `sound.mjs`, `render.mjs`, `captions.py`. Stories import everything from `'dron'`.
   three.js r170 is MIT, Inter is OFL.
 - `demo/`: "Menara Condong Teluk Intan", 25.5 s, most features in about 200 lines. **Copy its structure.** No voice recorded; the word times are spread evenly.
 - `references/idea-bank.md`: topics that suit the look, with what to verify.
@@ -68,6 +68,9 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    Give anything that flashes its own `paint()`.
    Surroundings: `kedai(n)` (shophouse row), `rumah`, `jalan`, `car`, `boat`, `lampu`, `orang` (scale!), `trees('rimbun' | 'payung' | 'kelapa' | 'renek', n)`,
    `grass`, `forest`. Keep trees out of the sightline between the camera and the subject.
+   **City and roads (`city.js`, reference `jem-video/`):** `fleet()` draws thousands of cars (`begin(); add({ x, y, z, turn, id, brake, size }); end()`),
+   `motosikal`, `bas`, `lori`, `lampuJalan`, `gerbang`, `pagarJalan`, `jejambatTren`, `tren` (88 m, 4 cars), `stesen`, `teres(n)`, `bangunan`. Drive every car from
+   one shared distance D(t), so gaps never close by accident. Call `followShadows()` when the world is bigger than about 100 m.
    **Ground cut:** `const cut = groundCut({ half, z0, z1, depth, layers })`, then `cut.set(open, { sag, sagAt, hit })`. Set `z0` just inside the front of the
    foundation so its stone shows in the section. Ground, paving and road need `cut: true` in their paint. Use it whenever the cause is underground.
 4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
@@ -102,3 +105,6 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
 - Trees or people floating over an open ground cut: `groundCut` hides groups by itself, but plants must be kept out of it.
 - Slow render: count triangles before blaming the effects. Plants are the usual cause.
 - A hidden object needs `size(obj, 0)` or `visible = false`, both before it is built and after it is gone.
+- Roads and other strips longer than about 100 m: cut them into 25 m pieces (`strip` in `jem-video/story.js`), or hairlines show over the cars.
+- `say('jadi')` finds the FIRST time a word is spoken, also inside another sentence. Give the number for repeated words; `check` catches most slips.
+- Look at one hook still at 1080 and zoom in before the final: brake lights, faces and shadows only show their faults there.

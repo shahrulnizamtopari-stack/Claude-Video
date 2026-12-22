@@ -13,6 +13,8 @@ const BEDS = {
   air: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(1500) - b(500)) * (0.45 + 0.2 * Math.sin(t * 2.3)) * fade(t, d, 0.6, 0.7); },
   derit: (d) => (t) => 0.35 * Math.sin(TAU * 74 * t + 4 * Math.sin(TAU * 0.6 * t)) * (0.6 + 0.4 * Math.sin(TAU * 9 * t)) * fade(t, d, 0.5, 0.3),
   ketuk: (d, s) => { const n = noise(s); return (t) => { const k = t % 0.16; return (0.4 * Math.sin(TAU * 620 * k) + 0.2 * n()) * Math.exp(-45 * k) * fade(t, d, 0.05, 0.1); }; },
+  enjin: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(190) * 3.2 + (0.5 + 0.5 * Math.sin(TAU * 0.31 * t)) * (b(900) - a(190)) * 0.35 + 0.05 * Math.sin(TAU * 58 * t + 2 * Math.sin(TAU * 0.4 * t))) * fade(t, d, 0.4, 0.5); },
+  rel: (d, s) => { const a = soft(s); return (t) => { const k = t % 0.62; return (a(420) * 1.6 + 0.35 * Math.sin(TAU * 95 * k) * Math.exp(-30 * k) + 0.25 * Math.sin(TAU * 110 * Math.max(0, k - 0.12)) * Math.exp(-30 * Math.max(0, k - 0.12))) * fade(t, d, 0.6, 0.8); }; },
 };
 const HITS = {
   gemuruh: [2, (d, s) => { const a = soft(s); return (t) => a(110) * 5 * fade(t, d, 0.15, 1.2); }],
@@ -21,6 +23,7 @@ const HITS = {
   percik: [1.8, (d, s) => { const a = soft(s); return (t) => a(2600 * Math.exp(-1.3 * t) + 300) * 1.8 * Math.min(1, t / 0.03) * Math.exp(-2.6 * t); }],
   desir: [0.7, (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(400 + 5200 * t / d) - b(300)) * 0.9 * Math.sin(Math.PI * t / d) ** 2; }],
   ting: [0.9, () => (t) => (Math.sin(TAU * 1046 * t) + 0.4 * Math.sin(TAU * 2637 * t)) * 0.28 * Math.exp(-7 * t)],
+  hon: [0.42, (d) => (t) => (Math.sign(Math.sin(TAU * 415 * t)) * 0.5 + Math.sin(TAU * 523 * t) * 0.6 + 0.3 * Math.sin(TAU * 1046 * t)) * 0.22 * fade(t, d, 0.015, 0.06)],
   pop: [0.16, () => (t) => Math.sin(TAU * (320 * t + 1500 * t * t)) * 0.5 * Math.exp(-22 * t)],
 };
 export const SOUNDS = { beds: Object.keys(BEDS), hits: Object.keys(HITS) };

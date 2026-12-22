@@ -72,7 +72,7 @@ const SKINS = {
   genting: 'float g = n_f(q * 1.3), s = n_v(q * 2.4); h = n_f(q * 6.) * .012; tint = .7 + .36 * g + .16 * s;',
   batu: 'vec2 c = q * .62; c.x += .5 * mod(floor(c.y), 2.); vec2 f = abs(fract(c) - .5); float j = smoothstep(.5, .455, max(f.x, f.y)); h = j * .012 + n_f(q * 4.) * .008; tint = (.8 + .3 * n_h(floor(c)) ) * mix(.62, 1., j) * (.88 + .24 * n_f(q * .5));',
   turap: 'float r = length(oP.xz), ring = floor(r / 1.45), seg = floor(6. + ring * 5.); float an = atan(oP.z, oP.x) / 6.28318 * seg + ring * .37; vec2 f = vec2(abs(fract(r / 1.45) - .5), abs(fract(an) - .5)); float w = .035; float j = smoothstep(.5, .5 - w, f.x) * smoothstep(.5, .5 - w * 1.6, f.y); h = j * .01 + n_f(oP.xz * 4.) * .006; tint = (.84 + .2 * n_h(vec2(ring, floor(an)))) * mix(.66, 1., j) * (.88 + .24 * n_f(oP.xz * .22));',
-  aspal: 'h = n_v(q * 9.) * .015; tint = .82 + .3 * n_f(q * .35) + .08 * n_v(q * 11.);',
+  aspal: 'vec2 a = mat2(.8, .6, -.6, .8) * q; h = n_v(a * 27.) * .004; tint = .82 + .28 * n_f(a * .35) + .1 * n_v(a * 31.) + .06 * n_v(mat2(.6, .8, -.8, .6) * a * 17.);',
   logam: 'h = n_f(q * 3.) * .006; tint = .85 + .25 * n_f(q * vec2(.8, .3));',
 };
 /** The ground cut: anything marked cut disappears inside this box, so the soil below can be seen. */
@@ -150,7 +150,8 @@ const finish = pass({ map: shot.texture, soft: softA.texture, ao: aoB.texture, g
     c = AgXToneMapping(c * 1.42);
     c = pow(max(c, 0.), vec3(1. / 2.2));
     float l = dot(c, vec3(.2126, .7152, .0722));
-    c = mix(vec3(l), c, 1.36);                                             // colour back after the film curve
+    float blue = smoothstep(.0, .16, c.b - max(c.r, c.g)) * (1. - smoothstep(.2, .62, l));
+    c = mix(vec3(l), c, mix(1.36, .62, blue));                             // colour back after the film curve, but shade stays grey, not blue
     c = mix(c, c * c * (3. - 2. * c), .42);                                // contrast
     c += mix(vec3(-.012, .002, .018), vec3(.008, .003, -.006), smoothstep(.15, .8, l)); // cool shadows, warm light
     vec2 v = uv0 - vec2(.5, .56); c *= 1. - .2 * smoothstep(.14, .62, dot(v, v) * 1.5);
