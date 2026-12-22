@@ -5,7 +5,7 @@ def big(y,t,c=W,s=170): return f'<div class="c big" style="top:{y}px;font-size:{
 def pill(y,t,k='pb'): return f'<div class="c" style="top:{y}px"><span class="pill {k}">{t}</span></div>'
 def txt(y,t,s=44,c='#eef0ff'): return f'<div class="c" style="top:{y}px;font:700 {s}px Inter;line-height:1.3;color:{c}">{t}</div>'
 def row(y,l,r,k='pw'): return f'<div class="glass" style="left:90px;top:{y}px;width:900px;height:130px"><span style="position:absolute;left:40px;top:40px;font:700 42px Inter">{l}</span><span class="pill {k}" style="position:absolute;right:28px;top:30px">{r}</span></div>'
-def por(x,y,d,c,t): return f'<div class="por" style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;border:8px solid {c}"><svg viewBox="0 0 100 100" width="100%"><circle cx="50" cy="38" r="17" fill="#46557f"/><path d="M14 100Q14 62 50 62T86 100" fill="#46557f"/></svg></div><div class="c" style="left:{x-150}px;width:{d+300}px;right:auto;top:{y+d+24}px;font:900 36px Inter;letter-spacing:2px">{t}</div>'
+def por(x,y,d,c,t): return f'<div class="por" style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;border:8px solid {c}"><img src="../assets/people/{"anwar" if t=="ANWAR" else "johan"}.jpg"></div><div class="c" style="left:{x-150}px;width:{d+300}px;right:auto;top:{y+d+24}px;font:900 36px Inter;letter-spacing:2px">{t}</div>'
 F=[
 ("HOOK","22 DIS 2026",por(340,390,400,B,'?')[:-10].rsplit('<div class="c"',1)[0]+row(850,'8.30 pagi','SENATOR')+row(1010,'Pagi yang sama','MENTERI KEWANGAN','pb'),"dia jadi <span class='k'>Menteri Kewangan</span>","Pukul lapan setengah pagi, dia angkat sumpah jadi senator. Pagi yang sama, dia jadi Menteri Kewangan Malaysia.","Foto dia gelap dulu, terang pada ‘Menteri Kewangan’. Dua baris masuk ikut VO."),
 ("DUIT NEGARA","BELANJAWAN 2027",big(500,'RM459.8',B,210)+big(720,'BILION',W,130)+pill(960,'BUKAN AHLI PARLIMEN','pr'),"hampir <span class='k'>RM460 bilion</span>","Dia bukan Ahli Parlimen yang kita undi. Tapi sekarang, dia jaga belanjawan hampir empat ratus enam puluh bilion ringgit.","Pill merah hentak dulu, kemudian nombor berkira naik dari 0."),
@@ -16,7 +16,7 @@ F=[
 ("MASA SUNTUK","PALING LEWAT",big(520,'DIS 2027',R,190)+pill(760,'PARLIMEN TERBUBAR','pr')+txt(960,'MUNGKIN TINGGAL',40,'#8a93ad')+big(1040,'± 1 TAHUN',W,130),"mungkin ada <span class='r'>setahun je</span>","Tapi Parlimen terbubar paling lewat Disember 2027. Jadi dia mungkin ada setahun je untuk buktikan.","12 petak bulan padam satu-satu, blob merah naik."),
 ("ENDING","KAU RASA?",row(480,'<b>A</b>&nbsp; Bagus, orang pakar','PAKAR','pb')+row(660,'<b>B</b>&nbsp; Patut yang rakyat undi','UNDI','pr')+pill(930,'A ATAU B? KOMEN ↓','pw'),"<b>A ke B?</b> Komen","Jadi kau rasa? A, bagus, biar pakar jaga duit negara. Atau B, menteri patut orang yang rakyat undi. Komen.","Dua kad pop ikut A / B, kemudian pill putih berdenyut."),
 ]
-h=f'<!doctype html><meta charset="utf-8"><style>{css}</style><h1>STORYBOARD v2: “Orang Baru Pegang Duit Negara” · style MERAH BIRU</h1><div class="sub">1080×1920 · ±50 s (ikut VO). Biru = Johan / Kewangan, merah = krisis / masa suntuk. Bulatan muka = tempat foto sebenar.</div><div class="grid">'
+h=f'<!doctype html><meta charset="utf-8"><style>{css}</style><h1>STORYBOARD v3: “Orang Baru Pegang Duit Negara” · style MERAH BIRU</h1><div class="sub">1080×1920 · ±50 s (ikut VO). Biru = Johan / Kewangan, merah = krisis / masa suntuk.</div><div class="grid">'
 for i,(n,k,g,c,v,x) in enumerate(F,1):
     red=i in(5,7)
     sat={8:.95,2:.6}.get(i,.35); br={1:.62,2:.6,3:.85,4:.75,6:.72,8:.7}.get(i,.7)
