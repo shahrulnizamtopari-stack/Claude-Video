@@ -1,18 +1,23 @@
 ---
 name: dron-3d
-description: House style "DRON 3D" for vertical 3D "kenapa benda ni jadi macam ni" explainers about big structures and places - bright daylight toy-like world (grass, blue reflective river or sea, small houses, trees, cars, boats) filmed as ONE smooth drone take with no cuts; things grow, sink, lean, snap and are rebuilt in front of the camera; the guilty part flashes RED on its word, the fix flashes ORANGE, a red arrow points at the key detail; Malay voiceover-synced with the white-pill captions. Use whenever the user says "dron 3D", "style dron", "macam video Beckett", "macam video jambatan / menara condong tu", or asks why a bridge, dam, tower, tunnel, canal, port, island or road was built that way, failed or was fixed. For one small object opened up use bongkar-style; for how an appliance works use explainer-style; for borders and countries use map-animation or map-shorts-malay. Has its own small engine (not HyperFrames), a checker and a demo.
+description: House style "DRON 3D" for vertical 3D "kenapa benda ni jadi macam ni" explainers about big structures and places - a detailed, film-lit architectural miniature (late-afternoon sun, lens blur, tiled roofs, old shophouses, real grass and trees, reflective river) filmed as ONE smooth drone take with no cuts, with ground cutaways that show the soil; things grow, sink, lean, snap and are rebuilt in front of the camera; the guilty part flashes RED on its word, the fix flashes ORANGE, a red arrow points at the key detail; Malay voiceover-synced with the white-pill captions. Use whenever the user says "dron 3D", "style dron", "macam video Beckett", "macam video jambatan / menara condong tu", or asks why a bridge, dam, tower, tunnel, canal, port, island or road was built that way, failed or was fixed. For one small object opened up use bongkar-style; for how an appliance works use explainer-style; for borders and countries use map-animation or map-shorts-malay. Has its own small engine (not HyperFrames), a checker and a demo.
 ---
 
 # DRON 3D
 
-One bright little world, one drone that never cuts, one "kenapa". The picture explains itself: no labels, no charts,
-only movement, two meaningful colours and captions.
+One finely made miniature world, one drone that never cuts, one "kenapa". The picture explains itself: movement, two
+meaningful colours, captions, and at most two or three short callouts. No charts.
+
+The user rejected the first version (plain boxes, neon grass, empty field) as "tak professional". **Detail, natural colour and
+film light are the style.** If a still looks like a cheap game, it is not finished.
 
 The look was inspired by the "3D explainer Shorts" genre the user showed us (a skill by the YouTube creator BECKETT AI).
 Engine, code and text here are our own. That zip had no licence, and **this repo is public**, so never copy files from it here.
 
-- `engine/`: `dron.js` (world, kit, camera), `captions.js`, `sound.mjs`, `render.mjs`, `captions.py`. three.js r170 is MIT, Inter is OFL.
-- `demo/`: "Menara Condong Teluk Intan", 25.5 s, all features in about 150 lines. **Copy its structure.** No voice recorded; the word times are spread evenly.
+- `engine/`: `look.js` (light, sky, surfaces, lens and film finish), `land.js` (ground, water, plants), `kit.js` (building parts, town, ground cut),
+  `effects.js`, `dron.js` (camera, callouts, film), `captions.js`, `sound.mjs`, `render.mjs`, `captions.py`. Stories import everything from `'dron'`.
+  three.js r170 is MIT, Inter is OFL.
+- `demo/`: "Menara Condong Teluk Intan", 25.5 s, most features in about 200 lines. **Copy its structure.** No voice recorded; the word times are spread evenly.
 - `references/idea-bank.md`: topics that suit the look, with what to verify.
 
 ## 1. Does the topic fit?
@@ -55,14 +60,22 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
 1. **Beats.** `const say = await voice()`, then `say('condong', 2)` is the second time that word is spoken. Tie every flash, fall and
    build to a word, so a new recording moves everything by itself. Set the duration to voice length + 0.3-0.5 s.
 2. **World.** `world({ ground: grounds.sungai({ centre, half }) })`, or `darat`, `pantai`, `pulau`; `mood: 'senja'` for sunset;
-   `water: false` when dry. y is up, water is y = 0, land is about y = 3, 1 unit is about 1 metre. Keep the story within 60 units of the origin.
-3. **Objects.** `block`, `tube` (both stand on their base), `group`, `put(obj, x, y, z)`, `rods` (trusses, scaffold, cables), `house`, `tree`,
-   `car`, `boat`, `scatter`. Give anything that flashes its own `paint()`.
-4. **Camera.** `drone([{ t, see, turn, tilt, fill }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
+   `water: 'sungai' | 'laut' | 'tasik' | false`. y is up, water is y = 0, land is about y = 3, 1 unit is about 1 metre. Keep the story within 60 units of the origin.
+3. **Objects.** The main subject gets most of the work: look at photos of the real thing first, then build it with `Parts`
+   (`p.add(geometry, material, move(x, y, z, turn))`, `p.at(matrix, fn)`, `p.build()`), which merges hundreds of small pieces cheaply.
+   Geometry: `boxG tubeG prismG archG archFrameG`, `archWindow`, `curvedRoof`. Quick shapes: `block`, `tube`, `rods` (trusses, scaffold, cables).
+   Materials: `paint(hex, { skin })` with skin `plaster kayu genting batu turap aspal logam`. Never leave a big surface as plain colour.
+   Give anything that flashes its own `paint()`.
+   Surroundings: `kedai(n)` (shophouse row), `rumah`, `jalan`, `car`, `boat`, `lampu`, `orang` (scale!), `trees('rimbun' | 'payung' | 'kelapa' | 'renek', n)`,
+   `grass`, `forest`. Keep trees out of the sightline between the camera and the subject.
+   **Ground cut:** `const cut = groundCut({ half, z0, z1, depth, layers })`, then `cut.set(open, { sag, sagAt, hit })`. Set `z0` just inside the front of the
+   foundation so its stone shows in the section. Ground, paving and road need `cut: true` in their paint. Use it whenever the cause is underground.
+4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
    nothing is cut off and the subject sits above the caption. A shot every 2-3 s, `turn` changing 15-40° each time.
 5. **update(t)** sets every object from t alone: `size(obj, grow(t, at))`, `shrink`, `ramp`, `shake`, `flash(mat, t, [[at, colour]])`, `bend(mesh, fn)` (needs a
-   finely divided mesh), `foam`, `burst().set(t)`, `streaks().set(t, amount, path)`.
-6. **overlay(t)**: `blink` (rewind, impact) and one `arrow` at the end. Then `film3d({...})` with the sounds, as the last call.
+   finely divided mesh), `foam`, `burst().set(t)`, `dust().set(t)`, `streaks().set(t, amount, path)`.
+6. **overlay(t)**: `blink` (rewind, impact), `label(t, point, 'Tanah lembut', from, to, [dx, dy])` for the two or three parts that need a name, and one
+   `arrow` at the end. Then `film3d({...})` with the sounds, as the last call.
 
 Sounds: `angin air derit ketuk` take `from, to`; `gemuruh retak hentak percik desir ting pop` take `at`; all take `gain`.
 Mix: voice at -14 LUFS, effects about 16 dB under it.
@@ -71,7 +84,10 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
 
 - **Never cut, never fade.** Change the world in front of the camera. After the hook, a `blink` can rewind time.
 - **Red = punca masalah, orange = jawapan.** One flash per idea, on its word. No other colour coding.
-- Clean, slightly toy-like shapes in white, brick red and wood; no logos, no signs, no text in the world.
+- Natural, slightly faded paint colours (`COLOR`), warm low sun from the left, blue shade. Nothing neon except the two flashes.
+- Long lens (30°), low tilt (6-15°), soft background. High tilts make it look like a map and empty the frame.
+- Fill the frame: street, people, lamps, trees, river behind the subject. An empty field is the quickest way to look amateur.
+- No logos, no signs, no text in the world.
 - Things are built piece by piece from the ground or from one end, with the small overshoot in `grow`.
 - Leave 0.5-1 s of calm after something breaks.
 - First frame is already the strange thing. Make the last shot equal the first and return objects to that state, so it loops.
@@ -82,5 +98,7 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
 - `check` passes, and you have **looked** at stills for every beat. `check` knows framing and camera, not whether it looks right.
 - On each still: does the picture say the sentence without the caption? Nothing floating, nothing half sunk by accident.
 - Watch a 1-frame-per-second strip of the preview for pops between beats.
-- Tilting a disc or slab sinks one side: raise it, or cut a hole in what is around it (the demo's paving is a ring).
+- Thin parts poking through a roof or wall show up as dark specks: check one still at full size (`stills 5 --size 1080`).
+- Trees or people floating over an open ground cut: `groundCut` hides groups by itself, but plants must be kept out of it.
+- Slow render: count triangles before blaming the effects. Plants are the usual cause.
 - A hidden object needs `size(obj, 0)` or `visible = false`, both before it is built and after it is gone.

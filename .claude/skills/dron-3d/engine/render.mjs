@@ -36,12 +36,12 @@ const site = `http://127.0.0.1:${server.address().port}/`;
 if (mode === 'serve') console.log('open', site);
 else {
   const { chromium } = createRequire(import.meta.url)('playwright');
-  const browsers = [];
+  const browsers = []; let broken = false;   // a shader that fails to compile draws nothing, so never deliver such a film
   const open = async (w) => {
     const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); browsers.push(b);
     const page = await b.newPage(); let failure = null;
     page.on('pageerror', (e) => { failure ??= e.stack ?? e.message; });
-    page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) console.error('[page]', m.text()); });
+    page.on('console', (m) => { if (m.type() !== 'error' || /404/.test(m.text())) return; console.error('[page]', m.text().slice(0, 1500)); broken ||= /Shader Error|WebGL/.test(m.text()); });
     await page.goto(`${site}?capture&w=${w}&h=${Math.round(w * 16 / 9)}`);
     for (let i = 0; !(await page.evaluate('!!window.DRON')); i++) {
       if (failure || i > 600) throw new Error(`story.js did not start: ${failure ?? 'timed out'}`);
@@ -49,7 +49,7 @@ else {
     }
     return page;
   };
-  const shoot = async (page, t, layer) => { const s = await page.evaluate(([a, b]) => window.DRON.frame(a, b), [t, layer]); return Buffer.from(s.slice(s.indexOf(',') + 1), 'base64'); };
+  const shoot = async (page, t, layer) => { const s = await page.evaluate(([a, b]) => window.DRON.frame(a, b), [t, layer]); if (broken) throw new Error('a shader failed to compile (see above)'); return Buffer.from(s.slice(s.indexOf(',') + 1), 'base64'); };
   const run = (args) => { const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: ['ignore', 'inherit', 'inherit'] }); if (r.status) throw new Error('ffmpeg failed'); };
   // JPEG frames are full-range BT.601; phones expect limited-range BT.709
   const PHONE = ['-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'];

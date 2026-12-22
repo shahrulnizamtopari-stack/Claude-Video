@@ -145,9 +145,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|---|
 | ![DRON 3D: hook](docs/styles/dron3d-hook.jpg) | ![DRON 3D: punca](docs/styles/dron3d-punca.jpg) | ![DRON 3D: jawapan](docs/styles/dron3d-jawapan.jpg) |
 
-**Rupa:** dunia 3D cerah macam mainan: rumput hijau, sungai biru, rumah kecil, kereta, pokok kelapa. Satu kamera dron yang
-**tak pernah cut**. Benda dibina, tenggelam, condong atau patah depan mata. Punca masalah kilat **merah**, jawapan kilat **oren**,
-anak panah merah di hujung. Tiada label atau carta, cuma kapsyen pil putih yang biasa.
+**Rupa:** model seni bina yang halus dan terperinci dengan cahaya filem: matahari petang, latar kabur lensa, bumbung genting,
+rumah kedai lama, rumput dan pokok sebenar, sungai yang memantul. Satu kamera dron yang **tak pernah cut**. Tanah boleh dibelah
+untuk tunjuk lapisan bawah. Benda dibina, tenggelam atau condong depan mata. Punca masalah kilat **merah**, jawapan kilat **oren**.
+Label kecil untuk 2-3 bahagian penting, dan kapsyen pil putih yang biasa.
 
 **Sesuai untuk:** "kenapa" tentang struktur dan tempat: jambatan, menara, empangan, terowong, terusan, pulau, pantai.
 Tak sesuai untuk politik, duit atau cerita orang.
