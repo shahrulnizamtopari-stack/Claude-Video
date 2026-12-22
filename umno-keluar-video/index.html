@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}
+#ui>*{will-change:opacity,transform}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.head{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(228,34,27,.95)}
+.blab{position:absolute;transform:translate(-50%,-100%);text-align:center;font:700 20px Mono;letter-spacing:.14em;color:var(--grey);white-space:nowrap}
+.blab b{display:block;font:900 46px Inter;letter-spacing:-.04em;color:#fff}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
+.follow .btn{transition:none}
+.broll .m{padding:0;overflow:hidden;position:relative}.broll .m img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.broll .m.kp img{width:auto;max-width:none;height:100%;object-fit:fill}
+.broll .m:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,8,7,.0) 55%,rgba(13,8,7,.45));pointer-events:none}
+.stamp{position:absolute;font:900 260px/1 Inter;letter-spacing:-.06em;color:var(--red);border:14px solid var(--red);border-radius:30px;padding:0 40px 20px;transform:rotate(-8deg);box-shadow:0 0 60px rgba(228,34,27,.4)}
+#glx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.abs{position:absolute}.c{left:50%}.dark{background:#000!important;border:2px solid #E4221B}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen}
+#ov{position:absolute;inset:0;overflow:hidden}
+.hook .k{padding:0 18px 4px!important;line-height:1;display:inline-block}
+.pt{position:absolute;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a1a17,#1A0F0D 75%);border:3px solid #E4221B;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 34px rgba(228,34,27,.35)}
+.pt.w{border-color:#d9d2cf;background:radial-gradient(circle at 50% 30%,#4b4543,#171211 75%);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.pt.e{border-style:dashed;border-color:#8A8380;background:#120D0C;box-shadow:none}
+.pt img{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
+.pt .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);padding:14px 18px 16px;font:800 34px/1.1 Inter;letter-spacing:-.02em}
+.pt .nm small{display:block;font:700 18px Mono;letter-spacing:.1em;color:#b8b0ad;margin-top:6px}
+.pt .ph{position:absolute;inset:0 0 90px;display:grid;place-items:center}.pt .ph span{position:absolute;bottom:26px;font:700 18px Mono;letter-spacing:.12em;color:#ffb3ae}
+.lst{position:absolute;left:110px;right:110px;top:640px}.lst div{display:flex;justify-content:space-between;align-items:center;background:#1A0F0D;border:2px solid #3b3436;border-radius:14px;padding:26px 34px;margin-bottom:24px;font:800 50px Inter;letter-spacing:-.03em}.lst b{color:#fff;background:#E4221B;border-radius:8px;padding:4px 18px 8px;font-size:38px}
+.lg{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:44px;font:700 24px Mono;letter-spacing:.06em;color:#d9d2cf}.lg i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:12px;vertical-align:-3px}
+.foto{position:absolute;left:90px;width:900px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);border:1px solid #2a1d1b}.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}.foto span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.85);padding:8px 14px;font:700 17px Mono;letter-spacing:.06em;color:#d9d2cf}
+
+.hook .k .w{padding-bottom:12px;margin-bottom:-12px}.pt img{transform-origin:50% 100%}.pt .tagx{position:absolute;top:22px;left:22px}
+.lst div{position:relative}
+.brand{white-space:nowrap}.msub.c{font-size:24px;letter-spacing:.1em}.pt .nm small{font-size:20px}
+.pt img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="87" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="84.65" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="87" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="87" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="87" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="flash"></div>
+    <div id="fade"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+// "UMNO Keluar Kerajaan", Globe Merah. Every frame is a pure function of time: renderAt(t).
+import { createGlobe, loadWorld } from "./assets/globe.js";
+import { makeWaves, rng } from "./assets/props.js";
+import { DURATION, K, S } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { MY: 458 };
+const states = await fetch("assets/geo/my-states.json").then((r) => r.json()), SWK = states.features.find((f) => f.properties.name === "Sarawak").geometry;
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const ov = document.getElementById("ov");
+const E = (html) => { ov.insertAdjacentHTML("beforeend", html); const el = ov.lastElementChild; el.style.opacity = 0; return el; };
+const fmt = (x, d = 0) => x.toFixed(d);
+
+// window helper: fade in with a style, fade out before b
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.5 : 0.35)), kout = seg(t, b - 0.25, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+
+// ---------- headline (one per beat), words rise in ----------
+function headline(setup, punch) {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="hl">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.085, a + i * 0.085 + 0.22)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.085 + 0.05, kk = seg(t, ka, ka + 0.16);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.08 - 0.08 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+
+
+// ---------- layers ----------
+const near = (g, a, b, c, d) => { const s = JSON.stringify(g.coordinates).match(/\[-?[\d.e-]+,-?[\d.e-]+\]/g); return s.some((q) => { const [x, y] = JSON.parse(q); return x > a && x < b && y > c && y < d; }); };
+const region = (nm, z, lon0, lon1, lat0, lat1, ppd) => g.layer(nm, z, { lon0, lon1, lat0, lat1, ppd });
+const det = (L, lw = 3) => { const r = L.R; L.detail(world.f10.filter((x) => near(x.geometry, r.lon0, r.lon1, r.lat0, r.lat1)), { lw }); return L; };
+const worldL = region("world", 0, -180, 180, -60, 84, 16);
+const seaD = det(region("seaD", 1, 82, 136, -20, 30, 70)), seaR = region("seaR", 2, 98, 121, -1, 9, 90), swR = region("swR", 3, 108, 117, 0, 6, 160);
+seaR.style = { lw: 4, glow: 20 }; swR.style = { lw: 6, glow: 34 }; for (const l of [worldL, seaD, seaR, swR]) l.mat.depthTest = false;
+// spreading red: grows from an origin as a noisy blob, clipped to the country, with a glowing front
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3 } = {}) {
+  const ck = Math.round(p * 200); if (cache[L.R.lon0 + key] === ck) return; cache[L.R.lon0 + key] = ck;
+  L.clear(); if (p <= 0) return;
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, L.style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, L.style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = L.style.edge || "#ff5a4a"; ctx.shadowColor = L.style.edge || "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+let wf = -1; const worldMY = (a) => { const q = Math.round(a * 20); if (q === wf) return; wf = q; worldL.clear(); if (q) worldL.red(by(ID.MY).geometry, { lw: 2, glow: 12, alpha: a }); };
+const waves = makeWaves(scene, 10);
+const hero = new THREE.Scene(), heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+// soft red particles
+const PN = 150, pr = rng(11), pBase = [];
+const pg = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSize = new Float32Array(PN);
+for (let i = 0; i < PN; i++) { pBase.push([pr() * W, pr() * H, 8 + pr() * 22, (pr() - 0.5) * 14, -6 - pr() * 18]); pSize[i] = 3 + pr() * 9; }
+pg.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pg.setAttribute("size", new THREE.BufferAttribute(pSize, 1));
+const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0.5 }, px: { value: scale } },
+  vertexShader: "attribute float size; uniform float px; void main(){ gl_PointSize=size*px*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float op; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,.0,r); gl_FragColor=vec4(vec3(.89,.2,.15)*a*op,1.); }" });
+const dust = new THREE.Points(pg, pMat); hero.add(dust);
+renderer.autoClear = false;
+// ---------- overlay elements ----------
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, lat, lon) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.25, b)) * (p.visible ? 1 : 0);
+  const s = eout(seg(t, a, a + 0.3)); el.st.style.height = 150 * s + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg) scaleX(${0.94 + 0.06 * Math.sin(t * 7 + 1)})`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+const CH = ["KELUAR", "BALAS", "KERUSI", "SEKARANG"], CHAT = [S[3], S[9], S[14], S[19]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>POLITIK MALAYSIA</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const hookH = (a, b, top, size, br) => { const h = a ? headline(a, b) : E(`<div class="hl"><span class="k"><span class="w"><span>${b}</span></span></span></div>`);
+  if (!a) { h.ws = [...h.querySelectorAll(".w>span")]; h.k = h.querySelector(".k"); h.nSetup = 0; }
+  h.className = "hook"; h.style.cssText += `;top:${top}px;font-size:${size}px;line-height:1.2`; if (br) h.querySelector(".k").insertAdjacentHTML("beforebegin", "<br>"); return h; };
+const C = "translateX(-50%)";
+const msub = (t, top, c = 1, st = "") => E(`<div class="msub ${c ? "c" : ""}" style="${c ? "" : "left:68px;"}top:${top}px;${st}">${t}</div>`);
+const pill = (t, top, dark, st = "") => E(`<div class="pill c ${dark ? "dark" : ""}" style="top:${top}px;${st}">${t}</div>`);
+const ms = (t, top, st) => msub(t, top, 1, st || "");
+const src = (top, chip, dt, b, ft) => { const e = E(`<div class="src" style="top:${top}px"><div class="h"><span class="chip">${chip}</span><span class="dt">${dt}</span></div><div class="b">${b}</div><div class="f">${ft}</div></div>`); e.mk = e.querySelector("mark"); return e; };
+const IMG = { anwar: ["Anwar Ibrahim", "PERDANA MENTERI"], zahid: ["Zahid Hamidi", "PRESIDEN UMNO"], abangjo: ["Abang Johari", "PENGERUSI GPS"], khaled: ["Khaled Nordin", "NAIB PRESIDEN UMNO"], johan: ["Johan Merican", "MENTERI KEWANGAN"] };
+const pt = (k, x, y, w, h, c = "", s) => { const e = E(`<div class="pt ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${IMG[k] ? `<img src="assets/photos/${k}-cut.png" style="height:${h - 105}px;bottom:62px">` : `<div class="ph" style="font:900 ${w * .66}px Inter;color:${k[2] || "#8A8380"}">?</div>`}<div class="nm">${IMG[k] ? IMG[k][0] : k[0]}<small>${s || (IMG[k] ? IMG[k][1] : k[1])}</small></div></div>`); e.im = e.querySelector("img") || e.querySelector(".ph"); return e; };
+// portrait: card entrance + slow push so it never sits still
+const runPt = (e, t, a, b, dx = 0) => { if (!show(e, t, a, b, "card")) return; const k = eout(seg(t, a, a + .45)); e.style.transform += ` translateX(${dx * (1 - k)}px)`; const z = 1 + .014 * (t - a); if (e.im.tagName === "IMG") e.im.style.transform = `translateX(-50%) scale(${z})`; };
+const foto = (n, top, h, t) => { const e = E(`<div class="foto" style="top:${top}px;height:${h}px"><img src="assets/photos/${n}"><span>${t}</span></div>`); e.im = e.querySelector("img"); return e; };
+const stamp = (t, x, y, sz) => E(`<div class="stamp" style="left:${x}px;top:${y}px;font-size:${sz}px;border-width:${Math.max(8, sz / 14)}px;background:rgba(13,8,7,.9)">${t}</div>`);
+// hook
+const kick0 = E(`<div class="kick" style="top:400px;color:#d9d2cf">RINGKASAN · DISEMBER 2026</div>`), h0 = hookH("Politik Malaysia", "tengah kecoh.", 446, 122, 1);
+const h1 = hookH("UMNO", "keluar.", 410, 150), p1 = pt("zahid", 190, 630, 700, 860), h2 = hookH("TPM baharu", "tak datang.", 400, 122, 1), p2 = pt("khaled", 220, 730, 640, 780, "", "DINAMAKAN SEBAGAI TPM"), st2 = stamp("TIADA", 300, 1130, 150);
+const HL = [[3, "Kita mula:", "21 Disember.", K.dis21], [4, "BN:", "tarik sokongan.", K.tarik], [5, "Puncanya:", "satu panggilan.", K.panggil], [6, "Zahid:", "langgar perjanjian.", K.langgar], [7, "Anwar:", "nafi.", K.nafi - .15], [8, "Zahid umum:", "13 keluar.", K.semua],
+  [9, "Anwar:", "Zahid lepas TPM.", K.perkenan], [10, "Ganti:", "Khaled Nordin.", K.khaled], [11, "UMNO:", "tolak semua.", K.tolak], [12, "Istana Negara:", "Khaled tiada.", K.khaled2], [14, "BN bawa keluar:", "30 kerusi.", K.n30], [15, "Kata Anwar:", "masih ada 126.", K.n126],
+  [16, "Kuncinya sekarang:", "Sarawak.", K.sarawak], [17, "Kalau GPS keluar:", "tinggal 103.", K.n103], [18, "Kata GPS:", "terus sokong.", K.terus], [19, "UMNO nak:", "bubar segera.", K.bubar], [20, "Belum jelas:", "siapa TPM?", K.siapa], [21, "Belum jelas:", "siapa keluar?", K.betul]].map(([i, a, b, k]) => [i, headline(a, b), k]);
+const pKL = pinEl("KUALA LUMPUR", "ISNIN · 21 DIS 2026", "MY");
+const cross = `<path d="M20 20L80 80M80 20L20 80" stroke="#E4221B" stroke-width="13" stroke-linecap="round"/>`;
+const p4a = pt("zahid", 70, 690, 440, 600), p4b = pt("anwar", 570, 690, 440, 600, "w"), x4 = E(`<svg class="abs" style="left:450px;top:890px" width="180" height="180" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0D0807" stroke="#E4221B" stroke-width="4"/><g transform="translate(18 18) scale(.64)">${cross}</g></svg>`);
+const m4 = ms("UMNO + BARISAN NASIONAL", 1350);
+const p5a = pt("anwar", 70, 740, 380, 520, "w"), p5b = pt(["Pemimpin UMNO", "TAK DINAMAKAN"], 630, 740, 380, 520, "e"), l5 = E(`<svg class="abs" style="left:456px;top:920px" width="168" height="120" viewBox="0 0 160 120"><path d="M10 60H140" stroke="#E4221B" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="16 16"/><path d="M115 35l28 25-28 25" stroke="#E4221B" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`), l5p = l5.querySelector("path");
+const pl5 = pill("Ganti Zahid sebagai TPM", 1320, 0, "font-size:48px"), m5 = ms("DAKWAAN ZAHID HAMIDI", 1430, "color:#ff8c84;font-size:24px");
+const c6 = src(640, "MALAYSIAKINI", "21 DIS 2026", `“Tindakan Perdana Menteri ini… <mark>jelas melanggar Perkara 5 dan 9</mark>”`, "ZAHID HAMIDI · PERJANJIAN 2022"), p6 = pt("zahid", 330, 1000, 420, 500);
+const p7 = pt("anwar", 220, 640, 640, 800, "w"), m7 = ms("PETIK PERKARA 3 PERJANJIAN · UTUSAN", 1470);
+const man = `<svg viewBox="0 0 30 30" width="112" height="112"><circle cx="15" cy="9" r="6"/><path d="M4 29c0-9 5-12 11-12s11 3 11 12z"/></svg>`;
+const g8 = (n, t, top) => { const a = E(`<div class="abs" style="left:66px;top:${top}px;font:900 150px/1 Inter;letter-spacing:-.06em">${n} <span style="font:800 50px Inter;letter-spacing:-.03em">${t}</span></div>`), b = E(`<div class="abs" style="left:60px;top:${top + 160}px;width:960px;display:grid;grid-template-columns:repeat(8,1fr)">${man.repeat(n)}</div>`); return [a, b, [...b.children]]; };
+const A8 = g8(8, "menteri", 640), B8 = g8(5, "timbalan menteri", 1010), m8 = ms("KIRAAN MALAY MAIL · DIPETIK MUSTSHARENEWS", 1370);
+const p9 = pt("zahid", 230, 620, 620, 740, "w", "PRESIDEN UMNO"), t9 = E(`<div class="pill c" style="top:1395px;font-size:52px;background:#000;border:2px solid #d9d2cf">Timbalan Perdana Menteri</div>`), s9 = E(`<div class="abs" style="left:190px;top:1434px;width:700px;height:10px;background:#E4221B;transform-origin:0 50%"></div>`), m9 = ms("SIDANG MEDIA ANWAR · DENGAN PERKENAN AGONG", 1520, "letter-spacing:.1em");
+const p10a = pt("zahid", 70, 700, 420, 560, "w", "TPM · KELUAR"), p10b = pt("khaled", 590, 700, 420, 560, "", "TPM · DINAMAKAN"), a10 = E(`<svg class="abs" style="left:465px;top:890px" width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#E4221B"/><path d="M26 50H72M54 32l19 18-19 18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/></svg>`), pl10 = pill("Dua-dua orang UMNO", 1330, 0, "font-size:48px");
+const l11 = E(`<div class="lst">${["Menteri", "Timbalan menteri", "Lantikan politik", "Timbalan PM"].map((t) => `<div>${t}<b>TOLAK</b></div>`).join("")}</div>`), r11 = [...l11.children].map((e) => [e, e.querySelector("b")]), m11 = ms("KEPUTUSAN MKT UMNO · MALAM 21 DIS", 1230);
+const f12 = foto("istana.jpg", 580, 400, "FOTO: AZREEY · CC BY-SA 4.0"), p12a = pt("johan", 110, 1010, 410, 490, "w", "MENTERI KEWANGAN · HADIR"), p12b = pt("khaled", 560, 1010, 410, 490, "e", "TIDAK HADIR"), st12 = stamp("TIADA", 610, 1170, 90);
+const pl12 = pill("Angkat sumpah: 22 Disember", 1080, 0, "font-size:50px");
+const h13 = hookH("Kerajaan", "dah jatuh?", 560, 136, 1), st13 = stamp("Belum", 215, 1000, 200);
+// 222 seats, half circle: 0-102 government, 103-125 GPS, 126-187 others, 188-191 vacant, 192-221 BN
+const SP = []; [20, 24, 28, 32, 36, 39, 43].forEach((n, r) => { const R = 215 + r * 38; for (let i = 0; i < n; i++) { const a = Math.PI * (1 - i / (n - 1)); SP.push([a, 540 + R * Math.cos(a), 1290 - R * Math.sin(a)]); } }); SP.sort((a, b) => b[0] - a[0]);
+const seatEl = E(`<svg class="abs" style="left:0;top:0" width="1080" height="1920">${SP.map(([, x, y]) => `<circle cx="${x}" cy="${y}" r="14.5"/>`).join("")}<g class="mk"><path stroke="#fff" stroke-width="5" stroke-dasharray="10 8"/><text fill="#fff" font-family="Mono" font-weight="700" font-size="26" text-anchor="middle">112</text></g></svg>`), seatC = [...seatEl.querySelectorAll("circle")], mk = seatEl.querySelector(".mk");
+{ const a = (SP[111][0] + SP[112][0]) / 2, P = (R) => [540 + R * Math.cos(a), 1290 - R * Math.sin(a)]; mk.querySelector("path").setAttribute("d", `M${P(192).join(" ")}L${P(468).join(" ")}`); const [x, y] = P(492); mk.querySelector("text").setAttribute("x", x); mk.querySelector("text").setAttribute("y", y); }
+const big = E(`<div class="hook" style="top:1135px;font-size:150px"></div>`);
+const lg = (a) => E(`<div class="lg" style="top:1390px">${a.map(([c, t]) => `<div><i style="background:${c}"></i>${t}</div>`).join("")}</div>`), lg14 = lg([["#E4221B", "BN 30"], ["#5a5250", "LAIN-LAIN"]]), lg15 = lg([["#f4f1ee", "SOKONG ANWAR"], ["#5a5250", "LAIN-LAIN"]]), lg17 = lg([["#f4f1ee", "TINGGAL 103"], ["#8d2a24", "GPS 23"]]);
+const m14 = ms("DEWAN RAKYAT · 222 KERUSI", 1450), m15 = ms("KENYATAAN ANWAR · 126/218 · BELUM DIUNDI", 1450, "color:#ff8c84;letter-spacing:.1em"), m17 = ms("ANDAIAN · 126 − 23", 1450);
+const pl15a = pill("Majoriti mudah 112: cukup", 590, 0, "background:#f4f1ee;color:#1b1414;font-size:46px"), pl15b = pill("Dua pertiga 148: hilang", 680, 0, "font-size:46px"), pl17 = pill("Perlu 112: tak cukup", 620, 0, "font-size:52px");
+const num = E(`<div class="num" style="top:560px"></div>`), nsub = E(`<div class="nsub" style="top:762px">KERUSI GPS</div>`), p16 = pt("abangjo", 670, 590, 330, 420);
+const c18 = src(640, "FMT", "21 DIS 2026", `Unity govt <mark>should continue until Parliament is dissolved</mark>, says GPS`, "TAJUK ASAL"), p18 = pt("abangjo", 320, 980, 440, 520);
+const f19 = foto("parlimen.jpg", 590, 470, "FOTO: CEPHOTO, UWE ARANAS · CC BY-SA 3.0"), c19 = src(1100, "MALAYSIAKINI", "21 DIS 2026", `“Parlimen <mark>segera dibubarkan</mark> bagi mendapatkan mandat baru daripada rakyat.”`, "ZAHID HAMIDI"), m19 = ms("ANWAR: PARLIMEN KEKAL CUKUP TEMPOH", 1450);
+const p20 = pt(["Timbalan PM", "SETAKAT 22 DIS 2026", "#E4221B"], 270, 640, 540, 700, "e");
+const v21 = (k, n, t, top, c) => E(`<div class="abs" style="left:90px;top:${top}px;width:900px;height:330px;border-radius:20px;background:#1A0F0D;border:3px solid ${c};overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)"><img src="assets/photos/${k}-cut.png" style="position:absolute;left:20px;bottom:0;height:310px;width:270px;object-fit:cover;object-position:50% 0"><div style="position:absolute;left:330px;top:70px;font:700 24px Mono;letter-spacing:.14em;color:#b8b0ad">${n}</div><div style="position:absolute;left:328px;top:112px;width:550px;font:900 66px/1.05 Inter;letter-spacing:-.045em">${t}</div></div>`);
+const v21a = v21("zahid", "KATA ZAHID", "Semua menteri BN keluar", 640, "#E4221B"), v21b = v21("anwar", "KATA ANWAR", "Ada yang sedia kekal", 1020, "#d9d2cf");
+const hO = hookH("Bubar sekarang", "atau habis penggal?", 420, 100, 1), follow = E(`<div class="follow" style="top:720px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update politik seterusnya</span></div><div class="btn">Ikuti</div></div>`), fbtn = follow.querySelector(".btn"), komen = E(`<div class="pill" style="left:50%;top:1420px;font-size:50px">KOMEN ↓</div>`);
+const flash = document.getElementById("flash"), fade = document.getElementById("fade"), worldEl = document.getElementById("world");
+
+// ---------- camera ----------
+const glob = (lat, lon, dist, yShift, tilt = 0) => ({ lat, lon, dist, yShift, tilt });
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: lerp(a.tilt || 0, b.tilt || 0, k) });
+const push = (v, k, d = .1, dl = 0) => ({ ...v, dist: v.dist * (1 - d * k), lon: v.lon + dl * k });
+const mv = (t, i, d) => eio(seg(t, S[i], S[i] + d));
+const MYV = glob(4, 108.6, 1.45, -.14), KLV = glob(4.2, 102.8, .8, -.12), SWV = glob(2.6, 113, .82, -.12), far = glob(6, 108, 3.6, -.2);
+const VF = { 0: (t) => push(mixV(glob(10, 40, 7, -.25), far, eio(seg(t, 0, 1.5))), seg(t, 1.5, 3), .14), 3: (t, k) => push(mixV(far, KLV, mv(t, 3, 1.1)), k, .1), 16: (t, k) => push(mixV(MYV, SWV, mv(t, 16, 1.3)), k, .1), 22: (t, k) => push(mixV(MYV, glob(5, 108, 3.5, -.12), mv(t, 22, 1.5)), k, .12, -6) };
+const MAP = new Set([0, 3, 16, 22]);
+const shotAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i + 1]) i++; return i; };
+function view(t) {
+  const i = shotAt(t), a = S[i], b = S[i + 1] ?? DURATION, k = seg(t, a, b), v = { ...(VF[i] ? VF[i](t, k) : push(MYV, k, .12, i % 2 ? 3 : -3)) };
+  if (!MAP.has(i)) v.dist *= 1 + .3 * (1 - eout(seg(t, a, a + .8))); v.dist *= 1 + .01 * Math.sin(t * .9); return v;
+}
+function fx(t) { const i = shotAt(t), bl = MAP.has(i) ? 0 : 1, pb = i && !MAP.has(i - 1) ? 1 : 0; let k = lerp(pb, bl, eout(seg(t, S[i], S[i] + .35))), c = 0;
+  if (i) c = 1 - eout(seg(t, S[i], S[i] + .4)); if (i + 1 < S.length) c = Math.max(c, eio(seg(t, S[i + 1] - .2, S[i + 1])));
+  return [Math.max(14 * k, 16 * c), Math.min(1 - .5 * k, 1 - .6 * c)]; }
+const HIT = [K.kecoh, K.umno, K.tak, K.tarik, K.nafi, K.belum, K.n30, K.n103];
+
+// ---------- per frame ----------
+const mark = (c, t, a) => { c.mk.style.backgroundImage = "linear-gradient(#E4221B,#E4221B)"; c.mk.style.backgroundSize = `${100 * eout(seg(t, a, a + .7))}% 100%`; };
+const slam = (el, t, a, b, rot = -8) => { const k = seg(t, a, a + .18), o = t >= a && t < b; el.style.display = o ? "" : "none"; el.style.opacity = k * (1 - seg(t, b - .2, b)); el.style.transform = `rotate(${rot}deg) scale(${lerp(2.6, 1, ein(k)) + .012 * Math.max(0, t - a)})`; };
+const hex = (a, b, k) => `rgb(${a.map((x, i) => Math.round(lerp(x, b[i], k))).join()})`, GR = [90, 82, 80], WH = [244, 241, 238], RD = [228, 34, 27], DK = [30, 22, 21], GP = [141, 42, 36];
+function renderAt(t) {
+  const I = shotAt(t), end = (i) => S[i + 1] ?? DURATION + 1;
+  g.setView(view(t)); const [bp, br] = fx(t); worldEl.style.filter = bp > .2 ? `blur(${bp}px) brightness(${br})` : "";
+  const full = I === 0 || (I === 3 && t < S[3] + .55) || (I === 22 && t > S[22] + .5);
+  worldL.mesh.visible = full; seaD.mesh.visible = !full; seaR.mesh.visible = !full && I !== 16; swR.mesh.visible = I === 16;
+  if (full) worldMY(I === 0 ? seg(t, K.politik, K.politik + .6) : 1); else if (I === 16) spread(swR, "sw", SWK, [110.35, 1.55], seg(t, S[16] + .5, S[16] + 1.7), 9, { seed: 2 }); else spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], 1, 24);
+  waves.reset(); let wi = 0; const wave = (a, la, lo, m, d, w = .012) => { if (t >= a && t < a + d && wi < 10) { const k = seg(t, a, a + d); waves.set(wi++, { lat: la, lon: lo, ang: m * eout(k), width: w * (1 + k), op: 1 - k }); } };
+  wave(K.politik, 4, 109, .5, 1.5); wave(K.kecoh, 4, 109, .9, 1.4, .02); wave(K.dis21, 3.14, 101.69, .12, 1.2, .005); wave(K.sarawak, 1.55, 110.35, .12, 1.2, .005); wave(K.pada + .4, 4, 109, .5, 1.6); wave(K.komen, 4, 109, .5, 1.6);
+  pMat.uniforms.op.value = .45;
+  for (let i = 0; i < PN; i++) { const [x0, y0, , vx0, vy0] = pBase[i]; pPos[i * 3] = ((x0 + vx0 * t) % W + W) % W; pPos[i * 3 + 1] = -(((y0 + vy0 * 3 * t) % H + H) % H); pPos[i * 3 + 2] = -100; }
+  pg.attributes.position.needsUpdate = true; renderer.clear(); renderer.render(scene, camera); renderer.clearDepth(); renderer.render(hero, heroCam);
+
+  // screen shake on the hits
+  let sx = 0, sy = 0; for (const z of HIT) if (t > z && t < z + .35) { const q = 10 * (1 - seg(t, z, z + .35)); sx += q * Math.sin(t * 95); sy += q * Math.cos(t * 81); } ov.style.transform = `translate(${sx}px,${sy}px)`;
+  flash.style.opacity = t >= K.umno - .05 ? .35 * (1 - seg(t, K.umno - .05, K.umno + .2)) : 0;
+  const ch = CHAT.filter((c) => t >= c).length - 1, nx = CHAT[ch + 1] ?? 1e9;
+  show(bar, t, S[3] + .1, S[22], "none"); if (I === 13) bar.style.display = "none";
+  dashes.forEach((d, i) => d.classList.toggle("on", i <= ch)); chapLb.innerHTML = t > nx - 1.1 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[ch + 1]}` : CH[Math.max(0, ch)];
+  show(kick0, t, -1, S[1], "none"); runHeadline(h0, t, -.6, S[1] + .05, K.kecoh - .3);
+  runHeadline(h1, t, S[1], S[2], K.keluar); runPt(p1, t, S[1] + .02, S[2], -200); runHeadline(h2, t, S[2], S[3], K.tak); runPt(p2, t, S[2] + .05, S[3], 200); slam(st2, t, K.tak + .15, S[3]);
+  for (const [i, h, k] of HL) runHeadline(h, t, S[i] + .08, end(i), k);
+  runPin(pKL, t, S[3] + .75, S[4], 3.14, 101.69);
+  runPt(p4a, t, S[4] + .05, S[5], -260); runPt(p4b, t, S[4] + .25, S[5], 260); slam(x4, t, K.tarik, S[5], 0); show(m4, t, K.bn, S[5], "rise", C);
+  { const d = 26 * eout(seg(t, K.tarik, K.tarik + .4)); if (I === 4) { p4a.style.transform += ` translateX(${-d}px) rotate(${-d / 12}deg)`; p4b.style.transform += ` translateX(${d}px) rotate(${d / 12}deg)`; } }
+  runPt(p5a, t, S[5] + .1, S[6], -200); runPt(p5b, t, K.pemimpin - .15, S[6], 200); show(l5, t, K.panggil - .1, S[6], "none"); l5p.setAttribute("stroke-dashoffset", -t * 90); show(pl5, t, K.ganti - .1, S[6], "pop", C); show(m5, t, S[5] + .7, S[6], "rise", C);
+  show(c6, t, S[6] + .1, S[7], "card", C); mark(c6, t, K.langgar); runPt(p6, t, S[6] + .25, S[7]);
+  runPt(p7, t, S[7] + .02, S[8]); show(m7, t, S[7] + .1, S[8], "rise", C);
+  for (const [[a, b, m], z, n] of [[A8, K.lapan, 8], [B8, K.lima, 5]]) { show(a, t, z - .15, S[9], "rise"); show(b, t, S[8] + .2, S[9], "rise"); if (I === 8) m.forEach((e, i) => { const q = seg(t, z + i * .09, z + i * .09 + .15); e.style.fill = hex(WH, RD, q); e.style.transform = `translateY(${-16 * Math.sin(Math.PI * q) + 3 * Math.sin(t * 3 + i)}px)`; }); }
+  show(m8, t, S[8] + .5, S[9], "rise", C);
+  runPt(p9, t, S[9] + .1, S[10]); show(t9, t, S[9] + .4, S[10], "pop", C); show(m9, t, K.umum, S[10], "rise", C); s9.style.display = I === 9 && t > K.letak - .1 ? "" : "none"; s9.style.opacity = 1 - seg(t, S[10] - .25, S[10]); s9.style.transform = `scaleX(${eout(seg(t, K.letak - .1, K.letak + .35))})`;
+  runPt(p10a, t, S[10] + .02, S[11], -200); show(a10, t, K.khaled - .3, S[11], "pop"); runPt(p10b, t, K.khaled - .1, S[11], 260); show(pl10, t, K.juga, S[11], "pop", C); p10a.style.filter = `grayscale(${seg(t, K.khaled, K.khaled + .3)}) brightness(${1 - .35 * seg(t, K.khaled, K.khaled + .3)})`;
+  show(l11, t, S[11], S[12], "none"); show(m11, t, S[11] + .3, S[12], "rise", C);
+  if (I === 11) r11.forEach(([e, b], i) => { const a = S[11] + .1 + i * .1, z = i < 3 ? K.tolak + i * .28 : K.termasuk + .3, k = eout(seg(t, a, a + .3)), q = seg(t, z, z + .16); e.style.opacity = k; e.style.transform = `translateX(${80 * (1 - k)}px)`; e.style.borderColor = q >= 1 ? "#E4221B" : "#3b3436"; b.style.opacity = q; b.style.transform = `scale(${lerp(2.4, 1, ein(q))})`; });
+  show(f12, t, S[12] + .1, S[13], "blur"); f12.im.style.transform = `scale(${1.04 + .025 * (t - S[12])})`; f12.im.style.transformOrigin = "50% 85%"; show(pl12, t, S[12] + .7, K.johan - .15, "pop", C); runPt(p12a, t, K.johan - .2, S[13], -160); runPt(p12b, t, K.khaled2 - .15, S[13], 160); p12b.im.style.filter = `grayscale(1) opacity(${1 - .7 * seg(t, K.khaled2 + .1, K.tidak + .1)})`; slam(st12, t, K.tidak, S[13]);
+  runHeadline(h13, t, S[13], S[14], K.jatuh - .1); slam(st13, t, K.belum - .05, S[14]);
+  // seats
+  const seatsOn = I === 14 || I === 15 || I === 17; show(seatEl, t, seatsOn ? S[I] : 1e9, seatsOn ? end(I) : 1e9, "none");
+  if (seatsOn) { seatEl.style.opacity = I === 14 ? 1 : (I === 15 ? 1 : eout(seg(t, S[17], S[17] + .3)) * (1 - seg(t, S[18] - .2, S[18])));
+    seatC.forEach((c, i) => { let col = GR, s = 1, dy = 0, op = 1; const bn = i >= 192, vac = i >= 188 && i < 192;
+      if (I === 14) { s = eback(seg(t, S[14] + i * .0025, S[14] + i * .0025 + .25)); if (bn) { col = hex(GR, RD, seg(t, 49.9, 50.2)); const q = seg(t, K.n30 + (i - 192) * .015, K.n30 + (i - 192) * .015 + .7); dy = 260 * ein(q); op = 1 - q; } }
+      else if (I === 15) { if (bn) col = DK; else if (i < 126) { const q = seg(t, K.n126 - .7 + i * .009, K.n126 - .55 + i * .009); col = hex(GR, WH, q); s = 1 + .35 * Math.sin(Math.PI * q); } }
+      else { if (bn) col = DK; else if (i < 103) col = WH; else if (i < 126) { const q = seg(t, K.gps + (i - 103) * .025, K.gps + (i - 103) * .025 + .25); col = hex(WH, GP, q); s = 1 - .25 * q; } }
+      if (vac) { col = DK; } const f = Array.isArray(col) ? `rgb(${col})` : col; c.setAttribute("fill", f); c.setAttribute("opacity", op); c.setAttribute("r", Math.max(0, 14.5 * s + .5 * Math.sin(t * 3 + i * .4))); c.setAttribute("transform", dy ? `translate(0 ${dy})` : ""); });
+    mk.style.opacity = I === 15 ? seg(t, K.cukup - .1, K.cukup + .2) : I === 17 ? 1 : 0;
+    big.textContent = I === 14 ? "−30" : I === 15 ? Math.round(126 * eout(seg(t, K.n126 - .7, K.n126 + .6))) : Math.round(lerp(126, 103, eout(seg(t, K.gps, K.n103 + .2)))); }
+  { const a = I === 14 ? K.n30 : I === 15 ? K.n126 - .7 : I === 17 ? S[17] + .05 : 1e9; show(big, t, a, seatsOn ? end(I) : 1e9, "pop"); }
+  show(lg14, t, S[14] + .3, S[15], "rise"); show(m14, t, S[14] + .4, S[15], "rise", C); show(lg15, t, S[15] + .3, S[16], "rise"); show(m15, t, S[15] + .5, S[16], "rise", C); show(lg17, t, S[17] + .2, S[18], "rise"); show(m17, t, S[17] + .3, S[18], "rise", C);
+  show(pl15a, t, K.cukup, S[16], "pop", C); show(pl15b, t, K.hilang, S[16], "pop", C); show(pl17, t, K.takcukup - .05, S[18], "pop", C);
+  show(num, t, K.n23 - .3, S[17], "rise"); num.textContent = Math.round(23 * eout(seg(t, K.n23 - .3, K.n23 + .4))); show(nsub, t, K.n23, S[17], "rise"); runPt(p16, t, S[16] + 1.2, S[17], 160);
+  show(c18, t, S[18] + .1, S[19], "card", C); mark(c18, t, K.terus - .3); runPt(p18, t, S[18] + .3, S[19]);
+  show(f19, t, S[19] + .05, S[20], "blur"); f19.im.style.transform = `scale(${1.05 + .03 * (t - S[19])})`; show(c19, t, S[19] + .4, S[20], "card", C); mark(c19, t, K.bubar); show(m19, t, S[19] + .8, S[20], "rise", C);
+  runPt(p20, t, S[20] + .1, S[21]); p20.im.style.transform = `scale(${1 + .08 * Math.sin(t * 5)})`;
+  show(v21a, t, S[21] + .5, S[22], "card"); show(v21b, t, K.sebab - .15, S[22], "card"); for (const e of [v21a, v21b]) e.firstChild.style.transform = `scale(${1 + .012 * (t - S[21])})`;
+  // outro
+  runHeadline(hO, t, S[22] + .3, DURATION + 1, K.atau); show(follow, t, K.komen + .1, DURATION + 1, "card", C);
+  const fa = K.komen + 1.3, cl = t > fa; fbtn.textContent = cl ? "Mengikuti" : "Ikuti"; fbtn.style.background = cl ? "#3a302e" : "#E4221B"; fbtn.style.transform = t > fa - .15 && t < fa + .05 ? "scale(.9)" : "";
+  show(komen, t, K.komen, DURATION + 1, "pop", C); if (t > K.komen + .4) komen.style.transform = `${C} translateY(${10 * Math.abs(Math.sin((t - K.komen) * 4))}px)`;
+  gl.forEach((e, i) => { const f = Math.floor(t * 24), o = [K.kecoh, K.umno, K.tak, K.tarik, K.belum].some((z) => t > z && t < z + .25) && hash(f + i * 7) > .4; e.style.display = o ? "" : "none"; e.style.opacity = .8; e.style.top = 300 + hash(f * 3 + i) * 1300 + "px"; e.style.height = 6 + hash(f + i) * 34 + "px"; });
+  fade.style.opacity = seg(t, DURATION - .4, DURATION - .03);
+}
+const gl = [0, 1, 2, 3].map(() => E(`<div class="glitch"></div>`));
+await Promise.all([...document.images].map((i) => i.decode().catch(() => console.log("img fail", i.src))));
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>

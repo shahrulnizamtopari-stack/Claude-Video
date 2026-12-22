@@ -7,4 +7,4 @@
 | istana.jpg | Wikimedia Commons, Istana Negara with Kuala Lumpur skyline | Azreey | CC BY-SA 4.0 |
 | parlimen.jpg | Wikimedia Commons | CEphoto, Uwe Aranas | CC BY-SA 3.0 |
 
-Belum ada: Khaled Nordin, Johan Mahmood Merican.
+khaled-cut.png dan johan-cut.png: gambar dibekalkan oleh pemilik projek, latar dibuang sahaja.

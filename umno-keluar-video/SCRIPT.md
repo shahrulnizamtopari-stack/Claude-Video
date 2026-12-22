@@ -1,5 +1,5 @@
 # UMNO Keluar Kerajaan ("Dia Tak Datang") — skrip draf 2
-Style: Globe Merah. Kemas kini setakat 22 Dis 2026. Status: menunggu kelulusan skrip.
+Style: Globe Merah. Kemas kini setakat 22 Dis 2026. Status: final 1080p dirender.
 
 1. Ini ringkasan politik Malaysia, yang tengah kecoh sekarang. UMNO keluar kerajaan. TPM baharu pula, tak datang angkat sumpah.
 2. Kita mula dari 21 Disember. UMNO dan Barisan Nasional umum: tarik sokongan daripada kerajaan Anwar Ibrahim.
@@ -16,7 +16,7 @@ Style: Globe Merah. Kemas kini setakat 22 Dis 2026. Status: menunggu kelulusan s
 13. Pada kau, bubar sekarang, atau habiskan penggal? Komen.
 
 ## Sumber
-- 2, 3, 11: Malay Mail 21 Dis; Malaysiakini 21 Dis (petikan Zahid). "Anwar nafi langgar perjanjian": tajuk Utusan 22 Dis, isi belum dibaca.
+- 2, 3, 11: Malay Mail 21 Dis; Malaysiakini 21 Dis (petikan Zahid). "Anwar nafi": Utusan 22 Dis (petik Perkara 3 perjanjian).
 - 4, 9, 12: MustShareNews 22 Dis (petik Malay Mail dan The Star). 126/218 ialah kenyataan Anwar, belum diuji dengan undi di Dewan.
 - 5: Utusan 22 Dis (petikan sidang media Anwar 21 Dis).
 - 6: Naratif 22 Dis; tajuk Malaysiakini 21 Dis.
