@@ -1,8 +1,9 @@
-"""Build boards/scene.html from doorlessai/explainer-video's inflation-basket-shrink demo (MIT).
-usage: build_scene.py <explainer-video repo> <cpi_2d.csv>"""
-import sys,csv,json,pathlib
-repo,cpi=map(pathlib.Path,sys.argv[1:3]); here=pathlib.Path(__file__).resolve().parent.parent
-s=(repo/'styles/inflation-basket-shrink/demo/index.html').read_text()
+"""Build boards/scene.html: patches tools/source-demo.html (inflation-basket-shrink demo from
+doorlessai/explainer-video @ 54a75ec, MIT) with Malaysian goods, the RM coin and tools/panels.js.
+usage: python3 tools/build_scene.py"""
+import csv,json,pathlib
+here=pathlib.Path(__file__).resolve().parent.parent; cpi=here/'assets/data/cpi_november.csv'
+s=(here/'tools/source-demo.html').read_text()
 def rep(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
@@ -14,9 +15,10 @@ ser={d:[float(r['index']) for r in rows if r['division']==d] for d in ('01','ove
 assert all(len(v)==16 for v in ser.values())
 norm={k:[round(100*x/v[0],2) for x in v] for k,v in ser.items()}
 rep('</head>','''<style>
-@font-face{font-family:Anton;src:url(/external/assets/fonts/Anton.woff2);font-weight:100 900}
-@font-face{font-family:Inter;src:url(/external/assets/fonts/inter-latin-700-normal.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(/assets/fonts/Anton.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-700-normal.woff2);font-weight:100 900}
 </style></head>''')
+for a,b in (('/node_modules/three/build/three.module.js','/assets/lib/three.module.min.js'),('/core/runtime/stage.js','/assets/lib/stage.js'),('/core/runtime/motion.js','/assets/lib/motion.js'),('/core/runtime/physical-world.js','/assets/lib/physical-world.js')): rep(a,b)
 rep('// U.S. all items','await Promise.all([document.fonts.load("700 90px Anton"),document.fonts.load("700 40px Inter")]);\nconst FOOD=%s, ALL=%s;\n// U.S. all items'%(json.dumps(norm['01']),json.dumps(norm['overall'])))
 rep('const value = real.at(-1);','const value = 10000/FOOD.at(-1);')
 rep('duration: 24, fps: 30','duration: 12, fps: 30')

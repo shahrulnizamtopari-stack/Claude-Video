@@ -101,6 +101,28 @@ Asal dari video **PRU16 Jaga Negara**, versi tambah baik: video **SARA**.
 
 ---
 
+## 🧾 Kertas Koyak (harga barang, duit) — DRAF
+
+| Bakul barang | Nilai RM100 |
+|---|---|
+| ![Kertas Koyak: bakul](docs/styles/kertas-koyak-bakul.jpg) | ![Kertas Koyak: syiling](docs/styles/kertas-koyak-syiling.jpg) |
+
+**Rupa:** lorong pasar raya yang gelap dan kabur, barang dapur 3D atas kaunter kayu (bakul merah, beras, sardin, telur),
+syiling emas RM dan penimbang. Tajuk atas kertas koyak **kuning dan hitam**, data atas kertas krim, pelekat harga bulat.
+Kapsyen satu baris atas jalur hitam, frasa penting warna kuning.
+
+**Sesuai untuk:** harga barang, inflasi, gaji, nilai ringgit, saiz produk mengecil, banding harga dulu dan sekarang.
+
+**Contoh projek:** `harga-barang-video/` ("RM101 Jadi RM123")
+
+**Status:** draf. Rupa dan storyboard dah ada; gerakan dan bunyi akan dikemas kini lepas video pertama siap.
+
+**Cara minta:**
+> "Buat video [topik] guna style **kertas koyak**."
+> "Macam video **harga barang** tu."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)

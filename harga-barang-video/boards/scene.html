@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why $100 buys less</title>
-  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+  <script type="importmap">{"imports":{"three":"/assets/lib/three.module.min.js"}}</script>
 <style>
-@font-face{font-family:Anton;src:url(/external/assets/fonts/Anton.woff2);font-weight:100 900}
-@font-face{font-family:Inter;src:url(/external/assets/fonts/inter-latin-700-normal.woff2);font-weight:100 900}
+@font-face{font-family:Anton;src:url(/assets/fonts/Anton.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-700-normal.woff2);font-weight:100 900}
 </style></head>
 <body>
 <script type="module">
 import * as THREE from "three";
-import { ExplainerStage } from "/core/runtime/stage.js";
-import { TAU, clamp, lerp, smoothstep, spring, noise2D, createRng } from "/core/runtime/motion.js";
-import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { ExplainerStage } from "/assets/lib/stage.js";
+import { TAU, clamp, lerp, smoothstep, spring, noise2D, createRng } from "/assets/lib/motion.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/assets/lib/physical-world.js";
 
 await Promise.all([document.fonts.load("700 90px Anton"),document.fonts.load("700 40px Inter")]);
 const FOOD=[100.0, 101.98, 105.93, 109.03, 113.55, 117.5, 122.2, 123.52, 125.4, 127.09, 130.48, 139.98, 143.56, 147.22, 149.39, 152.02], ALL=[100.0, 101.34, 104.32, 107.49, 110.28, 112.2, 116.04, 116.23, 117.29, 115.27, 119.12, 123.92, 125.74, 128.05, 129.78, 132.18];

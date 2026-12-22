@@ -16,6 +16,7 @@ Anggaran 66 saat, 9:16. Status: storyboard, tunggu kelulusan.
 12. Barang apa yang kau rasa paling naik? Komen.
 
 ## Sumber dan kiraan (dimuat turun 22 Dis 2026)
+- Bina semula frame: `python3 tools/build_scene.py`, `node tools/shoot.mjs`, `node tools/board.mjs`.
 - 1–5: PriceCatcher KPDN (data.gov.my), Jan 2022 lawan Nov 2026. Setiap barang: harga median setiap kedai, hanya kedai yang ada dalam kedua-dua bulan (194–914 kedai), kemudian median semua kedai. Ulang kiraan: `tools/check_data.py`.
 
 | Barang | Jan 2022 | Nov 2026 |
