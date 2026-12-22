@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}
+#ui>*{will-change:opacity,transform}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.head{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(228,34,27,.95)}
+.blab{position:absolute;transform:translate(-50%,-100%);text-align:center;font:700 20px Mono;letter-spacing:.14em;color:var(--grey);white-space:nowrap}
+.blab b{display:block;font:900 46px Inter;letter-spacing:-.04em;color:#fff}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
+.follow .btn{transition:none}
+.broll .m{padding:0;overflow:hidden;position:relative}.broll .m img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.broll .m.kp img{width:auto;max-width:none;height:100%;object-fit:fill}
+.broll .m:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,8,7,.0) 55%,rgba(13,8,7,.45));pointer-events:none}
+
+#ov{position:absolute;inset:0;overflow:hidden}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.fac{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:6px;background:#1A0F0D;border:3px solid var(--red);box-shadow:0 0 16px rgba(228,34,27,.8);display:grid;place-items:center;font:900 20px Inter;color:var(--red)}
+.fac.on{border-color:#7bd88f;color:#7bd88f;box-shadow:0 0 14px rgba(123,216,143,.6)}
+.grp{position:absolute;background:#000;border:2px solid var(--red);border-radius:10px;padding:10px 18px;font:800 34px Inter;letter-spacing:-.01em;box-shadow:0 0 24px rgba(228,34,27,.45)}
+.grp small{display:block;font:700 16px Mono;letter-spacing:.16em;color:var(--grey);margin-top:2px}
+.mail{position:absolute;left:50%;transform:translateX(-50%);width:820px;background:#f4f1ee;color:#1b1414;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.mail .h{background:#2a2322;color:#fff;display:flex;justify-content:space-between;padding:14px 22px;font:700 20px Mono;letter-spacing:.12em}
+.mail .h b{color:#ff8c84}
+.mail .b{padding:18px 24px 22px;font:500 30px/1.3 Inter}.mail .b strong{font-weight:800}
+.mail .b mark{background:var(--red);color:#fff;padding:0 6px;border-radius:4px}
+.mail .wv{display:flex;align-items:center;gap:5px;margin-top:14px}.mail .wv i{width:7px;background:var(--red);border-radius:4px}
+.mail .wv span{font:700 18px Mono;letter-spacing:.12em;color:#7a6f6d;margin-left:12px}
+.dome{position:absolute;transform:translate(-50%,-100%);border-radius:50% 50% 0 0/100% 100% 0 0;border:3px solid rgba(255,120,110,.7);border-bottom:none;
+ background:repeating-linear-gradient(60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),repeating-linear-gradient(-60deg,rgba(228,34,27,.18) 0 2px,transparent 2px 26px),radial-gradient(ellipse at 50% 100%,rgba(228,34,27,.25),rgba(228,34,27,.04) 70%);box-shadow:0 0 40px rgba(228,34,27,.35)}
+.big-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 60px rgba(228,34,27,.9))}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen}
+.icgrid{position:absolute;display:grid;gap:18px}
+.icgrid .fi{width:120px;height:96px;border-radius:12px;background:#1A0F0D;border:3px solid var(--red);display:grid;place-items:center;box-shadow:0 0 18px rgba(228,34,27,.5)}
+.icgrid .fi svg{width:70px}
+.dial{position:absolute}
+.rack{position:absolute;width:300px;padding:16px;border-radius:14px;background:#141010;border:2px solid #3b3436;box-shadow:0 0 50px rgba(228,34,27,.4)}
+.rack i{display:flex;align-items:center;gap:10px;height:46px;margin:8px 0;border-radius:6px;background:#221a1a;border:1px solid #3b3436;padding:0 14px}
+.rack i b{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}.rack i em{flex:1;height:6px;background:#3b3436;border-radius:3px}
+.crack{position:absolute;width:300px;height:300px}
+.stamp{position:absolute;font:900 260px/1 Inter;letter-spacing:-.06em;color:var(--red);border:14px solid var(--red);border-radius:30px;padding:0 40px 20px;transform:rotate(-8deg);box-shadow:0 0 60px rgba(228,34,27,.4)}
+.bars3{position:absolute;display:flex;align-items:flex-end;gap:60px}
+.bars3 div{width:180px;text-align:center;font:900 64px Inter}.bars3 div b{display:block;background:linear-gradient(90deg,#8a1410,#E4221B 50%,#ff5a4e);border-radius:8px 8px 0 0;box-shadow:0 0 40px rgba(228,34,27,.45);margin-top:10px}
+.bars3 div span{display:block;font:700 26px Mono;letter-spacing:.14em;color:var(--grey);margin-top:14px}
+.phone{position:absolute;left:50%;transform:translateX(-50%);width:560px;height:1000px;border-radius:70px;background:#0b0909;border:10px solid #2a2322;box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 60px rgba(228,34,27,.25);overflow:hidden}
+.phone .top{height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;font:700 22px Mono;letter-spacing:.12em;color:var(--grey)}
+.phone .ml{margin:0 22px 18px;background:#f4f1ee;color:#1b1414;border-radius:18px;padding:20px 22px;font:500 27px/1.3 Inter}
+.phone .ml b{display:block;font-weight:800}.phone .ml mark{background:var(--red);color:#fff;padding:0 6px;border-radius:4px}
+.phone .ml.dim{opacity:.35}
+.wave{position:absolute;left:60px;right:60px;display:flex;align-items:center;justify-content:center;gap:9px}.wave i{width:14px;border-radius:8px;background:var(--red);box-shadow:0 0 16px rgba(228,34,27,.7)}
+.donut{position:absolute}
+.cr{position:absolute;width:110px;height:110px;filter:drop-shadow(0 0 12px rgba(228,34,27,.8));transform:translate(-50%,-100%)}
+.spark{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#fff,#ff6b60 40%,transparent 70%)}
+
+#glx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ppl{position:absolute;left:155px;top:830px;display:grid;grid-template-columns:repeat(10,68px);gap:10px}.ppl svg{width:60px;height:60px;display:block}
+.abs{position:absolute}.c{left:50%}.dark{background:#000!important;border:2px solid #E4221B}
+.bars3 div b{transform-origin:50% 100%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="88" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="85.75" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="88" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="88" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="88" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="flash"></div>
+    <div id="fade"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+// "Tujuh Bulan" (Ebola 2026), Globe Merah. Every frame is a pure function of time: renderAt(t).
+import { createGlobe, loadWorld, ll } from "./assets/globe.js";
+import { makeVirus, makeWaves, rng } from "./assets/props.js";
+import { DURATION, K, S } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { CD: 180, UG: 800, KE: 404, NG: 566, FR: 250, MY: 458, GN: 324, LR: 430, SL: 694 };
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const ov = document.getElementById("ov");
+const E = (html) => { ov.insertAdjacentHTML("beforeend", html); const el = ov.lastElementChild; el.style.opacity = 0; return el; };
+const fmt = (x, d = 0) => x.toFixed(d);
+
+// window helper: fade in with a style, fade out before b
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.5 : 0.35)), kout = seg(t, b - 0.25, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+
+// ---------- headline (one per beat), words rise in ----------
+function headline(setup, punch) {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="hl">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.085, a + i * 0.085 + 0.22)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.085 + 0.05, kk = seg(t, ka, ka + 0.16);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.08 - 0.08 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+
+
+// ---------- layers ----------
+const near = (g, a, b, c, d) => { const s = JSON.stringify(g.coordinates).match(/\[-?[\d.e-]+,-?[\d.e-]+\]/g); return s.some((q) => { const [x, y] = JSON.parse(q); return x > a && x < b && y > c && y < d; }); };
+const region = (nm, z, lon0, lon1, lat0, lat1, ppd) => g.layer(nm, z, { lon0, lon1, lat0, lat1, ppd });
+const det = (L, lw = 3) => { const r = L.R; L.detail(world.f10.filter((x) => near(x.geometry, r.lon0, r.lon1, r.lat0, r.lat1)), { lw }); return L; };
+const worldL = region("world", 0, -180, 180, -60, 84, 16);
+const afD = det(region("afD", 1, -22, 68, -46, 44, 42), 2.4), afR = region("afR", 2, 10, 33, -15, 7, 80);
+const eaD = det(region("eaD", 3, 18, 42, -13, 13, 100), 4), eaR = region("eaR", 4, 18, 42, -13, 13, 100);
+const seaD = det(region("seaD", 1, 82, 136, -20, 30, 70)), seaR = region("seaR", 2, 98, 121, -1, 9, 90);
+afR.style = { lw: 4, glow: 24 }; eaR.style = { lw: 5, glow: 28, alpha: .8 }; const CLEAN = { fill: "#4d4441", edge: "#f2efee" }; seaR.style = { lw: 4, glow: 18, ...CLEAN }; // red = has cases, white = none
+eaR.red(by(ID.CD, 1).geometry, eaR.style);
+// spreading red: grows from an origin as a noisy blob, clipped to the country, with a glowing front
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3 } = {}) {
+  const ck = Math.round(p * 200); if (cache[L.R.lon0 + key] === ck) return; cache[L.R.lon0 + key] = ck;
+  L.clear(); if (p <= 0) return;
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, L.style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, L.style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = L.style.edge || "#ff5a4a"; ctx.shadowColor = L.style.edge || "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+function worldFill(list) {
+  const ck = list.map(([k, a]) => k + Math.round(a * 20)).join(); if (cache.world === ck) return; cache.world = ck;
+  worldL.clear(); for (const [k, a] of list) if (a > 0.01) worldL.red(by(ID[k]).geometry, { lw: 2, glow: 10, alpha: a, ...(k === "MY" ? CLEAN : {}) });
+}
+const waves = makeWaves(scene, 10);
+const BUN = [30.05, 1.94];
+const arcDefs = [["UG", 32.58, .35, K.uganda, .02], ["KE", 36.82, -1.29, K.kenya, .04], ["NG", 7.49, 9.06, K.nigeria, .1], ["FR", 2.35, 48.85, K.malah - .1, .16]];
+const arcs = arcDefs.map(([, lo, la, , lift]) => g.ribbon([BUN, [lo, la]], { width: .8, glow: 1.6, seg: 120, lift }));
+const flight = g.ribbon([BUN, [101.69, 3.14]], { width: .7, glow: 1.6, seg: 160, lift: .12 });
+scene.add(new THREE.HemisphereLight(0xffffff, 0x301010, 1.3));
+// hero scene: screen-space objects (virus) + floating particles, drawn over the globe
+const hero = new THREE.Scene();
+const heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+hero.add(new THREE.HemisphereLight(0xffffff, 0x2a1010, 1.2));
+const hk = new THREE.DirectionalLight(0xffffff, 2.6); hk.position.set(-2, 3, 4); hero.add(hk);
+const hr = new THREE.DirectionalLight(0xff5a4a, 2.4); hr.position.set(3, -1, -2); hero.add(hr);
+const virus = makeVirus(); hero.add(virus);
+// soft red particles
+const PN = 150, pr = rng(11), pBase = [];
+const pg = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSize = new Float32Array(PN);
+for (let i = 0; i < PN; i++) { pBase.push([pr() * W, pr() * H, 8 + pr() * 22, (pr() - 0.5) * 14, -6 - pr() * 18]); pSize[i] = 3 + pr() * 9; }
+pg.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pg.setAttribute("size", new THREE.BufferAttribute(pSize, 1));
+const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0.5 }, px: { value: scale } },
+  vertexShader: "attribute float size; uniform float px; void main(){ gl_PointSize=size*px*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float op; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,.0,r); gl_FragColor=vec4(vec3(.89,.2,.15)*a*op,1.); }" });
+const dust = new THREE.Points(pg, pMat); hero.add(dust);
+renderer.autoClear = false;
+
+
+// ---------- overlay elements ----------
+const tri = (a, b, c) => `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="${b}"/><rect width="10" height="20" fill="${a}"/><rect x="20" width="10" height="20" fill="${c}"/></svg>`;
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+  CD: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#007fff"/><path d="M0 20L30 0" stroke="#f7d618" stroke-width="7"/><path d="M0 20L30 0" stroke="#ce1021" stroke-width="4.6"/><polygon points="6,1.5 7.1,4.8 10.5,4.8 7.8,6.9 8.8,10.2 6,8.2 3.2,10.2 4.2,6.9 1.5,4.8 4.9,4.8" fill="#f7d618"/></svg>`,
+  UG: `<svg viewBox="0 0 30 20">${["#000", "#fcdc04", "#d90000", "#000", "#fcdc04", "#d90000"].map((c, i) => `<rect y="${i * 20 / 6}" width="30" height="3.4" fill="${c}"/>`).join("")}<circle cx="15" cy="10" r="3.4" fill="#fff"/></svg>`,
+  KE: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#000"/><rect y="7" width="30" height="6" fill="#b00"/><rect y="14" width="30" height="6" fill="#060"/><ellipse cx="15" cy="10" rx="2.6" ry="7" fill="#b00" stroke="#fff"/></svg>`,
+  NG: tri("#008751", "#fff", "#008751"), FR: tri("#0055a4", "#fff", "#ef4135"),
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, lat, lon) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.25, b)) * (p.visible ? 1 : 0);
+  const s = eout(seg(t, a, a + 0.3)); el.st.style.height = 150 * s + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg) scaleX(${0.94 + 0.06 * Math.sin(t * 7 + 1)})`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+// virus sprites (markers) + rings
+const VS = [...Array(16)].map(() => E(`<img class="vir" src="assets/img/virus.png">`));
+const RS = [...Array(16)].map(() => E(`<div class="ring"></div>`));
+function marker(i, t, a, b, lat, lon, size = 50, drop = 0) {
+  const v = VS[i], r = RS[i], on = t >= a && t < b; v.style.display = r.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); if (!p.visible) { v.style.display = r.style.display = "none"; return; }
+  const out = 1 - seg(t, b - 0.25, b); let y = p.y, sc;
+  if (drop) { const k = seg(t, a, a + 0.45); y = p.y - drop * (1 - ein(k)); sc = 1; v.style.opacity = Math.min(1, k * 4) * out; }
+  else { sc = eback(seg(t, a, a + 0.35)); v.style.opacity = seg(t, a, a + 0.1) * out; }
+  v.style.left = p.x + "px"; v.style.top = y + "px"; v.style.width = size + "px";
+  v.style.transform = `translate(-50%,-50%) scale(${sc}) rotate(${(t - a) * 40}deg)`;
+  const land = a + (drop ? 0.45 : 0.15), rk = ((t - land) % 1.4) / 1.4;
+  r.style.left = p.x + "px"; r.style.top = p.y + "px"; r.style.width = r.style.height = size * (1 + 2.2 * rk) + "px"; r.style.opacity = t > land ? (1 - rk) * out : 0;
+}
+const CH = ["WABAK", "KENAPA", "DUNIA", "MALAYSIA"], CHAT = [S[3], S[12], S[17], S[20]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>EBOLA 2026</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const hookH = (a, b, top, size, br) => { const h = a ? headline(a, b) : E(`<div class="hl"><span class="k"><span class="w"><span>${b}</span></span></span></div>`);
+  if (!a) { h.ws = [...h.querySelectorAll(".w>span")]; h.k = h.querySelector(".k"); h.nSetup = 0; }
+  h.className = "hook"; h.style.cssText += `;top:${top}px;font-size:${size}px;line-height:1.2`; if (br) h.querySelector(".k").insertAdjacentHTML("beforebegin", "<br>"); return h; };
+const C = "translateX(-50%)";
+const msub = (t, top, c = 1, st = "") => E(`<div class="msub ${c ? "c" : ""}" style="${c ? "" : "left:68px;"}top:${top}px;${st}">${t}</div>`);
+const pill = (t, top, dark, st = "") => E(`<div class="pill c ${dark ? "dark" : ""}" style="top:${top}px;${st}">${t}</div>`);
+const num = E(`<div class="num" style="top:580px"></div>`), nsub = E(`<div class="nsub" style="top:782px"></div>`);
+const kfmt = (n) => Math.round(n).toLocaleString("en-US");
+// hook
+const h0 = hookH("", "7 bulan.", 430, 150), kick1 = E(`<div class="kick" style="top:400px;color:#d9d2cf">KES DISAHKAN · CDC</div>`), n1 = E(`<div class="hook" style="top:440px;font-size:220px"></div>`);
+const h2 = hookH("Kira-kira separuh", "meninggal.", 450, 104, 1);
+const PC = ["#5a5250", "#E4221B"], man = `<svg viewBox="0 0 30 30"><circle cx="15" cy="9" r="6"/><path d="M4 29c0-9 5-12 11-12s11 3 11 12z"/></svg>`;
+const ppl = E(`<div class="ppl">${man.repeat(100)}</div>`), men = [...ppl.children], ord = [...Array(100).keys()].sort((a, b) => hash(a + 5) - hash(b + 5)), rank = []; ord.forEach((m, i) => (rank[m] = i));
+const ms2 = msub("6,847 KEMATIAN / 13,668 KES · CDC", 1575);
+// headlines per shot
+const HL = [[3, "Bukan cerita lama:", "sekarang.", K.sekarang], [4, "Diisytihar:", "15 Mei 2026.", K.mei15], [5, "WHO:", "darurat global.", K.darurat], [6, "Kes melonjak:", "10,000.", K.sepuluh], [7, "Setakat 19 Dis:", "13,668 kes.", K.n13668],
+  [8, "Meninggal dunia:", "6,847.", K.n6847], [9, "Direkodkan:", "kedua terbesar.", K.kedua], [10, "Merebak:", "jauh lebih pantas.", K.pantas], [12, "Sebab 1:", "virus lain.", K.lain1 - .3], [13, "Vaksin sedia ada:", "jenis lain.", K.jenis], [14, "Sebab 2:", "perang.", K.perang],
+  [15, "Klinik tutup,", "pesakit lari.", K.lari - .3], [16, "Ketua WHO:", "beri amaran.", K.setiap - .4], [17, "Luar Congo:", "4 negara.", K.luar + .8], [18, "Malah:", "Perancis.", K.perancis], [20, "KKM, Mei 2026:", "tiada kes.", K.tiada], [21, "Risiko global:", "rendah.", K.rendah],
+  [22, "Cara:", "sentuhan langsung.", K.sentuhan], [23, "Tiada gejala:", "tak berjangkit.", K.tak], [24, "Ujian vaksin:", "awal 2027.", K.y2027]].map(([i, a, b, k]) => [i, headline(a, b), k]);
+// WHO card, quote card
+const src = (top, chip, dt, b, ft) => { const e = E(`<div class="src" style="top:${top}px"><div class="h"><span class="chip">${chip}</span><span class="dt">${dt}</span></div><div class="b">${b}</div><div class="f">${ft}</div></div>`); e.mk = e.querySelector("mark"); return e; };
+const cWho = src(620, "WHO", "17 MEI 2026", `Epidemic of Ebola Disease… determined a <mark>public health emergency of international concern</mark>`, "TAJUK ASAL · WHO.INT");
+const cTed = src(620, "WHO · AP", "DIS 2026", `<span style="font-size:58px;line-height:1.15;display:block;padding:10px 0">“Setiap serangan <mark>beri kelebihan kepada virus.</mark>”</span>`, "TEDROS ADHANOM GHEBREYESUS · TERJEMAHAN");
+const wv = E(`<div class="wave" style="top:1080px;height:260px">${"<i></i>".repeat(28)}</div>`), wvs = [...wv.children];
+const msT = msub("KETUA PENGARAH WHO · SUARA = ILUSTRASI", 1370);
+// pins
+const pCD = pinEl("CONGO (DRC)", "WABAK AKTIF · DIS 2026", "CD"), pIT = pinEl("ITURI", "WABAK DIISYTIHAR", "CD"), pUG = pinEl("UGANDA", "20 KES · TAMAT JULAI", "UG", "l"), pKE = pinEl("KENYA", "9 KES", "KE"), pNG = pinEl("NIGERIA", "1 KES", "NG"), pFR = pinEl("PARIS", "1 KES · DOKTOR · SEMBUH", "FR"), pKL = pinEl("KUALA LUMPUR", "SARINGAN PINTU MASUK", "MY");
+const heads = [...Array(5)].map(() => E(`<div class="head"></div>`));
+const msA = msub("JUMLAH KES DISAHKAN · CDC · GARISAN = ILUSTRASI", 570, 0);
+// bars
+const BD = [["1,000", "JUN", 80, K.seribu], ["5,000", "OGOS", 390, K.seribu + .75], ["10,000", "OKTOBER", 780, K.sepuluh]];
+const bars = E(`<div class="bars3" style="left:150px;top:600px;height:920px;gap:60px">${BD.map(([a, b, h]) => `<div style="width:220px;font-size:62px"><b style="height:${h}px"></b><em style="font-style:normal">${a}</em><span>${b}</span></div>`).join("")}</div>`), bEl = [...bars.children];
+const msB = msub("KES DISAHKAN TERKUMPUL · WIKIPEDIA", 1570);
+// rank
+const vb = E(`<div class="vb" style="top:620px;width:930px"><div class="r"><em style="width:210px">2014–16</em><div class="t" style="height:60px"><b></b></div><span style="width:130px">28,616</span></div><div class="r pj"><em style="width:210px">2026</em><div class="t" style="height:60px"><b></b></div><span style="width:130px">13,668</span></div></div>`), vbB = [...vb.querySelectorAll(".t b")];
+const ms9 = msub("2014–16: AFRIKA BARAT, TERMASUK KES DISYAKI<br>2026: KES DISAHKAN SAHAJA · CDC", 800, 0, "line-height:1.6");
+const st9 = E(`<div class="stamp" style="left:380px;top:1130px;font-size:230px;background:rgba(13,8,7,.8)">#2</div>`);
+// curve: cumulative milestones (day number from 15 May)
+const CV = [[0, 0], [36, 1], [59, 2], [70, 3], [84, 4], [94, 5], [107, 6], [119, 7], [135, 8], [148, 9], [163, 10], [177, 11], [193, 12], [208, 13], [218, 13.668]].map(([d, k]) => [60 + d * 3.9, 760 - k * 50]);
+const cvD = "M" + CV.map((p) => p.join(" ")).join("L");
+const cv = E(`<svg class="abs" style="left:66px;top:620px" width="948" height="860" viewBox="0 0 948 860"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4221B" stop-opacity=".55"/><stop offset="1" stop-color="#E4221B" stop-opacity="0"/></linearGradient><clipPath id="cp"><rect x="0" y="0" width="0" height="860"/></clipPath></defs>
+  ${[0, 5, 10].map((k) => `<path d="M60 ${760 - k * 50}H920" stroke="#3B3436" stroke-width="2"/><text x="60" y="${748 - k * 50}" fill="#8A8380" font-family="Mono" font-weight="700" font-size="22">${k ? k + ",000" : ""}</text>`).join("")}
+  ${[["MEI", 0], ["JUN", 36], ["OGOS", 94], ["OKT", 163], ["DIS", 212]].map(([m, d]) => `<text x="${60 + d * 3.9}" y="805" text-anchor="middle" fill="#8A8380" font-family="Mono" font-weight="700" font-size="24">${m}</text>`).join("")}
+  <g clip-path="url(#cp)"><path d="${cvD}L${CV[14][0]} 760Z" fill="url(#gr)"/><path d="${cvD}" fill="none" stroke="#E4221B" stroke-width="12" stroke-linejoin="round"/></g><circle r="17" fill="#fff" stroke="#E4221B" stroke-width="9"/></svg>`), cvClip = cv.querySelector("#cp rect"), cvDot = cv.querySelector("circle");
+const ms10 = msub("KES DISAHKAN TERKUMPUL · CDC, WIKIPEDIA", 1500);
+// why
+const h11 = hookH("Kenapa susah", "dihentikan?", 520, 124, 1);
+const nm = E(`<div class="grp c" style="top:1300px;font-size:76px;text-align:center;min-width:640px"><span></span><small style="font-size:22px">SEJENIS VIRUS EBOLA</small></div>`), nmT = nm.querySelector("span");
+const vial = (lab, sub) => `<svg width="500" height="700" viewBox="0 0 250 350"><defs><clipPath id="vc${lab}"><path d="M60 110q0-30 28-30h74q28 0 28 30v200q0 24-24 24H84q-24 0-24-24z"/></clipPath></defs><rect x="75" y="10" width="100" height="44" rx="8" fill="#8a8380"/><rect x="88" y="54" width="74" height="26" fill="#cfc6c2"/><path d="M60 110q0-30 28-30h74q28 0 28 30v200q0 24-24 24H84q-24 0-24-24z" fill="#1A0F0D" stroke="#d9d2cf" stroke-width="5"/><g clip-path="url(#vc${lab})"><path class="lq" d="" fill="#E4221B" opacity=".75"/></g><rect x="62" y="150" width="126" height="100" fill="#f4f1ee"/><text x="125" y="196" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#1b1414">${lab}</text><text x="125" y="225" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#6A1C19">${sub}</text></svg>`;
+const v1 = E(`<div class="abs c" style="top:640px">${vial("VAKSIN", "jenis Zaire")}</div>`), v2 = E(`<div class="abs c" style="top:900px;">${vial("UJIAN", "Bundibugyo")}</div>`);
+v2.querySelector("svg").setAttribute("width", 380); v2.querySelector("svg").setAttribute("height", 532);
+const liquid = (el, lv, t) => { const y = 334 - 240 * lv; let d = `M55 340V${y}`; for (let x = 55; x <= 195; x += 10) d += `L${x} ${y + 4 * Math.sin(x * .07 + t * 5)}`; el.querySelector(".lq").setAttribute("d", d + "V340Z"); };
+const qst = E(`<div class="stamp" style="left:650px;top:880px;font-size:200px;background:#0D0807">?</div>`), p13 = pill("Bundibugyo: belum terbukti", 1390), ms13 = msub("WHO · 28 OGOS 2026", 1490);
+// war
+const spk = [...Array(26)].map(() => E(`<div class="spark"></div>`)), HOT = [[1.56, 30.25], [1.94, 30.05], [.49, 29.47], [.13, 29.29], [-1.68, 29.22], [.9, 29.9], [1.2, 29.6], [-.6, 29.1], [-1.1, 28.9], [2.2, 30.6], [1.75, 30.6], [.3, 28.9], [-.2, 28.7]];
+const ms14 = msub("TITIK PETA = ILUSTRASI", 830, 0);
+const clin = E(`<div class="icgrid" style="left:165px;top:680px;grid-template-columns:repeat(4,165px);gap:30px">${`<div class="fi" style="width:165px;height:165px"><svg viewBox="0 0 60 60" style="width:105px"><path class="h" d="M8 54V20L30 6l22 14v34z" fill="none" stroke-width="4"/><path class="p" d="M30 25v22M19 36h22" stroke="#fff" stroke-width="6"/><path class="x" d="M20 26l20 20M40 26L20 46" stroke="#fff" stroke-width="5"/></svg></div>`.repeat(12)}</div>`), cls = [...clin.children].map((e) => [e, e.querySelector(".h"), e.querySelector(".p"), e.querySelector(".x")]);
+const runners = [...Array(6)].map(() => E(`<div class="abs" style="top:1350px;width:90px"><svg viewBox="0 0 40 48" width="90" height="108" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="24" cy="7" r="4.5" fill="#fff" stroke="none"/><path d="M22 15L17 28"/><path class="l1"/><path class="l2"/><path class="a1"/><path class="a2"/></svg></div>`));
+const ms15 = msub("ILUSTRASI", 1500);
+// malaysia
+const h19 = hookH("Malaysia", "pula?", 500, 130);
+const gauge = E(`<svg class="abs" style="left:190px;top:680px" viewBox="0 0 440 250" width="700" height="398"><path d="M30 220A190 190 0 0 1 125 55" stroke="#fff" stroke-width="34" fill="none"/><path d="M135 49A190 190 0 0 1 305 49" stroke="#6A1C19" stroke-width="34" fill="none"/><path d="M315 55A190 190 0 0 1 410 220" stroke="#E4221B" stroke-width="34" fill="none"/><g id="ndl"><path d="M220 220V70" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><circle cx="220" cy="220" r="18" fill="#fff"/></svg>`), ndl = gauge.querySelector("#ndl");
+const gres = E(`<div class="hook" style="top:1110px;font-size:120px">RENDAH</div>`), ms21 = msub("PENILAIAN WHO · 14 OGOS 2026", 1265), ms21b = msub("CONGO: SANGAT TINGGI", 1315, 1, "color:#ff5a4e");
+const drop = E(`<svg class="abs c" style="top:640px;filter:drop-shadow(0 0 40px rgba(228,34,27,.7))" viewBox="0 0 100 130" width="400" height="520"><path d="M50 5C50 5 10 55 10 84a40 40 0 0 0 80 0C90 55 50 5 50 5z" fill="#E4221B"/><path d="M26 84a24 24 0 0 0 20 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`);
+const rip = [0, 1, 2].map(() => E(`<div class="ring"></div>`));
+const p22 = pill("Darah & cecair badan", 1290, 0, "font-size:52px"), ms22 = msub("WHO", 1400);
+const body = E(`<svg class="abs c" style="top:660px" viewBox="0 0 200 300" width="440" height="660" fill="#cfc6c2"><circle cx="100" cy="62" r="44"/><path d="M22 290c0-110 30-160 78-160s78 50 78 160z"/></svg>`);
+const p23 = pill("Berjangkit selepas ada gejala", 1360, 1), ms23 = msub("WHO", 1455);
+const tl = E(`<div class="tl" style="top:610px"><div class="ln"><b></b></div><div class="pts">${[["MEI", "WABAK<br>DIISYTIHAR"], ["DIS", "SEKARANG"], ["2027", "KEPUTUSAN<br>AWAL"]].map(([a, b]) => `<div class="pt"><i></i><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>`), tlB = tl.querySelector(".ln b"), tlP = [...tl.querySelectorAll(".pt")];
+// outro
+const hO = hookH("Sempat", "ke?", 430, 160), follow = E(`<div class="follow" style="top:700px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update isu dunia seterusnya</span></div><div class="btn">Ikuti</div></div>`), fbtn = follow.querySelector(".btn"), komen = E(`<div class="pill" style="left:50%;top:1420px;font-size:50px">KOMEN ↓</div>`);
+const flash = document.getElementById("flash"), fade = document.getElementById("fade"), worldEl = document.getElementById("world");
+
+// ---------- camera: one view function per shot (k = 0..1 through the shot) ----------
+const V = { cd: { lat: -2, lon: 23.5, dist: 2.1, yShift: -.14, tilt: 0 }, ea: { lat: .4, lon: 28.6, dist: .62, yShift: -.1, tilt: 0 }, my: { lat: 4, lon: 108.6, dist: 1.45, yShift: -.14, tilt: 0 } };
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: lerp(a.tilt || 0, b.tilt || 0, k) });
+const glob = (lat, lon, dist, yShift, tilt = 0) => ({ lat, lon, dist, yShift, tilt });
+const push = (v, k, d = .1, dl = 0) => ({ ...v, dist: v.dist * (1 - d * k), lon: v.lon + dl * k });
+const hitV = glob(2, 24, 4.3, -.24);
+const mv = (t, i, d) => eio(seg(t, S[i], S[i] + d));
+const VF = [
+  (t) => mixV(glob(8, -70, 7.5, -.3), hitV, eio(seg(t, 0, K.kes))), (t) => t < K.kes ? VF[0](t) : push(hitV, seg(t, K.kes, S[2] + .5), .12),
+  (t, k) => push(V.cd, k, .12, 2), (t, k) => push(mixV(glob(10, -10, 5, -.2), V.cd, mv(t, 3, 1.7)), k, .1), (t, k) => push(mixV({ ...V.cd, dist: V.cd.dist * .9 }, V.ea, mv(t, 4, 1.4)), k, .14),
+  (t, k) => push(glob(10, 14, 4.4, -.2), k, .08, 14), (t, k) => push(V.cd, k, .1, 2), (t, k) => push({ ...V.cd, tilt: 10 }, k, .16, 2), (t, k) => push(V.ea, k, .16, .8), (t, k) => push(glob(2, 2, 3.7, -.22), k, .1, 14),
+  (t, k) => push(V.cd, k, .1, 2), (t, k) => push(glob(0, 24, 3.4, -.1), k, .2), (t, k) => push(V.cd, k, .15, -2), (t, k) => push(V.cd, k, .1, 2),
+  (t, k) => push(mixV(V.cd, V.ea, mv(t, 14, 1.2)), k, .2), (t, k) => push(V.ea, k, .1, 1), (t, k) => push(V.cd, k, .1, 2),
+  (t, k) => push(mixV(V.cd, glob(3, 24, 2.7, -.12), mv(t, 17, 1.6)), k, .06), (t) => mixV(glob(3, 24, 2.54, -.12), glob(27, 14, 3.9, -.2), mv(t, 18, .8)),
+  (t) => mixV(glob(27, 14, 3.9, -.2), glob(4, 90, 4.6, -.14), mv(t, 19, 1.2)), (t, k) => push(mixV(glob(4, 90, 4.6, -.14), V.my, mv(t, 20, 1.1)), k, .1),
+  (t, k) => push(V.my, k, .1, 1), (t, k) => push(V.my, k, .1, -1), (t, k) => push(V.my, k, .1, 1), (t, k) => push(glob(2, 60, 3.6, -.1), k, .1, 8), (t, k) => push(glob(4, 38, 4.9, -.06), k, .12, 24),
+];
+const BLUR = new Set([2, 6, 8, 10, 11, 12, 13, 15, 16, 21, 22, 23, 24]), CONT = new Set([0, 1, 4, 14, 17, 18, 19, 20]);
+const ZP = [[K.sekarang, -.07], [K.darurat, -.07], [K.n13668, -.08], [K.perang, -.1], [K.n138, -.06], [K.tiada, -.07]];
+const shotAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i + 1]) i++; return i; };
+function view(t) {
+  const i = shotAt(t), a = S[i], b = S[i + 1] ?? DURATION, v = { ...VF[i](t, seg(t, a, b)) };
+  if (!CONT.has(i)) v.dist *= 1 + .3 * (1 - eout(seg(t, a, a + .8)));
+  for (const [z, d] of ZP) { const e = t < z ? 0 : t < z + .25 ? eout(seg(t, z, z + .25)) : 1 - eio(seg(t, z + .6, z + 1.8)); v.dist *= 1 + d * e; }
+  v.dist *= 1 + .01 * Math.sin(t * .9);
+  for (const [z, p] of [[K.kes, .008], [K.terbesar, .004], [K.perang, .005], [K.belum, .003]]) if (t > z && t < z + .5) v.yShift += p * (1 - seg(t, z, z + .5)) * Math.sin(t * 90);
+  return v;
+}
+function fx(t) { // [blur px, brightness]
+  const i = shotAt(t), bl = BLUR.has(i) ? 1 : 0, pb = i && BLUR.has(i - 1) ? 1 : 0; let k = lerp(pb, bl, eout(seg(t, S[i], S[i] + .35))), c = 0;
+  if (i && !CONT.has(i)) c = 1 - eout(seg(t, S[i], S[i] + .4));
+  if (i + 1 < S.length && !CONT.has(i + 1)) c = Math.max(c, eio(seg(t, S[i + 1] - .2, S[i + 1])));
+  return [Math.max(14 * k, 16 * c), Math.min(1 - .5 * k, 1 - .6 * c)];
+}
+
+// ---------- per frame ----------
+function renderAt(t) {
+  const I = shotAt(t), at = (i) => S[i], end = (i) => S[i + 1] ?? DURATION + 1, on = (...x) => x.includes(I);
+  g.setView(view(t)); const [bp, br] = fx(t); worldEl.style.filter = bp > .2 ? `blur(${bp}px) brightness(${br})` : "";
+  const full = on(0, 1, 5, 9, 11, 18, 19, 24, 25) || (I === 3 && t < S[3] + .9) || (I === 20 && t < S[20] + .5);
+  const ea = on(8, 15) || (I === 4 && t > S[4] + .45) || (I === 14 && t > S[14] + .4), my = I >= 20 && I <= 23 && !full, af = !full && !ea && !my;
+  worldL.mesh.visible = full || I === 17; afD.mesh.visible = (af && I !== 17) || ea; afR.mesh.visible = af && I !== 17; eaD.mesh.visible = eaR.mesh.visible = ea; seaD.mesh.visible = seaR.mesh.visible = my;
+  if (afR.mesh.visible) spread(afR, "cd", by(ID.CD, 1).geometry, BUN, I === 3 ? seg(t, S[3] + .8, S[3] + 3.4) : 1, 32, { seed: 2 });
+  if (my) spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], seg(t, S[20] + .5, S[20] + 1.7), 24, { seed: 2 });
+  if (worldL.mesh.visible) {
+    if (I <= 1) worldFill([["CD", seg(t, K.kes, K.kes + .3)]]); else if (I === 3) worldFill([]);
+    else if (I === 9) worldFill([["GN", .6], ["LR", .6], ["SL", .6], ["CD", 1]]);
+    else if (I >= 17 && I <= 20) worldFill([["CD", 1], ...arcDefs.map(([k, , , a]) => [k, seg(t, a + .15, a + .5)]), ["MY", seg(t, K.pula, K.pula + .3)]]);
+    else if (I === 25) worldFill([["CD", 1]]); else worldFill([["CD", 1]]);
+  }
+  // shockwaves
+  waves.reset(); let wi = 0; const wave = (a, la, lo, m, d, w = .012, o = 1) => { if (t >= a && t < a + d && wi < 10) { const k = seg(t, a, a + d); waves.set(wi++, { lat: la, lon: lo, ang: m * eout(k), width: w * (1 + k), op: o * (1 - k) }); } };
+  wave(K.kes, -2, 23.5, 1.3, 1.6, .02); wave(K.kes + .15, -2, 23.5, .8, 1.4);
+  for (let i = 0; i < 3; i++) wave(K.who + i * .7, 1.9, 30, 2.4, 2.6, .02);
+  wave(K.mei15, 1.94, 30.05, .09, 1.1, .004); wave(K.ituri, 1.94, 30.05, .12, 1.2, .004); wave(K.sekarang, -2, 23.5, .4, 1.4, .01);
+  arcDefs.forEach(([, lo, la, a]) => wave(a + .15, la, lo, .12, 1)); wave(K.pula, 4, 109, .35, 1.3); wave(K.tiada, 3.14, 101.69, .16, 1.3, .005);
+  // arcs
+  const head = (el, r, k, vis) => { if (vis && k > 0 && k < 1) { const p = g.projectV(r.at(eio(k))); el.style.display = ""; el.style.opacity = 1; el.style.left = p.x + "px"; el.style.top = p.y + "px"; } else el.style.display = "none"; };
+  arcs.forEach((r, i) => { const a = arcDefs[i][3], k = seg(t, a - .7, a + .15), v = I >= 17 && I <= 19 && t > a - .7; r.mesh.visible = v; r.u.prog.value = eio(k); r.u.op.value = 1 - seg(t, S[19], S[19] + .4); head(heads[i], r, k, v); });
+  flight.mesh.visible = false; heads[4].style.display = "none";
+
+  // hero virus
+  let vx = 540, vy = 0, vs = 0;
+  if (t < K.kes) { const f = ein(seg(t, S[1], K.kes)), p = g.project(-2, 23.5), z = eout(seg(t, 0, .55)); vx = lerp(540 + 14 * Math.sin(t * 5), p.x, f); vy = lerp(1130 + 12 * Math.sin(t * 6), p.y, f); vs = lerp(lerp(1750, 860, z) * (1 + .03 * Math.sin(t * 11)), 40, f); }
+  else if (I === 11) { const k = seg(t, S[11], S[12]); vy = 1180; vs = lerp(120, 560, eout(seg(t, S[11], S[11] + .5))) * (1 + .15 * k); }
+  else if (I === 12) { vy = 950; vs = lerp(660, 560, eout(seg(t, S[12], S[12] + .6))) * (1 + .05 * Math.sin(t * 4)) * (1 - .0 * t); }
+  virus.visible = vs > 0; virus.position.set(vx, -vy, 0); virus.scale.setScalar(Math.max(vs, .01) / 2.6); virus.rotation.set(.3 + t * .7, t * 1.5, .1);
+  pMat.uniforms.op.value = .45;
+  for (let i = 0; i < PN; i++) { const [x0, y0, , vx0, vy0] = pBase[i]; pPos[i * 3] = ((x0 + vx0 * t) % W + W) % W; pPos[i * 3 + 1] = -(((y0 + vy0 * 3 * t) % H + H) % H); pPos[i * 3 + 2] = -100; }
+  pg.attributes.position.needsUpdate = true;
+  heroOn = I === 11 || I === 12;
+  renderer.clear(); renderer.render(scene, camera); if (!heroOn) { renderer.clearDepth(); renderer.render(hero, heroCam); }
+  drawHero2(heroOn);
+
+  // ---------- UI ----------
+  flash.style.opacity = t >= K.kes ? .6 * (1 - seg(t, K.kes, K.kes + .25)) : 0;
+  const ch = CHAT.filter((c) => t >= c).length - 1, nx = CHAT[ch + 1] ?? 1e9;
+  show(bar, t, S[3] + .1, I === 11 || I === 19 ? t : S[25], "none"); if (I === 11 || I === 19) bar.style.display = "none";
+  dashes.forEach((d, i) => d.classList.toggle("on", i <= ch)); chapLb.innerHTML = t > nx - 1.1 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[ch + 1]}` : CH[Math.max(0, ch)];
+  runHeadline(h0, t, -1, S[1] + .35, -.5); show(kick1, t, K.kes, S[2], "rise"); show(n1, t, K.kes - .05, S[2] + .05, "pop"); n1.textContent = kfmt(13668 * eout(seg(t, K.kes - .05, S[2] - .1)));
+  runHeadline(h2, t, S[2], S[3], K.meninggal); show(ppl, t, S[2] + .05, S[3], "rise"); show(ms2, t, K.separuh, S[3], "rise", C);
+  if (I === 2) men.forEach((m, i) => { const a = lerp(K.separuh, K.meninggal + .3, rank[i] / 50), k = rank[i] < 50 ? seg(t, a, a + .15) : 0; m.style.fill = PC[k > 0 ? 1 : 0]; m.style.transform = `scale(${1 + .5 * Math.sin(Math.PI * k)}) translateY(${8 * seg(t, a, a + .3) * (rank[i] < 50)}px)`; });
+  for (const [i, h, k] of HL) runHeadline(h, t, S[i] + .08, end(i), k);
+  runPin(pCD, t, S[3] + 1.9, S[4], -4.32, 15.31); runPin(pIT, t, S[4] + 1.0, S[5], 1.56, 30.25);
+  if (t < S[7] || t >= S[9]) marker(0, t, S[4] + .8, S[5], 1.94, 30.05, 130); if (t < S[7] || t >= S[9]) for (let i = 1; i < 10; i++) marker(i, t, 1e8, 1e9, 0, 0);
+  show(cWho, t, K.who - .5, S[6], "card", C); cWho.mk.style.backgroundSize = `${100 * eout(seg(t, K.darurat, K.darurat + .7))}% 100%`;
+  show(bars, t, S[6], S[7], "none"); show(msB, t, S[6] + .3, S[7], "rise", C);
+  BD.forEach(([, , , a], i) => { const k = eback(seg(t, a - .1, a + .4)), e = bEl[i]; e.children[0].style.transform = `scaleY(${Math.max(.001, k)})`; e.children[1].style.opacity = seg(t, a, a + .2); e.children[2].style.opacity = seg(t, S[6] + i * .1, S[6] + .3 + i * .1); });
+  // big numbers
+  const N = I === 7 ? [S[7] + .3, S[8], kfmt(lerp(10000, 13668, eout(seg(t, K.n13668 - .3, K.n13668 + 1.6)))), "KES DISAHKAN · CDC"] : I === 8 ? [S[8] + .1, S[9], kfmt(6847 * eout(seg(t, K.n6847 - .2, K.n6847 + 1.4))), "KEMATIAN DISAHKAN · CDC"]
+    : I === 14 ? [K.n138 - .3, S[15], kfmt(138 * eout(seg(t, K.n138 - .3, K.n138 + 1))), "SERANGAN DISAHKAN · TIMUR CONGO · SEJAK 15 MEI"] : I === 20 ? [K.kkm, S[21], "0", "KES DIKESAN · KENYATAAN KKM 20 MEI 2026"] : null;
+  num.style.fontSize = I === 8 ? "300px" : "190px"; num.style.top = I === 8 ? "820px" : "580px"; nsub.style.top = I === 8 ? "1150px" : "782px";
+  if (N) { num.textContent = N[2]; nsub.textContent = N[3]; } show(num, t, N ? N[0] : 1e9, N ? N[1] : 1e9, "rise"); show(nsub, t, N ? N[0] + .15 : 1e9, N ? N[1] : 1e9, "rise");
+  const CT = [[1.94, 30.05], [.49, 29.47], [-1.68, 29.22], [2.77, 27.62], [.52, 25.19], [.13, 29.29], [3.6, 28.5], [-2.5, 28.86], [4.0, 23.6], [2.2, 22.5]];
+  if (t >= S[7] && t < S[9]) CT.forEach(([a, b], i) => marker(i, t, S[7] + .4 + i * .38, S[8], a, b, 84 - i * 4, 320));
+  // rank
+  show(vb, t, S[9] + .2, S[10], "rise"); vbB[0].style.width = 100 * eout(seg(t, S[9] + .3, S[9] + 1)) + "%"; vbB[1].style.width = 47.8 * eout(seg(t, S[9] + .5, S[9] + 1.2)) + "%"; show(ms9, t, S[9] + .5, S[10], "rise");
+  const slam = (el, a, b, rot = -8) => { const k = seg(t, a, a + .18), o = t >= a && t < b; el.style.display = o ? "" : "none"; el.style.opacity = k * (1 - seg(t, b - .2, b)); el.style.transform = `rotate(${rot}deg) scale(${lerp(2.6, 1, ein(k))})`; };
+  slam(st9, K.terbesar - .1, S[10]); slam(qst, K.belum, S[14]);
+  // curve
+  show(cv, t, S[10], S[11], "none"); show(ms10, t, S[10] + .3, S[11], "rise", C);
+  { const x = lerp(60, CV[14][0], eio(seg(t, S[10] + .1, K.pantas + 1.1))); cvClip.setAttribute("width", x); let j = 1; while (j < 14 && CV[j][0] < x) j++; const q = (x - CV[j - 1][0]) / (CV[j][0] - CV[j - 1][0]); cvDot.setAttribute("cx", x); cvDot.setAttribute("cy", lerp(CV[j - 1][1], CV[j][1], clamp(q))); }
+  runHeadline(h11, t, S[11], S[12], K.dihentikan);
+  show(nm, t, K.bundi - .55, S[13], "pop", C); nmT.textContent = "BUNDIBUGYO".slice(0, Math.max(1, Math.round(10 * seg(t, K.bundi - .3, K.bundi + .4)))) + (t < K.bundi + .4 ? "_" : "");
+  show(v1, t, S[13] + .05, S[14], "card", C); liquid(v1, .85 * eout(seg(t, S[13] + .3, S[13] + 1.6)), t); v1.firstChild.style.transform = `rotate(${5 * Math.sin((t - S[13]) * 2.2)}deg)`;
+  show(p13, t, K.belum + .3, S[14], "pop", C); show(ms13, t, K.belum + .5, S[14], "rise", C);
+  // war
+  spk.forEach((e, i) => { const a = K.perang + i * .2, k = seg(t, a, a + .9), o = I === 14 && t >= a && k < 1; e.style.display = o ? "" : "none"; if (!o) return; const h = HOT[i % HOT.length], p = g.project(h[0] + (hash(i) - .5) * .5, h[1] + (hash(i + 9) - .5) * .5), s = 40 + 90 * Math.sin(Math.PI * Math.min(1, k * 1.6)); e.style.left = p.x + "px"; e.style.top = p.y + "px"; e.style.width = e.style.height = s + "px"; e.style.opacity = 1 - k; });
+  show(ms14, t, K.n138, S[15], "rise");
+  show(clin, t, S[15], S[16], "rise"); show(ms15, t, S[15] + .2, S[16], "rise", C);
+  if (I === 15) cls.forEach(([e, h, p, x], i) => { const off = i < 8 && t > K.tutup - .2 + ((i * 5) % 8) * .11; h.setAttribute("stroke", off ? "#E4221B" : "#cfc6c2"); p.style.display = off ? "none" : ""; x.style.display = off ? "" : "none"; e.style.borderColor = off ? "#E4221B" : "#5a5250"; e.style.boxShadow = off ? "0 0 18px rgba(228,34,27,.6)" : "none"; });
+  runners.forEach((e, i) => { show(e, t, K.lari - .75, S[16], "none"); e.style.left = -120 + (t - K.lari + .75) * 620 + i * 135 - 120 + "px"; const w = Math.sin(t * 16 + i * 1.7), s = (c, d) => e.querySelector(c).setAttribute("d", d);
+    s(".l1", `M17 28L${20 + 7 * w} 36L${15 + 12 * w} 45`); s(".l2", `M17 28L${20 - 7 * w} 36L${15 - 12 * w} 45`); s(".a1", `M21 17L${21 - 8 * w} 23L${26 - 9 * w} 26`); s(".a2", `M21 17L${21 + 8 * w} 23L${26 + 9 * w} 26`); });
+  show(cTed, t, S[16] + .1, S[17], "card", C); cTed.mk.style.backgroundSize = `${100 * eout(seg(t, K.kelebihan - .3, K.kelebihan + .6))}% 100%`; cTed.mk.style.backgroundImage = "linear-gradient(#E4221B,#E4221B)";
+  show(wv, t, S[16] + .3, S[17], "rise"); if (I === 16) wvs.forEach((e, i) => { e.style.height = 24 + 210 * Math.abs(Math.sin(t * 7 + i * .9) * Math.sin(t * 3.1 + i * .37)) * Math.sin(Math.PI * (i + 1) / 29) + "px"; }); show(msT, t, S[16] + .5, S[17], "rise", C);
+  // countries
+  show(msA, t, S[17] + .4, S[18], "rise"); runPin(pUG, t, K.uganda, S[18], .35, 32.58); runPin(pKE, t, K.kenya, S[18], -1.29, 36.82); runPin(pNG, t, K.nigeria, S[18], 9.06, 7.49); runPin(pFR, t, K.perancis - .15, S[19], 48.85, 2.35);
+  pKE.lab.style.bottom = "auto"; pKE.lab.style.top = "40px"; pKE.st.style.display = "none"; if (pKE.fl) pKE.fl.style.bottom = "20px";
+  runHeadline(h19, t, S[19], S[20] + .1, K.pula);
+  runPin(pKL, t, S[20] + 1.0, S[21], 3.14, 101.69);
+  show(gauge, t, S[21], S[22], "rise"); ndl.setAttribute("transform", `rotate(${t < K.rendah ? lerp(-20, 62, .5 + .5 * Math.sin((t - S[21]) * 4 - 1)) : lerp(30, -62, eout(seg(t, K.rendah, K.rendah + .5))) + 6 * Math.sin((t - K.rendah) * 12) * Math.exp(-(t - K.rendah) * 4)} 220 220)`);
+  show(gres, t, K.rendah + .1, S[22], "pop"); show(ms21, t, S[21] + .5, S[22], "rise", C); show(ms21b, t, S[21] + .8, S[22], "rise", C);
+  { const a = S[22], k = ein(seg(t, a, a + .55)), q = seg(t, a + .55, a + 1.1); show(drop, t, a, S[23], "none"); drop.style.transform = `${C} translateY(${-1300 * (1 - k)}px) scale(${1 + .16 * Math.sin(q * Math.PI * 2) * (1 - q)},${1 - .16 * Math.sin(q * Math.PI * 2) * (1 - q)})`;
+    rip.forEach((e, i) => { const z = ((t - a - .55 + i * .5) % 1.5) / 1.5, o = I === 22 && t > a + .55; e.style.display = o ? "" : "none"; if (o) { e.style.left = "540px"; e.style.top = "920px"; e.style.width = e.style.height = 360 + 620 * z + "px"; e.style.opacity = 1 - z; } }); }
+  show(p22, t, K.darah, S[23], "pop", C); show(ms22, t, K.darah + .3, S[23], "rise", C);
+  show(body, t, S[23], S[24], "rise", C); { const k = seg(t, K.gejala - .1, K.gejala + .3); body.style.fill = `rgb(${lerp(207, 228, k)},${lerp(198, 34, k)},${lerp(194, 27, k)})`; body.style.filter = `drop-shadow(0 0 ${20 + 16 * Math.sin(t * 6) + 20 * k}px rgba(255,${lerp(255, 60, k)},${lerp(255, 50, k)},.5))`; } show(p23, t, K.gejala - .5, S[24], "pop", C); show(ms23, t, K.gejala - .3, S[24], "rise", C);
+  show(tl, t, S[24], S[25], "none"); tlB.style.width = 100 * eio(seg(t, S[24] + .2, K.y2027 + .1)) + "%"; tlP.forEach((e, i) => { const k = seg(t, [S[24], S[24] + 1, K.y2027 - .1][i], [S[24], S[24] + 1, K.y2027 - .1][i] + .3); e.style.opacity = k; e.style.transform = `scale(${.6 + .4 * eback(k)})`; });
+  show(v2, t, S[24] + .2, S[25], "card", C); liquid(v2, .75 * eio(seg(t, S[24] + .4, S[25])), t);
+  // outro
+  runHeadline(hO, t, S[25], DURATION + 1, K.sempat); show(follow, t, K.komen + .1, DURATION + 1, "card", C);
+  const fa = K.komen + 1.3, cl = t > fa; fbtn.textContent = cl ? "Mengikuti" : "Ikuti"; fbtn.style.background = cl ? "#3a302e" : "#E4221B"; fbtn.style.transform = t > fa - .15 && t < fa + .05 ? "scale(.9)" : "";
+  show(komen, t, K.komen, DURATION + 1, "pop", C); if (t > K.komen + .4) komen.style.transform = `${C} translateY(${10 * Math.abs(Math.sin((t - K.komen) * 4))}px)`;
+  { marker(12, t, S[25] + .2, DURATION + 1, -2, 23.5, 110); }
+  // hook glitch bars
+  gl.forEach((e, i) => { const f = Math.floor(t * 24), o = (t < .5 || (t > K.kes && t < K.kes + .3) || (t > K.perang && t < K.perang + .3)) && hash(f + i * 7) > .4; e.style.display = o ? "" : "none"; e.style.opacity = .8; e.style.top = 300 + hash(f * 3 + i) * 1300 + "px"; e.style.height = 6 + hash(f + i) * 34 + "px"; });
+  fade.style.opacity = seg(t, DURATION - .4, DURATION - .03);
+}
+const gl = [0, 1, 2, 3].map(() => E(`<div class="glitch"></div>`));
+// the hero virus stays sharp over a blurred map: copy it to its own transparent canvas
+let heroOn = false; const hc = document.createElement("canvas"); hc.width = W * scale; hc.height = H * scale; hc.style.cssText = "position:absolute;inset:0;width:1080px;height:1920px"; ov.prepend(hc);
+const hr2 = new THREE.WebGLRenderer({ canvas: hc, alpha: true, antialias: true, preserveDrawingBuffer: true }); hr2.setPixelRatio(scale); hr2.setSize(W, H, false); hr2.setClearColor(0, 0);
+function drawHero2(o) { hc.style.display = o ? "" : "none"; if (!o) return; dust.visible = false; hr2.render(hero, heroCam); dust.visible = true; }
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>

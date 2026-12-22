@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dramatic background score for ransomware-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
+"""Dramatic background score for ebola-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
 no copyright). D minor, 112 BPM, Dm-Bb-Gm-A. Intensity follows the chapters in assets/story.js (shot starts S)."""
 import os, re, wave
 import numpy as np
@@ -34,12 +34,13 @@ def hz(m): return 440 * 2 ** ((m - 69) / 12)
 def level(t):
     # returns dict of layer gains at time t (piecewise by chapter)
     if t < S[3]: return dict(bass=0.0, pad=0.7, arp=0.0, drum=0.5, hat=0.0)
-    if t < S[13]: return dict(bass=0.8, pad=0.7, arp=0.0, drum=0.6, hat=0.4)
-    if t < S[16]: return dict(bass=1.0, pad=0.8, arp=0.7, drum=1.0, hat=0.7)
-    if t < S[22]: return dict(bass=1.0, pad=0.8, arp=0.9, drum=1.0, hat=0.8)
-    if t < S[25]: return dict(bass=0.7, pad=0.9, arp=0.4, drum=0.5, hat=0.3)
-    if t < K["lumpuh"]: return dict(bass=0.0, pad=0.5, arp=0.0, drum=0.0, hat=0.0)   # breakdown before the hit
-    if t < S[26]: return dict(bass=1.0, pad=1.0, arp=0.6, drum=1.0, hat=0.6)
+    if t < S[6]: return dict(bass=0.8, pad=0.7, arp=0.0, drum=0.6, hat=0.4)
+    if t < S[11]: return dict(bass=1.0, pad=0.8, arp=0.8, drum=1.0, hat=0.7)
+    if t < S[12]: return dict(bass=0.0, pad=0.6, arp=0.0, drum=0.0, hat=0.0)   # breakdown: "kenapa?"
+    if t < S[14]: return dict(bass=0.8, pad=0.8, arp=0.4, drum=0.6, hat=0.4)
+    if t < S[19]: return dict(bass=1.0, pad=0.9, arp=0.9, drum=1.0, hat=0.8)
+    if t < S[24]: return dict(bass=0.6, pad=0.9, arp=0.3, drum=0.5, hat=0.3)
+    if t < S[25]: return dict(bass=0.9, pad=1.0, arp=0.7, drum=1.0, hat=0.6)
     return dict(bass=0.5, pad=0.9, arp=0.3, drum=0.3, hat=0.0)
 
 CH = [(50, [62, 65, 69]), (46, [62, 65, 70]), (43, [62, 67, 70]), (45, [61, 64, 69])]   # Dm Bb Gm A (root midi, triad)
@@ -99,8 +100,8 @@ def riser(t_end, d=2.0, g=0.25):
 def boom(t, g=0.9):
     n = int(2.0 * SR); tt = np.arange(n) / SR
     put("fx", np.sin(2 * np.pi * (70 * np.exp(-tt * 3) + 32) * tt) * np.exp(-tt * 1.8), t, g)
-for t in (S[3], S[13], S[16], S[22], K["lumpuh"]): riser(t, 2.0 if t != K["lumpuh"] else 2.6, 0.22); boom(t, 0.8)
-boom(K["berhenti"], 1.0)
+for t in (S[3], S[6], S[12], S[14], S[19], S[25]): riser(t, 2.0, 0.22); boom(t, 0.8)
+boom(K["kes"], 1.0)
 
 mix = out["bass"] + out["pad"] + out["arp"] + out["drum"] + out["hat"] + out["fx"]
 # fade out the tail

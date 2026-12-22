@@ -1,7 +1,7 @@
 # Tujuh Bulan (Globe Merah) - draf 1
 
 Style: **Globe Merah** (macam Perijove), pembukaan laju ikut §5b skill. Fakta: `research/ebola-bundibugyo-2026.md`.
-Bar atas = "EBOLA 2026". Anggaran ~70 s. Status: **tunggu kelulusan storyboard.**
+Bar atas = "EBOLA 2026". Anggaran ~70 s. Status: **final 1080p dirender** (VO 22 Dis, 85.75 s selepas jeda dikemas; filem 88 s).
 
 ## Skrip untuk rakam
 
@@ -17,5 +17,7 @@ Keputusan awal ujian vaksin dijangka awal 2027. Persoalannya, sempat ke? Komen p
 
 ## Shot
 
-22 shot, 2-4 s setiap satu: `boards/storyboard.jpg` (senarai dalam `boards/storyboard.html`).
+Storyboard 22 shot jadi 26 shot dalam filem (masa: `assets/story.js`). Tiada B-roll: tiada gambar berlesen bebas ditemui, jadi semua animasi.
+Merah = negara ada kes; Malaysia putih (tiada kes).
+Render: `tools/final.cjs` tiga bahagian, concat, `tools/remix_music.sh`.
 Semak semula angka CDC dan kenyataan KKM pada hari post.

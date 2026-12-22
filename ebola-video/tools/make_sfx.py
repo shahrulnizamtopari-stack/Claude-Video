@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for ransomware-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for ebola-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time)."""
 import os, re, json, wave
 import numpy as np
@@ -64,62 +64,6 @@ def beep(t, f=1200, g=0.35): put(tone(f, .09, .003, .06), t, g)
 def ticks(a, d, n):
     for i in range(n): put(tick(), a + d * (1 - (1 - i / n) ** 2), 1)
 
-# 1-3 hook: glitch, lock dives, impact, plants switch off, strike, cyber
-glitch(0.0, 0.6, 0.6); put(impact(.6), 0.02, 0.5)
-put(whoosh(.5), S[1] - 0.05, 0.6); put(impact(.9), K["berhenti"], 0.9); sub(K["berhenti"], 0.9); glitch(K["berhenti"], 0.3, 0.5)
-for i in range(15): beep(K["berhenti"] + 0.1 + i * 0.06, 700 - i * 15, 0.12)
-put(pop(), K["serentak"], 0.7)
-put(pop(), K["bukan"] + 0.3, 0.6); put(whoosh(.25), K["mogok"] + 0.1, 0.5)
-glitch(K["serangan"], 0.2, 0.5); put(impact(.5), K["siber"], 0.6)
-# Korea
-put(whoosh(1.4), S[3], 0.35); put(pop(), K["lg"], 0.6); put(pop(), K["korea"] - 0.2, 0.5); put(whoosh(.4), K["lg"] + 0.4, 0.25)
-for i in range(15): lockclick(K["hentikan"] + i * 0.1, 0.5)
-put(pop(), K["n15"], 0.7)
-ticks(K["hampir"], 1.2, 18); put(ping(880), K["empat"] + 0.8, 0.4); put(pop(), K["hampir"] + 0.6, 0.6)
-# Japan
-put(whoosh(1.0), S[6] - 0.2, 0.35); put(pop(), S[7], 0.6); glitch(K["diserang"], 0.25, 0.6); put(impact(.4), K["diserang"], 0.5); put(pop(), K["ransom1"], 0.7)
-ticks(K["n495"], 1.3, 22)
-for i in range(12): put(ping(1300 + 40 * i), K["n495"] + i * 0.1 + 0.7, 0.12)
-put(pop(), K["serentak2"], 0.6)
-put(whoosh(1.3), K["termasuk"], 0.3); put(pop(), K["kereta"], 0.6)
-# Pacific + US
-put(whoosh(1.6), S[10], 0.45); put(pop(), K["pusat"] - 0.3, 0.6)
-put(pop(), K["mississippi"] + 0.3, 0.5); ticks(K["n35"], 0.6, 12); put(pop(), K["tutup"], 0.7)
-for i in range(35): put(tick() * 0.7, K["n35"] + 0.5 + i * 0.04, 1)
-ticks(K["lebih"] + 0.2, 1.0, 11); put(pop(), K["rekod"] + 0.3, 0.6)
-# world
-put(whoosh(1.0), S[13] - 0.2, 0.35)
-for i in range(16): put(ping(900 + 30 * i), S[13] + 1.0 + i * 0.16, 0.12)
-put(pop(), S[14], 0.5); put(impact(.6), K["ganda"], 0.7); sub(K["ganda"], 0.5)
-for i in range(31): put(tick(), K["n31"] + (K["sehari"] - K["n31"]) * i / 31, 1)
-put(ping(990), K["sehari"], 0.4)
-# Malaysia
-put(whoosh(1.4), S[16], 0.4)
-for i in range(5): put(impact(.3), S[16] + 1.1 + i * 0.25, 0.25)
-put(pop(), K["cyble"], 0.6); ticks(K["n85"], 1.1, 20); put(pop(), K["organisasi"], 0.6)
-for i in range(3): put(pop(), S[17] + i * 0.25, 0.5)
-put(impact(.6), K["ganda2"], 0.7); sub(K["ganda2"], 0.5)
-ticks(K["n36"], 1.0, 14); put(pop(), K["kumpulan"], 0.5); put(impact(.4), K["qilin"], 0.6); put(impact(.4), K["gentlemen"], 0.6)
-for i in range(8): put(pop(), K["paling"] + i * 0.18, 0.45)
-put(whoosh(.6), S[20], 0.4); beep(K["emel"], 1500, 0.4); beep(K["emel"] + 0.12, 1500, 0.4); put(pop(), K["bahasa"], 0.5)
-n2 = int(1.4 * SR); t2 = np.arange(n2) / SR
-put(np.sin(2 * np.pi * 140 * t2 + 3 * np.sin(2 * np.pi * 6 * t2)) * env(n2, .05, .3) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 4 * t2))) * 0.5, S[21] + 0.1, 0.6)
-put(pop(), K["malah"] + 0.4, 0.5)
-# NACSA
-put(whoosh(.8), S[22], 0.3)
-for i in range(8): put(tick(), K["sederhana"] - 0.3 + i * 0.06, 1)
-put(impact(.6), K["sederhana"], 0.6); beep(K["sederhana"] + 0.1, 900, 0.4); beep(K["sederhana"] + 0.3, 900, 0.4)
-put(whoosh(1.2), S[23], 0.35)
-for i in range(6): put(impact(.25), S[23] + 1.9 + i * 0.35, 0.35); put(ping(1600), S[23] + 1.9 + i * 0.35, 0.15)
-ticks(K["n200"] - 0.4, 1.3, 24); put(pop(), K["n200"] + 0.9, 0.7)
-put(pop(), S[24] + 0.1, 0.6); put(whoosh(.4), K["terkawal"] - 0.2, 0.3)
-# callback + outro
-glitch(S[25], 0.3, 0.5); put(pop(), S[25] + 0.1, 0.6); put(impact(.8), K["lumpuh"], 0.8); sub(K["lumpuh"], 0.7)
-put(whoosh(1.2), S[26] - 0.2, 0.35); put(pop(), K["cukup"], 0.7)
-put(pop(), K["komen"], 0.8); put(pop(), K["komen"] + 0.1, 0.6); put(pop(), K["komen"] + 1.6, 1.0); put(ping(990), K["komen"] + 1.65, 0.4)
-
-
-# ---- extra layers (v2: denser sound) ----
 def riser(t_end, d=0.9, g=0.35):
     n = int(d * SR); tt = np.linspace(0, 1, n)
     put(np.sin(2 * np.pi * (300 + 1800 * tt ** 2) * np.arange(n) / SR) * tt ** 2 * 0.5 + lp(noise(d), 3000) * tt ** 3, t_end - d, g)
@@ -131,25 +75,51 @@ def typing(a, b, g=0.35):
     while t < b:
         put(tone(2600 + 300 * (i % 3), .012, .001, .01) * .6 + 0, t, g); put(lp(noise(.02), 2500) * env(int(.02 * SR), .001, .015) * .5, t, g)
         t += 0.055 + 0.03 * ((i * 7) % 3) / 3; i += 1
-# whoosh on every shot change
+
+# hook: huge virus rushes in, dives, hits Congo; count; people turn red
+put(whoosh(.7), 0.0, 0.8); put(impact(.7), 0.02, 0.6); glitch(0.0, 0.5, 0.5)
+for i in range(5): beep(S[1] - 0.35 + i * 0.16, 900 + i * 120, 0.25)
+riser(K["kes"], 0.9, 0.4); put(impact(.9), K["kes"], 1.0); sub(K["kes"], 1.0); glitch(K["kes"], 0.3, 0.5); ticks(K["kes"], 0.5, 12)
+for i in range(50): put(tick() * 0.8, K["separuh"] + (K["meninggal"] + 0.3 - K["separuh"]) * i / 50, 1)
+bass_hit(K["meninggal"], 0.8)
+# outbreak
+put(whoosh(1.5), S[3], 0.45); put(pop(), S[3] + 1.9, 0.6); sub(K["sekarang"], 0.6)
+put(whoosh(1.2), S[4], 0.45); put(pop(), S[4] + 0.85, 0.7); put(pop(), S[4] + 1.0, 0.5); put(ping(990), K["mei15"], 0.4)
+put(pop(), K["who"] - 0.5, 0.7); put(whoosh(.6), K["darurat"], 0.35)
+for i in range(4): beep(K["darurat"] + i * 0.25, 1000 if i % 2 else 760, 0.3)
+for k, d in ((K["seribu"], .3), (K["seribu"] + .75, .5), (K["sepuluh"], .7)): riser(k + 0.3, 0.45, 0.25); put(impact(.4), k + 0.3, d)
+for i in range(10): put(pop(), S[7] + 0.85 + i * 0.38, 0.4)
+ticks(K["n13668"] - 0.3, 1.9, 34); bass_hit(K["n13668"] + 1.6, 0.8)
+riser(K["n6847"], 0.8, 0.3); ticks(K["n6847"] - 0.2, 1.6, 26); bass_hit(K["n6847"] + 1.4, 0.9); sub(K["n6847"] + 1.4, 0.6)
+put(whoosh(.7), S[9] + 0.3, 0.3); riser(K["terbesar"], 0.8, 0.35); put(impact(.8), K["terbesar"] + 0.05, 0.9); sub(K["terbesar"] + 0.05, 0.6)
+riser(K["pantas"] + 1.1, 2.2, 0.4); put(ping(1320), K["pantas"] + 1.1, 0.5)
+# why
+put(impact(.7), S[11] + 0.1, 0.7); sub(S[11] + 0.1, 0.6); put(pop(), K["dihentikan"], 0.7)
+put(whoosh(.8), S[12], 0.4); typing(K["bundi"] - 0.3, K["bundi"] + 0.4, 0.6); put(pop(), K["bundi"] - 0.55, 0.6)
+put(whoosh(.5), S[13], 0.4); put(ping(700), K["jenis"], 0.3); put(impact(.6), K["belum"] + 0.1, 0.8); put(pop(), K["belum"] + 0.3, 0.6)
+put(impact(.8), K["perang"], 0.9); sub(K["perang"], 0.8)
+for i in range(26): put(impact(.35), K["perang"] + i * 0.2, 0.32 if i % 3 else 0.5)
+ticks(K["n138"] - 0.3, 1.3, 22); bass_hit(K["n138"] + 1.0, 0.8)
+for i in range(8): lockclick(K["tutup"] - 0.2 + i * 0.11, 0.7)
+for i in range(12): put(tone(160, .05, .002, .04) * .6, K["lari"] - 0.6 + i * 0.1, 0.5)
+put(pop(), S[16] + 0.1, 0.7); put(whoosh(.7), K["kelebihan"] - 0.3, 0.4)
+# world
+put(whoosh(1.5), S[17], 0.45)
+for k in ("uganda", "kenya", "nigeria"): put(whoosh(.7), K[k] - 0.7, 0.35); put(pop(), K[k] + 0.1, 0.8); put(ping(1100), K[k] + 0.15, 0.3)
+put(whoosh(1.0), S[18] - 0.5, 0.5); put(impact(.4), K["perancis"], 0.5); put(ping(1300), K["perancis"], 0.4)
+# Malaysia
+put(whoosh(1.4), S[19], 0.55); put(impact(.6), K["pula"], 0.7); put(whoosh(1.0), S[20], 0.4); put(pop(), S[20] + 1.0, 0.6); put(pop(), K["kkm"], 0.5); put(ping(880), K["tiada"], 0.6)
+for i in range(10): put(tick(), S[21] + 0.1 + i * 0.17, 1)
+put(ping(660), K["rendah"], 0.5); put(pop(), K["rendah"] + 0.1, 0.8)
+put(whoosh(.55), S[22], 0.5); n2 = int(.35 * SR); t2 = np.arange(n2) / SR; put(np.sin(2 * np.pi * (320 + 900 * t2) * t2) * env(n2, .002, .3), S[22] + 0.55, 0.6)
+put(pop(), K["darah"], 0.8); put(ping(520), K["tak"], 0.3); bass_hit(K["gejala"], 0.6); put(pop(), K["gejala"] - 0.5, 0.6)
+for a in (S[24], S[24] + 1, K["y2027"] - .1): put(pop(), a, 0.7)
+riser(K["y2027"], 1.2, 0.25); put(ping(990), K["y2027"], 0.5)
+# outro
+put(impact(.8), K["sempat"], 0.8); sub(K["sempat"], 0.7); put(pop(), K["komen"], 0.8); put(pop(), K["komen"] + 0.1, 0.6); lockclick(K["komen"] + 1.3, 1.0); put(ping(990), K["komen"] + 1.35, 0.4)
+# every cut + every red key box
 for t in S[1:]: put(whoosh(.5), t - 0.25, 0.35)
-# glitch stab on every red key box of the headlines
-for k in ("serentak", "siber", "n15", "empat", "softbank", "serentak2", "kereta", "tutup", "rekod", "n3", "n31", "pula", "organisasi",
-          "ganda2", "kumpulan", "pembinaan", "bahasa", "klon", "sederhana", "n200", "terkawal", "lumpuh", "cukup"):
-    glitch(K[k], 0.12, 0.35)
-# risers into numbers and stamps, bass hit when counts land
-for k, land in (("n495", 1.3), ("n35", 0.6), ("n85", 1.1), ("n200", 0.9), ("n36", 1.0)):
-    riser(K[k], 0.9, 0.3); bass_hit(K[k] + land, 0.6)
-for k in ("ganda", "ganda2", "sederhana", "n3"): riser(K[k], 0.8, 0.3)
-bass_hit(K["hampir"] + 1.2, 0.5); bass_hit(K["lebih"] + 1.2, 0.5)
-# typing: binary line, email inbox, voice clone screen
-typing(K["serangan"] + 0.1, S[3] - 0.1); typing(S[20] + 0.2, K["emel"]); typing(K["bahasa"], K["bahasa"] + 0.5)
-# rack LEDs alarm, phone buzz, gauge alarm
-for i in range(6): beep(K["diserang"] + 0.2 + i * 0.18, 1800, 0.18)
-n2 = int(0.5 * SR); t2 = np.arange(n2) / SR; put(np.sign(np.sin(2 * np.pi * 150 * t2)) * env(n2, .01, .1) * 0.15, S[20] + 0.3, 1)
-for i in range(4): beep(K["sederhana"] + 0.6 + i * 0.3, 1100, 0.25)
-# clinic dots switching off, crane pops already in; spark pings on world/shield arcs
-for i in range(8): put(ping(2000 - i * 80), K["paling"] + i * 0.18 + 0.05, 0.12)
+for k in ("sekarang", "darurat", "sepuluh", "kedua", "pantas", "lain1", "jenis", "perang", "lari", "rendah", "sentuhan", "tak", "perancis"): glitch(K[k], 0.12, 0.3)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:
