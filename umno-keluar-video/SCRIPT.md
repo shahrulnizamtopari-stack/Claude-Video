@@ -1,8 +1,8 @@
-# UMNO Keluar Kerajaan ("Dia Tak Datang") — skrip draf 1
+# UMNO Keluar Kerajaan ("Dia Tak Datang") — skrip draf 2
 Style: Globe Merah. Kemas kini setakat 22 Dis 2026. Status: menunggu kelulusan skrip.
 
-1. 22 Disember. Timbalan Perdana Menteri baharu sepatutnya angkat sumpah. Tapi dia tak datang.
-2. Sehari sebelum tu, UMNO dan Barisan Nasional umum: tarik sokongan daripada kerajaan Anwar Ibrahim.
+1. Ini ringkasan politik Malaysia, yang tengah kecoh sekarang. UMNO keluar kerajaan. TPM baharu pula, tak datang angkat sumpah.
+2. Kita mula dari 21 Disember. UMNO dan Barisan Nasional umum: tarik sokongan daripada kerajaan Anwar Ibrahim.
 3. Puncanya? Zahid Hamidi dakwa, Anwar hubungi seorang pemimpin kanan UMNO untuk gantikan dia sebagai TPM. Kata Zahid, itu langgar perjanjian 2022. Anwar nafi.
 4. Zahid umum, semua menteri BN letak jawatan. Lapan menteri, lima timbalan menteri.
 5. Hari yang sama, Anwar umum: Agong perkenan peletakan jawatan Zahid sebagai TPM. Penggantinya, Khaled Nordin. Orang UMNO juga.
