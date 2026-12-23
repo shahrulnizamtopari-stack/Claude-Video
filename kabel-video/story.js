@@ -173,7 +173,8 @@ drone([
   { t: T.land + 0.05, see: B(0, 34, -8, 14, -8, 0), turn: 10, tilt: 6, fill: 1 },
   { t: T.long + 0.25, see: box3(GP[0] - 10, GP[0] + 10, GP[1] - 10, GP[1] + 10, GP[2], GP[2]), turn: 6, tilt: 4, fill: 1, lens: 0.3 },
   { t: T.wrap, see: box3(GP[0] - 10.4, GP[0] + 10.4, GP[1] - 10, GP[1] + 11, GP[2], GP[2]), turn: -4, tilt: 8, fill: 1, lens: 0.3 },
-  { t: T.times + 0.75, see: box3(GP[0] - 11, GP[0] + 11, GP[1] - 10, GP[1] + 11, GP[2], GP[2]), turn: -10, tilt: 10, fill: 1, lens: 0.3 },
+  { t: T.times + 0.5, see: box3(GP[0] - 11, GP[0] + 11, GP[1] - 10, GP[1] + 11, GP[2], GP[2]), turn: -10, tilt: 10, fill: 1, lens: 0.3 },
+  { t: T.hurt + 0.1, see: B(34, 53, bedAt(44) - 1, -6), turn: -12, tilt: 8, fill: 1 },
   { t: T.shark - 0.1, see: B(39, 57, bedAt(48) - 1, -8), turn: -8, tilt: 6, fill: 1 },
   { t: T.anchor - 0.2, see: B(41, 60, bedAt(50) - 1, -6), turn: 4, tilt: 6, fill: 1 },
   { t: SNAP + 0.35, see: B(42, 59, bedAt(50) - 1, -9), turn: 9, tilt: 5, fill: 1 },
@@ -210,7 +211,7 @@ function update(t) {
   const nx = t < SNAG ? NX + 8 * (1 - clamp((t - T.anchor) / (SNAG - T.anchor))) : NX - 1.4 * (1 - Math.exp(-(t - SNAG) * 1.6)), pullN = 3.2 * ramp(t, SNAG - 0.2, SNAG + 0.5) * (1 - ramp(t, T.broken + 1.2, T.broken + 2));
   const pt = (p, side) => { if (laying) return layPoint(p, stern); let [x, y, z] = p; const w = wag(p[0]), d = side < 0 ? e.L : e.R; if (t >= SNAP - 0.4 && t < 40) { x += d[0] * w ** 2 - 2.2 * tug * w ** 2; y += d[1] * w + 3 * tug * w ** 3; z -= 3.4 * w * (e.up - e.down); } if (pullN > 0) { const k = Math.exp(-(((p[0] - NX + 0.5) / 4.2) ** 2)); y += pullN * k; x -= 1.4 * pullN / 3.2 * k; } return [x, y, z]; };
   cableL.set(restL.map((p) => pt(p, -1))); cableR.visible = !laying; if (!laying) cableR.set(restR.map((p) => pt(p, 1))); if (laying && stern[0] > BX) stern[0] = BX;
-  cabU.lit.value = t < SNAP ? 1 : t < JOIN ? 0 : 1; cabU.front.value = t < JOIN ? -999 : mix(BX, -112, clamp((t - JOIN - 0.1) / 1.8)); flash(cabMat, t, [[SNAP, COLOR.merah, 0.5], [SNAG, COLOR.merah, 0.45], [JOIN, COLOR.oren, 0.6], [T.cable, COLOR.oren, 0.45]]);
+  cabU.lit.value = t < SNAP ? 1 - 0.85 * hump(t, T.hurt - 0.1, T.hurt + 0.5) * (0.5 + 0.5 * Math.sin(t * 38)) : t < JOIN ? 0 : 1; cabU.front.value = t < JOIN ? -999 : mix(BX, -112, clamp((t - JOIN - 0.1) / 1.8)); flash(cabMat, t, [[T.hurt, COLOR.merah, 0.3], [SNAP, COLOR.merah, 0.5], [SNAG, COLOR.merah, 0.45], [JOIN, COLOR.oren, 0.6], [T.cable, COLOR.oren, 0.45]]);
   // the open cable
   const shut = 1 - ramp(t, T.ship + 0.1, T.ship + 0.4), g = (at, w) => w * ramp(t, at, at + 0.7) * shut; cabU.gap.value = g(T.inside - 0.1, 1.75); lay[0].gap.value = g(T.inside + 0.45, 1.3); lay[1].gap.value = g(T.glass + 0.25, 0.95); lay[2].gap.value = g(T.glass + 0.6, 0.68);
   [cabU.gap, lay[1].gap, lay[2].gap].forEach((q, i) => rings[i].forEach((m) => { m.visible = q.value > 0.02; m.position.x = CX + m.userData.s * q.value; }));
@@ -221,7 +222,7 @@ function update(t) {
   // sea life
   let n = 0; for (const s of schools) { const hx = s.x + 7 * Math.sin(t * 0.22 + s.y), dir = Math.cos(t * 0.22 + s.y) > 0 ? 0 : Math.PI; for (const [a, b, c, k, p] of s.spots) fish.at(n++, hx + a + 0.4 * Math.sin(t * 0.9 + p), s.y + b + 0.3 * Math.sin(t * 1.2 + p), s.z + c, k, 0, dir + 0.18 * Math.sin(t * 9 + p)); } fish.done();
   weeds.forEach(([x, y, z, k, p], i) => weed.at(i, x, y, z, k, 0.1 * Math.sin(t * 1.3 + p), p, 0.16 * Math.sin(t * 1.1 + p))); weed.done(); moteAt.forEach(([x, y, z, p], i) => motes.at(i, x + 0.8 * Math.sin(t * 0.3 + p), y + 0.5 * Math.sin(t * 0.4 + p * 2), z, y > -18.4 ? 1 : 0)); motes.done();
-  shark.visible = t > T.often - 1 && t < T.net; if (shark.visible) { const x = 34 + (t - T.often) * 6.4; shark.position.set(x, bedAt(50) + 5.6 + 0.3 * Math.sin(t * 1.4), -2.4); shark.rotation.set(0, 0.06, 0.04 * Math.sin(t)); const q = shark.userData.g.attributes.position, r0 = shark.userData.rest; for (let i = 0; i < q.count; i++) { const k = clamp((0.6 - r0[i * 3]) / 3.8); q.setZ(i, r0[i * 3 + 2] + 0.42 * k * k * Math.sin(t * 6 + r0[i * 3] * 0.9)); } q.needsUpdate = true; shark.userData.tail.position.z = 0.42 * Math.sin(t * 6 - 2.8); shark.userData.tail.rotation.y = -0.4 * Math.cos(t * 6 - 2.8); }
+  shark.visible = t > T.often - 1 && t < T.net; if (shark.visible) { const x = 34 + (t - T.often) * 6.4; shark.position.set(x, bedAt(50) + 5.6 + 0.3 * Math.sin(t * 1.4), -2.4); shark.scale.setScalar(1.45); shark.rotation.set(0, 0.06, 0.04 * Math.sin(t)); const q = shark.userData.g.attributes.position, r0 = shark.userData.rest; for (let i = 0; i < q.count; i++) { const k = clamp((0.6 - r0[i * 3]) / 3.8); q.setZ(i, r0[i * 3 + 2] + 0.42 * k * k * Math.sin(t * 6 + r0[i * 3] * 0.9)); } q.needsUpdate = true; shark.userData.tail.position.z = 0.42 * Math.sin(t * 6 - 2.8); shark.userData.tail.rotation.y = -0.4 * Math.cos(t * 6 - 2.8); }
   // anchor under a cargo ship
   const on = t > T.hurt && t < T.year; anchor.visible = chain.visible = cargo.visible = on; if (on) { const ay = Math.max(H(ax, -1.2) + 0.55, H(ax, -1.2) + 0.55 + 1.6 * tug + 2.4 * ramp(t, SNAP, SNAP + 0.6)); anchor.position.set(ax, ay, -1.2); anchor.rotation.set(0, 0, 0.95 - 0.35 * tug + 0.05 * Math.sin(t * 11)); const top = [ax - 13, 1.6, -4], eye = [ax - Math.sin(0.95 - 0.35 * tug) * 4, ay + Math.cos(0.95 - 0.35 * tug) * 4, -1.2]; setChain(eye, top, 1.4 * (1 - tug)); cargo.position.set(ax + 5, 0.08 * Math.sin(t * 1.4), -8.6); cargo.rotation.y = Math.PI; }
   flash(anchor.userData.mat, t, [[SNAP, COLOR.merah, 0.4]]);

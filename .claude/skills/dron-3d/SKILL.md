@@ -84,6 +84,11 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    screw pump, settling tank, river outfall. Tanks deeper than the river need `water.material.uniforms.dryX`. Keep boxes narrow and add height on top of the box:
    a wide box leaves half the frame as plain soil.
    **Score board:** `board(t, point, [dx, dy], name, value, unit, t0, t1, { zoom, hot })`, exported by the engine.
+   **Open sea like an aquarium (`kabel-video/`):** `sea.on.value = 1`, a `pit` box over everything in front of z = 0, and `sea.time.value = t`. Every surface below y = 0 then
+   fades into the water and gets moving light. In its `story.js`: the soil section that follows the sea bed, the "glass" with light rays, `rope()` (bendable cable, wire),
+   a cable with peeled layers and light pulses, cable ship, cargo ship, trawler and net, anchor and chain, shark, fish, and a globe with routes and a coil.
+   Put the sea bed on layer 1 so it stays out of the water reflection.
+   **"Not this":** `cross(t, point, r, t0, t1)` draws a red cross over a 3D point.
 4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
    nothing is cut off and the subject sits above the caption. A shot every 2-3 s, `turn` changing 15-40° each time.
 5. **update(t)** sets every object from t alone: `size(obj, grow(t, at))`, `shrink`, `ramp`, `shake`, `flash(mat, t, [[at, colour]])`, `bend(mesh, fn)` (needs a
