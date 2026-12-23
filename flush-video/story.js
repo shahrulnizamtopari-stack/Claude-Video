@@ -57,7 +57,7 @@ function flowMat(u) {
   m.defines = { ...m.defines, USE_UV: '' }; return m;
 }
 const MURK = '#6e6148', flow = (o) => Object.fromEntries(Object.entries({ run: 0, level: -1.2, head: -9, len: 5, bump: 1, clogAt: -999, clog: 0, hit: 0, tone: new THREE.Color(MURK), hitCol: new THREE.Color(COLOR.merah), ...o }).map(([k, v]) => [k, { value: v }]));
-const uHouse = flow({ len: 6.5 }), uMain = flow({ level: -0.42, len: 11, bump: 0.35 }), uOut = flow({ level: 0.35, tone: new THREE.Color('#3c9ab4') });
+const uHouse = flow({ len: 6.5 }), uMain = flow({ level: -0.42, len: 11, bump: 0.35 }), uOut = flow({ level: 0.35, tone: new THREE.Color('#4a92a4') });
 const pHouse = pipe(HOUSE, R0, 0.07, pvc, uHouse, 0.3), pMain = pipe(MAIN, R1, 0.22, conc, uMain, 0), pOut = pipe(OUT, 0.55, 0.14, conc, uOut, 0);
 const onMain = (x) => (x + 124) * Math.hypot(1, 5.6 / 80); uMain.clogAt.value = onMain(CLOG);
 put(tube(0.68, 0.68, 6, conc, 26), 111, G - 1.4, -0.3).rotation.z = -1.65;
@@ -223,9 +223,11 @@ drone([
   { t: T.long + 1.1, see: box3(-78, 12, G, G + 8, -40, 48), turn: 16, tilt: 43, fill: 1, lens: 0.6 },
   { t: T.km + 0.9, see: box3(-82, 14, G, G + 8, -44, 50), turn: 24, tilt: 46, fill: 1, lens: 0.6 },
   { t: T.wipe - 0.1, see: B(-7, 2, -9.5, 0.5), turn: -9, tilt: 6, fill: 1 },
-  { t: T.stuck + 0.1, see: B(-5, 2.4, -10, -3.4), turn: 3, tilt: 4, fill: 1, lens: 0.7 },
+  { t: T.stuck - 0.35, see: B(-5.2, 2.2, -10, -3.4), turn: 1, tilt: 4, fill: 1, lens: 0.7 },
+  { t: T.stuck + 0.6, see: B(-4.4, 2.2, -9.8, -3.8), turn: 6, tilt: 4, fill: 1, lens: 0.7 },
   { t: T.plant + 0.2, see: B(22.5, 38.5, -11, 6), turn: 10, tilt: 8, fill: 1 },
-  { t: T.screened, see: B(39, 46.6, -3, 4.6), turn: -10, tilt: 10, fill: 1 },
+  { t: T.trash + 0.15, see: B(38.6, 46.2, -3, 4.6), turn: -9, tilt: 10, fill: 1 },
+  { t: T.sand - 0.25, see: B(39.4, 46.4, -3, 4.2), turn: -13, tilt: 11, fill: 1 },
   { t: T.sinks + 0.6, see: B(47, 57, -6.4, 5), turn: 6, tilt: 8, fill: 1 },
   { t: T.bugs + 0.7, see: B(62, 80, -8.4, 9), turn: -9, tilt: 12, fill: 1 },
   { t: T.hours - 0.2, see: B(65, 74.5, -7.6, 3), turn: 5, tilt: 6, fill: 1 },
@@ -266,7 +268,7 @@ function update(t) {
   germSpots.forEach((g, i) => { const k = grow(t, g.at, 0.6) * (t < T.free ? 1 : 0), a = g.q + 0.7 * Math.sin(t * 0.9 + g.p); germs.at(i, g.x + 0.8 * Math.sin(t * 0.8 + g.p), g.y + 0.5 * Math.sin(t * 1.1 + g.q), g.z, g.s * k, 0.3 * Math.sin(t * 2 + g.p), 0, a + 0.16 * Math.sin(t * 9 + g.p)); }); germs.done();
   crumbSpots.forEach((c, i) => crumbs.at(i, c.x + 0.6 * Math.sin(t * 0.7 + c.p), c.y + 0.4 * Math.sin(t * 0.9 + c.p * 2), c.z, t < T.free ? c.s * (1 - ramp(t, c.gone, c.gone + 0.35)) : 0, t + i, i)); crumbs.done();
   const down = ramp(t, T.dirty - 0.4, T.clear); fallSpots.forEach((c, i) => { const k = clamp((t - (T.dirty - 0.5) - c.d * 1.1) / 1.5), y = mix(c.y0, c.floor + 0.1, k); falling.at(i, CL.x + c.x * (1 - 0.12 * k), y, c.z, k < 1 ? c.s : 0, t + i, i); }); falling.done();
-  wCl.u.clean.value = down; wCl.u.cB.value.set('#7d7355').lerp(new THREE.Color('#3c9ab4'), down); wCl.u.cA.value.copy(wCl.u.cB.value); wCl.u.glow.value = hump(t, T.clear, T.clear + 0.5);
+  wCl.u.clean.value = down; wCl.u.cB.value.set('#7d7355').lerp(new THREE.Color('#4a92a4'), down); wCl.u.cA.value.copy(wCl.u.cB.value); wCl.u.glow.value = hump(t, T.clear, T.clear + 0.5);
   { const p = sludge.geometry.attributes.position; for (let i = 0; i <= 40; i++) { const x = -8.5 + 17 * i / 40, floor = Math.max(0, (Math.abs(x) - 1.3) / 7.25 * 2.8); p.setY(i * 2 + 1, floor + (0.12 + 1.05 * down) * (0.75 + 0.35 * noise(x * 1.1, 3)) * (1 - 0.55 * (Math.abs(x) / 8.5) ** 2)); } p.needsUpdate = true; }
   // out to the river
   fallW.set(t * 2.2, 1, (u, l, o) => o.set(115.9 + u * (2 + l.a * 0.9), G - 1.85 + (l.b - 0.5) * 0.7 * (1 - u * 0.6) - 1.3 * u * u, -0.3 + (l.c - 0.5) * 1.1)); foam(0, 118.6, 0, 3.6, 0.9); ferry.position.set(146, 0.3 + 0.06 * Math.sin(t * 1.7), -58 + (t - 30) * 3.4); ferry.rotation.set(0.02 * Math.sin(t * 1.3), -Math.PI / 2, 0); foam(1, 146, ferry.position.z - 8, 3, 0.4);

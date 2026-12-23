@@ -224,7 +224,7 @@ export function groundCut({ x = 0, half = 20, z0 = 8, z1 = 40, top = 3, depth = 
   let standing = null; // people, lamps and so on that stand on the part that opens
   const all = [wall, ...sides, floor]; all.forEach((m) => { m.castShadow = m.receiveShadow = false; });   // evenly lit, like a drawing of a section
   return { set(open, { sag = 0, sagAt = x, hit = 0, hitColour, front = z0 } = {}) {
-    const on = open > 0.002, w = half * open; all.forEach((m) => { m.visible = on; });
+    const on = open > 0.002, w = half * open; pit.floor = top - depth; all.forEach((m) => { m.visible = on; });
     pit.min.value.set(x - w, on ? -99 : 999, front); wall.position.z = front; u.whole.value = front > z0 + 0.05 ? 1 : 0; pit.max.value.set(x + w, on ? top + 2.6 : 999, z1);
     sides.forEach((m, i) => { m.position.x = x + (i ? 1 : -1) * w; });
     standing ??= scene.children.filter((o) => o.isGroup && !o.userData.stay && o.position.z > z0 + 0.5 && o.position.z < z1 && Math.abs(o.position.x - x) < half);

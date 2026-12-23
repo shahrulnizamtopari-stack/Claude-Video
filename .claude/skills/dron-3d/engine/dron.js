@@ -2,7 +2,7 @@
 // A story imports from 'dron', builds objects, gives camera shots, and sets every object's state from t (seconds).
 // Every frame is a pure function of t: never use Math.random() or Date.now() in a story, use random(seed).
 import * as THREE from 'three';
-import { W, H, CAPTURE, scene, camera, sky, sun, sunDir, fill, mood, develop } from './look.js';
+import { W, H, CAPTURE, scene, camera, sky, sun, sunDir, fill, mood, develop, pit } from './look.js';
 import { water, groundAt, cullPlants } from './land.js';
 import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
@@ -64,6 +64,7 @@ export function drone(list) {
 let focus = 100, lensNow = 1, shadowFollow = false;
 /** Let the sun's sharp shadows travel with the drone (for worlds bigger than one square). */
 export const followShadows = () => { shadowFollow = true; };
+const floorAt = ({ x, z }) => (x > pit.min.value.x && x < pit.max.value.x && z > pit.min.value.z && z < pit.max.value.z && pit.max.value.y < 900 ? Math.min(pit.floor, groundAt(x, z)) : groundAt(x, z));   // the drone may fly down into an open pit
 function fly(t) {
   let i = 0; while (i < shots.length - 2 && t >= shots[i + 1].t) i++;
   const a = shots[i], b = shots[i + 1] ?? a, h = b.t - a.t || 1, k = clamp((t - a.t) / h), k2 = k * k, k3 = k2 * k;
@@ -71,7 +72,7 @@ function fly(t) {
   const { back } = aim(v[0], v[1]), mid = new THREE.Vector3(v[3], v[4], v[5]);
   focus = Math.exp(v[2]); lensNow = v[6];
   camera.position.copy(mid).addScaledVector(back, focus);
-  const floor = groundAt(camera.position.x, camera.position.z) + 2;
+  const floor = floorAt(camera.position) + 2;
   if (camera.position.y < floor) camera.position.y = floor;
   camera.lookAt(mid); camera.updateMatrixWorld();
   sky.position.copy(camera.position);
@@ -161,9 +162,9 @@ export async function film3d({ duration, update, overlay = () => {}, sfx = [] })
     for (const o of scene.children) if (o.isInstancedMesh && !o.userData.traffic && o.instanceColor && o.layers.mask & 1) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); plants.push(new THREE.Vector3().setFromMatrixPosition(M).add(new THREE.Vector3(0, 4, 0))); }
     for (let t = 0; t <= duration; t += 0.25) {
       update(t); scene.updateMatrixWorld(); fly(t); const p = camera.position;
-      if (p.y < groundAt(p.x, p.z) + 2.05) out.push(`${t}s: the ground is pushing the camera up`);
+      if (p.y < floorAt(p) + 2.05) out.push(`${t}s: the ground is pushing the camera up`);
       const ray = new THREE.Raycaster(p, camera.getWorldDirection(new THREE.Vector3()), 0, 8);
-      if (ray.intersectObjects(solids, true).length || plants.some((q) => q.distanceToSquared(p) < 100)) out.push(`${t}s: something is right in front of the camera`);
+      if (ray.intersectObjects(solids.filter((o) => o.visible), true).some(({ point: q }) => floorAt(q) >= groundAt(q.x, q.z) || q.y > pit.max.value.y) || plants.some((q) => q.distanceToSquared(p) < 100)) out.push(`${t}s: something is right in front of the camera`);
     }
     if (shots[0]?.t !== 0 || shots.at(-1)?.t !== duration) out.push(`shots must start at 0 and end at ${duration}`);
     if (caps.length && caps.at(-1).out > duration + 0.05) out.push(`captions run to ${caps.at(-1).out}s, past the end`);

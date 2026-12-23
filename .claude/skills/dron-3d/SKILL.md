@@ -78,6 +78,12 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    Test it in node before drawing: no two bodies closer than 0, then try a few seeds and pick the clearest one. Mark the numbers "Simulasi" on screen.
    **Ground cut:** `const cut = groundCut({ half, z0, z1, depth, layers })`, then `cut.set(open, { sag, sagAt, hit })`. Set `z0` just inside the front of the
    foundation so its stone shows in the section. Ground, paving and road need `cut: true` in their paint. Use it whenever the cause is underground.
+   **Long section along a route (`flush-video/`):** one cut the length of the film (`z0: 0`), the drone flies sideways along it. `carve` (GLSL) removes soil where
+   tanks and pipes are; `pit.holes.value[i].set(x0, x1, z0, z1)` opens the land above a tank; `cut.set(1, { front })` slides the wall forward to close the land again
+   for a bird's-eye shot. In its `story.js`: `pipe()` + `flowMat()` = half pipe with water, a surge and a blockage; `body()` = lit tank water; bubbles, bacteria,
+   screw pump, settling tank, river outfall. Tanks deeper than the river need `water.material.uniforms.dryX`. Keep boxes narrow and add height on top of the box:
+   a wide box leaves half the frame as plain soil.
+   **Score board:** `board(t, point, [dx, dy], name, value, unit, t0, t1, { zoom, hot })`, exported by the engine.
 4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
    nothing is cut off and the subject sits above the caption. A shot every 2-3 s, `turn` changing 15-40° each time.
 5. **update(t)** sets every object from t alone: `size(obj, grow(t, at))`, `shrink`, `ramp`, `shake`, `flash(mat, t, [[at, colour]])`, `bend(mesh, fn)` (needs a

@@ -76,7 +76,7 @@ const SKINS = {
   logam: 'h = n_f(q * 3.) * .006; tint = .85 + .25 * n_f(q * vec2(.8, .3));',
 };
 /** The ground cut: anything marked cut disappears inside this box, so the soil below can be seen. */
-export const pit = { min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
+export const pit = { floor: -99, min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
 export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraPars = '', uniforms = {}, ...rest } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, vertexColors, side, ...rest });
   m.onBeforeCompile = (s) => {
