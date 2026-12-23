@@ -1,0 +1,46 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="tumbang" data-width="1080" data-height="1920" data-start="0" data-duration="4.973">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="tumbang-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="tumbang-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="tumbang-cam" data-layout-allow-overflow><div class="bg" id="tumbang-bg"><div class="plate" id="tumbang-bk"><video id="tumbang-vid1" class="clip" src="assets/clips/tumbang.mp4" muted playsinline data-start="0" data-duration="5.04" data-track-index="0" data-layout-ignore style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div></div>
+<div class="a an" id="tumbang-h2" style="top:340px;left:76px;font-size:150px;color:#F0F2EF">NAMUN…</div>
+<div class="a an" id="tumbang-h3" style="top:540px;left:76px;font-size:104px;color:#C9CDCB">SEBELUM ITU BERLAKU</div>
+<div class="a an" id="tumbang-h4" style="top:540px;left:76px;font-size:118px;color:#F0F2EF">KERAJAAN MEREKA</div>
+<div class="a" id="tumbang-b5-w" style="top:690px;left:76px"><span class="an box" id="tumbang-b5" style="font-size:220px">TUMBANG</span></div>
+<div class="a an" id="tumbang-h6" style="top:960px;left:76px;font-size:190px;color:#F0F2EF">2020</div>
+<div class="a" id="tumbang-p7-w" style="top:1040px;left:500px"><span class="pill pw" id="tumbang-p7" style="font-size:36px">FEBRUARI</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#tumbang-h2",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.04);
+tl.fromTo("#tumbang-h3",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.44);
+tl.to("#tumbang-h3",{opacity:0,duration:0.100},2.09);
+tl.fromTo("#tumbang-h4",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},2.14);
+tl.fromTo("#tumbang-b5",{opacity:0},{opacity:1,duration:0.067,ease:"none"},2.64);
+tl.fromTo("#tumbang-b5",{scale:1.28},{scale:1,duration:0.133,ease:"power3.out"},2.64);
+tl.fromTo("#tumbang-h6",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},3.66);
+tl.fromTo("#tumbang-p7",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},3.86);
+tl.fromTo("#tumbang-cam",{y:0},{y:-1920,duration:0.233,ease:"power3.out",immediateRender:false},4.740);tl.fromTo("#tumbang-gb",{attr:{stdDeviation:"0 46"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},4.740);tl.set("#tumbang-cam",{filter:"url(#tumbang-mb)"},4.740);tl.set("#tumbang-cam",{filter:"none"},4.973);
+window.__timelines["tumbang"]=tl;})();</script>
+</template>

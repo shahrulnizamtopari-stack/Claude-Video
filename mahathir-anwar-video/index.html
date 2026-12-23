@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#lm-prog { position:absolute; left:0; top:0; width:1080px; height:9px; background:#EF331F; z-index:90; }
+#lm-topic { position:absolute; left:76px; top:232px; font:700 28px "DM Sans"; letter-spacing:.17em; color:#E4E7E5; z-index:90; }
+#lm-topic i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#lm-brand { position:absolute; right:76px; top:220px; font:400 40px "Anton"; color:#F0F2EF; z-index:90; }
+#lm-foot { position:absolute; left:0; right:0; bottom:0; height:500px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="71.2" data-width="1080" data-height="1920" data-fps="30">
+<div id="pecat" data-composition-id="pecat" data-composition-src="compositions/pecat.html" data-start="0" data-duration="4.22" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+<div id="sokong" data-composition-id="sokong" data-composition-src="compositions/sokong.html" data-start="4.22" data-duration="4.933" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+<div id="tajuk" data-composition-id="tajuk" data-composition-src="compositions/tajuk.html" data-start="8.92" data-duration="4.933" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+<div id="didik" data-composition-id="didik" data-composition-src="compositions/didik.html" data-start="13.62" data-duration="3.553" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+<div id="pengganti" data-composition-id="pengganti" data-composition-src="compositions/pengganti.html" data-start="16.94" data-duration="2.54" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="tarikh" data-composition-id="tarikh" data-composition-src="compositions/tarikh.html" data-start="19.48" data-duration="5.313" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="jatuh" data-composition-id="jatuh" data-composition-src="compositions/jatuh.html" data-start="24.56" data-duration="2.593" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+<div id="reform" data-composition-id="reform" data-composition-src="compositions/reform.html" data-start="26.92" data-duration="3.32" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+<div id="lapan" data-composition-id="lapan" data-composition-src="compositions/lapan.html" data-start="30.24" data-duration="4.433" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+<div id="salam" data-composition-id="salam" data-composition-src="compositions/salam.html" data-start="34.44" data-duration="4.733" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+<div id="najib" data-composition-id="najib" data-composition-src="compositions/najib.html" data-start="38.94" data-duration="5.52" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+<div id="pru" data-composition-id="pru" data-composition-src="compositions/pru.html" data-start="44.46" data-duration="3.433" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+<div id="janji" data-composition-id="janji" data-composition-src="compositions/janji.html" data-start="47.66" data-duration="3.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+<div id="tumbang" data-composition-id="tumbang" data-composition-src="compositions/tumbang.html" data-start="50.76" data-duration="4.973" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+<div id="pm" data-composition-id="pm" data-composition-src="compositions/pm.html" data-start="55.5" data-duration="4.96" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+<div id="damai" data-composition-id="damai" data-composition-src="compositions/damai.html" data-start="60.46" data-duration="4.053" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
+<div id="akhir" data-composition-id="akhir" data-composition-src="compositions/akhir.html" data-start="64.28" data-duration="6.92" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:17"></div>
+<div id="lm-foot" data-layout-ignore></div>
+<div id="lm-prog" data-layout-ignore></div>
+<div id="lm-topic"><i></i>MAHATHIR × ANWAR</div>
+<div id="lm-brand">1998-2022</div>
+<audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="68.88" data-track-index="4" data-volume="1"></audio>
+<audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="71.2" data-track-index="5" data-volume="0.8"></audio>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="71.2" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>const tl=gsap.timeline({paused:true});
+tl.fromTo("#lm-prog",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:71.2,ease:"none"},0);
+window.__timelines["main"]=tl;</script>
+</body></html>

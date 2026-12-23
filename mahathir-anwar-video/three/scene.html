@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+// "Papan catur kuasa": real photos as board-game standees, the red chair is power. draw(t) = the whole film state at absolute second t.
+import * as T from 'three';import {RoundedBoxGeometry as RB} from './jsm/RoundedBoxGeometry.js';import {RoomEnvironment} from './jsm/RoomEnvironment.js';
+const W=1080,H=1920,q=new URLSearchParams(location.search),K=+(q.get('s')||1);
+const r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(W*K,H*K,false);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const s=new T.Scene();s.background=new T.Color(0x0b0c0d);s.fog=new T.Fog(0x0b0c0d,17,34);s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.34;
+const cam=new T.PerspectiveCamera(26,W/H,.1,90);
+// glow behind
+const gc=document.createElement('canvas');gc.width=gc.height=512;{const x=gc.getContext('2d'),g=x.createRadialGradient(256,256,0,256,256,256);g.addColorStop(0,'rgba(196,34,16,.95)');g.addColorStop(.45,'rgba(96,16,8,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,512,512)}
+const glow=new T.Mesh(new T.PlaneGeometry(26,20),new T.MeshBasicMaterial({map:(()=>{const c=new T.CanvasTexture(gc);c.colorSpace=T.SRGBColorSpace;return c})(),transparent:true,depthWrite:false,fog:false,toneMapped:false}));glow.position.set(0,3.6,-12);s.add(glow);
+// board
+const TL=1.5,bd=new T.Group();s.add(bd);const mA=new T.MeshPhysicalMaterial({color:0x15181a,roughness:.28,clearcoat:.6,clearcoatRoughness:.25}),mB=new T.MeshPhysicalMaterial({color:0x5a100a,roughness:.34,clearcoat:.5,clearcoatRoughness:.3});
+const tiles=[];for(let i=-6;i<6;i++)for(let j=-8;j<8;j++){const m=new T.Mesh(new RB(TL*.985,.3,TL*.985,2,.03),(i+j)&1?mA:mB);m.position.set((i+.5)*TL,-.15,(j+.5)*TL);m.receiveShadow=true;m.userData={i,j,h:Math.abs(Math.sin(i*12.9+j*78.2)*43758.5)%1};bd.add(m);tiles.push(m)}
+// lights
+const key=new T.SpotLight(0xfff2e2,420,40,.42,.55);key.position.set(4.5,12,9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0005;s.add(key,key.target);
+const rim=new T.PointLight(0xff4a28,160,30);rim.position.set(-6,5,-5);s.add(rim);const rim2=new T.PointLight(0xff4a28,110,30);rim2.position.set(6,4,-5);s.add(rim2);const fill=new T.DirectionalLight(0xffffff,.75);fill.position.set(-3,4,10);s.add(fill);
+// pieces
+const tl=new T.TextureLoader(),load=u=>tl.loadAsync('../assets/img/'+u).then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t});
+const lathe=[[0,0],[.62,0],[.64,.06],[.62,.13],[.5,.18],[.46,.26],[.5,.32],[.44,.37],[0,.37]].map(p=>new T.Vector2(...p));
+const R0=.63;
+async function piece(img,col,h=2.2){const t=await load(img),w=h*t.image.width/t.image.height,o=new T.Group(),pv=new T.Group(),b=new T.Group();o.add(pv);pv.add(b);
+ const base=new T.Mesh(new T.LatheGeometry(lathe,56),new T.MeshPhysicalMaterial({color:col,roughness:.3,clearcoat:.7}));base.castShadow=base.receiveShadow=true;b.add(base);
+ const g=new T.PlaneGeometry(w,h),n=9,dep=.09;for(let k=0;k<n;k++){const f=k==n-1,m=new T.Mesh(g,f?new T.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.62,envMapIntensity:.6}):new T.MeshStandardMaterial({color:0xd9dbd8,alphaMap:null,map:t,alphaTest:.5,roughness:.9,side:T.DoubleSide,emissive:0x000000}));if(!f){m.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=vec3(.72);')}}m.position.set(0,.34+h/2,-dep/2+dep*k/(n-1));m.castShadow=k==4;if(k==4)m.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:t,alphaTest:.5});m.receiveShadow=f;b.add(m)}
+ s.add(o);
+ // tilt: ang about the base edge in direction (dx,dz)
+ o.userData.tilt=(ang,dx=1,dz=0)=>{pv.position.set(dx*R0,0,dz*R0);b.position.set(-dx*R0,0,-dz*R0);pv.rotation.set(dz*ang,0,-dx*ang)};return o}
+// chair = power
+function chair(){const g=new T.Group();s.add(g);const red=new T.MeshPhysicalMaterial({color:0xb00f06,roughness:.5,clearcoat:.22}),dk=new T.MeshPhysicalMaterial({color:0x5e0a04,roughness:.5}),met=new T.MeshStandardMaterial({color:0xd9b36a,metalness:1,roughness:.24}),blk=new T.MeshStandardMaterial({color:0x111214,roughness:.35,metalness:.5});
+ const add=(p,geo,m,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=o.receiveShadow=true;p.add(o)};
+ add(g,new RB(1.72,.2,1.5,4,.08),blk,0,.98,0);add(g,new RB(1.6,.34,1.42,6,.15),red,0,1.2,.04);const b=new T.Group();b.position.set(0,1.3,-.66);b.rotation.x=-.12;g.add(b);
+ add(b,new RB(1.86,2.9,.2,4,.1),met,0,1.35,-.07);add(b,new RB(1.72,2.76,.24,4,.1),dk,0,1.35,0);for(let i=0;i<3;i++)for(let j=0;j<5;j++)add(b,new RB(.55,.53,.24,5,.115),red,-.55+i*.55,.29+j*.53,.1);for(let i=0;i<2;i++)for(let j=0;j<4;j++)add(b,new T.SphereGeometry(.045,14,10),met,-.275+i*.55,.555+j*.53,.2);
+ for(const x of[-1,1]){add(g,new RB(.26,.17,1.4,5,.08),red,x*.98,1.86,.02);add(g,new RB(.1,.7,.1,3,.03),met,x*.98,1.45,.52);add(g,new RB(.1,.7,.1,3,.03),met,x*.98,1.45,-.5);for(const z of[-.58,.58])add(g,new T.CylinderGeometry(.075,.045,.92,18),met,x*.7,.46,z,z>0?-.1:.1,x*.07)}return g}
+const CH=.95,SEAT=1.37*CH;
+// prison bars
+const jail=new T.Group();s.add(jail);{const m=new T.MeshStandardMaterial({color:0x9aa0a0,metalness:1,roughness:.32});for(let k=-4;k<=4;k++){const b=new T.Mesh(new T.CylinderGeometry(.055,.055,3.9,16),m);b.position.set(k*.42,1.95,1.05);b.castShadow=true;jail.add(b)}for(const y of[.12,3.8]){const b=new T.Mesh(new RB(3.75,.17,.17,3,.04),m);b.position.set(0,y,1.05);b.castShadow=true;jail.add(b)}}
+const [M,M95,A,A98,N]=await Promise.all([piece('st-mahathir.png',0xe02a18),piece('st-mahathir95.png',0xe02a18),piece('st-anwar.png',0xf0f2ef),piece(q.get('a98')||'st-anwar98.png',0xf0f2ef),piece('st-najib.png',0x2f55a8)]);const C=chair();
+// helpers
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),u=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,ei=x=>x*x*x,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,mix=(a,b,k)=>a+(b-a)*k;
+const fallA=(t,t0,d=.5,max=1.5)=>{const k=(t-t0)/d;if(k<0)return 0;if(k<1)return max*k*k*(.35+.65*k);const e=(t-t0-d);return max-Math.abs(Math.sin(e*13))*.1*Math.exp(-e*7)};
+const hop=(t,t0,d,h)=>{const k=u(t,t0,d);return 4*h*k*(1-k)};
+const shake=(t,t0,a=.09)=>t<t0?0:a*Math.exp(-(t-t0)*9)*Math.sin((t-t0)*70);
+const put=(o,x,y,z,ry=0)=>{o.visible=true;o.position.set(x,y,z);o.rotation.set(0,ry,0);if(o.userData.tilt)o.userData.tilt(0)};
+const view=(px,py,pz,tx,ty,tz,off=0,fov=32)=>{cam.fov=fov;cam.position.set(px,py,pz);cam.lookAt(tx,ty,tz);cam.setViewOffset(W,H,0,-off,W,H);cam.updateProjectionMatrix()};
+window.draw=t=>{
+ for(const o of[M,M95,A,A98,N,C,jail])o.visible=false;C.scale.setScalar(CH);C.rotation.set(0,0,0);tiles.forEach(m=>{m.position.y=-.15;m.rotation.set(0,0,0)});glow.material.opacity=.75;key.intensity=420;key.target.position.set(0,1,0);key.color.set(0xfff2e2);rim.intensity=160;rim2.intensity=110;
+ if(t<0){ // cover pose
+  put(C,0,0,-2.3);put(M,-1.18,0,.5,.14);put(A,1.18,0,.5,-.14);key.intensity=620;glow.material.opacity=1;view(0,2.7,12.9,0,1.75,0,215)}
+ else if(t<4.25){ // pecat: red piece hits, white piece falls
+  const hit=1.26,x=mix(-1.9,-1.3,ei(u(t,.45,hit-.45)))-.35*Math.sin(Math.PI*u(t,.45,.5));put(M,t<hit?x:mix(-1.3,-1.0,eo(u(t,hit,.5))),0,.25,.06);put(A,.45+.05*eo(u(t,hit,.4)),0,0,-.06);A.userData.tilt(fallA(t,hit,.55,1.46),1,0);
+  view(mix(-1.3,.6,io(u(t,0,4.4)))+shake(t,hit+.5),2.5+shake(t,hit+.5),mix(14.6,17.2,io(u(t,.5,1.5))),mix(-.4,.78,io(u(t,.8,1.4))),1.35,0,250)}
+ else if(t<9.1){ // sokong jadi PM: red piece climbs the chair
+  put(C,.0,0,-1.1);const k=u(t,6.44,.75);put(M,mix(-1.75,0,io(k)),mix(0,SEAT,eo(k))+hop(t,6.44,.75,.8),mix(.7,-.95,io(k)));const n=u(t,5.7,.5);put(A,1.55,0,.9,mix(0,-.55,io(n)));A.position.x-=.25*eo(n);
+  key.intensity=420+520*u(t,8,.25);glow.material.opacity=.6+.4*u(t,8,.3);view(mix(1.6,-.8,io(u(t,4.2,4.9))),3.1+shake(t,7.2,.06),15.8-1.0*u(t,4.2,4.9),0,1.75,0,250)}
+ else if(t<19.6){ // bakal pengganti: one step from the chair
+  put(C,-1.0,0,-1.3);put(M95,-1.0,SEAT,-1.15);const k=u(t,17.78,.6);put(A98,mix(1.75,.95,io(k)),hop(t,17.78,.6,.45),mix(.9,.1,io(k)),-.18);
+  view(mix(2.6,.8,io(u(t,16.8,2.8))),2.9,15.6,0,1.7,0,260);key.target.position.set(.4,1,0)}
+ else if(t<27.2){ // dipecat: thrown down; dipenjarakan: bars
+  const h=25.02,g=26.34,dy=t<h?1.5:Math.max(0,1.5-26*(t-h)**2);put(A98,0,dy,0);const bnc=t-h-.24;if(bnc>0)A98.userData.tilt(.16*Math.exp(-bnc*4)*Math.sin(bnc*11),1,0);
+  if(t>g-.2){jail.visible=true;jail.position.set(0,Math.max(0,7*(1-((t-g+.2)/.2)**2)),0)}key.intensity=mix(520,250,u(t,g,.2));rim.intensity=60;rim2.intensity=60;glow.material.opacity=.35;
+  view(shake(t,h+.24)+shake(t,g,.14),2.0+shake(t,g,.12),mix(12.6,11.4,eo(u(t,24.6,2.4))),0,1.55,0,240);
+  if(t<h+.24){s.userData.x=1}}
+ else if(t<47.8){ // two enemies join, then knock Najib off the chair
+  put(C,0,0,-1.7);const a=u(t,41.32,1.6),push=u(t,44.9,.36),hit=45.2;const z=mix(1.4,.15,ei(push));const mx=mix(-4.6,-1.08,eo(a)),ax=mix(4.6,1.08,eo(a));
+  put(M,mx+.0,hop(t,43.1,.3,.22),z,.1);put(A,ax,hop(t,43.1,.3,.22),z,-.1);put(N,0,SEAT,-1.5);
+  if(t>hit){const e=t-hit;N.position.set(2.3*e,SEAT+5.6*e-7.2*e*e,-1.5-.6*e);N.rotation.z=-3.4*e;N.visible=e<1.5;C.rotation.x=-.12*Math.exp(-e*5)*Math.cos(e*16)}
+  glow.material.opacity=.55+.45*u(t,hit,.2);key.intensity=420+400*u(t,43.1,.1)*(1-u(t,43.2,.5))+300*u(t,hit,.2);
+  const c=u(t,44.45,3.2);view(mix(-1.2,1.3,io(u(t,39,5.4)))+shake(t,hit,.12)+shake(t,43.25,.05),t<44.45?mix(2.6,3.2,u(t,39,5.4)):mix(3.2,2.7,c),t<44.45?mix(13.4,16.4,io(u(t,40.6,1.8))):mix(16.4,15,eo(c)),0,t<44.45?mix(2.5,1.9,io(u(t,40.6,1.8))):1.9,0,250)}
+ else if(t<55.5){ // power is handed over, stops half way, then the board gives way
+  const k=u(t,48.7,1.5),stop=50.82,f=53.32,e=t-f;put(M,-1.75,0,.2,.12);put(A,1.75,0,.2,-.12);put(C,mix(-1.2,.1,io(k)),0,-1.5);
+  if(t>stop)C.position.x+=shake(t,stop,.06);
+  if(e>0){const w1=Math.max(0,e-.3),w2=Math.max(0,e-.42);M.userData.tilt(Math.min(1.5,2.6*Math.max(0,e-.05)**1.6),1,0);M.position.y=-7*w1*w1;A.userData.tilt(Math.min(1.5,2.6*Math.max(0,e-.17)**1.6),-1,0);A.position.y=-7*w2*w2;C.position.y=-6.5*e*e;C.rotation.z=.5*e;C.rotation.x=.35*e;C.visible=e<1.6;tiles.forEach(m=>{const d=Math.hypot(m.position.x,m.position.z+1.2),w=e-d*.05-m.userData.h*.1;if(d<3.4&&w>0){m.position.y=-.15-8*w*w;m.rotation.set(w*2*(m.userData.h-.5),0,w*2.4*(m.userData.h-.4))}})}
+  key.intensity=mix(460,240,u(t,f,.3));glow.material.opacity=mix(.75,.4,u(t,f,.3));view(mix(-.7,.7,io(u(t,47.7,7.6)))+shake(t,f+.45,.12),3.3,mix(16.2,15.2,u(t,47.7,7.6)),0,1.45,0,260)}
+ else if(t<60.6){ // Anwar takes the chair alone
+  put(C,0,0,-1.1);const k=u(t,56.84,.8);put(A,mix(1.9,0,io(k)),mix(0,SEAT,eo(k))+hop(t,56.84,.8,.9),mix(1.1,-.95,io(k)));
+  key.intensity=380+620*u(t,57.6,.25);glow.material.opacity=.45+.55*u(t,57.6,.3);view(mix(-2.2,.5,io(u(t,55.4,5)))+shake(t,57.64,.08),mix(2.2,3,u(t,55.4,5)),mix(16.4,13.8,eo(u(t,55.4,5))),0,1.95,0,250)}
+ else { // need each other? both edge to the chair
+  put(C,0,0,-2.6);const k=u(t,66.9,2.6),n=io(u(t,65.0,1.0));put(M,mix(-1.95,-1.35,io(k)),0,mix(.7,-.1,io(k)),mix(-.25,.62,n));put(A,mix(1.95,1.35,io(k)),0,mix(.7,-.1,io(k)),mix(.25,-.62,n));
+  key.intensity=460;view(mix(2.6,-1.2,io(u(t,64.2,6.2))),mix(3.4,2.5,u(t,64.2,6)),mix(17.4,14.6,io(u(t,64.2,6))),0,1.6,-.4,250)}
+ r.render(s,cam)};
+window.ready=1;
+</script>

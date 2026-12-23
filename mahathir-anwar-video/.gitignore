@@ -1,0 +1,14 @@
+renders/
+.hyperframes/
+assets/sfx.wav
+assets/music.wav
+__pycache__/
+# press material and baked clips stay out of the repo
+assets/img/tribune.jpg
+assets/img/nst.jpg
+assets/img/salam.jpg
+assets/clips/
+cover/cover-*.jpg
+cover/board.jpg
+assets/*.wav
+renders/

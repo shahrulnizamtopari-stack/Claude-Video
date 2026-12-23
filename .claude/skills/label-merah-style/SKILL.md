@@ -99,6 +99,16 @@ logic back on them, then "kami tak kata begini, kami tunjuk" → who really lose
 - **No text-only scenes.** "Tapi tunggu dulu" and "Persoalannya" get an object too (torn ballot, ticking clock).
 - **A repeated object must grow** (second ballot box: papers piling up; second map: closer, with the winner's colour).
 
+**Best answer so far: the 3D power board** (`mahathir-anwar-video/`). Real photos become sticker-edged board-game pieces on a red and black
+chessboard; one tufted red chair stands for power. Pieces step, get knocked over, are jailed, join, fall through the board and take the chair.
+- `tools/standee.py cut.png out.png [crop] [grey]` makes a piece (`remove-background` first; mask off leftover chair or hair shadow by hand).
+- `three/scene.html` draws every shot from one `draw(t)`, t = voiceover seconds, so hits land on the word. Keep y 330-760 empty for the headline.
+- Test with `node tools/shoot3d.cjs --still out.jpg t1,t2,…`, then bake clips, 3-4 processes at once (about 0.8 s a frame each). `shot()` in
+  `tools/build.py` puts a clip behind a normal scene; leave 0.3 s extra for the push.
+- Past = greyscale pieces, present = colour. Pieces keep the photo's own face; they are clearly cardboard, never a fake photo.
+- Use 3D for about 60% of the film and real evidence (news capture, protest photo, date) for the rest.
+- Look at the frame edges: a piece parked off-screen showed as a white line when the camera drifted.
+
 **Cover:** real photos of the people in the story (the user asked for this), in framed cards with a red name bar, one short claim in white + red
 box, one 3D object. Keep the photos as separate cards, unedited faces, credit line at the bottom. Everything that matters between y 240 and
 1680 (3:4 profile grid); check it at 270 px wide. Template: `selangor-video/cover/cover-tokoh.html` + `shot.cjs`.
