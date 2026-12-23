@@ -73,6 +73,9 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    **City and roads (`city.js`, reference `jem-video/`):** `fleet()` draws thousands of cars (`begin(); add({ x, y, z, turn, id, brake, size }); end()`),
    `motosikal`, `bas`, `lori`, `lampuJalan`, `gerbang`, `pagarJalan`, `jejambatTren`, `tren` (88 m, 4 cars), `stesen`, `teres(n)`, `bangunan`. Drive every car from
    one shared distance D(t), so gaps never close by accident. Call `followShadows()` when the world is bigger than about 100 m.
+   **Junctions (`engine/trafik.js`, reference `bulatan-video/`):** a small real traffic simulation (drive on the left, give way, traffic lights, queues). `lalu.js` in the
+   film holds the list of cars and the light schedule; send the same list to both junctions for a fair comparison. Numbers on screen come from `sim.passed()` and `sim.queue()`.
+   Test it in node before drawing: no two bodies closer than 0, then try a few seeds and pick the clearest one. Mark the numbers "Simulasi" on screen.
    **Ground cut:** `const cut = groundCut({ half, z0, z1, depth, layers })`, then `cut.set(open, { sag, sagAt, hit })`. Set `z0` just inside the front of the
    foundation so its stone shows in the section. Ground, paving and road need `cut: true` in their paint. Use it whenever the cause is underground.
 4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
