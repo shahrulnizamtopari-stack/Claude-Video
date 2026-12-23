@@ -1,0 +1,42 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="2.173">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="hook-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="hook-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="hook-cam" data-layout-allow-overflow><div class="bg" id="hook-bg"><div class="plate" id="hook-bk"><div class="plate" id="hook-plate1" data-layout-ignore><img id="hook-plate1-im" src="assets/img/kota.jpg" alt=""></div></div></div>
+<svg class="a" id="hook-cr2" data-layout-ignore style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M540 1180 L631 1161 L726 1160 L789 1051 L835 951 L988 1049 L1100 1164 M540 1180 L601 1251 L660 1323 L690 1416 L675 1528 L772 1585 M540 1180 L527 1272 L485 1358 L479 1453 L474 1547 L330 1597 M540 1180 L478 1249 L403 1306 L333 1368 L294 1461 L210 1510 L94 1518 M540 1180 L447 1187 L357 1143 L295 1044 L247 949 L257 809 L133 796 M540 1180 L448 1163 L354 1160 L260 1193 L177 1093 L98 1032 M540 1180 L526 1088 L513 995 L461 911 L462 815 L341 758 M540 1180 L528 1087 L490 1000 L549 900 L540 807 L591 716 L627 627 M540 1180 L618 1129 L674 1050 L797 1068 L888 1044 L963 982 L929 777" stroke="#F0F2EF" stroke-width="4" fill="none"/></svg>
+<div class="a an" id="hook-h3" style="top:470px;left:76px;font-size:196px;color:#F0F2EF">PUTRAJAYA</div>
+<div class="a" id="hook-b4-w" style="top:720px;left:76px"><span class="an box" id="hook-b4" style="font-size:150px">BELUM HABIS</span></div>
+<div class="a an" id="hook-h5" style="top:930px;left:76px;font-size:196px;color:#F0F2EF">BERGOLAK</div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#hook-cr2",{opacity:0,scale:0.25,transformOrigin:"540px 1180px"},{opacity:1,scale:1,duration:0.133,ease:"power3.out"},1.21);
+tl.fromTo("#hook-h3",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0);
+tl.fromTo("#hook-b4",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},0.55);
+tl.fromTo("#hook-h5",{opacity:0},{opacity:1,duration:0.067,ease:"none"},1.16);
+tl.fromTo("#hook-h5",{scale:1.28},{scale:1,duration:0.133,ease:"power3.out"},1.16);
+tl.fromTo("#hook-cam",{x:0},{x:-1080,duration:0.233,ease:"power3.out",immediateRender:false},1.940);tl.fromTo("#hook-gb",{attr:{stdDeviation:"46 0"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},1.940);tl.set("#hook-cam",{filter:"url(#hook-mb)"},1.940);tl.set("#hook-cam",{filter:"none"},2.173);
+tl.fromTo("#hook-plate1",{scale:1},{scale:1.1,duration:2.173,ease:"none"},0);
+window.__timelines["hook"]=tl;})();</script>
+</template>

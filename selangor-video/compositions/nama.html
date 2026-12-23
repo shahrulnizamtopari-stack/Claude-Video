@@ -1,0 +1,55 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="nama" data-width="1080" data-height="1920" data-start="0" data-duration="4.26">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="nama-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="nama-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="nama-cam" data-layout-allow-overflow><div class="bg" id="nama-bg"><div class="plate" id="nama-bk"><div class="plate" id="nama-flat1" data-layout-ignore style="background:radial-gradient(ellipse 75% 48% at 50% 42%,rgba(70,76,76,.42),transparent 72%)"></div></div></div>
+<div class="a" id="nama-t2-w" style="left:76px;top:330px"><span class="tag" id="nama-t2" style="border-color:#EF331F;background:rgba(8,10,10,.8);color:#F0F2EF">MENURUT SUMBER FMT</span></div>
+<div class="a paper" id="nama-card3" style="left:76px;top:430px;width:928px"><img src="assets/img/fmt-3muka.jpg" alt="" style="width:928px;display:block;border-radius:8px"></div>
+<div class="a src" id="foto" style="left:76px;top:1020px">FOTO: FMT, 21 DIS 2026</div>
+<div class="a" id="nama-fr4" style="left:387px;top:430px;width:309px;height:578px;border:10px solid #EF331F;border-radius:8px"></div>
+<div class="a" id="nama-nm5" style="left:76px;top:1095px;width:928px"><span class="an box" style="font-size:78px">NAJWAN HALIMI</span><span class="bc" style="font-size:36px;color:#C9CDCB;margin-left:24px;white-space:nowrap">EXCO BELIA &amp; SUKAN</span></div>
+<div class="a" id="nama-fr6" style="left:76px;top:430px;width:303px;height:578px;border:10px solid #EF331F;border-radius:8px"></div>
+<div class="a" id="nama-nm7" style="left:76px;top:1217px;width:928px"><span class="an box" style="font-size:78px">BORHAN AMAN SHAH</span><span class="bc" style="font-size:36px;color:#C9CDCB;margin-left:24px;white-space:nowrap">EXCO PERUMAHAN</span></div>
+<div class="a" id="nama-fr8" style="left:700px;top:430px;width:304px;height:578px;border:10px solid #EF331F;border-radius:8px"></div>
+<div class="a" id="nama-nm9" style="left:76px;top:1339px;width:928px"><span class="an box" style="font-size:78px">DR. FAHMI NGAH</span><span class="bc" style="font-size:36px;color:#C9CDCB;margin-left:24px;white-space:nowrap">EXCO AGAMA ISLAM</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#nama-t2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.167,ease:"power2.out"},0.08);
+tl.fromTo("#nama-card3",{opacity:0,y:40},{opacity:1,y:0,duration:0.233,ease:"power3.out"},0.02);
+tl.fromTo("#foto",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},0.2);
+tl.fromTo("#nama-fr4",{opacity:0},{opacity:1,duration:0.067,ease:"none"},0.08);
+tl.fromTo("#nama-fr4",{scale:1.12},{scale:1,duration:0.133,ease:"power3.out"},0.08);
+tl.to("#nama-fr4",{opacity:0,duration:0.067},1.25);
+tl.fromTo("#nama-nm5",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},0.08);
+tl.fromTo("#nama-fr6",{opacity:0},{opacity:1,duration:0.067,ease:"none"},1.3);
+tl.fromTo("#nama-fr6",{scale:1.12},{scale:1,duration:0.133,ease:"power3.out"},1.3);
+tl.to("#nama-fr6",{opacity:0,duration:0.067},2.27);
+tl.fromTo("#nama-nm7",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},1.3);
+tl.fromTo("#nama-fr8",{opacity:0},{opacity:1,duration:0.067,ease:"none"},2.32);
+tl.fromTo("#nama-fr8",{scale:1.12},{scale:1,duration:0.133,ease:"power3.out"},2.32);
+tl.fromTo("#nama-nm9",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},2.32);
+tl.fromTo("#nama-cam",{x:1080},{x:0,duration:0.233,ease:"power3.out"},0);tl.fromTo("#nama-gb",{attr:{stdDeviation:"46 0"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},0.000);tl.set("#nama-cam",{filter:"url(#nama-mb)"},0.000);tl.set("#nama-cam",{filter:"none"},0.233);
+window.__timelines["nama"]=tl;})();</script>
+</template>

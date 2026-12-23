@@ -12,6 +12,8 @@ scales, something new every ≈ 1.3 s) with the evidence of the second (claim ta
 
 **Not this style:** a caption line, glass cards and blue = `merah-biru-style`; a globe = `globe-merah`; typed monospace = `readout-style`.
 
+First real film with a voiceover: `selangor-video/` (map of a state, ballot box, news cards, empty chair, PH/PN scales).
+
 ## 1. Look (1080×1920)
 
 | Token | Value |
@@ -97,6 +99,8 @@ logic back on them, then "kami tak kata begini, kami tunjuk" → who really lose
 
 ## 8. Pitfalls already hit
 
+- `film.word("negeri")` returns the **first** time a word is said. For a repeated word pass `n`; a beat before the scene start now stops the build.
+- Real headlines: capture the article at 430 px wide, 3× scale, then stack logo + headline + photo (drop the ad gaps only). Keep outlet and date on screen.
 - Red on a mid-grey plate is unreadable (2.1:1). Paper or office plates need `--level` ≈ .16–.27, night scenes ≈ .4.
 - Keep one headline line ≤ ~928 px: about 14 characters at 150 px, 18 at 112 px.
 - `cards(line=(x, y, w))` is measured inside the card: check that it ends with the word.

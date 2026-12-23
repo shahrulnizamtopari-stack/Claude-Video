@@ -1,0 +1,50 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="namun" data-width="1080" data-height="1920" data-start="0" data-duration="7.14">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="namun-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="namun-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="namun-cam" data-layout-allow-overflow><div class="bg" id="namun-bg"><div class="plate" id="namun-bk"><div class="plate" id="namun-plate1" data-layout-ignore><img id="namun-plate1-im" src="assets/img/parlimen.jpg" alt=""></div></div></div>
+<div class="a" id="namun-t2-w" style="left:76px;top:330px"><span class="tag" id="namun-t2" style="border-color:#EF331F;background:rgba(8,10,10,.8);color:#F0F2EF">KENYATAAN PERDANA MENTERI</span></div>
+<div class="a an" id="namun-h3" style="top:410px;left:76px;font-size:120px;color:#F0F2EF">NAMUN…</div>
+<div class="a" id="namun-bs4" style="left:76px;top:600px;width:928px;height:230px;background:rgba(10,15,18,.88);border-left:12px solid #EF331F"><div class="a an" style="left:44px;top:24px;font-size:74px">AMIRUDIN JADI MENTERI</div><div class="a kick" id="namun-bs4s" style="left:46px;top:150px"></div></div>
+<div class="a" id="namun-p5-w" style="top:744px;left:120px"><span class="pill pr" id="namun-p5" style="font-size:34px">BELUM BERKUAT KUASA</span></div>
+<div class="a an" id="namun-h6" style="top:872px;left:200px;font-size:72px;color:#C9CDCB">SELEPAS</div>
+<svg class="a" id="anak" style="left:100px;top:866px" width="70" height="100" viewBox="0 0 70 100"><path d="M35 96V8M8 36L35 8L62 36" stroke="#EF331F" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="a" id="namun-bs7" style="left:76px;top:1000px;width:928px;height:230px;background:rgba(10,15,18,.88);border-left:12px solid #F0F2EF"><div class="a an" style="left:44px;top:24px;font-size:74px">SULTAN LANTIK MB BAHARU</div><div class="a kick" id="namun-bs7s" style="left:46px;top:150px"></div></div>
+<div class="a" id="namun-p8-w" style="top:1144px;left:120px"><span class="pill pw" id="namun-p8" style="font-size:34px">PERKENAN SULTAN SELANGOR</span></div>
+<div class="a" id="namun-b9-w" style="top:1285px;left:76px"><span class="an box" id="namun-b9" style="font-size:92px">BELUM ADA NAMA RASMI</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#namun-t2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.167,ease:"power2.out"},0.08);
+tl.fromTo("#namun-h3",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.05);
+tl.fromTo("#namun-bs4",{opacity:0,y:34},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.2);
+tl.fromTo("#namun-p5",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},2.46);
+tl.fromTo("#namun-h6",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},3.94);
+tl.fromTo("#anak",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},3.94);
+tl.fromTo("#namun-bs7",{opacity:0,y:34},{opacity:1,y:0,duration:0.2,ease:"power3.out"},4.38);
+tl.fromTo("#namun-p8",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},5.24);
+tl.fromTo("#namun-b9",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},5.59);
+tl.fromTo("#namun-plate1",{scale:1},{scale:1.06,duration:7.14,ease:"none"},0);
+window.__timelines["namun"]=tl;})();</script>
+</template>

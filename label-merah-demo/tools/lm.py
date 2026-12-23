@@ -45,7 +45,9 @@ class Scene:
         self.film, self.id, self.start, self.enter = film, sid, round(start, 3), enter
         self.back, self.html, self.js, self.css, self.n, self.dur, self.leave = [], [], [], "", 0, 0, "cut"
     # -- basics
-    def at(self, abs_t): return round(abs_t - self.start, 3)
+    def at(self, abs_t):
+        """Absolute -> local time. Stops when the word was spoken before this scene (usually the wrong n in film.word)."""
+        t = round(abs_t - self.start, 3); assert t > -.15, f"scene {self.id}: beat at {abs_t}s is before the scene starts ({self.start}s)"; return t
     def nid(self, k): self.n += 1; return f"{self.id}-{k}{self.n}"
     def cue(self, kind, t, g=1.0): self.film.cue(kind, self.start + t, g)
     def add(self, h): self.html.append(h)
@@ -103,7 +105,7 @@ class Scene:
         i = self.nid("m"); self.add(f'<div class="a" id="{i}l" style="left:{540-w//2}px;top:{y}px;width:{w}px;height:6px;background:{RED}"></div><div class="a an" id="{i}" style="left:0;right:0;text-align:center;top:{y+34}px;font-size:62px;color:#C9CDCB">{text}</div>')
         self.wipe(i + "l", t, 8 * F); self.fade(i, t + .2)
     def stamp(self, text, t, x=560, y=1180, size=92, rot=-7, color=RED):
-        i = self.nid("st"); self.add(f'<div class="a stamp" id="{i}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{color};border-color:{color};background:rgba(10,12,12,.55)">{text}</div>')
+        i = self.nid("st"); self.add(f'<div class="a stamp" id="{i}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{color};border-color:{color};background:rgba(10,12,12,.82)">{text}</div>')
         self.js.append(f'tl.set("#{i}",{{rotation:{rot}}},0);'); self.slam(i, t, 1.3, 4 * F); self.cue("stamp", t); return i
     # -- objects
     def cutout(self, img, t, x, y, h, name="", sub="", nx=None, ny=None):
@@ -165,10 +167,10 @@ tl.fromTo(o,{{a:0}},{{a:{deg},duration:.45,ease:"back.out(1.8)",onUpdate:put}},{
         else: self.wipe(i + "x", strike, 6 * F); self.cue("slash", strike)
     def arc(self, parts, total, t, y=560, marker=None):
         """Seat arc with counters. parts = [(value, colour, label, t)]"""
-        i = self.nid("arc"); rows, pts = 7, []
-        rad = [250 + 40 * r for r in range(rows)]; s = sum(rad); cnt = [round(total * r / s) for r in rad]; cnt[-1] += total - sum(cnt)
+        i = self.nid("arc"); few = total <= 120; rows, pts = (4 if few else 7), []
+        rad = [(290 + 60 * r if few else 250 + 40 * r) for r in range(rows)]; s = sum(rad); cnt = [round(total * r / s) for r in rad]; cnt[-1] += total - sum(cnt)
         for r, n in zip(rad, cnt): pts += [(math.pi * (1 - k / (n - 1)), r) for k in range(n)]
-        pts.sort(key=lambda p: (-p[0], p[1])); dots = "".join(f'<circle class="{i}d" cx="{540+r*math.cos(a):.1f}" cy="{530-r*math.sin(a):.1f}" r="12" fill="#4A5254"/>' for a, r in pts)
+        pts.sort(key=lambda p: (-p[0], p[1])); dots = "".join(f'<circle class="{i}d" cx="{540+r*math.cos(a):.1f}" cy="{530-r*math.sin(a):.1f}" r="{21 if few else 12}" fill="#4A5254"/>' for a, r in pts)
         self.add(f'<svg class="a" id="{i}" style="left:0;top:{y}px" width="1080" height="560" viewBox="0 0 1080 560">{dots}</svg>'); self.fade(i, t)
         base = 0; step = 1080 // len(parts)
         for k, (v, col, lab, pt) in enumerate(parts):
@@ -257,7 +259,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 #lm-topic {{ position:absolute; left:76px; top:232px; font:700 28px "DM Sans"; letter-spacing:.17em; color:#E4E7E5; z-index:90; }}
 #lm-topic i {{ display:inline-block; width:6px; height:28px; background:{RED}; margin-right:16px; vertical-align:-4px; }}
 #lm-brand {{ position:absolute; right:76px; top:220px; font:400 40px "Anton"; color:{WHITE}; z-index:90; }}
-#lm-foot {{ position:absolute; left:0; right:0; bottom:0; height:620px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }}
+#lm-foot {{ position:absolute; left:0; right:0; bottom:0; height:500px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{self.total}" data-width="1080" data-height="1920" data-fps="30">
 {hosts}
