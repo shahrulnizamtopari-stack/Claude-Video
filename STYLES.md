@@ -81,6 +81,8 @@ dengan garis emas, sari kata Inter dengan perkataan semasa warna emas pucat. Mas
 
 ## 🔴🔵 Merah Biru Explainer (isu semasa, bantuan kerajaan, "duit")
 
+**Versi 3D penuh:** sebut "merah biru 3D". Warna dan kapsyen sama, tapi semua grafik 3D betul dengan lantai cermin dan kamera laju. Contoh: `pru16-video/` ("Harga Mengundi"), cover di `pru16-video/cover.jpg`.
+
 | Baki bertimbun | Jawapan rasmi |
 |---|---|
 | ![Merah Biru: bertimbun](docs/styles/merah-biru-sara-bertimbun.jpg) | ![Merah Biru: luput](docs/styles/merah-biru-sara-luput.jpg) |
