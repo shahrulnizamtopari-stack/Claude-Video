@@ -15,3 +15,9 @@ Cadangan style: Globe Merah + rumah 3D dibelah (tiada orang, tiada darah, tiada 
 - Sentiasa "didakwa", bukan "bunuh". Belum disabitkan.
 - Tiada nama penuh, muka, nombor rumah atau gambar keluarga. Rekod lampau dan ayat ugutan yang dilaporkan tidak dimasukkan (kes masih di mahkamah).
 - Jangan kata dadah punca kejadian: tiada sumber.
+
+## Yang dibina (final 1080x1920, 54.4 s)
+- Gaya Globe Merah + props 3D kes (assets/props.js: gate, rod, house, chair, cuffs, gavel, scales). Shot dan masa: `assets/story.js`.
+- Gambar sebenar: van penjara, Lebuh Carnarvon, kereta polis, Mahkamah Tinggi P. Pinang, jeriji (lesen: `assets/photos/CREDITS.md`). Semua berlabel gambar hiasan.
+- Suspek = siluet sahaja, "DIDAKWA · BELUM DISABITKAN". Tiada gambar berlesen bebas; gambar media berhak cipta.
+- Semak cepat: `python3 tools/sheet.py out.jpg 7 t1 t2 ...`. Render: `tools/final.cjs` empat bahagian, kemudian `tools/remix_music.sh`.
