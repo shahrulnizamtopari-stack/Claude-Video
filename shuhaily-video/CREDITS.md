@@ -10,3 +10,5 @@
 | bh.jpg, utusan.jpg | Tangkapan skrin Berita Harian dan Utusan (Newswav), 23 Dis 2026 | dipetik untuk laporan; tidak disimpan dalam repo |
 
 Surat, fail, pas kerja, papan nama dan kabinet ialah prop 3D (ilustrasi), bukan dokumen sebenar.
+
+Muzik: "Suspense Dark" oleh arctsound (Pixabay, fail 647921), dipotong ikut visual oleh `tools/fit_music.py`; fail asal tidak disimpan dalam repo.

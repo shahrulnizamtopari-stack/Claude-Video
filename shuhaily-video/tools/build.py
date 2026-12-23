@@ -63,7 +63,7 @@ a = s.box("TAMAT DI AKPS", s.at(wa("tamat")) - .5, 0, 1190, 150, align="c", hit=
 s.head("LAPOR DIRI", s.at(wa("lapor")), 0, 1170, 150, align="c"); s.box("BUKIT AMAN", s.at(wa("Bukit")), 0, 1350, 130, align="c")
 # 8. the letter
 s = f.scene("surat", E[6], "push-up"); shot(s, "surat", E[7]); s.tag("MENURUT PEGUAM", "PROSIDING MAHKAMAH, 23 DIS 2026"); a = s.head("HARI YANG SAMA", s.at(wa("hari")), 76, 456, 140); swap(s, s.at(39.82), a)
-s.cue("stamp", s.at(39.74), 1.2); s.box("TAHAN KERJA", s.at(wa("tahan")) - .06, 76, 462, 160); f.riser(39.7)
+s.cue("stamp", s.at(39.74), 1.2); s.box("TAHAN KERJA", s.at(wa("tahan")) - .06, 76, 462, 160)
 # 9. locked out
 s = f.scene("kabinet", E[7], "cut"); shot(s, "kabinet", E[8]); a = s.head("SATU LAGI MASALAH", s.at(wa("ada")), 76, 340, 122); swap(s, s.at(wa("Peguam")) - .06, a)
 s.tag("MENURUT PEGUAM", t=s.at(wa("Peguam"))); s.head("TIADA AKSES", s.at(wa("tak")), 76, 408, 134); s.box("DOKUMEN AKPS", s.at(wa("dokumen")) + .1, 76, 562, 106)

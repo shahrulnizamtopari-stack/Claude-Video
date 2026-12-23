@@ -111,6 +111,10 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
   dominoes, locked cabinet, scales, empty chair, all ready to reuse for any "loses the post" story. End on a light going out, no big hit.
 - Running court case: only what was said in court or on record, tags DAKWAAN / MENURUT PEGUAM / KENYATAAN, "KES MASIH BERJALAN" in the top bar,
   scales that end level, no re-enactment, no names of the complainants, and never a pose that looks like a booking photo.
+- **Downloaded music** (user prefers a real track over the synth drone): copy `shuhaily-video/tools/fit_music.py`. Find the track's hits and pulse grid,
+  lay each hit on a cut or landing, splice on the grid, stretch at most 6 %, use the bare tail for the quote and the ending. Then `tools/mix.sh`, no re-render.
+  Target in the speech band: music 12 to 15 dB under the voice, about 20 under a key quote. Track files stay in `assets/music-src/` (gitignored).
+- Always check the sound of the last 3 s: the mix must not go silent when the voiceover ends (`mix.sh` pads the voice for this).
 - `wa("word")` in `shuhaily-video/tools/build.py` finds a word inside the current scene, so repeated words need no count.
 - Look at the frame edges: a piece parked off-screen showed as a white line when the camera drifted.
 
