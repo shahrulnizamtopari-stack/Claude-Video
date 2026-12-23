@@ -68,6 +68,8 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    Give anything that flashes its own `paint()`.
    Surroundings: `kedai(n)` (shophouse row), `rumah`, `jalan`, `car`, `boat`, `lampu`, `orang` (scale!), `trees('rimbun' | 'payung' | 'kelapa' | 'renek', n)`,
    `grass`, `forest`. Keep trees out of the sightline between the camera and the subject.
+   **Opening a building (`menara-video/`):** give every outer paint the same `extra` shader that discards a front wedge above a moving height, hollow the
+   shell, and add a lining, floors and brick cut faces inside. Hide the inside group while closed. The same file has a flood sheet, rain and a plumb line.
    **City and roads (`city.js`, reference `jem-video/`):** `fleet()` draws thousands of cars (`begin(); add({ x, y, z, turn, id, brake, size }); end()`),
    `motosikal`, `bas`, `lori`, `lampuJalan`, `gerbang`, `pagarJalan`, `jejambatTren`, `tren` (88 m, 4 cars), `stesen`, `teres(n)`, `bangunan`. Drive every car from
    one shared distance D(t), so gaps never close by accident. Call `followShadows()` when the world is bigger than about 100 m.

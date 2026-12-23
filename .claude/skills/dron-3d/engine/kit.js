@@ -109,10 +109,10 @@ export function bend(mesh, fn) {
 }
 /** Colour flash: list of [time, colour, hold]. The object glows in one colour, then goes back. */
 export function flash(mat, t, hits) {
-  mat.userData.base ??= mat.color.clone(); let k = 0, c = null;
+  mat.userData.base ??= mat.color.clone(); mat.userData.glow ??= mat.emissive.clone(); let k = 0, c = null;
   for (const [at, hex, hold = 0.6] of hits) { const v = ramp(t, at, at + 0.12) * (1 - ramp(t, at + hold, at + hold + 0.4)); if (v > k) { k = v; c = hex; } }
-  mat.color.copy(mat.userData.base); mat.emissive.set('#000000');
-  if (c) { mat.color.lerp(new THREE.Color(c), k * 0.9); mat.emissive.set(c).multiplyScalar(0.5 * k); }
+  mat.color.copy(mat.userData.base); mat.emissive.copy(mat.userData.glow);
+  if (c) { const hot = new THREE.Color(c); mat.color.lerp(hot, k * 0.9); mat.emissive.lerp(hot.multiplyScalar(0.5), k); }
 }
 
 // ---------------------------------------------------------------- town
