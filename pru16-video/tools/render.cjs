@@ -1,0 +1,15 @@
+// node tools/render.cjs <out.mp4|out.mov> <size 0.5|1> [layer all|plate|caps] [t0 t1] [workers]: frame-exact render, segments in parallel, no server.
+// caps -> ProRes 4444 with alpha. Audio is added by tools/remix_music.sh.
+const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"), { spawn, execFileSync } = require("child_process"), root = path.resolve(__dirname, "..");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+(async () => { const [out, size = "1", layer = "all", a0 = "0", a1 = "58.8", nw = "4"] = process.argv.slice(2), F = 30, n0 = Math.round(a0 * F), n1 = Math.round(a1 * F), W = +nw, st = Date.now(), alpha = layer === "caps", ext = path.extname(out), segs = []; let done = 0;
+  await Promise.all([...Array(W)].map(async (_, k) => { const s = Math.round(n0 + (n1 - n0) * k / W), e = Math.round(n0 + (n1 - n0) * (k + 1) / W), f = `${out}.seg${k}${ext}`; segs[k] = f;
+    const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +size });
+    p.on("pageerror", (x) => { console.log("pageerror:", x.message); process.exit(1); });
+    await p.route("http://local/**", (r) => { const q = path.join(root, decodeURIComponent(new URL(r.request().url()).pathname)); if (!fs.existsSync(q)) return r.fulfill({ status: 404, body: "nf" }); r.fulfill({ status: 200, body: fs.readFileSync(q), headers: { "content-type": types[path.extname(q)] || "application/octet-stream" } }); });
+    await p.goto(`http://local/index.html?scale=${size}&layer=${layer}`); await p.waitForSelector("body[data-ready]", { timeout: 90000 });
+    const enc = alpha ? ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"] : ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", size === "1" ? "15" : "18", "-preset", "medium"];
+    const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(F), "-i", "-", ...enc, f], { stdio: ["pipe", "inherit", "inherit"] });
+    for (let i = s; i < e; i++) { await p.evaluate((t) => window.__renderAt(t), i / F); const buf = await p.screenshot(alpha ? { type: "png", omitBackground: true } : { type: "jpeg", quality: 96 }); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r)); if (++done % 200 === 0) console.log(`${done}/${n1 - n0} ${((Date.now() - st) / 1000).toFixed(0)}s`); }
+    ff.stdin.end(); await new Promise((r) => ff.on("close", r)); await b.close(); }));
+  fs.writeFileSync(out + ".txt", segs.map((f) => `file '${path.resolve(f)}'`).join("\n")); execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + ".txt", "-c", "copy", out]); for (const f of [...segs, out + ".txt"]) fs.unlinkSync(f); console.log("done", out, ((Date.now() - st) / 1000).toFixed(0) + "s"); })().catch((e) => { console.error(e); process.exit(1); });

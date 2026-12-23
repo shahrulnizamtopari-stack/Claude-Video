@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-900-normal.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#030407;font-family:Inter;color:#eef0ff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui,#ov,#caps{position:absolute;inset:0}#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,4,7,.75) 0,rgba(3,4,7,.6) 13%,rgba(3,4,7,.2) 19%,rgba(3,4,7,0) 24%,rgba(3,4,7,0) 64%,rgba(3,4,7,.6) 74%,rgba(3,4,7,.6) 82%,rgba(3,4,7,.8) 100%)}
+.top{position:absolute;left:60px;top:236px;font:900 28px Inter;line-height:1;letter-spacing:5px;color:#aab3cc}.top i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e5484d;margin-right:14px;vertical-align:3px}
+.clock{position:absolute;right:60px;top:220px;font:900 28px Inter;line-height:1;letter-spacing:3px;color:#fff;padding:14px 24px;border-radius:60px;background:rgba(229,72,77,.28);border:2px solid rgba(229,72,77,.8)}
+.kick{position:absolute;left:0;right:0;top:322px;text-align:center;font:900 30px Inter;line-height:1;letter-spacing:8px;color:#c3cbe2;text-shadow:0 2px 14px #000}
+.c{position:absolute;left:0;right:0;text-align:center}.src{font:700 28px Inter;line-height:1;color:#aab3cc;text-shadow:0 2px 12px #000,0 0 4px #000}
+.pill{display:inline-block;font:900 36px Inter;line-height:1;letter-spacing:2px;color:#fff;padding:22px 40px;border-radius:80px;white-space:nowrap}
+.pb{background:#2f6bff;box-shadow:0 0 50px rgba(47,107,255,.6)}.pr{background:#e5484d;box-shadow:0 0 50px rgba(229,72,77,.6)}.pw{background:#fff;color:#0a0f1f;box-shadow:0 0 44px rgba(255,255,255,.35)}
+.big{font:900 200px Inter;line-height:.9;letter-spacing:-7px;text-shadow:0 10px 50px rgba(0,0,0,.8)}.red{color:#ff5a60}
+.lab{font:900 38px Inter;line-height:1;letter-spacing:5px;text-shadow:0 2px 14px #000}.lab.b{color:#7ea4ff}
+.h1{font:900 132px Inter;line-height:.96;letter-spacing:-5px;text-shadow:0 10px 50px #000,0 0 14px rgba(0,0,0,.7)}.h1 em{font-style:normal;color:#7ea4ff}.h1 em.r{color:#ff5a60}
+.row{position:absolute;left:60px;width:960px;height:112px;border-radius:28px;background:rgba(10,14,26,.9);border:2px solid;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 40px}.row b{font:900 46px Inter;letter-spacing:-1px}.row .pill{font-size:30px;padding:18px 28px}.row.r{border-color:rgba(229,72,77,.8)}.row.b{border-color:rgba(91,140,255,.8)}
+.glass{position:absolute;background:rgba(10,14,26,.9);border:2px solid rgba(91,140,255,.6);border-radius:32px;box-shadow:0 24px 80px rgba(0,0,0,.6);padding:48px 54px}.nm{font:900 66px Inter;letter-spacing:-2px;line-height:1}.ro{font:900 28px Inter;letter-spacing:4px;color:#aab3cc;margin-top:20px;line-height:1}.eq{font:900 52px Inter;letter-spacing:-1px;color:#7ea4ff;margin-top:46px;line-height:1;white-space:nowrap}
+.end{position:absolute;top:1165px}.end b{font:900 42px Inter;text-shadow:0 2px 14px #000}
+.half{position:absolute;top:1075px;width:490px;text-align:center}.half b{font:900 62px Inter;line-height:1.02;letter-spacing:-2px;text-shadow:0 4px 24px #000;display:block}
+.cap{position:absolute;left:30px;right:30px;top:1452px;text-align:center;font:700 54px Inter;line-height:1.2;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}.cap span{display:inline-block}
+.gli{position:absolute;left:0;right:0;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="58.8" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="56.4" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="58.8" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="mus" class="clip" src="assets/music.wav" data-start="0" data-duration="58.8" data-track-index="7" data-volume="0.2"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="58.8" data-track-index="0" data-track-kind="graphics" data-layout-ignore><canvas id="gl" width="1080" height="1920"></canvas></div>
+  <div id="ui" class="clip" data-start="0" data-duration="58.8" data-track-index="1" data-track-kind="graphics" data-layout-ignore><div id="shade"></div><div id="ov"></div><div id="caps"></div></div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { renderAt, DURATION } from "./assets/film.js";
+window.__renderAt = renderAt; window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(new URLSearchParams(location.search).get("t")) || 0); document.body.dataset.ready = 1; resolveWorld();
+</script>
+</body>
+</html>
