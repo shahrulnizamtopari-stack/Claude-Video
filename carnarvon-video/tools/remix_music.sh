@@ -8,5 +8,5 @@ ffmpeg -y -v error -i "$IN" -i assets/voiceover.mp3 -i assets/sfx.wav -i assets/
 [2:a]aresample=48000,acompressor=threshold=-30dB:ratio=4:attack=2:release=80:makeup=8dB,volume=$SG[sx];\
 [sx][vsc1]sidechaincompress=threshold=0.05:ratio=3:attack=10:release=200[sxd];\
 [3:a]aresample=48000,volume=$MG[mu];[mu][vsc2]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[mud];\
-[vo][sxd][mud]amix=inputs=3:normalize=0:duration=longest,apad,atrim=0:$DUR,loudnorm=I=-13:TP=-1.0:LRA=9[a]" \
+[vo][sxd][mud]amix=inputs=3:normalize=0:duration=longest,apad,atrim=0:$DUR,loudnorm=I=-13:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.79:level=false:attack=3:release=60,aresample=48000[a]" \
  -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart "$OUT"
