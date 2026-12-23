@@ -148,7 +148,8 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 **Rupa:** model seni bina yang halus dan terperinci dengan cahaya filem: matahari petang, latar kabur lensa, bumbung genting,
 rumah kedai lama, rumput dan pokok sebenar, sungai yang memantul. Satu kamera dron yang **tak pernah cut**. Tanah boleh dibelah
 untuk tunjuk lapisan bawah. Benda dibina, tenggelam atau condong depan mata. Punca masalah kilat **merah**, jawapan kilat **oren**.
-Label kecil untuk 2-3 bahagian penting, dan kapsyen pil putih yang biasa.
+Label kecil untuk 2-3 bahagian penting, dan kapsyen kecil warna
+lembut (putih hangat atas pil gelap lutsinar, perkataan semasa warna pasir).
 
 **Sesuai untuk:** "kenapa" tentang struktur dan tempat: jambatan, menara, empangan, terowong, terusan, pulau, pantai.
 Tak sesuai untuk politik, duit atau cerita orang.
