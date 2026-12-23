@@ -97,6 +97,9 @@ real Three.js: use it when they ask for "merah biru 3D" or "macam video PRU16 3D
   (start, set, camera, blue / red light) and `HITS` (shake). Every frame is a pure function of time: `renderAt(t)`.
 - About 24 shots a minute, camera never still, each hit on its spoken word. Two sides of an argument get mirrored shots.
 - Keep the cut flash very low (`.05`): a stronger one reads as grey fog on every cut.
+- Cover: never a plain film frame (the user asked for "lagi dramatic"). Build its own 3D scene: `cover.html` + `assets/cover.js`,
+  render with `tools/cover.cjs`. Object torn in two, blue left / red right, light from the crack, black around, 2-3 huge words.
+  Colour papers and labels with unlit materials, since blue + red lights on white turn purple.
 - `tools/stills.cjs dir 0.5 t1 t2 …` + `tools/sheet.py` for checks. `tools/render.cjs out size layer` renders 4 segments in parallel
   (preview at 0.5 = 3 min). Layers: `plate`, `caps` (ProRes with alpha). `tools/remix_music.sh` adds VO, SFX and music.
 
