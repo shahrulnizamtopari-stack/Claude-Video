@@ -87,6 +87,19 @@ decorative card text.
   invented claims; dramatisation starts with "Bayangkan".
 - Portable write-up of the whole style (for other assistants): `docs/MERAH-BIRU-EXPLAINER-SKILL.md`.
 
+### Full 3D version (`pru16-video/`, "Harga Mengundi", Dec 2026)
+
+The user asked "buat segempak boleh" and loved it ("pergh style gile"). Same colours, top bar and captions, but every graphic is
+real Three.js: use it when they ask for "merah biru 3D" or "macam video PRU16 3D".
+
+- `assets/engine.js`: mirror floor, bloom, whip / zoom blur, `textGeo()` (real extruded Inter from `assets/font3d.json`,
+  made by `tools/make_assets.py`), `rbox`, `merge`, `canvasTex`. `assets/film.js`: one `setN(t)` per 3D set, the `SH` shot table
+  (start, set, camera, blue / red light) and `HITS` (shake). Every frame is a pure function of time: `renderAt(t)`.
+- About 24 shots a minute, camera never still, each hit on its spoken word. Two sides of an argument get mirrored shots.
+- Keep the cut flash very low (`.05`): a stronger one reads as grey fog on every cut.
+- `tools/stills.cjs dir 0.5 t1 t2 …` + `tools/sheet.py` for checks. `tools/render.cjs out size layer` renders 4 segments in parallel
+  (preview at 0.5 = 3 min). Layers: `plate`, `caps` (ProRes with alpha). `tools/remix_music.sh` adds VO, SFX and music.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if
