@@ -34,7 +34,7 @@ a = s.pill("DULU", 0, 76, 320, "w", size=40); b = s.head("KETUA SIASATAN", w("ke
 s.pill("SEKARANG", w("Sekarang"), 76, 320, "r", size=40); s.box("DITAHAN KERJA", w("ditahan"), 76, 430, 162, mode="slam"); s.cue("stamp", 5.02, .6)
 # 2. who
 s = f.scene("pintu", E[0], "push-up"); shot(s, "pintu", E[1])
-s.head("MOHD SHUHAILY", s.at(wa("Mohd")), 76, 330, 150); s.box("BEKAS KETUA PENGARAH AKPS", s.at(wa("bekas")), 76, 512, 78); s.pill("AGENSI KAWALAN DAN PERLINDUNGAN SEMPADAN MALAYSIA", s.at(wa("agensi")), 76, 640, "w", size=28); s.cue("impact", s.at(11.5), .55)
+s.head("MOHD SHUHAILY", s.at(wa("Mohd")), 76, 330, 150); s.box("BEKAS KETUA PENGARAH AKPS", s.at(wa("bekas")), 76, 512, 78); s.pill("AGENSI KAWALAN DAN PERLINDUNGAN SEMPADAN", s.at(wa("agensi")), 76, 640, "w", size=28); s.cue("impact", s.at(11.5), .55)
 # 3. where
 s = f.scene("klia", E[1], "push-left"); s.plate("klia.jpg", 1.12); s.head("CERITANYA BERMULA", .06, 76, 340, 118)
 rows = [("28 SEPTEMBER", w("28")), ("KLIA", w("KLIA")), ("TERMINAL 1", w("Terminal"))]
