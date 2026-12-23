@@ -68,7 +68,7 @@ Components log their own sound, so there is nothing to time by hand: `build.py` 
 - Keep slams + stamps to about 1 per 12–15 s. They feel heavy because they are rare.
 - **Music:** `make_music.py 12.9 28` = dark A-minor drone; the numbers are "breaths" where the bed thins out for ≈ 2 s: put
   them under a key question. Never use the reference video's track.
-- `tools/mix.sh in.mp4 out.mp4 <sec> [sfx] [music]`: with a VO −13 LUFS, without −16. Re-mix without re-rendering.
+- `tools/mix.sh in.mp4 out.mp4 <sec> [sfx] [music]`: targets −13 LUFS with a VO; without one ≈ −17 (the hits limit it). Re-mix without re-rendering.
 
 ## 5. Story shape (60–120 s, ≈ 147 words a minute)
 
