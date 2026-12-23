@@ -1,5 +1,5 @@
 # Kalau Khaled Angkat Sumpah? (Animoro Studio)
-Style: Globe Merah + 3D. Status: skrip siap, tunggu VO. VO penuh: `VO.txt`.
+Style: Globe Merah + 3D. Status: final 1080x1920, 58 s (VO dikemas 64.9 → 54.4 s). VO penuh: `VO.txt`.
 Senario andaian: label "ANDAIAN" kekal pada skrin sepanjang babak "kalau". Siluet/kerusi 3D sahaja untuk babak angkat sumpah, jangan buat gambar palsu Khaled di Istana.
 
 ## Shot
