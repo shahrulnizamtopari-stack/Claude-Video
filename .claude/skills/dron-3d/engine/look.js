@@ -76,11 +76,11 @@ const SKINS = {
   logam: 'h = n_f(q * 3.) * .006; tint = .85 + .25 * n_f(q * vec2(.8, .3));',
 };
 /** The ground cut: anything marked cut disappears inside this box, so the soil below can be seen. */
-export const pit = { min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) } };
+export const pit = { min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
 export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraPars = '', uniforms = {}, ...rest } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, vertexColors, side, ...rest });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max }, uniforms);
+    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes }, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 oP, oN, wP;')
       .replace('#include <fog_vertex>', `#include <fog_vertex>
         oP = position; oN = normal; vec4 wq = vec4(transformed, 1.);
@@ -89,10 +89,10 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
         #endif
         wP = (modelMatrix * wq).xyz;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 oP, oN, wP; uniform vec3 pitMin, pitMax; ${NOISE} ${extraPars}
+        varying vec3 oP, oN, wP; uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; ${NOISE} ${extraPars}
         vec2 skin(){ vec3 ax = abs(oN); float vertical = step(ax.y, .7); vec2 q = ax.y > .7 ? oP.xz : ax.x > ax.z ? oP.zy : oP.xy; float h, tint; ${SKINS[skin]} return vec2(h, tint); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        ${cut ? 'if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard;' : ''}
+        ${cut ? 'if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard; for (int i = 0; i < 6; i++) if (wP.x > pitHoles[i].x && wP.x < pitHoles[i].y && wP.z > pitHoles[i].z && wP.z < pitHoles[i].w) discard;' : ''}
         vec2 sk = skin(); diffuseColor.rgb *= sk.y; ${extra}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 vx = dFdx(-vViewPosition), vy = dFdy(-vViewPosition); vec3 r1 = cross(vy, normal), r2 = cross(normal, vx); float det = dot(vx, r1);

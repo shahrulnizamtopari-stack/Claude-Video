@@ -189,7 +189,7 @@ function update(t) {
 }
 /** Score board next to a junction: a name, one big number, one small line. */
 const seen = (p) => { const v = new THREE.Vector3(...p).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
-function board(t, at, [dx, dy], name, value, unit, t0, t1, hot = false, z = 1) {
+function scores(t, at, [dx, dy], name, value, unit, t0, t1, hot = false, z = 1) {
   if (t < t0 || t > t1) return;
   const [x, y] = seen(at), u = W / 1080, k = ramp(t, t0, t0 + 0.3) * (1 - ramp(t, t1 - 0.25, t1));
   pen.save(); pen.scale(u, u); pen.font = '700 78px Inter, sans-serif'; const big = pen.measureText(value).width; pen.font = '600 30px Inter, sans-serif'; const w = Math.max(big, pen.measureText(name).width, pen.measureText(unit).width) + 56, h = 178;
@@ -200,13 +200,13 @@ function overlay(t) {
   blink(t, T.so - 0.17);
   label(t, [0, G + 5, 0], 'Bulatan', 0.05, T.two, [150, -120]); label(t, [6.6, G + 7, BZ + 13], 'Traffic light', say('light'), T.two, [130, -130]);
   const a = simA.passed(T.go, t), b = simB.passed(T.go, t), lead = t > T.win;
-  for (const [t0, t1] of [[T.go, T.enter + 0.7], [T.sofar + 0.15, T.oneWay]]) board(t, [8, G, 21], [30, -30], 'Bulatan', String(a), 'kereta lepas', t0, t1, lead);
-  for (const [t0, t1] of [[T.go, T.ring + 0.5], [T.red - 0.3, T.oneWay]]) board(t, [13, G, BZ + 8], [0, -10], 'Traffic light', String(b), 'kereta lepas', t0, t1);
-  board(t, [6, G, 34], [40, -90], 'Bulatan', String(simA.queue(0, t)), 'kereta tersangkut', T.others, T.lights + 0.2, false);
-  board(t, [6, G, BZ + 26], [40, -90], 'Traffic light', String(simB.queue(0, t)), 'kereta menunggu', T.lights + 0.2, T.but + 0.5, false);
+  for (const [t0, t1] of [[T.go, T.enter + 0.7], [T.sofar + 0.15, T.oneWay]]) scores(t, [8, G, 21], [30, -30], 'Bulatan', String(a), 'kereta lepas', t0, t1, lead);
+  for (const [t0, t1] of [[T.go, T.ring + 0.5], [T.red - 0.3, T.oneWay]]) scores(t, [13, G, BZ + 8], [0, -10], 'Traffic light', String(b), 'kereta lepas', t0, t1);
+  scores(t, [6, G, 34], [40, -90], 'Bulatan', String(simA.queue(0, t)), 'kereta tersangkut', T.others, T.lights + 0.2, false);
+  scores(t, [6, G, BZ + 26], [40, -90], 'Traffic light', String(simB.queue(0, t)), 'kereta menunggu', T.lights + 0.2, T.but + 0.5, false);
   label(t, [0, G + 0.3, BZ], 'Laluan bersilang', T.study + 0.2, T.swap + 0.1, [150, -210]);
   label(t, [-9.4, G + 0.3, BZ], 'Satu arah, perlahan', T.becomes + 0.5, T.crash + 1, [-60, -230]);
-  board(t, [8, G, BZ - 8], [0, -330], 'Kemalangan cedera', '−78%', 'kajian di Amerika', T.pct, T.so - 0.1, true, 1.35);
+  scores(t, [8, G, BZ - 8], [0, -330], 'Kemalangan cedera', '−78%', 'kajian di Amerika', T.pct, T.so - 0.1, true, 1.35);
   label(t, [0, G + 5, 0], 'Team bulatan', T.ringQ, END + 1, [150, -120]); label(t, [6.6, G + 7, BZ + 13], 'Team lampu', T.lightQ, END + 1, [130, -130]);
   if (t > T.go && t < T.but) { pen.save(); pen.scale(W / 1080, W / 1080); pen.globalAlpha = 0.75 * ramp(t, T.go, T.go + 0.3) * (1 - ramp(t, T.but - 0.3, T.but)); pen.font = '600 26px Inter, sans-serif'; pen.fillStyle = '#fff'; pen.shadowColor = 'rgba(0,0,0,.5)'; pen.shadowBlur = 8; pen.fillText('Simulasi', 48, 1262); pen.restore(); }
 }

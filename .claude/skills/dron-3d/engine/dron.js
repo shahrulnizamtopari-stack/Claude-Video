@@ -115,6 +115,14 @@ export function label(t, at, text, t0, t1, dir = [170, -120]) {
   pen.fillStyle = 'rgba(18,22,28,.86)'; pen.beginPath(); pen.roundRect(x0, dir[1] - 34, w, 68, 14); pen.fill();
   pen.shadowColor = 'transparent'; pen.fillStyle = '#fff'; pen.fillText(text, x0 + 22, dir[1] + 2); pen.restore();
 }
+/** Score board: a name, one big number, one small line. at: 3D point, [dx, dy]: offset in 1080-wide pixels. */
+export function board(t, at, [dx, dy], name, value, unit, t0, t1, { hot = false, zoom = 1 } = {}) {
+  if (t < t0 || t > t1) return;
+  const [x, y] = onScreen(at), u = W / 1080, k = ramp(t, t0, t0 + 0.3) * (1 - ramp(t, t1 - 0.25, t1));
+  pen.save(); pen.scale(u, u); pen.font = '700 78px Inter, sans-serif'; const big = pen.measureText(value).width; pen.font = '600 30px Inter, sans-serif'; const w = Math.max(big, pen.measureText(name).width, pen.measureText(unit).width) + 56, h = 178;
+  const X = clamp(x / u + dx, 36, 1044 - w * zoom), Y = clamp(y / u + dy, 40, 1290 - h * zoom); pen.translate(X, Y); pen.scale(zoom, zoom); pen.globalAlpha = k; pen.shadowColor = 'rgba(0,0,0,.3)'; pen.shadowBlur = 24; pen.shadowOffsetY = 6; pen.fillStyle = 'rgba(18,22,28,.84)'; pen.beginPath(); pen.roundRect(0, 0, w, h, 20); pen.fill(); pen.shadowColor = 'transparent';
+  pen.textBaseline = 'alphabetic'; pen.textAlign = 'left'; pen.fillStyle = 'rgba(246,240,228,.8)'; pen.fillText(name, 28, 46); pen.font = '700 78px Inter, sans-serif'; pen.fillStyle = hot ? '#ffb45e' : '#fff'; pen.fillText(value, 27, 118); pen.font = '600 26px Inter, sans-serif'; pen.fillStyle = 'rgba(246,240,228,.66)'; pen.fillText(unit, 28, 154); pen.restore();
+}
 /** Short white blink, for a rewind or an impact. */
 export function blink(t, at, dur = 0.35, peak = 0.65) {
   const k = (t - at) / dur; if (k <= 0 || k >= 1) return;

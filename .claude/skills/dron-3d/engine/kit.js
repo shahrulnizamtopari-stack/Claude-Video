@@ -209,12 +209,13 @@ export function scatter(n, make, { seed = 1, near = 40, far = 130, keep = () => 
 
 // ---------------------------------------------------------------- the ground cut
 /** Opens the ground in front of the subject to show the soil. layers: [[depth where it ends, colour], ...] from the top.
+ *  carve: GLSL that discards soil where tanks and pipes are (uses wP). set(..., { front }) slides the wall towards the viewer, so the land closes again.
  *  set(open 0..1, { sag, sagAt, hit, hitColour }): sag = how far the layers are pressed down at x = sagAt; hit = flash of the soft layer. */
-export function groundCut({ x = 0, half = 20, z0 = 8, z1 = 40, top = 3, depth = 12, layers = [[1.1, '#3f3125'], [7.2, '#85786a'], [13, '#8a6a44']], soft = 1 } = {}) {
-  const u = { cutTop: { value: top }, sag: { value: 0 }, sagAt: { value: x }, hit: { value: 0 }, hitCol: { value: new THREE.Color('#ff2d1f') }, ends: { value: layers.map((l) => l[0]) }, cols: { value: layers.map((l) => new THREE.Color(l[1])) } }, n = layers.length;
+export function groundCut({ x = 0, half = 20, z0 = 8, z1 = 40, top = 3, depth = 12, layers = [[1.1, '#3f3125'], [7.2, '#85786a'], [13, '#8a6a44']], soft = 1, carve = '' } = {}) {
+  const u = { cutTop: { value: top }, whole: { value: 0 }, sag: { value: 0 }, sagAt: { value: x }, hit: { value: 0 }, hitCol: { value: new THREE.Color('#ff2d1f') }, ends: { value: layers.map((l) => l[0]) }, cols: { value: layers.map((l) => new THREE.Color(l[1])) } }, n = layers.length;
   const soil = surface('#ffffff', { rough: 0.97, uniforms: u, side: THREE.DoubleSide,
-    extraPars: `uniform float cutTop, sag, sagAt, hit; uniform vec3 hitCol; uniform float ends[${n}]; uniform vec3 cols[${n}];`,
-    extra: `if (wP.x < pitMin.x - .02 || wP.x > pitMax.x + .02) discard;
+    extraPars: `uniform float whole, cutTop, sag, sagAt, hit; uniform vec3 hitCol; uniform float ends[${n}]; uniform vec3 cols[${n}];`,
+    extra: `if (wP.x < pitMin.x - .02 || wP.x > pitMax.x + .02) discard; ${carve ? `if (whole < .5) { ${carve} }` : ''}
       float level = step(.7, abs(oN.y)); vec2 sp = mix(vec2(wP.x + wP.z, wP.y), wP.xz * .8, level); float dp = cutTop - wP.y, dent = sag * exp(-pow((wP.x - sagAt) / 7.5, 2.)) * smoothstep(9., 0., dp); dp -= dent; dp += (n_f(sp * vec2(.35, .1)) - .5) * .7;
       vec3 sc = cols[${n - 1}]; float isSoft = 0.; ${layers.map((_, i) => i).reverse().map((i) => `{ float e = smoothstep(ends[${i}] + .12, ends[${i}] - .12, dp); sc = mix(sc, cols[${i}], e); isSoft = ${i === soft ? 'mix(isSoft, 1., e)' : i < soft ? 'mix(isSoft, 0., e)' : 'isSoft'}; }`).join(' ')}
       sc *= .72 + .42 * n_f(sp * vec2(1., 2.6)) + .22 * n_f(sp * 6.); float peb = smoothstep(.76, .84, n_v(sp * 5.5)) * (1. - isSoft) * (1. - level); sc *= 1. + .28 * peb;
@@ -222,9 +223,9 @@ export function groundCut({ x = 0, half = 20, z0 = 8, z1 = 40, top = 3, depth = 
   const wall = put(new THREE.Mesh(new THREE.PlaneGeometry(half * 2, depth, 1, 1).translate(0, -depth / 2, 0), soil), x, top, z0), wide = z1 - z0, sides = [-1, 1].map((s) => put(new THREE.Mesh(new THREE.PlaneGeometry(wide, depth).translate(0, -depth / 2, 0).rotateY(-s * Math.PI / 2), soil), x, top, z0 + wide / 2)), floor = put(new THREE.Mesh(new THREE.PlaneGeometry(half * 2, wide).rotateX(-Math.PI / 2), soil), x, top - depth, z0 + wide / 2);
   let standing = null; // people, lamps and so on that stand on the part that opens
   const all = [wall, ...sides, floor]; all.forEach((m) => { m.castShadow = m.receiveShadow = false; });   // evenly lit, like a drawing of a section
-  return { set(open, { sag = 0, sagAt = x, hit = 0, hitColour } = {}) {
+  return { set(open, { sag = 0, sagAt = x, hit = 0, hitColour, front = z0 } = {}) {
     const on = open > 0.002, w = half * open; all.forEach((m) => { m.visible = on; });
-    pit.min.value.set(x - w, on ? -99 : 999, z0); pit.max.value.set(x + w, on ? top + 2.6 : 999, z1);
+    pit.min.value.set(x - w, on ? -99 : 999, front); wall.position.z = front; u.whole.value = front > z0 + 0.05 ? 1 : 0; pit.max.value.set(x + w, on ? top + 2.6 : 999, z1);
     sides.forEach((m, i) => { m.position.x = x + (i ? 1 : -1) * w; });
     standing ??= scene.children.filter((o) => o.isGroup && !o.userData.stay && o.position.z > z0 + 0.5 && o.position.z < z1 && Math.abs(o.position.x - x) < half);
     for (const o of standing) o.visible = !on || Math.abs(o.position.x - x) > w;

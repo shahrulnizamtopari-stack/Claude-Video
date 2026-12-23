@@ -52,15 +52,15 @@ const FOAM_MAX = 6;
 const waterShader = {
   name: 'DronWater',
   uniforms: {
-    color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, time: { value: 0 }, sunDir: { value: new THREE.Vector3() }, flow: { value: new THREE.Vector2(0, 1) }, haze: { value: new THREE.Color() },
+    color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, time: { value: 0 }, sunDir: { value: new THREE.Vector3() }, flow: { value: new THREE.Vector2(0, 1) }, dryX: { value: -1e6 }, haze: { value: new THREE.Color() },
     pitMin: { value: null }, pitMax: { value: null }, deep: { value: new THREE.Color() }, shoal: { value: new THREE.Color() }, sunCol: { value: new THREE.Color() }, foam: { value: Array.from({ length: FOAM_MAX }, () => new THREE.Vector4()) },
   },
   vertexShader: `uniform mat4 textureMatrix; varying vec4 uvR; varying vec3 wp;
     void main(){ uvR = textureMatrix * vec4(position, 1.); vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; uniform vec3 sunDir, haze, deep, shoal, sunCol; uniform vec2 flow; uniform vec4 foam[${FOAM_MAX}]; uniform vec3 pitMin, pitMax; varying vec4 uvR; varying vec3 wp; ${NOISE}
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, dryX; uniform vec3 sunDir, haze, deep, shoal, sunCol; uniform vec2 flow; uniform vec4 foam[${FOAM_MAX}]; uniform vec3 pitMin, pitMax; varying vec4 uvR; varying vec3 wp; ${NOISE}
     float wave(vec2 p){ return n_v(p + time * .35) * .5 + n_v(p * 2.3 - time * .5) * .3 + n_v(p * 5.1 + time * .8) * .2; }
     void main(){
-      if (all(greaterThan(wp, pitMin - 1.)) && all(lessThan(wp, pitMax + 1.))) discard;
+      if (all(greaterThan(wp, pitMin - 1.)) && all(lessThan(wp, pitMax + 1.)) || wp.x < dryX) discard;   // dryX: no water left of this line (open tanks below river level)
       vec2 q = wp.xz - flow * time * 1.6; float dist = length(cameraPosition - wp), calm = 1. / (1. + dist * .006); vec2 e = vec2(.3, 0.);
       float a = wave(q * .4); vec2 slope = vec2(wave((q + e.xy) * .4) - a, wave((q + e.yx) * .4) - a) * 1.5 * calm;
       vec3 N = normalize(vec3(-slope.x, 1., -slope.y)), V = normalize(cameraPosition - wp);
