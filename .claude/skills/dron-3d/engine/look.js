@@ -77,10 +77,12 @@ const SKINS = {
 };
 /** The ground cut: anything marked cut disappears inside this box, so the soil below can be seen. */
 export const pit = { floor: -99, min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
+/** The sea as a volume, cut open at z = cut like an aquarium. Things under y = 0 fade into the water with distance and get light ripples. sea.on.value = 1 switches it on. */
+export const sea = { on: { value: 0 }, cut: { value: 0 }, clear: { value: 46 }, depth: { value: 22 }, near: { value: new THREE.Color('#3f9db0') }, deep: { value: new THREE.Color('#0d4159') }, time: { value: 0 } };
 export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraPars = '', uniforms = {}, ...rest } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, vertexColors, side, ...rest });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes }, uniforms);
+    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes, seaOn: sea.on, seaCut: sea.cut, seaClear: sea.clear, seaDepth: sea.depth, seaNear: sea.near, seaDeep: sea.deep, seaTime: sea.time }, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 oP, oN, wP;')
       .replace('#include <fog_vertex>', `#include <fog_vertex>
         oP = position; oN = normal; vec4 wq = vec4(transformed, 1.);
@@ -89,7 +91,7 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
         #endif
         wP = (modelMatrix * wq).xyz;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 oP, oN, wP; uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; ${NOISE} ${extraPars}
+        varying vec3 oP, oN, wP; uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; uniform float seaOn, seaCut, seaClear, seaDepth, seaTime; uniform vec3 seaNear, seaDeep; ${NOISE} ${extraPars}
         vec2 skin(){ vec3 ax = abs(oN); float vertical = step(ax.y, .7); vec2 q = ax.y > .7 ? oP.xz : ax.x > ax.z ? oP.zy : oP.xy; float h, tint; ${SKINS[skin]} return vec2(h, tint); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${cut ? 'if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard; for (int i = 0; i < 6; i++) if (wP.x > pitHoles[i].x && wP.x < pitHoles[i].y && wP.z > pitHoles[i].z && wP.z < pitHoles[i].w) discard;' : ''}
@@ -97,7 +99,13 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 vx = dFdx(-vViewPosition), vy = dFdy(-vViewPosition); vec3 r1 = cross(vy, normal), r2 = cross(normal, vx); float det = dot(vx, r1);
           float far = 1. - smoothstep(60., 190., length(vViewPosition));
-          vec3 g = sign(det) * (dFdx(sk.x) * r1 + dFdy(sk.x) * r2) * 3. * far; normal = normalize(abs(det) * normal - g); }`);
+          vec3 g = sign(det) * (dFdx(sk.x) * r1 + dFdy(sk.x) * r2) * 3. * far; normal = normalize(abs(det) * normal - g); }`)
+      .replace('#include <fog_fragment>', `#include <fog_fragment>
+        if (seaOn > .5 && wP.y < 0. && wP.z < seaCut) {
+          vec3 up = normalize(cross(dFdx(wP), dFdy(wP))); vec2 cq = wP.xz * .42 + wP.y * .1; float ca = n_v(cq + seaTime * .32), cb = n_v(cq * 1.7 - seaTime * .4 + 5.); float rip = pow(1. - abs(ca - cb), 9.);
+          gl_FragColor.rgb *= 1. + rip * .95 * abs(up.y) * exp(wP.y / seaDepth * .55);
+          float through = cameraPosition.z > seaCut ? (seaCut - wP.z) / (cameraPosition.z - wP.z) : 1.; float run = through * length(wP - cameraPosition);
+          vec3 tone = mix(seaDeep, seaNear, smoothstep(-seaDepth * 1.15, 0., wP.y)); gl_FragColor.rgb = mix(gl_FragColor.rgb, tone, 1. - exp(-run / seaClear)); }`);
   };
   m.customProgramCacheKey = () => [skin, cut, extra, extraPars].join('|');
   return m;

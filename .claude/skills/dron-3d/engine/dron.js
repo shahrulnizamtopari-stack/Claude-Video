@@ -8,7 +8,7 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit, camera } from './look.js';
+export { surface, pit, sea, camera } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
@@ -115,6 +115,13 @@ export function label(t, at, text, t0, t1, dir = [170, -120]) {
   pen.globalAlpha = out * show; pen.shadowColor = 'rgba(0,0,0,.3)'; pen.shadowBlur = 24 * u; pen.shadowOffsetY = 6 * u;
   pen.fillStyle = 'rgba(18,22,28,.86)'; pen.beginPath(); pen.roundRect(x0, dir[1] - 34, w, 68, 14); pen.fill();
   pen.shadowColor = 'transparent'; pen.fillStyle = '#fff'; pen.fillText(text, x0 + 22, dir[1] + 2); pen.restore();
+}
+/** Red cross drawn over a 3D point: "not this". r in 1080-wide pixels. */
+export function cross(t, at, r, t0, t1, hex = COLOR.merah) {
+  if (t < t0 || t > t1) return;
+  const [x, y] = onScreen(at), u = W / 1080, a = ramp(t, t0, t0 + 0.14), b = ramp(t, t0 + 0.12, t0 + 0.26); pen.save(); pen.translate(x, y); pen.scale(u, u); pen.globalAlpha = 1 - ramp(t, t1 - 0.2, t1); pen.lineCap = 'round'; pen.lineWidth = r * 0.2; pen.strokeStyle = hex; pen.shadowColor = 'rgba(0,0,0,.35)'; pen.shadowBlur = 16;
+  for (const [k, s] of [[a, 1], [b, -1]]) if (k > 0) { pen.beginPath(); pen.moveTo(-r * s, -r); pen.lineTo(mix(-r * s, r * s, k), mix(-r, r, k)); pen.stroke(); }
+  pen.restore();
 }
 /** Score board: a name, one big number, one small line. at: 3D point, [dx, dy]: offset in 1080-wide pixels. */
 export function board(t, at, [dx, dy], name, value, unit, t0, t1, { hot = false, zoom = 1 } = {}) {
