@@ -17,3 +17,17 @@
 - Video hanya lapor prosiding. Tiada lakonan semula kejadian, tiada butiran kecederaan yang belum diuji, tiada soalan "bersalah ke tak".
 - Tahan kerja: sumbernya peguam, jadi sebut "kata peguamnya". Dua anggota polis tidak dinamakan.
 - Masa kejadian berbeza antara laporan (1.17–1.30 / 1.27–1.35): jangan guna.
+
+## Skrip v2: kenyataan orang atasan (semua di rekod)
+| Tarikh | Siapa | Apa | Sumber |
+|---|---|---|---|
+| 28 Okt | KPN Khalid Ismail | kedudukan dirujuk ke AGC dan SPP; pendekkan tempoh perlu perkenan YDPA | FMT 29 Okt, Media Selangor 29 Okt |
+| 29 Okt | Menteri (ketika itu) Saifuddin Nasution | "Sudah, sudah... kita buat keputusan minggu lepas" | mStar, FMT |
+| 2 Nov | Shuhaily pengerusikan mesyuarat komander AKPS; menteri: pengganti "belum bincang" | FMT 2 Nov, 29 Nov |
+| 14 Nov | KPN | belum terima arahan; Shuhaily masih KP AKPS | Bernama, RTM |
+| 29 Nov | surat pertukaran, kuat kuasa 24 Nov | FMT 23 Dis, The Edge |
+| 7 Dis | lapor diri + tahan kerja, tiada tarikh tamat (kata peguam) | Malay Mail, Newswav |
+
+Belum disahkan: siapa mengetuai AKPS sekarang. Semak semula pada hari video disiarkan; kalau sudah ada, buang soalan itu.
+Penjelasan pihak atasan: tindakan ikut peraturan penjawat awam (menteri, 2 Nov); Seksyen 78 membenarkan tahan kerja sementara siasatan (FMT).
+Jangan kata: konspirasi, balas dendam, "dianiaya", kes direka. Tiada bukti.
