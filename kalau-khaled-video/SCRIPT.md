@@ -22,3 +22,5 @@ Senario andaian: label "ANDAIAN" kekal pada skrin sepanjang babak "kalau". Silue
 - "Masih boleh jadi TPM": menteri perlu ahli Parlimen, tak perlu ahli parti (Utusan 2024, Wan Ahmad Fauzi). Kesimpulan kita, bukan petikan.
 - Kesan pada Zahid: Tawfik Yaakub (UM), FMT 21 Dis; Mazlan Ali (UTM), FMT 23 Dis.
 - Semak semula berita sebelum final render: keadaan berubah setiap hari.
+
+- KEMAS KINI 23 Dis (petang): Khaled umum letak jawatan Menteri Pertahanan mulai 24 Dis, ikut arahan parti (Utusan, Malay Mail, FMT). Ditambah pada shot Realiti dan penutup.

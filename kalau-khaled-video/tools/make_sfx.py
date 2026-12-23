@@ -122,7 +122,7 @@ for i in range(6): put(impact(.22), K["lawan"] + .36 + i * .13, .75); lockclick(
 slamhit(K["lawan"] + 1.12, 1.0); rumble(K["lawan"] + .3, K["lawan"] + 1.12, .5)
 # choice, outro
 put(pop(), S[21] + .05, .6); put(pop(), S[21] + .15, .6); put(impact(.4), K["jawatan"], .8); put(ping(660), K["jawatan"], .5); put(impact(.4), K["parti"], .8); put(ping(880), K["parti"], .5)
-put(whoosh(1.2), S[22], .5); bass_hit(S[22] + .3, .9); put(pop(), K["komen"], .8); put(pop(), K["komen"] + .4, .6); lockclick(K["komen"] + 1.55, 1.0); put(ping(990), K["komen"] + 1.6, .45)
+put(whoosh(1.2), S[22], .5); bass_hit(S[22] + .3, .9); put(pop(), K["komen"], .8); put(pop(), K["komen"] + .4, .6); swish(S[22] + .35, .4); lockclick(K["komen"] + 2.05, 1.0); put(ping(990), K["komen"] + 2.1, .45)
 for t in S[1:]: put(whoosh(.5), t - .25, .35)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
