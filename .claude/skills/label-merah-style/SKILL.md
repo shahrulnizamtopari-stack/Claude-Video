@@ -89,6 +89,20 @@ logic back on them, then "kami tak kata begini, kami tunjuk" → who really lose
 6. Final: `render --quality delivery --output renders/raw.mp4` (run it as a background task; with `nohup … &` it cancels itself), then `mix.sh`. Cover = a snapshot of the finished hook, `TIKTOK.txt`.
    One layer is enough (no captions).
 
+## 6b. Raise the bar (review of `selangor-video/`, agreed with the user for every next film)
+
+- **Plates must be the place the voice names.** The Selangor film said "Putrajaya" over a Kuala Lumpur skyline (KLCC visible). Check the
+  place in every photo; no right photo → draw the skyline or use a neutral texture.
+- **First 3 seconds = the story's main object**, big, from frame 0, not one word on a plate.
+- **The hero object is real 3D** (Three.js; the chair in `selangor-video/cover/` is a start) with a slow camera move, not a flat icon.
+- **No layout stays longer than ~4 s.** Split long explanations into two scenes that show the cause and then the release.
+- **No text-only scenes.** "Tapi tunggu dulu" and "Persoalannya" get an object too (torn ballot, ticking clock).
+- **A repeated object must grow** (second ballot box: papers piling up; second map: closer, with the winner's colour).
+
+**Cover:** real photos of the people in the story (the user asked for this), in framed cards with a red name bar, one short claim in white + red
+box, one 3D object. Keep the photos as separate cards, unedited faces, credit line at the bottom. Everything that matters between y 240 and
+1680 (3:4 profile grid); check it at 270 px wide. Template: `selangor-video/cover/cover-tokoh.html` + `shot.cjs`.
+
 ## 7. Rules
 
 - DAKWAAN is a claim, FAKTA is proven. Never put FAKTA on something only one side says. The other side's reply gets a scene too.
