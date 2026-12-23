@@ -101,6 +101,27 @@ Asal dari video **PRU16 Jaga Negara**, versi tambah baik: video **SARA**.
 
 ---
 
+## 🟥 Label Merah (hujah, isu panas, fakta lawan dakwaan)
+
+| Hook | Bukti | Cop |
+|---|---|---|
+| ![Label Merah: hook](docs/styles/label-merah-hook.jpg) | ![Label Merah: resit](docs/styles/label-merah-bukti.jpg) | ![Label Merah: cop](docs/styles/label-merah-cop.jpg) |
+
+**Rupa:** skrin hampir hitam, perkataan putih yang besar, dan satu kotak **merah** untuk frasa punch. Takde subtitle, cuma
+1–4 kata kunci ikut suara. Setiap hujah jadi objek: penimbang, cop, label ditampal, dokumen dengan highlighter kuning,
+garis masa. Ada tag **FAKTA** dan **DAKWAAN** dengan sumber.
+
+**Bunyi:** whoosh sebelum setiap tukar scene, thump berat pada perkataan besar sahaja, muzik drone gelap buatan sendiri.
+
+**Sesuai untuk:** isu panas, jawab tuduhan, "siapa sebenarnya salah", semak fakta.
+
+**Contoh projek:** `label-merah-demo/` (demo rekaan "Ayam Kena Tuduh Lagi")
+
+**Cara minta:**
+> "Buat video [topik] guna style **Label Merah**."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)

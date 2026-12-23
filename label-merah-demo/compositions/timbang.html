@@ -1,0 +1,47 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="timbang" data-width="1080" data-height="1920" data-start="0" data-duration="2.5">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="timbang-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="timbang-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="timbang-cam" data-layout-allow-overflow><div class="bg" id="timbang-bg"><div class="plate" id="timbang-bk"><div class="plate" id="timbang-flat1" data-layout-ignore style="background:radial-gradient(ellipse 75% 48% at 50% 42%,rgba(70,76,76,.42),transparent 72%)"></div></div></div>
+<div class="a kick" id="timbang-k2" style="top:330px;left:76px"><i></i>Dalam cerita ni</div>
+<svg class="a" id="timbang-sc3" style="left:0;top:560px;overflow:visible" width="1080" height="560" viewBox="0 0 1080 560">
+<path d="M540 60 L486 500 H594Z" fill="#3A4040"/><rect x="430" y="500" width="220" height="14" rx="7" fill="#3A4040"/>
+<line id="timbang-sc3b" x1="210" y1="60" x2="870" y2="60" stroke="#F0F2EF" stroke-width="9" stroke-linecap="round"/><circle cx="540" cy="60" r="17" fill="#EF331F"/>
+<g id="timbang-sc3l"><path d="M0 0 L-105 175 M0 0 L105 175" stroke="#C9CDCB" stroke-width="4"/><path d="M-125 175 H125 Q0 235 -125 175Z" fill="#9AA0A0"/><rect x="-115" y="78" width="230" height="98" rx="6" fill="#EF331F"/><text x="0" y="152" text-anchor="middle" font-family="Anton" font-size="66" fill="#F0F2EF">LABEL</text></g>
+<g id="timbang-sc3r"><path d="M0 0 L-105 175 M0 0 L105 175" stroke="#C9CDCB" stroke-width="4"/><path d="M-125 175 H125 Q0 235 -125 175Z" fill="#9AA0A0"/><rect x="-115" y="78" width="230" height="98" rx="6" fill="#F0F2EF"/><text x="0" y="152" text-anchor="middle" font-family="Anton" font-size="66" fill="#0F1111">FAKTA</text></g></svg>
+<div class="a an" id="timbang-h4" style="top:1080px;left:76px;font-size:130px;color:#EF331F">Label</div>
+<div class="a an" id="timbang-h5" style="top:1080px;left:410px;font-size:130px;color:#F0F2EF">lebih berat</div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#timbang-k2",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},0.05);
+tl.fromTo("#timbang-sc3",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},0.1);
+{const q=s=>document.querySelector("#timbang-sc3"+s),o={a:0};const put=()=>{const r=o.a*Math.PI/180,c=Math.cos(r)*330,s=Math.sin(r)*330;
+q("b").setAttribute("x1",540-c);q("b").setAttribute("y1",60-s);q("b").setAttribute("x2",540+c);q("b").setAttribute("y2",60+s);
+q("l").setAttribute("transform",`translate(${540-c} ${60-s})`);q("r").setAttribute("transform",`translate(${540+c} ${60+s})`);};put();
+tl.fromTo(o,{a:0},{a:-15,duration:.45,ease:"back.out(1.8)",onUpdate:put},0.75);}
+tl.fromTo("#timbang-h4",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.0);
+tl.fromTo("#timbang-h5",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.35);
+window.__timelines["timbang"]=tl;})();</script>
+</template>

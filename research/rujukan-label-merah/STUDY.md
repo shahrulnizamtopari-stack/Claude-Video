@@ -1,8 +1,8 @@
-# Kajian rujukan: gaya "LABEL MERAH" (nama sementara)
+# Kajian rujukan: gaya "LABEL MERAH"
 
 Source: two TikToks from the same profile, sent by the user on 23 Dec 2026 (576×1024, 30 fps).
 **A** = "PH main politik label" (film 0–122.8 s) · **B** = "BN tarik sokongan" (film 0–174.5 s). The rest is TikTok's end card.
-Status: study only, **not a skill yet**. Sizes below are scaled to 1080 wide from the visible picture (≈ 510 px wide,
+Status: became the `label-merah-style` skill (reference project `label-merah-demo/`). Sizes below are scaled to 1080 wide from the visible picture (≈ 510 px wide,
 sitting inside a black margin of about 6 % on each side).
 
 Confidence: ✅ measured from frames/audio · 👁 judged by eye · ⚠️ estimate, tune by ear/eye.

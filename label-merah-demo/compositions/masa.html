@@ -1,0 +1,55 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="masa" data-width="1080" data-height="1920" data-start="0" data-duration="4.433">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="masa-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="masa-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="masa-cam" data-layout-allow-overflow><div class="bg" id="masa-bg"><div class="plate" id="masa-bk"><div class="plate" id="masa-plate1" data-layout-ignore><img id="masa-plate1-im" src="assets/img/kertas.jpg" alt=""></div></div></div>
+<div class="a" id="masa-ln2" style="left:112px;top:370px;width:6px;height:960px;background:#EF331F"></div>
+<div class="a" id="masa-d3" style="left:96px;top:492px;width:38px;height:38px;border-radius:50%;background:#0F1111;border:9px solid #F0F2EF"></div>
+<div class="a an" id="masa-h4" style="top:430px;left:178px;font-size:142px;color:#F0F2EF">2024</div>
+<div class="a" id="masa-p5-w" style="top:598px;left:178px"><span class="pill pw" id="masa-p5" style="font-size:29px">RM2.00 sebungkus</span></div>
+<div class="a" id="masa-d6" style="left:96px;top:822px;width:38px;height:38px;border-radius:50%;background:#0F1111;border:9px solid #EF331F"></div>
+<div class="a an" id="masa-h7" style="top:760px;left:178px;font-size:142px;color:#EF331F">2026</div>
+<div class="a" id="masa-p8-w" style="top:928px;left:178px"><span class="pill pr" id="masa-p8" style="font-size:29px">RM3.50 sebungkus</span></div>
+<div class="a an" id="masa-n9" style="left:178px;top:1010px;font-size:58px"><span class="box" style="font-size:50px;margin-right:22px">01</span>Santan naik</div>
+<div class="a an" id="masa-n10" style="left:178px;top:1114px;font-size:58px"><span class="box" style="font-size:50px;margin-right:22px">02</span>Sewa gerai naik</div>
+<div class="a an" id="masa-n11" style="left:178px;top:1218px;font-size:58px"><span class="box" style="font-size:50px;margin-right:22px">03</span>Gas naik</div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#masa-ln2",{scaleY:0,transformOrigin:"50% 0%"},{scaleY:1,duration:0.5,ease:"power2.inOut"},0.05);
+tl.fromTo("#masa-d3",{opacity:0},{opacity:1,duration:0.067,ease:"none"},0.25);
+tl.fromTo("#masa-d3",{scale:1.7},{scale:1,duration:0.167,ease:"power3.out"},0.25);
+tl.fromTo("#masa-h4",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.35);
+tl.fromTo("#masa-p5",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},0.6);
+tl.fromTo("#masa-d6",{opacity:0},{opacity:1,duration:0.067,ease:"none"},1.05);
+tl.fromTo("#masa-d6",{scale:1.7},{scale:1,duration:0.167,ease:"power3.out"},1.05);
+tl.fromTo("#masa-h7",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.15);
+tl.fromTo("#masa-p8",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},1.4);
+tl.fromTo("#masa-n9",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},2.0);
+tl.fromTo("#masa-n10",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},2.6);
+tl.fromTo("#masa-n11",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},3.2);
+tl.fromTo("#masa-cam",{x:0},{x:-1080,duration:0.233,ease:"power3.out",immediateRender:false},4.200);tl.fromTo("#masa-gb",{attr:{stdDeviation:"46 0"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},4.200);tl.set("#masa-cam",{filter:"url(#masa-mb)"},4.200);tl.set("#masa-cam",{filter:"none"},4.433);
+tl.fromTo("#masa-plate1",{scale:1},{scale:1.06,duration:4.433,ease:"none"},0);
+window.__timelines["masa"]=tl;})();</script>
+</template>

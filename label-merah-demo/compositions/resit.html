@@ -1,0 +1,44 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="resit" data-width="1080" data-height="1920" data-start="0" data-duration="3.2">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="resit-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="resit-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="resit-cam" data-layout-allow-overflow><div class="bg" id="resit-bg"><div class="plate" id="resit-bk"><div class="plate" id="resit-plate1" data-layout-ignore><img id="resit-plate1-im" src="assets/img/resit.jpg" alt=""></div></div></div>
+<div class="a" id="resit-t2-w" style="left:76px;top:330px"><span class="tag" id="resit-t2" style="background:#F0F2EF;color:#0F1111">FAKTA</span></div>
+<div class="a src" id="resit-s3" style="left:76px;top:392px">SUMBER: Resit contoh, data rekaan</div>
+<div class="a paper" id="resit-doc4" style="left:130px;top:480px;width:820px;height:436px;border:5px solid #EF331F"><div class="a" style="left:48px;top:34px;font:700 28px 'DM Sans';letter-spacing:.12em;color:#6A7070">PECAHAN KOS SEBUNGKUS</div><div class="a" style="left:48px;top:104px;right:48px;font:700 48px 'DM Sans';line-height:72.0px"><div style="position:relative;height:72.0px;white-space:nowrap"><span class="a" id="resit-doc4y0" style="left:-10px;right:-10px;top:4px;bottom:4px;background:#FFD84A"></span><span style="position:relative">Santan sekotak: naik 40 sen.</span></div><div style="position:relative;height:72.0px;white-space:nowrap"><span class="a" id="resit-doc4y1" style="left:-10px;right:-10px;top:4px;bottom:4px;background:#FFD84A"></span><span style="position:relative">Sewa gerai: naik 45 sen.</span></div><div style="position:relative;height:72.0px;white-space:nowrap"><span class="a" id="resit-doc4y2" style="left:-10px;right:-10px;top:4px;bottom:4px;background:#FFD84A"></span><span style="position:relative">Gas dan plastik: naik 25 sen.</span></div><div style="height:72.0px;white-space:nowrap">Ayam seketul: naik 40 sen.</div></div></div>
+<div class="a an" id="resit-h5" style="top:1010px;left:76px;font-size:112px;color:#F0F2EF">Bukan ayam <span style="color:#EF331F">seekor</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#resit-t2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.167,ease:"power2.out"},0.08);
+tl.fromTo("#resit-s3",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},0.23);
+tl.fromTo("#resit-doc4",{opacity:0,y:60},{opacity:1,y:0,duration:0.267,ease:"power3.out"},0.35);
+tl.fromTo("#resit-doc4y0",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.333,ease:"power2.out"},0.9);
+tl.fromTo("#resit-doc4y1",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.333,ease:"power2.out"},1.25);
+tl.fromTo("#resit-doc4y2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.333,ease:"power2.out"},1.6);
+tl.fromTo("#resit-h5",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},2.2);
+tl.fromTo("#resit-bk",{opacity:.1},{opacity:1,duration:.2,ease:"none"},0);
+tl.fromTo("#resit-plate1",{scale:1},{scale:1.06,duration:3.2,ease:"none"},0);
+window.__timelines["resit"]=tl;})();</script>
+</template>

@@ -23,6 +23,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **MERAH BIRU EXPLAINER** (dark screen, blue/red/black/white only, glass cards, counting numbers, persistent deadline pill,
   one-line captions, share ending): when the user says "merah biru", "style merah biru", "style PRU16" or "macam video SARA tu",
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
+- **LABEL MERAH** (near-black, huge white words + one red box, no subtitles, scales / stamps / highlighted documents, FAKTA vs DAKWAAN
+  tags, whoosh and thump sound): when the user says "label merah", "style label merah" or "macam video PH main politik label tu", use the
+  `label-merah-style` skill (`.claude/skills/label-merah-style/SKILL.md`). Reference project: `label-merah-demo/`.
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

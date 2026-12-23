@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#lm-prog { position:absolute; left:0; top:0; width:1080px; height:9px; background:#EF331F; z-index:90; }
+#lm-topic { position:absolute; left:76px; top:232px; font:700 28px "DM Sans"; letter-spacing:.17em; color:#E4E7E5; z-index:90; }
+#lm-topic i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#lm-brand { position:absolute; right:76px; top:220px; font:400 40px "Anton"; color:#F0F2EF; z-index:90; }
+#lm-foot { position:absolute; left:0; right:0; bottom:0; height:620px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.4" data-width="1080" data-height="1920" data-fps="30">
+<div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2.833" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+<div id="suspek" data-composition-id="suspek" data-composition-src="compositions/suspek.html" data-start="2.6" data-duration="2.833" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+<div id="rantai" data-composition-id="rantai" data-composition-src="compositions/rantai.html" data-start="5.2" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+<div id="masa" data-composition-id="masa" data-composition-src="compositions/masa.html" data-start="8.4" data-duration="4.433" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+<div id="berita" data-composition-id="berita" data-composition-src="compositions/berita.html" data-start="12.6" data-duration="3.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="timbang" data-composition-id="timbang" data-composition-src="compositions/timbang.html" data-start="15.9" data-duration="2.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="resit" data-composition-id="resit" data-composition-src="compositions/resit.html" data-start="18.4" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+<div id="kira" data-composition-id="kira" data-composition-src="compositions/kira.html" data-start="21.6" data-duration="2.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+<div id="sama" data-composition-id="sama" data-composition-src="compositions/sama.html" data-start="24.5" data-duration="2.733" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+<div id="semak" data-composition-id="semak" data-composition-src="compositions/semak.html" data-start="27.0" data-duration="3.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+<div id="akhir" data-composition-id="akhir" data-composition-src="compositions/akhir.html" data-start="30.4" data-duration="3.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+<div id="lm-foot" data-layout-ignore></div>
+<div id="lm-prog" data-layout-ignore></div>
+<div id="lm-topic"><i></i>CONTOH · KES NASI LEMAK</div>
+<div id="lm-brand">LABEL MERAH</div>
+<audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="33.4" data-track-index="5" data-volume="0.8"></audio>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="33.4" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>const tl=gsap.timeline({paused:true});
+tl.fromTo("#lm-prog",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:33.4,ease:"none"},0);
+window.__timelines["main"]=tl;</script>
+</body></html>
