@@ -31,3 +31,6 @@
 Belum disahkan: siapa mengetuai AKPS sekarang. Semak semula pada hari video disiarkan; kalau sudah ada, buang soalan itu.
 Penjelasan pihak atasan: tindakan ikut peraturan penjawat awam (menteri, 2 Nov); Seksyen 78 membenarkan tahan kerja sementara siasatan (FMT).
 Jangan kata: konspirasi, balas dendam, "dianiaya", kes direka. Tiada bukti.
+
+## Skrip v3 (pilihan pengguna: v1 dengan penutup baharu)
+Petikan sidang media 1 Okt 2026: "...untuk mengubah sesuatu ia mempunyai harga dan sekiranya harga itu adalah diri saya, maka saya bayar dengan diri saya" (Buzzkini memetik Berita Harian; Newswav). Tag KENYATAAN, dengan tarikh dan sumber.
