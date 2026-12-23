@@ -40,3 +40,9 @@ benang. Bila ditarik, dua tepi tu bertemu. Tapi jahitan cuma tolong pegang. Yang
   `python sfx.py o.wav`, `node caps.cjs cap/`, `finish.sh workdir out.mp4`. Captions, sound and grade change without re-rendering frames.
 - `anim.py look 1.6,4.0` = quick frames, `anim.py gap 1.55` = distance from blade to durian, in metres.
 - To do: fast swings use 3 sub-frames, which shows as triple ghosts on a few frames; use 8 or more for the final.
+
+### In-between look (`blender/lite.py`), asked for by the user: not too cartoon, not too real, faster
+- Same person, scene and motion as `anim.py`; clean skin without scattering, 17k thicker hair strands, eyes x1.13, head x1.09, 5 samples, 2 bounces.
+- `for k in 0 1 2 3; do python lite.py render $k 4 540 960 5 & done` -> `frl/`; measured 26 minutes for the 7 s (about 37 s per frame per core).
+- Procedural texture octaves were most of the cost per sample; `cheap()` limits them.
+- To do for the final: 4 sub-frames still show as layered ghosts on about 11 fast frames (35-37, 58-59, 95-96, 147-150); use 12 there.
