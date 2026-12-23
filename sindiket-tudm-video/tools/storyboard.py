@@ -92,7 +92,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></
 (R/'boards/storyboard.html').write_text(html)
 (R/'SCRIPT.md').write_text(f'''# Skrip VO: "Jangan Panggil Sindiket TUDM" (draf 1, 23 Dis 2026)
 
-Style MERAH BIRU. {words} patah perkataan, anggaran {t} s. Status: **storyboard, tunggu kelulusan**.
+Style MERAH BIRU. {words} patah perkataan, anggaran {t} s. Status: **final dirender** (51.4 s). VO yang dirakam habis di "masih diburu"; soalan A/B jadi kad penutup senyap ±4 s.
 
 | # | Babak | VO | Visual |
 |---|---|---|---|

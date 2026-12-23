@@ -1,0 +1,50 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .row { position:absolute; left:90px; width:900px; height:170px; }
+#root .row .glass { inset:0; }
+#root .row .ic { position:absolute; left:36px; top:0; width:92px; height:170px; display:flex; align-items:center; justify-content:center; font:900 84px "Inter"; line-height:1; }
+#root .row .tx { position:absolute; left:156px; top:0; height:170px; display:flex; align-items:center; font:900 42px "Inter"; line-height:1.18; }
+#root .row .st { position:absolute; right:34px; top:0; height:170px; display:flex; align-items:center; }
+#root .row .pill { font-size:28px; padding:20px 30px; }
+
+#sl-q { top:680px; font:900 520px "Inter"; line-height:1; color:#e5484d; text-shadow:0 0 120px rgba(229,72,77,.5); }
+#root .row .pill { font-size:32px; }
+</style>
+<div id="root" data-composition-id="soal" data-width="1080" data-height="1920" data-start="0" data-duration="8.11">
+<div class="cam" id="soal-cam" data-layout-allow-overlap>
+<div class="kick">YANG BELUM TERJAWAB</div><div class="row" id="sl-1" style="top:420px"><div class="glass" style=""></div><div class="ic"><span style="color:#e5484d">1</span></div><div class="tx"><span>Macam mana<br>boleh lepas?</span></div><div class="st"><span class="pill pr" id="sl-1-s">21 KALI</span></div></div><div class="row" id="sl-2" style="top:620px"><div class="glass" style=""></div><div class="ic"><span style="color:#e5484d">2</span></div><div class="tx"><span>Ketua sindiket<br>yang disyaki</span></div><div class="st"><span class="pill pr" id="sl-2-s">DIBURU</span></div></div><div class="c" id="sl-q">?</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#soal-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#soal-cam",{scale:1.035,duration:7.81,ease:"none"},0.28);
+tl.to("#soal-cam",{opacity:0,duration:.16},7.939);
+tl.set("#sl-q",{opacity:0},0);tl.fromTo("#sl-q",{opacity:0,scale:.5,y:-160},{opacity:1,scale:1,y:-160,duration:.35,ease:"back.out(2)"},0.5499999999999999);
+tl.to("#sl-q",{y:130,scale:.85,duration:.45,ease:"power3.inOut"},2.04);
+tl.set("#sl-1",{opacity:0},0);tl.fromTo("#sl-1",{opacity:0,x:-120},{opacity:1,x:0,duration:.38,ease:"power3.out"},2.290);
+tl.set("#sl-1-s",{opacity:0},0);tl.fromTo("#sl-1-s",{opacity:0,scale:2,rotation:-6},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},2.490);
+tl.fromTo("#sl-1",{scale:1},{scale:1.04,duration:.15,yoyo:true,repeat:1},3.43);
+tl.set("#sl-2",{opacity:0},0);tl.fromTo("#sl-2",{opacity:0,x:-120},{opacity:1,x:0,duration:.38,ease:"power3.out"},4.960);
+tl.set("#sl-2-s",{opacity:0},0);tl.fromTo("#sl-2-s",{opacity:0,scale:2,rotation:-6},{opacity:1,scale:1,rotation:0,duration:.22,ease:"power4.in"},7.140);
+tl.to("#sl-q",{scale:.92,duration:.7,yoyo:true,repeat:3,ease:"sine.inOut"},2.7399999999999998);
+
+window.__timelines["soal"] = tl;
+})();
+</script>
+</template>

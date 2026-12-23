@@ -1,6 +1,6 @@
 # Skrip VO: "Jangan Panggil Sindiket TUDM" (draf 1, 23 Dis 2026)
 
-Style MERAH BIRU. 128 patah perkataan, anggaran 53 s. Status: **storyboard, tunggu kelulusan**.
+Style MERAH BIRU. 128 patah perkataan, anggaran 53 s. Status: **final dirender** (51.4 s). VO yang dirakam habis di "masih diburu"; soalan A/B jadi kad penutup senyap ±4 s.
 
 | # | Babak | VO | Visual |
 |---|---|---|---|

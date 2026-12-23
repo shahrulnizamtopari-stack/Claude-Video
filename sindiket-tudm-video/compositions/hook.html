@@ -1,0 +1,41 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#hk-t { top:930px; font:900 104px "Inter"; line-height:1; letter-spacing:-4px; }
+#hk-l { position:absolute; left:80px; top:978px; width:920px; height:16px; border-radius:8px; background:#e5484d; transform-origin:0 50%; box-shadow:0 0 30px rgba(229,72,77,.7); }
+#hk-p1 { top:1085px; } #hk-n { top:810px; } #hk-p2 { top:1195px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="7.48">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="kick">MENTERI PERTAHANAN · 23 DIS 2026</div><div class="por" id="hk-por" style="left:315px;top:390px;width:450px;height:450px;box-shadow:0 0 0 11px #2f6bff,0 0 150px #2f6bff88"><img src="../assets/photos/khaled-sq.jpg"></div><div class="c" id="hk-t">“SINDIKET TUDM”</div><div id="hk-l"></div><div class="c" id="hk-n"><span class="pill pw" style="font-size:34px;padding:18px 34px">KHALED NORDIN</span></div><div class="c" id="hk-p1"><span class="pill pr" style="font-size:36px;padding:22px 42px">JANGAN PANGGIL MACAM TU</span></div><div class="c" id="hk-p2"><span class="pill pb">HARI TERAKHIR SEBAGAI MENTERI</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:7.18,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},7.310);
+tl.to("#hk-por",{scale:1.04,duration:4,ease:"none"},0);
+tl.fromTo("#hk-l",{scaleX:0},{scaleX:1,duration:0.28,ease:"power3.inOut"},1.460);
+tl.to("#hk-t",{color:"#8a93ad",duration:.3},1.61);
+tl.fromTo("#hk-p1",{scale:1},{scale:1.08,duration:.14,yoyo:true,repeat:1},0.51);
+tl.set("#hk-n",{opacity:0},0);tl.fromTo("#hk-n",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},4.08);
+tl.set("#hk-p2",{opacity:0},0);tl.fromTo("#hk-p2",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},5.03);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>
