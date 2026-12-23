@@ -1,0 +1,2 @@
+// node cover/shot.cjs -> cover/cover-shuhaily.jpg (board.jpg = scene.html drawn at t=-1)
+const{chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,'cover.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:path.join(__dirname,'cover-shuhaily.jpg'),type:'jpeg',quality:94});await b.close()})();

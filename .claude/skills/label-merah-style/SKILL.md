@@ -107,6 +107,11 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
   `tools/build.py` puts a clip behind a normal scene; leave 0.3 s extra for the push.
 - Past = greyscale pieces, present = colour. Pieces keep the photo's own face; they are clearly cardboard, never a fake photo.
 - Use 3D for about 60% of the film and real evidence (news capture, protest photo, date) for the rest.
+- **3D office set** (`shuhaily-video/three/scene.html`): desk with lamp, name plate that tips over, work pass, charge folders, letter, border gate,
+  dominoes, locked cabinet, scales, empty chair, all ready to reuse for any "loses the post" story. End on a light going out, no big hit.
+- Running court case: only what was said in court or on record, tags DAKWAAN / MENURUT PEGUAM / KENYATAAN, "KES MASIH BERJALAN" in the top bar,
+  scales that end level, no re-enactment, no names of the complainants, and never a pose that looks like a booking photo.
+- `wa("word")` in `shuhaily-video/tools/build.py` finds a word inside the current scene, so repeated words need no count.
 - Look at the frame edges: a piece parked off-screen showed as a white line when the camera drifted.
 
 **Cover:** real photos of the people in the story (the user asked for this), in framed cards with a red name bar, one short claim in white + red

@@ -1,0 +1,25 @@
+renders/
+.hyperframes/
+assets/sfx.wav
+assets/music.wav
+__pycache__/
+# press material and baked clips stay out of the repo
+assets/img/tribune.jpg
+assets/img/nst.jpg
+assets/img/salam.jpg
+assets/clips/
+cover/cover-*.jpg
+cover/board.jpg
+assets/*.wav
+renders/
+
+# press photos and pieces cut from them stay out of the public repo
+assets/img/bh.jpg
+assets/img/utusan.jpg
+assets/img/sidang.jpg
+assets/img/okt21.jpg
+assets/img/akps25.jpg
+assets/img/akps-plate.jpg
+assets/img/st-kini.png
+assets/img/st-mahkamah.png
+assets/img/st-akps.png

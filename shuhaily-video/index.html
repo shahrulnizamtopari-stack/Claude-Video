@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#lm-prog { position:absolute; left:0; top:0; width:1080px; height:9px; background:#EF331F; z-index:90; }
+#lm-topic { position:absolute; left:76px; top:232px; font:700 28px "DM Sans"; letter-spacing:.17em; color:#E4E7E5; z-index:90; }
+#lm-topic i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#lm-brand { position:absolute; right:76px; top:220px; font:400 40px "Anton"; color:#F0F2EF; z-index:90; }
+#lm-foot { position:absolute; left:0; right:0; bottom:0; height:500px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="81.2" data-width="1080" data-height="1920" data-fps="30">
+<div id="meja" data-composition-id="meja" data-composition-src="compositions/meja.html" data-start="0" data-duration="6.173" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+<div id="pintu" data-composition-id="pintu" data-composition-src="compositions/pintu.html" data-start="5.94" data-duration="6.693" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+<div id="klia" data-composition-id="klia" data-composition-src="compositions/klia.html" data-start="12.4" data-duration="4.713" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+<div id="tuduh" data-composition-id="tuduh" data-composition-src="compositions/tuduh.html" data-start="16.88" data-duration="4.073" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+<div id="kandang" data-composition-id="kandang" data-composition-src="compositions/kandang.html" data-start="20.72" data-duration="6.893" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="domino" data-composition-id="domino" data-composition-src="compositions/domino.html" data-start="27.38" data-duration="3.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="kal" data-composition-id="kal" data-composition-src="compositions/kal.html" data-start="30.38" data-duration="6.533" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+<div id="surat" data-composition-id="surat" data-composition-src="compositions/surat.html" data-start="36.68" data-duration="4.16" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+<div id="kabinet" data-composition-id="kabinet" data-composition-src="compositions/kabinet.html" data-start="40.84" data-duration="5.533" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+<div id="mohon" data-composition-id="mohon" data-composition-src="compositions/mohon.html" data-start="46.14" data-duration="3.653" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+<div id="sidang" data-composition-id="sidang" data-composition-src="compositions/sidang.html" data-start="49.56" data-duration="3.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+<div id="petikan" data-composition-id="petikan" data-composition-src="compositions/petikan.html" data-start="53.2" data-duration="7.78" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+<div id="kosong" data-composition-id="kosong" data-composition-src="compositions/kosong.html" data-start="60.98" data-duration="6.653" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+<div id="neraca" data-composition-id="neraca" data-composition-src="compositions/neraca.html" data-start="67.4" data-duration="5.913" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+<div id="jan" data-composition-id="jan" data-composition-src="compositions/jan.html" data-start="73.08" data-duration="2.62" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+<div id="padam" data-composition-id="padam" data-composition-src="compositions/padam.html" data-start="75.7" data-duration="5.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
+<div id="lm-foot" data-layout-ignore></div>
+<div id="lm-prog" data-layout-ignore></div>
+<div id="lm-topic"><i></i>KES MOHD SHUHAILY</div>
+<div id="lm-brand">KES MASIH BERJALAN</div>
+<audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="78.56" data-track-index="4" data-volume="1"></audio>
+<audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="81.2" data-track-index="5" data-volume="0.8"></audio>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="81.2" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>const tl=gsap.timeline({paused:true});
+tl.fromTo("#lm-prog",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:81.2,ease:"none"},0);
+window.__timelines["main"]=tl;</script>
+</body></html>
