@@ -21,7 +21,9 @@ SL=pose((-.020,-.372,1.172),(.16,-.30,-.94),(.86,-.36,-.28),17,17,9,2,(.12,-.42,
 WO=(.27,-.27,1.18)
 SK=pose((-.285,-.300,1.120),(.35,-.88,.15),(-.10,.20,.95),1,9,13,6,WO,SH,jaw=8,cr=6,cll=-8,L=(.150,-.330,1.265),Ld=(-.45,-.16,.88),Ln=(-.50,.85,-.05),Lc=((20,26,18),(18,26,16),(22,28,18),(28,32,22)),Lt=(8,10,10),Lp=(.62,-.22,.80))
 FL=mix(SK,HI,.25); FL={**FL,'sp':-3,'hp':2,'face':{**SH,'eyeSquintLeft':.5,'eyeSquintRight':.5},'jaw':5}
-KEYS=[(0,GR,ss),(.95,GR,ss),(1.36,WU,ss),(1.55,HI,ein),(1.78,HI,ss),(2.28,WU,ss),(2.50,HI,ein),(2.66,HI,ss),(3.10,GR,ss),(3.40,GR,ss),(3.80,WU,ss),(SLIP[0],HI,ein),(SLIP[1],SL,eout),(CUT-.001,SL,ss),(CUT,FL,ss),(4.78,SK,back),(DUR+1,SK,ss)]
+S2={**SK,'sp':5,'hp':14,'hy':15,'hr':9,'jaw':4,'cr':9,'R':(-.300,-.270,1.090),'face':{**SH,'browInnerUp':1.,'eyeWideLeft':.8,'eyeWideRight':.8}}
+S3={**SK,'sp':-3,'hp':6,'hy':12,'hr':3,'jaw':10,'cr':12,'R':(-.275,-.300,1.140)}
+KEYS=[(0,GR,ss),(.95,GR,ss),(1.36,WU,ss),(1.55,HI,ein),(1.78,HI,ss),(2.28,WU,ss),(2.50,HI,ein),(2.66,HI,ss),(3.10,GR,ss),(3.40,GR,ss),(3.80,WU,ss),(SLIP[0],HI,ein),(SLIP[1],SL,eout),(CUT-.001,SL,ss),(CUT,FL,ss),(4.78,SK,back),(5.22,S2,ss),(5.36,S2,ss),(5.74,S3,back),(DUR+1,SK,ss)]
 def at(t):
     for (a,p,_),(c,q,e) in zip(KEYS,KEYS[1:]):
         if t<c: return mix(p,q,e((t-a)/(c-a)))
@@ -41,8 +43,8 @@ def apply(b,P,t):
     P.arm('L',V(p['L'])+V((tr,0,.003*br+tr)),p['Lp'],p['Ld'],p['Ln'],p['Lc'],p['Lt'],5); look(P,V(p['eye'])); return p
 def shards():
     rg=random.Random(8); m=mat('shard',(.24,.26,.05),.6); S=[]
-    for i in range(30):
-        bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=5,radius1=rg.uniform(.003,.006),radius2=.0004,depth=rg.uniform(.010,.02)); q=bpy.data.meshes.new('sh'); bm.to_mesh(q); bm.free(); o=obj('shard',q,m); a=rg.uniform(0,6.28); S.append((o,(*HIT,SLIP[0])[i%3],V((math.cos(a)*rg.uniform(.2,.9),-abs(math.sin(a))*rg.uniform(.2,.9),rg.uniform(.7,1.9))),V([rg.uniform(-14,14) for _ in range(3)])))
+    for i in range(48):
+        bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=5,radius1=rg.uniform(.004,.0095),radius2=.0004,depth=rg.uniform(.014,.032)); q=bpy.data.meshes.new('sh'); bm.to_mesh(q); bm.free(); o=obj('shard',q,m); a=rg.uniform(0,6.28); S.append((o,(*HIT,SLIP[0])[i%3],V((math.cos(a)*rg.uniform(.2,.9),-abs(math.sin(a))*rg.uniform(.2,.9),rg.uniform(.7,1.9))),V([rg.uniform(-14,14) for _ in range(3)])))
     return S
 class Scene:
     def __init__(s):
@@ -72,7 +74,7 @@ def shot(S,t,name,w,h,spp,sub=1):
     from PIL import Image
     n=sub if any(a<=t<=c for a,c in FAST) else 1; acc=0
     for j in range(n):
-        tt=t+(j/n)*.5/FPS; S.set(tt if not (t<CUT<=tt) else t); cycles(w,h,max(6,spp//n) if n>1 else spp); bpy.context.scene.cycles.seed=int(t*1000)+j; bpy.context.scene.render.filepath=name+f'.{j}.png'; bpy.ops.render.render(write_still=True); acc=acc+np.asarray(Image.open(name+f'.{j}.png').convert('RGB')).astype('f')**2.2; os.remove(name+f'.{j}.png')
+        tt=t+(j/n)*.5/FPS; S.set(tt if not (t<CUT<=tt) else t); cycles(w,h,max(2,spp//n) if n>1 else spp); bpy.context.scene.cycles.seed=int(t*1000)+j; bpy.context.scene.render.filepath=name+f'.{j}.png'; bpy.ops.render.render(write_still=True); acc=acc+np.asarray(Image.open(name+f'.{j}.png').convert('RGB')).astype('f')**2.2; os.remove(name+f'.{j}.png')
     Image.fromarray(np.uint8(np.clip((acc/n)**(1/2.2)+.5,0,255))).save(name+'.png')
 def gap(S,t):
     S.set(t); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); Mi=S.main.matrix_world.inverted(); T=BVHTree.FromPolygons([v.co for v in S.main.data.vertices],[p.vertices for p in S.main.data.polygons]); K=S.k.matrix_world
