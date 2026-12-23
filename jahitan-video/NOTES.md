@@ -46,3 +46,9 @@ benang. Bila ditarik, dua tepi tu bertemu. Tapi jahitan cuma tolong pegang. Yang
 - `for k in 0 1 2 3; do python lite.py render $k 4 540 960 5 & done` -> `frl/`; measured 26 minutes for the 7 s (about 37 s per frame per core).
 - Procedural texture octaves were most of the cost per sample; `cheap()` limits them.
 - To do for the final: 4 sub-frames still show as layered ghosts on about 11 fast frames (35-37, 58-59, 95-96, 147-150); use 12 there.
+
+## Full film, 37 s (`film/`, `full.html` + `src/full.js`, `blender/film.py`), 24 fps, 891 frames
+- Frames 0-187 opening (Blender), 188-782 inside the skin (Three.js, `PAGE=full.html FPS=24 node tools/shoot.cjs wf 1080 --range 188 783`), 783-890 ending (Blender).
+- Voice: `film/vo.wav` (AI voice supplied by the user). Word times came from a speech-to-text pass; they are in `film/caps.html`, and `MAP` in `src/full.js` ties the scene to them.
+- `film/bed.py` sound, `film/mix.sh` ducking and loudness, `film/assemble.sh` clean plate + captions.
+- Facebook/TikTok ask creators to label realistic AI audio.

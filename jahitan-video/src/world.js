@@ -455,8 +455,10 @@ export function createWorld(canvas, W, HH) {
     [10.4, [1.2, 3.7, 6.9], [0, -.5, -1.3], 47, 0, .45],
     [11.5, [.55, -.55, 3.6], [0, -.95, 0], 40, -.05, .5],
     [12.8, [-.35, -1.0, 3.0], [0, -1.0, 0], 40, -.05, .5],
-    [14.3, [-5.9, 5.1, 16.4], [.12, -1.7, -1.9], 39, -1, .3],
-    [15.0, [-6.3, 5.3, 16.8], [.12, -1.7, -1.9], 39, -1, .3],
+    [14.7, [-2.9, 3.7, 9.6], [0, -1.1, -1.2], 43, -.4, .4],
+    [16.3, [1.0, 4.3, 5.9], [0, -.35, -1.75], 46, -.2, .45],
+    [18.6, [1.25, 3.7, 4.7], [0, -.2, -1.75], 45, -.2, .5],
+    [22.0, [-.55, 3.25, 4.1], [0, -.15, -1.9], 44, -.2, .55],
   ];
   const spl = (() => { // monotone-ish cubic hermite over uneven keys
     const f = KEYS.map(k => [...k[1], ...k[2], k[3], k[4], k[5]]), t = KEYS.map(k => k[0]), n = t.length, m = f.map((_, i) => f[0].map((__, c) => {
@@ -485,12 +487,12 @@ export function createWorld(canvas, W, HH) {
     U.uRingX.value = Math.abs(DJ(ENTRY, 0, 0).x);
 
     for (const th of threads) {
-      const { z, zu, i } = th; const main = i === 0;
+      const { z, zu, i } = th; const main = i === 0; const r1 = s5(15.0 + .16 * i, 15.6 + .16 * i, t), r2 = clamp((t - 15.45 - .16 * i) / .5);
       const t0 = main ? T.tight[0] : T.tight[0] + .05 + .26 * i, k = main ? s5(t0, t0 + .75, t) : s5(t0, t0 + .5, t);
       const draw = main ? 1 : ss(t0 - .55, t0 + .05, t);
-      const vis = main ? t > 4.3 : draw > .001; th.m.visible = vis;
-      const kn = clamp((t - (t0 + (main ? .55 : .38))) / .32); th.knot.visible = kn > 0;
-      if (kn > 0) { const p = ringPt(0, z, 1, zu), q = ringPt(Math.PI * 2 - .22, z, 1, zu); th.knot.position.copy(q).add(V(-.02, .035, main ? .02 : 0)); th.knot.scale.setScalar(Math.max(.001, outBack(kn))); th.knot.rotation.y = i * .7 + (1 - kn) * 2; }
+      const vis = (main ? t > 4.3 : draw > .001) && r1 < .97; th.m.visible = vis;
+      const kn = clamp((t - (t0 + (main ? .55 : .38))) / .32); th.knot.visible = kn > 0 && r2 < 1;
+      if (kn > 0) { const p = ringPt(0, z, 1, zu), q = ringPt(Math.PI * 2 - .22, z, 1, zu); th.knot.position.copy(q).add(V(-.02, .035, main ? .02 : 0)); th.knot.scale.setScalar(Math.max(.001, outBack(kn))); th.knot.rotation.y = i * .7 + (1 - kn) * 2 + r2 * 3; th.knot.position.y += 4.5 * r2 * r2; th.knot.position.x += .8 * r2 * r2; }
       if (!vis) continue;
       const pts = [];
       if (main) {
@@ -498,13 +500,13 @@ export function createWorld(canvas, W, HH) {
         const close = ss(T.needleTop + .2, T.tight[0] + .1, t);
         const tipPhi = lerp(head - NL * 1.0, Math.PI * 2, close), LT = lerp(6.5, .02, ss(T.needleTop + .2, T.tight[0] + .25, t));
         const nI = Math.round(SEG * .72);
-        const st = Math.max(tipPhi, -1.2), e0 = Math.min(0, st);
+        const st = Math.max(tipPhi, -1.2), e0 = lerp(Math.min(0, st), st, r1);
         const off = V(needle.position.x, needle.position.y - RING_Y, needle.position.z - .055).multiplyScalar(t < T.needleTop - .12 ? 1 : 0);
         for (let j = 0; j <= nI; j++) { const phi = lerp(st, e0, j / nI); const p = ringPt(phi, z, k, zu); if (phi < 0) p.y = RING_Y - RING_R * Math.sin(phi); p.addScaledVector(off, 1); pts.push(p); }
         const a = pts[nI].clone(), ang = Math.max(0, -e0);
         const dir = V(-Math.sin(-ang) * 0 - .1 - Math.sin(ang) * -.75, 1, .05).normalize();
         for (let j = 1; j <= SEG - nI; j++) { const u = j / (SEG - nI) * LT; pts.push(V(a.x + dir.x * u - .16 * u * u * .55 + .10 * Math.sin(u * 1.7 - t * 2.4) * Math.min(1, u * .8), a.y + dir.y * u - .035 * u * u, a.z + .12 * u + .12 * Math.sin(u * 1.3 + t * 1.7) * Math.min(1, u * .8))); }
-      } else for (let j = 0; j <= SEG; j++) pts.push(ringPt(lerp(Math.PI * .8, Math.PI * .8 + (Math.PI * 1.4) * draw, j / SEG), z, k, zu));
+      } else for (let j = 0; j <= SEG; j++) pts.push(ringPt(lerp(Math.PI * (.8 + 1.0 * r1), Math.PI * .8 + (Math.PI * 1.4) * draw, j / SEG), z, k, zu));
       setThread(th.m, pts, .05);
     }
 
