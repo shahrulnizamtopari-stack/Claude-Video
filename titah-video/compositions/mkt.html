@@ -1,0 +1,48 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="mkt" data-width="1080" data-height="1920" data-start="0" data-duration="5.173">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="mkt-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mkt-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="mkt-cam" data-layout-allow-overflow><div class="bg" id="mkt-bg"><div class="plate" id="mkt-bk"><video id="mkt-vid1" class="clip" src="assets/clips/mkt.mp4" muted playsinline data-start="0" data-duration="5.24" data-track-index="0" data-layout-ignore style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video></div></div>
+<div class="a" id="mkt-t2-w" style="left:76px;top:306px"><span class="tag" id="mkt-t2" style="background:#F0F2EF;color:#0F1111">FAKTA</span></div>
+<div class="a src" id="mkt-s3" style="left:76px;top:368px">SUMBER: FMT, 21 DAN 24 DIS 2026</div>
+<div class="a an" id="mkt-h4" style="top:418px;left:76px;font-size:136px;color:#F0F2EF">MAJLIS KERJA</div>
+<div class="a an" id="mkt-h5" style="top:572px;left:76px;font-size:136px;color:#F0F2EF">TERTINGGI UMNO</div>
+<div class="a an" id="mkt-h6" style="top:418px;left:76px;font-size:136px;color:#F0F2EF">SEBULAT SUARA</div>
+<div class="a" id="mkt-b7-w" style="top:572px;left:76px"><span class="an box" id="mkt-b7" style="font-size:140px">TOLAK SEMUA</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#mkt-t2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.167,ease:"power2.out"},0.08);
+tl.fromTo("#mkt-s3",{opacity:0},{opacity:1,duration:0.2,ease:"power3.out"},0.23);
+tl.fromTo("#mkt-h4",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.32);
+tl.fromTo("#mkt-h5",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.12);
+tl.to("#mkt-h4",{opacity:0,duration:0.100},2.12);
+tl.to("#mkt-h5",{opacity:0,duration:0.100},2.12);
+tl.fromTo("#mkt-h6",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},2.18);
+tl.fromTo("#mkt-b7",{opacity:0},{opacity:1,duration:0.067,ease:"none"},3.1);
+tl.fromTo("#mkt-b7",{scale:1.28},{scale:1,duration:0.133,ease:"power3.out"},3.1);
+tl.fromTo("#mkt-cam",{y:1920},{y:0,duration:0.233,ease:"power3.out"},0);tl.fromTo("#mkt-gb",{attr:{stdDeviation:"0 46"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},0.000);tl.set("#mkt-cam",{filter:"url(#mkt-mb)"},0.000);tl.set("#mkt-cam",{filter:"none"},0.233);
+tl.fromTo("#mkt-cam",{x:0},{x:-1080,duration:0.233,ease:"power3.out",immediateRender:false},4.940);tl.fromTo("#mkt-gb",{attr:{stdDeviation:"46 0"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},4.940);tl.set("#mkt-cam",{filter:"url(#mkt-mb)"},4.940);tl.set("#mkt-cam",{filter:"none"},5.173);
+window.__timelines["mkt"]=tl;})();</script>
+</template>

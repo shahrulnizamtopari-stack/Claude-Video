@@ -1,0 +1,37 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="masalah" data-width="1080" data-height="1920" data-start="0" data-duration="2.293">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="masalah-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="masalah-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="masalah-cam" data-layout-allow-overflow><div class="bg" id="masalah-bg"><div class="plate" id="masalah-bk"><div class="plate" id="masalah-flat1" data-layout-ignore style="background:radial-gradient(ellipse 75% 48% at 50% 42%,rgba(120,28,20,.42),transparent 72%)"></div></div></div>
+<div class="a an" id="masalah-h2" style="top:440px;left:0;right:0;text-align:center;font-size:184px;color:#F0F2EF">MASALAHNYA</div>
+<div class="a paper" id="masalah-cal3" style="left:270px;top:760px;width:540px;height:600px;overflow:hidden;text-align:center"><div class="an" style="background:#EF331F;color:#F0F2EF;font-size:70px;padding:16px 0 20px">DISEMBER 2026</div><div class="an" style="font-size:330px;line-height:1.05;margin-top:-6px">21</div><div class="an" style="font-size:78px;color:#EF331F;line-height:1.0">ISNIN</div></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#masalah-h2",{opacity:0},{opacity:1,duration:0.067,ease:"none"},0.04);
+tl.fromTo("#masalah-h2",{scale:1.28},{scale:1,duration:0.133,ease:"power3.out"},0.04);
+tl.fromTo("#masalah-cal3",{opacity:0,y:60},{opacity:1,y:0,duration:0.267,ease:"power3.out"},1.04);
+tl.fromTo("#masalah-cam",{y:0},{y:-1920,duration:0.233,ease:"power3.out",immediateRender:false},2.060);tl.fromTo("#masalah-gb",{attr:{stdDeviation:"0 46"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},2.060);tl.set("#masalah-cam",{filter:"url(#masalah-mb)"},2.060);tl.set("#masalah-cam",{filter:"none"},2.293);
+window.__timelines["masalah"]=tl;})();</script>
+</template>

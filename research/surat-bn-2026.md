@@ -6,3 +6,8 @@
 - 5 timbalan: Shamsul Anuar Nasarah, Ahmad Maslan, Abd Rahman Mohamad, Shahar Abdullah, Mohamad Alamin.
 - Petikan: usaha memecah-belahkan pimpinan UMNO melalui rombakan Kabinet "telah gagal"; "majoriti 126 kerusi yang didakwa ... 40 daripada datang daripada blok terbesar DAP". Dakwaan Asyraf, dilabel begitu dalam video.
 - Belum tahu: siapa isi jawatan kosong. Dua ayat akhir skrip ialah soalan, bukan fakta.
+
+## Sambungan: titah 24 Disember 2026 (`titah-video/`)
+- Istana Negara: YDPA berkenan menerima senarai nama menteri dan timbalan menteri yang berhasrat meletak jawatan, dan menitahkan semua menteri serta timbalan menteri kekal dalam pentadbiran, demi kestabilan dan kelangsungan. Titah itu "membolehkan kerajaan meneruskan penggal pentadbiran sehingga tamat tempoh". Sumber: FMT, The Star, Malay Mail, Media Selangor (24 Dis).
+- MKT UMNO, Isnin 21 Dis: sebulat suara keluar kerajaan perpaduan dan tolak semua jawatan Kabinet serta lantikan politik (FMT).
+- Belum ada jawapan rasmi Zahid atau Asyraf terhadap titah ketika film disiapkan; Ahmad Maslan akan mengulas selepas mereka (FMT, 24 Dis).

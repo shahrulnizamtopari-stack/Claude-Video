@@ -117,6 +117,10 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
 - Always check the sound of the last 3 s: the mix must not go silent when the voiceover ends (`mix.sh` pads the voice for this).
 - **3D cabinet set** (`surat-video/three/scene.html`): letters piling in an in-tray, 12 chairs on tiers that turn away, four named standees,
   hourglass, block and wedge, 126-seat hemicycle with a coloured block, question cubes, surprise box. Reuse for reshuffles, votes and party splits.
+- **Two-colour light: red = party, gold = royal decree** (`titah-video/three/scene.html`, `mood(k)`): same cabinet set plus palace statement on an easel, name list,
+  turning gears, rubber stamp on an offer sheet, two direction signs, empty rostrum with microphones. Never use the King's photo as a prop: palace photo, document and real headlines only.
+- **Hook on frame 0:** call `s.js.clear()` right after the first `box`/`head` so the text is fully visible in the very first frame (Facebook shows it as the still).
+- **`tools/shoot3d.cjs` stops at once** when the scene has a script error (it used to wait 60 s). Keep signs and props at least 5 % away from the frame edge.
 - `tools/standee.py … "erase:x,y x,y …"` removes flags or other people left in a cut-out (coordinates in output pixels). Never touch the face.
 - `wa("word")` in `shuhaily-video/tools/build.py` finds a word inside the current scene, so repeated words need no count.
 - Look at the frame edges: a piece parked off-screen showed as a white line when the camera drifted.
