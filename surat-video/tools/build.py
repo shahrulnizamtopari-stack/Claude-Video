@@ -17,7 +17,7 @@ E = [4.70, 11.15, 16.10, 20.55, 25.38, 30.04, 38.05, 45.95, 52.02]
 # 1. the letters
 s = f.scene("meja", 0); shot(s, "meja", E[0]); a = s.head("ANWAR NAK", 0, 76, 330, 150); b = s.box("TUNGGU SURAT?", w("tunggu"), 76, 510, 150); swap(s, 1.34, a, b)
 for k in range(11): s.cue("paper", round(1.52 + k * 2.5 / 11, 3), 1.1)
-s.box("12 SURAT", w("12"), 76, 330, 210, mode="slam"); s.head("DAH DISERAHKAN", w("dah"), 76, 604, 128); s.cue("stamp", 4.02, 1.2)
+s.box("12 SURAT", w("12"), 76, 318, 180, mode="slam"); s.head("DAH DISERAHKAN", w("dah"), 76, 540, 104); s.cue("stamp", 4.02, 1.2)
 # 2. seven and five
 s = f.scene("kerusi", E[0], "push-up"); shot(s, "kerusi", E[1]); a = s.head("7 MENTERI", .1, 76, 330, 180); b = s.box("5 TIMBALAN MENTERI", wa("Lima"), 76, 545, 112); c = s.pill("SEMUA WAKIL BARISAN NASIONAL", wa("Barisan"), 76, 715, "w", size=36); s.cue("impact", s.at(5.52), .6); s.cue("impact", s.at(6.22), .6)
 swap(s, wa("menyatakan") - .06, a, b, c); s.head("PENDIRIAN MEREKA", wa("menyatakan") + .1, 76, 340, 126); s.box("RASMI", wa("rasmi"), 76, 500, 190, mode="slam")
@@ -38,7 +38,7 @@ s = f.scene("malam", E[4], "push-left"); s.flat(glow=True); s.pill("MALAM TADI",
 s.cards([dict(x=60, y=640, w=960, t=wa("tampil"), img="fmt.jpg"), dict(x=60, y=1050, w=960, t=wa("satu"), img="utusan.jpg", under=wa("cukup"), line=(22, 222, 830))]); s.box("CUKUP TAJAM", wa("cukup") + .15, 0, 1390, 150, align="c", mode="slam")
 # 7. the block does not split (his claim)
 s = f.scene("baji", E[5], "push-up"); shot(s, "baji", E[6]); s.tag("DAKWAAN", "ASYRAF WAJDI, SETIAUSAHA AGUNG UMNO"); a = s.head("ASYRAF WAJDI", wa("Asyraf"), 76, 456, 160); swap(s, wa("cubaan") - .08, a)
-a = s.head("CUBAAN MEMECAH", wa("cubaan") + .06, 76, 448, 104); b = s.head("PIMPINAN UMNO", wa("kepimpinan"), 76, 562, 104); swap(s, wa("telah") - .04, a, b); s.box("TELAH GAGAL", wa("gagal") - .06, 76, 470, 180, mode="slam")
+a = s.head("CUBAAN MEMECAH", wa("cubaan") + .06, 76, 442, 86); b = s.head("PIMPINAN UMNO", wa("kepimpinan"), 76, 534, 86); swap(s, wa("telah") - .04, a, b); s.box("TELAH GAGAL", wa("gagal") - .06, 76, 470, 180, mode="slam")
 for t in (33.8, 35.55, 36.62): s.cue("impact", s.at(t), .8)
 s.cue("stamp", s.at(38.0) - .02, .9)
 # 8. 40 of 126
