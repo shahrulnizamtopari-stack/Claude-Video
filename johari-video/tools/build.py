@@ -28,7 +28,7 @@ s.head("JUNJUNG TITAH AGONG", wa("menjunjung"), 76, 418, 104); s.box("TERUS BERK
 # 5. two positions
 s = f.scene("beza", E[3], "push-up"); shot(s, "beza", E[4]); s.head("SETIAUSAHA AGUNG UMNO", wa("Setiausaha"), 76, 318, 96); s.cue("impact", s.at(17.88), .9); s.box("PENDIRIAN BERBEZA", s.at(20.0), 76, 454, 122, mode="slam"); s.cue("stamp", s.at(20.04), 1.2)
 # 6. twelve letters
-s = f.scene("surat", E[4], "push-left"); shot(s, "surat", E[5]); s.tag("KENYATAAN", SRC, y=306); a = s.head("7 MENTERI", wa("tujuh"), 76, 414, 128); b = s.box("5 TIMBALAN MENTERI", wa("lima"), 76, 560, 96)
+s = f.scene("surat", E[4], "push-left"); shot(s, "surat", E[5]); s.tag("KENYATAAN", SRC, y=306); z = s.head("MENURUT ASYRAF", wa("Asyraf") - .2, 76, 414, 128); swap(s, wa("tujuh") - .14, z); a = s.head("7 MENTERI", wa("tujuh"), 76, 414, 128); b = s.box("5 TIMBALAN MENTERI", wa("lima"), 76, 560, 96)
 for k in range(7): s.cue("paper", s.at(22.34 + k * .07), .6)
 for k in range(5): s.cue("paper", s.at(23.38 + k * .08), .6)
 swap(s, wa("menyerahkan") - .1, a, b); s.head("SURAT RASMI", wa("menyerahkan"), 76, 414, 140); s.box("SUDAH DISERAH", wa("rasmi"), 76, 570, 116, hit=True); s.cue("impact", s.at(26.3), .7); s.cue("whoosh", s.at(27.0), .6)
