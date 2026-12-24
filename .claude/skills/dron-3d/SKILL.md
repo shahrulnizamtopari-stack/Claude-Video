@@ -89,6 +89,9 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
    a cable with peeled layers and light pulses, cable ship, cargo ship, trawler and net, anchor and chain, shark, fish, and a globe with routes and a coil.
    Put the sea bed on layer 1 so it stays out of the water reflection.
    **"Not this":** `cross(t, point, r, t0, t1)` draws a red cross over a 3D point.
+   **Tunnels, caves and machines underground (`mrt-video/`):** its own section wall (soil over limestone) with `CAVES` that open one by one, hold water, and fill up (`fillU`: level, tone, hot);
+   a road that falls into a hollow (`voidTop` / `voidLow`, slabs, grains); half tubes with `trough()`; a tunnel boring machine that opens up by discarding z > 0 (`cutX`), puts in wall
+   pieces and pushes itself forward; a shophouse opened like a doll's house; two roads compared from above. Label an invented accident "Contoh" and rewind it with `blink`.
 4. **Camera.** `drone([{ t, see, turn, tilt, fill, lens }])`. Say *what must be seen* (`box3(x0,x1,y0,y1,z0,z1)`); the distance is worked out so
    nothing is cut off and the subject sits above the caption. A shot every 2-3 s, `turn` changing 15-40° each time.
 5. **update(t)** sets every object from t alone: `size(obj, grow(t, at))`, `shrink`, `ramp`, `shake`, `flash(mat, t, [[at, colour]])`, `bend(mesh, fn)` (needs a

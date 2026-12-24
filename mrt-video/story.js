@@ -12,7 +12,7 @@ const T = {
   so: say('jadi'), build: say('cipta'), machine: say('mesin'), first: say('pertama'), tall: say('tinggi'), house: say('rumah'), front: say('depan'), back: say('belakang'), fix: say('pasang'), ring: say('gelang'), push: say('tolak'), go: say('gerak'),
   secret: say('rahsia'), mud: say('lumpur'), hold: say('tahan'), plug: say('sumbat'), result: say('hasilnya'), holes: say('lubang'), down: say('turun'), num: say('sembilan'), end: say('jadi', 2), under: say('bawah', 3), sleep: say('berani'),
 };
-const BACK = T.so + 0.06;                       // the example is rewound here
+const BACK = T.so + 0.24;                       // the example is rewound here
 
 // 2. WORLD.  G = street, Y0 = axis of the machine, Y1 = axis of the finished tunnel below it.
 const G = 3, R = 3.31, Y0 = G - 11.5, Y1 = Y0 - 8.6, HOLE = 27, RW = 1.6;
@@ -191,7 +191,7 @@ drone([
   { t: T.hole + 0.15, see: B(20, 34, Y0 + 0.5, G + 4, -6, 0), turn: 18, tilt: 15, fill: 1 },
   { t: T.machine, see: B(5.5, 12.5, Y0 - 3.4, Y0 + 3.4), turn: 50, tilt: 5, fill: 0.98 },
   { t: T.first + 0.5, see: B(4, 12.8, Y0 - 3.4, Y0 + 3.4), turn: 38, tilt: 7, fill: 0.95 },
-  { t: T.house + 0.4, see: B(4, 28, Y0 - 3.6, Y0 + 5.4, -2, 10), turn: 17, tilt: 5, fill: 1 },
+  { t: T.house, see: B(4, 28.6, Y0 - 3.6, Y0 + 5.4, -2, 10), turn: 17, tilt: 5, fill: 1 },
   { t: T.front + 0.6, see: B(8.5, 14.2, Y0 - 3.4, Y0 + 3.4), turn: 46, tilt: 5, fill: 1 },
   { t: T.fix + 0.2, see: B(5, 14, Y0 - 3.4, Y0 + 3.4), turn: -30, tilt: 6, fill: 1 },
   { t: T.ring + 0.1, see: B(6.5, 12.5, Y0 - 3.4, Y0 + 3.4), turn: -44, tilt: 7, fill: 1 },
