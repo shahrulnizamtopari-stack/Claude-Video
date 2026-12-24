@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#lm-prog { position:absolute; left:0; top:0; width:1080px; height:9px; background:#EF331F; z-index:90; }
+#lm-topic { position:absolute; left:76px; top:232px; font:700 28px "DM Sans"; letter-spacing:.17em; color:#E4E7E5; z-index:90; }
+#lm-topic i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#lm-brand { position:absolute; right:76px; top:220px; font:400 40px "Anton"; color:#F0F2EF; z-index:90; }
+#lm-foot { position:absolute; left:0; right:0; bottom:0; height:500px; background:linear-gradient(transparent,rgba(0,0,0,.82)); z-index:80; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="58.5" data-width="1080" data-height="1920" data-fps="30">
+<div id="meja" data-composition-id="meja" data-composition-src="compositions/meja.html" data-start="0" data-duration="4.933" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+<div id="kerusi" data-composition-id="kerusi" data-composition-src="compositions/kerusi.html" data-start="4.7" data-duration="6.683" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+<div id="barisan" data-composition-id="barisan" data-composition-src="compositions/barisan.html" data-start="11.15" data-duration="5.183" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+<div id="jam" data-composition-id="jam" data-composition-src="compositions/jam.html" data-start="16.1" data-duration="4.45" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+<div id="setuju" data-composition-id="setuju" data-composition-src="compositions/setuju.html" data-start="20.55" data-duration="5.063" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+<div id="malam" data-composition-id="malam" data-composition-src="compositions/malam.html" data-start="25.38" data-duration="4.893" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+<div id="baji" data-composition-id="baji" data-composition-src="compositions/baji.html" data-start="30.04" data-duration="8.243" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+<div id="parlimen" data-composition-id="parlimen" data-composition-src="compositions/parlimen.html" data-start="38.05" data-duration="8.133" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+<div id="kosong" data-composition-id="kosong" data-composition-src="compositions/kosong.html" data-start="45.95" data-duration="6.07" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+<div id="kotak" data-composition-id="kotak" data-composition-src="compositions/kotak.html" data-start="52.02" data-duration="6.48" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+<div id="lm-foot" data-layout-ignore></div>
+<div id="lm-prog" data-layout-ignore></div>
+<div id="lm-topic"><i></i>KABINET MALAYSIA</div>
+<div id="lm-brand">24 DISEMBER 2026</div>
+<audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="55.84" data-track-index="4" data-volume="1"></audio>
+<audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="58.5" data-track-index="5" data-volume="0.8"></audio>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="58.5" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>const tl=gsap.timeline({paused:true});
+tl.fromTo("#lm-prog",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:58.5,ease:"none"},0);
+window.__timelines["main"]=tl;</script>
+</body></html>

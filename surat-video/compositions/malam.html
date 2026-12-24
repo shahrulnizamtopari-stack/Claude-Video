@@ -1,0 +1,46 @@
+<template>
+<style>
+@font-face { font-family:"Anton"; src:url("assets/fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family:"DM Sans"; font-weight:700; src:url("assets/fonts/DMSans-700.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:600; src:url("assets/fonts/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+
+#root { position:absolute; inset:0; color:#F0F2EF; font-family:"DM Sans",sans-serif; overflow:hidden; }
+#root .cam, #root .bg, #root .plate { position:absolute; inset:0; }
+#root .bg { background:#0F1111; overflow:hidden; }
+#root .plate img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+#root .a { position:absolute; }
+#root .an { font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; line-height:1.14; white-space:nowrap; }
+#root .bc { font-family:"Barlow Condensed",sans-serif; font-weight:600; }
+#root .kick { font-size:28px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; color:#D5D8D6; white-space:nowrap; }
+#root .kick i { display:inline-block; width:6px; height:28px; background:#EF331F; margin-right:16px; vertical-align:-4px; }
+#root .box { display:inline-block; background:#EF331F; color:#F0F2EF; border-radius:6px; padding:.03em .16em .05em; }
+#root .pill { display:inline-block; font-size:29px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; border-radius:6px; padding:9px 20px 10px; white-space:nowrap; }
+#root .pw { background:#F0F2EF; color:#0F1111; } #root .pr { background:#EF331F; color:#F0F2EF; } #root .pd { background:rgba(10,12,12,.82); color:#F0F2EF; }
+#root .tag { display:inline-block; font:700 33px "Barlow Condensed"; letter-spacing:.07em; padding:6px 15px 7px; border-radius:3px; white-space:nowrap; border:3px solid transparent; }
+#root .src { font:600 28px "Barlow Condensed"; letter-spacing:.05em; color:#B4BABA; white-space:nowrap; text-transform:uppercase; }
+#root .paper { background:#F4F2EC; color:#15181A; border-radius:8px; box-shadow:0 26px 70px rgba(0,0,0,.6); }
+#root .stamp { font-family:"Anton"; text-transform:uppercase; line-height:1.1; white-space:nowrap; border:8px solid; border-radius:6px; padding:6px 26px 10px; }
+</style>
+<div id="root" data-composition-id="malam" data-width="1080" data-height="1920" data-start="0" data-duration="4.893">
+<svg class="a" width="0" height="0" data-layout-ignore><filter id="malam-mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="malam-gb" stdDeviation="0 0"/></filter></svg>
+<div class="cam" id="malam-cam" data-layout-allow-overflow><div class="bg" id="malam-bg"><div class="plate" id="malam-bk"><div class="plate" id="malam-flat1" data-layout-ignore style="background:radial-gradient(ellipse 75% 48% at 50% 42%,rgba(120,28,20,.42),transparent 72%)"></div></div></div>
+<div class="a" id="malam-p2-w" style="top:320px;left:76px"><span class="pill pr" id="malam-p2" style="font-size:40px">MALAM TADI</span></div>
+<div class="a an" id="malam-h3" style="top:410px;left:76px;font-size:160px;color:#F0F2EF">UMNO TAMPIL</div>
+<div class="a paper" id="malam-card4" style="left:60px;top:640px;width:960px"><img src="assets/img/fmt.jpg" alt="" style="width:960px;display:block;border-radius:8px"></div>
+<div class="a paper" id="malam-card5" style="left:60px;top:1050px;width:960px"><img src="assets/img/utusan.jpg" alt="" style="width:960px;display:block;border-radius:8px"></div>
+<div class="a" id="malam-card5u" style="left:82px;top:1272px;width:830px;height:7px;background:#EF331F"></div>
+<div class="a" id="malam-b6-w" style="top:1390px;left:0;right:0;text-align:center"><span class="an box" id="malam-b6" style="font-size:150px">CUKUP TAJAM</span></div>
+</div></div>
+<script>(function(){const tl=gsap.timeline({paused:true});
+tl.fromTo("#malam-p2",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.233,ease:"power2.out"},0.46);
+tl.fromTo("#malam-h3",{opacity:0,y:28},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.54);
+tl.fromTo("#malam-card4",{opacity:0,y:40},{opacity:1,y:0,duration:0.233,ease:"power3.out"},1.78);
+tl.fromTo("#malam-card5",{opacity:0,y:40},{opacity:1,y:0,duration:0.233,ease:"power3.out"},2.46);
+tl.fromTo("#malam-card5u",{clipPath:"inset(-4% 100% -4% -1%)"},{clipPath:"inset(-4% -1% -4% -1%)",duration:0.267,ease:"power2.out"},3.56);
+tl.fromTo("#malam-b6",{opacity:0},{opacity:1,duration:0.067,ease:"none"},3.71);
+tl.fromTo("#malam-b6",{scale:1.28},{scale:1,duration:0.133,ease:"power3.out"},3.71);
+tl.fromTo("#malam-cam",{x:1080},{x:0,duration:0.233,ease:"power3.out"},0);tl.fromTo("#malam-gb",{attr:{stdDeviation:"46 0"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},0.000);tl.set("#malam-cam",{filter:"url(#malam-mb)"},0.000);tl.set("#malam-cam",{filter:"none"},0.233);
+tl.fromTo("#malam-cam",{y:0},{y:-1920,duration:0.233,ease:"power3.out",immediateRender:false},4.660);tl.fromTo("#malam-gb",{attr:{stdDeviation:"0 46"}},{attr:{stdDeviation:"0 0"},duration:0.233,ease:"power3.out",immediateRender:false},4.660);tl.set("#malam-cam",{filter:"url(#malam-mb)"},4.660);tl.set("#malam-cam",{filter:"none"},4.893);
+window.__timelines["malam"]=tl;})();</script>
+</template>

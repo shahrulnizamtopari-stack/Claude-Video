@@ -25,7 +25,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
 - **LABEL MERAH** (near-black, huge white words + one red box, no subtitles, scales / stamps / highlighted documents, FAKTA vs DAKWAAN
   tags, whoosh and thump sound): when the user says "label merah", "style label merah" or "macam video PH main politik label tu", use the
-  `label-merah-style` skill (`.claude/skills/label-merah-style/SKILL.md`). Reference project: `label-merah-demo/`; best films: `mahathir-anwar-video/` (3D board-game pieces), `shuhaily-video/` (3D office set, running court case).
+  `label-merah-style` skill (`.claude/skills/label-merah-style/SKILL.md`). Reference project: `label-merah-demo/`; best films: `mahathir-anwar-video/` (3D board-game pieces), `shuhaily-video/` (3D office set, running court case), `surat-video/` (3D cabinet set, fitted music).
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

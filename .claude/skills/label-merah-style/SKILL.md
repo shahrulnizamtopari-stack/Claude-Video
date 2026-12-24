@@ -115,6 +115,9 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
   lay each hit on a cut or landing, splice on the grid, stretch at most 6 %, use the bare tail for the quote and the ending. Then `tools/mix.sh`, no re-render.
   Target in the speech band: music 12 to 15 dB under the voice, about 20 under a key quote. Track files stay in `assets/music-src/` (gitignored).
 - Always check the sound of the last 3 s: the mix must not go silent when the voiceover ends (`mix.sh` pads the voice for this).
+- **3D cabinet set** (`surat-video/three/scene.html`): letters piling in an in-tray, 12 chairs on tiers that turn away, four named standees,
+  hourglass, block and wedge, 126-seat hemicycle with a coloured block, question cubes, surprise box. Reuse for reshuffles, votes and party splits.
+- `tools/standee.py … "erase:x,y x,y …"` removes flags or other people left in a cut-out (coordinates in output pixels). Never touch the face.
 - `wa("word")` in `shuhaily-video/tools/build.py` finds a word inside the current scene, so repeated words need no count.
 - Look at the frame edges: a piece parked off-screen showed as a white line when the camera drifted.
 
