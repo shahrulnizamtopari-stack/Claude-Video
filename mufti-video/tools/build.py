@@ -85,7 +85,7 @@ S["aliran"] = dict(css="", html='<div class="kick">TAKRIF DALAM RUU</div><div cl
     f'<svg style="position:absolute;left:0;top:576px;overflow:visible" width="1080" height="114"><path id="al-l" d="M540 0V52M540 52H290V114M540 52H790V114" stroke="{BLUE2}" stroke-width="7" fill="none" pathLength="1" stroke-dasharray="1 1"/></svg>'
     + tile(1, 60, 1, "Asyairah") + tile(2, 560, 2, "Maturidiah") + '<div class="note" id="al-n" style="top:1110px;font-size:32px">Fiqah: mazhab Syafie, dengan menghormati<br>tiga mazhab lain</div>',
 js=pop("#al-h", L("aliran", 13.74), 1.6) + f'tl.fromTo("#al-l",{{strokeDashoffset:1}},{{strokeDashoffset:0,duration:.55,ease:"power2.inOut"}},{L("aliran",15.35)});\n'
-   + pop("#al-t1", L("aliran", 16.22), 1.3) + pop("#al-t2", L("aliran", 17.12), 1.3) + rise("#al-n", L("aliran", 17.4), 30))
+   + pop("#al-t1", L("aliran", 16.22), 1.3) + pop("#al-t2", L("aliran", 17.12), 1.3) + rise("#al-n", L("aliran", 14.35), 30))
 
 # 05 SOKONG: states light up on the globe (assets/world.js), counter in step
 F0, FS = 18.95, .2
@@ -101,7 +101,7 @@ S["maza"] = dict(css="", html='<div class="kick">SUARA YANG MEMBANTAH</div>'
     f'<div id="mz-p" style="position:absolute;left:60px;top:420px;width:500px;height:590px;border-radius:36px;overflow:hidden;border:7px solid {RED};box-shadow:0 0 90px rgba(229,72,77,.6);clip-path:inset(0 round 36px)"><img id="mz-i" src="../assets/photos/maza-tall.jpg" style="display:block;width:100%;height:100%;object-fit:cover"></div>'
     '<div id="mz-n" style="position:absolute;left:60px;top:1060px;font:900 132px Inter;line-height:1;letter-spacing:-5px;text-shadow:0 6px 40px #000">Dr MAZA</div>'
     '<div id="mz-t" style="position:absolute;left:60px;top:1226px"><span class="pill pr" style="font-size:40px">MUFTI PERLIS</span></div>'
-    '<div style="position:absolute;left:64px;top:1330px;font:700 24px Inter;line-height:1;color:#a3abc4;text-shadow:0 2px 10px #000">Foto: Mohd Hafizuddin Husin / Flickr</div>',
+    '<div style="position:absolute;left:64px;top:1330px;font:700 28px Inter;line-height:1;color:#a3abc4;text-shadow:0 2px 10px #000">Foto: Mohd Hafizuddin Husin / Flickr</div>',
 js=hide("#mz-p") + f'tl.fromTo("#mz-p",{{opacity:0,x:-260,rotation:-7}},{{opacity:1,x:0,rotation:-2,duration:.42,ease:"back.out(1.5)",immediateRender:false}},{L("maza",24.35)});\n'
    + 'tl.fromTo("#mz-i",{scale:1.02},{scale:1.13,duration:3,ease:"none"},0);\n' + rise("#mz-t", L("maza", 24.05), 40, .3) + pop("#mz-n", L("maza", 25.25), 1.35) + shake("#maza-cam", L("maza", 26.26), 13, 9))
 
@@ -126,11 +126,11 @@ js='tl.fromTo(".lc",{scale:.2,opacity:0,transformOrigin:"50% 50%"},{scale:1,opac
 S["titah"] = dict(css="", html='<div class="kick">TITAH · JULAI 2024</div><div id="ti-a" style="position:absolute;inset:0">'
     + portrait("ti-por", "raja-sq", 74, 440, 480, ring="#eef0ff") +
     '<div style="position:absolute;left:70px;top:1010px;font:900 112px Inter;line-height:1;letter-spacing:-4px;text-shadow:0 6px 40px #000">Raja Perlis</div><div style="position:absolute;left:74px;top:1144px;font:700 38px Inter;line-height:1.35;color:#d5daee;text-shadow:0 2px 16px #000">Tuanku Syed Sirajuddin<br>Jamalullail</div>'
-    '<div style="position:absolute;left:76px;top:1290px;font:700 24px Inter;line-height:1;color:#a3abc4;text-shadow:0 2px 10px #000">Foto: Kedutaan AS Kuala Lumpur, 2018</div></div>'
+    '<div style="position:absolute;left:76px;top:1290px;font:700 28px Inter;line-height:1;color:#a3abc4;text-shadow:0 2px 10px #000">Foto: Kedutaan AS Kuala Lumpur, 2018</div></div>'
     '<div id="ti-b" class="c" style="top:384px"><span class="pill pw" style="font-size:42px">MAJLIS RAJA-RAJA</span></div>'
     '<div class="glass" id="ti-c" style="left:70px;top:1010px;width:940px;height:390px;border-color:rgba(255,255,255,.4)">' + portrait("ti-s", "raja-sq", 40, 44, 150, ring="#eef0ff", glow=False)
     + '<div style="position:absolute;left:226px;top:46px;right:34px;font:900 47px Inter;line-height:1.3;letter-spacing:-1px">Baginda <span id="ti-k" style="background:linear-gradient(#fff,#fff) no-repeat 0 0/0% 100%;padding:0 12px;border-radius:8px">tidak berkenan</span> nama Majlis Raja-Raja digunakan untuk menyokong RUU ini</div>'
-    '<div style="position:absolute;left:226px;bottom:36px;font:700 26px Inter;line-height:1;color:#a3abc4">Ringkasan titah · Sinar Harian, 10 Julai 2024</div></div>',
+    '<div style="position:absolute;left:226px;bottom:36px;font:700 28px Inter;line-height:1;color:#a3abc4">Ringkasan titah · Sinar Harian, 10 Julai 2024</div></div>',
 js=hide("#ti-a") + f'tl.fromTo("#ti-a",{{opacity:0,y:50}},{{opacity:1,y:0,duration:.6,ease:"power2.out",immediateRender:false}},{L("titah",32.1)});\n' + out("#ti-a", L("titah", 33.95), .3)
    + rise("#ti-c", L("titah", 33.98), 90, .55) + f'tl.fromTo("#ti-k",{{backgroundSize:"0% 100%",color:"#eef0ff"}},{{backgroundSize:"100% 100%",color:"#0a0f1f",duration:.55,ease:"power1.inOut"}},{L("titah",34.35)});\n'
    + rise("#ti-b", L("titah", 35.45), 30, .5))
