@@ -120,6 +120,10 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
 - **Two-colour light: red = party, gold = royal decree** (`titah-video/three/scene.html`, `mood(k)`): same cabinet set plus palace statement on an easel, name list,
   turning gears, rubber stamp on an offer sheet, two direction signs, empty rostrum with microphones. Never use the King's photo as a prop: palace photo, document and real headlines only.
 - **Hook on frame 0:** call `s.js.clear()` right after the first `box`/`head` so the text is fully visible in the very first frame (Facebook shows it as the still).
+- **Unproven claims about a politician's family** (`mara-video/`): the relative is a plain grey pawn, no name, face or exam result, in the film, caption or cover. Tag the claim
+  DAKWAAN with "belum disahkan", tag the narrator's opinion KOMENTAR, and do not quote a rule or grade that no official document confirms.
+- **Red = claims and suits, blue = facts and answers** (`mara-video/three/scene.html`): writ, phones with blank comment lines, folder, chairman's plinth, stamp, money, balance that weighs two words.
+- **Long 3D clips:** split one shot into 2-3 time ranges, render them side by side, join with ffmpeg concat; count the frames of every clip before the final render.
 - **`tools/shoot3d.cjs` stops at once** when the scene has a script error (it used to wait 60 s). Keep signs and props at least 5 % away from the frame edge.
 - **Props that enter must not cross the text band (y 290-700):** slide them in from the side or throw them from the front. Snapshots of settled beats miss this; look at a full-film contact sheet too.
 - `tools/standee.py … "erase:x,y x,y …"` removes flags or other people left in a cut-out (coordinates in output pixels). Never touch the face.
