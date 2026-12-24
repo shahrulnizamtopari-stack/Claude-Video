@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#030407; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter",sans-serif; }
+#bg { position:absolute; inset:0; background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%); }
+#grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px); background-size:54px 54px; }
+.blob { position:absolute; width:1100px; height:1100px; border-radius:50%; }
+#b-blue { left:-240px; top:200px; background:radial-gradient(circle,rgba(47,107,255,.38),transparent 62%); }
+#b-red { left:300px; top:700px; background:radial-gradient(circle,rgba(201,60,69,.42),transparent 62%); opacity:0; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.6)); z-index:20; }
+#topbar { position:absolute; left:64px; top:236px; font:900 28px "Inter"; line-height:1; letter-spacing:5px; color:#8a93ad; z-index:12; }
+#topbar i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#e5484d; margin-right:14px; vertical-align:2px; }
+.clk { position:absolute; right:56px; top:220px; font:900 28px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:14px 22px; border-radius:60px; z-index:12; white-space:nowrap; }
+.clk i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; vertical-align:2px; }
+.clk-a { background:rgba(47,107,255,.16); border:2px solid rgba(91,140,255,.65); } .clk-a i { background:#5b8cff; }
+.clk-b { background:rgba(229,72,77,.18); border:2px solid rgba(229,72,77,.75); } .clk-b i { background:#e5484d; }
+#captions { z-index:15; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="54.0" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div id="grid" data-layout-ignore></div>
+  <div class="blob" id="b-blue" data-layout-ignore></div>
+  <div class="blob" id="b-red" data-layout-ignore></div>
+  <div id="topbar"><i></i>TOPIK 2026 · ISU SEMASA</div>
+  <div class="clk clk-a" id="clk-0"><i></i>SIAPA CAKAP?</div>
+  <div class="clk clk-a" id="clk-1"><i></i>10 SEPT</div>
+  <div class="clk clk-a" id="clk-2"><i></i>7 NOV</div>
+  <div class="clk clk-a" id="clk-3"><i></i>24 DIS</div>
+  <div class="clk clk-b" id="clk-4"><i></i>12 LETAK JAWATAN</div>
+  <div class="clk clk-a" id="clk-5"><i></i>10 SEPT</div>
+  <div id="ayat" data-composition-id="ayat" data-composition-src="compositions/ayat.html" data-start="0.0" data-duration="8.68" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="dedah" data-composition-id="dedah" data-composition-src="compositions/dedah.html" data-start="8.68" data-duration="5.26" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="nov" data-composition-id="nov" data-composition-src="compositions/nov.html" data-start="13.94" data-duration="7.61" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="titah" data-composition-id="titah" data-composition-src="compositions/titah.html" data-start="21.55" data-duration="8.20" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="umno" data-composition-id="umno" data-composition-src="compositions/umno.html" data-start="29.75" data-duration="6.40" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="hujah" data-composition-id="hujah" data-composition-src="compositions/hujah.html" data-start="36.15" data-duration="6.28" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="soalan" data-composition-id="soalan" data-composition-src="compositions/soalan.html" data-start="42.43" data-duration="4.00" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="prinsip" data-composition-id="prinsip" data-composition-src="compositions/prinsip.html" data-start="46.43" data-duration="2.15" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="hayati" data-composition-id="hayati" data-composition-src="compositions/hayati.html" data-start="48.58" data-duration="5.42" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="54.0" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+  <div id="vig" data-layout-ignore></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="51.68" data-track-index="4" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="54.0" data-track-index="5" data-volume="0.5"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#b-blue",{x:0,y:0},{x:260,y:-120,duration:13.50,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#b-red",{x:0,y:0},{x:-220,y:160,duration:13.50,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+// red follows the story: "mahu diajar", "alasan", "Tapi", "terpakai?"
+tl.to("#b-red",{opacity:0.8,duration:.35},6.4);tl.to("#b-blue",{opacity:0.5,duration:.35},6.4);
+tl.to("#b-red",{opacity:0,duration:.35},8.68);tl.to("#b-blue",{opacity:1,duration:.35},8.68);
+tl.to("#b-red",{opacity:0.6,duration:.35},18.2);tl.to("#b-blue",{opacity:0.6,duration:.35},18.2);
+tl.to("#b-red",{opacity:0,duration:.35},21.5);tl.to("#b-blue",{opacity:1,duration:.35},21.5);
+tl.to("#b-red",{opacity:0.9,duration:.35},31.8);tl.to("#b-blue",{opacity:0.35,duration:.35},31.8);
+tl.to("#b-red",{opacity:0,duration:.35},36.15);tl.to("#b-blue",{opacity:1,duration:.35},36.15);
+tl.to("#b-red",{opacity:0.6,duration:.35},43.5);tl.to("#b-blue",{opacity:0.8,duration:.35},43.5);
+tl.to("#b-red",{opacity:0.9,duration:.35},47.75);tl.to("#b-blue",{opacity:0.4,duration:.35},47.75);
+tl.to("#b-red",{opacity:0,duration:.35},48.6);tl.to("#b-blue",{opacity:1,duration:.35},48.6);
+tl.to("#b-red",{opacity:0.5,duration:.35},51.2);tl.to("#b-blue",{opacity:0.8,duration:.35},51.2);
+// top-right pill: the date we are in, then "12 LETAK JAWATAN" until the closing quote
+tl.set("#clk-0",{opacity:1,scale:1},0);tl.set("#clk-1",{opacity:0,scale:1},0);tl.set("#clk-2",{opacity:0,scale:1},0);tl.set("#clk-3",{opacity:0,scale:1},0);tl.set("#clk-4",{opacity:0,scale:1},0);tl.set("#clk-5",{opacity:0,scale:1},0);
+tl.to("#clk-0",{opacity:0,duration:.08},8.67);tl.fromTo("#clk-1",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)",immediateRender:false},8.75);
+tl.to("#clk-1",{opacity:0,duration:.08},13.90);tl.fromTo("#clk-2",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)",immediateRender:false},13.98);
+tl.to("#clk-2",{opacity:0,duration:.08},21.52);tl.fromTo("#clk-3",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)",immediateRender:false},21.6);
+tl.to("#clk-3",{opacity:0,duration:.08},34.95);tl.fromTo("#clk-4",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)",immediateRender:false},35.03);
+tl.to("#clk-4",{opacity:0,duration:.08},48.54);tl.fromTo("#clk-5",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)",immediateRender:false},48.62);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

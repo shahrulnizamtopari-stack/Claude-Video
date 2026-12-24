@@ -1,0 +1,39 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .nm { position:absolute; font:900 44px "Inter"; line-height:1.1; white-space:nowrap; }
+#root .src { position:absolute; font:700 28px "Inter"; line-height:1.3; color:#8a93ad; white-space:nowrap; }
+#root .q { position:absolute; font:900 66px "Inter"; line-height:1.24; letter-spacing:-2px; white-space:nowrap; }
+#root .hl { padding:0 14px; background-repeat:no-repeat; background-size:0% 100%; }
+#ayat-p { top:1236px; }</style>
+<div id="root" data-composition-id="ayat" data-width="1080" data-height="1920" data-start="0" data-duration="8.68">
+<div class="cam" id="ayat-cam" data-layout-allow-overlap>
+<div class="kick">CUBA DENGAR AYAT NI</div><div class="glass" id="ayat-card" style="left:60px;top:400px;width:960px;height:780px"></div><div class="por" id="ayat-por" style="left:108px;top:448px;width:140px;height:140px;box-shadow:0 0 0 5px #5b6582"><svg width="140" height="140" viewBox="0 0 100 100"><circle cx="50" cy="38" r="18" fill="#33456f"/><path d="M14 100c3-26 17-37 36-37s33 11 36 37" fill="#33456f"/></svg></div><div id="ayat-nm" class="nm" style="left:286px;top:470px">SIAPA?</div><div id="ayat-sub" class="src" style="left:286px;top:532px">Satu ucapan politik, 2026</div><div class="q" id="ayat-q" style="left:112px;top:650px">Apabila memerlukan Raja,<br><span id="ayat-h1" class="hl" style="background-image:linear-gradient(#2f6bff,#2f6bff);margin-left:-14px;">titah dijunjung.</span><div style="height:48px"></div>Apabila titah menghalang<br>kepentingan mereka,<br><span id="ayat-h2" class="hl" style="background-image:linear-gradient(#e5484d,#e5484d);margin-left:-14px;">Raja pula mahu diajar!</span></div><div class="c" id="ayat-p"><span class="pill pw" style="font-size:46px;padding:24px 50px">SIAPA CAKAP?</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#ayat-cam",{scale:1.035,duration:8.38,ease:"none"},0.28);
+tl.to("#ayat-cam",{opacity:0,duration:.16},8.510);
+tl.fromTo("#ayat-nm",{scale:1},{scale:1.06,duration:.14,yoyo:true,repeat:1},0.35);
+tl.fromTo("#ayat-h1",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:0.55,ease:"power2.inOut"},2.73);
+tl.fromTo("#ayat-h2",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:0.7,ease:"power2.inOut"},6.36);
+tl.fromTo("#ayat-cam",{x:0},{x:14,duration:.035,yoyo:true,repeat:7,ease:"none"},7.32);
+tl.set("#ayat-p",{opacity:0},0);tl.fromTo("#ayat-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},7.9);
+
+window.__timelines["ayat"] = tl;
+})();
+</script>
+</template>

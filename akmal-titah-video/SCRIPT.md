@@ -1,8 +1,8 @@
-# "Titah Dijunjung?" (storyboard v1, style MERAH BIRU)
+# "Titah Dijunjung?" (style MERAH BIRU)
 
-Status: menunggu kelulusan storyboard. Fakta setakat 24 Dis 2026. Gambar: `boards/storyboard.png`.
+Status: final 1080p dirender (54 s, VO Cartesia 51.7 s). Fakta setakat 24 Dis 2026. Gambar: `boards/storyboard.png`.
 
-## Skrip untuk rakam (anggaran 50–56 s)
+## Skrip (seperti dalam VO)
 
 Cuba dengar ayat ni. Apabila memerlukan Raja, titah dijunjung. Apabila titah menghalang kepentingan mereka, Raja pula mahu diajar!
 Siapa cakap? Akmal Saleh, Ketua Pemuda UMNO. September lepas, sasarannya pemimpin PH.
@@ -24,10 +24,14 @@ Tak perlu ulas panjang. Hayati balik ayat dia sendiri.
   https://umno-online.my/2026/12/24/agong-titah-semua-menteri-timbalan-menteri-kekal-dalam-pentadbiran-kerajaan/
 - ✅ UMNO: menjunjung kasih, tetapi 7 menteri + 5 timbalan sudah serah surat (Perkara 43(5), 43A(3)); PAU Khas 9 Jan 2027.
   https://umno-online.my/2026/12/24/umno-junjung-kasih-titah-agong-pau-khas-diadakan-9-jan/
-- ⚠️ Tiada kenyataan Akmal tentang titah 24 Dis dijumpai. Semak semula sebelum render dan sebelum upload.
+- ⚠️ Tiada kenyataan Akmal tentang titah 24 Dis dijumpai. Disemak semula sebelum render; semak sekali lagi sebelum upload.
 - ❌ TAK DIPAKAI: "Kamu sanggup menderhaka kepada Sultan kami, kamu memang babi betul!" (poster Info Rakyat). Tiada sumber asal dijumpai.
 - Bidasan yang mungkin datang: titah Nov ialah kuasa pengampunan (Perkara 42), titah 24 Dis tentang Kabinet. Babak 6 tunjuk hujah UMNO.
 
 ## Gambar
 - `akmal-*.jpg`: dipotong daripada poster yang dibekalkan pengguna. ⚠️ Jurugambar dan lesen tak diketahui.
 - `istana*.jpg`: Azreey, Wikimedia Commons, CC BY-SA 4.0 (dipotong, hitam-putih).
+
+## Bina semula
+`python3 tools/build.py && python3 tools/make_sfx.py`, kemudian `npx hyperframes@0.9.6 render --quality delivery`.
+Cover: `node boards/still.cjs boards/cover.html cover.jpg`.
