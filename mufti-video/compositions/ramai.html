@@ -1,0 +1,40 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="ramai" data-width="1080" data-height="1920" data-start="0" data-duration="3.760">
+<div class="cam" id="ramai-cam" data-layout-allow-overlap>
+<div class="kick">FIKIR SEKEJAP</div><div class="h" id="rm-h" style="top:400px;font-size:104px">Ramai = <span style="color:#5b8cff">betul?</span></div><svg style="position:absolute;left:0;top:560px;overflow:visible" width="1080" height="800" viewBox="0 0 1080 800"><path d="M540 130L450 760H630z" fill="#16224a" stroke="rgba(255,255,255,.3)" stroke-width="3"/><path d="M400 760H680" stroke="#eef0ff" stroke-width="14" stroke-linecap="round"/><g id="rm-beam"><rect x="180" y="118" width="720" height="24" rx="12" fill="#eef0ff"/><circle cx="540" cy="130" r="30" fill="#fff"/><g id="rm-l"><path d="M210 130L80 390M210 130L340 390" stroke="#8a93ad" stroke-width="5"/><g transform="translate(179 255) scale(.62)"><path d="M8 110c0-28 17-42 42-42s42 14 42 42z" fill="#2f6bff"/><circle cx="50" cy="42" r="21" fill="#2f6bff"/><path d="M24 34c0-18 11-28 26-28s26 10 26 28c-8 5-17 7-26 7s-18-2-26-7z" fill="#fff"/></g><g transform="translate(110 322) scale(.62)"><path d="M8 110c0-28 17-42 42-42s42 14 42 42z" fill="#2f6bff"/><circle cx="50" cy="42" r="21" fill="#2f6bff"/><path d="M24 34c0-18 11-28 26-28s26 10 26 28c-8 5-17 7-26 7s-18-2-26-7z" fill="#fff"/></g><g transform="translate(156 322) scale(.62)"><path d="M8 110c0-28 17-42 42-42s42 14 42 42z" fill="#2f6bff"/><circle cx="50" cy="42" r="21" fill="#2f6bff"/><path d="M24 34c0-18 11-28 26-28s26 10 26 28c-8 5-17 7-26 7s-18-2-26-7z" fill="#fff"/></g><g transform="translate(202 322) scale(.62)"><path d="M8 110c0-28 17-42 42-42s42 14 42 42z" fill="#2f6bff"/><circle cx="50" cy="42" r="21" fill="#2f6bff"/><path d="M24 34c0-18 11-28 26-28s26 10 26 28c-8 5-17 7-26 7s-18-2-26-7z" fill="#fff"/></g><g transform="translate(248 322) scale(.62)"><path d="M8 110c0-28 17-42 42-42s42 14 42 42z" fill="#2f6bff"/><circle cx="50" cy="42" r="21" fill="#2f6bff"/><path d="M24 34c0-18 11-28 26-28s26 10 26 28c-8 5-17 7-26 7s-18-2-26-7z" fill="#fff"/></g><path d="M55 390h310c-6 100-70 150-155 150s-149-50-155-150z" fill="#2f6bff"/><text x="210" y="502" text-anchor="middle" font-family="Inter" font-weight="900" font-size="112" letter-spacing="-5" fill="#fff">12</text></g><g id="rm-r"><path d="M870 130L740 390M870 130L1000 390" stroke="#8a93ad" stroke-width="5"/><clipPath id="rm-cl"><circle cx="870" cy="318" r="78"/></clipPath><circle cx="870" cy="318" r="86" fill="#e5484d"/><image href="../assets/photos/maza-sq.jpg" x="792" y="240" width="156" height="156" clip-path="url(#rm-cl)"/><path d="M715 390h310c-6 100-70 150-155 150s-149-50-155-150z" fill="#e5484d"/><text x="870" y="502" text-anchor="middle" font-family="Inter" font-weight="900" font-size="112" letter-spacing="-5" fill="#fff">1</text></g></g></svg>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#ramai-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#ramai-cam",{scale:1.03,duration:3.46,ease:"none"},0.28);
+tl.to("#ramai-cam",{opacity:0,duration:.14},3.610);
+tl.fromTo("#rm-beam",{rotation:0,svgOrigin:"540 130"},{rotation:-11,duration:0.55,ease:"back.out(1.7)"},0.39);
+tl.fromTo("#rm-l",{rotation:0,svgOrigin:"210 130"},{rotation:11,duration:0.55,ease:"back.out(1.7)"},0.39);
+tl.fromTo("#rm-r",{rotation:0,svgOrigin:"870 130"},{rotation:11,duration:0.55,ease:"back.out(1.7)"},0.39);
+tl.set("#rm-h",{opacity:0},0);
+tl.fromTo("#rm-h",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},0.39);
+tl.fromTo("#rm-h",{scale:1},{scale:1.08,duration:0.14,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},1.53);
+tl.to("#rm-r",{rotation:17,duration:.09,yoyo:true,repeat:7,ease:"sine.inOut"},3.03);
+
+window.__timelines["ramai"] = tl;
+})();
+</script>
+</template>

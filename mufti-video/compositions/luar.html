@@ -1,0 +1,78 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+#luar-svg{position:absolute;left:0;top:0}</style>
+<div id="root" data-composition-id="luar" data-width="1080" data-height="1920" data-start="0" data-duration="4.840">
+<div class="cam" id="luar-cam" data-layout-allow-overlap>
+<div class="kick">KEBIMBANGAN DR MAZA</div><svg id="luar-svg" width="1080" height="1920"><circle class="lc" cx="365" cy="735" r="238" fill="rgba(47,107,255,.3)" stroke="#5b8cff" stroke-width="7"/><circle class="lc" cx="715" cy="735" r="238" fill="rgba(47,107,255,.3)" stroke="#5b8cff" stroke-width="7"/><circle id="li0" cx="270" cy="640" r="17" fill="#fff"/><circle id="li1" cx="330" cy="790" r="17" fill="#fff"/><circle id="li2" cx="215" cy="745" r="17" fill="#fff"/><circle id="li3" cx="400" cy="600" r="17" fill="#fff"/><circle id="li4" cx="430" cy="820" r="17" fill="#fff"/><circle id="li5" cx="505" cy="700" r="17" fill="#fff"/><circle id="li6" cx="560" cy="770" r="17" fill="#fff"/><circle id="li7" cx="590" cy="610" r="17" fill="#fff"/><circle id="li8" cx="690" cy="800" r="17" fill="#fff"/><circle id="li9" cx="760" cy="620" r="17" fill="#fff"/><circle id="li10" cx="700" cy="690" r="17" fill="#fff"/><circle id="li11" cx="850" cy="710" r="17" fill="#fff"/><circle id="li12" cx="810" cy="820" r="17" fill="#fff"/><circle id="li13" cx="300" cy="880" r="17" fill="#fff"/><circle id="li14" cx="780" cy="890" r="17" fill="#fff"/><g id="lo0"><circle cx="100" cy="1010" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g><g id="lo1"><circle cx="238" cy="1066" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g><g id="lo2"><circle cx="384" cy="1024" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g><g id="lo3"><circle cx="690" cy="1024" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g><g id="lo4"><circle cx="842" cy="1066" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g><g id="lo5"><circle cx="984" cy="1010" r="19" fill="#070a14" stroke="#fff" stroke-width="7"/></g></svg><div class="c" style="left:180px;right:auto;width:370px;top:430px;font:900 34px Inter;letter-spacing:2px">ASYAIRAH</div><div class="c" style="left:530px;right:auto;width:370px;top:430px;font:900 34px Inter;letter-spacing:2px">MATURIDIAH</div><div class="h" id="lu-h" style="top:1130px;font-size:112px">Yang di luar?</div><div class="c" id="lu-p" style="top:1286px"><span class="pill pw" style="font-size:44px">DIANGGAP SESAT?</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#luar-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#luar-cam",{scale:1.03,duration:4.54,ease:"none"},0.28);
+tl.to("#luar-cam",{opacity:0,duration:.14},4.690);
+tl.fromTo(".lc",{scale:.2,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.45,ease:"back.out(1.4)",stagger:.08},0);
+tl.fromTo("#li0",{x:-120,y:337,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.25);
+tl.fromTo("#li1",{x:-188,y:444,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.30);
+tl.fromTo("#li2",{x:-38,y:382,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.35);
+tl.fromTo("#li3",{x:-161,y:283,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.40);
+tl.fromTo("#li4",{x:-206,y:265,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.45);
+tl.fromTo("#li5",{x:-35,y:400,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.50);
+tl.fromTo("#li6",{x:229,y:334,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.55);
+tl.fromTo("#li7",{x:169,y:455,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.60);
+tl.fromTo("#li8",{x:-210,y:316,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.65);
+tl.fromTo("#li9",{x:26,y:397,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.70);
+tl.fromTo("#li10",{x:-56,y:330,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.75);
+tl.fromTo("#li11",{x:159,y:304,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.80);
+tl.fromTo("#li12",{x:183,y:287,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.85);
+tl.fromTo("#li13",{x:-106,y:314,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.90);
+tl.fromTo("#li14",{x:234,y:266,opacity:0},{x:0,y:0,opacity:1,duration:.7,ease:"power3.out"},0.95);
+tl.set("#lo0",{opacity:0},0);
+tl.fromTo("#lo0",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.47);
+tl.to("#lo0",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.22);
+tl.to("#lo0 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lo1",{opacity:0},0);
+tl.fromTo("#lo1",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.53);
+tl.to("#lo1",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.27);
+tl.to("#lo1 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lo2",{opacity:0},0);
+tl.fromTo("#lo2",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.59);
+tl.to("#lo2",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.32);
+tl.to("#lo2 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lo3",{opacity:0},0);
+tl.fromTo("#lo3",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.65);
+tl.to("#lo3",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.37);
+tl.to("#lo3 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lo4",{opacity:0},0);
+tl.fromTo("#lo4",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.71);
+tl.to("#lo4",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.42);
+tl.to("#lo4 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lo5",{opacity:0},0);
+tl.fromTo("#lo5",{opacity:0,y:120},{opacity:1,y:0,duration:.4,ease:"power2.out",immediateRender:false},1.77);
+tl.to("#lo5",{y:-46,duration:.22,yoyo:true,repeat:1,ease:"sine.out"},2.47);
+tl.to("#lo5 circle",{stroke:"#e5484d",duration:.12},4.27);
+tl.set("#lu-h",{opacity:0},0);
+tl.fromTo("#lu-h",{opacity:0,scale:1.35},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},1.57);
+tl.set("#lu-p",{opacity:0},0);
+tl.fromTo("#lu-p",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},3.87);
+tl.fromTo("#lu-p",{scale:1},{scale:1.12,duration:0.14,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},4.3);
+
+window.__timelines["luar"] = tl;
+})();
+</script>
+</template>
