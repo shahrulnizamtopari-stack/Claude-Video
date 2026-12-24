@@ -124,6 +124,9 @@ chessboard; one tufted red chair stands for power. Pieces step, get knocked over
   DAKWAAN with "belum disahkan", tag the narrator's opinion KOMENTAR, and do not quote a rule or grade that no official document confirms.
 - **Red = claims and suits, blue = facts and answers** (`mara-video/three/scene.html`): writ, phones with blank comment lines, folder, chairman's plinth, stamp, money, balance that weighs two words.
 - **Long 3D clips:** split one shot into 2-3 time ranges, render them side by side, join with ffmpeg concat; count the frames of every clip before the final render.
+- **Two people of one party who disagree** (`johari-video/`): each on a platform with his position on the front, a glowing jagged crack opens between them on "berbeza" and returns under the last
+  question. A party's reading of the law is tagged KENYATAAN, never FAKTA. Also in that scene file: closing curtain, law book that opens, block that jumps from KERAJAAN to PEMBANGKANG, round table, falling calendar pages.
+- **Voiceovers made with TTS** may read "…" aloud as "titik": transcribe, then silence the word (`volume=0` between its two gaps) so the timing stays. Write scripts for TTS without "…".
 - **`tools/shoot3d.cjs` stops at once** when the scene has a script error (it used to wait 60 s). Keep signs and props at least 5 % away from the frame edge.
 - **Props that enter must not cross the text band (y 290-700):** slide them in from the side or throw them from the front. Snapshots of settled beats miss this; look at a full-film contact sheet too.
 - `tools/standee.py … "erase:x,y x,y …"` removes flags or other people left in a cut-out (coordinates in output pixels). Never touch the face.

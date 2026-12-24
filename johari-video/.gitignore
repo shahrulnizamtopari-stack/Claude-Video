@@ -1,0 +1,15 @@
+renders/
+.hyperframes/
+assets/sfx.wav
+assets/music.wav
+__pycache__/
+# press material and baked clips stay out of the repo
+assets/clips/
+cover/cover-*.jpg
+cover/board.jpg
+assets/*.wav
+renders/
+
+
+# downloaded music: the licence does not allow passing the file on
+assets/music-src/
