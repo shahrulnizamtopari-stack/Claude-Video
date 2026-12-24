@@ -120,17 +120,20 @@ const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), flat = new THREE.Ort
 quad.frustumCulled = false; stage.add(quad);
 const pass = (uniforms, fragmentShader) => new THREE.ShaderMaterial({ uniforms: Object.fromEntries(Object.entries(uniforms).map(([k, v]) => [k, { value: v }])), depthTest: false, depthWrite: false, toneMapped: false,
   vertexShader: 'varying vec2 uv0; void main(){ uv0 = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `varying vec2 uv0; ${fragmentShader}` });
-const DEPTH = `uniform sampler2D depth; uniform mat4 inv; vec3 at(vec2 p){ vec4 v = inv * vec4(vec3(p, texture2D(depth, p).r) * 2. - 1., 1.); return v.xyz / v.w; }`;
+// Positions are read at exact pixel centres; reading between two pixels gives false contact shadows (vertical stripes on flat walls).
+const DEPTH = `
+  #define SIZE vec2(${W}., ${H}.)
+  uniform sampler2D depth; uniform mat4 inv; vec3 at(vec2 p){ p = (floor(p * SIZE) + .5) / SIZE; vec4 v = inv * vec4(vec3(p, texture2D(depth, p).r) * 2. - 1., 1.); return v.xyz / v.w; }`;
 const aoPass = pass({ depth: shot.depthTexture, inv: new THREE.Matrix4(), px: new THREE.Vector2(1 / W, 1 / H), scale: 1 }, `${DEPTH} uniform vec2 px; uniform float scale;
   void main(){
-    vec3 p = at(uv0); if (p.z < -1400.) { gl_FragColor = vec4(1.); return; }
-    vec3 r = at(uv0 + vec2(px.x, 0.)) - p, l = p - at(uv0 - vec2(px.x, 0.)), u = at(uv0 + vec2(0., px.y)) - p, d = p - at(uv0 - vec2(0., px.y));
+    vec2 c0 = uv0 + px * .25; vec3 p = at(c0); if (p.z < -1400.) { gl_FragColor = vec4(1.); return; }
+    vec3 r = at(c0 + vec2(px.x, 0.)) - p, l = p - at(c0 - vec2(px.x, 0.)), u = at(c0 + vec2(0., px.y)) - p, d = p - at(c0 - vec2(0., px.y));
     vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(u.z) < abs(d.z) ? u : d));
     float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.28318, occ = 0.;
     for (int i = 0; i < 14; i++) {
       float k = (float(i) + .5) / 14., a = spin + float(i) * 2.39996, R = mix(.35, 3.6, k * k);
       vec2 o = vec2(cos(a), sin(a)) * R * scale / -p.z; o.x *= float(${(H / W).toFixed(5)});
-      vec3 v = at(uv0 + o) - p; float len = length(v);
+      vec3 v = at(c0 + o) - p; float len = length(v);
       occ += max(dot(v, n) - .03 - .0012 * -p.z, 0.) / (len * len + .15) * len * smoothstep(5., 1.5, len);
     }
     gl_FragColor = vec4(vec3(clamp(1. - occ / 14. * 2.1, 0., 1.)), 1.);
