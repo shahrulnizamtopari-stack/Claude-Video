@@ -16,7 +16,7 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 | 9 | Bukit Besi jadi bandar. Ade letrik, ade spital, lapang terbang pong ade! | Bukit Besi jadi bandar. Ada elektrik, ada hospital, lapangan terbang pun ada! | Bandar tumbuh, lampu malam, kapal terbang kecil |
 | 10 | Tapi besi makin kurang. Australia pulok bukak lombong baru. | Tapi besi makin kurang. Australia pula buka lombong baru. | Lombong sunyi, langit mendung |
 | 11 | Taung tujoh puluh satu, lombong tutup. Tige ribu orang hilang kerje. | Tahun 1971, lombong tutup. 3,000 orang hilang kerja. | Lampu bandar padam satu-satu |
-| 12 | Landasang kene bukak. Hutang telang balik. Tinggal trobong ni je. | Landasan dibuka. Hutan telan balik. Tinggal terowong ni saja. | Rel hilang, akar dan pokok naik, terowong tinggal |
+| 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dibuka. Hutan telan balik. Terowong dia masih ada dalam hutan. | Rel hilang, akar dan pokok naik, terowong tinggal |
 | 13 | Lepah lime puluh lime taung, kereta pi mari balik ke Dungung. | Lepas 55 tahun, kereta api datang balik ke Dungun. | Tren laju baru di jejambat |
 | 14 | Tapi jangang lupe hok lame. Bukit Besi, Ganu kite. | Tapi jangan lupa yang lama. Bukit Besi, Ganu kita. | Tren baru dan bayang tren lama sebelah-menyebelah, kad penutup |
 
@@ -29,6 +29,8 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 - Cukai eksport 1962 hampir RM12 juta (The Star).
 - ECRL mula 12 Dis 2026, ada stesen Dungun, TIADA stesen di Bukit Besi. 1971 ke 2026 = 55 tahun.
 - Terowong: The Star 2026 kata Kg Nibong, The Star 2005 kata Kg Che Lijah. JANGAN sebut nama kampung.
-- "Rel dibuka": hanya ringkasan hasil carian, artikel asal belum dibaca. SAHKAN sebelum render.
-- Belum ada: jenis lokomotif dan gerabak, rupa jeti, jajaran tepat. Perlukan gambar.
+- Rel, gerabak dan peralatan dibuka lalu dijual sebagai besi buruk: beberapa artikel (Sinar Daily, halaman EMMCo) melalui ringkasan carian; artikel asal belum dibaca penuh. Tarikh tiada, jadi jangan sebut tahun.
+- Lokomotif: Hitachi 0-4-0T (halaman EMMCo); satu diesel Hitachi disimpan di Muzium Terengganu. Bijih dimuat ke kapal dengan jeti penghantar (conveyor). Halaman EMMCo kata landasan mula dibina 1929. Semua melalui ringkasan carian.
+- Masih ada selain terowong: Stesen Opal (FMT), muzium. Jadi jangan kata "tinggal terowong saja".
+- Belum ada: rupa gerabak, rupa jeti, jajaran tepat. Perlukan gambar.
 - JANGAN guna: "satu-satunya / pertama di Terengganu", "50 tahun Terengganu tiada kereta api" (ada landasan Kerteh ke Kuantan), "terbesar Asia Tenggara", "tutup lewat 1970-an" (Wikipedia, bercanggah), 32 km / 11 stesen.
