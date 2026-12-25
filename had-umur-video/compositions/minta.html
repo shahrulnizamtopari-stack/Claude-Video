@@ -1,0 +1,50 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+
+#root .cd { left:90px; width:900px; height:410px; } #root .cd .h { position:absolute; left:56px; top:56px; font:900 34px "Inter"; line-height:1; letter-spacing:5px; color:#8a93ad; }
+#root .cd .b { position:absolute; left:52px; top:128px; font:900 88px "Inter"; line-height:1.08; letter-spacing:-3.5px; }
+#root .rd { position:absolute; right:52px; top:150px; width:150px; height:150px; border-radius:50%; } #root .rd svg { position:absolute; left:15px; top:15px; }
+#mt-a { top:420px; } #mt-b { top:880px; }
+#mt-ar { background:#2f6bff; box-shadow:0 0 70px rgba(47,107,255,.7); } #mt-br { background:#fff; } #mt-br i { position:absolute; left:40px; top:66px; width:70px; height:18px; border-radius:9px; background:#0a0f1f; }
+</style>
+<div id="root" data-composition-id="minta" data-width="1080" data-height="1920" data-start="0" data-duration="5.04">
+<div class="cam" id="minta-cam" data-layout-allow-overlap>
+
+<div class="kick">KENA BUAT APA?</div>
+<div class="glass cd" id="mt-a"><div class="h">KALAU PLATFORM MINTA</div><div class="b" id="mt-at">Sahkan<br>umur kau</div><div class="rd" id="mt-ar"><svg width="120" height="120" viewBox="-50 -50 100 100" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 2 L-6 18 L24 -16"/></svg></div></div>
+<div class="glass cd" id="mt-b"><div class="h">KALAU TAK DIMINTA</div><div class="b" id="mt-bt">Tak payah<br>buat apa-apa</div><div class="rd" id="mt-br"><i></i></div></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#minta-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#minta-cam",{scale:1.035,duration:4.74,ease:"none"},0.28);
+tl.to("#minta-cam",{opacity:0,duration:.16},4.870);
+tl.set("#mt-a",{opacity:0},0);tl.fromTo("#mt-a",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"power3.out"},0.060);
+tl.set("#mt-at",{opacity:0},0);tl.fromTo("#mt-at",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},1.250);
+tl.set("#mt-ar",{opacity:0},0);tl.fromTo("#mt-ar",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},2.140);
+tl.to("#mt-a",{borderColor:"#5b8cff",duration:.2},2.140);
+tl.set("#mt-b",{opacity:0},0);tl.fromTo("#mt-b",{opacity:0,y:60},{opacity:1,y:0,duration:0.3,ease:"power3.out"},2.930);
+tl.to("#mt-a",{opacity:.45,duration:.25},2.980);
+tl.set("#mt-bt",{opacity:0},0);tl.fromTo("#mt-bt",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},4.020);
+tl.set("#mt-br",{opacity:0},0);tl.fromTo("#mt-br",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},4.500);
+
+window.__timelines["minta"] = tl;
+})();
+</script>
+</template>

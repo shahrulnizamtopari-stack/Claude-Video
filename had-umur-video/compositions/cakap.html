@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+
+#ck-1 { top:392px; font-size:128px; letter-spacing:-5px; } #ck-2 { top:392px; font-size:128px; letter-spacing:-5px; text-shadow:0 0 90px rgba(140,175,255,.9); }
+</style>
+<div id="root" data-composition-id="cakap" data-width="1080" data-height="1920" data-start="0" data-duration="1.96">
+<div class="cam" id="cakap-cam" data-layout-allow-overlap>
+
+<div class="kick">MAK AYAH + ANAK</div><div style="position:absolute;left:-60px;top:480px;width:1200px;height:940px;background:radial-gradient(ellipse 48% 52% at 50% 50%,rgba(214,226,255,.62),rgba(91,140,255,.3) 38%,transparent 74%)" data-layout-ignore></div>
+<svg style="position:absolute;left:0;top:0;-webkit-mask-image:linear-gradient(#000 1220px,transparent 1410px);mask-image:linear-gradient(#000 1220px,transparent 1410px)" width="1080" height="1420" viewBox="0 0 1080 1420" data-layout-ignore><g id="ck-a"><g transform="translate(400 1440) scale(1.85)"><g id="ck-p" fill="#0a1230" stroke="#8fb0ff" stroke-width="1.4" stroke-linejoin="round"><path d="M-72 -262 C-86 -180 -88 -60 -92 0 L92 0 C88 -60 86 -180 72 -262Z"/><g id="ck-p-h"><path d="M-44 -330 C-50 -400 -28 -432 0 -432 C28 -432 50 -400 44 -330 C62 -290 70 -262 72 -236 L-72 -236 C-70 -262 -62 -290 -44 -330Z"/></g></g></g></g><g id="ck-b"><g transform="translate(690 1440) scale(1.95)"><g id="ck-k" fill="#060a1a" stroke="#8fb0ff" stroke-width="1.3" stroke-linejoin="round"><path d="M-18 -200 C-50 -196 -66 -184 -70 -158 L-76 -70 L-54 -68 L-50 0 L-6 0 L0 -70 L6 0 L50 0 L54 -68 L76 -70 L70 -158 C66 -184 50 -196 18 -200Z"/><g id="ck-k-h"><rect x="-13" y="-222" width="26" height="28" stroke="none"/><path d="M-42 -262 C-46 -316 46 -316 42 -262 C40 -226 22 -212 0 -212 C-22 -212 -40 -226 -42 -262Z"/></g></g></g></g></svg>
+<div class="c big" id="ck-1">BERCAKAP</div><div class="c big" id="ck-2">MALAM NI.</div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cakap-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#cakap-cam",{scale:1.035,duration:1.66,ease:"none"},0.28);
+tl.to("#cakap-cam",{opacity:0,duration:.16},1.790);
+tl.set("#ck-1",{opacity:0},0);tl.fromTo("#ck-1",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},0.340);
+tl.to("#ck-1",{opacity:0,duration:.1},0.950);
+tl.set("#ck-2",{opacity:0},0);tl.fromTo("#ck-2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},1.180);
+tl.fromTo("#ck-a",{x:-90},{x:0,duration:1,ease:"power2.out"},0.000);
+tl.fromTo("#ck-b",{x:90},{x:0,duration:1,ease:"power2.out"},0.000);
+tl.to("#ck-p-h",{x:9,duration:.4,ease:"sine.inOut"},0.340);
+tl.to("#ck-k-h",{x:-7,y:-3,rotation:-4,svgOrigin:"0 -212",duration:.4,ease:"sine.inOut"},0.340);
+
+window.__timelines["cakap"] = tl;
+})();
+</script>
+</template>

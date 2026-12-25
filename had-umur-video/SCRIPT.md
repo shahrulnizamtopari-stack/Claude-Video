@@ -10,3 +10,9 @@ Style cadangan: Merah Biru. Fakta: `research/had-umur-16-media-sosial-2026.md`
 7. Jangan tunggu akaun tu hilang, baru nak duduk bercakap. Cakap malam ni. Simpan gambar dan video dia dulu.
 8. Sebab had umur boleh tutup akaun. Tapi yang jaga anak, tetap kita.
 9. Bawah enam belas, tak boleh ada TikTok. Kau setuju ke tak?
+
+## Produksi
+- VO: Cartesia sonic (ms, 1.1x), 55.28 s; video 57.92 s. Final 1080p terus ("Proceed final"), tiada storyboard/preview.
+- `python3 tools/build.py && python3 tools/make_sfx.py && python3 tools/make_music.py`, kemudian `npx hyperframes@0.9.6 render --quality delivery`. build.py juga tulis `boards/cover.html`.
+- Skrin telefon, mesej dan gambar kenangan ialah ilustrasi; bukan paparan sebenar TikTok. Ikon app dipermudah, putih atas biru.
+- "Minggu depan" dalam VO: naikkan SEBELUM 1 Jan 2027.

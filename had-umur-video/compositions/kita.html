@@ -1,0 +1,50 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+
+#kt-r { position:absolute; left:290px; top:470px; width:500px; height:500px; border-radius:50%; border:22px solid #e5484d; box-shadow:0 0 110px rgba(229,72,77,.5); text-align:center; font:900 230px "Inter"; line-height:440px; letter-spacing:-12px; text-indent:-12px; }
+#kt-a { top:1060px; font-size:84px; letter-spacing:-3px; } #kt-2 { position:absolute; inset:0; } #kt-t { top:392px; font-size:146px; letter-spacing:-6px; text-shadow:0 0 110px rgba(140,175,255,.95); } #kt-j { top:410px; font-size:88px; letter-spacing:-3px; }
+</style>
+<div id="root" data-composition-id="kita" data-width="1080" data-height="1920" data-start="0" data-duration="4.24">
+<div class="cam" id="kita-cam" data-layout-allow-overlap>
+
+<div id="kt-1"><div id="kt-r">16</div><div class="c big" id="kt-a">TUTUP AKAUN</div></div>
+<div id="kt-2"><div style="position:absolute;left:-60px;top:480px;width:1200px;height:940px;background:radial-gradient(ellipse 48% 52% at 50% 50%,rgba(214,226,255,.62),rgba(91,140,255,.3) 38%,transparent 74%)" id="kt-g" data-layout-ignore></div>
+<svg style="position:absolute;left:0;top:0;-webkit-mask-image:linear-gradient(#000 1220px,transparent 1410px);mask-image:linear-gradient(#000 1220px,transparent 1410px)" width="1080" height="1420" viewBox="0 0 1080 1420" data-layout-ignore><g transform="translate(300 1440) scale(1.85)"><g id="kt-m" fill="#0a1230" stroke="#8fb0ff" stroke-width="1.4" stroke-linejoin="round"><path d="M-72 -262 C-86 -180 -88 -60 -92 0 L92 0 C88 -60 86 -180 72 -262Z"/><g id="kt-m-h"><path d="M-44 -330 C-50 -400 -28 -432 0 -432 C28 -432 50 -400 44 -330 C62 -290 70 -262 72 -236 L-72 -236 C-70 -262 -62 -290 -44 -330Z"/></g></g></g><g transform="translate(790 1440) scale(1.98)"><g id="kt-f" fill="#0a1230" stroke="#8fb0ff" stroke-width="1.3" stroke-linejoin="round"><path d="M-20 -292 C-58 -286 -80 -272 -84 -240 L-88 -92 L-66 -92 L-62 0 L-6 0 L0 -96 L6 0 L62 0 L66 -92 L88 -92 L84 -240 C80 -272 58 -286 20 -292Z"/><g id="kt-f-h"><rect x="-15" y="-316" width="30" height="34" stroke="none"/><path d="M-37 -372 C-37 -324 -20 -306 0 -306 C20 -306 37 -324 37 -372Z"/><path d="M-41 -368 L-37 -426 C-20 -436 20 -436 37 -426 L41 -368Z"/></g></g></g><g transform="translate(545 1440) scale(1.62)"><g id="kt-k" fill="#060a1a" stroke="#8fb0ff" stroke-width="1.6" stroke-linejoin="round"><path d="M-18 -200 C-50 -196 -66 -184 -70 -158 L-76 -70 L-54 -68 L-50 0 L-6 0 L0 -70 L6 0 L50 0 L54 -68 L76 -70 L70 -158 C66 -184 50 -196 18 -200Z"/><g id="kt-k-h"><rect x="-13" y="-222" width="26" height="28" stroke="none"/><path d="M-42 -262 C-46 -316 46 -316 42 -262 C40 -226 22 -212 0 -212 C-22 -212 -40 -226 -42 -262Z"/></g></g></g></svg>
+<div class="c big" id="kt-j">YANG JAGA ANAK</div><div class="c big" id="kt-t">TETAP KITA</div></div>
+<div class="kick" id="kt-k0">HAD UMUR</div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#kita-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#kita-cam",{scale:1.035,duration:3.94,ease:"none"},0.28);
+tl.to("#kita-cam",{opacity:0,duration:.16},4.070);
+tl.set("#kt-r",{opacity:0},0);tl.fromTo("#kt-r",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},0.310);
+tl.set("#kt-a",{opacity:0},0);tl.fromTo("#kt-a",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},1.160);
+tl.to("#kt-1",{opacity:0,duration:.18},1.940);
+tl.to("#kt-k0",{opacity:0,duration:.18},1.940);
+tl.set("#kt-2",{opacity:0},0);tl.to("#kt-2",{opacity:1,duration:.4},2.080);
+tl.set("#kt-j",{opacity:0},0);tl.fromTo("#kt-j",{opacity:0,y:30},{opacity:1,y:0,duration:0.25,ease:"power3.out"},2.180);
+tl.to("#kt-j",{opacity:0,duration:.12},3.160);
+tl.set("#kt-t",{opacity:0},0);tl.fromTo("#kt-t",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.4,ease:"back.out(2.2)"},3.260);
+tl.fromTo("#kt-g",{scale:.9},{scale:1.12,duration:2},2.100);
+
+window.__timelines["kita"] = tl;
+})();
+</script>
+</template>

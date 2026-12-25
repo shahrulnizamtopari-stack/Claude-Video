@@ -1,0 +1,71 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+
+#ps-m { left:90px; top:430px; width:900px; height:420px; background:#eef0ff; border-color:#eef0ff; color:#0a0f1f; }
+#ps-av { position:absolute; left:48px; top:46px; width:96px; height:96px; border-radius:50%; background:#5b6582; color:#fff; text-align:center; font:900 60px "Inter"; line-height:96px; }
+#ps-n { position:absolute; left:172px; top:58px; font:900 38px "Inter"; line-height:1; } #ps-s { position:absolute; left:172px; top:106px; font:700 28px "Inter"; line-height:1; color:#5b6582; }
+#ps-1 { position:absolute; left:48px; top:190px; font:900 66px "Inter"; line-height:1; letter-spacing:-2px; }
+#ps-2 { position:absolute; left:48px; top:288px; height:92px; padding:0 40px; border-radius:46px; background:#2f6bff; color:#fff; font:900 42px "Inter"; line-height:92px; }
+#ps-st { position:absolute; left:0; right:0; top:560px; text-align:center; } #ps-st span { display:inline-block; font:900 110px "Inter"; line-height:1; letter-spacing:-2px; color:#fff; background:#e5484d; border-radius:36px; padding:34px 50px; box-shadow:0 20px 90px rgba(229,72,77,.7); white-space:nowrap; }
+#ps-ic { left:270px; top:910px; width:540px; height:330px; background:linear-gradient(135deg,#1c3277,#0f1a3a); border-color:#5b8cff; }
+#ps-ic b { position:absolute; left:40px; top:36px; font:900 32px "Inter"; line-height:1; letter-spacing:3px; } #ps-ic u { position:absolute; display:block; height:20px; border-radius:10px; background:rgba(255,255,255,.35); }
+#ps-ix { position:absolute; left:640px; top:1090px; width:190px; height:190px; border-radius:50%; background:#e5484d; box-shadow:0 0 70px rgba(229,72,77,.8); } #ps-ix svg { position:absolute; left:15px; top:15px; }
+#ps-ap { position:absolute; left:360px; top:500px; width:360px; height:360px; } #ps-rg { position:absolute; left:320px; top:460px; width:440px; height:440px; border-radius:110px; border:8px solid #5b8cff; }
+#ps-t { top:960px; font-size:104px; letter-spacing:-4px; } #ps-c { top:1110px; } #ps-no { top:1296px; }
+</style>
+<div id="root" data-composition-id="palsu" data-width="1080" data-height="1920" data-start="0" data-duration="8.68">
+<div class="cam" id="palsu-cam" data-layout-allow-overlap>
+
+<div class="kick" id="ps-k">HATI-HATI</div>
+<div class="glass" id="ps-m"><div id="ps-av">?</div><div id="ps-n">Nombor tak dikenali</div><div id="ps-s">sekarang</div><div id="ps-1">Sahkan umur anda</div><div id="ps-2">KLIK SINI ›</div></div>
+<div id="ps-st"><span>JANGAN KLIK</span></div>
+<div class="glass" id="ps-ic"><b>GAMBAR IC</b><svg style="position:absolute;left:40px;top:100px" width="150" height="180" viewBox="0 0 150 180"><rect width="150" height="180" rx="18" fill="#2a448f"/><circle cx="75" cy="70" r="32" fill="#c9d6ff"/><path d="M18 180 C18 108 132 108 132 180Z" fill="#c9d6ff"/></svg>
+<u style="left:226px;top:112px;width:250px"></u><u style="left:226px;top:158px;width:200px"></u><u style="left:226px;top:204px;width:230px"></u><u style="left:226px;top:250px;width:130px"></u></div>
+<div id="ps-ix"><svg width="160" height="160" viewBox="-50 -50 100 100" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M-19 -19 L19 19 M19 -19 L-19 19"/></svg></div>
+<div class="note" id="ps-no">*contoh mesej, ilustrasi</div>
+<div id="ps-rg" data-layout-ignore></div><div id="ps-ap"><svg width="360" height="360" viewBox="-100 -100 200 200" style="display:block"><rect x="-96" y="-96" width="192" height="192" rx="48" fill="#16224a" stroke="#5b8cff" stroke-width="5"/><path d="M10 -58 V28 A26 26 0 1 1 -16 2" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M10 -56 C12 -34 28 -20 48 -18" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/></svg></div>
+<div class="c big" id="ps-t">BUKA APP SENDIRI</div><div class="c" id="ps-c"><span class="pill pb" style="font-size:44px;padding:26px 54px">SEMAK KAT SITU</span></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#palsu-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#palsu-cam",{scale:1.035,duration:8.38,ease:"none"},0.28);
+tl.to("#palsu-cam",{opacity:0,duration:.16},8.510);
+tl.set("#ps-m",{opacity:0},0);tl.fromTo("#ps-m",{opacity:0,y:-160},{opacity:1,y:0,duration:.4,ease:"back.out(1.5)"},1.110);
+tl.set("#ps-no",{opacity:0},0);tl.fromTo("#ps-no",{opacity:0,y:10},{opacity:1,y:0,duration:0.2,ease:"power3.out"},1.410);
+tl.set("#ps-1",{opacity:0},0);tl.fromTo("#ps-1",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},2.140);
+tl.set("#ps-2",{opacity:0},0);tl.fromTo("#ps-2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},3.380);
+tl.set("#ps-st",{opacity:0},0);tl.fromTo("#ps-st",{opacity:0,scale:2.4,rotation:-12},{opacity:1,scale:1,rotation:-6,duration:.2,ease:"power4.in"},4.180);
+tl.to("#ps-m",{x:8,duration:.05,yoyo:true,repeat:5},4.360);
+tl.set("#ps-ic",{opacity:0},0);tl.fromTo("#ps-ic",{opacity:0,y:120},{opacity:1,y:0,duration:0.35,ease:"power3.out"},4.970);
+tl.set("#ps-ix",{opacity:0},0);tl.fromTo("#ps-ix",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},5.670);
+tl.to("#ps-m",{opacity:0,duration:.14},6.190);
+tl.to("#ps-st",{opacity:0,duration:.14},6.190);
+tl.to("#ps-ic",{opacity:0,duration:.14},6.190);
+tl.to("#ps-ix",{opacity:0,duration:.14},6.190);
+tl.to("#ps-no",{opacity:0,duration:.14},6.190);
+tl.set("#ps-ap",{opacity:0},0);tl.fromTo("#ps-ap",{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.4,ease:"back.out(2.2)"},6.360);
+tl.set("#ps-t",{opacity:0},0);tl.fromTo("#ps-t",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},6.560);
+tl.set("#ps-rg",{opacity:0},0);tl.fromTo("#ps-rg",{opacity:1,scale:.8},{opacity:0,scale:1.5,duration:.9},6.940);
+tl.set("#ps-c",{opacity:0},0);tl.fromTo("#ps-c",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},7.620);
+
+window.__timelines["palsu"] = tl;
+})();
+</script>
+</template>
