@@ -15,3 +15,12 @@
   https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/ -> `assets/audio/ocean-breeze-src.mp3`
 - 85 BPM sped up to 94.7 (19 frames a beat). Song beat 4 = first hit, so the song's own drop (beat 16) lands on the serve hit.
 - `--audio-only` remixes the sound without rendering the picture again.
+
+## v2, upbeat (`python3 tools/track.py && python3 tools/song2.py && python3 tools/edit2.py`), 24.2 s
+- "Love Train" by Loyalty Freak Music, album "POSITIVE ATTITUDE!", CC0 1.0 (no credit needed):
+  https://archive.org/download/LoyaltyFreakMusicPOSITIVEATTITUDE20170920175908839/Loyalty_Freak_Music_-_03_-_Love_Train.mp3 -> `assets/audio/love-train-src.mp3`
+- 120 BPM = 15 frames a beat. Song starts at bar 5 so its drop is the serve hit on beat 12. Own drums and transition sounds are added in `song2.py`.
+- `track.py` writes `assets/track.json`: camera homographies (floor title, trail) and ball positions (seeds in `ball-seeds.json`; the serve in 743 is keyed by hand in `flights()`).
+- Title is painted on the court (`TEXT` = its rectangle in feet). Font: Shrikhand (OFL).
+- Transitions: `BALL` ball through the lens, `WHIP`, `ZOOM`, `CUTZ` punch; `HITS` = ring + colour split. Then `STRIP` split screen and `CARDS` photo prints.
+- Checks: `--still f1,f2` (contact sheet `$TMPDIR/still2.jpg`), `--audio-only` (reuses `$TMPDIR/video2.mp4`).
