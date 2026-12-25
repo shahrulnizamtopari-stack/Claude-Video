@@ -203,7 +203,7 @@ function houseEl(top, w) {
     <rect x="90" y="246" width="620" height="368" fill="#170e0c" stroke="#d9d2cf" stroke-width="7"/>
     <rect x="128" y="300" width="96" height="96" fill="#2a1a17" stroke="#8A8380" stroke-width="5"/><path d="M176 300v96M128 348h96" stroke="#8A8380" stroke-width="5"/>
     <g class="sp" stroke="#E4221B" stroke-width="11" stroke-linecap="round"><path d="M400 400v-44M372 412l-32-30M428 412l32-30"/></g>${pers(292, "#f4f1ee")}${pers(508, "#E4221B", 1)}
-    <ellipse class="pud" cx="590" cy="606" rx="0" ry="12" fill="#e9e4e1"/><g class="dr">${[...Array(12)].map(() => `<path d="M0-20C9-4 13 3 13 10a13 13 0 0 1-26 0c0-7 4-14 13-30z" fill="#f4f1ee"/>`).join("")}</g>
+    <ellipse class="pud" cx="590" cy="606" rx="0" ry="12" fill="#e9e4e1"/><g class="dr">${[...Array(6)].map(() => `<path d="M0-20C9-4 13 3 13 10a13 13 0 0 1-26 0c0-7 4-14 13-30z" fill="#f4f1ee"/>`).join("")}</g>
     <path d="M400 26L784 250H16Z" fill="#2b1412" stroke="#E4221B" stroke-width="9" stroke-linejoin="round"/>
     <text x="400" y="164" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="900" font-size="40" letter-spacing="-1">KERAJAAN</text><text x="400" y="212" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="900" font-size="40" letter-spacing="-1">PERPADUAN</text>
     <g class="crk" fill="none" stroke-linejoin="round"><path d="M588 128l-22 34 40 14-34 32 30 8-16 36" stroke="#0D0807" stroke-width="24" pathLength="1" stroke-dasharray="1 1"/><path d="M588 128l-22 34 40 14-34 32 30 8-16 36" stroke="#ff5a4a" stroke-width="9" pathLength="1" stroke-dasharray="1 1"/></g>
@@ -215,7 +215,7 @@ function runHouse(e, t, a, b, leak, ham) {
   const lk = seg(t, leak, leak + .35); e.crk.forEach((c) => c.setAttribute("stroke-dashoffset", 1 - eout(lk))); e.crk.forEach((c) => (c.style.opacity = t >= leak ? 1 : 0));
   e.ps.forEach((p, i) => { const s = i ? -1 : 1, l = 6 * Math.max(0, Math.sin(t * 9 + i * 2.2)); p.setAttribute("transform", `translate(${[292, 508][i] + s * l * 2} ${430 - Math.abs(l)}) rotate(${s * l})`); });
   e.sp.style.opacity = Math.sin(t * 18) > -.2 ? 1 : .25;
-  e.dr.forEach((d, i) => { const u = (t - leak - .1) * 1.25 - i / 12, ph = u - Math.floor(u), ok = u > 0; d.style.opacity = ok ? 1 : 0; d.setAttribute("transform", `translate(${578 + 26 * (hash(i + Math.floor(u) * 13) - .5)} ${256 + 346 * ph * ph}) scale(${.8 + .5 * hash(i)})`); });
+  e.dr.forEach((d, i) => { const u = (t - leak - .05) * 2.1 - i / 6, ph = u - Math.floor(u), ok = u > 0; d.style.opacity = ok ? 1 : 0; d.setAttribute("transform", `translate(${578 + 26 * (hash(i + Math.floor(u) * 13) - .5)} ${256 + 346 * ph * ph}) scale(${1.1 + .4 * hash(i)})`); });
   e.pud.setAttribute("rx", 112 * eout(seg(t, leak + .5, leak + 3)));
   if (ham === undefined) { e.hm.style.display = "none"; return; }
   const sw = ein(seg(t, ham - .3, ham)), back = eout(seg(t, ham, ham + .35)), out = seg(t, K.tapi - .12, K.tapi + .12); e.hm.style.display = out < 1 ? "" : "none"; e.hm.style.opacity = 1 - out;
