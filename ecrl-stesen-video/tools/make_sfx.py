@@ -3,7 +3,8 @@
 import os, wave
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SR, DUR = 48000, 56.0
+import re
+SR, DUR = 48000, float(re.search(r"TOTAL = [\d.]+, ([\d.]+)", open(os.path.join(ROOT, "tools", "build.py")).read())[1])
 N = int(SR * DUR); out = np.zeros(N)
 rng = np.random.default_rng(7)
 

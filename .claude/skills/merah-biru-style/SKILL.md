@@ -5,6 +5,8 @@ description: House style "MERAH BIRU EXPLAINER" for vertical motion-graphic expl
 
 # MERAH BIRU EXPLAINER
 
+**Needs a real 3D simulation or a satellite map?** Use `merah-biru-3d-style` (reference `ecrl-stesen-video/`), which builds on this file.
+
 Reference film: `sara-video/` ("SARA Bulanan Hangus 31.12", 12 Dis 2026), 1080×1920, 53.5 s, Cartesia Malay voiceover.
 The look comes from the user's earlier "PRU16 Jaga Negara" video (navy screen, Threads comment cards, map with state fills,
 portrait circles, quote card, "Korang sebenarnya…" poll ending). The user approved SARA as the improved version and named

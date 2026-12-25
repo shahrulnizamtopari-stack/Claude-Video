@@ -253,10 +253,10 @@ for sid, st, du in SCENES: open(os.path.join(ROOT, "compositions", f"{sid}.html"
 open(os.path.join(ROOT, "compositions", "captions.html"), "w").write(CAP)
 open(os.path.join(ROOT, "index.html"), "w").write(INDEX)
 # clean plate: same film without the captions host (final = plate + transparent captions layer, see tools/composite.sh)
-open(os.path.join(ROOT, "plate.html"), "w").write("\n".join(l for l in INDEX.split("\n") if 'id="captions"' not in l))
+open(os.path.join(ROOT, "layers", "plate.html"), "w").write("\n".join(l for l in INDEX.split("\n") if 'id="captions"' not in l))
 print("ok", len(groups), "caption lines; longest", max(len(l) for l in LINES))
 # captions-only film (transparent): render a copy of the project whose index.html is captions.html, with --format mov
-open(os.path.join(ROOT, "captions.html"), "w").write(f"""<!doctype html>
+open(os.path.join(ROOT, "layers", "captions.html"), "w").write(f"""<!doctype html>
 <html lang="ms"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><script src="assets/lib/gsap.min.js"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}} html,body{{width:1080px;height:1920px;overflow:hidden;background:transparent}} #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif}}</style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920" data-fps="30">
