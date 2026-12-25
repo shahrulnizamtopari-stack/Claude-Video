@@ -16,11 +16,12 @@
 
 #root .ab { position:absolute; left:110px; width:120px; height:120px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 64px "Inter"; line-height:120px; text-align:center; } #root .at { position:absolute; left:275px; font:900 76px "Inter"; line-height:1.05; letter-spacing:-3px; }
 #ak-q { top:390px; font-size:92px; letter-spacing:-3px; } #ak-e { top:1240px; }
+#ak-j1 { top:600px; font-size:150px; letter-spacing:-6px; } #ak-j2 { top:760px; font-size:104px; letter-spacing:-3px; color:#8a93ad; } #ak-j3 { top:880px; font-size:220px; letter-spacing:-9px; color:#5b8cff; text-shadow:0 0 110px rgba(47,107,255,.8); }
 </style>
 <div id="root" data-composition-id="akhir" data-width="1080" data-height="1920" data-start="0" data-duration="7.30">
 <div class="cam" id="akhir-cam" data-layout-allow-overlap>
 
-<div class="kick">JAWAB DENGAN JUJUR</div><div class="c big" id="ak-q">MENTERI PATUT…</div>
+<div class="kick">SOALAN UNTUK KAU</div><div class="c big" id="ak-j1">JAWAB</div><div class="c big" id="ak-j2">DENGAN</div><div class="c big" id="ak-j3">JUJUR.</div><div class="c big" id="ak-q">MENTERI PATUT…</div>
 <div id="ak-a" style="position:absolute;inset:0"><div class="glass" id="ak-ga" style="left:60px;top:530px;width:960px;height:300px;border-color:rgba(91,140,255,.7);box-shadow:0 0 70px rgba(47,107,255,.35)"></div><div class="ab" style="top:620px;background:#2f6bff">A</div><div class="at" style="top:600px">KEKAL DAN<br>BETULKAN</div></div>
 <div id="ak-b" style="position:absolute;inset:0"><div class="glass" id="ak-gb" style="left:60px;top:870px;width:960px;height:300px;border-color:rgba(229,72,77,.7);box-shadow:0 0 70px rgba(229,72,77,.35)"></div><div class="ab" style="top:960px;background:#e5484d">B</div><div class="at" style="top:940px">LETAK<br>JAWATAN</div></div>
 <div class="c" id="ak-e"><span class="pill pw" style="font-size:36px">KOMEN A ATAU B ↓</span></div>
@@ -32,6 +33,12 @@
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#akhir-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
 tl.to("#akhir-cam",{scale:1.035,duration:7.00,ease:"none"},0.28);
+tl.set("#ak-j1",{opacity:0},0);tl.fromTo("#ak-j1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},0.150);
+tl.set("#ak-j2",{opacity:0},0);tl.fromTo("#ak-j2",{opacity:0,y:30},{opacity:1,y:0,duration:0.2,ease:"power3.out"},0.570);
+tl.set("#ak-j3",{opacity:0},0);tl.fromTo("#ak-j3",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},0.880);
+tl.to("#ak-j1",{opacity:0,y:-60,duration:.14},1.420);
+tl.to("#ak-j2",{opacity:0,y:-60,duration:.14},1.420);
+tl.to("#ak-j3",{opacity:0,y:-60,duration:.14},1.420);
 tl.set("#ak-q",{opacity:0},0);tl.fromTo("#ak-q",{opacity:0,y:40},{opacity:1,y:0,duration:0.3,ease:"power3.out"},1.580);
 tl.set("#ak-a",{opacity:0},0);tl.fromTo("#ak-a",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"power3.out"},2.210);
 tl.set("#ak-b",{opacity:0},0);tl.fromTo("#ak-b",{opacity:0,y:60},{opacity:1,y:0,duration:0.35,ease:"power3.out"},3.650);

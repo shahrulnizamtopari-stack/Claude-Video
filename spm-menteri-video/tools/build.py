@@ -270,12 +270,14 @@ t_mp, t_kk, t_lj = T("menteri patut"), T("kekal"), T("letak jawatan", 48)
 S["akhir"] = dict(css=r"""
 #root .ab { position:absolute; left:110px; width:120px; height:120px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 64px "Inter"; line-height:120px; text-align:center; } #root .at { position:absolute; left:275px; font:900 76px "Inter"; line-height:1.05; letter-spacing:-3px; }
 #ak-q { top:390px; font-size:92px; letter-spacing:-3px; } #ak-e { top:1240px; }
+#ak-j1 { top:600px; font-size:150px; letter-spacing:-6px; } #ak-j2 { top:760px; font-size:104px; letter-spacing:-3px; color:#8a93ad; } #ak-j3 { top:880px; font-size:220px; letter-spacing:-9px; color:#5b8cff; text-shadow:0 0 110px rgba(47,107,255,.8); }
 """, html=f"""
-<div class="kick">JAWAB DENGAN JUJUR</div><div class="c big" id="ak-q">MENTERI PATUT…</div>
+<div class="kick">SOALAN UNTUK KAU</div><div class="c big" id="ak-j1">JAWAB</div><div class="c big" id="ak-j2">DENGAN</div><div class="c big" id="ak-j3">JUJUR.</div><div class="c big" id="ak-q">MENTERI PATUT…</div>
 <div id="ak-a" style="position:absolute;inset:0"><div class="glass" id="ak-ga" style="left:60px;top:530px;width:960px;height:300px;border-color:rgba(91,140,255,.7);box-shadow:0 0 70px rgba(47,107,255,.35)"></div><div class="ab" style="top:620px;background:{BLUE}">A</div><div class="at" style="top:600px">KEKAL DAN<br>BETULKAN</div></div>
 <div id="ak-b" style="position:absolute;inset:0"><div class="glass" id="ak-gb" style="left:60px;top:870px;width:960px;height:300px;border-color:rgba(229,72,77,.7);box-shadow:0 0 70px rgba(229,72,77,.35)"></div><div class="ab" style="top:960px;background:{RED}">B</div><div class="at" style="top:940px">LETAK<br>JAWATAN</div></div>
 <div class="c" id="ak-e"><span class="pill pw" style="font-size:36px">KOMEN A ATAU B ↓</span></div>
-""", js=rise("#ak-q", L("akhir", t_mp), 40, .3) + rise("#ak-a", L("akhir", t_kk) - .1, 60, .35) + rise("#ak-b", L("akhir", t_lj) - .1, 60, .35)
+""", js=pop("#ak-j1", L("akhir", T("jawab", 44.9)) - .1, 1.4) + rise("#ak-j2", L("akhir", T("dengan", 45)), 30, .2) + slam("#ak-j3", L("akhir", T("jujur")), 1.8)
+    + "".join(to(f"#ak-j{i}", 'opacity:0,y:-60,duration:.14', L("akhir", t_mp) - .16) for i in (1, 2, 3)) + rise("#ak-q", L("akhir", t_mp), 40, .3) + rise("#ak-a", L("akhir", t_kk) - .1, 60, .35) + rise("#ak-b", L("akhir", t_lj) - .1, 60, .35)
     + pop("#ak-e", L("akhir", VO_LEN) + .1, 1.5) + to("#ak-e", 'scale:1.06,duration:.45,yoyo:true,repeat:1,ease:"sine.inOut"', L("akhir", VO_LEN) + .7))
 
 # ------------------------------------------------------------------ scene wrapper

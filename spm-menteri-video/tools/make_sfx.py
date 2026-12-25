@@ -94,6 +94,7 @@ put(whoosh(.3), T("di korea") - .1, .35)
 # 11 empty hall
 put(boom(1.8), T("budak"), .4); put(boom(1.6), T("11 januari"), 1.0)
 # 12 ending
+put(pop(), T("jawab", 44.9) + F, .6); put(impact(.4), T("jujur") + F, .6)
 put(pop(), T("menteri patut") + F, .5); put(pop(), T("kekal") + F, .8); put(pop(), T("letak jawatan", 48) + F, .8); put(ding(), W[-1][2] + .15, .7)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85
