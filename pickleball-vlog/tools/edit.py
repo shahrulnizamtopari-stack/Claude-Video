@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, resample_poly
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-ap=argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--part',type=int); ap.add_argument('--jobs',type=int,default=4); ap.add_argument('--out',default='renders/pickleball-session.mp4'); A=ap.parse_args()
-FPS=30; W,H=1080,1920; T0=22; BT=18; TOTAL=T0+40*BT+22; TMP=os.environ.get('TMPDIR','/tmp')
+ap=argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--part',type=int); ap.add_argument('--song',action='store_true',help='cut to Ocean Breeze (tools/song.py)'); ap.add_argument('--audio-only',action='store_true',help='remix over the last rendered picture'); ap.add_argument('--jobs',type=int,default=4); ap.add_argument('--out',default='renders/pickleball-session.mp4'); A=ap.parse_args()
+FPS=30; W,H=1080,1920; T0=22; BT=19 if A.song else 18; d=BT/FPS; TOTAL=T0+40*BT+22; TMP=os.environ.get('TMPDIR','/tmp')
 B=lambda b:T0+int(round(b*BT))
 
 # ---------- shots: (start frame, source, params). Video: list of (out_beats, src_in, src_out)
@@ -15,16 +15,16 @@ def pho(name,z0,z1,c0,c1): return dict(k='p',src=name,z=(z0,z1),c=(c0,c1))
 SHOTS=[(0,   seg('739',(None,0,3.1))),                                   # ball hit at .74 -> music starts, title
  (B(4), pho('752',1.06,1.10,(.5,.5),(.5,.5))),
  (B(5), pho('753',1.50,1.56,(.5,.555),(.5,.555))),
- (B(6), seg('757',(2,.25,1.45))),
- (B(8), seg('740',(2,1.75,2.95))),
- (B(10),seg('743',(2,1.62,2.82),(2,2.82,5.28),(2,5.28,6.48))),          # serve hit = drop, flight sped up, return hit
- (B(16),seg('742',(2,.80,2.0))),
- (B(18),seg('741',(4,1.18,3.58))),
+ (B(6), seg('757',(2,.25,.25+2*d))),
+ (B(8), seg('740',(2,1.75,1.75+2*d))),
+ (B(10),seg('743',(2,2.82-2*d,2.82),(2,2.82,5.28),(2,5.28,5.28+2*d))),          # serve hit = drop, flight sped up, return hit
+ (B(16),seg('742',(2,.80,.80+2*d))),
+ (B(18),seg('741',(4,1.78-d,1.78+3*d))),
  (B(22),pho('756',1.22,1.32,(.62,.5),(.64,.52))),
- (B(24),seg('744',(1.6,.15,1.11),(.8,1.11,2.75),(1.6,2.75,3.71))),       # whip that is already in the footage
+ (B(24),seg('744',(1.6,.15,.15+1.6*d),(.8,.15+1.6*d,2.75),(1.6,2.75,2.75+1.6*d))),       # whip that is already in the footage
  (B(28),pho('751',1.32,1.42,(.58,.50),(.60,.49))),
  (B(30),pho('736',1.43,1.46,(.505,.652),(.515,.645))),
- (B(32),seg('738',(4,2.5,4.9))),
+ (B(32),seg('738',(4,2.5,2.5+4*d))),
  (B(36),pho('737',1.24,1.02,(.5,.40),(.5,.5)))]
 WHIP={B(4):1,B(18):1,B(24):-1}                 # frame: direction the camera whips (+1 = to the right)
 FADE={B(28):7,B(30):7,B(32):7,B(36):8}         # half length of a dissolve
@@ -153,20 +153,20 @@ def audio():
         x=C[n][int(max(0,i0)*SR):int((i0+d)*SR)].copy()*g; a,b=int(fi*SR),int(fo*SR); x[:a]*=np.linspace(0,1,a)[:,None]; x[-b:]*=np.linspace(1,0,b)[:,None]
         k=int(t*SR); x=x[:N-k]; amb[k:k+len(x)]+=x
     lay('739',0,0,3.09,1,.2,.25)
-    lay('757',T(4)-.40,.1,3.7,.9,.35,.25)                                 # one bed under both photos and the 757/740 shots
+    lay('757',T(4)-.45,.05,3.75,.9,.35,.25)                                 # one bed under both photos and the 757/740 shots
     lay('740',T(8)-.05,1.70,1.40,.8)
-    lay('743',T(10)-.05,1.57,2.35,1,.05,.5); lay('743',T(14)-.45,4.83,1.75,1,.4,.1)
-    lay('742',T(16)-.012,.788,1.32,1,.004,.1); lay('741',T(18)-.05,1.13,2.65)
-    lay('744',T(22)-.05,.0,2.45,.9,.1,.3); lay('744',T(26)-.40,2.35,1.62,1,.3,.15)
+    lay('743',T(10)-.05,2.77-2*d,2.35,1,.05,.5); lay('743',T(14)-.45,4.83,.55+2*d,1,.4,.1)
+    lay('742',T(16)-.012,.788,.12+2*d,1,.004,.1); lay('741',T(18)-.05,1.73-d,min(4*d+.25,2.08+d))
+    lay('744',T(22)-.05,.0,2.45,.9,.1,.3); lay('744',T(26.4)-.45,2.30,1.65,1,.3,.15)
     lay('757',T(28)-.35,.1,3.6,.9,.35,.8); lay('738',T(31),1.9,3.1,.8,.5,.6); lay('757',T(35.4),.15,3.6,.8,.6,.5)
     # paddle hits: (output time, clip, time in clip, gain) - all of them recorded in this footage
     def h(t,n,i,g,L=.20):
         x=filt(C[n][int((i-.008)*SR):int((i+L)*SR)],450,'high'); x=x/np.abs(x).max()*g; m=len(x); e=np.ones(m); e[:240]=np.linspace(0,1,240); e[-m//2:]=np.cos(np.linspace(0,np.pi/2,m-m//2))**2 if m%2==0 else np.cos(np.linspace(0,np.pi/2,len(e[-m//2:])))**2
         k=int((t-.008)*SR); x=x[:N-k]; hit[k:k+m]+=(x*e[:len(x),None])
     H=[(T0/FPS,'739',.742,.55),(T(12),'743',2.822,.80),(T(14),'742',.822,.50),(T(16),'742',.822,.72),(T(19),'743',2.822,.42),
-       (T(18)+1.60,'741',2.782,.36),(T(18)+2.12,'741',3.302,.66),(T(26.6),'744',3.12,.28)]
+       (T(19)+1.0,'741',2.782,.36),(T(19)+1.52,'741',3.302,.66),(T(26.4)+.37,'744',3.12,.28)]
     for q in H: h(*q)
-    mus=wavfile.read('assets/audio/music.wav')[1][:N]/32768.; mus=np.pad(mus,((0,N-len(mus)),(0,0))); duck=np.ones(N)
+    mus=wavfile.read('assets/audio/%s.wav'%('song' if A.song else 'music'))[1][:N]/32768.; mus=np.pad(mus,((0,N-len(mus)),(0,0))); duck=np.ones(N)
     for t,_,_,g in H:
         k=int((t-.01)*SR); L=int(.24*SR); duck[k:k+L]=np.minimum(duck[k:k+L],1-.42*min(1,g/.6)*(1-np.linspace(0,1,L)**1.5))
     fd=np.ones(N); o=int(1.1*SR); fd[-o:]=np.cos(np.linspace(0,np.pi/2,o))
@@ -189,13 +189,16 @@ def encode(k):
     p.stdin.close(); assert p.wait()==0
 if A.part is not None: encode(A.part); sys.exit()
 v=f'{TMP}/video.mp4'
-ps=[subprocess.Popen([sys.executable,sys.argv[0] if os.path.exists(sys.argv[0]) else 'tools/edit.py','--part',str(k),'--jobs',str(A.jobs)]) for k in range(A.jobs)]
+ps=[] if A.audio_only else [subprocess.Popen([sys.executable,sys.argv[0] if os.path.exists(sys.argv[0]) else 'tools/edit.py','--part',str(k),'--jobs',str(A.jobs)]+['--song']*A.song) for k in range(A.jobs)]
 audio(); assert all(p.wait()==0 for p in ps)
-open(f'{TMP}/parts.txt','w').write(''.join(f"file 'part{k}.mp4'\n" for k in range(A.jobs)))
-subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{TMP}/parts.txt','-c','copy',v],check=True)
+if not A.audio_only:
+  open(f'{TMP}/parts.txt','w').write(''.join(f"file 'part{k}.mp4'\n" for k in range(A.jobs)))
+  subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',f'{TMP}/parts.txt','-c','copy',v],check=True)
 def mux(a,o,I):
     import json,re
     r=subprocess.run(['ffmpeg','-hide_banner','-i',a,'-af',f'loudnorm=I={I}:TP=-1.2:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
     j=json.loads(r[r.rindex('{'):r.rindex('}')+1]); g=I-float(j['input_i'])
     subprocess.run(['ffmpeg','-y','-v','error','-i',v,'-i',a,'-c:v','copy','-af',f'volume={g:.2f}dB,alimiter=limit=0.86:attack=2:release=60:level=0','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-shortest',o],check=True); print(o,'gain %.1f dB'%g)
-mux('assets/audio/mix.wav',A.out,-14); mux('assets/audio/natural.wav',A.out.replace('.mp4','-tanpa-muzik.mp4'),-20)
+if A.song: A.out=A.out.replace('.mp4','-ocean-breeze.mp4')
+mux('assets/audio/mix.wav',A.out,-14)
+if not A.song: mux('assets/audio/natural.wav',A.out.replace('.mp4','-tanpa-muzik.mp4'),-20)
