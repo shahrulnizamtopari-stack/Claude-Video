@@ -1,0 +1,3 @@
+// node tools/pins.mjs : screen positions of the two roofs while their labels show -> assets/geo/pins.json (run again after any camera change)
+import fs from "node:fs"; import path from "node:path"; import { open } from "./shot.mjs"; import { w } from "../assets/timing.js";
+const t0 = Math.floor(w(20.9) * 30) / 30, n = Math.ceil((w(23.6) - t0) * 30); const { p, close } = await open(108, 192); const r = await p.evaluate(([a, m]) => Array.from({ length: m }, (_, i) => { const q = film.pins(a + i / 30); return { lo: q.lo, hi: q.hi }; }), [t0, n]); fs.writeFileSync(path.resolve(import.meta.dirname, "../assets/geo/pins.json"), JSON.stringify({ t0, p: r })); console.log(n, r[0], r[n - 1]); await close();
