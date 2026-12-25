@@ -1,54 +1,20 @@
-# Filipina tuntut Sabah. Lagi. (skrip v1, 25 Dis 2026)
+# Skrip VO: "Filipina Masih Tuntut Sabah?" (draf 1, 2 Dis 2026)
 
-Cadangan style: PETA (`map-animation`, macam `lcs-video/`) · sasaran ~55 s. VO belum ada.
+Gaya MAP ANIMATION (dengan bendera, karikatur, animasi ringkas). ~210 patah perkataan (~85 s, tidak dilajukan).
+Hook + 3 re-hook + plot twist. Fakta: `research/tuntutan-sabah.md`.
 
-## Skrip untuk rakam
+| # | Babak | VO | Visual |
+|---|---|---|---|
+| 01 | HOOK | Ada negara jiran yang sampai hari ni… masih anggap Sabah milik mereka. Dan ini bukan cerita lama. Tahun ni pun, ia timbul semula. | Sabah dicat Jalur Gemilang · bendera Filipina "merayap" dari Sulu ke Sabah · tanda **?** |
+| 02 | ASAL | Semuanya bermula tahun 1878. Sultan Sulu tandatangan perjanjian dengan sebuah syarikat British. Dan satu perkataan dalam perjanjian tu jadi punca gaduh seratus empat puluh lapan tahun: "pajak". Filipina kata maksudnya sewa. Malaysia kata: serah. | Skrol 1878 terbuka, perkataan **PADJAK** menyala · dua belon: 🇵🇭 "SEWA" vs 🇲🇾 "SERAH" |
+| 03 | RE-HOOK 1 | Dan Malaysia memang bayar. Lima ribu tiga ratus ringgit… setahun. | Syiling **RM5,300 / TAHUN** jatuh dari Sabah ke Sulu |
+| 04 | 1963 | Tahun 1963, Sabah sertai Malaysia. Suruhanjaya Cobbold dapati kebanyakan rakyat Sabah menyokong. Tapi setahun sebelum tu, Filipina dah buat tuntutan rasmi. | Garis masa 1878 → 1962 → **1963** · Sabah masuk Malaysia (emas) · cop **TUNTUTAN RASMI 1962** |
+| 05 | RE-HOOK 2 | Tahun 2013, tuntutan tu bertukar jadi darah. Kira-kira dua ratus lelaki bersenjata dari Sulu mendarat di Lahad Datu. Puluhan terkorban, termasuk sepuluh anggota keselamatan Malaysia. Lepas tu, Malaysia berhenti bayar. | Bot dari Sulu meluncur ke pin **LAHAD DATU**, tint merah · kad **10 WIRA** (tiada gambar mangsa) · syiling RM5,300 dipangkah |
+| 06 | RE-HOOK 3 | Kemudian datang serangan paling mahal. Waris Sulu bawa Malaysia ke timbang tara di Eropah. Tahun 2022, Malaysia diarah bayar empat belas perpuluhan sembilan bilion dolar Amerika. Lebih enam puluh bilion ringgit. | Kamera terbang ke Eropah (Madrid/Paris) · kad **US$14.9 BILION** mengira naik |
+| 07 | TWIST | Tapi mahkamah Belanda, dan akhirnya mahkamah rayuan Paris, batalkan award tu. Penimbang taranya tak ada bidang kuasa pun. | Cop **DIBATALKAN** menghempas atas kad · pin Paris & The Hague |
+| 08 | SEMASA | Tamat ke? Belum. Tahun ni, seorang senator Filipina gesa Presiden Marcos hidupkan semula tuntutan. Sabah jawab: kedudukan Sabah dah muktamad. | Karikatur **Marcos** vs **Anwar** (atau tokoh Sabah) · belon "HIDUPKAN SEMULA!" vs "MUKTAMAD" |
+| 09 | ENDING | Jadi korang rasa: tuntutan Filipina ni ada asas… atau dah patut dikuburkan? Komen kat bawah. | Sabah emas berkilat · undian **🤔 ADA ASAS / 🪦 KUBURKAN** · KOMEN ↓ |
 
-> Filipina tuntut Sabah. Lagi. Dan jawapan Malaysia: tidak.
->
-> Tujuh belas Disember, tujuh lelaki Filipina, dua daripadanya anggota polis, dipenjara lima belas tahun di Lahad Datu. Kesnya: senjata api, dan masuk tanpa pas.
->
-> Enam hari kemudian, Manila keluarkan kenyataan. Katanya, tuntutan ke atas sebahagian Sabah tak pernah digugurkan.
->
-> Tapi dari mana datangnya tuntutan ni?
->
-> Tahun 1878, Sultan Sulu tandatangan perjanjian dengan dua ahli perniagaan Eropah. Puncanya satu perkataan: pajakan. Filipina kata, itu sewa. Malaysia kata, itu serahan.
->
-> Tahun 1963, pasukan PBB turun ke Sabah. Kesimpulannya: majoriti rakyat mahu sertai Malaysia.
->
-> Tahun 2022, waris Sulu pula menang hampir lima belas bilion dolar. Tapi tahun lepas, mahkamah Paris batalkan keputusan tu.
->
-> Sekarang Wisma Putra ulang: status Sabah sudah muktamad.
->
-> Orang Sabah, apa kata korang?
+## Versi satu perenggan (untuk rakam VO)
 
-## Babak
-
-| # | Visual di peta | Teks di skrin |
-|---|---|---|
-| 1 | Glob jatuh ke Borneo, Sabah menyala dengan bendera Malaysia, garisan dari Manila terhenti di sempadan | Filipina tuntut Sabah. LAGI. |
-| 2 | Terbang ke Lahad Datu, pin, bot kecil dari Tawi-Tawi | 7 lelaki · 15 tahun penjara |
-| 3 | Kamera lompat ke Manila, kad kenyataan DFA | "certain parts of North Borneo (Sabah)" · 23 DIS |
-| 4 | Peta bertukar ton lama, jam undur | 1878 |
-| 5 | Sulu dan Borneo Utara bersambung garisan, dokumen, perkataan terbelah dua | PAJAKAN: sewa? serahan? |
-| 6 | Pin PBB, tanda sokongan merebak di Sabah | 1963: majoriti mahu Malaysia |
-| 7 | Lompat ke Paris, angka naik ke 14.9 bilion, cop BATAL | US$14.9 bilion → DIBATALKAN |
-| 8 | Balik ke Sabah, kad Wisma Putra | "Status Sabah sudah muktamad" |
-| 9 | Sabah penuh skrin, KOMEN | Orang Sabah, apa kata korang? |
-
-## Fakta
-
-| Baris | Status | Sumber |
-|---|---|---|
-| 7 lelaki (2 polis), 15 tahun, Mahkamah Sesyen Lahad Datu 17 Dis; mengaku salah; ditahan 8 Dis di Tanjung Batu | ✅ | The Star 24 Dis, FMT 25 Dis |
-| DFA 23 Dis: hak ke atas "certain parts of North Borneo (Sabah)", tak pernah digugurkan | ✅ petikan DFA | Philstar 25 Dis, The Star 24 Dis |
-| Kaitan kes dengan kenyataan DFA | ⚠️ kenyataan keluar selepas hukuman dan turut sebut bantuan konsular; DFA tak kata kes itu sebabnya. VO hanya sebut "enam hari kemudian" | Philstar |
-| 22 Jan 1878, Overbeck dan Dent; "pajakan" ditafsir sewa atau serahan | ✅ | Wikipedia (North Borneo dispute), SCMP, Yahoo/Malay Mail |
-| Tuntutan rasmi Filipina bermula 1962 (Macapagal) | ✅ boleh letak di skrin | FMT 25 Dis |
-| 1963 misi PBB: majoriti Sabah dan Sarawak mahu Malaysia | ✅ | arkib DFAT Australia; Cambridge |
-| Award US$14.92 bilion Feb 2022, dibatalkan Mahkamah Rayuan Paris 9 Dis 2025 | ✅ kes waris Sulu, bukan kerajaan Filipina | Proskauer, FMT/Malay Mail 10 Dis 2025 |
-| Malaysia henti bayaran RM5,300 setahun sejak 2013 | ✅ tak masuk VO | NST 2020 |
-| Wisma Putra 25 Dis: "Status Sabah sudah muktamad" | ✅ petikan | RTM/Bernama 25 Dis |
-
-Belum disahkan: sama ada waris Sulu merayu lagi selepas Dis 2025. Jangan sebut "kes tamat".
-Jangan sebut "Filipina tuntut seluruh Sabah". Elak nada anti-warga Filipina; ramai tinggal di Sabah.
+Ada negara jiran yang sampai hari ni… masih anggap Sabah milik mereka. Dan ini bukan cerita lama. Tahun ni pun, ia timbul semula. Semuanya bermula tahun 1878. Sultan Sulu tandatangan perjanjian dengan sebuah syarikat British. Dan satu perkataan dalam perjanjian tu jadi punca gaduh seratus empat puluh lapan tahun: "pajak". Filipina kata maksudnya sewa. Malaysia kata: serah. Dan Malaysia memang bayar. Lima ribu tiga ratus ringgit… setahun. Tahun 1963, Sabah sertai Malaysia. Suruhanjaya Cobbold dapati kebanyakan rakyat Sabah menyokong. Tapi setahun sebelum tu, Filipina dah buat tuntutan rasmi. Tahun 2013, tuntutan tu bertukar jadi darah. Kira-kira dua ratus lelaki bersenjata dari Sulu mendarat di Lahad Datu. Puluhan terkorban, termasuk sepuluh anggota keselamatan Malaysia. Lepas tu, Malaysia berhenti bayar. Kemudian datang serangan paling mahal. Waris Sulu bawa Malaysia ke timbang tara di Eropah. Tahun 2022, Malaysia diarah bayar empat belas perpuluhan sembilan bilion dolar Amerika. Lebih enam puluh bilion ringgit. Tapi mahkamah Belanda, dan akhirnya mahkamah rayuan Paris, batalkan award tu. Penimbang taranya tak ada bidang kuasa pun. Tamat ke? Belum. Tahun ni, seorang senator Filipina gesa Presiden Marcos hidupkan semula tuntutan. Sabah jawab: kedudukan Sabah dah muktamad. Jadi korang rasa: tuntutan Filipina ni ada asas… atau dah patut dikuburkan? Komen kat bawah.

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:EBG;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:EBG;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+:root{--red:#ff2d46;--gold:#ffcf4a;--ink:#0a0c11}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#world,#ui{position:absolute;inset:0}
+#gl,#fx{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#sepia{position:absolute;inset:0;background:#7a5526;mix-blend-mode:color;opacity:0}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.92) 0%,rgba(5,7,11,.5) 14%,rgba(5,7,11,0) 34%,rgba(5,7,11,0) 62%,rgba(5,7,11,.7) 84%,#05070b 100%)}
+#tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.6) 100%);opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0}
+.el{position:absolute;display:none}
+.c{left:0;right:0;text-align:center}
+/* captions */
+#cap{position:absolute;top:1494px;left:60px;right:60px;text-align:center;font:800 54px/1.15 Inter;letter-spacing:-.8px;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#cap span{white-space:pre}
+/* date strip */
+#strip{top:236px;left:80px;right:80px;height:110px}
+#strip .ln{position:absolute;left:100px;right:100px;top:13px;height:6px;background:#3a404b;border-radius:3px}
+#strip .ln i{display:block;height:100%;background:var(--red);border-radius:3px;width:0}
+#strip .d{position:absolute;top:0;width:200px;text-align:center}
+#strip .d b{display:block;width:32px;height:32px;margin:0 auto 12px;border-radius:50%;background:#0b0d12;border:6px solid #6b737e}
+#strip .d i{font:800 34px Inter;font-style:normal;letter-spacing:-.5px;color:#8f98a3}
+#strip .d.on b{background:#fff;border-color:#fff}#strip .d.on i{color:#fff}
+#strip .d.now b{background:var(--red);border-color:var(--red);box-shadow:0 0 0 9px rgba(255,45,70,.3)}
+#strip .d.now i{color:#fff;background:var(--red);padding:3px 14px;border-radius:7px}
+/* pins */
+.pin{flex-direction:column;align-items:center;gap:7px;transform-origin:50% 100%}
+.lab{font:700 27px/1 Mono;letter-spacing:1.5px;color:#fff;background:#0b0d12;padding:9px 13px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 21px/1 Mono;letter-spacing:1px;color:#0b0d12;background:#fff;padding:7px 10px 6px;border-radius:4px;white-space:nowrap}
+.sub.red{background:var(--red);color:#fff}.sub.gold{background:var(--gold)}
+.flag{width:78px;height:50px;border-radius:5px;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.6);overflow:hidden}
+.flag svg{width:100%;height:100%;display:block}
+.dot{width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--red);box-shadow:0 0 0 3px #fff;margin-right:12px;flex:none}
+/* cards */
+.card{left:90px;width:900px;border-radius:18px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.65)}
+.hd{background:#0e1015;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+.hd b{display:flex;align-items:center;gap:16px;font:800 32px Inter}.hd .flag{width:58px;height:38px;box-shadow:0 0 0 2px #fff}
+.hd i{font:700 24px Mono;letter-spacing:1px;color:#c3cad2;font-style:normal}
+.bd{background:#fff;color:#111;padding:30px 34px 24px;font:400 60px/1.14 EBG}
+.bd mark{color:#111;background:linear-gradient(rgba(255,64,110,.5),rgba(255,64,110,.5)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px}
+.ft{font:700 21px Mono;color:#6d757e;margin-top:18px}
+.dark{left:90px;width:900px;background:rgba(10,12,17,.93);border-radius:20px;padding:34px 36px 32px;text-align:center;box-shadow:0 26px 70px rgba(0,0,0,.65)}
+.k{font:700 27px Mono;letter-spacing:2px;color:#c9d0d8}
+.stamp{font:800 64px/1 Inter;letter-spacing:1px;color:var(--red);border:8px solid var(--red);border-radius:12px;padding:14px 26px 16px;background:rgba(255,255,255,.95);white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+/* hook */
+#hook .chip{display:inline-block;font:800 34px Inter;background:var(--red);border-radius:9px;padding:10px 22px 11px}
+#hook .a{font:800 92px/1 Inter;letter-spacing:-3px;margin-top:26px;text-shadow:0 6px 26px rgba(0,0,0,.85)}
+#hook .b{font:800 268px/.95 Inter;letter-spacing:-12px;color:var(--red);text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hook .cc{font:800 54px/1.15 Inter;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+#apa{top:560px;font:800 250px/.9 Inter;letter-spacing:-11px;text-shadow:0 14px 50px rgba(0,0,0,.85)}#apa b{color:var(--red)}
+/* seven men */
+.men{display:flex;justify-content:center;gap:18px;margin-top:24px}
+.men svg{width:98px;height:178px}
+.men .p{transform-origin:50% 100%}
+#men .big{font:800 62px/1.1 Inter;letter-spacing:-2px;margin-top:22px}#men .big b{color:#62b0ff}
+#jail{height:430px;overflow:hidden}
+#jail .men{margin-top:0;position:absolute;left:0;right:0;top:44px}
+#jail .bars{position:absolute;left:0;right:0;top:0;height:250px;display:flex;justify-content:space-around;padding:0 24px;border-bottom:16px solid #aab2bb}
+#jail .bars i{width:17px;height:100%;background:linear-gradient(90deg,#5b636d,#dfe5eb,#5b636d)}
+#jail .t{position:absolute;left:0;right:0;top:282px;font:800 104px/1 Inter;letter-spacing:-4px;color:var(--red)}
+#jail .t2{position:absolute;left:0;right:0;top:294px;font:800 46px/1.15 Inter;letter-spacing:-1px}
+#jail .t small{font:800 40px Inter;letter-spacing:-.5px;color:#fff}
+/* history */
+#year{top:330px;font:800 250px/1 Inter;letter-spacing:-12px;color:#ffe6b0;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#doc{width:520px;background:#fff;padding:14px 14px 0;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+#doc .im{height:470px;overflow:hidden;position:relative}#doc img{position:absolute;left:0;top:0;width:100%}
+#doc p{font:700 21px/1.3 Mono;color:#222;padding:12px 2px 14px;text-align:center}
+#word{font:800 128px/1 Inter;letter-spacing:-5px;background:var(--gold);color:#111;padding:14px 34px 26px;border-radius:16px;white-space:nowrap;box-shadow:0 22px 60px rgba(0,0,0,.6)}
+.side{width:440px;background:rgba(10,12,17,.94);border-radius:20px;padding:30px 20px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.side .flag{width:120px;height:76px;margin:0 auto 18px}
+.side i{display:block;font:700 27px Mono;font-style:normal;color:#c9d0d8}
+.side b{display:block;font:800 82px/1.1 Inter;letter-spacing:-3px;margin-top:6px}
+#pbb .big{font:800 150px/1 Inter;letter-spacing:-7px;margin-top:8px}
+#pbb .q{position:absolute;left:0;right:0;top:128px;font:800 60px Inter;letter-spacing:-2px}
+#pbb .s{font:800 42px Inter;letter-spacing:-.8px;margin-top:12px}
+/* end */
+#ask{top:270px;font:800 108px/1 Inter;letter-spacing:-5px;text-shadow:0 8px 34px rgba(0,0,0,.85)}#ask b{color:var(--gold)}
+.bq{font:800 42px Inter;color:#111;background:#fff;padding:18px 30px 20px;border-radius:34px 34px 34px 8px;box-shadow:0 14px 34px rgba(0,0,0,.5);white-space:nowrap}
+.bq.r{border-radius:34px 34px 8px 34px;background:var(--gold)}
+#komen{top:1480px;font:800 78px Inter;letter-spacing:-1px}#komen span{display:inline-block;background:var(--red);border-radius:20px;padding:16px 46px 20px;box-shadow:0 14px 50px rgba(255,45,70,.45)}
+#boat{width:760px;transform-origin:50% 60%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.7))}
+#gun .tag{display:inline-block;font:800 88px/1 Inter;letter-spacing:-3px;background:var(--red);padding:14px 30px 22px;border-radius:14px}
+#gun p{display:table;font:700 30px Inter;margin:18px auto 0;color:#fff;background:rgba(10,12,17,.9);padding:12px 22px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="world"><canvas id="gl"></canvas><div id="sepia"></div><canvas id="fx" width="1080" height="1920"></canvas><div class="vig"></div><div id="tint"></div></div>
+  <div id="ui">
+    <div id="pins"></div>
+    <div id="hook" class="el c" style="top:236px"><div class="chip">HARI INI · 25 DIS 2026</div><div class="a">Malaysia</div><div class="b">TOLAK</div><div class="cc">tuntutan Filipina ke atas Sabah</div></div>
+    <div id="apa" class="el c">APA<br><b>KES?</b></div>
+    <div id="strip" class="el"><div class="ln"><i></i></div></div>
+    <div id="men" class="el dark"><div class="k">DITAHAN DI LAHAD DATU</div><div class="men"></div><div class="big"></div></div>
+    <div id="boat" class="el"></div>
+    <div id="gun" class="el c"><span class="tag">SENJATA API</span><p>termasuk pelancar bom tangan (FMT) · ilustrasi</p></div>
+    <div id="jail" class="el dark"><div class="men"></div><div class="bars"></div><div class="t2">Mengaku salah di<br>Mahkamah Sesyen</div><div class="t"><span class="v">0</span> TAHUN<br><small>penjara, setiap seorang</small></div></div>
+    <div id="dfa" class="el card"><div class="hd"><b><span class="flag" data-f="PH"></span>KEMENTERIAN LUAR FILIPINA</b><i>23 DIS</i></div><div class="bd">“…historical and legal rights over <mark class="m1">certain parts of North Borneo (Sabah)</mark>”<div class="ft">Petikan asal kenyataan DFA · Philstar, 25 Dis 2026</div></div></div>
+    <div id="stTak" class="el stamp">TAK PERNAH DIGUGURKAN</div>
+    <div id="wpA" class="el card"><div class="hd"><b><span class="flag" data-f="MY"></span>WISMA PUTRA</b><i>25 DIS</i></div><div class="bd">“<mark class="m1">Status Sabah sudah muktamad</mark>…”<div class="ft">Kenyataan Wisma Putra · RTM / Bernama</div></div></div>
+    <div id="wpB" class="el card"><div class="hd"><b><span class="flag" data-f="MY"></span>WISMA PUTRA JAWAB</b><i>25 DIS</i></div><div class="bd">“Penguatkuasaan undang-undang Malaysia di Sabah adalah <mark class="m1">hak berdaulat Malaysia semata-mata</mark>”<div class="ft">Kenyataan Wisma Putra · FMT, 25 Dis 2026</div></div></div>
+    <div id="year" class="el c">2026</div>
+    <div id="doc" class="el"><div class="im"><img src="assets/archive/grant1878.jpg"></div><p>Surat Sultan Sulu melantik<br>Baron de Overbeck, 22 Jan 1878</p></div>
+    <div id="word" class="el">PAJAKAN</div>
+    <div id="sA" class="el side"><div class="flag" data-f="PH"></div><i>FILIPINA KATA</i><b>SEWA</b></div>
+    <div id="sB" class="el side"><div class="flag" data-f="MY"></div><i>MALAYSIA KATA</i><b>SERAHAN</b></div>
+    <div id="pbb" class="el dark"><div class="k">MISI PBB KE SABAH &amp; SARAWAK · 1963</div><div class="q">Tinjau pandangan rakyat</div><div class="big">MAJORITI</div><div class="s">mahu sertai Malaysia</div></div>
+    <div id="stMsia" class="el stamp" style="color:#0b7a3b;border-color:#0b7a3b">16 SEPT 1963</div>
+    <div id="ask" class="el c">Orang <b>Sabah</b>,<br>apa kata korang?</div>
+    <div id="bubs"></div>
+    <div id="komen" class="el c"><span>KOMEN 👇</span></div>
+    <div id="cap"></div>
+    <div id="flash"></div><div id="fade"></div>
+  </div>
+</div>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, K, S, CAPS } from "./assets/story.js";
+const $ = (id) => document.getElementById(id);
+const q = new URLSearchParams(location.search), scale = +q.get("scale") || 1, COVER = q.has("cover");
+await Promise.all(["700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px EBG", "700 40px EBG"].map((f) => document.fonts.load(f)));
+const W = 1080, H = 1920;
+const g = await createGlobe($("gl"), { W, H, base: "assets/", scale, patches: [
+  { url: "tex/s2-sabah.png", lon0: 115.1, lon1: 120.7, lat0: 3.9, lat1: 7.5, feather: 0.06 },
+  { url: "tex/s2-lahad.png", lon0: 117.9, lon1: 119.5, lat0: 4.5, lat1: 5.6, feather: 0.08 }] });
+const topo = await (await fetch("assets/geo/countries-10m.json")).json();
+const countries = topojson.feature(topo, topo.objects.countries).features, byId = (id) => countries.find((c) => +c.id === id);
+const MY = byId(458), PH = byId(608);
+const SABAH = (await (await fetch("assets/geo/my-states.json")).json()).features.find((f) => f.properties.name === "Sabah");
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, u) => a + (b - a) * u;
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = 0.3, fo = 0.25) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+
+// ---------- flags ----------
+const star = (cx, cy, R, r, n, rot = -Math.PI / 2) => Array.from({ length: n * 2 }, (_, i) => { const a = rot + (i * Math.PI) / n, k = i % 2 ? r : R; return [cx + k * Math.cos(a), cy + k * Math.sin(a)]; });
+const sp = (p) => p.map((v) => v.map((x) => x.toFixed(2)).join(",")).join(" ");
+const FL = {
+  MY: '<svg viewBox="0 0 28 18" preserveAspectRatio="none">' + Array.from({ length: 14 }, (_, i) => `<rect y="${i * 18 / 14}" width="28" height="1.35" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("") + `<rect width="14" height="${18 * 8 / 14}" fill="#010066"/><circle cx="5.6" cy="5.1" r="3.4" fill="#fc0"/><circle cx="6.8" cy="5.1" r="2.9" fill="#010066"/><polygon points="${sp(star(9.6, 5.1, 2.6, 1.3, 14))}" fill="#fc0"/></svg>`,
+  PH: `<svg viewBox="0 0 28 18" preserveAspectRatio="none"><rect width="28" height="9" fill="#0038a8"/><rect y="9" width="28" height="9" fill="#ce1126"/><path d="M0 0L14 9L0 18Z" fill="#fff"/><polygon points="${sp(star(4.8, 9, 2.6, 1.5, 8))}" fill="#fcd116"/><polygon points="${sp(star(1.5, 2.8, .9, .4, 5))}" fill="#fcd116"/><polygon points="${sp(star(1.5, 15.2, .9, .4, 5))}" fill="#fcd116"/><polygon points="${sp(star(11.4, 9, .9, .4, 5))}" fill="#fcd116"/></svg>`,
+};
+document.querySelectorAll("[data-f]").forEach((e) => (e.innerHTML = FL[e.dataset.f]));
+
+// ---------- map layers ----------
+const borders = g.layer("borders", 0, { lon0: 92, lon1: 140, lat0: -6, lat1: 24, ppd: 80 });
+{ const L = borders, c = L.ctx; c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 2; c.lineJoin = "round"; for (const f of countries) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+const phl = g.layer("ph", 1, { lon0: 116, lon1: 127.5, lat0: 4.3, lat1: 21.5, ppd: 110 });
+{ const L = phl, c = L.ctx; L.path(PH.geometry); c.save(); c.clip("evenodd"); const gr = c.createLinearGradient(0, 0, 0, L.OH); gr.addColorStop(0.45, "rgba(0,72,200,.62)"); gr.addColorStop(0.6, "rgba(206,17,38,.6)"); c.fillStyle = gr; c.fillRect(0, 0, L.OW, L.OH); c.restore(); L.path(PH.geometry); c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2.5; c.stroke(); L.tex.needsUpdate = true; }
+function jalur(L, geom, x0, x1, y1, y0, lw, a = 0.8) {
+  const c = L.ctx, X0 = L.ox(x0), X1 = L.ox(x1), Y0 = L.oy(y1), Y1 = L.oy(y0), sh = (Y1 - Y0) / 14, w = X1 - X0;
+  c.save(); L.path(geom); c.clip("evenodd"); c.globalAlpha = a;
+  for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "#fff" : "#cc0001"; c.fillRect(X0, Y0 + i * sh, w, sh + 1); }
+  c.globalAlpha = Math.min(1, a + 0.12); c.fillStyle = "#010066"; c.fillRect(X0, Y0, w * 0.5, sh * 8);
+  const r = sh * 2.7, cy = Y0 + sh * 4.1, cx = X0 + w * 0.2; c.fillStyle = "#ffcc00"; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = "#010066"; c.beginPath(); c.arc(cx + r * 0.36, cy, r * 0.84, 0, 7); c.fill();
+  c.fillStyle = "#ffcc00"; c.beginPath(); star(cx + r * 1.25, cy, r * 0.78, r * 0.4, 14).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.fill(); c.restore();
+  L.path(geom); c.strokeStyle = "#fff"; c.lineWidth = lw; c.lineJoin = "round"; c.stroke(); L.tex.needsUpdate = true;
+}
+const SW = { lon0: 114.9, lon1: 119.7, lat0: 3.8, lat1: 7.7, ppd: 400 };
+const sab = g.layer("sabah", 3, SW); jalur(sab, SABAH.geometry, 115.3, 119.3, 7.05, 4.1, 7);
+const mal = g.layer("malaysia", 2, { lon0: 99, lon1: 120, lat0: 0, lat1: 8.2, ppd: 170 }); jalur(mal, MY.geometry, 99.4, 119.4, 7.5, 0.7, 4, 0.75);
+const out = g.layer("outline", 5, SW);
+{ const L = out, c = L.ctx; L.path(SABAH.geometry); c.lineJoin = "round"; c.shadowColor = "#ffcf4a"; c.shadowBlur = 40; c.strokeStyle = "#ffcf4a"; c.lineWidth = 9; c.stroke(); c.stroke(); L.tex.needsUpdate = true; }
+// "sebahagian Sabah": the statement gives no line, so the hatch fades out softly and carries an ILUSTRASI tag
+const claim = g.layer("claim", 4, SW);
+{ const L = claim, c = L.ctx; c.save(); L.path(SABAH.geometry); c.clip("evenodd"); c.fillStyle = "rgba(255,190,40,.36)"; c.fillRect(0, 0, L.OW, L.OH); c.strokeStyle = "rgba(255,207,74,.95)"; c.lineWidth = 9;
+  for (let x = -L.OH; x < L.OW; x += 34) { c.beginPath(); c.moveTo(x, L.OH); c.lineTo(x + L.OH, 0); c.stroke(); }
+  c.globalCompositeOperation = "destination-in"; const gr = c.createLinearGradient(L.ox(116.4), 0, L.ox(117.6), 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "#000"); c.fillStyle = gr; c.fillRect(0, 0, L.OW, L.OH); c.restore(); L.tex.needsUpdate = true; }
+
+// ---------- ribbons ----------
+const MNL = [120.98, 14.6], SBH = [117.1, 5.6], PJY = [101.69, 2.93], JOLO = [121.0, 6.0];
+const arc = (a, b, bend, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const u = i / n, k = Math.sin(Math.PI * u) * bend; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [a[0] + dx * u - (dy / l) * k, a[1] + dy * u + (dx / l) * k]; });
+const rib = (p, col, w, dash = 0) => ({ p, core: g.ribbon(p, { color: col, width: w, dash, order: 41 }), glow: g.ribbon(p, { color: col, width: w * 3.4, glow: 0.55, order: 40 }) });
+const rMnl = rib(arc(MNL, SBH, 1.6), 0xff2d46, 2.6), rPjy = rib(arc(PJY, SBH, 1.6), 0xffcf4a, 2.6), rSulu = rib(arc(JOLO, [118.1, 5.3], -0.5), 0xffcf4a, 2.4, 26);
+const setRib = (r, o, prog, off = 0) => { for (const k of ["core", "glow"]) { r[k].u.op.value = o; r[k].u.prog.value = prog; r[k].u.off.value = off; } };
+
+// ---------- camera ----------
+// [t, lat, lon, dist, tilt, yShift]
+const KC = [
+  [0.0, 10, 116, 1.25, 8, -0.03], [K.sabah, 7.2, 117.6, 0.62, 10, -0.05], [K.wisma + 0.4, 5.6, 117.1, 0.42, 12, 0.02], [S[1], 5.5, 117.1, 0.39, 12, 0.02],
+  [S[2] - 0.1, 5.6, 117.3, 0.60, 10, 0.02], [K.tentera + 0.2, 4.92, 118.55, 0.105, 24, 0.10], [S[3], 4.9, 118.55, 0.092, 24, 0.10], [S[4], 4.9, 118.55, 0.082, 24, 0.10],
+  [K.penjara, 5.0, 118.4, 0.15, 18, 0.12], [S[5], 5.0, 118.4, 0.14, 18, 0.12],
+  [K.manila + 0.2, 14.4, 121.0, 0.36, 14, 0.13], [K.bersuara + 0.8, 14.3, 121.0, 0.33, 14, 0.13],
+  [K.sebahagian + 0.1, 6.0, 118.0, 0.50, 12, 0.14], [S[6], 5.9, 117.9, 0.46, 12, 0.14],
+  [K.jawab + 0.1, 4.2, 109.2, 1.42, 8, 0.12], [K.kuasa + 0.6, 4.3, 109.2, 1.36, 8, 0.12], [K.hak, 5.5, 117.1, 0.42, 12, 0.13], [S[7], 5.5, 117.1, 0.39, 12, 0.13],
+  [K.punca, 5.6, 118.9, 0.66, 10, 0.17], [K.sulu, 5.7, 119.3, 0.52, 10, 0.2], [S[8], 5.7, 119.2, 0.48, 10, 0.2],
+  [K.pbb, 5.6, 117.1, 0.44, 12, 0.10], [K.mahu, 5.6, 117.1, 0.41, 12, 0.10], [K.sertai + 0.9, 4.0, 109.2, 1.38, 8, 0.08], [S[9] - 0.05, 4.0, 109.2, 1.35, 8, 0.08],
+  [K.korang, 5.6, 117.15, 0.46, 12, 0.0], [DURATION, 5.6, 117.15, 0.40, 12, 0.0],
+];
+const ZP = [[K.tolak, -0.16, 0.5], [K.status + 0.7, -0.10, 0.5], [K.tahan, -0.12, 0.5], [K.polis, -0.08, 0.5], [K.limabelas, -0.12, 0.6], [K.bersuara, -0.12, 0.4], [K.tak, -0.08, 0.5], [K.hak + 0.3, -0.10, 0.8], [K.serahan, -0.06, 0.3], [K.majoriti, -0.1, 0.5]];
+const zoom = (t) => { let m = 0; for (const [a, amt, hold] of ZP) { const x = t - a + 0.08; if (x < 0 || x > hold + 1.6) continue; m += amt * ease(clamp(x / 0.3)) * (1 - ease(clamp((x - 0.3 - hold) / 1.3))); } return (1 + m) * (1 - 0.022 * Math.sin(t * 0.9)); };
+function cam(t) {
+  let i = 0; while (i < KC.length - 2 && t > KC[i + 1][0]) i++;
+  const A = KC[i], B = KC[i + 1], u = ease(clamp((t - A[0]) / (B[0] - A[0])));
+  const far = Math.hypot(B[1] - A[1], B[2] - A[2]), hop = Math.sin(Math.PI * u) * (far > 4 ? Math.min(0.55, far * 0.035) : 0);
+  return { lat: lerp(A[1], B[1], u), lon: lerp(A[2], B[2], u), dist: (Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), u)) + hop) * zoom(t), tilt: lerp(A[4], B[4], u), yShift: lerp(A[5], B[5], u) };
+}
+
+// ---------- pins ----------
+const pinHtml = (p) => p.f ? `<div class="flag">${FL[p.f]}</div><div class="lab">${p.txt}</div>${p.sub ? `<div class="sub ${p.sc || ""}">${p.sub}</div>` : ""}`
+  : `<div class="dot"></div><div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><div class="lab">${p.txt}</div>${p.sub ? `<div class="sub ${p.sc || ""}">${p.sub}</div>` : ""}</div>`;
+const PINS = [
+  { at: [14.6, 120.98], f: "PH", txt: "FILIPINA", a: 0.0, b: K.wisma - 0.1 },
+  { at: [5.9, 116.9], f: "MY", txt: "SABAH", a: 0.3, b: K.wisma + 0.3 },
+  { at: [5.03, 118.33], txt: "LAHAD DATU", sub: "SABAH", a: K.tentera, b: S[3] - 0.2 },
+  { at: [5.03, 118.33], txt: "MAHKAMAH SESYEN", sub: "LAHAD DATU", a: S[4] + 0.2, b: S[5] - 0.1 },
+  { at: [14.6, 120.98], f: "PH", txt: "MANILA", a: K.manila - 0.1, b: K.sebahagian - 0.3 },
+  { at: [5.35, 117.9], f: 0, tag: 1, txt: "KAWASAN ILUSTRASI", a: K.sebahagian + 0.25, b: S[6] - 0.1 },
+  { at: [2.93, 101.69], f: "MY", txt: "PUTRAJAYA", a: K.wisma + 22.9, b: K.hak - 0.6 },
+  { at: [6.0, 121.0], txt: "SULU", a: K.lama + 0.3, b: K.filipina - 0.15 },
+  { at: [5.6, 117.2], txt: "BORNEO UTARA", sub: "KINI SABAH", sc: "gold", a: K.perjanjian - 0.2, b: K.filipina - 0.15 },
+].map((p) => { const e = document.createElement("div"); e.className = "el pin"; e.style.flexDirection = p.f ? "column" : "row"; e.style.gap = p.f ? "7px" : "0"; e.innerHTML = p.tag ? `<div class="sub gold">${p.txt}</div>` : pinHtml(p); $("pins").appendChild(e); p.el = e; return p; });
+
+// ---------- people, boat ----------
+const man = (cop) => `<svg viewBox="0 0 60 110"><g fill="${cop ? "#62b0ff" : "#e9edf2"}"><circle cx="30" cy="21" r="13"/><path d="M10 48Q10 37 21 37H39Q50 37 50 48V74H43V106H32V80H28V106H17V74H10Z"/></g>${cop ? '<path d="M14 17Q30 2 46 17L44 21H16Z" fill="#0c3f8a"/><circle cx="30" cy="12.5" r="2.8" fill="#ffcf4a"/><path d="M36 48l5 2v5q0 4-5 6q-5-2-5-6v-5z" fill="#ffcf4a"/>' : ""}</svg>`;
+const menRow = $("men").querySelector(".men"), jailRow = $("jail").querySelector(".men");
+menRow.innerHTML = Array.from({ length: 7 }, (_, i) => `<div class="p" style="position:relative;width:98px;height:178px"><div style="position:absolute;inset:0">${man(0)}</div>${i > 4 ? `<div class="cop" style="position:absolute;inset:0;opacity:0">${man(1)}</div>` : ""}</div>`).join("");
+jailRow.innerHTML = Array.from({ length: 7 }, (_, i) => `<div>${man(i > 4)}</div>`).join("");
+$("jail").querySelector(".bars").innerHTML = "<i></i>".repeat(13);
+const rifle = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})" fill="#ff5a6e"><path d="M0 14L28 6H70V2H76V6H150V10H112V15H96L92 34H82L85 15H72L64 30H54L58 16L28 18L4 26Z"/></g>`;
+$("boat").innerHTML = `<svg viewBox="0 0 760 400" width="760" style="overflow:visible"><defs><clipPath id="xr"><rect id="xrr" x="0" y="0" width="0" height="400"/></clipPath><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a77a"/><stop offset="1" stop-color="#7a5a35"/></linearGradient></defs>
+<g><path d="M210 128H470L486 196H196Z" fill="#dfe6ec"/><path d="M196 118H486V132H196Z" fill="#2f6d8c"/><rect x="232" y="146" width="58" height="38" fill="#274552"/><rect x="312" y="146" width="58" height="38" fill="#274552"/><rect x="392" y="146" width="58" height="38" fill="#274552"/>
+<path d="M20 196H700Q748 184 750 176Q738 262 664 316H120Q42 306 20 196Z" fill="url(#hull)"/><path d="M20 196H700Q748 184 750 176L746 202Q720 216 690 218H25Z" fill="#a33a2e"/></g>
+<g clip-path="url(#xr)"><path d="M20 196H700Q748 184 750 176Q738 262 664 316H120Q42 306 20 196Z" fill="#07202c"/><path d="M60 230H700M80 262H690M100 294H670" stroke="#1d5a72" stroke-width="2"/>${rifle(150, 226)}${rifle(330, 226)}${rifle(510, 226)}${rifle(240, 268, 0)}${rifle(420, 268, 0)}<path d="M20 196H700Q748 184 750 176Q738 262 664 316H120Q42 306 20 196Z" fill="none" stroke="#7fdcff" stroke-width="5"/></g>
+<rect id="xrl" x="0" y="96" width="9" height="240" fill="#bff0ff" opacity="0"/></svg>`;
+$("strip").insertAdjacentHTML("beforeend", ["8 DIS", "17 DIS", "23 DIS", "25 DIS"].map((d, i) => `<div class="d" style="left:${i * 240}px"><b></b><i>${d}</i></div>`).join(""));
+const nodes = [...$("strip").querySelectorAll(".d")], NT = [S[2], S[4], S[5], S[6]];
+const BQ = [["Sabah tetap Malaysia! 🇲🇾", 90, 600, 0], ["Kenapa baru sekarang?", 440, 730, 1], ["Aku orang Lahad Datu…", 110, 1190, 0], ["Patut bawa ke mahkamah?", 400, 1320, 1]].map(([tx, x, y, r]) => { const e = document.createElement("div"); e.className = "el bq" + (r ? " r" : ""); e.textContent = tx; e.style.left = x + "px"; e.style.top = y + "px"; $("bubs").appendChild(e); return e; });
+
+// ---------- fx: dots inside Sabah (UN mission beat) ----------
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const rings = (SABAH.geometry.type === "MultiPolygon" ? SABAH.geometry.coordinates : [SABAH.geometry.coordinates]).map((p) => p[0]);
+const inside = (x, y) => rings.some((r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; });
+const DOTS = []; while (DOTS.length < 170) { const x = 115.4 + rnd() * 3.9, y = 4.2 + rnd() * 3; if (inside(x, y)) DOTS.push([x, y, Math.hypot(x - 116.1, y - 5.95) / 3.6 + rnd() * 0.12]); }
+const fx = $("fx").getContext("2d");
+const capEl = $("cap"); const capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+await Promise.all([...document.images].map((i) => i.decode()));
+
+const show = (el, k, tr = "", disp = "block") => { if (k <= 0) { el.style.display = "none"; return false; } el.style.display = disp; el.style.opacity = k; el.style.transform = tr; return true; };
+const slam = (el, t, a, b, rot = -5) => show(el, win(t, a, b, 0.12, 0.2), `rotate(${rot}deg) scale(${1.9 - 0.9 * eout((t - a) / 0.2)})`);
+const card = (el, t, a, b, top) => { el.style.top = top + "px"; return show(el, win(t, a, b, 0.22, 0.2), `translateY(${70 * (1 - back((t - a) / 0.45))}px) scale(${0.94 + 0.06 * eout((t - a) / 0.35)})`); };
+const mark = (el, t, a, d) => el.querySelectorAll("mark").forEach((m) => (m.style.backgroundSize = `${100 * clamp((t - a) / d)}% 100%`));
+const pulse = (x, y, t, a, col, R = 90) => { for (let i = 0; i < 3; i++) { const u = ((t - a) * 0.8 + i / 3) % 1; fx.globalAlpha *= 1; const s = fx.globalAlpha; fx.globalAlpha = s * (1 - u); fx.strokeStyle = col; fx.lineWidth = 6 * (1 - u) + 2; fx.beginPath(); fx.arc(x, y, 14 + R * u, 0, 7); fx.stroke(); fx.globalAlpha = s; } };
+
+function renderAt(t) {
+  const L = g.layers, op = (n, v) => { L[n].mesh.material.opacity = v; L[n].mesh.visible = v > 0.003; };
+  g.setView(cam(t));
+  op("borders", 0.85 * (1 - win(t, K.tentera - 0.2, K.manila - 0.4, 0.3, 0.4) * 0.8));
+  op("ph", Math.max(win(t, -1, K.wisma - 0.2, 0.3, 0.4), win(t, S[5] + 0.7, S[6] + 0.2, 0.4, 0.4)) * 0.95);
+  op("sabah", Math.max(win(t, -1, S[2], 0.3, 0.5), win(t, K.disabah, S[7] + 0.1, 0.4, 0.5), win(t, S[9] - 0.05, DURATION + 1, 0.5)));
+  op("malaysia", Math.max(win(t, K.hariini + 0.4, K.disabah + 0.2, 0.4, 0.4), win(t, K.sertai, S[9] + 0.1, 0.35, 0.5)));
+  op("claim", win(t, K.sebahagian - 0.1, S[6] + 0.1, 0.35, 0.3) * (0.85 + 0.15 * Math.sin(t * 6)));
+  const oPul = 0.75 + 0.25 * Math.sin(t * 5);
+  op("outline", Math.max(win(t, K.status, S[1], 0.3, 0.3), win(t, K.hak - 0.1, S[7], 0.25, 0.3), win(t, K.perjanjian - 0.2, S[8] + 0.1, 0.3, 0.3), win(t, K.pbb, S[9], 0.3, 0.3), win(t, S[9], DURATION + 1)) * oPul);
+  // claim line leaves Manila, is stopped short of Sabah on "tolak"
+  const h1 = 0.18 + 0.62 * eout((t + 0.1) / (K.tolak + 0.1)), hb = t > K.tolak ? 1 - 0.55 * eout((t - K.tolak) / 0.7) : 1;
+  const m2 = eout((t - K.tuntut2 + 0.2) / 1.1);
+  setRib(rMnl, Math.max(win(t, -1, K.tolak + 0.5, 0.1, 0.4), win(t, K.tuntut2 - 0.3, S[6], 0.2, 0.3)), t < 10 ? h1 * hb : m2);
+  setRib(rPjy, win(t, K.jawab - 0.2, K.hak - 0.5, 0.15, 0.4), eout((t - K.jawab + 0.1) / 1.0));
+  setRib(rSulu, win(t, K.perjanjian - 0.3, S[8] - 0.2, 0.25, 0.4), eout((t - K.perjanjian + 0.3) / 1.2), t * 0.5);
+  g.render();
+  $("sepia").style.opacity = win(t, K.lama - 0.2, S[8] + 0.4, 0.7, 0.8) * 0.85;
+
+  // fx canvas
+  fx.setTransform(1, 0, 0, 1, 0, 0); fx.globalAlpha = 1; fx.globalCompositeOperation = "source-over"; fx.clearRect(0, 0, W, H);
+  const P = (lo, la) => g.project(la, lo);
+  if (t >= K.tolak && t < K.tolak + 0.9) { const s = P(...rMnl.p[11]), u = (t - K.tolak) / 0.9; fx.globalAlpha = 1 - u; fx.strokeStyle = "#fff"; fx.lineWidth = 16 * (1 - u) + 2; fx.beginPath(); fx.arc(s.x, s.y, 40 + 520 * eout(u), 0, 7); fx.stroke(); fx.strokeStyle = "#ff2d46"; fx.lineWidth = 30 * (1 - u); fx.beginPath(); fx.arc(s.x, s.y, 20 + 340 * eout(u), 0, 7); fx.stroke(); }
+  // night + searchlight finds the boat
+  const nt = win(t, K.lapan + 0.3, S[3] + 0.1, 0.6, 0.3);
+  if (nt > 0) {
+    const src = P(118.47, 5.02), bo = P(118.6, 4.86), drift = Math.sin(t * 1.3) * 10, u = ease(clamp((t - K.tentera) / (K.tahan - K.tentera + 0.1)));
+    const bx = bo.x + drift + lerp(150, 0, eout((t - S[2]) / 1.6)), by = bo.y + 4 * Math.sin(t * 2.4), sweep = lerp(1.0, 0, u) + (1 - u) * 0.15 * Math.sin(t * 5);
+    const ang = Math.atan2(by - src.y, bx - src.x) + sweep, len = Math.hypot(bx - src.x, by - src.y) + 260, hw = 0.2;
+    fx.globalAlpha = nt; fx.fillStyle = "rgba(2,6,16,.62)"; fx.fillRect(0, 0, W, H);
+    fx.globalCompositeOperation = "destination-out"; const gr = fx.createRadialGradient(src.x, src.y, 10, src.x, src.y, len); gr.addColorStop(0, "rgba(0,0,0,.95)"); gr.addColorStop(0.75, "rgba(0,0,0,.85)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    fx.fillStyle = gr; fx.beginPath(); fx.moveTo(src.x, src.y); fx.arc(src.x, src.y, len, ang - hw, ang + hw); fx.fill();
+    fx.globalCompositeOperation = "source-over"; const g2 = fx.createRadialGradient(src.x, src.y, 10, src.x, src.y, len); g2.addColorStop(0, "rgba(255,246,205,.65)"); g2.addColorStop(1, "rgba(255,246,205,0)"); fx.fillStyle = g2; fx.beginPath(); fx.moveTo(src.x, src.y); fx.arc(src.x, src.y, len, ang - hw, ang + hw); fx.fill();
+    fx.save(); fx.translate(bx, by); fx.rotate(-0.25); fx.scale(1.5, 1.5); fx.fillStyle = "#a33a2e"; fx.beginPath(); fx.moveTo(-46, -13); fx.lineTo(28, -13); fx.quadraticCurveTo(54, -6, 60, 0); fx.quadraticCurveTo(54, 6, 28, 13); fx.lineTo(-46, 13); fx.closePath(); fx.fill(); fx.fillStyle = "#d9b98c"; fx.fillRect(-40, -8, 66, 16); fx.fillStyle = "#e7edf2"; fx.fillRect(-26, -9, 34, 18); fx.restore();
+    if (t > K.tahan) { const k = eout((t - K.tahan) / 0.25), r = lerp(260, 118, k); fx.globalAlpha = nt * k; fx.strokeStyle = "#ff2d46"; fx.lineWidth = 8; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; fx.beginPath(); fx.arc(bx, by, r, a - 0.4, a + 0.4); fx.stroke(); } }
+  }
+  const bd = win(t, S[3] - 0.05, S[4] - 0.1, 0.2, 0.25); if (bd > 0) { fx.globalAlpha = bd * 0.62; fx.fillStyle = "#040810"; fx.fillRect(0, 0, W, H); }
+  if (t > K.manila && t < K.sebahagian - 0.3) { const s = P(...MNL); fx.globalAlpha = win(t, K.manila, K.sebahagian - 0.6); pulse(s.x, s.y, t, K.manila, "#ff2d46", 190); }
+  if (t > K.jawab - 0.2 && t < K.hak - 0.6) { const s = P(...PJY); fx.globalAlpha = win(t, K.jawab - 0.2, K.hak - 0.9); pulse(s.x, s.y, t, K.jawab, "#ffcf4a", 130); }
+  const dk = win(t, K.pbb, K.sertai + 0.5, 0.1, 0.4);
+  if (dk > 0) for (const [x, y, d] of DOTS) { const a = K.pbb + d * 2.0, u = (t - a) / 0.25; if (u <= 0) continue; const s = P(x, y), go = clamp((t - K.majoriti - d * 0.6) / 0.3); fx.globalAlpha = dk; fx.fillStyle = go > 0 ? "#ffcf4a" : "#5fb4ff"; fx.beginPath(); fx.arc(s.x, s.y, 9 * back(u) + 4 * Math.sin(Math.PI * go), 0, 7); fx.fill(); fx.lineWidth = 2.5; fx.strokeStyle = "rgba(5,10,20,.7)"; fx.stroke(); }
+  fx.globalAlpha = 1;
+
+  // pins
+  for (const p of PINS) {
+    const k = win(t, p.a, p.b, p.a <= 0 ? 0.001 : 0.18, 0.2), s = k > 0 && g.project(...p.at);
+    if (!s || !s.visible || s.x < -100 || s.x > W + 100 || s.y < 100 || s.y > H) { p.el.style.display = "none"; continue; }
+    p.el.style.left = s.x + "px"; p.el.style.top = s.y + "px"; const pp = p.a <= 0 ? 1 : 0.5 + 0.5 * back((t - p.a) / 0.35);
+    show(p.el, k, (p.f ? "translate(-50%,-100%)" : p.tag ? "translate(-50%,-50%)" : "translate(-14px,-50%)") + ` scale(${pp})`, "flex");
+  }
+
+  // hook
+  const hk = win(t, -1, K.wisma + 0.05, 0.1, 0.2);
+  if (show($("hook"), hk)) { const b = $("hook").children[2], u = (t - K.tolak + 0.05) / 0.2; b.style.opacity = clamp(u * 2); b.style.transform = `scale(${1.8 - 0.8 * eout(u)}) rotate(${-3 * eout(u)}deg)`; const c = $("hook").children[3]; c.style.opacity = clamp((t - K.tuntutan) / 0.2); c.style.transform = `translateY(${30 * (1 - eout((t - K.tuntutan) / 0.3))}px)`; }
+  card($("wpA"), t, K.wisma - 0.05, S[1] - 0.1, 1130); mark($("wpA"), t, K.status, 1.2);
+  const ap = $("apa"), au = (t - K.apa) / 0.22; show(ap, win(t, K.apa - 0.04, S[2] - 0.12, 0.1, 0.2), `scale(${1.7 - 0.7 * eout(au) + 0.03 * clamp(t - K.apa)})`);
+
+  // strip
+  const si = NT.filter((x) => t >= x).length - 1;
+  if (show($("strip"), win(t, S[2], S[7] - 0.05, 0.3, 0.3))) { nodes.forEach((n, i) => { n.className = "d" + (i === si ? " now" : i < si ? " on" : ""); n.firstElementChild.style.transform = i === si ? `scale(${1 + 0.5 * Math.sin(Math.PI * clamp((t - NT[i]) / 0.35))})` : ""; }); const pr = si <= 0 ? 0 : si - 1 + eout((t - NT[si]) / 0.5); $("strip").querySelector(".ln i").style.width = (100 * pr) / 3 + "%"; }
+
+  // seven men
+  if (card($("men"), t, K.tujuh - 0.12, S[3] - 0.15, 960)) {
+    [...menRow.children].forEach((e, i) => { const u = (t - K.tujuh - i * 0.09) / 0.3; e.style.opacity = clamp(u * 2); e.style.transform = `translateY(${40 * (1 - back(u))}px) scale(${i > 4 ? 1 + 0.12 * eout((t - K.polis) / 0.3) : 1})`; const c = e.querySelector(".cop"); if (c) c.style.opacity = clamp((t - K.dua - 0.35 - (i - 5) * 0.15) / 0.15); if (i < 5) e.style.filter = `brightness(${1 - 0.5 * clamp((t - K.dua) / 0.3)})`; });
+    $("men").querySelector(".big").innerHTML = t < K.dua ? "7 lelaki Filipina" : "<b>2 daripadanya anggota polis</b>";
+  }
+  // boat x-ray
+  const bt = win(t, S[3] - 0.05, S[4] - 0.1, 0.2, 0.2), be = $("boat");
+  if (show(be, bt, `translateY(${lerp(60, 0, back((t - S[3]) / 0.4)) + 8 * Math.sin(t * 3)}px) rotate(${1.5 * Math.sin(t * 2.1)}deg) scale(${1 + 0.05 * (t - S[3])})`)) { be.style.left = "160px"; be.style.top = "640px"; const x = 760 * ease(clamp((t - K.bot + 0.1) / (K.senjata - K.bot + 0.25))); $("xrr").setAttribute("width", x); $("xrl").setAttribute("x", x - 4); $("xrl").setAttribute("opacity", x > 5 && x < 755 ? 1 : 0); }
+  $("gun").style.top = "1130px"; show($("gun"), win(t, K.senjata, S[4] - 0.1, 0.1, 0.2), `scale(${1.6 - 0.6 * eout((t - K.senjata) / 0.2)})`);
+  // jail
+  if (card($("jail"), t, S[4] + 0.05, S[5] - 0.12, 900)) { const d = clamp((t - K.penjara + 0.12) / 0.2); $("jail").querySelector(".bars").style.transform = `translateY(${-270 * (1 - d * d) + 10 * Math.sin(Math.PI * clamp((t - K.penjara - 0.08) / 0.2))}px)`; $("jail").querySelector(".t2").style.opacity = 1 - clamp((t - K.limabelas + 0.2) / 0.1); const T = $("jail").querySelector(".t"); T.style.opacity = clamp((t - K.limabelas + 0.1) / 0.12); $("jail").querySelector(".v").textContent = Math.round(15 * eout((t - K.limabelas + 0.1) / 0.6)); }
+  // DFA
+  card($("dfa"), t, K.bersuara + 0.25, S[6] - 0.12, 960); mark($("dfa"), t, K.sebahagian - 0.1, 1.0);
+  const st = $("stTak"); st.style.left = "118px"; st.style.top = "1340px"; st.style.fontSize = "58px"; slam(st, t, K.tak + 0.1, S[6] - 0.12, -3);
+  // Wisma Putra
+  card($("wpB"), t, K.jawab - 0.1, S[7] - 0.1, 960); mark($("wpB"), t, K.hak - 0.05, 1.5);
+  // 1878
+  const yr = $("year"), yOn = Math.max(win(t, K.lama - 0.1, K.sulu + 0.0, 0.25, 0.25), win(t, S[8] + 0.05, K.majoriti - 0.1, 0.2, 0.2));
+  if (show(yr, yOn, `scale(${1 + 0.12 * Math.sin(Math.PI * clamp((t - K.tahun1878 - 0.25) / 0.3)) + 0.12 * Math.sin(Math.PI * clamp((t - K.tahun1963 - 0.5) / 0.3))})`)) yr.textContent = t < S[8] ? Math.round(lerp(2026, 1878, ease(clamp((t - K.lama) / (K.tahun1878 + 0.3 - K.lama))))) : Math.round(lerp(1878, 1963, ease(clamp((t - K.tapi) / (K.tahun1963 + 0.5 - K.tapi)))));
+  const dc = $("doc"); if (show(dc, win(t, K.punca - 0.05, K.sulu + 0.25, 0.2, 0.25), `rotate(-4deg) translateY(${110 * (1 - back((t - K.punca) / 0.5))}px)`)) { dc.style.left = "280px"; dc.style.top = "830px"; dc.querySelector("img").style.transform = `translateY(${-6 - 4 * (t - K.punca)}px) scale(${1.02 + 0.03 * (t - K.punca)})`; }
+  const wd = $("word"); if (show(wd, win(t, K.sulu + 0.3, S[8] - 0.1, 0.12, 0.2), `translateX(-50%) scale(${1.6 - 0.6 * eout((t - K.sulu - 0.3) / 0.22)})`)) { wd.style.left = "540px"; wd.style.top = "790px"; }
+  for (const [e, x, a, dx] of [[$("sA"), 80, K.filipina - 0.05, -1], [$("sB"), 560, K.malaysia - 0.05, 1]]) if (show(e, win(t, a, S[8] - 0.1, 0.15, 0.2), `translateX(${dx * 160 * (1 - back((t - a) / 0.4))}px)`)) { e.style.left = x + "px"; e.style.top = "1030px"; const w = e.querySelector("b"), wa = dx < 0 ? K.sewa : K.serahan; w.style.opacity = clamp((t - wa + 0.08) / 0.1); w.style.transform = `scale(${1.5 - 0.5 * eout((t - wa + 0.08) / 0.2)})`; w.style.color = dx < 0 ? "#62b0ff" : "#ffcf4a"; }
+  // 1963
+  if (card($("pbb"), t, K.pbb - 0.05, S[9] - 0.15, 1090)) { $("pbb").querySelector(".q").style.opacity = 1 - clamp((t - K.majoriti + 0.18) / 0.1); const b = $("pbb").querySelector(".big"); b.style.opacity = clamp((t - K.majoriti + 0.08) / 0.1); b.style.transform = `scale(${1.5 - 0.5 * eout((t - K.majoriti + 0.08) / 0.2)})`; b.style.color = "#ffcf4a"; const s2 = $("pbb").querySelector(".s"); s2.style.opacity = clamp((t - K.mahu) / 0.2); }
+  const sm = $("stMsia"); sm.style.left = "300px"; sm.style.top = "330px"; slam(sm, t, K.sertai + 0.45, S[9] - 0.1, -4);
+
+  // end
+  show($("ask"), win(t, K.orang - 0.05, DURATION + 1, 0.15), `scale(${1.25 - 0.25 * eout((t - K.orang) / 0.25)})`);
+  BQ.forEach((e, i) => { const a = K.korang + 0.15 + i * 0.38; show(e, win(t, a, DURATION + 1, 0.1), `scale(${0.4 + 0.6 * back((t - a) / 0.35)}) translateY(${4 * Math.sin(t * 2 + i)}px)`); });
+  show($("komen"), win(t, K.habisvo + 0.55, DURATION + 1, 0.12), `scale(${(0.6 + 0.4 * back((t - K.habisvo - 0.55) / 0.35)) * (1 + 0.03 * Math.sin((t - K.habisvo) * 7))})`);
+
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > K.habisvo + 0.35) capEl.style.display = "none";
+  else { capEl.style.display = "block"; if (capEl.dataset.i != ci) { capEl.innerHTML = ""; capSpans[ci].forEach((s) => capEl.appendChild(s)); capEl.dataset.i = ci; }
+    CAPS[ci].w.forEach((w, j) => { capSpans[ci][j].style.color = t >= w.at - 0.03 ? (w.k ? "#ff5468" : "#fff") : "rgba(255,255,255,.4)"; }); }
+
+  $("tint").style.opacity = 0.75 * Math.max(...[K.tolak, K.apa, K.tahan, K.senjata, K.penjara + 0.08, K.tak + 0.1].map((a) => win(t, a, a + 0.25, 0.05, 0.6)));
+  $("flash").style.opacity = 0.55 * Math.max(...[K.tolak, S[3], K.tahun1878 + 0.3, K.sertai + 0.45].map((a) => (t >= a ? 1 - clamp((t - a) / 0.22) : 0)));
+  $("fade").style.opacity = clamp((t - DURATION + 0.4) / 0.38);
+}
+window.__renderAt = renderAt; window.__g = g; renderAt(0); document.body.dataset.ready = 1;
+</script>
+</body>
+</html>
