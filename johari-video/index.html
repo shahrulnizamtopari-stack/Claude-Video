@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<link rel="stylesheet" href="assets/gm.css">
+<style>
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}
+#ui>*{will-change:opacity,transform}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-bottom:-6px}
+.w>span{display:inline-block}
+.hl .k{display:inline-block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.head{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(228,34,27,.95)}
+.blab{position:absolute;transform:translate(-50%,-100%);text-align:center;font:700 20px Mono;letter-spacing:.14em;color:var(--grey);white-space:nowrap}
+.blab b{display:block;font:900 46px Inter;letter-spacing:-.04em;color:#fff}
+.gauge{position:absolute;left:66px;width:440px}
+.gauge .gl{display:flex;justify-content:space-between;font:700 18px Mono;letter-spacing:.14em;color:var(--grey);margin-top:6px}
+.gauge .res{position:absolute;left:470px;top:70px;font:900 64px Inter;letter-spacing:-.04em}
+.gauge .res small{display:block;font:700 19px Mono;letter-spacing:.16em;color:var(--grey);margin-top:6px}
+.src .b mark{background:linear-gradient(var(--red),var(--red)) no-repeat;background-size:0% 100%;color:#fff}
+.follow .btn{transition:none}
+.broll .m{padding:0;overflow:hidden;position:relative}.broll .m img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.broll .m.kp img{width:auto;max-width:none;height:100%;object-fit:fill}
+.broll .m:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,8,7,.0) 55%,rgba(13,8,7,.45));pointer-events:none}
+.stamp{position:absolute;font:900 260px/1 Inter;letter-spacing:-.06em;color:var(--red);border:14px solid var(--red);border-radius:30px;padding:0 40px 20px;transform:rotate(-8deg);box-shadow:0 0 60px rgba(228,34,27,.4)}
+#glx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.abs{position:absolute}.c{left:50%}.dark{background:#000!important;border:2px solid #E4221B}
+.glitch{position:absolute;left:0;right:0;background:rgba(228,34,27,.55);mix-blend-mode:screen}
+#ov{position:absolute;inset:0;overflow:hidden}
+.hook .k{padding:0 18px 4px!important;line-height:1;display:inline-block}
+.pt{position:absolute;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a1a17,#1A0F0D 75%);border:3px solid #E4221B;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 34px rgba(228,34,27,.35)}
+.pt.w{border-color:#d9d2cf;background:radial-gradient(circle at 50% 30%,#4b4543,#171211 75%);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.pt.e{border-style:dashed;border-color:#8A8380;background:#120D0C;box-shadow:none}
+.pt img{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
+.pt .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);padding:14px 18px 16px;font:800 34px/1.1 Inter;letter-spacing:-.02em}
+.pt .nm small{display:block;font:700 18px Mono;letter-spacing:.1em;color:#b8b0ad;margin-top:6px}
+.pt .ph{position:absolute;inset:0 0 90px;display:grid;place-items:center}.pt .ph span{position:absolute;bottom:26px;font:700 18px Mono;letter-spacing:.12em;color:#ffb3ae}
+.lst{position:absolute;left:110px;right:110px;top:640px}.lst div{display:flex;justify-content:space-between;align-items:center;background:#1A0F0D;border:2px solid #3b3436;border-radius:14px;padding:26px 34px;margin-bottom:24px;font:800 50px Inter;letter-spacing:-.03em}.lst b{color:#fff;background:#E4221B;border-radius:8px;padding:4px 18px 8px;font-size:38px}
+.lg{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:44px;font:700 24px Mono;letter-spacing:.06em;color:#d9d2cf}.lg i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:12px;vertical-align:-3px}
+.foto{position:absolute;left:90px;width:900px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);border:1px solid #2a1d1b}.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}.foto span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.85);padding:8px 14px;font:700 17px Mono;letter-spacing:.06em;color:#d9d2cf}
+
+.hook .k .w{padding-bottom:12px;margin-bottom:-12px}.pt img{transform-origin:50% 100%}.pt .tagx{position:absolute;top:22px;left:22px}
+.lst div{position:relative}
+.brand{white-space:nowrap}.msub.c{font-size:24px;letter-spacing:.1em}.pt .nm small{font-size:20px}
+.pt img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.pin .lab span{font-size:22px;letter-spacing:.1em;color:#d9d2cf}.pin .lab b{font-size:36px}.msub{color:#b8b0ad}.pin{z-index:2}
+.mh{position:absolute;inset:0}.mc{position:absolute;left:0;top:0;width:800px;height:480px;transform-origin:0 0;border-radius:30px;background:linear-gradient(135deg,#d3211a,#7a110d 70%,#4a0b09);border:3px solid rgba(255,255,255,.35)}
+.mc b{position:absolute;left:36px;top:18px;font:900 92px/1 Inter;letter-spacing:-.05em}.mc i{position:absolute;right:36px;top:42px;font:700 22px Mono;letter-spacing:.08em;font-style:normal;color:#ffd9d5}
+.ph2{position:absolute;left:36px;top:140px;width:250px;height:304px;border-radius:16px;overflow:hidden;background:#1c0f0d}.ph2 img{position:absolute;left:50%;bottom:0;height:285px;transform:translateX(-50%)}
+.tx{position:absolute;left:322px;top:158px}.tx span{font:700 22px Mono;letter-spacing:.12em;color:#ffc9c4}.tx p{font:900 58px/1.1 Inter;letter-spacing:-.04em;margin:4px 0 26px;white-space:nowrap}
+.pt.full img{width:100%;height:calc(100% - 84px)!important;bottom:84px!important;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}
+.cal{width:540px;height:580px;border-radius:30px;background:#f4f1ee;color:#1b1414;box-shadow:0 30px 70px rgba(0,0,0,.65);overflow:hidden}.cal .top{height:130px;background:#E4221B;color:#fff;font:900 66px/126px Inter;letter-spacing:-.03em;text-align:center}.cal .d{position:absolute;left:0;right:0;top:130px;height:450px;font:900 360px/430px Inter;letter-spacing:-.06em;text-align:center;background:#f4f1ee}.cal .fl{position:absolute;inset:0;transform-origin:50% 130px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="51.3" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="48.56" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="51.3" data-track-index="6" data-volume="0.5"></audio>
+  <div id="world" class="clip" data-start="0" data-duration="51.3" data-track-index="0" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+  </div>
+  <div id="ui" class="clip" data-start="0" data-duration="51.3" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div class="shade"></div>
+    <div id="ov"></div>
+    <div id="flash"></div>
+    <div id="fade"></div>
+  </div>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+// "Johari: masih UMNO?", Globe Merah. Every frame is a pure function of time: renderAt(t).
+import { createGlobe, loadWorld } from "./assets/globe.js";
+import { makeWaves, rng } from "./assets/props.js";
+import { DURATION, K, S } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const qs = new URLSearchParams(location.search);
+const scale = Number(qs.get("scale")) || Number(vars.previewScale) || 1;
+await Promise.all(["700 40px Inter", "800 40px Inter", "900 40px Inter", "700 20px Mono", "500 20px Mono"].map((f) => document.fonts.load(f)));
+const W = 1080, H = 1920;
+const world = await loadWorld("assets/");
+const g = await createGlobe(document.getElementById("gl"), { W, H, scale, world });
+const { THREE, renderer, scene, camera } = g;
+const by = (id, hi) => world.by(hi ? world.f10 : world.f50, id);
+const ID = { MY: 458 };
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const ein = (x) => x * x * x;
+const eback = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const ov = document.getElementById("ov");
+const E = (html) => { ov.insertAdjacentHTML("beforeend", html); const el = ov.lastElementChild; el.style.opacity = 0; return el; };
+const fmt = (x, d = 0) => x.toFixed(d);
+
+// window helper: fade in with a style, fade out before b
+function show(el, t, a, b, kind = "rise", base = "") {
+  const kin = seg(t, a, a + (kind === "card" ? 0.5 : 0.35)), kout = seg(t, b - 0.25, b);
+  const on = t >= a && t < b;
+  el.style.display = on ? "" : "none"; if (!on) return 0;
+  let tr = base, op = eout(kin) * (1 - kout), f = "";
+  if (kind === "rise") tr += ` translateY(${30 * (1 - eout(kin))}px)`;
+  if (kind === "pop") tr += ` scale(${0.5 + 0.5 * eback(kin)})`;
+  if (kind === "card") tr += ` perspective(1400px) rotateX(${38 * (1 - eout(kin))}deg) translateY(${70 * (1 - eout(kin))}px)`;
+  if (kind === "blur") { tr += ` scale(${0.93 + 0.07 * eout(kin)})`; f = `blur(${18 * (1 - eout(kin))}px)`; }
+  if (kout > 0) tr += ` translateY(${-14 * kout}px)`;
+  el.style.transform = tr; el.style.opacity = op; el.style.filter = f; return op;
+}
+
+// ---------- headline (one per beat), words rise in ----------
+function headline(setup, punch) {
+  const words = (s) => s.split(" ").map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+  const el = E(`<div class="hl">${words(setup)} <span class="k">${words(punch)}</span></div>`);
+  el.ws = [...el.querySelectorAll(".w>span")]; el.k = el.querySelector(".k"); el.nSetup = setup.split(" ").length; return el;
+}
+function runHeadline(el, t, a, b, kAt) {
+  if (!show(el, t, a, b, "none")) return;
+  el.ws.forEach((w, i) => { const k = eout(seg(t, a + i * 0.085, a + i * 0.085 + 0.22)); w.style.transform = `translateY(${105 * (1 - k)}%)`; });
+  const ka = kAt ?? a + el.nSetup * 0.085 + 0.05, kk = seg(t, ka, ka + 0.16);
+  el.k.style.opacity = kk; el.k.style.filter = `blur(${8 * (1 - kk)}px)`; el.k.style.transform = `scale(${1.08 - 0.08 * eout(kk)})`;
+  el.k.querySelectorAll(".w>span").forEach((w) => (w.style.transform = `translateY(${105 * (1 - eout(kk))}%)`));
+}
+
+
+// ---------- layers ----------
+const near = (g, a, b, c, d) => { const s = JSON.stringify(g.coordinates).match(/\[-?[\d.e-]+,-?[\d.e-]+\]/g); return s.some((q) => { const [x, y] = JSON.parse(q); return x > a && x < b && y > c && y < d; }); };
+const region = (nm, z, lon0, lon1, lat0, lat1, ppd) => g.layer(nm, z, { lon0, lon1, lat0, lat1, ppd });
+const det = (L, lw = 3) => { const r = L.R; L.detail(world.f10.filter((x) => near(x.geometry, r.lon0, r.lon1, r.lat0, r.lat1)), { lw }); return L; };
+const worldL = region("world", 0, -180, 180, -60, 84, 16);
+const seaD = det(region("seaD", 1, 82, 136, -20, 30, 70)), seaR = region("seaR", 2, 98, 121, -1, 9, 90);
+seaR.style = { lw: 4, glow: 20 }; for (const l of [worldL, seaD, seaR]) l.mat.depthTest = false;
+// spreading red: grows from an origin as a noisy blob, clipped to the country, with a glowing front
+const cache = {};
+function spread(L, key, geom, [olon, olat], p, maxR, { seed = 3 } = {}) {
+  const ck = Math.round(p * 200); if (cache[L.R.lon0 + key] === ck) return; cache[L.R.lon0 + key] = ck;
+  L.clear(); if (p <= 0) return;
+  const { ctx } = L, R = maxR * eout(p), c = Math.cos(olat * Math.PI / 180);
+  const blob = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2;
+      const r = R * (1 + 0.16 * Math.sin(3 * a + seed) + 0.09 * Math.sin(7 * a + seed * 2) + 0.05 * Math.sin(13 * a + seed));
+      const x = L.ox(olon + (r * Math.cos(a)) / c), y = L.oy(olat + r * Math.sin(a)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  if (p >= 1) { L.red(geom, L.style); return; }
+  ctx.save(); blob(); ctx.clip(); L.red(geom, L.style); ctx.restore();
+  ctx.save(); L.path(geom); ctx.clip(); blob(); ctx.strokeStyle = L.style.edge || "#ff5a4a"; ctx.shadowColor = L.style.edge || "#E4221B"; ctx.shadowBlur = 26; ctx.lineWidth = 7; ctx.stroke(); ctx.stroke(); ctx.restore();
+  L.tex.needsUpdate = true;
+}
+let wf = -1; const worldMY = (a) => { const q = Math.round(a * 20); if (q === wf) return; wf = q; worldL.clear(); if (q) worldL.red(by(ID.MY).geometry, { lw: 2, glow: 12, alpha: a }); };
+const waves = makeWaves(scene, 10);
+const hero = new THREE.Scene(), heroCam = new THREE.OrthographicCamera(0, W, 0, -H, -3000, 3000);
+// soft red particles
+const PN = 150, pr = rng(11), pBase = [];
+const pg = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSize = new Float32Array(PN);
+for (let i = 0; i < PN; i++) { pBase.push([pr() * W, pr() * H, 8 + pr() * 22, (pr() - 0.5) * 14, -6 - pr() * 18]); pSize[i] = 3 + pr() * 9; }
+pg.setAttribute("position", new THREE.BufferAttribute(pPos, 3)); pg.setAttribute("size", new THREE.BufferAttribute(pSize, 1));
+const pMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { op: { value: 0.5 }, px: { value: scale } },
+  vertexShader: "attribute float size; uniform float px; void main(){ gl_PointSize=size*px*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float op; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,.0,r); gl_FragColor=vec4(vec3(.89,.2,.15)*a*op,1.); }" });
+const dust = new THREE.Points(pg, pMat); hero.add(dust);
+renderer.autoClear = false;
+// ---------- overlay elements ----------
+const FLAG = {
+  MY: `<svg viewBox="0 0 28 14">${[...Array(14)].map((_, i) => `<rect y="${i}" width="28" height="1" fill="${i % 2 ? "#fff" : "#cc0001"}"/>`).join("")}<rect width="14" height="8" fill="#010066"/><circle cx="5.2" cy="4" r="2.9" fill="#fc0"/><circle cx="6" cy="4" r="2.4" fill="#010066"/><polygon points="9.6,1.6 10.1,3.3 11.8,2.9 10.6,4.1 11.8,5.3 10.1,4.9 9.6,6.4 9.1,4.9 7.4,5.3 8.6,4.1 7.4,2.9 9.1,3.3" fill="#fc0"/></svg>`,
+};
+function pinEl(name, sub, flag, side = "") {
+  const el = E(`<div class="pin ${side}"><div class="rg"></div><div class="stem"></div>${flag ? `<div class="flag">${FLAG[flag]}</div>` : ""}<div class="lab"><b>${name}</b><span>${sub}</span></div><div class="tg"></div></div>`);
+  el.st = el.querySelector(".stem"); el.lab = el.querySelector(".lab"); el.fl = el.querySelector(".flag"); el.rg = el.querySelector(".rg"); return el;
+}
+function runPin(el, t, a, b, lat, lon) {
+  const on = t >= a && t < b; el.style.display = on ? "" : "none"; if (!on) return;
+  const p = g.project(lat, lon); el.style.left = p.x + "px"; el.style.top = p.y + "px";
+  el.style.opacity = (1 - seg(t, b - 0.25, b)) * (p.visible ? 1 : 0);
+  const s = eout(seg(t, a, a + 0.3)); el.st.style.height = 150 * s + "px";
+  el.lab.style.opacity = seg(t, a + 0.2, a + 0.4); el.lab.style.transform = `translateY(${12 * (1 - eout(seg(t, a + 0.2, a + 0.45)))}px)`;
+  if (el.fl) { el.fl.style.opacity = seg(t, a + 0.25, a + 0.4); el.fl.style.transform = `skewY(${4 * Math.sin(t * 7)}deg) scaleX(${0.94 + 0.06 * Math.sin(t * 7 + 1)})`; el.fl.style.transformOrigin = "0 50%"; }
+  const r = ((t - a) % 1.2) / 1.2; el.rg.style.transform = `scale(${0.4 + 1.1 * r})`; el.rg.style.opacity = 1 - r;
+}
+const CH = ["SIAPA", "TITAH", "DAKWAAN", "PENENTU"], CHAT = [S[3], S[6], S[8], S[12]];
+const bar = E(`<div class="bar"><div class="brand"><i></i>POLITIK MALAYSIA</div><div class="chap">${CH.map(() => `<span class="d"></span>`).join("")}<span class="lb"></span></div></div>`);
+const dashes = [...bar.querySelectorAll(".d")], chapLb = bar.querySelector(".lb");
+const hookH = (a, b, top, size, br) => { const h = a ? headline(a, b) : E(`<div class="hl"><span class="k"><span class="w"><span>${b}</span></span></span></div>`);
+  if (!a) { h.ws = [...h.querySelectorAll(".w>span")]; h.k = h.querySelector(".k"); h.nSetup = 0; }
+  h.className = "hook"; h.style.cssText += `;top:${top}px;font-size:${size}px;line-height:1.2`; if (br) h.querySelector(".k").insertAdjacentHTML("beforebegin", "<br>"); return h; };
+const C = "translateX(-50%)";
+const msub = (t, top, c = 1, st = "") => E(`<div class="msub ${c ? "c" : ""}" style="${c ? "" : "left:68px;"}top:${top}px;${st}">${t}</div>`);
+const pill = (t, top, dark, st = "") => E(`<div class="pill c ${dark ? "dark" : ""}" style="top:${top}px;${st}">${t}</div>`);
+const ms = (t, top, st) => msub(t, top, 1, st || "");
+const src = (top, chip, dt, b, ft) => { const e = E(`<div class="src" style="top:${top}px"><div class="h"><span class="chip">${chip}</span><span class="dt">${dt}</span></div><div class="b">${b}</div><div class="f">${ft}</div></div>`); e.mk = e.querySelector("mark"); return e; };
+const IMG = { johari: ["Johari Ghani", "MENTERI PELABURAN, PERDAGANGAN & INDUSTRI"], lokman: ["Lokman Adam", "AHLI MKT UMNO"], anwar: ["Anwar Ibrahim", "PERDANA MENTERI"], zahid: ["Zahid Hamidi", "PRESIDEN UMNO"], hadi: ["Abdul Hadi Awang", "PRESIDEN PAS"] };
+const pt = (k, x, y, w, h, c = "", s) => { const e = E(`<div class="pt ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${IMG[k] ? `<img src="assets/photos/${k}-cut.png" style="height:${h - 105}px;bottom:62px">` : `<div class="ph" style="font:900 ${w * .66}px Inter;color:${k[2] || "#8A8380"}">?</div>`}<div class="nm">${IMG[k] ? IMG[k][0] : k[0]}<small>${s || (IMG[k] ? IMG[k][1] : k[1])}</small></div></div>`); e.im = e.querySelector("img") || e.querySelector(".ph"); return e; };
+// portrait: card entrance + slow push so it never sits still
+const runPt = (e, t, a, b, dx = 0) => { if (!show(e, t, a, b, "card")) return; const k = eout(seg(t, a, a + .45)); e.style.transform += ` translateX(${dx * (1 - k)}px)`; const z = 1 + .014 * (t - a); if (e.im.tagName === "IMG") e.im.style.transform = `translateX(-50%) scale(${z})`; };
+const foto = (n, top, h, t) => { const e = E(`<div class="foto" style="top:${top}px;height:${h}px"><img src="assets/photos/${n}"><span>${t}</span></div>`); e.im = e.querySelector("img"); return e; };
+const stamp = (t, x, y, sz) => E(`<div class="stamp" style="left:${x}px;top:${y}px;font-size:${sz}px;border-width:${Math.max(8, sz / 14)}px;background:rgba(13,8,7,.9)">${t}</div>`);
+// ---------- 3D minister's chair (hero scene: pixel units) ----------
+hero.add(new THREE.AmbientLight(0xffffff, 1.1)); { const l = new THREE.DirectionalLight(0xffe3d8, 2.6); l.position.set(-400, 700, 900); hero.add(l); const r = new THREE.DirectionalLight(0xff3a2a, 2.4); r.position.set(700, 100, -300); hero.add(r); }
+const chair = new THREE.Group(), cM = new THREE.MeshStandardMaterial({ color: 0xb3201a, roughness: .5, metalness: .1 }), fM = new THREE.MeshStandardMaterial({ color: 0xd9d2cf, roughness: .35, metalness: .4 });
+{ const box = (w, h, d, x, y, z, m, rx = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.x = rx; chair.add(b); return b; };
+  box(250, 56, 230, 0, 0, 0, cM); box(250, 330, 48, 0, 190, -112, cM, -.1); box(190, 60, 30, 0, 318, -92, fM, -.1); for (const s of [-1, 1]) { box(34, 26, 200, s * 142, 104, 4, fM); box(26, 90, 26, s * 142, 50, 74, fM); box(26, 90, 26, s * 142, 50, -66, fM); }
+  for (const y of [120, 190, 260]) box(214, 5, 54, 0, y, -110 - (y - 190) * .1, fM, -.1);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 130, 20), fM); c.position.y = -90; chair.add(c); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, b = box(160, 20, 28, Math.cos(a) * 76, -152, Math.sin(a) * 76, fM); b.rotation.y = -a; const w = new THREE.Mesh(new THREE.SphereGeometry(20, 14, 10), fM); w.position.set(Math.cos(a) * 150, -170, Math.sin(a) * 150); chair.add(w); } }
+hero.add(chair);
+const CR = new THREE.Color(0xb3201a), CG = new THREE.Color(0x4a4341);
+// ---------- party card (illustration only): two halves, so it can crack ----------
+function memberCard(top, w) {
+  const h = w * .6, half = (clip) => `<div class="mh" style="clip-path:polygon(${clip})"><div class="mc" style="transform:scale(${w / 800})"><b>UMNO</b><i>KAD AHLI · ILUSTRASI</i><div class="ph2"><img src="assets/photos/johari-cut.png"></div><div class="tx"><span>NAMA</span><p>Johari Ghani</p><span>JAWATAN</span><p>Naib Presiden</p></div></div></div>`;
+  const e = E(`<div class="abs" style="left:${(W - w) / 2}px;top:${top}px;width:${w}px;height:${h}px">${half("0 0,56% 0,50% 18%,59% 36%,47% 55%,56% 76%,49% 100%,0 100%")}${half("56% 0,100% 0,100% 100%,49% 100%,56% 76%,47% 55%,59% 36%,50% 18%")}</div>`); e.hs = [...e.querySelectorAll(".mh")]; return e;
+}
+// grey: [left, right] 0..1; split 0..1
+function runCard(e, t, a, b, grey, split, kind = "card") { if (!show(e, t, a, b, kind)) return; e.style.transform += ` perspective(1500px) rotateY(${9 * Math.sin(t * 1.6)}deg) rotateX(${4 * Math.cos(t * 1.3)}deg)`;
+  e.hs.forEach((h, i) => { const s = i ? 1 : -1; h.style.transform = `translate(${s * 20 * split}px,${i * 14 * split}px) rotate(${s * 3.2 * split}deg)`; h.style.filter = `grayscale(${grey[i]}) brightness(${1 - .45 * grey[i]})`; }); }
+// ---------- elements ----------
+const kickE = (t) => E(`<div class="kick" style="top:400px;color:#d9d2cf">${t}</div>`), k0 = kickE("22 DISEMBER 2026"), k1 = kickE("24 DISEMBER 2026"), k2 = kickE("24 DISEMBER · DAKWAAN");
+const h0 = hookH("Selasa:", "letak jawatan.", 440, 118, 1), h1 = hookH("Khamis:", "kekal menteri.", 440, 118, 1), h2 = hookH("Bukan lagi", "ahli UMNO?", 440, 124, 1);
+const letter = (l, tp, w, dt) => E(`<svg class="abs" style="left:${l}px;top:${tp}px;overflow:visible;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))" width="${w}" height="${w * 1.3}" viewBox="0 0 300 390"><rect width="300" height="390" rx="10" fill="#f4f1ee"/><rect x="28" y="30" width="80" height="12" rx="6" fill="#E4221B"/><text x="272" y="44" text-anchor="end" font-family="Mono" font-weight="700" font-size="17" fill="#6a615e">${dt}</text><text x="28" y="98" font-family="Inter" font-weight="900" font-size="38" letter-spacing="-1.5" fill="#1b1414">LETAK</text><text x="28" y="136" font-family="Inter" font-weight="900" font-size="38" letter-spacing="-1.5" fill="#1b1414">JAWATAN</text><path class="ln" d="M28 172H270M28 200H262M28 228H270M28 256H200" stroke="#b8b0ad" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/><path class="sg" d="M150 330c16-34 30-40 26-8-3 20-22 24-10 2 12-22 24-22 26-4 2 12 12 4 18-8 6-12 12 14 22 4 8-8 14-6 34-10" fill="none" stroke="#E4221B" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/></svg>`);
+const lt0 = letter(660, 830, 320, "22 DIS"), st1 = stamp("KEKAL", 262, 1370, 140), card2 = memberCard(800, 800);
+const HL = [[3, "Ini:", "Johari Ghani.", K.johari], [4, "Jawatannya:", "Menteri MITI.", K.menteri2], [5, "Dia hantar:", "surat undur.", K.surat], [6, "Titah Agong:", "semua kekal.", K.semua], [7, "Johari:", "menurut titah.", K.menurut - .05], [8, "Yang dakwa:", "Lokman Adam.", K.lokman + .1],
+  [9, "Keahlian Johari:", "gugur?", K.gugur], [10, "Johari balas:", "tak berasas.", K.presiden], [11, "Dia tegaskan:", "masih ahli.", K.masih - .3], [12, "Dari UMNO:", "belum rasmi.", K.belum], [13, "Penentu:", "9 Januari.", K.sembilan]].map(([i, a, b, k]) => [i, headline(a, b), k]);
+const p3 = pt("johari", 140, 610, 800, 880), pl3 = pill("Naib Presiden UMNO", 640, 0, "font-size:50px;left:auto;right:100px");
+const f4 = foto("sidang.jpg", 600, 560, "FOTO: EU / ABDUL RAZAK LATIF · CC BY 4.0 · OKT 2026"), w4 = [["Pelaburan", K.labur], ["Perdagangan", K.dagang], ["Industri", K.industri]].map(([n, k], i) => [E(`<div class="abs" style="left:90px;top:${1190 + i * 96}px;width:900px;height:82px;border-radius:14px;background:#1A0F0D;border:2px solid #E4221B;font:800 48px/76px Inter;letter-spacing:-.03em;padding-left:30px">${n}</div>`), k]);
+const lt5 = letter(300, 610, 480, "22 DIS 2026"), st5 = stamp("DIHANTAR", 236, 1120, 110), pl5 = pill("Ikut keputusan parti", 1330, 0, "font-size:54px");
+const pKL = pinEl("ISTANA NEGARA", "KHAMIS · 24 DIS 2026", "MY"), c6 = src(1060, "TITAH", "24 DIS 2026", `Semua menteri dan timbalan menteri <mark>kekal dalam jawatan</mark>`, "RUMUSAN LAPORAN MALAY MAIL");
+const p7 = pt("johari", 230, 610, 620, 640, "w"), pb7 = E(`<div class="pbar" style="left:110px;width:860px;top:1370px"><div class="tr" style="height:20px"><b></b><div class="mk" style="left:80%;top:-52px;font-size:26px">DIS 2026</div></div><div class="tk" style="font-size:26px;color:#d9d2cf"><span>PENGGAL MULA 2022</span><span>TAMAT 2027</span></div></div>`), b7 = pb7.querySelector(".tr b"), mk7 = pb7.querySelector(".mk");
+const p8 = pt("lokman", 200, 620, 680, 800, "full"), pl8 = pill("Majlis Kerja Tertinggi", 1390, 0, "font-size:50px;top:1450px");
+const card9 = memberCard(640, 800), st9 = stamp("GUGUR?", 268, 800, 140), pl9 = pill("Mesyuarat MKT · 21 Dis", 1210, 1, "font-size:50px"), m9 = ms("DAKWAAN LOKMAN · 24 DIS 2026", 1330, "color:#ff8c84");
+const c10 = src(620, "KOSMO", "25 DIS 2026", `“<mark>Presiden pun tidak berkata apa-apa</mark>, jadi bagaimana orang yang bukan presiden hendak bercakap?”`, "JOHARI GHANI"), p10 = pt("johari", 290, 1010, 500, 480, "", "MENTERI MITI");
+const card11 = memberCard(620, 640), l11 = E(`<div class="lst" style="top:1070px"><div>Ahli UMNO<b>MASIH</b></div><div>Naib Presiden<b>MASIH</b></div></div>`), r11 = [...l11.children].map((e) => [e, e.querySelector("b")]), m11 = ms("KENYATAAN JOHARI · 25 DIS 2026", 1390);
+const v12 = (k, n, t, top, c) => E(`<div class="abs" style="left:90px;top:${top}px;width:900px;height:300px;border-radius:20px;background:#1A0F0D;border:3px solid ${c};overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)"><img src="assets/photos/${k}-cut.png" style="position:absolute;left:0;bottom:0;height:100%;width:300px;object-fit:cover;object-position:50% 0"><div style="position:absolute;left:340px;top:76px;font:700 28px Mono;letter-spacing:.12em;color:#d9d2cf">${n}</div><div style="position:absolute;left:338px;top:120px;width:550px;font:900 66px/1.05 Inter;letter-spacing:-.045em">${t}</div></div>`);
+const v12a = v12("lokman", "KATA LOKMAN", "Gugur automatik", 600, "#8A8380"), v12b = v12("johari", "KATA JOHARI", "Masih ahli", 1080, "#E4221B"), st12 = stamp("BELUM RASMI", 150, 912, 108), m12 = ms("SETAKAT 25 DIS 2026", 1420);
+const cal = E(`<div class="abs cal" style="left:270px;top:620px"><div class="top"></div><div class="d"></div><div class="fl"><div class="d"></div></div></div>`), calT = cal.querySelector(".top"), calD = cal.querySelector(":scope>.d"), calF = cal.querySelector(".fl"), calFD = calF.firstChild, pl13 = pill("Perhimpunan khas UMNO", 1290, 0, "font-size:54px"), m13 = ms("UNTUK TENTUKAN PENDIRIAN PARTI", 1410);
+const DAYS = [["DIS 2026", 25], ["DIS 2026", 26], ["DIS 2026", 27], ["DIS 2026", 28], ["DIS 2026", 29], ["DIS 2026", 30], ["DIS 2026", 31], ["JAN 2027", 1], ["JAN 2027", 2], ["JAN 2027", 3], ["JAN 2027", 4], ["JAN 2027", 5], ["JAN 2027", 6], ["JAN 2027", 7], ["JAN 2027", 8], ["JAN 2027", 9]];
+const hO = hookH("Johari", "masih UMNO?", 410, 128, 1), cardO = memberCard(760, 660), lA = pill("Masih", 1190, 0, "left:230px;font-size:50px"), lB = pill("Terkeluar", 1190, 1, "left:610px;font-size:50px;background:#3a3230"), follow = E(`<div class="follow" style="top:1290px"><div class="av"></div><div><b>Jangan terlepas</b><span>Update politik seterusnya</span></div><div class="btn">Ikuti</div></div>`), fbtn = follow.querySelector(".btn"), komen = E(`<div class="pill" style="left:50%;top:1445px;font-size:54px">KOMEN ↓</div>`);
+const flash = document.getElementById("flash"), fade = document.getElementById("fade"), worldEl = document.getElementById("world");
+
+// ---------- camera ----------
+const glob = (lat, lon, dist, yShift, tilt = 0) => ({ lat, lon, dist, yShift, tilt });
+const mixV = (a, b, k) => ({ lat: lerp(a.lat, b.lat, k), lon: lerp(a.lon, b.lon, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), yShift: lerp(a.yShift, b.yShift, k), tilt: 0 });
+const push = (v, k, d = .1, dl = 0) => ({ ...v, dist: v.dist * (1 - d * k), lon: v.lon + dl * k });
+const mv = (t, i, d) => eio(seg(t, S[i], S[i] + d));
+const MYV = glob(4, 108.6, 1.45, -.14), KLV = glob(3.3, 102.6, .62, .06), far = glob(6, 108, 3.2, -.55);
+const VF = { 0: (t) => push(mixV(glob(12, 70, 6, -.5), far, eio(seg(t, -.3, 1.2))), seg(t, 1, 2.1), .08, 3), 1: (t, k) => push({ ...far, lon: 111 }, k, .12, -5), 2: (t, k) => push({ ...far, lon: 106, dist: 2.8 }, k, .16, 6), 6: (t, k) => push(mixV(MYV, KLV, mv(t, 6, 1.0)), k, .1), 14: (t, k) => push(mixV(MYV, glob(5, 108, 3.4, -.3), mv(t, 14, 1.4)), k, .12, -6) };
+const MAP = new Set([0, 1, 2, 6, 14]);
+const shotAt = (t) => { let i = 0; while (i < S.length - 1 && t >= S[i + 1]) i++; return i; };
+function view(t) { const i = shotAt(t), a = S[i], b = S[i + 1] ?? DURATION, k = seg(t, a, b), v = { ...(VF[i] ? VF[i](t, k) : push(MYV, k, .12, i % 2 ? 3 : -3)) };
+  if (!MAP.has(i)) v.dist *= 1 + .3 * (1 - eout(seg(t, a, a + .8))); v.dist *= 1 + .01 * Math.sin(t * .9); return v; }
+function fx(t) { const i = shotAt(t), bl = MAP.has(i) ? 0 : 1, pb = i && !MAP.has(i - 1) ? 1 : 0; let k = lerp(pb, bl, eout(seg(t, S[i], S[i] + .35))), c = 0;
+  if (i > 2) c = 1 - eout(seg(t, S[i], S[i] + .4)); if (i > 1 && i + 1 < S.length) c = Math.max(c, eio(seg(t, S[i + 1] - .2, S[i + 1])));
+  return [Math.max(14 * k, 16 * c), Math.min(1 - .5 * k, 1 - .6 * c)]; }
+const HIT = [K.letak + .1, K.kekal + .15, K.bukan, K.hantar + .9, K.gugur, K.rasmi, K.sembilan, K.keluar], GLT = [K.bukan, K.johari, K.semua, K.gugur, K.rasmi, K.keluar];
+
+// ---------- per frame ----------
+const mark = (c, t, a) => { c.mk.style.backgroundImage = "linear-gradient(#E4221B,#E4221B)"; c.mk.style.backgroundSize = `${100 * eout(seg(t, a, a + .7))}% 100%`; };
+const slam = (el, t, a, b, rot = -8) => { const k = seg(t, a, a + .18), o = t >= a && t < b; el.style.display = o ? "" : "none"; el.style.opacity = k * (1 - seg(t, b - .2, b)); el.style.transform = `rotate(${rot}deg) scale(${lerp(2.6, 1, ein(k)) + .012 * Math.max(0, t - a)})`; };
+const drawLetter = (e, t, a) => { e.querySelector(".ln").setAttribute("stroke-dashoffset", 1 - seg(t, a, a + .5)); e.querySelector(".sg").setAttribute("stroke-dashoffset", 1 - seg(t, a + .4, a + .85)); e.querySelector(".sg").style.opacity = t > a + .4 ? 1 : 0; };
+function renderAt(t) {
+  const I = shotAt(t), end = (i) => S[i + 1] ?? DURATION + 1;
+  g.setView(view(t)); const [bp, br] = fx(t); worldEl.style.filter = bp > .2 ? `blur(${bp}px) brightness(${br})` : "";
+  const full = I < 3 || (I === 14 && t > S[14] + .5);
+  worldL.mesh.visible = full; seaD.mesh.visible = !full; seaR.mesh.visible = !full;
+  if (full) worldMY(I === 0 ? seg(t, .2, .7) : 1); else spread(seaR, "my", by(ID.MY, 1).geometry, [101.69, 3.14], 1, 24);
+  waves.reset(); let wi = 0; const wave = (a, m, d, w = .012) => { if (t >= a && t < a + d && wi < 10) { const k = seg(t, a, a + d); waves.set(wi++, { lat: 4, lon: 109, ang: m * eout(k), width: w * (1 + k), op: 1 - k }); } };
+  if (full) { wave(K.letak, .6, 1.2); wave(K.kekal + .15, .8, 1.3, .016); wave(K.bukan, .9, 1.4, .02); wave(K.masih2, .5, 1.6); wave(K.keluar, .7, 1.6); }
+  // chair: spins in, topples on "letak jawatan", stands back up on "kekal"
+  chair.visible = I < 2; if (I < 2) { const inn = eout(seg(t, -.25, .55)), fall = ein(seg(t, K.letak + .1, K.letak + .6)), up = eback(seg(t, S[1] + .1, K.kekal + .15)), f = I === 0 ? fall : 1 - up, s = lerp(1.9, 1.08, inn) + .02 * t;
+    chair.scale.setScalar(s); chair.position.set(lerp(540, 440, I === 0 ? seg(t, K.letak - .2, K.letak + .3) : 1 - up) , -(1185 + 20 * f + 6 * Math.sin(t * 3)), 400); chair.rotation.set(.22, (I === 0 ? -2.4 + 2.9 * inn + t * .35 : lerp(-3, .5, eout(seg(t, S[1], K.kekal + .5))) + (t - S[1]) * .25), 1.35 * f); cM.color.copy(CR).lerp(CG, f); }
+  pMat.uniforms.op.value = .45;
+  for (let i = 0; i < PN; i++) { const [x0, y0, , vx0, vy0] = pBase[i]; pPos[i * 3] = ((x0 + vx0 * t) % W + W) % W; pPos[i * 3 + 1] = -(((y0 + vy0 * 3 * t) % H + H) % H); pPos[i * 3 + 2] = -1500; }
+  pg.attributes.position.needsUpdate = true; renderer.clear(); renderer.render(scene, camera); renderer.clearDepth(); renderer.render(hero, heroCam);
+
+  let sx = 0, sy = 0; for (const z of HIT) if (t > z && t < z + .35) { const q = 10 * (1 - seg(t, z, z + .35)); sx += q * Math.sin(t * 95); sy += q * Math.cos(t * 81); } ov.style.transform = `translate(${sx}px,${sy}px)`;
+  flash.style.opacity = t >= K.bukan - .03 ? .28 * (1 - seg(t, K.bukan - .03, K.bukan + .2)) : 0;
+  const ch = CHAT.filter((c) => t >= c).length - 1, nx = CHAT[ch + 1] ?? 1e9;
+  show(bar, t, S[3] + .1, S[14], "none"); dashes.forEach((d, i) => d.classList.toggle("on", i <= ch)); chapLb.innerHTML = t > nx - 1.1 ? `<span class="nx">SETERUSNYA</span><span class="ar">›</span>${CH[ch + 1]}` : CH[Math.max(0, ch)];
+  // hook
+  show(k0, t, -1, S[1], "none"); show(k1, t, S[1], S[2], "none"); show(k2, t, S[2], S[3], "none");
+  runHeadline(h0, t, -.6, S[1] + .02, K.letak - .1); runHeadline(h1, t, S[1], S[2] + .02, K.kekal); runHeadline(h2, t, K.malam, S[3], K.bukan + .3);
+  show(lt0, t, K.letak - .1, S[1], "card"); drawLetter(lt0, t, K.letak - .1); if (I === 0) lt0.style.transform += " rotate(7deg)"; slam(st1, t, K.kekal + .15, S[2]);
+  { const c = eout(seg(t, K.bukan, K.bukan + .3)); runCard(card2, t, S[2] + .05, S[3], [c, c], c); }
+  for (const [i, h, k] of HL) runHeadline(h, t, S[i] + .06, end(i), k);
+  runPt(p3, t, S[3] + .02, S[4], -200); show(pl3, t, K.naib, S[4], "pop");
+  show(f4, t, S[4] + .05, S[5], "blur"); f4.im.style.transform = `scale(${1.03 + .03 * (t - S[4])})`; f4.im.style.transformOrigin = "62% 40%"; for (const [e, k] of w4) show(e, t, k - .05, S[5], "pop");
+  show(lt5, t, S[5] + .04, S[6], "card"); drawLetter(lt5, t, S[5] + .3); if (I === 5) lt5.style.transform += ` rotate(${-3 + .8 * (t - S[5])}deg) scale(${1 + .015 * (t - S[5])})`; slam(st5, t, K.hantar + .9, S[6]); show(pl5, t, K.ikut, S[6], "pop", C);
+  runPin(pKL, t, S[6] + .45, S[7], 3.16, 101.66); show(c6, t, K.agong - .1, S[7], "card", C); mark(c6, t, K.kekal2 - .2);
+  runPt(p7, t, S[7] + .02, S[8]); show(pb7, t, S[7] + .4, S[8], "rise"); { const q = eio(seg(t, S[7] + .5, K.habis + .5)); b7.style.width = 100 * q + "%"; mk7.style.opacity = seg(q, .75, .82); }
+  runPt(p8, t, S[8] + .02, S[9], 220); show(pl8, t, K.majlis - .05, S[9], "pop", C);
+  { const c = eout(seg(t, K.gugur, K.gugur + .5)); runCard(card9, t, S[9] + .02, S[10], [c, c], c * .8); } slam(st9, t, K.gugur + .1, S[10]); show(pl9, t, K.mesyuarat - .7, S[10], "pop", C); show(m9, t, S[9] + .3, S[10], "rise", C);
+  show(c10, t, S[10] + .05, S[11], "card", C); mark(c10, t, K.presiden); runPt(p10, t, S[10] + .2, S[11]);
+  { const c = 1 - eout(seg(t, K.masih - .3, K.masih + .1)); runCard(card11, t, S[11] + .02, S[12], [c, c], c * .8); }
+  show(l11, t, S[11], S[12], "none"); if (I === 11) r11.forEach(([e, b], i) => { const a = S[11] + .1 + i * .12, z = [K.masih, K.naib2][i], k = eout(seg(t, a, a + .3)), q = seg(t, z, z + .16); e.style.opacity = k; e.style.transform = `translateX(${80 * (1 - k)}px)`; e.style.borderColor = q >= 1 ? "#E4221B" : "#3b3436"; b.style.opacity = q; b.style.transform = `scale(${lerp(2.4, 1, ein(q))})`; }); show(m11, t, S[11] + .4, S[12], "rise", C);
+  show(v12a, t, S[12] + .02, S[13], "card"); show(v12b, t, S[12] + .3, S[13], "card"); for (const e of [v12a, v12b]) e.firstChild.style.transform = `scale(${1 + .015 * (t - S[12])})`; slam(st12, t, K.rasmi, S[13], -3); show(m12, t, S[12] + .5, S[13], "rise", C);
+  show(cal, t, S[13] + .02, S[14], "card"); if (I === 13) { const q = eio(seg(t, S[13] + .35, K.sembilan + .1)) * 15, n = Math.min(15, Math.floor(q)), f = q - n; calT.textContent = DAYS[n][0]; calD.textContent = DAYS[n][1]; const nx2 = DAYS[Math.min(15, n + 1)][1]; calFD.textContent = nx2; calF.style.transform = `perspective(1200px) rotateX(${90 - 90 * f}deg)`; calF.style.opacity = f > .02 && n < 15 ? 1 : 0; if (t > K.sembilan) cal.style.transform += ` scale(${1 + .05 * Math.exp(-(t - K.sembilan) * 5) + .012 * (t - K.sembilan)})`; }
+  show(pl13, t, K.khas - .7, S[14], "pop", C); show(m13, t, K.khas, S[14], "rise", C);
+  // outro
+  runHeadline(hO, t, S[14] + .15, DURATION + 1, K.johari2 + .2); { const c = eout(seg(t, K.keluar - .1, K.keluar + .3)); runCard(cardO, t, S[14] + .3, DURATION + 1, [0, c], c); }
+  show(lA, t, K.masih2, DURATION + 1, "pop"); show(lB, t, K.keluar - .1, DURATION + 1, "pop"); show(follow, t, K.habisvo - .1, DURATION + 1, "card", C);
+  const fa = K.habisvo + 1.1, cl = t > fa; fbtn.textContent = cl ? "Mengikuti" : "Ikuti"; fbtn.style.background = cl ? "#3a302e" : "#E4221B"; fbtn.style.transform = t > fa - .15 && t < fa + .05 ? "scale(.9)" : "";
+  show(komen, t, K.habisvo + .15, DURATION + 1, "pop", C); if (t > K.habisvo + .55) komen.style.transform = `${C} translateY(${10 * Math.abs(Math.sin((t - K.habisvo) * 4))}px)`;
+  gl.forEach((e, i) => { const f = Math.floor(t * 24), o = GLT.some((z) => t > z && t < z + .25) && hash(f + i * 7) > .4; e.style.display = o ? "" : "none"; e.style.opacity = .8; e.style.top = 300 + hash(f * 3 + i) * 1300 + "px"; e.style.height = 6 + hash(f + i) * 34 + "px"; });
+  fade.style.opacity = seg(t, DURATION - .3, DURATION - .03);
+}
+const gl = [0, 1, 2, 3].map(() => E(`<div class="glitch"></div>`));
+await Promise.all([...document.images].map((i) => i.decode().catch(() => console.log("img fail", i.src))));
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tlm = gsap.timeline({ paused: true }); tlm.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tlm;
+renderAt(Number(qs.get("t")) || 0);
+document.body.dataset.ready = 1;
+resolveWorld();
+</script>
+</body>
+</html>

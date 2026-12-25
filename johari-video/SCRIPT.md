@@ -1,8 +1,8 @@
-# Johari: masih UMNO ke tak? (skrip v1, 25 Dis 2026)
+# Johari: masih UMNO ke tak? (final, 25 Dis 2026)
 
-Style: Globe Merah · sasaran ~45 s · 7 babak, ~15 shot. VO belum ada.
+Style: Globe Merah · 51.3 s · 15 shot. VO pengguna 48.56 s (`assets/voiceover.mp3`).
 
-## Skrip untuk rakam
+## Skrip (VO)
 
 > Selasa, dia letak jawatan. Khamis, dia kekal menteri. Malam tu juga, ada orang kata dia bukan lagi ahli UMNO.
 >
@@ -44,3 +44,16 @@ Style: Globe Merah · sasaran ~45 s · 7 babak, ~15 shot. VO belum ada.
 
 Jangan sebut: "menteri pertama / satu-satunya yang kekal" (tak disahkan). Soalan penutup sengaja bukan "ikut parti atau ikut titah",
 supaya komen tak heret institusi diraja.
+
+Kad ahli UMNO dan surat letak jawatan dalam video ialah ilustrasi, bukan dokumen sebenar. Bar penggal: Parlimen ke-15, 2022–2027.
+
+## Foto
+
+- Johari Abdul Ghani, sidang media EU–Malaysia Business Day, 13 Okt 2026: EU / Abdul Razak Latif, CC BY 4.0, Wikimedia Commons
+  (P-070639-00-15; potret: latar dibuang)
+- Lokman Noor Adam (2022): Thegreatrebellion, CC BY-SA 4.0, Wikimedia Commons (dipotong)
+
+## Bina semula
+
+`python3 tools/make_sfx.py && python3 tools/make_music.py`, `node tools/final.cjs out.mp4 t0 t1 30` (tiga bahagian serentak),
+concat, `tools/remix_music.sh clean.mp4 out.mp4 51.3`.

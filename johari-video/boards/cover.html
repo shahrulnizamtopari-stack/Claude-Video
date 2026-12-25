@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/gm.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}#clip{position:absolute;inset:0;overflow:hidden}
+.p{position:absolute;bottom:560px;filter:drop-shadow(0 0 45px rgba(0,0,0,.8))}
+.glow{position:absolute;left:-100px;right:-100px;top:560px;height:900px;background:radial-gradient(ellipse at 50% 50%,rgba(228,34,27,.6),transparent 65%)}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:Inter;font-weight:900;letter-spacing:-.055em;line-height:1;text-shadow:0 8px 40px rgba(0,0,0,.85)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:285px;font:800 42px Inter;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.tag i{width:22px;height:22px;border-radius:50%;background:#E4221B;box-shadow:0 0 18px #E4221B}
+.k{background:#E4221B;padding:6px 32px 22px;border-radius:12px;display:inline-block;text-shadow:none}
+.low{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,rgba(13,8,7,.92) 45%,#0D0807 70%)}
+</style><script src="../assets/lib/topojson-client.min.js"></script></head><body>
+<canvas id="gl"></canvas><div id="clip"><div class="glow"></div>
+<img class="p" src="../assets/photos/johari-cut.png" style="left:50%;transform:translateX(-50%);height:800px;bottom:570px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect">
+<div class="low"></div></div>
+<div class="tag"><i></i>POLITIK MALAYSIA · 25 DIS 2026</div>
+<div class="t" style="top:350px;font-size:190px">Johari</div>
+<div class="t" style="top:1205px;font-size:142px;white-space:nowrap"><span class="k">masih UMNO?</span></div>
+<div class="t" style="top:1440px;font-size:68px">Letak jawatan. Kekal menteri.</div>
+<script type="module">
+import { createGlobe, loadWorld } from "../assets/globe.js";
+const world = await loadWorld("../assets/"), G = await createGlobe(document.getElementById("gl"), { W: 1080, H: 1920, world });
+const L = G.layer("w", 0, { lon0: 80, lon1: 140, lat0: -25, lat1: 35, ppd: 60 }); L.mat.depthTest = false;
+L.red(world.by(world.f10, 458).geometry, { lw: 4, glow: 26 });
+G.setView({ lat: -4, lon: 109, dist: 2.6, yShift: 0 }); G.render();
+await Promise.all([...document.images].map((i) => i.decode())); document.body.dataset.ready = 1;
+</script></body></html>
