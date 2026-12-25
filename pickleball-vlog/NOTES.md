@@ -24,4 +24,4 @@
 - Title is painted on the court (`TEXT` = its rectangle in feet). Font: Shrikhand (OFL).
 - Transitions: `BALL` ball through the lens, `WHIP`, `ZOOM`, `CUTZ` punch; `HITS` = ring + colour split. Then `STRIP` split screen and `CARDS` photo prints.
 - Checks: `--still f1,f2` (contact sheet `$TMPDIR/still2.jpg`), `--audio-only` (reuses `$TMPDIR/video2.mp4`).
-- **The baby's face must never show** (family's wish): `cover()` puts a pickleball over it in photos 736/737 (`FACE`) and clip 738 (`K738`). `--faces` writes every 738 frame with a see-through ball to `$TMPDIR/faces.jpg` to check it. v1 (`edit.py`) and the older renders do not have the cover.
+- **The baby's face must never show** (family's wish): `cover()` blurs it in photos 736/737 (`FACE`) and clip 738 (`K738`). `--faces` writes every 738 frame to `$TMPDIR/faces.jpg` to check it. v1 (`edit.py`) and the older renders do not have the blur.
