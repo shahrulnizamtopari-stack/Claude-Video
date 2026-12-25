@@ -27,16 +27,29 @@ def affine(im,k,cx,cy,rot=0,out=(W,H),at=None,border=cv2.BORDER_REFLECT):
     """place im so that its point (cx,cy) in 0..1 lands on `at`, scale k, rotated"""
     h,w=im.shape[:2]; ax,ay=at or (out[0]/2,out[1]/2); c,s=np.cos(np.radians(rot))*k,np.sin(np.radians(rot))*k
     return np.float32([[c,-s,ax-c*cx*w+s*cy*h],[s,c,ay-s*cx*w-c*cy*h]])
-# the baby's face is always blurred (x, y, r = head circle): photo -> (x, y, r); clip 738 -> frame: (x, y, r), eased in between
-FACE={'736':(1039,1412,78),'737':(615,1104,122)}
+# the baby's eyes and nose are always under a small bear sticker: photo -> head circle (x, y, r) + sticker drop; clip 738 -> frame: (x, y, r)
+FACE={'736':(1039,1412,78,.08),'737':(615,1104,122,.03)}
 K738={72:(162,293,30),79:(167,292,31),86:(170,290,33),93:(172,282,35),100:(177,273,38),107:(178,258,42),114:(179,242,45),121:(182,222,49),128:(187,202,54),135:(185,195,57),142:(184,195,60),149:(187,190,64)}
 FACE738=PchipInterpolator(list(K738),np.array(list(K738.values()))*W/405)
-def cover(im,x,y,r):
-    """soft blur on the face only: features gone, hair and clothes stay"""
-    im=im.copy(); R=int(r*1.9); x0,y0=int(round(x))-R,int(round(y))-R; p=im[y0:y0+2*R,x0:x0+2*R].astype(np.float32)
-    yy,xx=np.mgrid[0:2*R,0:2*R].astype(np.float32); d=np.sqrt(((xx-R-.03*r)/(.80*r))**2+((yy-R-.13*r)/(.86*r))**2)
-    m=np.clip((1.22-d)/.42,0,1); m=(m*m*(3-2*m))[...,None]; bl=cv2.GaussianBlur(p,(0,0),r*.19)                  # plain blur: faint shadows stay, so it still reads as a blurred face
-    im[y0:y0+2*R,x0:x0+2*R]=np.clip(p*(1-m)+bl*m,0,255); return im
+def bear():
+    """our own kawaii bear, die-cut with a white edge; RGBA, 1 unit = 400 px around the middle"""
+    S=1200; o=Image.new('RGBA',(S,S),(0,0,0,0)); d=ImageDraw.Draw(o); C=S/2
+    def e(x,y,rx,ry,c): d.ellipse([C+(x-rx)*400,C+(y-ry)*400,C+(x+rx)*400,C+(y+ry)*400],fill=c)
+    fur,dark,inn,snout=(214,158,104,255),(74,46,36,255),(255,190,186,255),(255,240,218,255)
+    for x in(-.72,.72): e(x,-.62,.33,.33,fur); e(x,-.62,.18,.18,inn)
+    e(0,0,1.08,.86,fur); e(0,.30,.42,.32,snout)
+    for x in(-.50,.50): e(x,.02,.125,.15,dark); e(x-.035,-.045,.05,.055,(255,255,255,255)); e(x*1.42,.30,.17,.11,(255,150,150,255))
+    e(0,.18,.12,.085,dark)
+    for x in(-.10,.10): d.arc([C+(x-.10)*400,C+.24*400,C+(x+.10)*400,C+.44*400],10,170,fill=dark,width=17)
+    al=np.asarray(o)[...,3]; w=cv2.dilate(al,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(73,73))); w=cv2.GaussianBlur(w,(0,0),2)
+    rgb=np.asarray(o).astype(np.float32); m=rgb[...,3:]/255; return rgb[...,:3]*m+255*(1-m),w.astype(np.float32)/255
+BEAR=bear()
+def cover(im,x,y,r,dy=.15,alpha=1.):
+    im=im.copy(); col,al=BEAR; R=int(r*1.6); x0,y0=int(round(x))-R,int(round(y))-R; p=im[y0:y0+2*R,x0:x0+2*R].astype(np.float32)
+    k=.50*r/432; n=max(1,int(.5/k)); col,al=[cv2.resize(q,None,fx=1/n,fy=1/n,interpolation=cv2.INTER_AREA) for q in(col,al)]; k*=n
+    M=affine(col,k,.5,.5,-7,(2*R,2*R),(x-x0+.02*r,y-y0+dy*r)); M[:,2]+=(k-1)/2; c=cv2.warpAffine(col,M,(2*R,2*R),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); a=cv2.warpAffine(al,M,(2*R,2*R),flags=cv2.INTER_LINEAR)[...,None]
+    sh=cv2.GaussianBlur(np.roll(a[...,0],max(1,int(r*.05)),0),(0,0),r*.05)[...,None]*.38; o=p*(1-sh)*(1-a)+c*a
+    im[y0:y0+2*R,x0:x0+2*R]=np.clip(p*(1-alpha)+o*alpha,0,255); return im
 pics={}
 def pic(n):
     if n not in pics: pics[n]=cover(photo(n),*FACE[n]) if n in FACE else photo(n)
@@ -236,10 +249,10 @@ def audio():
     P=lambda a,t: abs(filt(a[int((t-.01)*SR):int((t+.06)*SR)].mean(1),900,'high')).max()
     print('hit over music dB',[int(round(20*np.log10(P(nat,t)/P(m*.80*duck[:,None],t)))) for t,*_ in HS])
     wavfile.write('assets/audio/mix2.wav',SR,np.float32(x)); print('amb %.1f music %.1f peak %.2f'%(20*np.log10(amb.std()*.8),20*np.log10(m.std()*.8),abs(x).max()))
-if A.faces:                                                            # every frame of 738 around the blur
+if A.faces:                                                            # every frame of 738 around the sticker, drawn 60 % see-through
     fr=frames('738'); g=[]
     for fi in range(78,150):
-        x,y,q=FACE738(fi); c=cover(fr[fi],x,y,q); y,x=int(y),int(x); g.append(cv2.resize(c[y-190:y+190,x-190:x+190],(200,200),interpolation=cv2.INTER_AREA))
+        x,y,q=FACE738(fi); c=cover(fr[fi],x,y,q,alpha=.6); y,x=int(y),int(x); g.append(cv2.resize(c[y-190:y+190,x-190:x+190],(200,200),interpolation=cv2.INTER_AREA))
     Image.fromarray(np.vstack([np.hstack(g[k:k+12]) for k in range(0,72,12)])).save(f'{TMP}/faces.jpg',quality=88); sys.exit()
 if A.still:
     L=[int(f) for f in A.still.split(',')]; ims=[cv2.resize(render(f),(300,533),interpolation=cv2.INTER_AREA) for f in L]
