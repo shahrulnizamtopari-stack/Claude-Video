@@ -1,11 +1,12 @@
-# Kereta api Bukit Besi: skrip v1 (loghat Ganu)
+# Kereta api Bukit Besi: skrip v2 (VO Bahasa Melayu biasa)
 
 Style `dibina-style`, 9:16, sasaran 75–85 saat, satu shot tanpa cut. Status: tunggu kelulusan.
+VO ikut lajur "Subtitle dan VO (BM biasa)". User tak mahu loghat Ganu untuk video ini; lajur loghat disimpan sebagai rujukan sahaja.
 Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 
-| # | Loghat Ganu (untuk dirakam) | Subtitle (BM biasa) | Visual |
+| # | Loghat Ganu (rujukan, tidak dipakai) | Subtitle dan VO (BM biasa) | Visual |
 |---|---|---|---|
-| 1 | Ganu kite, dulu ade kereta pi. Naik pong, dok soh baye! | Ganu kita, dulu ada kereta api. Naik pun, tak payah bayar! | Hutan sunyi hari ini, kamera masuk terowong gelap, kereta api lama meluru keluar |
+| 1 | Ganu kite, dulu ade kereta pi. Naik pong, dok soh baye! | Terengganu dulu ada kereta api. Naik pun tak payah bayar! | Hutan sunyi hari ini, kamera masuk terowong gelap, kereta api lama meluru keluar |
 | 2 | Tapi guane kereta pi ni buleh hilang? | Tapi macam mana kereta api ni boleh hilang? | Tajuk besar pecah |
 | 3 | Nok tahu, kite undur balik, hapir seratuh taung. | Nak tahu, kita undur balik hampir 100 tahun. | Landasan tertanggal, hutan tutup balik |
 | 4 | Seribu smilang ratuh duwe puluh tujuh. Orang Jepung jupe besi, dalang hutang Dungung. | 1927. Orang Jepun jumpa besi dalam hutan Dungun. | Bukit merah, lombong pertama |
@@ -17,8 +18,8 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 | 10 | Tapi besi makin kurang. Australia pulok bukak lombong baru. | Tapi besi makin kurang. Australia pula buka lombong baru. | Lombong sunyi, langit mendung |
 | 11 | Taung tujoh puluh satu, lombong tutup. Tige ribu orang hilang kerje. | Tahun 1971, lombong tutup. 3,000 orang hilang kerja. | Lampu bandar padam satu-satu |
 | 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dibuka. Hutan telan balik. Terowong dia masih ada dalam hutan. | Rel hilang, akar dan pokok naik, terowong tinggal |
-| 13 | Lepah lime puluh lime taung, kereta pi mari balik ke Dungung. | Lepas 55 tahun, kereta api datang balik ke Dungun. | Tren laju baru di jejambat |
-| 14 | Tapi jangang lupe hok lame. Bukit Besi, Ganu kite. | Tapi jangan lupa yang lama. Bukit Besi, Ganu kita. | Tren baru dan bayang tren lama sebelah-menyebelah, kad penutup |
+| 13 | Lepah lime puluh lime taung, kereta pi mari balik ke Dungung. | Lepas 55 tahun, kereta api kembali ke Dungun. | Tren laju baru di jejambat |
+| 14 | Tapi jangang lupe hok lame. Bukit Besi, Ganu kite. | Tapi jangan lupa yang lama. Bukit Besi, Terengganu. | Tren baru dan bayang tren lama sebelah-menyebelah, kad penutup |
 
 ## Fakta dan sumber
 
