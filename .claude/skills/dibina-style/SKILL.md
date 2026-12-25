@@ -163,3 +163,4 @@ Lessons:
 - Grass and ferns grow at ground height, so they poke into a tunnel under the hill. Exclude them with `noturf` / `bare` in tunnel coordinates.
 - After the full plate, look at every fast moment **frame by frame** (tunnel exits, lift-offs). Sheets every 0.2 s missed three-frame faults.
 - Repair frames: render the seconds into `renders/fix`, check, then copy over the plate.
+- Far trees are plain blobs without trunks. On a ridge against the sky they look like floating rocks: raise `r1` for that shot (see t 11.4–13.7).
