@@ -27,7 +27,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   "MACAM MANA … DIBINA?" title that breaks up as time rewinds, then the structure rises with a year counter and big numbers. When the
   user says "style dibina", "macam video jambatan angkat", "macam video KLCC tu" or "macam video Kenyir", use the `dibina-style` skill
   (`.claude/skills/dibina-style/SKILL.md`). Own engine, not HyperFrames. Reference projects: `jambatan-video/` (city, bridge) and
-  `kenyir-video/` (landscape: real terrain, forest, lake, animals).
+  `kenyir-video/` (landscape: real terrain, forest, lake, animals) and
+  `bukitbesi-video/` (railway: people, train, tunnel, most realistic close-ups).
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

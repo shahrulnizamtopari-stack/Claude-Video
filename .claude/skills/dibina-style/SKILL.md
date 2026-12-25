@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) and kenyir-video/ (Empangan Kenyir, landscape). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) and bukitbesi-video/ (Bukit Besi railway: people, train, close-ups). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -134,3 +134,29 @@ Lessons:
 - Keep the planar reflection on until the lens is really under water, or the lake turns white for a few frames.
 - `(1 - exp(-k)) / k` overflows from high altitude and the haze vanishes in one frame. Use the difference of two exponentials.
 - Compare sizes with a true-scale outline from data (Singapore over the lake), never from memory.
+
+## 8. Railways, people and close-ups (copy `bukitbesi-video/`)
+
+`bukitbesi-video/` (kereta api Bukit Besi, Dungun, 72.6 s) is the third film and has the **most realistic close-up code**. Start from it when
+people, a train, a track or bare ground come near the lens. Storyboard: `bukitbesi-video/boards/storyboard.jpg`. Sources: `bukitbesi-video/SCRIPT.md`.
+
+| File | What |
+|---|---|
+| `assets/people.js` | `person(kind, pose, lod)`: one smooth body with face, cloth folds, hats, tudung, songkok. Kinds (miner, work, pak, mak, boss …) × poses (stand, hold, dig 0–5, push, pole, walk 0–11, seat, lean). Made on first use and instanced; `X.who()` in `film.js` places them, `X.tool()` puts a tool in both hands |
+| `assets/rail.js` | steam engine, coaches, ore wagons, diesel, 762 mm track, portal, tunnel, jetty, ship, viaduct, electric train, smoke, glows |
+| `assets/gl.js` | `STONE` (crushed-stone pattern), `wear()` (dirt runs, scratches, small bumps on any vertex-coloured surface), tunnel darkness |
+| `assets/terrain.js` | pebbles, ore ground with gullies, clearings with ragged edges, `G.rail(s)` smooth curve |
+| `assets/forest.js` | real grass blades and ferns within 34 m, four tree detail levels |
+
+Lessons:
+
+- **Check stills at 1080×1920 before rendering.** Small stills hid every fault that made it look like a game.
+- Never leave a flat colour: `wear()` on metal, wood and cloth, `STONE` on ballast. It is the cheapest jump in realism.
+- Shader noise must wrap its cell numbers (`mod(p, 1021.0)`) before hashing. At 13 km from the origin plain hashes turn into stripes.
+- Shadow bias is a fraction of the whole light depth. Work it out from the texel size, or people's shadows float a metre from their feet.
+- Ground height for props must read the **same triangles** that are drawn, not a smooth formula.
+- Ballast pattern runs in track coordinates (distance along, distance across), or it smears on the slope.
+- Rails: 2.5 m panels on a Catmull-Rom curve. Straight 10 m panels show kinks in every bend.
+- Clearings, mines and towns need a ragged outline from the air. Clean ellipses give the map away.
+- Trees exist only near the railway and along the listed flight path (`FLY` in `forest.js`). Add points there when a camera move goes elsewhere.
+- Render time follows triangles, not pixels. `tools/render.mjs` at 270×480, 10 fps, four workers is a good motion check; read it as tiled sheets.
