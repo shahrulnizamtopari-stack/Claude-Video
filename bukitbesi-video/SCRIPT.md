@@ -17,7 +17,7 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 | 9 | Bukit Besi jadi bandar. Ade letrik, ade spital, lapang terbang pong ade! | Bukit Besi jadi bandar. Ada elektrik, ada hospital, lapangan terbang pun ada! | Bandar tumbuh, lampu malam, kapal terbang kecil |
 | 10 | Tapi besi makin kurang. Australia pulok bukak lombong baru. | Tapi besi makin kurang. Australia pula buka lombong baru. | Lombong sunyi, langit mendung |
 | 11 | Taung tujoh puluh satu, lombong tutup. Tige ribu orang hilang kerje. | Tahun 1971, lombong tutup. 3,000 orang hilang kerja. | Lampu bandar padam satu-satu |
-| 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dicabut. Hutan telan balik. Terowong dia masih ada dalam hutan. | Rel hilang, akar dan pokok naik, terowong tinggal |
+| 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dicabut. Hutan telan balik. Terowong dia masih ada sampai sekarang. | Rel hilang, akar dan pokok naik, terowong tinggal |
 | 13 | Lepah lime puluh lime taung, kereta pi mari balik ke Dungung. | Lepas 55 tahun, kereta api kembali ke Dungun. | Tren laju baru di jejambat |
 | 14 | Tapi jangang lupe hok lame. Bukit Besi, Ganu kite. | Tapi jangan lupa yang lama. Bukit Besi, Terengganu. | Tren baru dan bayang tren lama sebelah-menyebelah, kad penutup |
 
@@ -35,3 +35,15 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 - Masih ada selain terowong: Stesen Opal (FMT), muzium. Jadi jangan kata "tinggal terowong saja".
 - Belum ada: rupa gerabak, rupa jeti, jajaran tepat. Perlukan gambar.
 - JANGAN guna: "satu-satunya / pertama di Terengganu", "50 tahun Terengganu tiada kereta api" (ada landasan Kerteh ke Kuantan), "terbesar Asia Tenggara", "tutup lewat 1970-an" (Wikipedia, bercanggah), 32 km / 11 stesen.
+
+## Rujukan gambar dari user (jangan commit atau tunjuk)
+
+- **Stesen Bukit Besi (gambar lama):** papan nama putih atas dua tiang, kaki tiang hitam; stesen rendah berbumbung limas; tren wap dengan cerobong tinggi, lampu bulat besar, gerabak penumpang; bukit di belakang. Rujukan utama untuk tren zaman 1930-an hingga 1950-an.
+- **Terowong Bukit Tebuk, 1936:** muka konkrit papan acuan, gerbang bulat, tembok sayap condong. Zaman lama: TIADA huruf, lampu, turapan dan pasu (semua tambahan baru). Sekarang ia laluan pelancong berturap, bukan terbiar dalam hutan.
+- **Diesel merah, jalur hitam putih, tiga gandar dengan rod:** sepadan dengan diesel Hitachi 6 roda 25 tan 1961-62 milik EMMCo (halaman EMMCo, ringkasan carian). Untuk babak 1960-an. Identiti unit dalam gambar belum disahkan.
+- **19103 krim dan oren di Muzium Bukit Besi: JANGAN GUNA.** KTM Class 19, nombor 19101-19110, dibina Hitachi 1983 (Wikipedia), 12 tahun selepas lombong tutup.
+- **Replika di bulatan (loko hitam, roda merah):** guna bentuk gerabak bijih corong sahaja.
+- **Muzium dari udara:** bukit merah terdedah di belakang, rujukan warna tanah lombong.
+- Tolok sempit 2 kaki 6 inci (762 mm) menurut halaman EMMCo.
+- Panjang bercanggah: 33 km (Bernama, The Star, FMT), 28 batu (Sinar Daily), 18 batu (EMMCo). Pakai 33 km dengan sumber Bernama.
+- Terowong dibuka 1936, landasan siap 1939: kad nombor "1936" di terowong.
