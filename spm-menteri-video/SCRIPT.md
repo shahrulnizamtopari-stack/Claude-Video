@@ -11,3 +11,8 @@ Style cadangan: Merah Biru (sama macam "16 Hari"). Fakta: `research/spm-bocor-me
 8. Di India, soalan bocor. Menteri pendidikan letak jawatan. Di Korea Selatan, peperiksaan kecoh. Menteri pun letak jawatan.
 9. Di Malaysia? Budak-budak yang masuk dewan semula. 11 Januari.
 10. Jadi jawab dengan jujur. Menteri patut kekal dan betulkan, atau letak jawatan?
+
+## Produksi
+- VO: Cartesia sonic (ms, 1.1x), 49.63 s; video 52.03 s. Pengguna kata "proceed final": terus render, tiada preview.
+- `python3 tools/build.py && python3 tools/make_sfx.py && python3 tools/make_music.py`, kemudian `npx hyperframes@0.9.6 render --quality delivery`.
+- Siluet anak lelaki hanya ilustrasi: jantina calon tidak dinyatakan dalam laporan.

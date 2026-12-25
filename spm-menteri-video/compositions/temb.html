@@ -1,0 +1,50 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+
+#root .tk { position:absolute; left:110px; width:860px; height:270px; border-radius:36px; }
+#root .tk b { position:absolute; left:50px; top:62px; font:900 78px "Inter"; line-height:1; letter-spacing:-2px; } #root .tk i { position:absolute; left:52px; top:164px; font:700 38px "Inter"; font-style:normal; line-height:1; color:rgba(255,255,255,.85); }
+#tb-a { top:430px; background:#2f6bff; box-shadow:0 0 70px rgba(47,107,255,.5); } #tb-b { top:745px; background:#e5484d; box-shadow:0 0 70px rgba(229,72,77,.45); }
+#tb-x { top:1080px; font-size:104px; letter-spacing:-3px; color:#e5484d; } #tb-n { top:1220px; }
+#tb-fl { position:absolute; left:140px; top:500px; width:800px; height:460px; background:radial-gradient(circle,rgba(255,255,255,.9),transparent 65%); }
+</style>
+<div id="root" data-composition-id="temb" data-width="1080" data-height="1920" data-start="0" data-duration="3.32">
+<div class="cam" id="temb-cam" data-layout-allow-overlap>
+
+<div class="kick">JANUARI 2027</div>
+<div class="tk" id="tb-a"><b>UMRAH</b><i>perjalanan keluarga</i></div><div class="tk" id="tb-b"><b>ULANG SPM</b><i>tarikh baharu</i></div>
+<div id="tb-fl" data-layout-ignore></div><div class="c big" id="tb-x">BERTEMBUNG</div>
+<div class="note" id="tb-n">Perkongsian ibu di media sosial,<br>dilapor mStar 3 Dis 2026</div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#temb-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#temb-cam",{scale:1.035,duration:3.02,ease:"none"},0.28);
+tl.to("#temb-cam",{opacity:0,duration:.16},3.150);
+tl.set("#tb-b",{opacity:0},0);tl.fromTo("#tb-b",{opacity:0,x:260},{opacity:1,x:0,duration:.35,ease:"power3.out"},0.620);
+tl.set("#tb-a",{opacity:0},0);tl.fromTo("#tb-a",{opacity:0,x:-260},{opacity:1,x:0,duration:.35,ease:"power3.out"},.1);
+tl.to("#tb-a",{y:52,rotation:-3,duration:.16,ease:"power4.in"},1.180);
+tl.to("#tb-b",{y:-52,rotation:3,duration:.16,ease:"power4.in"},1.180);
+tl.set("#tb-fl",{opacity:0},0);tl.fromTo("#tb-fl",{opacity:.9,scale:.6},{opacity:0,scale:1.5,duration:.4},1.340);
+tl.set("#tb-x",{opacity:0},0);tl.fromTo("#tb-x",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},1.300);
+tl.set("#tb-n",{opacity:0},0);tl.fromTo("#tb-n",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.500);
+
+window.__timelines["temb"] = tl;
+})();
+</script>
+</template>
