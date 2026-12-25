@@ -47,3 +47,9 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 - Tolok sempit 2 kaki 6 inci (762 mm) menurut halaman EMMCo.
 - Panjang bercanggah: 33 km (Bernama, The Star, FMT), 28 batu (Sinar Daily), 18 batu (EMMCo). Pakai 33 km dengan sumber Bernama.
 - Terowong dibuka 1936, landasan siap 1939: kad nombor "1936" di terowong.
+
+## Kemas kini papan cerita
+
+- Landasan "dicabut": Sinar Daily, Rosli Khan, 28 Sep 2022, dah dibaca terus: "the line together with the wagons and coaches was dismantled and sold for scraps". Bijih dimuat ke kapal guna jeti berpenghantar (sumber sama).
+- Ayat terowong ikut VO yang dirakam: "Terowong dia ada lagi dalam hutan."
+- Laluan lama dilukis ikut jalan hari ini (33.9 km). Kedudukan terowong, rupa enjin, gerabak, stesen dan bandar ialah anggaran, dan disebut pada kad penutup.
