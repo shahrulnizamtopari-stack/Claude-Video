@@ -1,0 +1,98 @@
+---
+name: dibina-style
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference project - jambatan-video/ (Jambatan Angkat Kuala Terengganu). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+---
+
+# MACAM MANA DIBINA
+
+Reference film: `jambatan-video/` (Jambatan Angkat Kuala Terengganu, 1080×1920, 85 s, the user's own voiceover in loghat
+Terengganu, subtitles in standard Malay). The user wanted to beat an influencer's KLCC film made the same way.
+Storyboard: `jambatan-video/boards/storyboard.jpg`. Script and sources: `jambatan-video/SCRIPT.md`.
+
+## 1. Look
+
+| Thing | Value |
+|---|---|
+| Camera | One take, no cuts. Keys `[t, x,y,z, lookX,lookY,lookZ, fov]` with limited tangents. Mix: eye level on the water, orbit, drone wide. |
+| Light | One warm sun from the camera side + sky light, 4096 shadow map, soft contact shadow (AO). |
+| Air | Height haze replaces fog: far hills nearly fade away. This gives the scale. |
+| Finish | ACES, teal shadows and slightly warm highlights, faded blacks, light bloom, vignette, grain, **colour fringe that grows to the corners** and slight softness at the edge. |
+| Ground | Real plan: coast, roads and landmarks traced by hand from a map. Buildings appear in the year they were really built. |
+| Text | Inter only, white, thin red/cyan fringe + dark soft shadow. No boxes. A soft dark gradient sits behind the text only while it shows. |
+
+Text layout (1080×1920): title block at y 560, lines 104 / 180 / 238 / 150 px, weight 800. Number card left 84, top 270: number 138–172 px,
+label 54, detail 37, source 28. Year at y 1262 (76 px) + one small status line ("Tingkat 6 dari 15"). Subtitle centred at y 1424, 46 px.
+End card at y 1170. Nothing below y 1600 (TikTok buttons).
+
+## 2. Story template (≈75–90 s)
+
+1. **Hook, 0–3 s:** the finished thing doing its most striking act (leaves up, ship passing). One surprising line.
+2. **Title, 3–6.5 s:** "MACAM MANA / … / DIBINA?" slams in as slices. Voice asks the question, then **1.2 s of silence**.
+3. **Rewind, 6.5–10 s:** the title slices fly off, years count down, the structure un-builds itself, the camera pulls up.
+4. **Before:** the empty place and how people lived with it (the boat).
+5. **Build:** start date and cost → base → towers → crown → the hardest part. One number card per step.
+6. **Trouble:** promise against reality (target Mac 2017, 29 months late).
+7. **Open:** the date, traffic, full length, the thing at work.
+8. **Then / now + last line** with local pride, end card with the year and an honest note about what is estimated.
+
+Script in the user's dialect if asked; subtitles always standard Malay. Never claim "pertama / terbesar" without checking.
+
+## 3. Process
+
+1. **Facts** with at least two sources each; list conflicts in SCRIPT.md. Mark estimates.
+2. **Photos from the user** (all sides, from above, close-ups). Use them for shape, pattern and colour only. Never commit or show them.
+3. **Script** (one paragraph for recording) → user records the voice.
+4. Transcribe, put line times in `assets/timing.js`. Only add pauses, never stretch the voice.
+5. Model, site, camera, text layer. **Storyboard = real frames with text** (24 in one sheet).
+6. **Small moving preview for yourself** (360×640 at 6 fps, `tools/render.mjs`), tiled into sheets. It finds what stills cannot:
+   lamps through the lens, empty pans, things that pop.
+7. Final: clean plate + text layer + mix, joined by `tools/final.sh`. The first film went straight from storyboard to final because the
+   user said so. Otherwise follow the approval stops in CLAUDE.md.
+
+## 4. Code (copy `jambatan-video/`, then change)
+
+| File | What | For a new subject |
+|---|---|---|
+| `assets/util.js` | maths, `Quads` (boxes with UVs in metres), `bar`, `lattice`, `join`, canvas textures | keep |
+| `assets/mats.js` | procedural tile, concrete, net, roof, road, facades, glass | add the subject's own pattern |
+| `assets/bridge.js` | the subject. Every part has a setter: `setTower(t,h,skin,crown)`, `setDeck(side,s)`, `setLeaf(deg,stage)` | **rewrite** |
+| `assets/land.js` | coast, painted ground, trees, houses, hills, dated landmarks `grow(y0,y1,…)` | **retrace** |
+| `assets/site.js` | cranes, barges, boats, ship, workers, walkers, cars | reuse |
+| `assets/world.js` | renderer, sky, water, haze, reflections, AO, bloom, grade | keep |
+| `assets/film.js` | `CAM`, `year(t)`, build tracks. `draw(t)` is a pure function of time | rewrite the tables |
+| `overlay.html` | title, number cards `ST`, year, subtitles. `setT(t)` | change the tables |
+| `tools/make_audio.py` | music, effects and mix from code only (no samples) | move the event times |
+
+**Build clock:** parts read `b`, not `t`. Forward, `b = t`. In the rewind `b` runs from the end back to the start, so the whole build
+plays backwards for free.
+
+```
+node tools/shot.mjs out.jpg "film.draw(38.5)" -- 1080 1920        # one still
+for k in 0 1 2 3; do node tools/render.mjs renders/plate 1080 1920 30 $k 4 & done; wait
+node tools/overlay.mjs renders/text 0 2550                        # transparent PNGs
+python3 tools/make_audio.py && bash tools/final.sh
+```
+Speed on 4 CPU cores without a GPU: about 4–5 s per 1080p frame per worker, so an 85 s film takes roughly an hour. Render from a **frozen copy**
+of the project, because workers reload the page now and then and would pick up half-done edits. The render can be stopped and restarted.
+After a text change only the text layer is made again.
+
+## 5. Sound
+
+Voice about −19 dB RMS, music about 5–9 dB under it and ducked, final −14 LUFS, peak under −1 dB. Music follows the chapters: open hook, thin
+"before", drums from the first tower, half-second dip just before the big moment, then the hit. A bronze kettle sound nods to
+gamelan; choose a colour that fits the place. Effects sit on real events: title hit, reversed swell in the rewind, pile strikes on the
+beat, motor hum while the leaves move, ship horn, ticks under counting numbers.
+
+## 6. Pitfalls already solved
+
+- **Look towards the city, not the open sea.** The first camera side showed only water.
+- **Dark lines in flat water** come from the AO pass. Skip AO close to the water level.
+- Workers on a moving raft need `updateMatrixWorld(true)` first, or they float beside it.
+- Large flat roofs look unfinished: add panel lines, plant rooms and a parapet.
+- Low-poly trees: round the normals and use a leaf-speckle texture with many small crowns.
+- White text on bright sky or haze is unreadable without the soft dark gradient.
+- `x % n` for walkers makes the whole crowd jump at once. Use plain time.
+- Camera paths over a road: keep them above the lamp arms (deck + 10 m).
+- When the camera pans between two objects, pull back so both stay in frame.
+- Moving instanced meshes need `frustumCulled = false`.
+- JPEG frames are full range: convert explicitly to bt709 limited range or the colours shift.

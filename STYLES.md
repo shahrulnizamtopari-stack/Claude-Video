@@ -139,6 +139,24 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 
 ---
 
+## 🏗️ Macam Mana Dibina (bangunan, jambatan, mercu tanda)
+
+| Tajuk besar | Menara naik |
+|---|---|
+| ![Dibina: tajuk](docs/styles/dibina-jambatan-tajuk.jpg) | ![Dibina: menara](docs/styles/dibina-jambatan-menara.jpg) |
+
+**Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
+bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
+
+**Sesuai untuk:** macam mana KLCC, masjid, empangan, stadium atau jambatan dibina.
+
+**Contoh projek:** `jambatan-video/` (Jambatan Angkat Kuala Terengganu)
+
+**Cara minta:**
+> "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.
+
+---
+
 ## 🧊 Library 3D (73 style siap)
 
 | Duit dan skala | Siasatan dan kemalangan |
