@@ -1,0 +1,7 @@
+// usage: node boards/simtest.cjs <outDir> <scale> t1 t2 ...   stills of the 3D layer alone
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const root=path.resolve(__dirname,'..');const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
+const [out,scale,...ts]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|swiftshader/i.test(m.text()))console.log(m.text().slice(0,300))});
+await p.goto(`http://localhost:${srv.address().port}/boards/simtest.html?s=${scale}`);await p.waitForFunction('window.ok',null,{timeout:60000});
+for(const t of ts){const ms=await p.evaluate(t=>{const a=performance.now();window.at(+t);S.R.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4));return performance.now()-a},t);await p.screenshot({path:`${out}/s_${(+t).toFixed(2)}.jpg`,type:'jpeg',quality:85});console.log(t,Math.round(ms)+'ms')}
+await b.close();srv.close()})();

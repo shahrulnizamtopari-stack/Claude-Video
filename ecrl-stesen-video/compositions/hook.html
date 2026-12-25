@@ -1,0 +1,38 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="5.160">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="kick" id="hk-k">STESEN ECRL TERENGGANU</div><div id="hk-t" style="position:absolute;left:90px;top:392px;width:900px;height:250px;border-radius:30px;background:#eef0ff;color:#0a0f1f;box-shadow:0 30px 90px rgba(0,0,0,.6);transform:rotate(-3deg)"><div style="position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:30px 0 0 30px;background:#2f6bff"></div><div style="position:absolute;left:64px;top:36px;font:900 28px Inter;line-height:1;letter-spacing:5px;color:#5b6582">TIKET ECRL · DESTINASI</div><div style="position:absolute;left:62px;top:84px;font:900 88px Inter;line-height:.98;letter-spacing:-4px;white-space:nowrap">KUALA</div><div style="position:absolute;left:62px;top:160px;font:900 88px Inter;line-height:.98;letter-spacing:-4px">TERENGGANU</div><svg style="position:absolute;right:0;top:0" width="190" height="250"><path d="M8 14V236" stroke="#9aa6c8" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/><rect x="48" y="44" width="8" height="162" fill="#0a0f1f"/><rect x="62" y="44" width="4" height="162" fill="#0a0f1f"/><rect x="72" y="44" width="10" height="162" fill="#0a0f1f"/><rect x="90" y="44" width="5" height="162" fill="#0a0f1f"/><rect x="101" y="44" width="9" height="162" fill="#0a0f1f"/><rect x="118" y="44" width="4" height="162" fill="#0a0f1f"/><rect x="128" y="44" width="12" height="162" fill="#0a0f1f"/><rect x="146" y="44" width="6" height="162" fill="#0a0f1f"/></svg></div><div id="hk-q" style="position:absolute;left:690px;top:800px;width:170px;height:130px;border-radius:40px 40px 40px 8px;background:#e5484d;text-align:center;font:900 84px Inter;line-height:130px;box-shadow:0 0 60px rgba(229,72,77,.6)">?!</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.03,duration:4.86,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.14},5.010);
+tl.to("#hk-k",{opacity:0,duration:0.18},2.1);
+tl.fromTo("#hk-t",{scale:1},{scale:1.07,duration:0.16,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},0.95);
+tl.to("#hk-t",{x:-1150,rotation:-14,duration:.42,ease:"power3.in"},2.02);
+tl.set("#hk-q",{opacity:0},0);
+tl.fromTo("#hk-q",{opacity:0,scale:1.9},{opacity:1,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},4.82);
+tl.fromTo("#hook-cam",{x:0},{x:10,duration:.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},4.72);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>
