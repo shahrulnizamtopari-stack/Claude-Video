@@ -129,4 +129,8 @@ Lessons:
 - Keep the lens path clear: list the trees near the path and skip them, then check height above ground for the whole film.
 - Animals: one smooth skin (surface nets) moved in the shader. Ears need a curved, thin edge and must lie against the neck.
 - Follow a moving subject by aiming at its own position function, not at hand-typed keys.
+- Trees must change **one at a time** (random threshold per tree) when they grow, drown or are felled. A shared threshold pops the whole hill.
+- A fast camera skips past sparse path samples and flies through a crown: sample the path every 0.01 s and clear 17 m around it.
+- Keep the planar reflection on until the lens is really under water, or the lake turns white for a few frames.
+- `(1 - exp(-k)) / k` overflows from high altitude and the haze vanishes in one frame. Use the difference of two exponentials.
 - Compare sizes with a true-scale outline from data (Singapore over the lake), never from memory.

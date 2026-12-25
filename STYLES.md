@@ -145,12 +145,17 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: tajuk](docs/styles/dibina-jambatan-tajuk.jpg) | ![Dibina: menara](docs/styles/dibina-jambatan-menara.jpg) |
 
+| Bawah tasik (Kenyir) | Askar selamatkan gajah (Kenyir) |
+|---|---|
+| ![Dibina: Kenyir tajuk](docs/styles/dibina-kenyir-tajuk.jpg) | ![Dibina: Kenyir rakit](docs/styles/dibina-kenyir-rakit.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
 **Sesuai untuk:** macam mana KLCC, masjid, empangan, stadium atau jambatan dibina.
 
-**Contoh projek:** `jambatan-video/` (Jambatan Angkat Kuala Terengganu)
+**Contoh projek:** `jambatan-video/` (Jambatan Angkat Kuala Terengganu, bandar) dan `kenyir-video/` (Empangan Kenyir: bukit, hutan, tasik
+dari data ketinggian sebenar)
 
 **Cara minta:**
 > "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.
