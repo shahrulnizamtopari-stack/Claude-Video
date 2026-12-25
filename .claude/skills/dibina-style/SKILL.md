@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference project - jambatan-video/ (Jambatan Angkat Kuala Terengganu). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) and kenyir-video/ (Empangan Kenyir, landscape). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -102,3 +102,31 @@ beat, motor hum while the leaves move, ship horn, ticks under counting numbers.
   `render.mjs` again.
 - Offsets used only in the rewind (water time) must be zero at both ends.
 - Grain makes files big (about 160 MB). `renders/*-upload.mp4` capped at 9 Mbit/s is the one to post.
+
+## 7. Landscape films: dams, lakes, hills, forest (copy `kenyir-video/`)
+
+`kenyir-video/` (Empangan Kenyir, 79.5 s) is the second film. Use it, not `jambatan-video/`, when the **land itself** is the subject.
+Storyboard: `kenyir-video/boards/storyboard.jpg`. Sources and forbidden claims: `kenyir-video/SCRIPT.md`.
+
+| File | What |
+|---|---|
+| `tools/terrain.py` | public-domain elevation tiles (Terrarium / SRTM) → `assets/geo/*.bin`. Finds the lake, rebuilds the drowned valley under it, cuts pads and pits |
+| `assets/terrain.js` | near / mid / far ground, `G.y(x,z)`, 2 m patches for close-ups, leaf-litter floor, cleared works area |
+| `assets/forest.js` | hundreds of thousands of trees in 3 detail levels, dead trunks in the water, undergrowth. `hero` = trunks placed by hand near the lens |
+| `assets/world.js` | reflections at **any** lake level, underwater light and bubbles, rain, lightning, haze |
+| `assets/dam.js` | dam that rises layer by layer (`dl`), see-through ghost of the finished dam, spillway, power station |
+| `assets/actors.js` | elephants, soldiers, workers, trucks, rafts, boats |
+
+Lessons:
+
+- **Real elevation data is the credibility.** Hills, river and islands come out right by themselves. Compare the lake area with the official figure.
+- The lake level is one number over time. Trees die, water rises and islands appear from that number alone.
+- Hook that works: **dive through the surface** in the first 2 s, title over the drowned forest, then burst out as time rewinds.
+- Underwater needs things **2–4 m from the lens**; trunks 25 m away look flat. Bubbles must be tiny and cloudy. Big outlined ones look like clip art.
+- Trees: many leaf cards on clumps. Smooth balls look like broccoli. Ferns and leaves get normals pointing up or they turn black.
+- Show the plan as a see-through white ghost. A wire net was read as a bridge.
+- Bare ground close to the lens needs drawn leaves and stones; stretched noise looks like cloth.
+- Keep the lens path clear: list the trees near the path and skip them, then check height above ground for the whole film.
+- Animals: one smooth skin (surface nets) moved in the shader. Ears need a curved, thin edge and must lie against the neck.
+- Follow a moving subject by aiming at its own position function, not at hand-typed keys.
+- Compare sizes with a true-scale outline from data (Singapore over the lake), never from memory.

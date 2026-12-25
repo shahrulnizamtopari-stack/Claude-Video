@@ -3,7 +3,7 @@ import { THREE, V } from "./util.js";
 export const HAZE = `
 uniform vec3 hzCol, hzSun, hzDir; uniform vec4 hzP; uniform vec2 hzH;
 vec3 hazeColor(vec3 d){ float s = pow(max(dot(normalize(d), hzDir), 0.0), 4.0); return mix(hzCol, hzSun, s * 0.7); }
-float hzLayer(float y0, float dy, float L, float H){ float k = dy / H; float f = abs(k) < 1e-3 ? 1.0 : (1.0 - exp(-k)) / k; return L * exp(-max(y0, 0.0) / H) * f; }
+float hzLayer(float y0, float dy, float L, float H){ float k = dy / H; float e0 = max(y0, 0.0) / H; return L * (abs(k) < 1e-3 ? exp(-e0) : (exp(-e0) - exp(-min(e0 + k, 80.0) * step(-20.0, e0 + k))) / k); }
 float hazeAmt(vec3 a, vec3 b){ vec3 d = b - a; float L = length(d); float od = hzP.x * hzLayer(a.y - hzP.y, d.y, L, hzH.x) + hzP.z * hzLayer(a.y, d.y, L, hzH.y); return clamp(1.0 - exp(-od), 0.0, hzP.w); }`;
 export const hz = { hzCol: { value: new THREE.Color(0.6, 0.67, 0.7) }, hzSun: { value: new THREE.Color(1.0, 0.88, 0.7) }, hzDir: { value: V(0, 0, 1) }, hzP: { value: new THREE.Vector4(0.0003, 15, 0.00006, 0.985) }, hzH: { value: new THREE.Vector2(110, 1700) } };
 THREE.ShaderChunk.fog_pars_vertex = "#ifdef USE_FOG\nvarying vec3 vHz;\n#endif";
