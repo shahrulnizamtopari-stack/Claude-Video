@@ -1,0 +1,6 @@
+# family footage and photos stay out of git
+assets/footage/
+assets/photos/
+assets/audio/
+renders/
+__pycache__/
