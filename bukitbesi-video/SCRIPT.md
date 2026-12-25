@@ -9,7 +9,7 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 | 1 | Ganu kite, dulu ade kereta pi. Naik pong, dok soh baye! | Terengganu dulu ada kereta api. Naik pun tak payah bayar! | Hutan sunyi hari ini, kamera masuk terowong gelap, kereta api lama meluru keluar |
 | 2 | Tapi guane kereta pi ni buleh hilang? | Tapi macam mana kereta api ni boleh hilang? | Tajuk besar pecah |
 | 3 | Nok tahu, kite undur balik, hapir seratuh taung. | Nak tahu, kita undur balik hampir 100 tahun. | Landasan tertanggal, hutan tutup balik |
-| 4 | Seribu smilang ratuh duwe puluh tujuh. Orang Jepung jupe besi, dalang hutang Dungung. | 1927. Orang Jepun jumpa besi dalam hutan Dungun. | Bukit merah, lombong pertama |
+| 4 | Seribu smilang ratuh duwe puluh tujuh. Orang Jepung jupe besi, dalang hutang Dungung. | 1927. Orang Jepun mula melombong besi dalam hutan Dungun. | Bukit merah, lombong pertama |
 | 5 | Mula-mula, besi tu hantar ikut sunga. Tapi sunga cetek, lambat. | Mula-mula, besi tu dihantar ikut sungai. Tapi sungai cetek, lambat. | Tongkang tersangkut di beting |
 | 6 | Jadi, diorang wak landasang. Tebuk bukit, redoh hutang, tige puluh tige kilo, sapa ke laut. | Jadi, mereka buat landasan. Tebuk bukit, redah hutan, 33 kilometer sampai ke laut. | Rel dipasang satu-satu, terowong ditebuk |
 | 7 | Taung tige puluh smilang, siak. Tige belah stesen. | Tahun 1939, siap. 13 stesen. | Drone ikut garis landasan, stesen menyala satu-satu |
@@ -17,7 +17,7 @@ Tajuk besar: MACAM MANA / KERETA API / BUKIT BESI / HILANG?
 | 9 | Bukit Besi jadi bandar. Ade letrik, ade spital, lapang terbang pong ade! | Bukit Besi jadi bandar. Ada elektrik, ada hospital, lapangan terbang pun ada! | Bandar tumbuh, lampu malam, kapal terbang kecil |
 | 10 | Tapi besi makin kurang. Australia pulok bukak lombong baru. | Tapi besi makin kurang. Australia pula buka lombong baru. | Lombong sunyi, langit mendung |
 | 11 | Taung tujoh puluh satu, lombong tutup. Tige ribu orang hilang kerje. | Tahun 1971, lombong tutup. 3,000 orang hilang kerja. | Lampu bandar padam satu-satu |
-| 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dibuka. Hutan telan balik. Terowong dia masih ada dalam hutan. | Rel hilang, akar dan pokok naik, terowong tinggal |
+| 12 | Landasang kene bukak. Hutang telang balik. Trobong dia, ade lagi dalang hutang. | Landasan dicabut. Hutan telan balik. Terowong dia masih ada dalam hutan. | Rel hilang, akar dan pokok naik, terowong tinggal |
 | 13 | Lepah lime puluh lime taung, kereta pi mari balik ke Dungung. | Lepas 55 tahun, kereta api kembali ke Dungun. | Tren laju baru di jejambat |
 | 14 | Tapi jangang lupe hok lame. Bukit Besi, Ganu kite. | Tapi jangan lupa yang lama. Bukit Besi, Terengganu. | Tren baru dan bayang tren lama sebelah-menyebelah, kad penutup |
 
