@@ -1,0 +1,41 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="titah" data-width="1080" data-height="1920" data-start="0" data-duration="7.600">
+<div class="cam" id="titah-cam" data-layout-allow-overlap>
+<div class="kick">TITAH · JULAI 2024</div><div id="ti-a" style="position:absolute;inset:0"><div class="por" id="ti-por" style="left:74px;top:440px;width:480px;height:480px;box-shadow:0 0 0 12px #eef0ff,0 0 160px #eef0ff88"><img src="../assets/photos/raja-sq.jpg"></div><div style="position:absolute;left:70px;top:1010px;font:900 112px Inter;line-height:1;letter-spacing:-4px;text-shadow:0 6px 40px #000">Raja Perlis</div><div style="position:absolute;left:74px;top:1144px;font:700 38px Inter;line-height:1.35;color:#d5daee;text-shadow:0 2px 16px #000">Tuanku Syed Sirajuddin<br>Jamalullail</div><div style="position:absolute;left:76px;top:1290px;font:700 28px Inter;line-height:1;color:#a3abc4;text-shadow:0 2px 10px #000">Foto: Kedutaan AS Kuala Lumpur, 2018</div></div><div id="ti-b" class="c" style="top:384px"><span class="pill pw" style="font-size:42px">MAJLIS RAJA-RAJA</span></div><div class="glass" id="ti-c" style="left:70px;top:1010px;width:940px;height:390px;border-color:rgba(255,255,255,.4)"><div class="por" id="ti-s" style="left:40px;top:44px;width:150px;height:150px;box-shadow:0 0 0 5px #eef0ff"><img src="../assets/photos/raja-sq.jpg"></div><div style="position:absolute;left:226px;top:46px;right:34px;font:900 47px Inter;line-height:1.3;letter-spacing:-1px">Baginda <span id="ti-k" style="background:linear-gradient(#fff,#fff) no-repeat 0 0/0% 100%;padding:0 12px;border-radius:8px">tidak berkenan</span> nama Majlis Raja-Raja digunakan untuk menyokong RUU ini</div><div style="position:absolute;left:226px;bottom:36px;font:700 28px Inter;line-height:1;color:#a3abc4">Ringkasan titah · Sinar Harian, 10 Julai 2024</div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#titah-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#titah-cam",{scale:1.03,duration:7.30,ease:"none"},0.28);
+tl.to("#titah-cam",{opacity:0,duration:.14},7.450);
+tl.set("#ti-a",{opacity:0},0);
+tl.fromTo("#ti-a",{opacity:0,y:50},{opacity:1,y:0,duration:.6,ease:"power2.out",immediateRender:false},0.43);
+tl.to("#ti-a",{opacity:0,duration:0.3},2.28);
+tl.set("#ti-c",{opacity:0},0);
+tl.fromTo("#ti-c",{opacity:0,y:90},{opacity:1,y:0,duration:0.55,ease:"power3.out",immediateRender:false},2.31);
+tl.fromTo("#ti-k",{backgroundSize:"0% 100%",color:"#eef0ff"},{backgroundSize:"100% 100%",color:"#0a0f1f",duration:.55,ease:"power1.inOut"},2.68);
+tl.set("#ti-b",{opacity:0},0);
+tl.fromTo("#ti-b",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out",immediateRender:false},3.78);
+
+window.__timelines["titah"] = tl;
+})();
+</script>
+</template>

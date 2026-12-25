@@ -1,0 +1,38 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="zahid" data-width="1080" data-height="1920" data-start="0" data-duration="2.640">
+<div class="cam" id="zahid-cam" data-layout-allow-overlap>
+<div class="kick">TAPI UNTUK SEORANG INI</div><div class="por" id="zh-p" style="left:84px;top:384px;width:300px;height:300px;box-shadow:0 0 0 7px #e5484d,0 0 100px #e5484d88"><img src="../assets/photos/zahid-sq.jpg"></div><div id="zh-n" style="position:absolute;left:430px;top:436px;width:600px;font:900 78px Inter;line-height:1.02;letter-spacing:-3px;text-shadow:0 6px 50px rgba(0,0,0,.8)">Ahmad Zahid<br>Hamidi<div style="font:700 36px Inter;line-height:1;letter-spacing:0;color:#d5daee;margin-top:22px">Presiden UMNO</div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#zahid-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#zahid-cam",{scale:1.03,duration:2.34,ease:"none"},0.28);
+tl.to("#zahid-cam",{opacity:0,duration:.14},2.490);
+tl.set("#zh-p",{opacity:0},0);
+tl.fromTo("#zh-p",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},0.42);
+tl.set("#zh-n",{opacity:0},0);
+tl.fromTo("#zh-n",{opacity:0,y:50},{opacity:1,y:0,duration:0.3,ease:"power3.out",immediateRender:false},0.65);
+tl.fromTo("#zahid-cam",{x:0},{x:8,duration:.035,yoyo:true,repeat:5,ease:"none",immediateRender:false},0.4);
+
+window.__timelines["zahid"] = tl;
+})();
+</script>
+</template>

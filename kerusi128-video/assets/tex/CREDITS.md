@@ -1,0 +1,2 @@
+- `utara.jpg`, `lgk.jpg`: Sentinel-2 cloudless 2016, https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Fetched by `tools/fetch_tiles.py`.
+- `earth-4k.jpg`, `scs-hi.jpg`: copied from `mufti-video/`.

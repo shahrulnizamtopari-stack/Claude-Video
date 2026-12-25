@@ -23,6 +23,10 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **MERAH BIRU EXPLAINER** (dark screen, blue/red/black/white only, glass cards, counting numbers, persistent deadline pill,
   one-line captions, share ending): when the user says "merah biru", "style merah biru", "style PRU16" or "macam video SARA tu",
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
+- **MERAH BIRU 3D** (same palette, plus a real 3D simulation and a blue satellite map, A/B comment ending): when the user says
+  "merah biru 3D", "style ECRL 3D" or "macam video stesen ECRL tu", or a place / project / route issue needs to be shown happening, use the
+  `merah-biru-3d-style` skill (`.claude/skills/merah-biru-3d-style/SKILL.md`). Reference project: `ecrl-stesen-video/`.
+  (`ecrl-video/` is the older flat 2D one, plain Merah Biru. If the user only says "video ECRL", ask which.)
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

@@ -1,0 +1,42 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="sadai" data-width="1080" data-height="1920" data-start="0" data-duration="4.620">
+<div class="cam" id="sadai-cam" data-layout-allow-overlap>
+<div class="kick">HARI KEDUA · 13 DIS 2026</div><div class="h" id="sd-h" style="top:372px;font-size:132px;letter-spacing:-5px">Tersadai?</div><div class="c" id="sd-d" style="top:534px"><span class="pill pr" style="font-size:40px">DAKWAAN PENUMPANG</span></div><div class="glass" id="sd-p" style="left:110px;top:1216px;width:860px;height:142px;background:rgba(10,14,28,.94);border-color:rgba(255,255,255,.3)"><svg style="position:absolute;left:36px;top:31px" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><path id="sd-s" d="M40 8a32 32 0 0 1 32 32" fill="none" stroke="#5b8cff" stroke-width="10" stroke-linecap="round"/></svg><div style="position:absolute;left:150px;top:32px;font:900 46px Inter;line-height:1;letter-spacing:-1px">Mencari pemandu…</div><div style="position:absolute;left:152px;top:90px;font:700 28px Inter;line-height:1;color:#a3abc4">Ilustrasi aplikasi e-hailing</div></div><div class="note" id="sd-n" style="top:1376px;color:#d5daee">Hantaran Threads, dilaporkan Kosmo! 13 Dis 2026</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#sadai-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#sadai-cam",{scale:1.03,duration:4.32,ease:"none"},0.28);
+tl.to("#sadai-cam",{opacity:0,duration:.14},4.470);
+tl.set("#sd-d",{opacity:0},0);
+tl.fromTo("#sd-d",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},2.14);
+tl.set("#sd-h",{opacity:0},0);
+tl.fromTo("#sd-h",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},2.66);
+tl.set("#sd-p",{opacity:0},0);
+tl.fromTo("#sd-p",{opacity:0,y:80},{opacity:1,y:0,duration:0.35,ease:"power3.out",immediateRender:false},3.46);
+tl.fromTo("#sd-s",{rotation:0,svgOrigin:"40 40"},{rotation:900,duration:4.6,ease:"none"},0);
+tl.set("#sd-n",{opacity:0},0);
+tl.fromTo("#sd-n",{opacity:0,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out",immediateRender:false},0.3);
+
+window.__timelines["sadai"] = tl;
+})();
+</script>
+</template>

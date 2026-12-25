@@ -1,0 +1,46 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="nasihat" data-width="1080" data-height="1920" data-start="0" data-duration="6.600">
+<div class="cam" id="nasihat-cam" data-layout-allow-overlap>
+<div class="kick">KATA ANWAR</div><div id="ns-w" style="position:absolute;left:64px;top:384px;width:952px;height:468px;border-radius:34px;overflow:hidden;border:4px solid rgba(255,255,255,.75);box-shadow:0 30px 90px rgba(0,0,0,.6);background:#0f1a3a"><img id="ns-i" src="../assets/photos/istana.jpg" style="position:absolute;left:0;top:0;width:952px;height:468px;object-fit:cover;filter:grayscale(1) brightness(2.6) contrast(.82)"><div style="position:absolute;inset:0;background:#2f6bff;mix-blend-mode:multiply;opacity:.6"></div><div style="position:absolute;left:30px;top:28px;font:900 32px Inter;line-height:1;letter-spacing:3px;text-shadow:0 2px 12px #000,0 0 20px #000">ISTANA NEGARA</div></div><div class="c" id="ns-a" style="top:812px;"><span class="pill pb" style="font-size:42px">NASIHAT KEPADA AGONG</span></div><div id="ns-f" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><svg style="position:absolute;left:490px;top:900px" width="100" height="110" viewBox="0 0 100 110"><g id="ns-u" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M20 50L50 20L80 50"/><path d="M20 92L50 62L80 92" opacity=".55"/></g></svg><div class="por" id="ns-b" style="left:395px;top:1040px;width:290px;height:290px;box-shadow:0 0 0 7px #2f6bff,0 0 96px #2f6bff88"><img src="../assets/photos/anwar-sq.jpg"></div></div><div class="glass" id="ns-c" style="left:64px;top:930px;width:952px;height:400px;background:rgba(10,14,28,.94);border-color:rgba(255,255,255,.32)"><div class="por" id="ns-p" style="left:40px;top:50px;width:190px;height:190px;box-shadow:0 0 0 5px #e5484d"><img src="../assets/photos/zahid-sq.jpg"></div><div style="position:absolute;left:276px;top:52px;font:700 38px Inter;line-height:1.2;color:#b9c4e4">Terima peletakan jawatan</div><div style="position:absolute;left:276px;top:112px;font:900 66px Inter;line-height:1.06;letter-spacing:-2.5px">Ahmad Zahid</div><div style="position:absolute;left:40px;bottom:44px;font:900 58px Inter;line-height:1.2;letter-spacing:-2px">sebagai <span id="ns-k" style="background:linear-gradient(#e5484d,#e5484d) no-repeat 0 0/0% 100%;padding:0 14px;border-radius:10px">Timbalan PM</span></div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#nasihat-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#nasihat-cam",{scale:1.03,duration:6.30,ease:"none"},0.28);
+tl.to("#nasihat-cam",{opacity:0,duration:.14},6.450);
+tl.set("#ns-w",{opacity:0},0);
+tl.fromTo("#ns-w",{opacity:0,y:90},{opacity:1,y:0,duration:0.45,ease:"power3.out",immediateRender:false},0.1);
+tl.set("#ns-f",{opacity:0},0);
+tl.fromTo("#ns-f",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},0.21);
+tl.fromTo("#ns-u",{y:12},{y:-10,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},0.36);
+tl.to("#ns-f",{opacity:0,duration:0.14},2.28);
+tl.fromTo("#ns-i",{scale:1.02},{scale:1.16,duration:6.4,ease:"none"},0);
+tl.set("#ns-a",{opacity:0},0);
+tl.fromTo("#ns-a",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},0.91);
+tl.set("#ns-c",{opacity:0},0);
+tl.fromTo("#ns-c",{opacity:0,y:110},{opacity:1,y:0,duration:0.42,ease:"power3.out",immediateRender:false},2.46);
+tl.fromTo("#ns-c",{scale:1},{scale:1.025,duration:0.14,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},3.36);
+tl.fromTo("#ns-k",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:.7,ease:"power1.inOut"},5.31);
+
+window.__timelines["nasihat"] = tl;
+})();
+</script>
+</template>

@@ -101,6 +101,27 @@ Asal dari video **PRU16 Jaga Negara**, versi tambah baik: video **SARA**.
 
 ---
 
+## 🚆 Merah Biru 3D (isu semasa dengan simulasi 3D + peta satelit)
+
+| Simulasi 3D | Peta satelit | Kiraan 3D | Ending A atau B |
+|---|---|---|---|
+| ![Merah Biru 3D: papan tanda](docs/styles/merah-biru-3d-ecrl-papan.jpg) | ![Merah Biru 3D: peta](docs/styles/merah-biru-3d-ecrl-peta.jpg) | ![Merah Biru 3D: lapan stesen](docs/styles/merah-biru-3d-ecrl-stesen.jpg) | ![Merah Biru 3D: pilihan](docs/styles/merah-biru-3d-ecrl-pilih.jpg) |
+
+**Rupa:** warna Merah Biru yang sama (biru, merah, hitam, putih), tapi ceritanya **dilakonkan dalam 3D**: tren masuk stesen,
+pintu buka, orang keluar, papan tanda berpusing. Bila perlu tunjuk lokasi, ia tukar ke peta satelit biru dengan pin yang
+bergerak dan kiraan km. Nombor besar, kad petikan ucapan, kapsyen satu baris. Ending dua kotak 3D: komen **A atau B**.
+
+**Sesuai untuk:** isu tentang **tempat, projek, laluan, bangunan atau kejadian**: tren, lebuh raya, banjir, empangan, jambatan, hospital.
+Kalau isu tu lebih kepada duit atau peraturan, guna Merah Biru biasa di atas, lagi cepat siap.
+
+**Contoh projek:** `ecrl-stesen-video/` ("Bukan di KT?!"). Versi peta + wajah tokoh tanpa 3D: `mufti-video/` ("12 Lawan 1").
+
+**Cara minta:**
+> "Buat video [topik] guna style **merah biru 3D**."
+> "Macam video **stesen ECRL** (yang 3D) tu."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)
