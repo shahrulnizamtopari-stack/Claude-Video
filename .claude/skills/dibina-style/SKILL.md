@@ -160,3 +160,6 @@ Lessons:
 - Clearings, mines and towns need a ragged outline from the air. Clean ellipses give the map away.
 - Trees exist only near the railway and along the listed flight path (`FLY` in `forest.js`). Add points there when a camera move goes elsewhere.
 - Render time follows triangles, not pixels. `tools/render.mjs` at 270×480, 10 fps, four workers is a good motion check; read it as tiled sheets.
+- Grass and ferns grow at ground height, so they poke into a tunnel under the hill. Exclude them with `noturf` / `bare` in tunnel coordinates.
+- After the full plate, look at every fast moment **frame by frame** (tunnel exits, lift-offs). Sheets every 0.2 s missed three-frame faults.
+- Repair frames: render the seconds into `renders/fix`, check, then copy over the plate.
