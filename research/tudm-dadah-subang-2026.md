@@ -28,3 +28,14 @@ Tiada nama atau muka suspek. Pangkat sahaja bila dilapor.
 - https://www.buletintv3.my/nasional/seludup-dadah-juruterbang-tudm-berpangkat-leftenan-dan-kapten-antara-ditahan/
 - https://www.bharian.com.my/berita/kes/2026/11/1721703/edar-dadah-guna-aset-tentera-dua-anggota-tudm-direman
 - https://www.sinarharian.com.my/article/805384/berita/semasa/5-pegawai-tudm-ditahan-pemeriksaan-rutin-bagasi-bongkar-cubaan-seludup-dadah---khaled-nordin
+
+## Kemas kini 25 Dis 2026 (video lama kata "belum didakwa": dah basi sejak 27 Nov)
+- ✅ 26 Nov, Menteri Dalam Negeri di Parlimen: ~3 tan syabu RM156 juta, 21 transaksi sejak Ogos 2024 (Tawau 7x 1.8 tan RM93j; Labuan 14x 1.2 tan RM63j). DIPERCAYAI diseludup, bukan rampasan. (Sinar Daily, Rakyat Post)
+- ✅ 27 Nov: 6 didakwa di Mahkamah Majistret Shah Alam (3 pegawai TUDM + 3 awam), 96.2 kg, s.39B. Tiada pengakuan direkod, tiada jaminan. Sebutan 23 Feb 2027. (Rakyat Post, Sinar Daily)
+- ✅ 8 didakwa setakat 7 Dis (KPN, Malay Mail). ⚠️ 5 lagi di Kuching 15 Dis: ringkasan carian sahaja, sahkan.
+- ✅ 2 Dis: SPRM buka kertas siasatan (tadbir urus, salah guna kuasa, rasuah); TUDM tubuh lembaga siasatan dalaman. (Newswav/Bernama, Malay Mail 7 Dis)
+- ✅ Rampasan 1,136 kg, RM56.88 juta; aset RM778,700. (RTM 22 Dis)
+- ✅ Devid Udin, 47, disyaki dalang: ditahan 9 Dis di Tarakan, Indonesia; reman disambung 6 hari mulai 23 Dis. BELUM didakwa. (RTM 22 Dis, Bernama 11 Dis)
+- ✅ Bekas Timbalan Ketua UMNO Kalabakan 2020-2023; UMNO Sabah kata bukan lagi ahli. (Malaysia Dateline 8 Dis)
+- ✅ 29 ditahan (RTM; pecahan dalam artikel cuma jumlah 28).
+- ⚠️ Suami isteri dikehendaki polis: tiada laporan tangkapan dijumpai.
