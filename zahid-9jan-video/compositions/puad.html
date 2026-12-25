@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .src { font:700 28px "Inter"; line-height:1.35; letter-spacing:1px; color:#8a93ad; }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .h { font:900 88px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .q { font:700 54px "Inter"; line-height:1.28; }
+#root .full { position:absolute; inset:0; }
+#root .tk { position:absolute; width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 56px "Inter"; line-height:104px; text-align:center; }
+#g-sw{position:absolute;left:108px;top:830px;width:640px;height:126px;background:#e5484d;border-radius:12px;transform-origin:0 50%}</style>
+<div id="root" data-composition-id="puad" data-width="1080" data-height="1920" data-start="0" data-duration="6.40">
+<div class="cam" id="puad-cam" data-layout-allow-overlap>
+<div class="kick">SUARA DARI ORANG LAMA PARTI</div><div class="full" id="g-a"><div class="glass" id="" style="left:60px;top:400px;width:960px;height:260px;"></div><div id="" class="h" style="position:absolute;left:110px;top:448px">PUAD ZARKASHI</div><div id="" class="src" style="position:absolute;left:114px;top:575px">BEKAS AHLI MAJLIS TERTINGGI UMNO</div></div><div class="full" id="g-b"><div class="glass" id="" style="left:60px;top:710px;width:960px;height:390px;border-color:#e5484d;box-shadow:0 0 60px #e5484d44"></div><div id="" class="src" style="position:absolute;left:110px;top:760px">KATANYA, PERHIMPUNAN KHAS INI UNTUK</div><div id="g-sw"></div><div id="g-t" class="h" style="position:absolute;left:130px;top:840px">jaga air muka</div><div id="" class="src" style="position:absolute;left:110px;top:1005px">FMT, 24 DIS · TERJEMAHAN DARIPADA “SAVE FACE”</div></div><div class="por" id="g-z" style="left:795px;top:790px;width:180px;height:180px;box-shadow:0 0 0 5px #e5484d,0 0 60px #e5484d88"><img src="../assets/photos/zahid-sq.jpg"></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#puad-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#puad-cam",{scale:1.035,duration:6.10,ease:"none"},0.28);
+tl.to("#puad-cam",{opacity:0,duration:.16},6.230);
+tl.set("#g-a",{opacity:0},0);tl.fromTo("#g-a",{opacity:0,x:-120},{opacity:1,x:0,duration:.38,ease:"power3.out"},0.08999999999999997);
+tl.fromTo("#g-a",{scale:1},{scale:1.04,duration:.14,yoyo:true,repeat:1,transformOrigin:"50% 28%"},3.03);
+tl.set("#g-b",{opacity:0},0);tl.fromTo("#g-b",{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:"power3.out"},3.89);
+tl.fromTo("#g-sw",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.inOut"},5.07);
+tl.set("#g-z",{opacity:0},0);tl.fromTo("#g-z",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},5.7700000000000005);
+
+window.__timelines["puad"] = tl;
+})();
+</script>
+</template>

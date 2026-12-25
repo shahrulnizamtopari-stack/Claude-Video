@@ -1,0 +1,77 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .src { font:700 28px "Inter"; line-height:1.35; letter-spacing:1px; color:#8a93ad; }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .h { font:900 88px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .q { font:700 54px "Inter"; line-height:1.28; }
+#root .full { position:absolute; inset:0; }
+#root .tk { position:absolute; width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 56px "Inter"; line-height:104px; text-align:center; }
+#root .dy{width:142px;height:142px;border-radius:26px;text-align:center;font:900 52px "Inter";line-height:136px;color:#8a93ad}#root .dy span{position:absolute;left:0;right:0;bottom:12px;font:900 22px "Inter";line-height:1;letter-spacing:3px}#e-0{background:#2f6bff!important;color:#fff!important}</style>
+<div id="root" data-composition-id="pau" data-width="1080" data-height="1920" data-start="0" data-duration="4.49">
+<div class="cam" id="pau-cam" data-layout-allow-overlap>
+<div class="kick">PERHIMPUNAN AGUNG KHAS UMNO</div><div class="c big" style="top:390px"><span id="e-n">0</span></div><div class="c lbl" style="top:612px">HARI SELEPAS TITAH</div><div class="glass dy" id="e-0" style="left:69px;top:700px">24<span>DIS</span></div><div class="glass dy" id="e-1" style="left:229px;top:700px">25<span></span></div><div class="glass dy" id="e-2" style="left:389px;top:700px">26<span></span></div><div class="glass dy" id="e-3" style="left:549px;top:700px">27<span></span></div><div class="glass dy" id="e-4" style="left:709px;top:700px">28<span></span></div><div class="glass dy" id="e-5" style="left:869px;top:700px">29<span></span></div><div class="glass dy" id="e-6" style="left:69px;top:860px">30<span></span></div><div class="glass dy" id="e-7" style="left:229px;top:860px">31<span></span></div><div class="glass dy" id="e-8" style="left:389px;top:860px">1<span>JAN</span></div><div class="glass dy" id="e-9" style="left:549px;top:860px">2<span></span></div><div class="glass dy" id="e-10" style="left:709px;top:860px">3<span></span></div><div class="glass dy" id="e-11" style="left:869px;top:860px">4<span></span></div><div class="glass dy" id="e-12" style="left:69px;top:1020px">5<span></span></div><div class="glass dy" id="e-13" style="left:229px;top:1020px">6<span></span></div><div class="glass dy" id="e-14" style="left:389px;top:1020px">7<span></span></div><div class="glass dy" id="e-15" style="left:549px;top:1020px">8<span></span></div><div class="glass dy" id="e-16" style="left:709px;top:1020px">9<span>JAN</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pau-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#pau-cam",{scale:1.035,duration:4.19,ease:"none"},0.28);
+tl.to("#pau-cam",{opacity:0,duration:.16},4.320);
+tl.fromTo("#e-0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.200);
+tl.fromTo("#e-1",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.245);
+tl.to("#e-1",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.314);
+tl.fromTo("#e-2",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.290);
+tl.to("#e-2",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.377);
+tl.fromTo("#e-3",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.335);
+tl.to("#e-3",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.441);
+tl.fromTo("#e-4",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.380);
+tl.to("#e-4",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.505);
+tl.fromTo("#e-5",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.425);
+tl.to("#e-5",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.569);
+tl.fromTo("#e-6",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.470);
+tl.to("#e-6",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.632);
+tl.fromTo("#e-7",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.515);
+tl.to("#e-7",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.696);
+tl.fromTo("#e-8",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.560);
+tl.to("#e-8",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.760);
+tl.fromTo("#e-9",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.605);
+tl.to("#e-9",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.824);
+tl.fromTo("#e-10",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.650);
+tl.to("#e-10",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.888);
+tl.fromTo("#e-11",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.695);
+tl.to("#e-11",{backgroundColor:"#5a2030",color:"#fff",duration:.08},2.951);
+tl.fromTo("#e-12",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.740);
+tl.to("#e-12",{backgroundColor:"#5a2030",color:"#fff",duration:.08},3.015);
+tl.fromTo("#e-13",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.785);
+tl.to("#e-13",{backgroundColor:"#5a2030",color:"#fff",duration:.08},3.079);
+tl.fromTo("#e-14",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.830);
+tl.to("#e-14",{backgroundColor:"#5a2030",color:"#fff",duration:.08},3.143);
+tl.fromTo("#e-15",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.875);
+tl.to("#e-15",{backgroundColor:"#5a2030",color:"#fff",duration:.08},3.206);
+tl.fromTo("#e-16",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(1.8)"},0.920);
+{const el=document.querySelector("#e-n");const o={v:0};tl.fromTo(o,{v:0},{v:16,duration:1.02,ease:"none",onUpdate:()=>{const v=o.v;el.textContent=Math.round(v);}},2.25);}
+tl.to("#e-n",{color:"#e5484d",duration:.15},3.270);
+tl.to("#e-16",{backgroundColor:"#e5484d",color:"#fff",boxShadow:"0 0 70px rgba(229,72,77,.8)",duration:.1},3.270);
+tl.to("#e-16",{scale:1.3,duration:.16,yoyo:true,repeat:1},3.290);
+tl.to("#e-16",{scale:1.12,duration:.2},3.670);
+
+window.__timelines["pau"] = tl;
+})();
+</script>
+</template>

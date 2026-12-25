@@ -1,0 +1,46 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .src { font:700 28px "Inter"; line-height:1.35; letter-spacing:1px; color:#8a93ad; }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .h { font:900 88px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .q { font:700 54px "Inter"; line-height:1.28; }
+#root .full { position:absolute; inset:0; }
+#root .tk { position:absolute; width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 56px "Inter"; line-height:104px; text-align:center; }
+</style>
+<div id="root" data-composition-id="pilih" data-width="1080" data-height="1920" data-start="0" data-duration="6.18">
+<div class="cam" id="pilih-cam" data-layout-allow-overlap>
+<div class="kick">PADA KAU?</div><div class="por" id="j-z" style="left:420px;top:390px;width:240px;height:240px;box-shadow:0 0 0 6px #ffffff"><img src="../assets/photos/zahid-sq.jpg"></div><div class="full" id="j-a"><div class="glass" id="" style="left:60px;top:700px;width:465px;height:400px;border-color:#2f6bff;box-shadow:0 0 60px #2f6bff44"></div><div id="" class="big" style="position:absolute;left:110px;top:730px"><span style="color:#5b8cff;font-size:150px">A</span></div><div id="" class="q" style="position:absolute;left:110px;top:940px">Ikut<br>prosedur</div></div><div class="full" id="j-b"><div class="glass" id="" style="left:555px;top:700px;width:465px;height:400px;border-color:#e5484d;box-shadow:0 0 60px #e5484d44"></div><div id="" class="big" style="position:absolute;left:605px;top:730px"><span style="color:#e5484d;font-size:150px">B</span></div><div id="" class="q" style="position:absolute;left:605px;top:940px">Drag<br>masa</div></div><div class="c" id="j-e" style="top:1160px"><span class="pill pw" style="font-size:40px;padding:24px 48px">A ATAU B? KOMEN ↓</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pilih-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#pilih-cam",{scale:1.035,duration:5.88,ease:"none"},0.28);
+tl.set("#j-z",{opacity:0},0);tl.fromTo("#j-z",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.08);
+tl.set("#j-a",{opacity:0},0);tl.fromTo("#j-a",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},1.21);
+tl.set("#j-b",{opacity:0},0);tl.fromTo("#j-b",{opacity:0,y:60},{opacity:1,y:0,duration:0.4,ease:"power3.out"},2.34);
+tl.set("#j-e",{opacity:0},0);tl.fromTo("#j-e",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},3.38);
+tl.to("#j-a",{scale:1.05,duration:.25,yoyo:true,repeat:1,transformOrigin:"27% 47%"},3.98);
+tl.to("#j-b",{scale:1.05,duration:.25,yoyo:true,repeat:1,transformOrigin:"73% 47%"},4.529999999999999);
+tl.to("#j-e",{scale:1.07,duration:.25,yoyo:true,repeat:1},5.08);
+
+window.__timelines["pilih"] = tl;
+})();
+</script>
+</template>

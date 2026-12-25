@@ -1,0 +1,46 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .src { font:700 28px "Inter"; line-height:1.35; letter-spacing:1px; color:#8a93ad; }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .h { font:900 88px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .q { font:700 54px "Inter"; line-height:1.28; }
+#root .full { position:absolute; inset:0; }
+#root .tk { position:absolute; width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 56px "Inter"; line-height:104px; text-align:center; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="4.64">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+<div class="por" id="hk-por" style="left:310px;top:350px;width:460px;height:460px;box-shadow:0 0 0 11px #e5484d,0 0 153px #e5484d88"><img src="../assets/photos/zahid-sq.jpg"></div><div class="c" id="hk-p" style="top:770px"><span class="pill pr" style="font-size:44px;padding:24px 48px">SAMPAI 9 JANUARI?</span></div><div class="full" id="hk-a"><div class="glass" id="" style="left:60px;top:920px;width:465px;height:270px;"></div><div id="" class="lbl" style="position:absolute;left:108px;top:968px">NAK KELUAR</div><div id="" class="h" style="position:absolute;left:104px;top:1030px">1 HARI</div></div><div class="full" id="hk-b"><div class="glass" id="" style="left:555px;top:920px;width:465px;height:270px;border-color:#e5484d;box-shadow:0 0 60px #e5484d44"></div><div id="" class="lbl" style="position:absolute;left:603px;top:968px">LEPAS TITAH</div><div id="" class="h" style="position:absolute;left:599px;top:1030px"><span style="color:#e5484d"><span id="hk-n">0</span> HARI</span></div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:4.34,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},4.470);
+tl.fromTo("#hk-por",{scale:1.12},{scale:1,duration:.6,ease:"power3.out"},0);
+tl.to("#hk-por",{scale:1.05,duration:3.6,ease:"none"},.6);
+tl.fromTo("#hk-p",{scale:1},{scale:1.09,duration:.15,yoyo:true,repeat:1},0.45);
+tl.set("#hk-a",{opacity:0},0);tl.fromTo("#hk-a",{opacity:0,scale:2.0,rotation:-7},{opacity:1,scale:1,rotation:0,duration:.2,ease:"power4.in"},1.160);
+tl.set("#hk-b",{opacity:0},0);tl.fromTo("#hk-b",{opacity:0,y:70},{opacity:1,y:0,duration:0.4,ease:"power3.out"},2.8);
+{const el=document.querySelector("#hk-n");const o={v:0};tl.fromTo(o,{v:0},{v:16,duration:0.7700000000000002,ease:"power1.in",onUpdate:()=>{const v=o.v;el.textContent=Math.round(v);}},3.0999999999999996);}
+tl.fromTo("#hk-b",{scale:1},{scale:1.07,duration:.14,yoyo:true,repeat:1,transformOrigin:"73% 55%"},3.87);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

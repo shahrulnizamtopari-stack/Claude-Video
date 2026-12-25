@@ -1,5 +1,5 @@
-# "Drag Masa?" — skrip draf 1
-Style: Merah Biru. Fakta setakat 25 Dis 2026. Status: tunggu kelulusan storyboard.
+# "Drag Masa?" — skrip akhir
+Style: Merah Biru. Fakta setakat 25 Dis 2026. Status: VO diterima (49.6 s), final dirender.
 
 ## Perenggan untuk rakam
 Nak keluar kerajaan, sehari je. Nak buat keputusan lepas titah Agong? Enam belas hari.

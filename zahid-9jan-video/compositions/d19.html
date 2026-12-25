@@ -1,0 +1,45 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+
+#root .src { font:700 28px "Inter"; line-height:1.35; letter-spacing:1px; color:#8a93ad; }
+#root .lbl { font:900 28px "Inter"; line-height:1; letter-spacing:6px; color:#8a93ad; }
+#root .h { font:900 88px "Inter"; line-height:1.05; letter-spacing:-2px; }
+#root .big { font:900 200px "Inter"; line-height:1; letter-spacing:-6px; }
+#root .q { font:700 54px "Inter"; line-height:1.28; }
+#root .full { position:absolute; inset:0; }
+#root .tk { position:absolute; width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 5px #fff; font:900 56px "Inter"; line-height:104px; text-align:center; }
+</style>
+<div id="root" data-composition-id="d19" data-width="1080" data-height="1920" data-start="0" data-duration="5.37">
+<div class="cam" id="d19-cam" data-layout-allow-overlap>
+<div class="c" id="a-d" style="top:330px"><span class="pill pb" style="font-size:44px;padding:24px 48px">19 DISEMBER</span></div><div class="por" id="a-por" style="left:80px;top:480px;width:230px;height:230px;box-shadow:0 0 0 5px #2f6bff,0 0 76px #2f6bff88"><img src="../assets/photos/zahid-sq.jpg"></div><div id="a-k" class="h" style="position:absolute;left:360px;top:545px">KEKAL</div><div class="full" id="a-q"><div class="glass" id="" style="left:60px;top:770px;width:960px;height:370px;"></div><div id="" class="q" style="position:absolute;left:115px;top:820px">“...sehingga akhir penggal.<br>Maknanya <span id="a-b">sehingga Parlimen<br>dibubarkan.</span>”</div><div id="" class="src" style="position:absolute;left:115px;top:1062px">ZAHID HAMIDI · BERNAMA, 19 DIS 2026</div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#d19-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#d19-cam",{scale:1.035,duration:5.07,ease:"none"},0.28);
+tl.to("#d19-cam",{opacity:0,duration:.16},5.200);
+tl.set("#a-d",{opacity:0},0);tl.fromTo("#a-d",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},0.4);
+tl.set("#a-por",{opacity:0},0);tl.fromTo("#a-por",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.33);
+tl.set("#a-k",{opacity:0},0);tl.fromTo("#a-k",{opacity:0,scale:2.0,rotation:-7},{opacity:1,scale:1,rotation:0,duration:.2,ease:"power4.in"},3.120);
+tl.set("#a-q",{opacity:0},0);tl.fromTo("#a-q",{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:"power3.out"},3.4400000000000004);
+tl.to("#a-b",{color:"#5b8cff",duration:.25},3.93);
+
+window.__timelines["d19"] = tl;
+})();
+</script>
+</template>
