@@ -7,7 +7,7 @@ from scipy.signal import butter, sosfilt
 from scipy.interpolate import PchipInterpolator
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); sys.path.insert(0,'tools')
 from common import *
-ap=argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--part',type=int); ap.add_argument('--jobs',type=int,default=4); ap.add_argument('--audio-only',action='store_true'); ap.add_argument('--out',default='renders/pickleball-session-v2.mp4'); A=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--part',type=int); ap.add_argument('--jobs',type=int,default=4); ap.add_argument('--audio-only',action='store_true'); ap.add_argument('--faces',action='store_true'); ap.add_argument('--out',default='renders/pickleball-session-v2.mp4'); A=ap.parse_args()
 T0,BT=22,15; TOTAL=T0+46*BT+14; B=lambda b:T0+int(round(b*BT)); T=lambda b:B(b)/FPS
 def seg(n,*p): return dict(k='v',src=n,parts=p)                      # parts: (frames out, source in, source out); in==out is a freeze
 def pho(n,z,c): return dict(k='p',src=n,z=z,c=c)
@@ -27,8 +27,22 @@ def affine(im,k,cx,cy,rot=0,out=(W,H),at=None,border=cv2.BORDER_REFLECT):
     """place im so that its point (cx,cy) in 0..1 lands on `at`, scale k, rotated"""
     h,w=im.shape[:2]; ax,ay=at or (out[0]/2,out[1]/2); c,s=np.cos(np.radians(rot))*k,np.sin(np.radians(rot))*k
     return np.float32([[c,-s,ax-c*cx*w+s*cy*h],[s,c,ay-s*cx*w-c*cy*h]])
+# the baby's face is always hidden behind a pickleball: photo -> (x, y, r); clip 738 -> frame: (x, y, r), eased in between
+FACE={'736':(1039,1412,78),'737':(615,1104,122)}
+K738={72:(162,293,30),79:(167,292,31),86:(170,290,33),93:(172,282,35),100:(177,273,38),107:(178,258,42),114:(179,242,45),121:(182,222,49),128:(187,202,54),135:(185,195,57),142:(184,195,60),149:(187,190,64)}
+FACE738=PchipInterpolator(list(K738),np.array(list(K738.values()))*W/405)
+def cover(im,x,y,r,spin=.9):
+    im=im.copy(); col,al=ball_sprite(r,spin); R=int(r*1.5); x0,y0=int(round(x))-R,int(round(y))-R; p=im[y0:y0+2*R,x0:x0+2*R].astype(np.float32); k=2*r/col.shape[0]
+    M=np.float32([[k,0,x-x0-r],[0,k,y-y0-r]]); sz=(p.shape[1],p.shape[0]); g=max(.1,.45/k)
+    c=cv2.warpAffine(cv2.GaussianBlur(col,(0,0),g),M,sz,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); a=cv2.warpAffine(al,M,sz,flags=cv2.INTER_LINEAR)[...,None]
+    sh=cv2.GaussianBlur(np.roll(a[...,0],int(r*.12),0),(0,0),r*.12)[...,None]*.45
+    im[y0:y0+2*R,x0:x0+2*R]=np.clip(p*(1-sh)*(1-a)+c*a,0,255); return im
+pics={}
+def pic(n):
+    if n not in pics: pics[n]=cover(photo(n),*FACE[n]) if n in FACE else photo(n)
+    return pics[n]
 def photo_view(n,z,cx,cy,out=(W,H)):
-    im=photo(n); h,w=im.shape[:2]; k=max(out[0]/w,out[1]/h)*z; hx,hy=out[0]/2/k/w,out[1]/2/k/h
+    im=pic(n); h,w=im.shape[:2]; k=max(out[0]/w,out[1]/h)*z; hx,hy=out[0]/2/k/w,out[1]/2/k/h
     src=cv2.GaussianBlur(im,(0,0),.42/k) if k<.8 else im
     return cv2.warpAffine(src,affine(im,k,np.clip(cx,hx,1-hx),np.clip(cy,hy,1-hy),0,out),out,flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def src_time(parts,t):
@@ -109,7 +123,7 @@ CARDS=[(34,'751',-5.5,(-14,-26)),(36,'736',4.5,(22,10)),(38,'738',-3,(-10,22)),(
 CW,CH,BR=720,1280,26; card_cache={}
 def card_img(n,f):
     if n!='738' and n in card_cache: return card_cache[n]
-    if n=='738': fr=frames('738'); p=cv2.resize(fr[min(len(fr)-1,int(2.6*FPS)+max(0,f-B(38)))],(CW,CH),interpolation=cv2.INTER_AREA)
+    if n=='738': fr=frames('738'); fi=min(len(fr)-1,int(2.6*FPS)+max(0,f-B(38))); p=cv2.resize(cover(fr[fi],*FACE738(min(fi,149)),.9+(fi-78)*.02),(CW,CH),interpolation=cv2.INTER_AREA)
     else: p=photo_view(n,*{'751':(1.34,.60,.50),'736':(1.47,.51,.665),'737':(1.03,.5,.5)}[n],out=(CW,CH))
     c=np.full((CH+2*BR,CW+2*BR,3),(250,245,234),np.uint8); c[BR:BR+CH,BR:BR+CW]=p
     if n!='738': card_cache[n]=c
@@ -222,6 +236,11 @@ def audio():
     P=lambda a,t: abs(filt(a[int((t-.01)*SR):int((t+.06)*SR)].mean(1),900,'high')).max()
     print('hit over music dB',[int(round(20*np.log10(P(nat,t)/P(m*.80*duck[:,None],t)))) for t,*_ in HS])
     wavfile.write('assets/audio/mix2.wav',SR,np.float32(x)); print('amb %.1f music %.1f peak %.2f'%(20*np.log10(amb.std()*.8),20*np.log10(m.std()*.8),abs(x).max()))
+if A.faces:                                                            # every frame of 738 around the cover, ball drawn half see-through
+    fr=frames('738'); g=[]
+    for fi in range(78,150):
+        x,y,q=FACE738(fi); c=cv2.addWeighted(cover(fr[fi],x,y,q),.45,fr[fi],.55,0); y,x=int(y),int(x); g.append(cv2.resize(c[y-260:y+260,x-260:x+260],(200,200),interpolation=cv2.INTER_AREA))
+    Image.fromarray(np.vstack([np.hstack(g[k:k+12]) for k in range(0,72,12)])).save(f'{TMP}/faces.jpg',quality=88); sys.exit()
 if A.still:
     L=[int(f) for f in A.still.split(',')]; ims=[cv2.resize(render(f),(300,533),interpolation=cv2.INTER_AREA) for f in L]
     for im,f in zip(ims,L): cv2.putText(im,f'{f} b{(f-T0)/BT:.1f}',(6,525),0,.5,(255,255,0),1,cv2.LINE_AA)
