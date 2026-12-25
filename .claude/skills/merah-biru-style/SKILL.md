@@ -87,6 +87,14 @@ decorative card text.
   invented claims; dramatisation starts with "Bayangkan".
 - Portable write-up of the whole style (for other assistants): `docs/MERAH-BIRU-EXPLAINER-SKILL.md`.
 
+### Emotional add-ons (`umno-16hari-video/`, "16 Hari", Dec 2026)
+
+- `tools/build.py`: backlit pupils from behind (`person()`, songkok / tudung) for a quiet memory beat, a lit chair among empty
+  ones (`chair()`), a calendar that turns red day by day, 16 ticks filling under the hook number.
+- `tools/make_music.py`: synthesised sad piano + strings that follows the scenes (own track, volume 0.34). Drop it to near
+  silence before the last question. Never use the Negaraku melody or a recoloured flag.
+- "Emosi" for this user = stay on the poster's own question and build to it, not a detour to another subject.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if

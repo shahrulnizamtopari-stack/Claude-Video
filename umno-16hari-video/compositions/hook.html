@@ -1,0 +1,52 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .palace { position:absolute; left:0; top:560px; width:1080px; height:840px; background-size:cover; background-position:50% 50%; background-image:url(../assets/photos/istana-kubah.jpg);
+  filter:grayscale(1) contrast(1.25) brightness(1.15); -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 60%,transparent); mask-image:linear-gradient(transparent,#000 35%,#000 60%,transparent); }
+#root .palace-t { position:absolute; left:0; top:560px; width:1080px; height:840px; background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(47,107,255,.34),transparent 75%); }
+
+#hk-n { top:350px; font-size:520px; letter-spacing:-30px; text-indent:-30px; text-shadow:0 0 120px rgba(229,72,77,.55); }
+#hk-h { top:850px; font-size:120px; letter-spacing:18px; text-indent:18px; }
+#hk-bar { position:absolute; left:0; top:1012px; }
+#hk-q { top:1090px; } #hk-m { top:1240px; }
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-start="0" data-duration="4.33">
+<div class="cam" id="hook-cam" data-layout-allow-overlap>
+
+<div class="palace" id="hk-pal" style="opacity:.42" data-layout-ignore></div>
+<div class="kick">TITAH AGONG · KEPUTUSAN UMNO</div>
+<div class="c big" id="hk-n">16</div><div class="c big" id="hk-h">HARI</div>
+<svg id="hk-bar" width="1080" height="16" viewBox="0 0 1080 16"><rect id="hk-t0" x="86.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t1" x="143.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t2" x="201.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t3" x="258.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t4" x="316.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t5" x="373.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t6" x="431.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t7" x="488.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t8" x="546.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t9" x="603.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t10" x="661.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t11" x="718.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t12" x="776.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t13" x="833.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t14" x="891.0" y="0" width="44" height="16" rx="8" fill="#2a3350"/><rect id="hk-t15" x="948.5" y="0" width="44" height="16" rx="8" fill="#2a3350"/></svg>
+<div class="c" id="hk-q"><span class="pill pr" style="font-size:54px;padding:26px 58px">WAJAR KE?</span></div>
+<div class="c" id="hk-m"><span class="pill pw" style="font-size:32px">AGONG DIBIARKAN MENUNGGU?</span></div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.to("#hook-cam",{scale:1.035,duration:4.03,ease:"none"},0.28);
+tl.to("#hook-cam",{opacity:0,duration:.16},4.160);
+tl.fromTo("#hk-n",{scale:1.12},{scale:1,duration:.22,ease:"power4.in"},0.02);
+tl.to("#hk-pal",{scale:1.12,duration:4.3,ease:"none"},0);
+tl.to("#hk-t0",{fill:"#e5484d",duration:.08},0.250);tl.to("#hk-t1",{fill:"#e5484d",duration:.08},0.485);tl.to("#hk-t2",{fill:"#e5484d",duration:.08},0.720);tl.to("#hk-t3",{fill:"#e5484d",duration:.08},0.955);tl.to("#hk-t4",{fill:"#e5484d",duration:.08},1.190);tl.to("#hk-t5",{fill:"#e5484d",duration:.08},1.425);tl.to("#hk-t6",{fill:"#e5484d",duration:.08},1.660);tl.to("#hk-t7",{fill:"#e5484d",duration:.08},1.895);tl.to("#hk-t8",{fill:"#e5484d",duration:.08},2.130);tl.to("#hk-t9",{fill:"#e5484d",duration:.08},2.365);tl.to("#hk-t10",{fill:"#e5484d",duration:.08},2.600);tl.to("#hk-t11",{fill:"#e5484d",duration:.08},2.835);tl.to("#hk-t12",{fill:"#e5484d",duration:.08},3.070);tl.to("#hk-t13",{fill:"#e5484d",duration:.08},3.305);tl.to("#hk-t14",{fill:"#e5484d",duration:.08},3.540);tl.to("#hk-t15",{fill:"#e5484d",duration:.08},3.775);tl.set("#hk-q",{opacity:0},0);tl.fromTo("#hk-q",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},1.250);
+tl.set("#hk-m",{opacity:0},0);tl.fromTo("#hk-m",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},2.670);
+tl.to("#hk-n",{color:"#e5484d",duration:.3},3.170);
+tl.to("#hk-q",{scale:1.08,duration:.16,yoyo:true,repeat:1},3.960);
+
+window.__timelines["hook"] = tl;
+})();
+</script>
+</template>

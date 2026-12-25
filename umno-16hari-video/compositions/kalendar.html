@@ -1,0 +1,67 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .big { font-family:"Inter"; font-weight:900; line-height:1; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.2; color:#8a93ad; letter-spacing:.5px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .palace { position:absolute; left:0; top:560px; width:1080px; height:840px; background-size:cover; background-position:50% 50%; background-image:url(../assets/photos/istana-kubah.jpg);
+  filter:grayscale(1) contrast(1.25) brightness(1.15); -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 60%,transparent); mask-image:linear-gradient(transparent,#000 35%,#000 60%,transparent); }
+#root .palace-t { position:absolute; left:0; top:560px; width:1080px; height:840px; background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(47,107,255,.34),transparent 75%); }
+
+#root .cl { position:absolute; width:126px; height:172px; border-radius:22px; background:#141b33; color:#8a93ad; text-align:center; }
+#root .cl b { display:block; font:900 58px "Inter"; line-height:1; margin-top:38px; } #root .cl i { display:block; font:900 28px "Inter"; font-style:normal; line-height:1; margin-top:14px; letter-spacing:2px; }
+#root .cl.out { opacity:.28; } #root .cl.bl { background:#2f6bff; color:#fff; box-shadow:0 0 50px rgba(47,107,255,.7); }
+#kl-lab { position:absolute; left:66px; width:948px; top:412px; font:900 28px "Inter"; line-height:1; color:#5b8cff; letter-spacing:4px; text-align:center; }
+#kl-p { top:1090px; } #kl-cnt { top:1190px; font-size:150px; letter-spacing:-5px; }
+#kl-dim { position:absolute; inset:0; background:rgba(3,4,8,.86); } #kl-big { top:560px; font-size:430px; letter-spacing:-22px; text-indent:-22px; color:#e5484d; text-shadow:0 0 140px rgba(229,72,77,.7); } #kl-hari { top:1000px; font-size:130px; letter-spacing:20px; text-indent:20px; }
+</style>
+<div id="root" data-composition-id="kalendar" data-width="1080" data-height="1920" data-start="0" data-duration="3.92">
+<div class="cam" id="kalendar-cam" data-layout-allow-overlap>
+
+<div class="kick">BILA UMNO PUTUSKAN?</div><div id="kl-lab">24 DIS: TITAH</div>
+<div class="cl out" id="kl-0" style="left:66px;top:470px"><b>21</b><i>DIS</i></div><div class="cl out" id="kl-1" style="left:203px;top:470px"><b>22</b><i>DIS</i></div><div class="cl out" id="kl-2" style="left:340px;top:470px"><b>23</b><i>DIS</i></div><div class="cl bl" id="kl-3" style="left:477px;top:470px"><b>24</b><i>DIS</i></div><div class="cl in" id="kl-4" style="left:614px;top:470px"><b>25</b><i>DIS</i></div><div class="cl in" id="kl-5" style="left:751px;top:470px"><b>26</b><i>DIS</i></div><div class="cl in" id="kl-6" style="left:888px;top:470px"><b>27</b><i>DIS</i></div><div class="cl in" id="kl-7" style="left:66px;top:660px"><b>28</b><i>DIS</i></div><div class="cl in" id="kl-8" style="left:203px;top:660px"><b>29</b><i>DIS</i></div><div class="cl in" id="kl-9" style="left:340px;top:660px"><b>30</b><i>DIS</i></div><div class="cl in" id="kl-10" style="left:477px;top:660px"><b>31</b><i>DIS</i></div><div class="cl in" id="kl-11" style="left:614px;top:660px"><b>1</b><i>JAN</i></div><div class="cl in" id="kl-12" style="left:751px;top:660px"><b>2</b><i>JAN</i></div><div class="cl in" id="kl-13" style="left:888px;top:660px"><b>3</b><i>JAN</i></div><div class="cl in" id="kl-14" style="left:66px;top:850px"><b>4</b><i>JAN</i></div><div class="cl in" id="kl-15" style="left:203px;top:850px"><b>5</b><i>JAN</i></div><div class="cl in" id="kl-16" style="left:340px;top:850px"><b>6</b><i>JAN</i></div><div class="cl in" id="kl-17" style="left:477px;top:850px"><b>7</b><i>JAN</i></div><div class="cl in" id="kl-18" style="left:614px;top:850px"><b>8</b><i>JAN</i></div><div class="cl in" id="kl-19" style="left:751px;top:850px"><b>9</b><i>JAN</i></div><div class="cl out" id="kl-20" style="left:888px;top:850px"><b>10</b><i>JAN</i></div>
+<div class="c" id="kl-p"><span class="pill pr" style="font-size:36px">9 JANUARI: PERHIMPUNAN KHAS</span></div>
+<div id="kl-dim" data-layout-ignore></div><div class="c big" id="kl-big">16</div><div class="c big" id="kl-hari">HARI</div>
+
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#kalendar-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#kalendar-cam",{scale:1.035,duration:3.62,ease:"none"},0.28);
+tl.to("#kalendar-cam",{opacity:0,duration:.16},3.750);
+tl.to("#kl-4",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.350);tl.fromTo("#kl-4",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.350);
+tl.to("#kl-5",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.453);tl.fromTo("#kl-5",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.453);
+tl.to("#kl-6",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.555);tl.fromTo("#kl-6",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.555);
+tl.to("#kl-7",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.658);tl.fromTo("#kl-7",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.658);
+tl.to("#kl-8",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.761);tl.fromTo("#kl-8",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.761);
+tl.to("#kl-9",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.863);tl.fromTo("#kl-9",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.863);
+tl.to("#kl-10",{backgroundColor:"#e5484d",color:"#fff",duration:.1},0.966);tl.fromTo("#kl-10",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},0.966);
+tl.to("#kl-11",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.069);tl.fromTo("#kl-11",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.069);
+tl.to("#kl-12",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.171);tl.fromTo("#kl-12",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.171);
+tl.to("#kl-13",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.274);tl.fromTo("#kl-13",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.274);
+tl.to("#kl-14",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.377);tl.fromTo("#kl-14",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.377);
+tl.to("#kl-15",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.479);tl.fromTo("#kl-15",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.479);
+tl.to("#kl-16",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.582);tl.fromTo("#kl-16",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.582);
+tl.to("#kl-17",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.685);tl.fromTo("#kl-17",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.685);
+tl.to("#kl-18",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.787);tl.fromTo("#kl-18",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.787);
+tl.to("#kl-19",{backgroundColor:"#e5484d",color:"#fff",duration:.1},1.890);tl.fromTo("#kl-19",{scale:1},{scale:1.12,duration:.07,yoyo:true,repeat:1},1.890);
+tl.set("#kl-p",{opacity:0},0);tl.fromTo("#kl-p",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},1.560);
+tl.set("#kl-dim",{opacity:0},0);tl.to("#kl-dim",{opacity:1,duration:.12},2.510);
+tl.set("#kl-big",{opacity:0},0);tl.fromTo("#kl-big",{opacity:0,scale:2.6},{opacity:1,scale:1,duration:0.2,ease:"power4.in"},2.550);
+tl.set("#kl-hari",{opacity:0},0);tl.fromTo("#kl-hari",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.32,ease:"back.out(2.2)"},3.390);
+
+window.__timelines["kalendar"] = tl;
+})();
+</script>
+</template>

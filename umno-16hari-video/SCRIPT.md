@@ -13,3 +13,11 @@ Style cadangan: Merah Biru. Kemas kini setakat 25 Dis 2026. Fakta: `research/umn
 9. Tapi Johari Ghani pun orang UMNO. Dia tak perlukan enam belas hari. Hari yang sama, dia pilih untuk kekal.
 10. Kalau dia boleh, kenapa yang lain tak boleh?
 11. Jawab dengan jujur. Enam belas hari, untuk sebuah titah. Wajar ke?
+
+## Produksi
+- VO: Cartesia sonic (ms, 1.1x), 58.56 s; video 60.99 s. Status: final 1080p dirender (tiada storyboard bergambar/preview: pengguna kata "proceed final").
+- `python3 tools/build.py && python3 tools/make_sfx.py && python3 tools/make_music.py`, kemudian `npx hyperframes@0.9.6 render --quality delivery`.
+- Muzik piano dan strings disintesis sendiri (track berasingan dalam index.html, volume 0.34); bukan melodi Negaraku.
+- Tiada gambar Johari berlesen (Wikimedia had permintaan): guna ikon satu kerusi biru. Letak `assets/photos/johari-sq.jpg` dan build semula untuk guna gambar.
+- Kerusi terkeluar dari tepi skrin supaya tak nampak macam bilangan sebenar (sumber bercanggah: 6 atau 7 menteri).
+- Bendera sengaja tak dilukis: style ini tak ada warna kuning, dan bendera tak patut ditukar warna.
