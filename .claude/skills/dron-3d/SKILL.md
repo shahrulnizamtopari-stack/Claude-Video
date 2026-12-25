@@ -56,6 +56,7 @@ node $E/render.mjs $V captions           # only the captions changed: no 3D re-r
 **Second voice for a finished film (dialect, other speaker), no 3D render, about 2 minutes:** write `suara-<name>.json` (which piece of the recording goes where, see
 `engine/suara.py`), run `python3 $E/suara.py $V <name> <recording>`, then `node $E/render.mjs $V voice <name>` → `renders/final-<name>.mp4`. Only pauses move; picture and
 effects keep the first voice's times, captions keep their text. It needs the same sentence order and about the same length. Example: `mrt-video/suara-teganu.json`.
+Voice too long for one part (long sentences early on)? Add `stretch`: that part of the picture runs a little slower and only it is rendered again (14 s took 9 minutes). Example: `kabel-video/suara-teganu.json`.
 
 `script.txt` is the script as spoken. `[lapan belas lapan puluh lima=1885]` is spoken one way and shown another.
 
