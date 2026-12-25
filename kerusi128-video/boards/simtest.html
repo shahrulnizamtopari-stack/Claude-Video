@@ -1,0 +1,2 @@
+<!doctype html><style>*{margin:0}body{background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%);width:1080px;height:1920px;overflow:hidden}canvas{width:1080px;height:1920px}</style><canvas id=c></canvas>
+<script type=module>import{createSim}from"../assets/sim.js";import{makeShots}from"../assets/shots.js";await document.fonts.ready;const S=createSim(document.getElementById("c"),{W:1080,H:1920,scale:+(new URLSearchParams(location.search).get("s")||.5)});window.S=S;window.at=makeShots(S);window.ok=1</script>

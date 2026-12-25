@@ -1,0 +1,39 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:8px; color:#a3abc4; text-shadow:0 2px 14px #000; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .h { position:absolute; left:40px; right:40px; text-align:center; font:900 96px "Inter"; line-height:1.05; letter-spacing:-3px; text-shadow:0 6px 40px rgba(0,0,0,.7); }
+#root .pill { display:inline-block; font:900 32px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(12,16,30,.86); border:2px solid rgba(255,255,255,.12); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.5); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 28px "Inter"; line-height:1.4; color:#a3abc4; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { display:block; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.06); }
+#root .big { position:absolute; text-align:center; font:900 280px "Inter"; line-height:1; letter-spacing:-12px; }
+</style>
+<div id="root" data-composition-id="surat" data-width="1080" data-height="1920" data-start="0" data-duration="3.940">
+<div class="cam" id="surat-cam" data-layout-allow-overlap>
+<div class="kick">SEBABNYA</div><div class="c" id="sr-a" style="top:384px;"><span class="pill pw" style="font-size:44px">ZAHID SENDIRI HANTAR SURAT</span></div><div class="h" id="sr-h" style="top:372px;font-size:126px;letter-spacing:-5px">Hilang<br>keyakinan</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#surat-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.26,ease:"power2.out"},0);
+tl.to("#surat-cam",{scale:1.03,duration:3.64,ease:"none"},0.28);
+tl.to("#surat-cam",{opacity:0,duration:.14},3.790);
+tl.set("#sr-a",{opacity:0},0);
+tl.fromTo("#sr-a",{opacity:0,scale:1.35},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},0.91);
+tl.to("#sr-a",{opacity:0,duration:0.1},2.56);
+tl.set("#sr-h",{opacity:0},0);
+tl.fromTo("#sr-h",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",immediateRender:false},2.71);
+tl.fromTo("#surat-cam",{x:0},{x:11,duration:.035,yoyo:true,repeat:7,ease:"none",immediateRender:false},2.81);
+
+window.__timelines["surat"] = tl;
+})();
+</script>
+</template>

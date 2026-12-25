@@ -71,6 +71,15 @@ train and station with the topic's object (bridge, dam, plane, court, hospital).
 | Crowd waiting | People with bags on an empty kerb | Public complaints (say "dakwaan") |
 | A/B dioramas | Same station in a city and in a kampung | Ending |
 
+### Politics worlds (`kerusi128-video/`, "128 Kerusi: Bubar atau Kekal?", Dec 2026)
+
+Second film in this style. Its `assets/sim.js` replaces the train world with five small scenes, each its own `T.Scene`; start a politics
+topic by copying this project instead: `hall` (Dewan Rakyat, 222 seats; `paint(lit, rest, pulse)` lights any number of seats, white
+blade = 112 simple majority), `cab` (Cabinet table, name plates light up, one seat turns red and empties), `desk` (letters land and get
+stamped), `press` (lectern, reporters, flashes), `vote` (ballot box, ballots, queue). Portrait circles and an Istana photo card sit on top.
+Never show the Agong as a figure. A red spotlight on blue objects goes pink: recolour the object instead. Put the A/B dimmer under the
+card text, or the check reports `text_occluded` as an error.
+
 ## 4. The map
 
 - `tools/fetch_tiles.py`: edit the two `crop(name, zoom, lon0, lon1, lat0, lat1, width)` lines: one wide patch (zoom 11) and one

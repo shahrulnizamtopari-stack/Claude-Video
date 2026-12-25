@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#030407; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Inter",sans-serif; }
+#bg { position:absolute; inset:0; background:radial-gradient(ellipse 120% 60% at 50% 0%,#0f1a3a 0,#070a14 50%,#030407 100%); }
+#grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px); background-size:54px 54px; }
+.blob { position:absolute; width:1100px; height:1100px; border-radius:50%; }
+#b-blue { left:-300px; top:240px; background:radial-gradient(circle,rgba(47,107,255,.4),transparent 62%); }
+#b-red { left:300px; top:360px; background:radial-gradient(circle,rgba(201,60,69,.5),transparent 62%); opacity:0; }
+#world { position:absolute; inset:0; } #pins { position:absolute; inset:0; } #gl,#sim { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+#shade { position:absolute; inset:0; background:linear-gradient(rgba(3,5,14,.88) 0,rgba(3,5,14,.35) 24%,rgba(3,5,14,0) 34%,rgba(3,5,14,0) 52%,rgba(3,5,14,.72) 72%,rgba(3,5,14,.96) 88%); }
+.mpin { position:absolute; width:0; height:0; } .mpin i { position:absolute; border-radius:50%; }
+.mpin .dot { left:-12px; top:-12px; width:24px; height:24px; background:#fff; box-shadow:0 0 0 6px #2f6bff,0 0 30px #2f6bff; } .mpin.red .dot { box-shadow:0 0 0 6px #e5484d,0 0 30px #e5484d; }
+.mpin .ring { left:-20px; top:-20px; width:40px; height:40px; border:3px solid #a9c2ff; } .mpin.red .ring { border-color:#ff8a8d; }
+.mpin b { position:absolute; left:34px; top:-25px; font:900 31px "Inter"; line-height:50px; letter-spacing:2px; color:#fff; white-space:nowrap; background:rgba(5,8,20,.86); padding:0 18px; border-radius:12px; }
+.mpin.below b { left:-300px; width:600px; top:44px; text-align:center; background:none; font-size:46px; letter-spacing:2px; text-shadow:0 3px 14px #000,0 0 30px #000,0 0 30px #000; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 80% 62% at 50% 45%,transparent 55%,rgba(0,0,0,.55)); }
+#topbar { position:absolute; left:64px; top:236px; font:900 28px "Inter"; line-height:1; letter-spacing:4px; color:#a3abc4; z-index:12; }
+#topbar i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#e5484d; margin-right:14px; vertical-align:2px; }
+#clk { position:absolute; right:56px; top:220px; font:900 28px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:14px 22px; border-radius:60px; z-index:12; white-space:nowrap; background:linear-gradient(90deg,rgba(47,107,255,.55),rgba(229,72,77,.55)); border:2px solid rgba(255,255,255,.5); }
+#captions { z-index:15; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="59.6" data-width="1080" data-height="1920" data-fps="30">
+  <div id="bg" data-layout-ignore></div>
+  <div id="grid" data-layout-ignore></div>
+  <div class="blob" id="b-blue" data-layout-ignore></div>
+  <div class="blob" id="b-red" data-layout-ignore></div>
+  <div id="world" class="clip" data-start="0" data-duration="59.6" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="gl" width="1080" height="1920"></canvas><canvas id="sim" width="1080" height="1920"></canvas><div id="shade"></div><div id="pins"></div>
+  </div>
+  <div id="vig" data-layout-ignore></div>
+  <div id="topbar"><i></i>PARLIMEN · ISU SEMASA</div>
+  <div id="clk">BUBAR ATAU KEKAL?</div>
+  <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="5.920" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="langkawi" data-composition-id="langkawi" data-composition-src="compositions/langkawi.html" data-start="5.92" data-duration="3.440" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="lapor" data-composition-id="lapor" data-composition-src="compositions/lapor.html" data-start="9.36" data-duration="6.800" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="kekal" data-composition-id="kekal" data-composition-src="compositions/kekal.html" data-start="16.16" data-duration="8.140" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="zahid" data-composition-id="zahid" data-composition-src="compositions/zahid.html" data-start="24.3" data-duration="2.640" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="nasihat" data-composition-id="nasihat" data-composition-src="compositions/nasihat.html" data-start="26.94" data-duration="6.600" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="surat" data-composition-id="surat" data-composition-src="compositions/surat.html" data-start="33.54" data-duration="3.940" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="umno" data-composition-id="umno" data-composition-src="compositions/umno.html" data-start="37.48" data-duration="6.580" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="pas" data-composition-id="pas" data-composition-src="compositions/pas.html" data-start="44.06" data-duration="2.880" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="tarik" data-composition-id="tarik" data-composition-src="compositions/tarik.html" data-start="46.94" data-duration="4.460" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <div id="pilih" data-composition-id="pilih" data-composition-src="compositions/pilih.html" data-start="51.4" data-duration="8.200" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="57.6" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="59.6" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady["world"] = new Promise((r) => (window.__resolveWorld = r));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#b-blue",{x:0,y:0},{x:200,y:-100,duration:14.90,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#b-red",{x:0,y:0},{x:-160,y:140,duration:14.90,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.set("#b-red",{opacity:.55},0); tl.set("#b-blue",{opacity:1},0);
+tl.to("#b-red",{opacity:0.5,duration:.35},3.3);
+tl.to("#b-red",{opacity:0,duration:.35},5.9);
+tl.to("#b-red",{opacity:0.8,duration:.35},7.9);
+tl.to("#b-red",{opacity:0,duration:.35},9.3);
+tl.to("#b-red",{opacity:0.9,duration:.35},24.6);
+tl.to("#b-red",{opacity:0.3,duration:.35},27.0);
+tl.to("#b-red",{opacity:0.9,duration:.35},33.6);
+tl.to("#b-red",{opacity:0,duration:.35},37.4);
+tl.to("#b-red",{opacity:0.8,duration:.35},43.4);
+tl.to("#b-red",{opacity:0,duration:.35},46.9);
+tl.to("#b-red",{opacity:0.8,duration:.35},49.0);
+tl.to("#b-red",{opacity:0.5,duration:.35},51.4);
+tl.to("#b-blue",{opacity:0.4,duration:.35},24.6);
+tl.to("#b-blue",{opacity:1,duration:.35},27.0);
+tl.to("#b-blue",{opacity:0.4,duration:.35},33.6);
+tl.to("#b-blue",{opacity:1,duration:.35},37.4);
+tl.to("#b-blue",{opacity:0.6,duration:.35},49.0);
+tl.to("#b-blue",{opacity:1,duration:.35},51.4);
+tl.set("#clk",{opacity:1,scale:1},0);
+tl.to("#clk",{scale:1.12,duration:.16,yoyo:true,repeat:1},8.2);
+window.__timelines["main"] = tl;
+</script>
+<script type="module" src="assets/world.js"></script>
+</body>
+</html>
