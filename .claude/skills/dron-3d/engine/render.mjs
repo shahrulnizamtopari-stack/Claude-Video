@@ -4,6 +4,7 @@
 // node render.mjs <project> preview               540x960, 15 fps, captions burned in
 // node render.mjs <project> final                 clean plate + captions layer + final 1080x1920 30 fps
 // node render.mjs <project> captions              after editing captions: redo that layer and the final only
+// node render.mjs <project> voice <name>          same picture with a second voice made by suara.py -> renders/final-<name>.mp4
 // node render.mjs <project> serve                 live preview in a browser (click to play)
 // Options: --from S --to S (part of the film, preview only)   --workers N
 import http from 'node:http';
@@ -42,7 +43,7 @@ else {
     const page = await b.newPage(); let failure = null;
     page.on('pageerror', (e) => { failure ??= e.stack ?? e.message; });
     page.on('console', (m) => { if (m.type() !== 'error' || /404/.test(m.text())) return; console.error('[page]', m.text().slice(0, 1500)); broken ||= /Shader Error|WebGL/.test(m.text()); });
-    await page.goto(`${site}?capture&w=${w}&h=${Math.round(w * 16 / 9)}`);
+    await page.goto(`${site}?capture&w=${w}&h=${Math.round(w * 16 / 9)}${mode === 'voice' ? `&voice=${rest[0]}` : ''}`);
     for (let i = 0; !(await page.evaluate('!!window.DRON')); i++) {
       if (failure || i > 600) throw new Error(`story.js did not start: ${failure ?? 'timed out'}`);
       await new Promise((r) => setTimeout(r, 100));
@@ -89,14 +90,15 @@ else {
     console.log(found.length ? `${found.length} problem(s):\n  - ${found.join('\n  - ')}` : `check passed (${duration}s, ${captionCount} caption phrases)`);
     return found.length;
   };
-  const composite = (layerFile) => {
-    run(['-i', `${OUT}/clean.mp4`, '-i', layerFile, '-filter_complex', '[1]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[c];[0][c]overlay=eof_action=pass:format=yuv420,format=yuv420p', '-map', '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
-      '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'copy', '-movflags', '+faststart', `${OUT}/final.mp4`]);
-    const l = loudness(`${OUT}/final.mp4`);
-    console.log(`final: ${OUT}/final.mp4\n  ${probe(`${OUT}/final.mp4`)}\n  ${l.lufs} LUFS, peak ${l.peak} dB`);
+  const composite = (layerFile, name = '', sound = null) => {
+    const file = `${OUT}/final${name}.mp4`;
+    run(['-i', `${OUT}/clean.mp4`, '-i', layerFile, ...(sound ? ['-i', sound] : []), '-filter_complex', '[1]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[c];[0][c]overlay=eof_action=pass:format=yuv420,format=yuv420p', '-map', sound ? '2:a' : '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+      '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', ...(sound ? ['-c:a', 'aac', '-b:a', '192k'] : ['-c:a', 'copy']), '-movflags', '+faststart', file]);
+    const l = loudness(file);
+    console.log(`final: ${file}\n  ${probe(file)}\n  ${l.lufs} LUFS, peak ${l.peak} dB`);
   };
-  const captionsLayer = async () => {
-    const page = await open(1080), duration = await page.evaluate('DRON.duration'), file = `${OUT}/captions.mov`;
+  const captionsLayer = async (name = '') => {
+    const page = await open(1080), duration = await page.evaluate('DRON.duration'), file = `${OUT}/captions${name}.mov`;
     await encode([page], { layer: 'captions', fps: 30, from: 0, to: duration, file, args: ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-vf', 'scale=out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'] });
     return file;
   };
@@ -123,6 +125,13 @@ else {
     } else if (mode === 'captions') {
       if (!existsSync(`${OUT}/clean.mp4`)) throw new Error('no renders/clean.mp4 yet: run final first');
       composite(await captionsLayer());
+    } else if (mode === 'voice') {
+      const name = rest[0], voice = path.join(ROOT, 'assets', `voiceover-${name}.mp3`), dirV = path.join(OUT, `suara-${name}`);
+      if (!/^[\w-]+$/.test(name ?? '') || !existsSync(voice) || !existsSync(path.join(ROOT, `captions-${name}.json`))) throw new Error('give the name of a voice made with suara.py');
+      if (!existsSync(`${OUT}/clean.mp4`)) throw new Error('no renders/clean.mp4 yet: run final first');
+      const page = await open(270), { duration, sfx } = await page.evaluate('({ duration: DRON.duration, sfx: DRON.sfx })'); mkdirSync(dirV, { recursive: true });
+      const length = +probe(voice).split('|').at(-1).trim().split(/\s+/).at(-1); if (length > duration + 0.05) throw new Error(`the voice is ${length}s but the film is ${duration}s`);
+      composite(await captionsLayer(`-${name}`), `-${name}`, mixAudio({ voice, cues: sfx, duration, dir: dirV }).file);
     } else throw new Error(`unknown mode ${mode}`);
   } catch (e) { console.error(String(e.message ?? e)); process.exitCode = 1; }
   await Promise.all(browsers.map((b) => b.close())); server.close();

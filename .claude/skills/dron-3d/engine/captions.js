@@ -2,8 +2,9 @@
 // (The user found the large white pill with the blue box too big and too loud for this natural-coloured look.)
 // Reads /captions.json: [{ in, out, words: [{ text, start }] }], written by captions.py.
 const MID = 1379, SIZE = 46, PAD = 26, GAP = 15, INK = '#f6f0e4', NOW = '#f0c987', LATER = 'rgba(246,240,228,.68)';
-export async function loadCaptions() {
-  const r = await fetch('/captions.json');
+/** other = the captions of a second voice (?voice=name), if one is being rendered. The story's beats always come from captions.json. */
+export async function loadCaptions(other = false) {
+  const name = other && new URLSearchParams(location.search).get('voice'), r = await fetch(name ? `/captions-${name}.json` : '/captions.json');
   return r.ok ? r.json() : [];
 }
 const current = (caps, t) => caps.findIndex((c) => t >= c.in && t < c.out);

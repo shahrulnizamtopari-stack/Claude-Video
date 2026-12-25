@@ -150,7 +150,7 @@ export async function voice() {
 /** film3d({ duration, update(t), overlay(t), sfx: [...] }) starts everything. Must be the last call in story.js. */
 export async function film3d({ duration, update, overlay = () => {}, sfx = [] }) {
   await document.fonts.load('700 60px Inter'); await document.fonts.load('600 36px Inter');
-  const caps = await loadCaptions();
+  const caps = await loadCaptions(true);
   const paintFrame = (t, layer = 'full') => {
     if (layer === 'captions') { pen.clearRect(0, 0, W, H); drawCaptions(pen, caps, t, W); return; }
     fly(t); update(t);   // camera first, so a story may use its position

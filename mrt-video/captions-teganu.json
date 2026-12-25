@@ -1,0 +1,880 @@
+[
+ {
+  "in": 0.06,
+  "out": 0.979,
+  "words": [
+   {
+    "text": "Kau",
+    "say": [
+     "kau"
+    ],
+    "start": 0.06
+   },
+   {
+    "text": "kena",
+    "say": [
+     "kena"
+    ],
+    "start": 0.244
+   },
+   {
+    "text": "korek",
+    "say": [
+     "korek"
+    ],
+    "start": 0.611
+   }
+  ]
+ },
+ {
+  "in": 0.979,
+  "out": 1.64,
+  "words": [
+   {
+    "text": "bawah",
+    "say": [
+     "bawah"
+    ],
+    "start": 0.979
+   },
+   {
+    "text": "KL.",
+    "say": [
+     "kl"
+    ],
+    "start": 1.346
+   }
+  ]
+ },
+ {
+  "in": 1.64,
+  "out": 2.98,
+  "words": [
+   {
+    "text": "Tapi",
+    "say": [
+     "tapi"
+    ],
+    "start": 1.64
+   },
+   {
+    "text": "bangunan",
+    "say": [
+     "bangunan"
+    ],
+    "start": 1.986
+   },
+   {
+    "text": "atas…",
+    "say": [
+     "atas"
+    ],
+    "start": 2.504
+   }
+  ]
+ },
+ {
+  "in": 2.98,
+  "out": 3.74,
+  "words": [
+   {
+    "text": "tak",
+    "say": [
+     "tak"
+    ],
+    "start": 2.98
+   },
+   {
+    "text": "boleh",
+    "say": [
+     "boleh"
+    ],
+    "start": 3.106
+   },
+   {
+    "text": "retak.",
+    "say": [
+     "retak"
+    ],
+    "start": 3.358
+   }
+  ]
+ },
+ {
+  "in": 3.74,
+  "out": 4.5,
+  "words": [
+   {
+    "text": "Masalahnya,",
+    "say": [
+     "masalahnya"
+    ],
+    "start": 3.74
+   }
+  ]
+ },
+ {
+  "in": 4.5,
+  "out": 5.58,
+  "words": [
+   {
+    "text": "bawah",
+    "say": [
+     "bawah"
+    ],
+    "start": 4.5
+   },
+   {
+    "text": "KL",
+    "say": [
+     "kl"
+    ],
+    "start": 4.987
+   },
+   {
+    "text": "ada",
+    "say": [
+     "ada"
+    ],
+    "start": 5.23
+   }
+  ]
+ },
+ {
+  "in": 5.58,
+  "out": 6.44,
+  "words": [
+   {
+    "text": "batu",
+    "say": [
+     "batu"
+    ],
+    "start": 5.58
+   },
+   {
+    "text": "kapur.",
+    "say": [
+     "kapur"
+    ],
+    "start": 5.94
+   }
+  ]
+ },
+ {
+  "in": 6.44,
+  "out": 7.03,
+  "words": [
+   {
+    "text": "Dalam",
+    "say": [
+     "dalam"
+    ],
+    "start": 6.44
+   },
+   {
+    "text": "dia,",
+    "say": [
+     "dia"
+    ],
+    "start": 6.75
+   }
+  ]
+ },
+ {
+  "in": 7.03,
+  "out": 8.2,
+  "words": [
+   {
+    "text": "penuh",
+    "say": [
+     "penuh"
+    ],
+    "start": 7.03
+   },
+   {
+    "text": "rongga.",
+    "say": [
+     "rongga"
+    ],
+    "start": 7.43
+   }
+  ]
+ },
+ {
+  "in": 8.2,
+  "out": 9.25,
+  "words": [
+   {
+    "text": "Silap",
+    "say": [
+     "silap"
+    ],
+    "start": 8.2
+   },
+   {
+    "text": "korek,",
+    "say": [
+     "korek"
+    ],
+    "start": 8.52
+   }
+  ]
+ },
+ {
+  "in": 9.25,
+  "out": 10.05,
+  "words": [
+   {
+    "text": "tanah",
+    "say": [
+     "tanah"
+    ],
+    "start": 9.25
+   },
+   {
+    "text": "lari",
+    "say": [
+     "lari"
+    ],
+    "start": 9.53
+   },
+   {
+    "text": "masuk",
+    "say": [
+     "masuk"
+    ],
+    "start": 9.77
+   }
+  ]
+ },
+ {
+  "in": 10.05,
+  "out": 10.87,
+  "words": [
+   {
+    "text": "rongga.",
+    "say": [
+     "rongga"
+    ],
+    "start": 10.05
+   }
+  ]
+ },
+ {
+  "in": 10.87,
+  "out": 11.94,
+  "words": [
+   {
+    "text": "Jalan",
+    "say": [
+     "jalan"
+    ],
+    "start": 10.87
+   },
+   {
+    "text": "atas…",
+    "say": [
+     "atas"
+    ],
+    "start": 11.175
+   }
+  ]
+ },
+ {
+  "in": 11.94,
+  "out": 12.8,
+  "words": [
+   {
+    "text": "berlubang.",
+    "say": [
+     "berlubang"
+    ],
+    "start": 11.94
+   }
+  ]
+ },
+ {
+  "in": 12.8,
+  "out": 13.18,
+  "words": [
+   {
+    "text": "Jadi,",
+    "say": [
+     "jadi"
+    ],
+    "start": 12.8
+   }
+  ]
+ },
+ {
+  "in": 13.18,
+  "out": 14.108,
+  "words": [
+   {
+    "text": "mereka",
+    "say": [
+     "mereka"
+    ],
+    "start": 13.18
+   },
+   {
+    "text": "cipta",
+    "say": [
+     "cipta"
+    ],
+    "start": 13.578
+   },
+   {
+    "text": "mesin",
+    "say": [
+     "mesin"
+    ],
+    "start": 13.843
+   }
+  ]
+ },
+ {
+  "in": 14.108,
+  "out": 14.84,
+  "words": [
+   {
+    "text": "ni.",
+    "say": [
+     "ni"
+    ],
+    "start": 14.108
+   }
+  ]
+ },
+ {
+  "in": 15.2,
+  "out": 16.25,
+  "words": [
+   {
+    "text": "Khas",
+    "say": [
+     "khas"
+    ],
+    "start": 15.2
+   },
+   {
+    "text": "untuk",
+    "say": [
+     "untuk"
+    ],
+    "start": 15.41
+   },
+   {
+    "text": "tanah",
+    "say": [
+     "tanah"
+    ],
+    "start": 15.83
+   }
+  ]
+ },
+ {
+  "in": 16.25,
+  "out": 16.72,
+  "words": [
+   {
+    "text": "KL.",
+    "say": [
+     "kl"
+    ],
+    "start": 16.25
+   }
+  ]
+ },
+ {
+  "in": 16.72,
+  "out": 18.07,
+  "words": [
+   {
+    "text": "Pertama",
+    "say": [
+     "pertama"
+    ],
+    "start": 16.72
+   },
+   {
+    "text": "di",
+    "say": [
+     "di"
+    ],
+    "start": 17.215
+   },
+   {
+    "text": "dunia.",
+    "say": [
+     "dunia"
+    ],
+    "start": 17.38
+   }
+  ]
+ },
+ {
+  "in": 18.07,
+  "out": 18.544,
+  "words": [
+   {
+    "text": "Tinggi",
+    "say": [
+     "tinggi"
+    ],
+    "start": 18.07
+   },
+   {
+    "text": "dia,",
+    "say": [
+     "dia"
+    ],
+    "start": 18.386
+   }
+  ]
+ },
+ {
+  "in": 18.544,
+  "out": 19.334,
+  "words": [
+   {
+    "text": "macam",
+    "say": [
+     "macam"
+    ],
+    "start": 18.544
+   },
+   {
+    "text": "rumah",
+    "say": [
+     "rumah"
+    ],
+    "start": 18.86
+   },
+   {
+    "text": "dua",
+    "say": [
+     "dua"
+    ],
+    "start": 19.176
+   }
+  ]
+ },
+ {
+  "in": 19.334,
+  "out": 20.25,
+  "words": [
+   {
+    "text": "tingkat.",
+    "say": [
+     "tingkat"
+    ],
+    "start": 19.334
+   }
+  ]
+ },
+ {
+  "in": 20.35,
+  "out": 21.6,
+  "words": [
+   {
+    "text": "Depan",
+    "say": [
+     "depan"
+    ],
+    "start": 20.35
+   },
+   {
+    "text": "dia",
+    "say": [
+     "dia"
+    ],
+    "start": 20.69
+   },
+   {
+    "text": "korek.",
+    "say": [
+     "korek"
+    ],
+    "start": 20.86
+   }
+  ]
+ },
+ {
+  "in": 21.6,
+  "out": 22.23,
+  "words": [
+   {
+    "text": "Belakang",
+    "say": [
+     "belakang"
+    ],
+    "start": 21.6
+   },
+   {
+    "text": "dia,",
+    "say": [
+     "dia"
+    ],
+    "start": 22.072
+   }
+  ]
+ },
+ {
+  "in": 22.23,
+  "out": 23.46,
+  "words": [
+   {
+    "text": "pasang",
+    "say": [
+     "pasang"
+    ],
+    "start": 22.23
+   },
+   {
+    "text": "dinding.",
+    "say": [
+     "dinding"
+    ],
+    "start": 22.545
+   }
+  ]
+ },
+ {
+  "in": 23.5,
+  "out": 24.84,
+  "words": [
+   {
+    "text": "Siap",
+    "say": [
+     "siap"
+    ],
+    "start": 23.5
+   },
+   {
+    "text": "satu",
+    "say": [
+     "satu"
+    ],
+    "start": 23.694
+   },
+   {
+    "text": "gelang…",
+    "say": [
+     "gelang"
+    ],
+    "start": 24.082
+   }
+  ]
+ },
+ {
+  "in": 24.84,
+  "out": 25.65,
+  "words": [
+   {
+    "text": "dia",
+    "say": [
+     "dia"
+    ],
+    "start": 24.84
+   },
+   {
+    "text": "tolak",
+    "say": [
+     "tolak"
+    ],
+    "start": 25.03
+   },
+   {
+    "text": "dinding",
+    "say": [
+     "dinding"
+    ],
+    "start": 25.3
+   }
+  ]
+ },
+ {
+  "in": 25.65,
+  "out": 25.83,
+  "words": [
+   {
+    "text": "tu,",
+    "say": [
+     "tu"
+    ],
+    "start": 25.65
+   }
+  ]
+ },
+ {
+  "in": 25.83,
+  "out": 27.23,
+  "words": [
+   {
+    "text": "gerak",
+    "say": [
+     "gerak"
+    ],
+    "start": 25.83
+   },
+   {
+    "text": "ke",
+    "say": [
+     "ke"
+    ],
+    "start": 26.13
+   },
+   {
+    "text": "depan.",
+    "say": [
+     "depan"
+    ],
+    "start": 26.27
+   }
+  ]
+ },
+ {
+  "in": 27.23,
+  "out": 27.94,
+  "words": [
+   {
+    "text": "Rahsia",
+    "say": [
+     "rahsia"
+    ],
+    "start": 27.23
+   },
+   {
+    "text": "dia,",
+    "say": [
+     "dia"
+    ],
+    "start": 27.703
+   }
+  ]
+ },
+ {
+  "in": 27.94,
+  "out": 29.0,
+  "words": [
+   {
+    "text": "lumpur",
+    "say": [
+     "lumpur"
+    ],
+    "start": 27.94
+   },
+   {
+    "text": "pekat.",
+    "say": [
+     "pekat"
+    ],
+    "start": 28.325
+   }
+  ]
+ },
+ {
+  "in": 29.0,
+  "out": 30.02,
+  "words": [
+   {
+    "text": "Dia",
+    "say": [
+     "dia"
+    ],
+    "start": 29.0
+   },
+   {
+    "text": "tahan",
+    "say": [
+     "tahan"
+    ],
+    "start": 29.166
+   },
+   {
+    "text": "tanah,",
+    "say": [
+     "tanah"
+    ],
+    "start": 29.498
+   }
+  ]
+ },
+ {
+  "in": 30.02,
+  "out": 31.3,
+  "words": [
+   {
+    "text": "sumbat",
+    "say": [
+     "sumbat"
+    ],
+    "start": 30.02
+   },
+   {
+    "text": "rongga.",
+    "say": [
+     "rongga"
+    ],
+    "start": 30.37
+   }
+  ]
+ },
+ {
+  "in": 31.3,
+  "out": 32.7,
+  "words": [
+   {
+    "text": "Hasilnya,",
+    "say": [
+     "hasilnya"
+    ],
+    "start": 31.3
+   }
+  ]
+ },
+ {
+  "in": 32.9,
+  "out": 33.55,
+  "words": [
+   {
+    "text": "lubang",
+    "say": [
+     "lubang"
+    ],
+    "start": 32.9
+   },
+   {
+    "text": "jalan",
+    "say": [
+     "jalan"
+    ],
+    "start": 33.117
+   },
+   {
+    "text": "turun",
+    "say": [
+     "turun"
+    ],
+    "start": 33.333
+   }
+  ]
+ },
+ {
+  "in": 33.55,
+  "out": 34.97,
+  "words": [
+   {
+    "text": "95%.",
+    "say": [
+     "sembilan",
+     "puluh",
+     "lima",
+     "peratus"
+    ],
+    "start": 33.55
+   }
+  ]
+ },
+ {
+  "in": 34.97,
+  "out": 35.86,
+  "words": [
+   {
+    "text": "Jadi,",
+    "say": [
+     "jadi"
+    ],
+    "start": 34.97
+   }
+  ]
+ },
+ {
+  "in": 35.86,
+  "out": 36.468,
+  "words": [
+   {
+    "text": "kalau",
+    "say": [
+     "kalau"
+    ],
+    "start": 35.86
+   },
+   {
+    "text": "mesin",
+    "say": [
+     "mesin"
+    ],
+    "start": 36.103
+   },
+   {
+    "text": "ni",
+    "say": [
+     "ni"
+    ],
+    "start": 36.347
+   }
+  ]
+ },
+ {
+  "in": 36.468,
+  "out": 37.198,
+  "words": [
+   {
+    "text": "lalu",
+    "say": [
+     "lalu"
+    ],
+    "start": 36.468
+   },
+   {
+    "text": "bawah",
+    "say": [
+     "bawah"
+    ],
+    "start": 36.712
+   },
+   {
+    "text": "rumah",
+    "say": [
+     "rumah"
+    ],
+    "start": 36.955
+   }
+  ]
+ },
+ {
+  "in": 37.198,
+  "out": 37.88,
+  "words": [
+   {
+    "text": "kau…",
+    "say": [
+     "kau"
+    ],
+    "start": 37.198
+   }
+  ]
+ },
+ {
+  "in": 37.88,
+  "out": 38.92,
+  "words": [
+   {
+    "text": "berani",
+    "say": [
+     "berani"
+    ],
+    "start": 37.88
+   },
+   {
+    "text": "tidur?",
+    "say": [
+     "tidur"
+    ],
+    "start": 38.324
+   }
+  ]
+ }
+]
