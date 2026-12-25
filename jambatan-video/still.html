@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<script type="module">
+import { createWorld } from "./assets/world.js"; import { THREE, V } from "./assets/util.js";
+const p = new URLSearchParams(location.search), W = +(p.get("w") || 540), H = +(p.get("h") || 960);
+try { const t0 = performance.now(); const w = await createWorld(W, H, { shadow: +(p.get("sh") || 4096), samples: +(p.get("aa") || 4), refl: +(p.get("rf") || 0.5) }); document.body.append(w.renderer.domElement); window.world = w; window.V = V; window.THREE = THREE; window.loadMs = performance.now() - t0;
+  try { const f = await import("./assets/film.js"); window.film = f.makeFilm(w); } catch (e) { window.filmErr = String(e.stack || e); }
+  window.ready = true; } catch (e) { window.err = String(e.stack || e); }
+</script>
