@@ -253,7 +253,7 @@ const show = (el, k, tr = "", disp = "block") => { if (k <= 0) { el.style.displa
 const slam = (el, t, a, b, rot = -5) => show(el, win(t, a, b, 0.12, 0.2), `rotate(${rot}deg) scale(${1.9 - 0.9 * eout((t - a) / 0.2)})`);
 const card = (el, t, a, b, top) => { el.style.top = top + "px"; return show(el, win(t, a, b, 0.22, 0.2), `translateY(${70 * (1 - back((t - a) / 0.45))}px) scale(${0.94 + 0.06 * eout((t - a) / 0.35)})`); };
 const mark = (el, t, a, d) => el.querySelectorAll("mark").forEach((m) => (m.style.backgroundSize = `${100 * clamp((t - a) / d)}% 100%`));
-const pulse = (x, y, t, a, col, R = 90) => { for (let i = 0; i < 3; i++) { const u = ((t - a) * 0.8 + i / 3) % 1; fx.globalAlpha *= 1; const s = fx.globalAlpha; fx.globalAlpha = s * (1 - u); fx.strokeStyle = col; fx.lineWidth = 6 * (1 - u) + 2; fx.beginPath(); fx.arc(x, y, 14 + R * u, 0, 7); fx.stroke(); fx.globalAlpha = s; } };
+const pulse = (x, y, t, a, col, R = 90) => { for (let i = 0; i < 3; i++) { const u = (Math.max(0, t - a) * 0.8 + i / 3) % 1; fx.globalAlpha *= 1; const s = fx.globalAlpha; fx.globalAlpha = s * (1 - u); fx.strokeStyle = col; fx.lineWidth = 6 * (1 - u) + 2; fx.beginPath(); fx.arc(x, y, 14 + R * u, 0, 7); fx.stroke(); fx.globalAlpha = s; } };
 
 function renderAt(t) {
   const L = g.layers, op = (n, v) => { L[n].mesh.material.opacity = v; L[n].mesh.visible = v > 0.003; };
