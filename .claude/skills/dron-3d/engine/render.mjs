@@ -9,7 +9,7 @@
 // Options: --from S --to S (part of the film, preview only)   --workers N
 import http from 'node:http';
 import { createRequire } from 'node:module';
-import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { cpus } from 'node:os';
 import path from 'node:path';
@@ -56,7 +56,7 @@ else {
   const PHONE = ['-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'];
 
   /** Render frames on several pages at once and feed them to ffmpeg in order. */
-  async function encode(pages, { layer, fps, from, to, args, file }) {
+  async function encode(pages, { layer, fps, from, to, args, file, at = (t) => t }) {
     const total = Math.round((to - from) * fps), codec = layer === 'captions' ? 'png' : 'mjpeg', began = Date.now();
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', codec, '-i', '-', ...args, file], { stdio: ['pipe', 'inherit', 'inherit'] });
     const closed = new Promise((ok, bad) => ff.on('close', (c) => (c ? bad(new Error(`ffmpeg exit ${c}`)) : ok())));
@@ -71,13 +71,18 @@ else {
           const key = await page.evaluate((x) => window.DRON.captionKey(x), t);
           if (key !== lastKey) { lastPng = await shoot(page, t, layer); lastKey = key; }
           ready.set(f, lastPng);
-        } else ready.set(f, await shoot(page, t, layer));
+        } else ready.set(f, await shoot(page, at(t), layer));
         await (chain = chain.then(flush));
       }
     }));
     ff.stdin.end(); await closed;
     console.log(`  ${layer}: ${total} frames in ${((Date.now() - began) / 1000).toFixed(0)}s`);
   }
+  /** Smooth map from film time to old picture time through [new, old] points; after the last point the picture runs at normal speed again. */
+  const warp = (pts) => {
+    const n = pts.length, rate = pts.slice(1).map((p, i) => (p[1] - pts[i][1]) / (p[0] - pts[i][0])), m = pts.map((_, i) => (i === 0 ? rate[0] : i === n - 1 ? 1 : 2 * rate[i - 1] * rate[i] / (rate[i - 1] + rate[i])));
+    return (t) => { if (t >= pts[n - 1][0]) return pts[n - 1][1] + t - pts[n - 1][0]; let i = 0; while (t > pts[i + 1][0]) i++; const [a, b] = [pts[i], pts[i + 1]], h = b[0] - a[0], k = (t - a[0]) / h, k2 = k * k, k3 = k2 * k; return (2 * k3 - 3 * k2 + 1) * a[1] + (k3 - 2 * k2 + k) * h * m[i] + (3 * k2 - 2 * k3) * b[1] + (k3 - k2) * h * m[i + 1]; };
+  };
   const openAll = (w) => Promise.all(Array.from({ length: opt('workers', Math.max(1, Math.min(4, cpus().length - 1))) }, () => open(w)));
   const probe = (file) => spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration', '-of', 'compact=p=0:nk=1', file], { encoding: 'utf8' }).stdout.trim().replace(/\n/g, '  ');
   const report = async (page) => {
@@ -90,15 +95,15 @@ else {
     console.log(found.length ? `${found.length} problem(s):\n  - ${found.join('\n  - ')}` : `check passed (${duration}s, ${captionCount} caption phrases)`);
     return found.length;
   };
-  const composite = (layerFile, name = '', sound = null) => {
+  const composite = (layerFile, name = '', sound = null, plate = `${OUT}/clean.mp4`) => {
     const file = `${OUT}/final${name}.mp4`;
-    run(['-i', `${OUT}/clean.mp4`, '-i', layerFile, ...(sound ? ['-i', sound] : []), '-filter_complex', '[1]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[c];[0][c]overlay=eof_action=pass:format=yuv420,format=yuv420p', '-map', sound ? '2:a' : '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+    run(['-i', plate, '-i', layerFile, ...(sound ? ['-i', sound] : []), '-filter_complex', '[1]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[c];[0][c]overlay=eof_action=pass:format=yuv420,format=yuv420p', '-map', sound ? '2:a' : '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
       '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', ...(sound ? ['-c:a', 'aac', '-b:a', '192k'] : ['-c:a', 'copy']), '-movflags', '+faststart', file]);
     const l = loudness(file);
     console.log(`final: ${file}\n  ${probe(file)}\n  ${l.lufs} LUFS, peak ${l.peak} dB`);
   };
-  const captionsLayer = async (name = '') => {
-    const page = await open(1080), duration = await page.evaluate('DRON.duration'), file = `${OUT}/captions${name}.mov`;
+  const captionsLayer = async (name = '', length = 0) => {
+    const page = await open(1080), duration = length || await page.evaluate('DRON.duration'), file = `${OUT}/captions${name}.mov`;
     await encode([page], { layer: 'captions', fps: 30, from: 0, to: duration, file, args: ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-vf', 'scale=out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'] });
     return file;
   };
@@ -129,9 +134,18 @@ else {
       const name = rest[0], voice = path.join(ROOT, 'assets', `voiceover-${name}.mp3`), dirV = path.join(OUT, `suara-${name}`);
       if (!/^[\w-]+$/.test(name ?? '') || !existsSync(voice) || !existsSync(path.join(ROOT, `captions-${name}.json`))) throw new Error('give the name of a voice made with suara.py');
       if (!existsSync(`${OUT}/clean.mp4`)) throw new Error('no renders/clean.mp4 yet: run final first');
-      const page = await open(270), { duration, sfx } = await page.evaluate('({ duration: DRON.duration, sfx: DRON.sfx })'); mkdirSync(dirV, { recursive: true });
+      const page = await open(270), film = await page.evaluate('({ duration: DRON.duration, sfx: DRON.sfx })'), planFile = path.join(ROOT, `suara-${name}.json`), pts = existsSync(planFile) ? JSON.parse(readFileSync(planFile, 'utf8')).stretch : null; mkdirSync(dirV, { recursive: true });
+      let { duration, sfx } = film, plate;
+      if (pts) { // the picture runs slower up to pts.at(-1): render only that part, then go on with the clean plate
+        const [end, old] = pts.at(-1), add = end - old, at = warp(pts), FADE = 0.5; if (Math.abs(add * 30 - Math.round(add * 30)) > 1e-6 || Math.abs(old * 30 - Math.round(old * 30)) > 1e-6) throw new Error('stretch must end on a whole frame (1/30 s)');
+        const when = (t) => { if (t >= old) return t + add; let a = 0, b = end; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (at(c) < t) a = c; else b = c; } return a; };
+        duration = +(duration + add).toFixed(3); sfx = sfx.map((s) => ({ ...s, ...(s.at === undefined ? {} : { at: when(s.at) }), ...(s.from === undefined ? {} : { from: when(s.from), to: when(s.to) }) }));
+        const part = `${dirV}/part.mp4`; plate = `${dirV}/plate.mp4`;
+        if (!rest.includes('--keep') || !existsSync(part)) await encode(await openAll(1080), { layer: 'clean', fps: 30, from: 0, to: end + FADE, at, file: part, args: [...PHONE, '-c:v', 'libx264', '-preset', 'medium', '-crf', '12'] });
+        run(['-i', part, '-i', `${OUT}/clean.mp4`, '-filter_complex', `[0:v]settb=1/30,setpts=N[a];[1:v]trim=start_frame=${Math.round(old * 30)},settb=1/30,setpts=N[b];[a][b]xfade=transition=fade:duration=${FADE}:offset=${end},format=yuv420p`, '-r', '30', '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', plate]);
+      }
       const length = +probe(voice).split('|').at(-1).trim().split(/\s+/).at(-1); if (length > duration + 0.05) throw new Error(`the voice is ${length}s but the film is ${duration}s`);
-      composite(await captionsLayer(`-${name}`), `-${name}`, mixAudio({ voice, cues: sfx, duration, dir: dirV }).file);
+      composite(await captionsLayer(`-${name}`, duration), `-${name}`, mixAudio({ voice, cues: sfx, duration, dir: dirV }).file, plate);
     } else throw new Error(`unknown mode ${mode}`);
   } catch (e) { console.error(String(e.message ?? e)); process.exitCode = 1; }
   await Promise.all(browsers.map((b) => b.close())); server.close();

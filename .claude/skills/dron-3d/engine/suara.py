@@ -7,11 +7,25 @@
 The new voice is cut at its own pauses and each piece is put where the picture needs it. Only pauses change, never speed or pitch.
 suara-<name>.json: [{ "from": s, "to": s, "at": s, "words": [["Kau", 0.0], "kena", ...] }, ...]
   from / to = the piece in the recording, at = its start in the film, words = the caption words it covers (time in the recording, or none to spread).
+Is the new voice too long for one part? Write { "stretch": [[0, 0], [6.2, 5], [14, 12]], "pieces": [...] }: [film time, old picture time]. The picture then runs a little
+slower there, only that part is rendered again, and everything after it moves later by the same amount (a whole number of frames). "at" is in the new film time.
 Captions keep the text and phrases of captions.json; captions-<name>.json only gets new times. captions.json still drives picture and effects.
 """
 import array, json, math, re, subprocess, sys
 root, name, rec = sys.argv[1:4]
 plan = json.load(open(f"{root}/suara-{name}.json", encoding="utf-8"))
+stretch = plan.get("stretch", []) if isinstance(plan, dict) else []
+plan = plan["pieces"] if isinstance(plan, dict) else plan
+
+
+def later(old):
+    """Old picture time -> about when it is seen in the new film."""
+    for (a, x), (b, y) in zip(stretch, stretch[1:]):
+        if old <= y:
+            return a + (old - x) * (b - a) / (y - x)
+    return old + (stretch[-1][0] - stretch[-1][1] if stretch else 0)
+
+
 caps = json.load(open(f"{root}/captions.json", encoding="utf-8"))
 norm = lambda w: re.sub(r"[^\w]", "", w.lower())
 weight = lambda w: max(1, len(re.findall(r"[aeiou]+", w.lower())))
@@ -41,7 +55,7 @@ shown = [w for c in caps for w in c["words"]]
 if [norm(w["text"]) for w in shown] != [w for w, _ in times]:
     bad = next((i for i, (x, y) in enumerate(zip(shown, times)) if norm(x["text"]) != y[0]), min(len(shown), len(times)))
     sys.exit(f"words differ from captions.json at word {bad + 1}: {[w['text'] for w in shown[bad:bad + 4]]} / {[w for w, _ in times[bad:bad + 4]]}")
-moved = [round(t - w["start"], 2) for w, (_, t) in zip(shown, times)]
+moved = [round(t - later(w["start"]), 2) for w, (_, t) in zip(shown, times)]
 n = 0
 for c in caps:
     for w in c["words"]:
