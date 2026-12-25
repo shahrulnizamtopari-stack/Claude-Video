@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Music, sound effects and final mix for the Kenyir dam film. Everything is synthesised here (no samples, no copyright);
+"""Music, sound effects and final mix for the Bukit Besi railway film. Everything is synthesised here (no samples, no copyright);
 only the voice is a recording. Output: renders/mix.wav (48 kHz stereo). All times are film seconds."""
 import os, re, subprocess, wave
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.makedirs(f"{R}/renders", exist_ok=True)
-js = open(f"{R}/assets/timing.js").read(); DUR = float(re.search(r"DUR = ([\d.]+)", js)[1]); LEAD = float(re.search(r"LEAD = ([\d.]+)", js)[1])
-PAUSES = [tuple(map(float, x)) for x in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(r"PAUSES = \[(.*?)\];", js)[1])]
+js = open(f"{R}/assets/timing.js").read(); LEAD = float(re.search(r"LEAD = ([\d.]+)", js)[1])
+PAUSES = [tuple(map(float, x)) for x in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(r"PAUSES = \[(.*?)\];", js)[1])]; DUR = round(LEAD + 59.96 + sum(d for _, d in PAUSES) + 3.3, 1)
 SR = 48000; N = int(SR * DUR); rng = np.random.default_rng(7)
 def bus(): return np.zeros((2, N))
 def put(b, y, t, g=1.0, pan=0.0):
@@ -28,8 +28,11 @@ def fade(y, a, r):
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 def curve(p): return np.interp(np.arange(N) / SR, [a for a, _ in p], [b for _, b in p])
 
-# ---------- music: B minor to D major, 88 BPM ----------
-BEAT = 60 / 88; BAR = 4 * BEAT; pad, bell, bass, drum, arp = bus(), bus(), bus(), bus(), bus()
+# film time of a voice second
+W = lambda o: LEAD + o + sum(d for t, d in PAUSES if o > t)
+RW0, RW1 = W(6.7) + 1.2, W(9.7) + .05
+# ---------- music: E minor to G major, 84 BPM (a train rolls at this pace) ----------
+BEAT = 60 / 84; BAR = 4 * BEAT; pad, bell, bass, drum, arp = bus(), bus(), bus(), bus(), bus()
 def padnote(m, d):
     t = T(d); y = np.zeros(len(t))
     for det in (-0.0035, 0.0, 0.004):
@@ -44,14 +47,14 @@ def pluck(m, d=0.5):
 def taiko(f=46, d=1.3, n=0.5):
     t = T(d); y = np.sin(2 * np.pi * (f * t + 2.4 * (1 - np.exp(-t * 22)))) * np.exp(-t * 4.2); k = int(0.06 * SR); y[:k] += filt(noise(0.06), None, 1800)[:k] * np.linspace(n, 0, k) * 2; return y
 # chapters: energy of each layer
-A = lambda t: next(v for e, v in [(11.3, "hook"), (18.0, "calm"), (26.0, "build"), (34.4, "climb"), (41.6, "storm"), (48.2, "trap"), (52.9, "raft"), (56.4, "safe"), (67.2, "open"), (72.4, "then"), (999, "end")] if t < e)
-LV = dict(hook=(.85, .6, .5, .55, .45), calm=(.75, .85, 0, 0, 0), build=(.8, .6, .7, .5, .35), climb=(.9, .7, 1, 1.05, .8), storm=(1.05, .25, 1.1, 1.1, .55), trap=(.95, .75, .15, .1, 0), raft=(.9, .6, .8, .6, .6), safe=(1, 1, .6, .4, .6), open=(1.05, 1, 1, 1.05, .9), then=(.9, 1, .3, .15, .4), end=(1.05, 1.1, .6, .5, .5))
-CH = [(47, [59, 62, 66]), (43, [59, 62, 67]), (50, [57, 62, 66]), (45, [57, 61, 64])]; MEL = [[78, None, 74, 76], [79, None, 78, 74], [81, None, 78, 76], [76, 73, None, 69]]
-START = 56.54 - 21 * BAR # a bar line falls exactly on "Tahun 1985"
+A = lambda t: next(v for e, v in [(RW0, "hook"), (18.2, "calm"), (22.0, "calm"), (32.0, "build"), (38.2, "warm"), (45.6, "open"), (52.3, "sad"), (58.3, "then"), (61.6, "calm"), (70.4, "open"), (999, "end")] if t < e)
+LV = dict(hook=(.8, .55, .7, .75, .5), calm=(.8, .8, .15, .12, 0), build=(.95, .7, .95, .95, .75), warm=(.9, 1, .6, .4, .6), open=(1.05, 1, 1, 1, .9), sad=(1, .7, .1, .05, 0), then=(1.05, .5, .5, .5, .1), end=(1.05, 1.1, .5, .4, .4))
+CH = [(40, [59, 64, 67]), (48, [60, 64, 67]), (43, [59, 62, 67]), (50, [57, 62, 66])]; MEL = [[76, None, 79, 78], [76, None, 74, 72], [74, None, 79, 83], [81, 78, None, 74]]
+LAND = W(52.53); START = LAND - 26 * BAR # a bar line falls exactly on "Lepas 55 tahun"
 START -= np.ceil(START / BAR) * BAR if START > 0 else 0
 b = 0
 while START + b * BAR < DUR:
-    t0 = START + b * BAR; c = (b - round((56.54 - START) / BAR) + 2) % 4; root, tri = CH[c]; a = LV[A(max(0, t0 + .05))]
+    t0 = START + b * BAR; c = (b - round((LAND - START) / BAR) + 2) % 4; root, tri = CH[c]; a = LV[A(max(0, t0 + .05))]
     for i, m in enumerate(tri + [tri[0] + 12]): put(pad, padnote(m, BAR + 1.1), t0, .036 * a[0], (-.6, .2, .6, -.2)[i])
     put(pad, padnote(root - 12, BAR + .8), t0, .055 * a[0])
     for i in range(4):
@@ -67,7 +70,7 @@ while START + b * BAR < DUR:
             if a[4]: put(arp, pluck(tri[(0, 1, 2, 1, 2, 0, 1, 2)[(i * 4 + s) % 8]] + (24 if s % 4 == 2 else 12)), t + s * BEAT / 4, .052 * a[4], np.sin(i * 4 + s) * .7)
     b += 1
 music = pad + bell + bass + drum + arp
-music *= curve([(0, .0), (.25, .75), (1.5, .75), (1.8, .5), (2.9, .5), (3.05, .95), (7.2, .95), (7.4, .28), (11.2, .3), (11.4, .85), (34.4, 1), (41.4, 1.05), (42.4, .7), (48, .8), (56.4, .9), (56.6, 1.1), (67, 1.1), (67.9, .85), (72.4, 1.05), (76.5, .95), (DUR, 0)])
+music *= curve([(0, 0), (.2, .7), (3.8, .7), (4.3, .25), (4.6, .95), (RW0 - .2, .95), (RW0, .3), (RW1 - .1, .25), (RW1 + .1, .8), (31, 1.05), (32.6, .8), (38.2, .95), (45, 1.05), (46, .8), (50.4, .75), (52.2, .5), (56.6, .8), (58.4, .9), (61, .7), (LAND - .1, .55), (LAND + .05, 1.15), (69, 1.05), (70.4, 1), (DUR - 1.4, .7), (DUR, 0)])
 
 # ---------- effects ----------
 fx, amb = bus(), bus()
@@ -84,67 +87,112 @@ def bird(f0=2300, k=3): # small forest whistles
     y = np.zeros(int(.9 * SR))
     for i in range(k): d = .13; t = T(d); f = f0 * (1 + .18 * np.sin(np.pi * t / d + i)) * (1 - .06 * i); n = fade(np.sin(2 * np.pi * np.cumsum(f) / SR), .02, .06); o = int(i * .2 * SR); y[o:o + len(n)] += n
     return y
-def trumpet(d=1.35, f=420): # elephant: a rising, rasping brass cry
-    t = T(d); u = t / d; fr = f * (1 + .75 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** .8) * (1 + .03 * np.sin(2 * np.pi * 27 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; y = sum(np.sin(ph * k + .8 * np.sin(2 * np.pi * 61 * t)) / k ** .75 for k in range(1, 10)); y = y * (1 + .35 * filt(noise(d), None, 90) * 6) + filt(noise(d), 800, 3800) * .5; return fade(filt(y, 380, 4200), .07, .35)
-def rumble_el(d=2.2): t = T(d); return fade(sum(np.sin(2 * np.pi * f * t * (1 + .01 * np.sin(5 * t))) * a for f, a in ((28, 1), (56, .7), (84, .4), (112, .2))) * (1 + .5 * np.sin(2 * np.pi * 14 * t)), .4, .8)
-def thunder(d=4.5): n = filt(noise(d), 28, 260); t = T(d); e = np.exp(-t * .9) * (1 + .8 * np.abs(filt(noise(d), None, 5)) * 60); y = n * np.clip(e, 0, 3); c = filt(noise(.3) * np.exp(-T(.3) * 14), 200, 5000); y[:len(c)] += c * .6; return fade(y, .003, 1.5)
-def outboard(d, f=92): t = T(d); w = 1 + .02 * np.sin(2 * np.pi * .7 * t); ph = np.cumsum(f * w) / SR; y = sum(np.sin(2 * np.pi * ph * k + k * k) / k ** .8 for k in range(1, 12)); return fade(filt(y * (1 + .3 * np.sin(2 * np.pi * ph / 2)) + filt(noise(d), 400, 2600) * .9, 70, 2600), .8, 1.2)
-def diesel(d, f=31): t = T(d); ph = np.cumsum(f * (1 + .1 * np.sin(2 * np.pi * .23 * t))) / SR; y = np.sign(np.sin(2 * np.pi * ph)) * .5 + sum(np.sin(2 * np.pi * ph * k) / k for k in range(1, 10)); return fade(filt(y + filt(noise(d), 60, 900) * 1.2, 45, 1100), 1, 1.2)
 def rocks(d=1.6): # a load of stone tipped out
     y = np.zeros(int(d * SR))
     for i in range(42): p = filt(noise(.06) * np.exp(-T(.06) * 60), 150, 1200 + 1500 * rng.random()); o = int((rng.random() ** 1.4) * (d - .1) * SR); y[o:o + len(p)] += p * rng.uniform(.3, 1)
     return y
-def bubbles(d=1.5):
-    y = np.zeros(int(d * SR))
-    for i in range(38): L = rng.uniform(.03, .09); t = T(L); f = rng.uniform(260, 900); p = np.sin(2 * np.pi * (f * t + f * 4 * t * t)) * np.exp(-t * 40); o = int((rng.random() ** 1.6) * (d - .1) * SR); y[o:o + len(p)] += p * rng.uniform(.3, 1)
+def chime(f=880, d=1.6): t = T(d); return sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * q) for r, a, q in ((1, 1, 3), (2.76, .4, 6), (5.4, .2, 10))) * np.minimum(1, t / .002)
+def whistle(d=1.6, f=520): # three-note steam whistle: breath plus slightly drifting reeds
+    t = T(d); rise = 1 - .16 * np.exp(-t * 9) - .05 * np.clip((t - d + .3) / .3, 0, 1); y = sum(a * np.sin(2 * np.pi * np.cumsum(f * m * k * rise * (1 + .004 * np.sin(2 * np.pi * 5.3 * t + m))) / SR) / k ** 1.5 for m, a in ((1, 1), (1.26, .8), (1.5, .7)) for k in (1, 2, 3)); return fade(y * (1 + .12 * filt(noise(d), None, 60) * 8) + filt(noise(d), 900, 5200) * .55, .06, .3)
+def chuff(g=1.0, dur=.2): t = T(dur); n = filt(noise(dur), 110, 2300) * np.exp(-t * 17) * np.minimum(1, t / .006); return (n + .6 * np.sin(2 * np.pi * 62 * t) * np.exp(-t * 22)) * g
+def engine(b, t0, t1, v, g=.4, pan=0.0, lv=lambda t: 1): # four beats per turn of the wheels, the first one stronger
+    t, k = t0, 0
+    while t < t1:
+        s = max(v(t), .01); per = max(2.95 / s / 2, .11)
+        if s > .35: put(b, chuff(1 if k % 4 == 0 else .72 + .12 * rng.random(), min(.34, .16 + per * .35)), t, g * lv(t), pan if np.isscalar(pan) else 0)
+        t += per if s > .35 else .1; k += 1
+def joints(b, t0, t1, v, g=.12, pan=.2): # wheels over the rail joints: click-clack, click-clack
+    t = t0
+    while t < t1:
+        s = max(v(t), .3)
+        for o, a in ((0, 1), (1.05 / s, .8)):
+            c = filt(noise(.07) * np.exp(-T(.07) * 60), 180, 3200) + .5 * clang(420 + 30 * rng.random(), .07); put(b, c, t + min(o, .4), g * a, pan)
+        t += 7.5 / s
+def hiss(d=1.6): return fade(filt(noise(d), 1700, 9500), .05, d * .7)
+def hammer(f=640): c = clang(f + rng.random() * 90, .7); n = filt(noise(.03), 800, 7000) * np.linspace(1, 0, int(.03 * SR)); c[:len(n)] += n * .8; return c
+def pickaxe(): y = filt(noise(.12) * np.exp(-T(.12) * 42), 160, 2400); c = clang(900 + rng.random() * 300, .12) * .18; return y + c
+def cluck(): 
+    y = np.zeros(int(.5 * SR))
+    for i in range(3): d = .07 + .05 * (i == 2); t = T(d); p = sum(np.sin(2 * np.pi * np.cumsum((430 + 260 * np.sin(np.pi * t / d)) * k) / SR) / k for k in (1, 2, 3, 4)); o = int(i * .14 * SR); y[o:o + len(p)] += fade(p, .01, .03)
     return y
+def prop(d, f=78): t = T(d); u = t / d; ph = np.cumsum(f * (1.12 - .2 * u)) / SR; y = sum(np.sin(2 * np.pi * ph * k * m + k) / k ** .75 for k in range(1, 12) for m in (1, 1.013)); return fade(filt(y + filt(noise(d), 120, 1600) * 1.4, 50, 2600) * np.exp(-((u - .42) / .26) ** 2), .3, .8)
+def diesel(d, f=27): t = T(d); ph = np.cumsum(f * (1 + .03 * np.sin(2 * np.pi * .4 * t))) / SR; y = np.sign(np.sin(2 * np.pi * ph)) * .5 + sum(np.sin(2 * np.pi * ph * k) / k for k in range(1, 10)); return fade(filt(y + filt(noise(d), 60, 900) * 1.2, 45, 1100), .8, 1)
+def electric(d): t = T(d); u = t / d; f = 340 + 190 * np.exp(-((u - .3) / .3) ** 2); y = sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k ** 1.4 for k in (1, 2, 3.02, 5)) * .22 + filt(noise(d), 180, 5200); return fade(y * np.exp(-((u - .28) / .22) ** 2), .2, 1)
 def count(t, d, n=16):
     for i in range(n): put(fx, tick(1900 + 40 * i), t + d * (1 - (1 - i / n) ** .4), .05, .1)
-# beds: lake water, the forest of 1978, rain, wind
-tt0 = T(DUR); lap = filt(noise(DUR), 160, 1000)[:N] * (1 + .5 * np.sin(2 * np.pi * .19 * tt0) * np.sin(2 * np.pi * .43 * tt0)); lap2 = filt(noise(DUR), 160, 1200)[:N] * (1 + .4 * np.sin(2 * np.pi * .23 * tt0 + 1))
-lv = curve([(0, 1), (1.4, 1), (1.75, 0), (7.35, 0), (7.6, .6), (9, .1), (13, .5), (15, 1), (17, .5), (19, .1), (23, .8), (25.6, .3), (27, 0), (35, 0), (38, .7), (42, .5), (48, .9), (55, .8), (57, .3), (62, .1), (67.6, .1), (68.2, 1), (79, .8), (DUR, 0)]) * .05; amb += np.stack([lap * lv, lap2 * lv])
-uw = np.stack([filt(noise(DUR), 35, 210)[:N] for _ in (0, 1)]) * curve([(0, 0), (1.55, 0), (1.75, 1), (7.2, 1), (7.45, 0), (DUR, 0)]) * .3; amb += uw
-cic = filt(noise(DUR), 3600, 6800)[:N] * (1 + .6 * np.sin(2 * np.pi * 31 * tt0)) * (.7 + .3 * np.sin(2 * np.pi * .21 * tt0)); cv = curve([(0, .25), (1.4, .25), (1.7, 0), (10.4, 0), (11.6, 1), (17.5, 1), (22, .5), (25, .1), (34, 0), (46, 0), (50, .45), (56, .4), (57, 0), (68, 0), (69, .4), (DUR, .3)]) * .0085; amb += np.stack([cic * cv, np.roll(cic, 900) * cv])
-rain = np.stack([filt(noise(DUR), 900, 9000)[:N] + .8 * filt(noise(DUR), 200, 1200)[:N] for _ in (0, 1)]) * curve([(0, 0), (34.9, 0), (36.4, 1), (42, 1), (44.4, .35), (47.5, .1), (49, 0), (DUR, 0)]) * .06; amb += rain
-wind = filt(noise(DUR), 150, 480)[:N] * curve([(0, 0), (8, 0), (9, .8), (11, .3), (30, .2), (33, .7), (37, 1.2), (41, 1), (44, .3), (56, .3), (58, .9), (63, 1), (66, .7), (67.5, 1.3), (68.2, 0), (DUR, .1)]) * .055; amb += wind
-for t, p, f in ((11.6, -.5, 2300), (12.9, .6, 1900), (14.4, .2, 2700), (16.2, -.7, 2100), (17.0, .5, 2500), (54.6, .5, 2300), (69.2, -.6, 2200), (72.0, .5, 2600), (74.6, -.3, 2100), (76.6, .6, 2400)): put(amb, bird(f, 2 + int(f) % 3), t, .03, p)
-put(fx, filt(noise(.9) * np.exp(-T(.9) * 6), 250, 5000), 1.55, .3); put(fx, bubbles(1.8), 1.7, .4); put(fx, bubbles(1.4), 4.6, .16); put(fx, whoosh(.9, 120, 900, .3), 1.5, .5)
-put(fx, whoosh(.6), 2.5, .45); put(fx, hit(2.2), 2.98, .8)                      # big title
-for i in range(26): put(fx, filt(noise(.035), 900 + rng.random() * 3000, 9000) * np.exp(-T(.035) * 40), 6.9 + i * .025 + rng.random() * .012, .3 * (1 - i / 40), rng.uniform(-.9, .9)) # slices
-rw = T(3.9); sp = np.interp(rw, [0, .9, 2.9, 3.9], [.3, 1, 1, .2]); put(fx, fade(np.sin(2 * np.pi * np.cumsum(300 + 1100 * sp + 260 * np.sin(2 * np.pi * np.cumsum(5 + 16 * sp) / SR)) / SR) * .3 + filt(noise(3.9), 700, 5200) * sp * .5, .25, .3), 7.3, .1)
-put(fx, boom(3.6, 40)[::-1], 7.6, .5); put(fx, filt(noise(1.6), 200, 4000) * np.linspace(1, 0, int(1.6 * SR)) ** 2, 7.35, .2); put(fx, hit(2.4), 11.3, .55)
-put(fx, whoosh(3.0, 300, 2600, .8), 18.3, .22); put(fx, tick(1800), 21.3, .2)
-put(amb, diesel(3.6), 22.6, .035, .5); put(amb, filt(noise(3.6), 120, 900) * np.hanning(int(3.6 * SR)), 22.4, .11)
-put(amb, diesel(9.2), 25.9, .075, -.2); put(amb, diesel(8.6, 37), 26.3, .055, .5)
-for t, p in ((26.5, .3), (28.3, -.4), (29.6, .5), (31.0, 0)): put(fx, rocks(), t, .42, p)
-for t, g in ((26.3, .45), (29.7, .5)): put(fx, hit(1.4), t, g)
-put(fx, whoosh(1.0, 200, 2600), 31.0, .4); put(fx, hit(2.6), 31.85, .75)
-for t, g, p in ((35.0, .35, -.6), (37.15, .8, .2), (39.0, .9, -.3), (41.1, .6, .5)): put(fx, thunder(), t + (.12 if g > .5 else 0), g, p)
-put(fx, boom(2.6, 38)[::-1], 38.3, .4); put(fx, hit(2.6), 40.87, .6)
-put(fx, trumpet(1.3, 410), 42.95, .035, -.4); put(fx, trumpet(1.5, 450), 45.6, .05, .3); put(fx, trumpet(1.0, 620), 46.9, .022, -.5); put(fx, rumble_el(), 43.6, .08); put(fx, rumble_el(), 47.6, .06)
-put(amb, outboard(6.6), 47.7, .035, .2); put(amb, outboard(6.0, 104), 47.2, .025, -.6)
-put(fx, tick(1500), 52.3, .15); put(fx, hit(1.8), 53.26, .4); put(fx, trumpet(1.6, 440), 54.75, .055, .1); put(fx, whoosh(1.3, 150, 2200, .8), 55.4, .35); put(fx, hit(3), 56.54, .95)
-put(fx, whoosh(1.6, 150, 2000, .7), 60.6, .25); put(fx, hit(2), 62.15, .45); put(fx, whoosh(1.5, 400, 4000, .8), 64.5, .16); put(fx, whoosh(1.5, 150, 3600, .8), 66.8, .55); put(fx, filt(noise(.7) * np.exp(-T(.7) * 7), 250, 3500), 68.05, .16)
-for i, t in enumerate(np.arange(68.4, 71.5, 2.417)): put(fx, filt(noise(.5) * np.hanning(int(.5 * SR)), 300, 2200), t, .12, .3)
-put(amb, outboard(6.4, 118), 70.0, .03, .3); put(fx, hit(3), 75.7, .3)
-W = lambda o: LEAD + o + sum(d for t, d in PAUSES if o > t)
-for v, d, n in ((16.6, 1, 16), (27.85, 1, 16), (29.95, 1, 16), (49.52, .8, 13), (51.9, 1, 14), (57.42, 1, 18), (59.52, 1, 16)): count(W(v), d, n)
-count(49.2, 1, 16)
+tt0 = T(DUR); swell = lambda f, p=0: .5 + .5 * np.sin(2 * np.pi * f * tt0 + p)
+def bed(lo, hi, g, pts, mod=None):
+    for ch in (0, 1): y = filt(noise(DUR), lo, hi)[:N]; amb[ch] += y * (mod if mod is not None else 1) * curve(pts) * g
+# ---- places: forest, river, sea, wind, evening insects ----
+cic = 1 + .6 * np.sin(2 * np.pi * 31 * tt0)
+bed(3600, 6800, .0085, [(0, .5), (8.4, .5), (9.1, 0), (17.2, 0), (18, .9), (22, .9), (25, .2), (26, 0), (32.4, 0), (33, .6), (37.4, .6), (38.2, .2), (40, .5), (46, .3), (50, .2), (57, .3), (58.4, 1), (60.2, 1), (60.6, 0), (61.6, 0), (62.2, .7), (DUR, .4)], cic * (.7 + .3 * swell(.21)))
+bed(4300, 5200, .012, [(0, 0), (39.6, 0), (40.4, 1), (45.6, .6), (46.3, 0), (50, 0), (50.5, .9), (52, 1), (52.6, 0), (DUR, 0)], .4 + .6 * (np.sin(2 * np.pi * 14 * tt0) > 0))
+bed(160, 1100, .05, [(0, 0), (18.2, 0), (18.9, 1), (21.7, 1), (22.3, 0), (DUR, 0)], 1 + .5 * swell(.31) * swell(.47, 1))
+bed(120, 900, .085, [(0, 0), (27, 0), (27.9, 1), (29.6, .9), (30.4, 0), (DUR, 0)], .4 + .9 * swell(.24))
+bed(150, 480, .055, [(0, .15), (10.6, .2), (11.2, 1), (12, .8), (16.6, .7), (17.5, 1.2), (18.4, .2), (24.6, .3), (26, 1.2), (28, .4), (30.4, 1.1), (32.4, .1), (37.5, .4), (38.4, .1), (45.4, .5), (46, .8), (50, .8), (56.6, 1), (58, 1.3), (59, .2), (62, .2), (DUR, .2)])
+bed(38, 230, .16, [(0, 0), (9, 0), (9.25, 1), (10.15, 1), (10.35, 0), (60.3, 0), (60.6, 1), (61.4, 1), (61.7, 0), (DUR, 0)])
+for t, p, f in ((.5, -.6, 2300), (7.6, .6, 2100), (18.4, .4, 1900), (20.9, -.5, 2500), (22.6, .3, 2700), (33.2, -.7, 2300), (36.6, .6, 2100), (58.8, -.5, 2400), (59.8, .5, 2000), (62.5, .4, 2600), (70.9, -.5, 2200), (71.9, .5, 2500)): put(amb, bird(f, 2 + int(f) % 3), t, .03, p)
+# ---- 1. the train leaves the tunnel ----
+hall = np.stack([filt(noise(1.5), 90, 2600) * np.exp(-T(1.5) * 3.4) for _ in (0, 1)]); hall /= np.sqrt((hall ** 2).sum(1, keepdims=True)); tr = bus(); v0 = lambda t: 10.4
+near = lambda t: np.interp(t, [0, .8, 2.6, 4, 6, 8.2], [.45, .7, 1, .85, .5, .3]); engine(tr, -.05, RW0, v0, .62, -.1, near); joints(tr, 1.4, RW0, v0, .17, .25)
+tun = np.stack([fftconvolve(tr[c], hall[c])[:N] for c in (0, 1)]) * curve([(0, 1), (1.2, .8), (2.4, .15), (3, 0), (DUR, 0)]); fx += tr * curve([(0, .55), (1.4, .8), (2.4, 1), (4.2, 1), (4.8, .6), (RW0, .45), (DUR, .45)]) + tun * .9
+fx += np.stack([filt(noise(DUR), 60, 420)[:N] for _ in (0, 1)]) * curve([(0, .5), (2.4, 1), (4.2, .8), (RW0, .3), (RW0 + .05, 0), (DUR, 0)]) * .12
+put(fx, whistle(1.15), .22, .085, -.1); put(fx, whistle(.5, 520), 1.55, .05, 0); put(fx, hiss(1.8), 2.3, .07, .35)
+put(fx, whoosh(.6), 4.2, .45); put(fx, hit(2.2), 4.7, .85)
+for i in range(26): put(fx, filt(noise(.035), 900 + rng.random() * 3000, 9000) * np.exp(-T(.035) * 40), 7.8 + i * .025 + rng.random() * .012, .3 * (1 - i / 40), rng.uniform(-.9, .9))
+rd = RW1 - RW0; rw = T(rd); sp = np.interp(rw, [0, .7, rd - .8, rd], [.3, 1, 1, .2]); put(fx, fade(np.sin(2 * np.pi * np.cumsum(300 + 1100 * sp + 260 * np.sin(2 * np.pi * np.cumsum(5 + 16 * sp) / SR)) / SR) * .3 + filt(noise(rd)[:len(rw)], 700, 5200) * sp * .5, .25, .3), RW0, .1)
+i0, i1 = int(.6 * SR), int(3.0 * SR); put(fx, fade(tr[0, i0:i1][::-1], .05, .4), RW0 - .05, .55); put(fx, boom(3.0, 40)[::-1], RW0, .5); put(fx, hit(2.4), RW1, .55)
+# ---- 2. 1927: picks on the red hill ----
+for i in range(46): t = 12.2 + i * .096 + rng.random() * .07; put(fx, pickaxe(), t, .22 * rng.uniform(.4, 1) * np.interp(t, [12.2, 13.4, 16, 16.6], [.4, 1, 1, .2]), rng.uniform(-.8, .8))
+put(fx, rocks(1.3), 13.7, .2, .5); put(fx, rocks(1.2), 15.2, .18, -.5); put(fx, whoosh(1.6, 150, 2600, .6), 16.35, .4)
+# ---- 3. the boat on the sand ----
+for t in (19.0, 20.2, 21.3): y = filt(noise(.9), 140, 700) * np.hanning(int(.9 * SR)); put(fx, y, t, .14, .2); put(fx, filt(noise(.5) * np.hanning(int(.5 * SR)), 300, 2400), t + .4, .1, -.2)
+# ---- 4. rails, rock, sea ----
+put(fx, whoosh(1.0, 200, 2800), 21.7, .35)
+for i in range(16): put(fx, hammer(560 if i % 2 else 700), 22.55 + i * .115 + rng.random() * .02, .13, -.5 if i % 2 else .5)
+put(fx, hit(2.8), 23.72, .95); put(fx, filt(noise(2.2) * np.exp(-T(2.2) * 2.4), 60, 1500), 23.72, .6); put(fx, rocks(1.8), 23.9, .45, .2); put(fx, hit(1.2), 24.35, .4)
+put(fx, whoosh(3.0, 250, 3200, .55), 24.7, .4); put(fx, chime(660, 2), 24.65, .04)
+put(fx, horn(2.3), 28.0, .13, .1); put(fx, rocks(2.0), 27.9, .16, -.2)
+y = whoosh(2.2, 250, 3000, .5); put(fx, y, 30.3, .35)
+for i in range(13): put(fx, chime([659, 784, 988, 1175][i % 4] * (1 if i < 8 else 2), .9), 29.95 + i * .125, .035, -.6 + i * .1)
+# ---- 5. the free ride ----
+vk = lambda t: 17 if t < 31.6 else 38 * 1.9 / 3.9 * max(1 - (t - 31.6) / 3.9, 0) ** .9; engine(fx, 32.3, 35.5, vk, .5, .2); joints(fx, 32.5, 35.2, vk, .16, .3); put(fx, whistle(.8), 32.45, .06, .2); put(fx, hiss(2.0), 35.3, .08, .3); put(fx, filt(noise(1.1), 1900, 4200) * np.hanning(int(1.1 * SR)), 34.5, .07, .2)
+for t, p in ((33.6, -.5), (35.0, -.2), (36.2, -.6), (37.0, .1)): put(fx, cluck(), t, .035, p)
+put(fx, whoosh(1.2, 150, 2600, .5), 37.4, .38)
+# ---- 6. the town ----
+engine(fx, 38.7, 40.2, lambda t: 2.6, .16, .3); put(fx, hiss(1.5), 38.9, .05, .3); put(fx, hit(2), W(33.48), .5)
+for i in range(18): put(fx, tick(1500 + 90 * (i % 7)), 39.95 + i * .075 + rng.random() * .03, .07, rng.uniform(-.8, .8))
+put(fx, prop(3.9), 41.75, .2, .1)
+# ---- 7. the mine runs dry ----
+put(fx, whoosh(1.3, 120, 1500, .5), 45.3, .35); put(amb, diesel(4.6), 45.9, .075, .15); put(fx, boom(3, 34), W(39.43), .4); put(fx, hit(2.4), W(43.7), .55)
+for i in range(22): put(fx, filt(noise(.025), 700, 5000) * np.linspace(1, 0, int(.025 * SR)), 50.35 + i * .08 + rng.random() * .03, .16 * (1 - i / 34), rng.uniform(-.8, .8))
+put(fx, boom(2.6, 30), 52.1, .5)
+for i in range(70): put(fx, filt(noise(.07) * np.exp(-T(.07) * 45), 220, 2600), 52.3 + rng.random() * 2.7, .06, rng.uniform(-.8, .8))
+for t, f in ((54.95, 300), (55.35, 360), (55.75, 280), (56.1, 330)): put(fx, clang(f, 1.6), t, .17, rng.uniform(-.4, .4)); put(fx, filt(noise(.5), 400, 3200) * np.hanning(int(.5 * SR)), t - .2, .1)
+# ---- 8. forest, tunnel, today ----
+put(fx, whoosh(2.2, 150, 2600, .6), 56.4, .45); put(fx, boom(2.0, 40)[::-1], 56.6, .3)
+for t in (59.0, 59.45, 59.9, 60.35, 60.8, 61.2): put(fx, filt(noise(.1) * np.exp(-T(.1) * 32), 160, 1500), t, .12)
+put(fx, whoosh(1.4, 200, 4000, .8), 61.0, .4); put(fx, boom(1.8, 40)[::-1], LAND - 1.8, .35); put(fx, hit(3), LAND, .95)
+put(fx, electric(4.6), 64.3, .34, .1)
+for i in range(12): put(fx, filt(noise(.06) * np.exp(-T(.06) * 60), 150, 1500), 65.3 + i * .19, .16, .1)
+gh = bus(); engine(gh, W(56.4), DUR - 1.2, lambda t: 9 * np.exp(-(t - W(56.4)) / 9) + 2.2, .3, -.3); put(gh, whistle(1.7, 494), W(56.4) + .15, .1, -.35); put(gh, whistle(1.5, 494), 70.15, .07, -.3); fx += .45 * gh + .75 * np.stack([fftconvolve(gh[c], hall[c])[:N] for c in (0, 1)]) # the old engine, far away
+put(fx, hit(2.6), 69.5, .4)
+for v, d, n in ((22.7, 1, 16), (26.8, .7, 13), (46.02, 1, 18), (52.7, .9, 16)): count(W(v), d, n)
 
 # ---------- space: one soft hall ----------
 ir = np.stack([filt(noise(2.4), 200, 5200) * np.exp(-T(2.4) * 2.6) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
 wet = lambda x: np.stack([fftconvolve(x[c], ir[c])[:N] for c in (0, 1)])
-music = music + .3 * wet(pad + bell * 1.6 + arp + drum * .4) * (np.abs(curve([(0, 1), (75, 1), (DUR, 0)]))); fx = fx + .16 * wet(fx)
+music = music + .3 * wet(pad + bell * 1.6 + arp + drum * .4) * (np.abs(curve([(0, 1), (DUR - 2, 1), (DUR, 0)]))); fx = fx + .16 * wet(fx)
 # ---------- voice: only silence is added, never stretched ----------
 with wave.open(f"{R}/assets/voiceover.wav") as f: v = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float) / 32768; vr = f.getframerate(); assert f.getnchannels() == 1
 v = resample_poly(v, SR, vr); v = filt(v, 75); v = v + .22 * filt(v, 3000); parts, last = [np.zeros(int(LEAD * SR))], 0
 for t, d in PAUSES: i = int(t * SR); parts += [fade(v[last:i], .004, .004), np.zeros(int(d * SR))]; last = i
-vo = np.concatenate(parts + [v[last:]]); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
+vo = np.concatenate(parts + [fade(v[last:], .004, .03)]); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 env = np.sqrt(fftconvolve(vo ** 2, np.ones(int(.03 * SR)) / (.03 * SR), "same").clip(0)); g = np.where(env > .12, (.12 / env.clip(1e-6)) ** .35, 1); vo *= fftconvolve(g, np.ones(480) / 480, "same") # gentle compression
 sp = np.sqrt((vo ** 2)[env > .02].mean()); vo *= .135 / sp
 k = np.ones(int(.28 * SR)) / int(.28 * SR); talk = fftconvolve((env > .012).astype(float), k, "same").clip(0, 1); duck = 1 - .52 * talk; duckfx = 1 - .3 * talk
 music *= .085 / np.sqrt((music ** 2).mean()); mix = music * duck + (fx * .5 + amb) * duckfx + vo
-mix = np.stack([filt(m, 28) for m in mix]); np.save("/dev/null", 0) if False else None
+mix = np.stack([filt(m, 28) for m in mix]);
 raw = f"{R}/renders/raw.wav"
 def save(p, y):
     with wave.open(p, "wb") as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(y, -1, 1).T * 32767).astype("<i2").tobytes())
