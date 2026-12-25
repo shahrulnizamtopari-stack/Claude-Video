@@ -17,12 +17,13 @@ const ST = [ // [in, out, count(u)->text, label, detail, source, medium-size?]
   [w(16.6), w(20.35), (u) => f0(400 * u) + " MW", "kuasa elektrik", "Air jatuh, pusing empat turbin.", "Wikipedia, SMEC", 1],
   [w(27.85), w(29.78), (u) => (15.2 * u).toFixed(1) + " juta m³", "batu dan tanah", "Lebih kurang 6,000 kolam renang Olimpik.", "Wikipedia", 1],
   [w(29.95), w(32.9), (u) => f0(150 * u) + " m", "tinggi empangan", "Lebih kurang bangunan 40 tingkat.", "Wikipedia"],
-  [w(48.5), w(49.42), (u) => f0(2 * u) + " bulan", "operasi menyelamat", "Rakit 40 × 40 kaki, atas tong minyak.", "Veteran Jurutera Tentera (MACVA)", 1],
+  [49.2, 52.1, (u) => `${f0(40 * u)} × ${f0(40 * u)} kaki`, "rakit gajah", "Papan atas tong minyak, ditolak bot.", "Veteran Jurutera Tentera (MACVA)", 1],
+  [w(48.5), w(49.42), (u) => f0(2 * u) + " bulan", "operasi menyelamat", "", "Veteran Jurutera Tentera (MACVA)", 1],
   [w(49.52), w(51.7), (u) => f0(13 * u) + " ekor", "gajah selamat", "", "Veteran Jurutera Tentera (MACVA)", 1],
   [w(51.9), w(54.2), (u) => f0(800 * u) + " m", "panjang empangan", "", "Wikipedia"],
   [w(57.42), w(59.35), (u) => f0(340 * u), "pulau", "Semuanya puncak bukit dulu.", "Wikipedia, UMT"],
   [w(59.52), w(61.9), (u) => f0(370 * u) + " km²", "luas tasik", "Garis putih: pulau Singapura,<br>pada skala yang sama.", "Wikipedia, SMEC", 1],
-  [75.7, 99, () => "2026", "Tasik Kenyir<br>Hulu Terengganu", "", "Dibina semula dalam 3D dari data ketinggian, gambar dan rekod.<br>Urutan binaan dan sebahagian tarikh ialah anggaran.", 1],
+  [75.7, 99, () => "2026", "Tasik Kenyir<br>Hulu Terengganu", "", "Dibina semula dalam 3D dari data ketinggian, gambar<br>dan rekod. Urutan binaan dan sebahagian tarikh<br>ialah anggaran.", 1],
 ];
 const TITLE = `<div class="ti"><span style="font-size:104px;letter-spacing:-3px;margin-bottom:18px">MACAM MANA</span><span style="font-size:170px;letter-spacing:-8px">EMPANGAN</span><span style="font-size:246px;letter-spacing:-11px;margin-top:6px">KENYIR</span><span style="font-size:150px;letter-spacing:-6px;margin-top:14px">DIBINA?</span></div>`;
 const NS = 17, tt = $("#tt"); for (let i = 0; i < NS; i++) { const d = document.createElement("div"); d.className = "slice"; d.innerHTML = TITLE; const y0 = 540 + i * 50, y1 = y0 + 50; d.style.clipPath = `inset(${y0}px -400px ${1920 - y1}px -400px)`; tt.append(d); }

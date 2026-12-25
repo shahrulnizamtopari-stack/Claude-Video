@@ -129,6 +129,7 @@ for i, t in enumerate(np.arange(68.4, 71.5, 2.417)): put(fx, filt(noise(.5) * np
 put(amb, outboard(6.4, 118), 70.0, .03, .3); put(fx, hit(3), 75.7, .3)
 W = lambda o: LEAD + o + sum(d for t, d in PAUSES if o > t)
 for v, d, n in ((16.6, 1, 16), (27.85, 1, 16), (29.95, 1, 16), (49.52, .8, 13), (51.9, 1, 14), (57.42, 1, 18), (59.52, 1, 16)): count(W(v), d, n)
+count(49.2, 1, 16)
 
 # ---------- space: one soft hall ----------
 ir = np.stack([filt(noise(2.4), 200, 5200) * np.exp(-T(2.4) * 2.6) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
