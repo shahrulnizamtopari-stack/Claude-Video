@@ -96,3 +96,9 @@ beat, motor hum while the leaves move, ship horn, ticks under counting numbers.
 - When the camera pans between two objects, pull back so both stay in frame.
 - Moving instanced meshes need `frustumCulled = false`.
 - JPEG frames are full range: convert explicitly to bt709 limited range or the colours shift.
+- Sliced title: once the slices are home, show **one** unsliced copy, or the shadow of each slice draws a hairline across the letters.
+- After the final plate, scan for one-frame flashes (mean difference between neighbouring frames against the local median). It found a cloud
+  flicker on the exact frame where the rewind ends (`t > end` against `t >= end`). Re-render only the bad frames: delete them and run
+  `render.mjs` again.
+- Offsets used only in the rewind (water time) must be zero at both ends.
+- Grain makes files big (about 160 MB). `renders/*-upload.mp4` capped at 9 Mbit/s is the one to post.

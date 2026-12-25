@@ -64,7 +64,7 @@ export async function createWorld(W, H, opt = {}) {
       vec3 river = vec3(0.05, 0.118, 0.092), sea = vec3(0.016, 0.088, 0.112); float out2 = smoothstep(420.0, 1500.0, p.x - p.y * 0.1); vec3 body = mix(river, sea, out2); body = mix(body, vec3(0.17, 0.2, 0.13), smoothstep(0.02, 0.55, sh) * 0.75); body *= 0.86 + 0.3 * vn(p * 0.011 + 7.0);
       float spec = pow(max(dot(reflect(v, n), sunDir), 0.0), 240.0) * 5.0 * smoothstep(1800.0, 100.0, D);
       vec3 c = body * (0.92 + 3.4 * dot(n.xz, sunDir.xz) + 0.5 * length(n.xz)) * (1.0 - F) + R * F + vec3(1.0, 0.9, 0.72) * spec;
-      float fo = isl * max(0.0, 1.0 - min(isle(p, vec2(2.0, 39.2)), isle(p, vec2(2.0, -39.2))) / 1.7) * smoothstep(0.35, 0.75, vn(p * 1.3 + time * 0.35)); fo = max(fo, smoothstep(0.4, 0.62, sh) * smoothstep(0.5, 0.8, vn(p * 0.6 + time * 0.12)) * 0.4);
+      float id = min(isle(p, vec2(2.0, 39.2)), isle(p, vec2(2.0, -39.2))); float fo = isl * step(-0.6, id) * max(0.0, 1.0 - id / 1.7) * smoothstep(0.35, 0.75, vn(p * 1.3 + time * 0.35)); fo = max(fo, smoothstep(0.4, 0.62, sh) * smoothstep(0.5, 0.8, vn(p * 0.6 + time * 0.12)) * 0.4);
       c = mix(c, vec3(0.86, 0.88, 0.84), clamp(max(wk * 0.92, fo * 0.75), 0.0, 1.0));
       gl_FragColor = vec4(mix(c, hazeColor(v), hazeAmt(cameraPosition, vW)), 1.0); }` })); scene.add(water); water.frustumCulled = false;
 
