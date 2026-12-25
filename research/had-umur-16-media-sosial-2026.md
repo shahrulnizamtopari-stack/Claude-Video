@@ -1,0 +1,11 @@
+# Had umur 16, media sosial (semakan 25 Dis 2026)
+- ✅ Mulai 1 Jan 2027, bawah 16 tak dibenarkan daftar akaun BAHARU di TikTok, Facebook, Instagram, YouTube (kenyataan bersama 24 Dis; FAQ MCMC via Malay Mail, SoyaCincau BM, Sinar Harian)
+- ✅ Akaun sedia ada disemak berperingkat, sasaran siap 31 Mac 2027. BUKAN semua ditutup 1 Jan. Disahkan bawah 16: "boleh" dinyahaktifkan (Malay Mail)
+- ✅ Sahkan umur hanya jika platform minta (FAQ MCMC via Malay Mail, ProductNation)
+- ✅ Kaedah semakan berbeza ikut platform (Fahmi, Malay Mail 19 Dis)
+- ⚠️ Kod Perlindungan Kanak-Kanak berkuat kuasa 1 Jun 2026; semakan umur di 4 platform bermula 1 Jan 2027. Jangan kata "undang-undang baru".
+- ⚠️ MyKad / pasport / sijil lahir: laporan lama (Sep-Nov). Belum disahkan untuk Januari.
+- ⚠️ Tempoh sebulan muat turun data: laporan Jun dan Sep sahaja, tak disebut Dis. Jangan janjikan tempoh.
+- ⚠️ Ibu bapa tak didenda (MissLobang, petik FAQ S24). Penalti platform sehingga RM10 juta.
+- ❌ Belum diketahui: cara rayuan, akaun kembali bila cukup 16. Panduan penuh MCMC dijanji 1 Jan: SEMAK SEMULA sebelum render.
+- Penipuan pautan palsu: tiada kes dilaporkan lagi. Bawa sebagai nasihat, bukan fakta.
