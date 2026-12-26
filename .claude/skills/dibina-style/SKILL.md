@@ -228,4 +228,5 @@ Lessons:
 - Faint vertical stripes in the right half of smooth surfaces: the half-size contact-shadow pass sampled depth exactly on the edge between two pixels. Fixed in `terowong-video/assets/world.js` (`u0`, pixel centre). Older films still have the old line; copy the new one when starting from them.
 - White slivers on far hills: gaps between height grids of different detail. Fixed with skirts (separate mesh, no shadow) in `terrain.js`.
 - Camera below the ground for one frame during a fast dive: measure camera height above ground over the whole shot, not only at the ends.
+- Only one waiting job may run `tools/final.sh`. Two at once write the same files and both videos come out broken. Always check the frame count of the finished MP4.
 - Opening a mountain: let the near half sink away with the rock wall already behind it. Cutting it out in one go leaves a white hole at the edge.
