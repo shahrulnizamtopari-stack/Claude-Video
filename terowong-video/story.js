@@ -30,6 +30,8 @@ const passAt = (t) => -26 + (t - T.train) * 42;
 // 3. CAMERA
 const B = box3, tun = (x0, x1, z1 = 1) => B(x0, x1, -4.3, 4.3, -4, z1);
 const HOOK = { see: B(-16, 58, 84, 134, -48, 0), turn: 42, tilt: 7, fill: 1, lens: 0.5 };
+// the wheels let go: back off along the train, still looking at it
+const trainShot = (t) => { const [x, y] = onRamp(climbAt(t) + WHEEL[0] - 4, 1.8), w = t < T.slip - 0.3 ? 6 : 13; return { t, see: B(x - w, x + w, y - w * 0.5, y + w * 0.5, RAMP.z - 1, RAMP.z + 1), turn: 38, tilt: 6, fill: 1, min: 5 }; };
 const wheelShot = (t, extra) => { const [x, y] = onRamp(climbAt(t) + WHEEL[0], 0.45); return { t, see: B(x - 0.72, x + 0.72, y - 0.62, y + 0.62, RAMP.z + 0.85, RAMP.z + 0.9), turn: 22, tilt: 5, fill: 1, min: 3.6, lens: 0.8, ...extra }; };
 drone([
   { t: 0, ...HOOK },
@@ -41,6 +43,7 @@ drone([
   { t: T.why - 0.35, see: B(LEFT, RIGHT, -8, 112, 0, 0), turn: 34, tilt: 7, fill: 1 },
   { t: T.climb + 0.35, see: B(-120, -52, 8, 48, -7, 0), turn: 34, tilt: 9, fill: 1 },
   wheelShot(9.45), wheelShot(T.rail + 0.2, { turn: 30 }), wheelShot(STALL + 0.45, { turn: 38, tilt: 6 }),
+  trainShot(STALL + 0.95), trainShot(T.slip - 0.15),
   { t: T.slip + 0.1, see: B(-112, -52, 12, 48, -7, 0), turn: 38, tilt: 7, fill: 1 },
   { t: T.pierce - 0.2, see: B(LEFT, RIGHT, -8, 112, 0, 0), turn: 26, tilt: 7, fill: 1 },
   { t: T.deep, see: B(-52, 62, -8, 118, 0, 6), turn: 16, tilt: 6, fill: 1 },

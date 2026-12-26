@@ -97,6 +97,7 @@ Voice too long for one part (long sentences early on)? Add `stretch`: that part 
    **As real as possible (`terowong-video/`, "maximum realism"):** photographed materials instead of painted ones, from `engine/foto.js`: `foto(tex, {size, second, bump})` for rock, soil,
    gravel and concrete, `hutan(...)` for a forest of photographed trees (24 angles), `daratan(...)` + `fotoHeights(...)` for ground with real terrain heights (then `world({ terrain: false })`), and a
    photographed sky: pass a mood object with `sky: { map, sunAt, gain }`. `mist` (amount, top, fall, clear) adds drifting cloud. Use CC0 pictures only and list them in the film's `SUMBER.md`.
+   Changed only one moment after the final? `final --patch 10-16` renders those seconds again and rebuilds the film.
    A shot may set `min` (closest distance, default 8) for a close-up, and `film3d({ light: (t) => sunAt(x, y, z, power) })` moves the sun as years pass. Two traps: fog hides wide shots, so let it
    move back with the camera (`air(d)` in `gunung.js`); and an open `pit` changes the floor under the camera, so run `check`, which reports a camera that jumps.
    **Tunnels, caves and machines underground (`mrt-video/`):** its own section wall (soil over limestone) with `CAVES` that open one by one, hold water, and fill up (`fillU`: level, tone, hot);

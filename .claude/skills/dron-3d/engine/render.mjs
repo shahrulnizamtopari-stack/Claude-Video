@@ -7,9 +7,10 @@
 // node render.mjs <project> voice <name>          same picture with a second voice made by suara.py -> renders/final-<name>.mp4
 // node render.mjs <project> serve                 live preview in a browser (click to play)
 // Options: --from S --to S (part of the film, preview only)   --workers N
+//          final --patch S-E: render only seconds S to E again and put them into the existing clean.mp4 (same length, same sound cues)
 import http from 'node:http';
 import { createRequire } from 'node:module';
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { renameSync, createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { cpus } from 'node:os';
 import path from 'node:path';
@@ -117,6 +118,13 @@ else {
       const cols = Math.min(6, files.length), rows = Math.ceil(files.length / cols);
       run([...files.flatMap((f) => ['-i', f]), '-filter_complex', files.map((_, i) => `[${i}]scale=300:-2[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') + `concat=n=${files.length},tile=${cols}x${rows}:padding=6`, '-frames:v', '1', '-update', '1', `${OUT}/sheet.jpg`]);
       console.log(`${files.length} stills, sheet: ${OUT}/sheet.jpg`);
+    } else if (mode === 'final' && rest.includes('--patch')) {
+      const [a, b] = (rest[rest.indexOf('--patch') + 1] ?? '').split('-').map((x) => Math.round(+x * 30)), clean = `${OUT}/clean.mp4`, part = `${OUT}/patch.mp4`, next = `${OUT}/clean-new.mp4`;
+      if (!(b > a) || !existsSync(clean)) throw new Error('use --patch 10.5-17.5, after a full final');
+      const pages = await openAll(1080); if (await report(pages[0]) && !rest.includes('--force')) throw new Error('fix the problems above, or add --force if they are intended');
+      await encode(pages, { layer: 'clean', fps: 30, from: a / 30, to: b / 30, file: part, args: [...PHONE, '-c:v', 'libx264', '-preset', 'medium', '-crf', '12'] });
+      run(['-i', clean, '-i', part, '-filter_complex', `[0:v]split[x][y];[x]trim=end_frame=${a},setpts=N/30/TB[p];[1:v]setpts=N/30/TB[q];[y]trim=start_frame=${b},setpts=N/30/TB[r];[p][q][r]concat=n=3:v=1,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a', '-r', '30', ...PHONE.slice(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-c:a', 'copy', '-movflags', '+faststart', next]);
+      renameSync(next, clean); composite(await captionsLayer());
     } else if (mode === 'preview' || mode === 'final') {
       const final = mode === 'final', pages = await openAll(final ? 1080 : 540);
       const bad = await report(pages[0]);
