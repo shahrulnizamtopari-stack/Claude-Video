@@ -1,0 +1,11 @@
+// Weathered paint and steel. Colours come from vertex colours; dirt, rust streaks and salt are worked out from the object's own position.
+import { THREE } from "./util.js"; import { patch, NOISE } from "./gl.js";
+const OP = { vPars: "varying vec3 vOp, vOn;", vPos: "vOp = position; vOn = normal;" };
+const DIRT = (rust, grime) => `{ vec3 q = vOp; vec3 an = abs(vOn); vec2 w = an.y > 0.6 ? q.xz : vec2(q.x + q.z, q.y); float a = vn(w * 0.35), b = vn(w * 1.7 + 5.0), c = vn(w * 9.0); float st = vn(vec2((q.x + q.z) * 2.6, q.y * 0.16 + 3.0)) * step(an.y, 0.6); diffuseColor.rgb *= 0.80 + 0.22 * a + 0.12 * b + 0.10 * c; float r = smoothstep(0.62, 0.86, st * 0.62 + b * 0.38 + c * 0.12) * ${rust.toFixed(2)}; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.085, 0.035) * (0.6 + 0.7 * c), r); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.10, 0.095, 0.085), ${grime.toFixed(2)} * smoothstep(0.45, 0.9, a * 0.5 + st * 0.5)); }`;
+export function makeMats() {
+  const mk = (key, rust, grime, o = {}, extra = "") => patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.12, ...o }), { key, ...OP, fPars: `varying vec3 vOp, vOn; ${NOISE}`, fCol: DIRT(rust, grime) + extra });
+  return { paint: mk("paint", 0.35, 0.35, {}, "{ float l = dot(diffuseColor.rgb, vec3(0.33)); if (l > 0.16 && abs(vOn.y) < 0.5 && diffuseColor.b > diffuseColor.r * 0.45) { float u = (abs(vOn.x) > 0.7 ? vOp.z : vOp.x) / 0.42; float f = smoothstep(0.35, 0.12, fwidth(u)); diffuseColor.rgb *= 1.0 - 0.22 * f * smoothstep(0.30, 0.48, abs(fract(u) - 0.5)); } }"), clean: mk("clean", 0.10, 0.18, { roughness: 0.42 }), worn: mk("worn", 0.75, 0.5, { roughness: 0.7 }), two: mk("two", 0.3, 0.3, { side: THREE.DoubleSide }),
+    // bare jacket steel: dull primer, weld rings, yellow splash zone near the top; marine growth can be faded in
+    jacket: mk("jacket", 0.55, 0.45, { roughness: 0.62, metalness: 0.2 }, `{ float n = vn(vOp.xz * 1.3 + vOp.y); vec3 y = vec3(0.68, 0.305, 0.008) * (0.82 + 0.3 * vn(vOp.xy * 1.2)); if (vColor.b < 0.30) diffuseColor.rgb = mix(diffuseColor.rgb, y, smoothstep(57.9, 58.0, vOp.y)); }`),
+    glass: patch(new THREE.MeshStandardMaterial({ color: 0x4a5d66, roughness: 0.07, metalness: 0.85, envMapIntensity: 1.1 }), { key: "gls" }), OP, DIRT };
+}

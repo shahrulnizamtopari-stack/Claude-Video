@@ -1,5 +1,5 @@
 # Tapis R ("Macam mana pelantar ni berdiri tengah laut?"): skrip draf 2
-Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover. Draf 1 (NC3, Sarawak) ditukar atas permintaan: nak pelantar Terengganu.
+Style: KAU BINA (formula JADI / TAPI). Status: skrip lulus, VO loghat Terengganu diterima (`v1/assets/voiceover.wav`), storyboard tunggu kelulusan. Draf 1 (NC3, Sarawak) ditukar atas permintaan: nak pelantar Terengganu.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan.
 
 ## Voiceover
