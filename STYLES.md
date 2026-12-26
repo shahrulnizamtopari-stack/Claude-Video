@@ -171,6 +171,11 @@ jengkaut, tiang dan lori simen, siang ke malam. Contoh: `pokok-video/` (RM430 ri
 
 ![DRON 3D hutan: pokok Menara KL](docs/styles/dron3d-hutan.jpg)
 
+**Versi banjir dan tasik:** hujan lebat, air banjir yang naik turun, alur limpah, empangan yang terhakis dan pecah, kampung dan sawah.
+Contoh: `empangan-video/` (Tengah banjir, empangan lepas air lagi?).
+
+![DRON 3D banjir: empangan](docs/styles/dron3d-banjir.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."

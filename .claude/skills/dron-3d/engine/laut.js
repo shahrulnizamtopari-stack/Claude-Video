@@ -1,5 +1,6 @@
 // REAL SEA: wind waves from a wave spectrum (two sizes of tile, inverse FFT every frame), sky and object reflections, sun glitter, bridge and ship shadows, foam.
 // First used in jambatan-video. Use it with world({ water: false, mood: { sky: { ..., horizon: true } } }). Every frame is a pure function of t: call sea3.set(t) in update().
+// Lakes and floods (empangan-video): level = height of the water (change it live with sea3.level(y)), clip = GLSL that may `discard` from p (world x, z), share = another laut that lends its waves, sea3.mirror(0..1) = reflections of objects.
 //   const sea3 = laut({ height: 0.7, wind: 7, toward: [1, 0.3], pars, foam, uniforms });    foam (GLSL): may raise `fo` (0..1 white) and `calm` (0..1 smooths the waves) from `p` (world x, z)
 import * as THREE from 'three';
 import { gl, scene, sky, W, H, pit, NOISE, hazeU, HAZE_GLSL } from './look.js';
@@ -42,29 +43,29 @@ function setTile(T, t, scale, chop) {
   T.move.needsUpdate = T.tilt.needsUpdate = true;
 }
 
-export function laut({ height = 0.7, wind = 7, toward = [1, 0.35], deep = '#0c3a40', shoal = '#2f7468', chop = 1.15, reach = 16000, pars = '', foam = '', uniforms = {}, seed = 11 } = {}) {
-  const o = { wind, toward }, big = tile(311, 1e9, 9, { ...o, seed }), small = tile(23, 9, 0.18, { ...o, seed: seed + 1 }), scale = height / 4 / Math.sqrt(big.power + small.power);
+export function laut({ height = 0.7, wind = 7, toward = [1, 0.35], deep = '#0c3a40', shoal = '#2f7468', chop = 1.15, reach = 16000, pars = '', foam = '', uniforms = {}, seed = 11, level = 0, clip = '', share = null } = {}) {
+  const o = { wind, toward }, big = share?.big ?? tile(311, 1e9, 9, { ...o, seed }), small = share?.small ?? tile(23, 9, 0.18, { ...o, seed: seed + 1 }), scale = height / 4 / Math.sqrt(big.power + small.power);
   // rings round the eye, wider and wider apart, so the sea is fine where the camera is and still reaches the horizon
   const R = W >= 1000 ? 250 : 190, S = W >= 1000 ? 420 : 300, P = new Float32Array((R + 1) * (S + 1) * 3), I = []; let q = 0;
   for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) { const d = i === 0 ? 0 : 1.6 * (reach / 1.6) ** ((i - 1) / (R - 1)), a = j / S * Math.PI * 2; P[q++] = Math.sin(a) * d; P[q++] = d; P[q++] = Math.cos(a) * d; if (i < R && j < S) { const k = i * (S + 1) + j; I.push(k, k + S + 1, k + 1, k + 1, k + S + 1, k + S + 2); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(P.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
   const mirror = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { type: THREE.HalfFloatType, samples: 2, depthTexture: new THREE.DepthTexture(W >> 1, H >> 1, THREE.UnsignedIntType) }), MI = new THREE.Matrix4(), eye = new THREE.PerspectiveCamera(), M = new THREE.Matrix4();
-  const u = { mA: { value: big.move }, tA: { value: big.tilt }, mB: { value: small.move }, tB: { value: small.tilt }, sizeA: { value: big.size }, sizeB: { value: small.size }, center: { value: new THREE.Vector2() }, ring: { value: Math.log(reach / 1.6) / (R - 1) }, tObj: { value: mirror.texture }, mirrorM: { value: M }, mirrorI: { value: MI }, tDep: { value: mirror.depthTexture }, deep: { value: new THREE.Color(deep) }, shoal: { value: new THREE.Color(shoal) }, pitMin: pit.min, pitMax: pit.max, seaT: { value: 0 }, ...hazeU, ...uniforms };
+  const u = { mA: { value: big.move }, tA: { value: big.tilt }, mB: { value: small.move }, tB: { value: small.tilt }, sizeA: { value: big.size }, sizeB: { value: small.size }, center: { value: new THREE.Vector2() }, ring: { value: Math.log(reach / 1.6) / (R - 1) }, tObj: { value: mirror.texture }, mirrorM: { value: M }, mirrorI: { value: MI }, tDep: { value: mirror.depthTexture }, deep: { value: new THREE.Color(deep) }, shoal: { value: new THREE.Color(shoal) }, pitMin: pit.min, pitMax: pit.max, seaT: { value: 0 }, lvl: { value: level }, seen: { value: 1 }, ...hazeU, ...uniforms };
   const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2, metalness: 0 });
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      uniform sampler2D mA, mB; uniform float sizeA, sizeB, ring, seaT; uniform vec2 center; varying vec3 wP; varying vec2 sP; ${NOISE} ${pars}`)
+      uniform sampler2D mA, mB; uniform float sizeA, sizeB, ring, seaT, lvl; uniform vec2 center; varying vec3 wP; varying vec2 sP; ${NOISE} ${pars}`)
       .replace('#include <begin_vertex>', `vec2 p = position.xz + center; float gap = max(position.y * ring, .3), la = log2(max(gap * 256. / sizeA, 1.)), lb = log2(max(gap * 256. / sizeB, 1.)); float calm = 0., fo = 0.; ${foam}
         vec3 mv = (textureLod(mA, p / sizeA, la).xyz + textureLod(mB, p / sizeB, lb).xyz * (1. - smoothstep(40., 90., position.y))) * (1. - calm); mv *= 1. - smoothstep(900., 2500., position.y);
-        vec3 transformed = vec3(p.x, 0., p.y) + mv; sP = p; wP = transformed;`);
+        vec3 transformed = vec3(p.x, 0., p.y) + mv; sP = p; wP = transformed + vec3(0., lvl, 0.);`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform mat4 mirrorI; uniform sampler2D tA, tB, tObj, tDep; uniform float sizeA, sizeB, seaT; uniform mat4 mirrorM; uniform vec3 deep, shoal, pitMin, pitMax; varying vec3 wP; varying vec2 sP; ${NOISE} ${HAZE_GLSL} ${pars}
+      uniform mat4 mirrorI; uniform sampler2D tA, tB, tObj, tDep; uniform float sizeA, sizeB, seaT, lvl, seen; uniform mat4 mirrorM; uniform vec3 deep, shoal, pitMin, pitMax; varying vec3 wP; varying vec2 sP; ${NOISE} ${HAZE_GLSL} ${pars}
       // how far past the water point is the thing seen in the mirror at q?
       float beyond(vec2 q, vec3 at){ float z = texture2D(tDep, q).r; if (z > .99999) return 1e5; vec4 h = mirrorI * vec4(q, z, 1.); return length(h.xyz / h.w - at); }
       float fo = 0., calm = 0., vary = 0.; vec2 slope = vec2(0.);`)
       .replace('#include <color_fragment>', `if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard;
-        vec2 p = sP; float dist = length(vViewPosition); ${foam}
+        vec2 p = sP; float dist = length(vViewPosition); ${clip} ${foam}
         vec4 a = texture2D(tA, p / sizeA), b = texture2D(tB, p / sizeB); mat2 tw = mat2(.809, .588, -.588, .809); vec4 c2 = texture2D(tB, tw * p / (sizeB * 3.7) + .31), a2 = texture2D(tA, tw * p / (sizeA * 2.9) + .17);
         float gust = .55 + .9 * n_f(p * .0021 + seaT * .004) ; gust *= .75 + .5 * n_f(p * .011 - seaT * .012);
         slope = a.xy + b.xy * gust; slope += .5 * vec2(dot(vec2(.809, -.588), c2.xy), dot(vec2(.588, .809), c2.xy)) * gust; slope += .35 * a2.xy;
@@ -72,7 +73,7 @@ export function laut({ height = 0.7, wind = 7, toward = [1, 0.35], deep = '#0c3a
         slope *= 1. - calm * .85; vary = mix(vary, .0012, calm * .8);
         float fold = a.z + b.z * .55 * gust, crest = smoothstep(.62, 1.05, fold) * smoothstep(.35, .75, n_f(p * 1.9 + seaT * .2)); fo = max(fo, crest * .8);
         float bub = n_f(p * 3.1 + slope * 1.4) * .6 + n_f(p * 9.7) * .4; float white = smoothstep(1. - fo, 1.25 - fo * .8, bub + .28) * smoothstep(0., .12, fo);
-        vec3 body = mix(deep, shoal, .25 + .5 * n_f(p * .0016 + 3.) + .25 * clamp(wP.y * .9, 0., 1.)); body = mix(body, shoal * 1.5 + .05, clamp(fo * .55, 0., 1.)); diffuseColor.rgb = mix(body, vec3(.78, .82, .82), white); fo = white;`)
+        vec3 body = mix(deep, shoal, .25 + .5 * n_f(p * .0016 + 3.) + .25 * clamp((wP.y - lvl) * .9, 0., 1.)); body = mix(body, shoal * 1.5 + .05, clamp(fo * .55, 0., 1.)); diffuseColor.rgb = mix(body, vec3(.78, .82, .82), white); fo = white;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(clamp(pow(vary, .25), .13, .6), .85, fo);')
       .replace('#include <normal_fragment_maps>', `vec3 wN = normalize(vec3(-slope.x, 1., -slope.y)), wV = normalize((vec4(vViewPosition, 0.) * viewMatrix).xyz); float nv0 = dot(wN, wV); if (nv0 < .03) wN = normalize(wN + wV * (.03 - nv0)); normal = normalize((viewMatrix * vec4(wN, 0.)).xyz);`)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularColor = vec3(.021) * (1. - fo);')
@@ -84,27 +85,26 @@ export function laut({ height = 0.7, wind = 7, toward = [1, 0.35], deep = '#0c3a
             back = textureCubeUV(envMap, envMapRotation * r, clamp(roughnessFactor * .8, .06, .5)).rgb * envMapIntensity * 1.35;
           #endif
           // things standing in or over the water: seen in the mirror, broken up by the same waves
-          vec4 m0 = mirrorM * vec4(sP.x, 0., sP.y, 1.), d0 = mirrorM * vec4(r0, 0.); vec4 ob = vec4(0.); float jit = n_h(gl_FragCoord.xy) - .5; vec3 fw = normalize(vec3(-wV.x, 0., -wV.z));
-          for (int i = 0; i < 5; i++) { float k = (float(i) - 2. + jit) * .55 * sg; vec3 rr = normalize(r + vec3(0., 1., 0.) * k * 1.6 + vec3(-fw.z, 0., fw.x) * k * .25); rr.y = max(rr.y, .002); vec4 dd = mirrorM * vec4(rr, 0.); vec2 q0 = m0.xy / m0.w, off = clamp(dd.xy / max(dd.w, .05) - d0.xy / max(d0.w, .05), -.4, .4), q = clamp(q0 + off * 30. / (30. + dist), .002, .998); float far = beyond(q, vec3(sP.x, 0., sP.y)); if (far > 90.) { q = clamp(q0 + off * 160. / (160. + dist), .002, .998); far = beyond(q, vec3(sP.x, 0., sP.y)); if (far > 420.) q = clamp(q0 + off, .002, .998); } ob += texture2D(tObj, q); } ob /= 5.;
+          vec4 m0 = mirrorM * vec4(sP.x, lvl, sP.y, 1.), d0 = mirrorM * vec4(r0, 0.); vec4 ob = vec4(0.); float jit = n_h(gl_FragCoord.xy) - .5; vec3 fw = normalize(vec3(-wV.x, 0., -wV.z));
+          for (int i = 0; i < 5; i++) { float k = (float(i) - 2. + jit) * .55 * sg; vec3 rr = normalize(r + vec3(0., 1., 0.) * k * 1.6 + vec3(-fw.z, 0., fw.x) * k * .25); rr.y = max(rr.y, .002); vec4 dd = mirrorM * vec4(rr, 0.); vec2 q0 = m0.xy / m0.w, off = clamp(dd.xy / max(dd.w, .05) - d0.xy / max(d0.w, .05), -.4, .4), q = clamp(q0 + off * 30. / (30. + dist), .002, .998); float far = beyond(q, vec3(sP.x, lvl, sP.y)); if (far > 90.) { q = clamp(q0 + off * 160. / (160. + dist), .002, .998); far = beyond(q, vec3(sP.x, lvl, sP.y)); if (far > 420.) q = clamp(q0 + off, .002, .998); } ob += texture2D(tObj, q); } ob *= seen / 5.;
           reflectedLight.directSpecular /= 1. + .16 * max(reflectedLight.directSpecular.r, reflectedLight.directSpecular.g); reflectedLight.indirectSpecular = F * (back * (1. - ob.a) + ob.rgb);
-          float glow = pow(max(dot(normalize(vec3(-wV.x, .0, -wV.z)), normalize(vec3(sunD.x, 0., sunD.z))), 0.), 3.) * clamp(wP.y * .8 + .15, 0., 1.); reflectedLight.indirectDiffuse += shoal * glow * .22 * (1. - fo); }`)
+          float glow = pow(max(dot(normalize(vec3(-wV.x, .0, -wV.z)), normalize(vec3(sunD.x, 0., sunD.z))), 0.), 3.) * clamp((wP.y - lvl) * .8 + .15, 0., 1.); reflectedLight.indirectDiffuse += shoal * glow * .22 * (1. - fo); }`)
       .replace('#include <fog_fragment>', 'gl_FragColor.rgb = hazed(gl_FragColor.rgb, -vViewPosition);');
   };
-  mat.customProgramCacheKey = () => 'laut' + foam.length + pars.length;
-  const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.userData.skip = true; mesh.raycast = () => {}; mesh.layers.set(1); scene.add(mesh);
+  mat.customProgramCacheKey = () => ['laut', foam, pars, clip].join('|');
+  const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.userData.skip = true; mesh.raycast = () => {}; mesh.layers.set(1); mesh.position.y = level; scene.add(mesh); eye.userData.mirror = true;
   const flip = new THREE.Matrix4().makeScale(1, -1, 1), BIAS = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1), up = new THREE.Vector3(), at = new THREE.Vector3(), plane = new THREE.Plane(), v4 = new THREE.Vector4(), q4 = new THREE.Vector4();
   mesh.onBeforeRender = (renderer, sc, cam) => {
-    if (cam === eye || cam.position.y < 0) return;
-    eye.near = cam.near; eye.far = cam.far; eye.position.set(cam.position.x, -cam.position.y, cam.position.z); at.set(0, 0, -1).applyQuaternion(cam.quaternion); at.y *= -1; up.set(0, 1, 0).applyQuaternion(cam.quaternion); up.y *= -1; eye.up.copy(up); eye.lookAt(at.add(eye.position)); eye.updateMatrixWorld(); eye.projectionMatrix.copy(cam.projectionMatrix);
+    const y0 = u.lvl.value; if (cam.userData.mirror || cam.position.y < y0 || u.seen.value <= 0) return;
+    eye.near = cam.near; eye.far = cam.far; eye.position.set(cam.position.x, 2 * y0 - cam.position.y, cam.position.z); at.set(0, 0, -1).applyQuaternion(cam.quaternion); at.y *= -1; up.set(0, 1, 0).applyQuaternion(cam.quaternion); up.y *= -1; eye.up.copy(up); eye.lookAt(at.add(eye.position)); eye.updateMatrixWorld(); eye.projectionMatrix.copy(cam.projectionMatrix);
     M.copy(BIAS).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse);
     // clip everything under the water
-    plane.setComponents(0, 1, 0, -0.05).applyMatrix4(eye.matrixWorldInverse); v4.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); const e = eye.projectionMatrix.elements; q4.set((Math.sign(v4.x) + e[8]) / e[0], (Math.sign(v4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v4.multiplyScalar(2 / v4.dot(q4)); e[2] = v4.x; e[6] = v4.y; e[10] = v4.z + 1; e[14] = v4.w; MI.copy(BIAS).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse).invert();
+    plane.setComponents(0, 1, 0, -y0 - 0.05).applyMatrix4(eye.matrixWorldInverse); v4.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); const e = eye.projectionMatrix.elements; q4.set((Math.sign(v4.x) + e[8]) / e[0], (Math.sign(v4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v4.multiplyScalar(2 / v4.dot(q4)); e[2] = v4.x; e[6] = v4.y; e[10] = v4.z + 1; e[14] = v4.w; MI.copy(BIAS).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse).invert();
     const old = renderer.getRenderTarget(), auto = renderer.shadowMap.autoUpdate, seen = sky.visible, col = renderer.getClearColor(new THREE.Color()), al = renderer.getClearAlpha(); renderer.shadowMap.autoUpdate = false; sky.visible = mesh.visible = false; renderer.setClearColor(0, 0);
     renderer.setRenderTarget(mirror); renderer.clear(); renderer.render(sc, eye);
     sky.visible = seen; mesh.visible = true; renderer.shadowMap.autoUpdate = auto; renderer.setClearColor(col, al); renderer.setRenderTarget(old);
   };
-  let was = null;
-  return { mesh, u, set(t, cam) { if (t !== was) { setTile(big, t, scale, chop); setTile(small, t, scale, chop); was = t; } u.seaT.value = t; u.center.value.set(Math.round(cam.position.x), Math.round(cam.position.z)); },
+  return { mesh, u, big, small, level(y) { u.lvl.value = mesh.position.y = y; }, mirror(k) { u.seen.value = k; }, set(t, cam) { if (t !== big.was) { setTile(big, t, scale, chop); setTile(small, t, scale, chop); big.was = t; } u.seaT.value = t; u.center.value.set(Math.round(cam.position.x), Math.round(cam.position.z)); },
     /** Height of the water at x, z at the last set(t) (large waves only): boats float on it. */
     at: (x, z) => { const f = (v) => ((Math.round(v / big.size * N) % N) + N) % N; return THREE.DataUtils.fromHalfFloat(big.move.image.data[(f(z) * N + f(x)) * 4 + 1]); } };
 }

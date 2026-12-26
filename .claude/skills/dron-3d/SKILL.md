@@ -122,6 +122,16 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `tapak.js`: excavator, piling rig, mixer trucks, concrete pump, rows of piles, wet concrete, work lamps for a night shift (`light()` lowers sun, sky `gain` and `scene.environmentIntensity`).
    - `fov` on a shot: 46-58 with a negative `tilt` = standing at the foot of something huge and looking up. Between a close shot and a 400 m one, add a shot halfway, or the subject dips behind the caption.
 
+   **Floods, lakes, rushing water and rain (`empangan-video/`):**
+   - `laut({ level, clip, share })`: water at any height. Two sheets share one set of waves (`share`), each with its own `level(y)` per frame; `clip` is GLSL that may `discard` from `p`
+     (world x, z). Every sheet's mirror draws the scene again, so turn off the one not in view with `mirror(0)`.
+   - `empang.js`: `airMat()` + `jalur()` = rushing water as a grid moved in JS every frame, with streaked foam (`AIR_GLSL` `buih`): `limpahan` (spillway), `lapisan` (thin sheet over a bank),
+     `arus` (torrent with a moving front). Brown underneath with broken white streaks; mostly white looks like cloth.
+     `empangY(x, z, S)` is the bank's height with gullies and a breach, so mesh, kerbs, lamps and water all follow one function.
+   - `dunia.js`: rain that wraps round the camera (`hujanU`), rain curtains, low cloud, streams that run downhill by themselves, paddy fields, drawdown band of a lake.
+   - Stopping the world on "kejap": run waves, rain and foam on `masa(t)`, not on `t`.
+   - Undoing an imagined accident: `blink` and jump the levels at the same moment, with a "Kalau ..." tag while it is on screen. Never name a real dam while showing it fail.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and
