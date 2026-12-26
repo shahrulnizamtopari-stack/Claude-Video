@@ -165,6 +165,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Bukit Bendera usung](docs/styles/dibina-bukitbendera-usung.jpg) | ![Dibina: Bukit Bendera selisih](docs/styles/dibina-bukitbendera-selisih.jpg) |
 
+| Tajuk (Putrajaya) | Jem KL (Putrajaya) |
+|---|---|
+| ![Dibina: Putrajaya tajuk](docs/styles/dibina-putrajaya-tajuk.jpg) | ![Dibina: Putrajaya jem](docs/styles/dibina-putrajaya-jem.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
