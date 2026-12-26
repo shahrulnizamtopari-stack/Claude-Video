@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", "macam video Putrajaya", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works) and putrajaya-video/ (planned city, lake, traffic, what-if). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -259,3 +259,22 @@ left out: its `SCRIPT.md`. It is the best start for anything that climbs, for a 
 reach the view and lets trees more than 45 m from the camera path cast with a lighter crown (`keep`, fixed per shot so shadows never change shape mid-shot).
 A full preflight scan plus the 2,625-frame 1080p render each take more than an hour: give background jobs a two-hour limit; both resume where they stopped.
 Lay the small frames out as one strip and read it against the voiceover: that is how the "gerabak baru" shot without a coach was caught before the long render.
+
+## 12. A whole city, traffic and "what if" (copy `putrajaya-video/`)
+
+`putrajaya-video/` (80.8 s) is the seventh film: "MACAM MANA PUTRAJAYA DIBINA?". Facts, sources and what was left out: its `SCRIPT.md`. Best start for
+a city, a lake, roads full of cars, or a story that asks what would have happened otherwise.
+
+- **Page name so nobody can reuse the film (user's choice, use it in new films too):** a small dark pill "Tahu Dok?" under the big opening title, then a faint
+  "Tahu Dok?" (36 px, half see-through) on every shot, jumping between five places about every 8 s so it cannot be cropped or covered once. Hidden during the
+  title and the end card. It lives in `overlay.html` (`#wm`). Text only: there is no logo file.
+- **Two rewinds:** the opening one, and a second at the "what if": the finished city sinks back to plantation, then KL's traffic grows. Same tools (`undo`).
+- **Say clearly what is imagined.** The corner label reads "Andaian" (with "kalau Putrajaya tak pernah dibina") through the what-if shots, and no number is given for what would have happened.
+- **Places by metres:** `BV(s, l, h)` along the boulevard, `AV(a, b, h)` on the red avenue, `klW` in KL. Check that a car's sideways offset is on a lane.
+- **Trees must keep off mapped roads and buildings:** the `OCC` grid in `film.js` does it for every shot. Without it trees grow on the carriageway.
+- **Lines drawn on the ground** (plan of the lake and roads) share corners (`corner` in `film.js`); separate pieces leave dark notches.
+- **Soil seen from 30 m up:** strong surface bumps turn into dark round spots, not relief. Keep them weak on bare earth. To find such a fault, draw the
+  frame once with a flat colour: if the spots stay, the colour is not the cause.
+- **Black cars** need their reflections turned down (`cars.js`), or they look grey against a bright sky.
+- **Do not edit files while a full scan runs,** and do not draw stills beside it: it mixes versions and slows both. Fix everything, copy the project to a
+  frozen folder, scan that copy, then render the final from the same copy.

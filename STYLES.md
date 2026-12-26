@@ -175,6 +175,10 @@ dari data ketinggian sebenar) `bukitbesi-video/` (kereta api Bukit Besi: orang, 
 dan `stadium-video/` (bumbung Stadium Gong Badak runtuh: runtuhan, siasatan, perlawanan malam)
 dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut, gunung dibelah)
 dan `bukitbendera-video/` (kereta api Bukit Bendera: bukit dan bandar dari data peta, model cara kerja atas meja)
+dan `putrajaya-video/` (bandar Putrajaya: tasik, kementerian, jem KL, "kalau tak pernah dibina")
+
+**Tanda page:** nama "Tahu Dok?" kecik bawah tajuk, lepas tu tanda pudar yang berpindah tempat setiap lebih kurang 8 saat, supaya orang susah nak
+guna balik video.
 
 **Cara minta:**
 > "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.
