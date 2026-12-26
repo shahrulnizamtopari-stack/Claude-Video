@@ -80,7 +80,7 @@ function update(t) {
   limpahan.set(s, q, front, F, L); const pg = hump(t, T.other + 0.05, T.guard + 0.35, 0.5); pintu.G.visible = pg > 0.01; pintu.G.position.y = -20 * (1 - pg); pintu.buka(ramp(t, T.alarm - 0.45, T.alarm + 0.15)); arus.set(s, !!g, g ?? {});
   butang.visible = t > T.past && t < T.other + 0.4;
   kabus1.set(s, clamp(q) * ramp(front, 96, 116), (l) => [SX + (l.a - 0.5) * 24, F + 0.5, 104 + (l.b - 0.5) * 16, 3.5 + 4 * l.c, (l.d - 0.5) * 10, 7], 10);
-  kabus2.set(s, g ? 0.9 : 0, (l) => (g.from ? [mix(-90, 90, l.a), 2, g.front - 6 - 16 * l.b, 5 + 5 * l.c, 0, 10] : [mix(-1, 1, l.a) * mix(24, 86, ramp(g.front, 60, 170)) - 6, Math.max(3, mix(30, 4, ramp(g.front, 0, 60))), g.front - 4 - 22 * l.b, 7 + 7 * l.c, 0, 12]), 9, 1.1);
+  kabus2.set(s, g ? 0.9 : S ? ramp(t, T.over + 0.8, T.soil) : 0, (l) => (!g ? [mix(-84, 58, (l.a * 7.3 + l.b) % 1), 1.2, 79, 3 + 3 * l.c, 0, 5] : g.from ? [mix(-90, 90, l.a), 2, g.front - 6 - 16 * l.b, 5 + 5 * l.c, 0, 10] : [mix(-1, 1, l.a) * mix(24, 86, ramp(g.front, 60, 170)) - 6, Math.max(3, mix(30, 4, ramp(g.front, 0, 60))), g.front - 4 - 22 * l.b, 7 + 7 * l.c, 0, 12]), 9, 1.1);
   // rain: over everything in the flood, over the mountains only when the story explains it
   const lebat = Math.max(1 - ramp(t, T.look - 0.05, T.rain - 0.2), ramp(t, T.alarm - 0.3, T.you)); hujanU.masa.value = s; hujanU.mata.value.copy(camera.position); hujanU.kuat.value = lebat * 0.9; landU.basah.value = lebat; tiraiU.masa.value = s; tiraiU.kuat.value = Math.max(0.55 * lebat, 0.9 * hump(t, T.look + 0.5, T.none + 0.3, 0.7));
   streamU.masa.value = s; streamU.sampai.value = 760 * (t < T.rain - 0.3 ? 1 : ramp(t, T.rain - 0.1, T.into + 0.1)); for (const o of awan.children) o.position.x = o.userData.x + s * 2.2;
