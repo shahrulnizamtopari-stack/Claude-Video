@@ -219,3 +219,9 @@ Lessons:
 - Give workers their backs or keep them far away. A face near the lens looks like a doll.
 - A wall that bursts must leave a hole behind, or the pieces seem to come from nowhere.
 - When the year of a scene is not known, show the span ("2009–2014"), not a rolling year.
+
+**Faults found only by looking at finished 1080p frames (check these first next time):**
+- Faint vertical stripes in the right half of smooth surfaces: the half-size contact-shadow pass sampled depth exactly on the edge between two pixels. Fixed in `terowong-video/assets/world.js` (`u0`, pixel centre). Older films still have the old line; copy the new one when starting from them.
+- White slivers on far hills: gaps between height grids of different detail. Fixed with skirts (separate mesh, no shadow) in `terrain.js`.
+- Camera below the ground for one frame during a fast dive: measure camera height above ground over the whole shot, not only at the ends.
+- Opening a mountain: let the near half sink away with the rock wall already behind it. Cutting it out in one go leaves a white hole at the edge.
