@@ -1,6 +1,6 @@
 # MRT bawah KL: storyboard
 
-Status: tunggu kelulusan. 48.9 s ikut VO sebenar (gap dirapatkan), 1080x1920, 30 fps, 20 syot.
+Status: lulus, terus ke video akhir. 48.4 s, 1080x1920, 30 fps. Masa di bawah ialah masa storyboard; masa sebenar dalam `v1/assets/timing.js` (syot 2, 4 dan 8 dipecah dua atau tiga).
 Kod syot: `v1/assets/film.js`. Bina semula: `cd v1 && node tools/stills.cjs ../boards/stills 1080 1920 1 2 3:2.6` (syot:saat), kemudian `python3 tools/make_board.py`.
 VO loghat Terengganu, sari kata Bahasa Melayu biasa.
 
