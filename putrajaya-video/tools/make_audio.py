@@ -86,7 +86,7 @@ while RW1 + b * BAR < DUR:
             if a[4]: put(arp, pluck(tri[(0, 1, 2, 1, 2, 0, 1, 2)[(i * 4 + s) % 8]] + (24 if s % 4 == 2 else 12)), t + s * BEAT / 4, .05 * a[4], np.sin(i * 4 + s) * .7)
     b += 1
 music = pad + bell + bass + drum + arp
-music *= curve([(0, 0), (.25, .6), (S1, .9), (S2, 1), (RW0 - .2, 1), (RW0, .25), (RW1 - .1, .2), (RW1 + .1, .7), (B2, .8), (C1, .9), (C3, 1), (W(30.2), .7), (W(30.3), .3), (E1, .7), (E2, .9), (F2 - .1, .8), (F2, 1.1), (G3, 1), (W(44.9), 1.15), (H2, 1.1), (H3 - .1, 1.1), (H3 + .1, .5), (RX0, .6), (RX0 + .1, .2), (RX1, .2), (RX1 + .3, .6), (J3, .7), (L2, 1), (L3 - .1, 1.2), (L3, .35), (L4, .5), (L5, .8), (L7, 1.1), (DUR - 1.6, .7), (DUR, 0)])
+music *= curve([(0, 0), (.25, .6), (S1, .9), (S2, 1), (RW0 - .2, 1), (RW0, .25), (RW1 - .1, .2), (RW1 + .1, .7), (B2, .8), (C1, .9), (C3, 1), (W(30.2), .7), (W(30.3), .3), (E1, .7), (E2, .9), (F2 - .1, .8), (F2, 1.1), (G3, 1), (W(44.9), 1.15), (H2, 1.1), (H3 - .1, 1.1), (H3 + .1, .5), (RX0, .6), (RX0 + .1, .2), (RX1, .2), (RX1 + .3, .6), (J3, .7), (L2, .8), (L3 - .1, .95), (L3, .35), (L4, .5), (L5, .8), (L7, 1.1), (DUR - 1.6, .7), (DUR, 0)])
 
 # ---------- effects ----------
 fx, amb = bus(), bus(); tt0 = T(DUR); swell = lambda f, p=0: .5 + .5 * np.sin(2 * np.pi * f * tt0 + p)
@@ -203,7 +203,7 @@ put(fx, whoosh(.9, 140, 1600), H3 - .4, .3); put(amb, fade(filt(noise(J1 - H3), 
 cut(J1, .25); rewind(RX0, RX1); put(fx, hit(2.4), W(56.95), .5); cut(J2, .22); put(fx, drip(), J2 + .6, .03, -.3)
 # ---- 10. everybody into the city ----
 put(fx, whoosh(1.0, 160, 3000), J3 - .4, .4); put(fx, fade(traffic(L1 - J3, 21) * np.interp(T(L1 - J3), [0, L1 - J3], [.4, 1.2]), .1, .2), J3, .3); count(W(61.7), .9, 24); put(fx, hit(2), W(62.6), .5); cut(L1); put(fx, fade(traffic(L2 - L1, 22), .1, .15), L1, .28); put(fx, fade(engine(L2 - L1, 29, 23), .1, .2), L1, .07, .4); put(fx, horn(420, .4), L1 + 1.4, .03, -.5)
-cut(L2); tr = L3 - L2; put(fx, fade(traffic(tr, 24) * np.interp(T(tr), [0, tr], [.6, .95]), .1, .08), L2, .3); r2 = np.random.default_rng(5)
+cut(L2); tr = L3 - L2; put(fx, fade(traffic(tr, 24) * np.interp(T(tr), [0, tr], [.6, .95]), .1, .08), L2, .22); r2 = np.random.default_rng(5)
 for i in range(18): put(fx, horn(r2.uniform(330, 520), r2.uniform(.2, .7)), L2 + .8 + (tr - 1.4) * (1 - (1 - i / 18) ** 1.7), .007 + .0008 * i, r2.uniform(-.9, .9))
 put(fx, whoosh(2.2, 140, 3600, .9), L3 - 2.3, .35); put(fx, hit(2), W(70.05), .6)
 # ---- 11. today ----
