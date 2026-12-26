@@ -150,3 +150,15 @@ countries. The storyboard shows every shot (`ransomware-video/boards/storyboard.
 - Real photo of a public figure: once only, inside a news/wanted card, with a small credit; the cartoon reacts to it.
   Words: "dikehendaki / dilaporkan / dakwaan"; his denial on screen near the end.
 - Short VO (~36 s at speed 1.2) → 15 shots of ~2.4 s; render 3 chunks ≈ 3.5 min total.
+
+## Many-country film (from siber-dunia-video, "Tanpa Sebutir Peluru", 28 shots in 85.6 s)
+- **Latest and most complete code to copy** (`siber-dunia-video/`; `perijove-video/`, `ransomware-video/` and `jholow-video/` live on branch
+  `ccr-21617f8c-j9x7s9`, not on main).
+- `region(name, window)` = close-up borders + red layer per part of the world; `paint()` spreads red in several countries at once and
+  **every country hit stays red** for the rest of the film. `fly(a, b, t, t0, t1, hump)` = camera hop between countries (hump = how far it pulls out).
+- 3D objects sit on their own transparent canvas (`#hero`), so they stay sharp over a blurred map. Ready in `props.js`: phone, ATM, hospital
+  (windows go dark), bullet, euro coins, train, ward with mother in bed. Hospital sign = "H", never a red cross (protected emblem).
+- Light follows the camera (`sun.position.copy(camera.position)`), or planes and trains turn grey away from Malaysia.
+- Checks: `tools/sheet.sh`, `tools/scan.cjs` (overlapping / off-frame text), `TINY=0.25 tools/final.cjs` (every frame in about a minute).
+- **Transcribe the VO and read it for words that are not in the script.** Cartesia read "…" as "titik dot"; mute it in place, so times stay the same.
+- Commons rate-limits: wait for `Retry-After`; listing a category works when the search comes back empty.
