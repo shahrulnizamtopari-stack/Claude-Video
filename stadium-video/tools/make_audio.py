@@ -182,7 +182,7 @@ put(fx, hit(2.0), W(57.7), .55)
 # ---- 6. 20 February 2013 ----
 put(fx, whoosh(1.2, 150, 2600, .5), 64.8, .35); put(fx, hit(2.0), W(60.2), .5)
 for t, d in ((65.9, .9), (67.0, .7), (67.9, .55)): y = filt(noise(d), 1800, 9000) * (.6 + .4 * np.abs(filt(noise(d), None, 40)) * 6); put(fx, fade(y, .02, .1), t, .045, -.3) # cutting torch
-put(fx, clang(330, 1.1), 66.7, .09, .4); put(fx, clang(260, 1.1), 67.6, .08, -.4); collapse(F3, .85, land=2.15, seed=31)
+put(fx, clang(330, 1.1), 66.7, .09, .4); put(fx, clang(260, 1.1), 67.6, .08, -.4); collapse(F3, .62, land=2.15, seed=31)
 for i in range(16): put(fx, filt(noise(.07) * np.exp(-T(.07) * 60), 140, 1500), F3 + .8 + i * .13 + rng.random() * .05, .12, rng.uniform(-.5, .5)) # running
 for i in range(5): t = W(65.0) + i * .13; y = clang(620 + 60 * i, .22) * .3; k = filt(noise(.05) * np.exp(-T(.05) * 80), 400, 3200); y[:len(k)] += k; put(fx, y, t, .2, -.5 + i * .25) # helmets
 put(fx, boom(2.6, 34), W(65.0), .45)
@@ -218,6 +218,7 @@ vo = np.concatenate(parts + [fade(v[last:], .004, .03)]); vo = np.pad(vo, (0, ma
 env = np.sqrt(fftconvolve(vo ** 2, np.ones(int(.03 * SR)) / (.03 * SR), "same").clip(0)); g = np.where(env > .12, (.12 / env.clip(1e-6)) ** .35, 1); vo *= fftconvolve(g, np.ones(480) / 480, "same") # gentle compression
 sp = np.sqrt((vo ** 2)[env > .02].mean()); vo *= .135 / sp
 k = np.ones(int(.28 * SR)) / int(.28 * SR); talk = fftconvolve((env > .012).astype(float), k, "same").clip(0, 1); duck = 1 - .52 * talk; duckfx = 1 - .66 * talk
+lowf = np.stack([filt(filt(c, None, 210), None, 210) for c in fx]); fx = lowf * (1 - .25 * talk) / (1 - .66 * talk) + (fx - lowf) * (1 - .82 * talk * curve([(0, 1), (DUR, 1)])) / (1 - .66 * talk) # while the voice speaks: rumble stays, metal steps back
 music *= .08 / np.sqrt((music ** 2).mean()); mix = music * duck + (fx * .5 + amb) * duckfx + vo
 mix = np.stack([filt(m, 28) for m in mix]);
 raw = f"{R}/renders/raw.wav"

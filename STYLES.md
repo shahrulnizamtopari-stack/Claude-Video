@@ -153,13 +153,18 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Bukit Besi tajuk](docs/styles/dibina-bukitbesi-tajuk.jpg) | ![Dibina: Bukit Besi kampung](docs/styles/dibina-bukitbesi-kampung.jpg) |
 
+| Bumbung runtuh (Stadium) | Perlawanan malam (Stadium) |
+|---|---|
+| ![Dibina: Stadium runtuh](docs/styles/dibina-stadium-runtuh.jpg) | ![Dibina: Stadium malam](docs/styles/dibina-stadium-malam.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
 **Sesuai untuk:** macam mana KLCC, masjid, empangan, stadium atau jambatan dibina.
 
 **Contoh projek:** `jambatan-video/` (Jambatan Angkat Kuala Terengganu, bandar) `kenyir-video/` (Empangan Kenyir: bukit, hutan, tasik
-dari data ketinggian sebenar) dan `bukitbesi-video/` (kereta api Bukit Besi: orang, landasan, terowong)
+dari data ketinggian sebenar) `bukitbesi-video/` (kereta api Bukit Besi: orang, landasan, terowong)
+dan `stadium-video/` (bumbung Stadium Gong Badak runtuh: runtuhan, siasatan, perlawanan malam)
 
 **Cara minta:**
 > "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.

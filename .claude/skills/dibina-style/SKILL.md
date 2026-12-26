@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) and bukitbesi-video/ (Bukit Besi railway: people, train, close-ups). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) and stadium-video/ (stadium roof collapse, investigation, night match). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -164,3 +164,30 @@ Lessons:
 - After the full plate, look at every fast moment **frame by frame** (tunnel exits, lift-offs). Sheets every 0.2 s missed three-frame faults.
 - Repair frames: render the seconds into `renders/fix`, check, then copy over the plate.
 - Far trees are plain blobs without trunks. On a ridge against the sky they look like floating rocks: raise `r1` for that shot (see t 11.4–13.7).
+
+## 9. Collapses, failures and stadiums (copy `stadium-video/`)
+
+`stadium-video/` (bumbung Stadium Sultan Mizan, Gong Badak, 90.7 s) is the fourth film: "MACAM MANA … RUNTUH?" instead of "… DIBINA?".
+Start from it when something breaks, falls or gets investigated. Storyboard: `stadium-video/boards/storyboard.jpg`.
+Facts, sources, exclusions and estimates: `stadium-video/SCRIPT.md`.
+
+| File | What |
+|---|---|
+| `tools/sim.mjs` → `assets/geo/fall*.bin` | the fall is worked out once (steel nodes, ground, seats) and saved, so `film.draw(t)` can play it forwards or **backwards** at any time |
+| `assets/stadium.js` | bowl, seats with colour pattern, columns, two roofs of tubes and sheets, pitch, `lawn()` grass near the lens |
+| `assets/film.js` | dust, loose sheets, red "stress" view of the steel, floodlight clusters, star-shaped player shadows, crowd |
+| `tools/pins.mjs` → `pins.json` | screen positions for labels that point at things. **Run again after any camera change in those seconds** |
+| `tools/make_audio.py` | `collapse()` crash builder; prints where the voice is least clear and any speech without a subtitle |
+
+Lessons:
+
+- **Failures involve real people.** Use only sourced facts, name no company or person, say what the official inquiry said and stop there.
+  Anything not confirmed is left out, or marked "ilustrasi" on screen.
+- The camera must still be looking when the thing lands. Hold until the hit, then leave about 0.3 s later.
+- Loose debris starts from where the roof is at that moment, not from where it was, or it hangs in the air.
+- Doll faces ruin a match scene. Follow the players from behind with a shallow focus.
+- Light and dark stripes on flat walls usually mean faces built inside out. Test with a green (front) / red (back) material before changing shadow bias.
+- Fly into a building through its opening, never through the roof skin.
+- Voice over a crash: keep the low rumble, pull the metal down (−15 dB) only while the voice speaks. Then transcribe the finished mix with
+  whisper to prove the words can be understood.
+- Compare the voice with the subtitle list automatically. One whole sentence was missing here and nobody saw it on the storyboard.
