@@ -1,5 +1,5 @@
 # KLCC ("Kenapa Jambatan Tu Tak Patah?") — skrip draf 1
-Style: ujian "KAU BINA" (formula JADI / TAPI). Status: skrip lulus. Storyboard v1 (STORYBOARD.md) tunggu kelulusan.
+Style: ujian "KAU BINA" (formula JADI / TAPI). Status: storyboard v2 lulus, voiceover loghat Terengganu diterima, sari kata bahasa Melayu biasa (lihat `v2/assets/timing.js`).
 
 ## Voiceover
 1. Kau nak bina menara paling tinggi di dunia.
@@ -35,8 +35,8 @@ Tahap: A = halaman dibaca sendiri; B = petikan hasil carian sahaja, halaman asal
 - 7, 8: batu dasar terlalu dalam; cerucuk 60–114 m. Wikipedia (A). Kertas Baker sebut sampai 130 m (B). Skrip guna "lebih seratus meter" untuk yang paling dalam.
 - 9, 10: kerajaan tetapkan siap dalam 6 tahun, jadi dua konsortium dilantik, satu setiap menara. Wikipedia (A). Perlumbaan: Otis (B).
 - 11, 12: jambatan di tingkat 41 dan 42; laluan keluar kecemasan ke menara sebelah. Wikipedia (A).
-- 13, 15: hujung jambatan tidak diikat terus, menggelongsor bila menara bergoyang. Otis, engineering.com (B).
-- 16: kaki jambatan pada bearing yang boleh berpusing di tingkat 29. Thornton Tomasetti, jurutera struktur projek (B).
+- 13, 15: hujung jambatan tidak diikat terus, menggelongsor bila menara bergoyang. Otis dan engineering.com (B: hanya ringkasan carian; kedua-dua laman menolak bacaan automatik). engineering.com menyebut bearing sfera di kaki berpusing dan bearing hujung jambatan menggelongsor.
+- 16: kaki jambatan pada bearing yang boleh berpusing di tingkat 29. Thornton Tomasetti, jurutera struktur projek (B). Wikipedia (A): gerbang dua sendi ("two hinged arch"), kaki 51 m, dipasang di tingkat 29.
 - 19: 7,000 pekerja di kemuncak. EBSCO dan satu profil projek (B). Nombor tak disebut dalam skrip.
 
 ## Dipermudahkan

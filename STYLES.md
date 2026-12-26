@@ -62,6 +62,20 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 
 ---
 
+## 🏗️ Kau Bina (macam mana binaan besar dibina, rupa realistik)
+
+![KLCC](docs/styles/kau-bina-klcc.jpg)
+
+**Rupa:** 3D realistik (langit, tanah dan batu daripada tekstur sebenar, bandar ikut peta sebenar), teks putih bersih
+tanpa kotak warna, nombor besar kiri atas. Penonton jadi "kau" yang membina, setiap **JADI** selesaikan masalah,
+setiap **TAPI** buka masalah baru. Tanpa muzik, setiap aksi ada bunyi sendiri. Penutup pulangkan kredit kepada pekerja.
+
+**Sesuai untuk:** bangunan, jambatan, empangan, terowong.
+
+**Contoh projek:** `klcc-video/v2/` ("Kenapa jambatan KLCC tak patah?", loghat Ganu, sari kata bahasa baku)
+
+---
+
 ## 🗺️ PETA SEJARAH (peta relief, kisah sejarah)
 
 **Rupa:** peta relief tropika 3D (bukit, laut biru firus ke biru gelap, awan), kamera tak pernah berhenti, punch-zoom

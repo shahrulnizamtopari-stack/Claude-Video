@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:500;src:url(assets/fonts/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(assets/fonts/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter;color:#fff}
+#r{position:absolute;inset:0;text-shadow:-1.2px 0 rgba(255,90,70,.35),1.2px 0 rgba(70,200,255,.35),0 1px 5px rgba(8,28,36,.7),0 2px 22px rgba(8,28,36,.65),0 0 60px rgba(8,28,36,.35)}
+.a{position:absolute}#sub{left:70px;right:70px;top:1412px;text-align:center;font-weight:600;font-size:52px;line-height:1.22;letter-spacing:-.6px;text-wrap:balance}#sub.big{font-size:170px;font-weight:800;letter-spacing:-7px;top:1290px}
+#note{left:0;right:0;top:1560px;text-align:center;font-weight:500;font-size:30px}
+#st{left:84px;top:270px;width:900px}#st .n{font-weight:700;font-size:172px;line-height:.98;letter-spacing:-7px;font-variant-numeric:tabular-nums;white-space:nowrap}#st .n.m{font-size:138px;letter-spacing:-5px}#st .l{font-weight:700;font-size:54px;letter-spacing:-1.2px;margin-top:14px}#st .d{font-weight:500;font-size:37px;line-height:1.32;margin-top:12px}#st .s{font-weight:500;font-size:28px;margin-top:16px}
+.lab{position:absolute;font-weight:700;font-size:44px;letter-spacing:-.8px;white-space:nowrap;transform:translate(-50%,-50%)}#cr{left:70px;right:70px;top:1500px;text-align:center;font-weight:600;font-size:29px;line-height:1.4}svg{position:absolute;left:0;top:0;filter:drop-shadow(0 1px 6px rgba(8,28,36,.7))}
+</style><script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<div id="g1" class="a" style="inset:0 0 auto 0;height:900px;background:linear-gradient(rgba(9,30,40,.5),rgba(9,30,40,.38) 45%,rgba(9,30,40,0))"></div><div id="g2" class="a" style="left:0;right:0;top:1130px;height:620px;background:linear-gradient(rgba(9,30,40,0),rgba(9,30,40,.46) 45%,rgba(9,30,40,0))"></div><div id="r"><div id="st" class="a"></div><div id="lb"></div><div id="sub" class="a"></div><div id="note" class="a">Goyangan dibesarkan supaya nampak</div><div id="cr" class="a">Dibina semula dalam 3D. Urutan binaan dan butiran ialah ilustrasi.<br>Peta: © OpenStreetMap contributors</div></div>
+<script type="module">
+import { SUBS, CUTS, DUR, w } from "./assets/timing.js"; import { makeState } from "./assets/film.js"; import { THREE, V } from "./assets/util.js"; import { DX, joints } from "./assets/tower.js";
+const $ = (q) => document.querySelector(q), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, eo = (x) => 1 - Math.pow(1 - cl(x), 4), TX = -DX;
+const J = joints(27.9, -2.1), state = makeState({ colAt: (j) => J[j], folkAt: () => [], men: [], crowd: [] }), cam = new THREE.PerspectiveCamera(50, 1080 / 1920, 1, 6000); const cut = (id) => CUTS.find((c) => c[0] === id)[1], end = (id) => CUTS[CUTS.findIndex((c) => c[0] === id) + 1]?.[1] ?? DUR, f0 = (v) => Math.round(v).toLocaleString("en-US");
+const ST = [ // [in, out, count(u) -> text, label, detail, source, medium]
+  [w(1.3), cut("2"), (u) => f0(452 * u) + " m", "tertinggi di dunia", "Pegang rekod dari 1998 hingga 2004.", "Wikipedia"],
+  [w(7.95), cut("3b"), () => "2×", "lebih berkesan tahan goyang", "berbanding rangka keluli.", "Wikipedia"],
+  [w(12.42), cut("5a"), () => "2×", "lebih berat", "berbanding rangka keluli.", "Wikipedia"],
+  [w(26.95), cut("9a"), (u) => f0(114 * u) + " m", "tiang paling dalam", "Dari 60 hingga 114 meter.", "Wikipedia"],
+  [w(31.35), cut("10a"), () => "6 tahun", "masa untuk siap", "Syarat daripada kerajaan.", "Wikipedia"],
+  [w(45.28), cut("13"), (u) => "Tingkat " + f0(1 + 40 * u), "170 meter dari tanah", "", "Wikipedia", 1],
+];
+const LAB = [ // [in, out, text, world point, dx, dy, fixed screen y]
+  [w(14.8), cut("5b"), "Batu lembut", [TX - 27, -24, 32]], [w(16.15), cut("5b"), "Batu kapur reput", [TX + 24, -9, 32]], [w(20.0), cut("7"), "Tapak lama", [TX, 0.6, 2]],
+  [cut("8") - 0.85, cut("8"), "Batu keras", [TX + 12, -186, 32]], [w(36.62), cut("11"), "Pasukan 1", [-DX, 0, 30], 0, 0, 1200], [w(37.3), cut("11"), "Pasukan 2", [DX, 0, 30], 0, 0, 1200],
+  [w(56.9), cut("15c"), "Landasan gelongsor", [-23.2, 161.35, 1.7], 150, 190], [w(61.6), cut("17"), "Tingkat 29", [-24.6, 111.9, 3.4], 0, 0, 1250],
+];
+const ARR = [ // growing arrows between two world points: [in, seconds, out, a, b, text]
+  [w(20.88), 0.5, cut("7"), [TX, 0.8, 34], [TX - 60, 0.8, 34], "60 m"], [w(22.35), 1.9, cut("8"), [TX - 44, -3, 32], [TX - 44, -160, 32], ""],
+];
+const TWO = [[cut("15b") + 0.15, cut("15c")], [w(58.68), cut("16")]]; // in-out arrows over the sliding end
+let lastS = null; window.setT = (t) => {
+  const s = state(t); cam.position.copy(s.pos); cam.fov = s.fov; cam.up.set(Math.sin(s.roll || 0), Math.cos(s.roll || 0), 0); cam.updateProjectionMatrix(); cam.lookAt(s.look); cam.updateMatrixWorld(); const pr = (p) => { const v = V(...p).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
+  const q = SUBS.find(([a, b]) => t >= a && t < b), se = $("#sub"); if (q) { const big = q[2] === "Tak."; se.className = "a" + (big ? " big" : ""); se.textContent = q[2]; const o = big ? 1 : Math.min(ss(q[0] - 0.02, q[0] + 0.09, t), 1 - ss(q[1] - 0.09, q[1], t)); se.style.opacity = o; se.style.transform = big ? `scale(${(1.12 - 0.12 * eo((t - q[0]) / 0.2)).toFixed(4)})` : `translateY(${((1 - eo((t - q[0]) / 0.22)) * 10).toFixed(1)}px)`; } else se.style.opacity = 0;
+  const nt = ["2", "13"].includes(s.id) ? Math.min(ss(cut(s.id) + 0.2, cut(s.id) + 0.5, t), 1) * 0.92 : 0; $("#note").style.opacity = nt; const cr = ss(w(68.1), w(68.1) + 0.35, t); $("#cr").style.opacity = cr * 0.92;
+  let sv = "", h = "", lo = 0; const head = (x, y, a) => { const c = Math.cos(a), n = Math.sin(a), f = (u, v) => `${x + u * c - v * n},${y + u * n + v * c}`; return `<polyline points="${f(-24, -17)} ${f(0, 0)} ${f(-24, 17)}"/>`; };
+  for (const [a, du, b, A, B, tx] of ARR) if (t >= a && t < b) { const k = eo((t - a) / du) * (tx ? 1 : 0) + (tx ? 0 : cl((t - a) / du) * cl((t - a) / du) * (3 - 2 * cl((t - a) / du))), P = pr(A), Q = pr(A.map((v, i) => v + (B[i] - v) * Math.max(0.02, k))), g = Math.atan2(Q[1] - P[1], Q[0] - P[0]); sv += `<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}"/>` + head(Q[0], Q[1], g); if (tx) h += `<div class="lab" style="font-size:96px;letter-spacing:-4px;opacity:${ss(0, 0.2, t - a)};left:${(P[0] + pr(B)[0]) / 2}px;top:${(P[1] + pr(B)[1]) / 2 + 72}px">${Math.round(60 * k)} m</div>`; }
+  for (const [a, b] of TWO) if (t >= a && t < b) { const x = 540, y = 330, k = 165 * eo((t - a) / 0.35); sv += `<line x1="${x - k}" y1="${y}" x2="${x + k}" y2="${y}"/>` + head(x - k, y, Math.PI) + head(x + k, y, 0); }
+  for (const [a, b, tx, P, dx = 0, dy = 0, fy] of LAB) if (t >= a && t < b) { let [x, y] = pr(P); if (fy) { y = fy; if (tx === "Tingkat 29") x = 540; } const o = ss(a, a + 0.22, t), X = cl(x + dx, 190, 860), Y = cl(y + dy, 120, 1640); if (dx || dy) sv += `<g opacity="${o}"><line x1="${x}" y1="${y}" x2="${X}" y2="${Y - 34}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="#fff"/></g>`; h += `<div class="lab" style="opacity:${o};left:${X}px;top:${Y + (1 - eo((t - a) / 0.3)) * 14}px">${tx}</div>`; }
+  if (sv) h += `<svg width="1080" height="1920" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${sv}</svg>`; $("#lb").innerHTML = h;
+  const c = ST.find(([a, b]) => t >= a && t < b), e = $("#st"); $("#g2").style.opacity = Math.max(q ? +se.style.opacity : 0, nt, cr); if (!c) { e.style.opacity = 0; $("#g1").style.opacity = 0; return; }
+  const [a, , fn, l, d, src, med] = c; if (lastS !== c) { lastS = c; e.innerHTML = `<div class="n${med ? " m" : ""}"></div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}<div class="s">${src}</div>`; } e.children[0].textContent = fn(eo((t - a) / 0.95)); e.style.opacity = 1; $("#g1").style.opacity = ss(a, a + 0.25, t); [...e.children].forEach((x, i, L) => { const dl = i * 0.09; x.style.opacity = ss(a + dl, a + dl + 0.22, t) * (i === L.length - 1 ? 0.85 : 1); x.style.transform = `translateY(${((1 - eo((t - a - dl) / 0.4)) * 20).toFixed(1)}px)`; });
+};
+document.fonts.load("600 20px Inter").then(() => Promise.all([500, 700, 800].map((k) => document.fonts.load(`${k} 20px Inter`)))).then(() => { setT(0); window.ready = true; });
+</script>
