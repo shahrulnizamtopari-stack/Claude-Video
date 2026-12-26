@@ -42,7 +42,7 @@ else {
   const open = async (w) => {
     const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); browsers.push(b);
     const page = await b.newPage(); let failure = null;
-    page.on('pageerror', (e) => { failure ??= e.stack ?? e.message; });
+    page.on('pageerror', (e) => { failure ??= e.stack || e.message || "error without a message (try node --check on the story files)"; });
     page.on('console', (m) => { if (m.type() !== 'error' || /404/.test(m.text())) return; console.error('[page]', m.text().slice(0, 1500)); broken ||= /Shader Error|WebGL/.test(m.text()); });
     await page.goto(`${site}?capture&w=${w}&h=${Math.round(w * 16 / 9)}${mode === 'voice' ? `&voice=${rest[0]}` : ''}`);
     for (let i = 0; !(await page.evaluate('!!window.DRON')); i++) {

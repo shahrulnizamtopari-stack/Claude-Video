@@ -166,6 +166,11 @@ Tak sesuai untuk politik, duit atau cerita orang.
 
 ![DRON 3D laut: jambatan](docs/styles/dron3d-laut.jpg)
 
+**Versi hutan dan tapak bina:** pokok sebenar (kulit kayu dan daun dari gambar), bandar yang boleh mengecil balik ke zaman dulu, lubang asas dengan
+jengkaut, tiang dan lori simen, siang ke malam. Contoh: `pokok-video/` (RM430 ribu untuk sebatang pokok).
+
+![DRON 3D hutan: pokok Menara KL](docs/styles/dron3d-hutan.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."

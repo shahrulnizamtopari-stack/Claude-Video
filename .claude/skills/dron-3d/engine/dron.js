@@ -8,7 +8,7 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit, sea, mist, camera, sunAt, sunDir, sky, hazeU, gl } from './look.js';
+export { surface, pit, sea, mist, camera, sunAt, sunDir, sky, hazeU, gl, mood } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
@@ -26,6 +26,7 @@ export const pen = film.getContext('2d');
 //   see   points that must be inside the frame (box(...) gives the corners of a box)
 //   turn  degrees around the subject (0 = from +z, 90 = from +x)     tilt  degrees above the horizon
 //   min   closest the drone may come, 8 units unless a shot asks for less (a wheel, a bolt; set camera.near = 1.2 in the story first)
+//   fov   angle of the lens, 30 unless a shot asks for a wide one (55 = standing at the foot of something huge and looking up)
 //   fill  how much of the free width/height the subject takes (0.9 = tight)     lens  background blur (1 = normal, 0 = none)
 // The distance is worked out from `see`, so nothing is cut off, and turn / tilt / distance are blended (a real orbit).
 const FREE = { width: 0.93, top: 0.085, bottom: 0.655 };      // subject band; the caption sits under it
@@ -39,9 +40,9 @@ function aim(turn, tilt) {
   const right = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a));
   return { back, right, up: back.clone().cross(right) };
 }
-function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min = 8 }) {
+function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min = 8, fov = 30 }) {
   const { back, right, up } = aim(turn, tilt), pts = see.map((p) => new THREE.Vector3(...p));
-  const tanV = Math.tan(camera.fov * Math.PI / 360), ky = tanV * (FREE.bottom - FREE.top) * tight, kx = tanV * (W / H) * FREE.width * tight;
+  const tanV = Math.tan(fov * Math.PI / 360), ky = tanV * (FREE.bottom - FREE.top) * tight, kx = tanV * (W / H) * FREE.width * tight;
   const mid = pts.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(pts.length);
   let dist = 10;
   for (let pass = 0; pass < 12; pass++) {
@@ -56,7 +57,7 @@ function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min 
 /** ride(t) -> { x, y, z, turn }: shots with on: true are given relative to a moving thing (a car): x, y, z of `see` count from it and turn from its heading. The drone slides on and off by itself. */
 let rideAt = null;
 export function drone(list, { ride = null } = {}) {
-  rideAt = ride; shots = list.map(solve); shots.forEach((s, i) => { s.on = !!list[i].on; s.v.push(s.on ? 1 : 0); });
+  rideAt = ride; shots = list.map(solve); shots.forEach((s, i) => { s.on = !!list[i].on; s.v.push(s.on ? 1 : 0, list[i].fov ?? 30); });
   // monotone slopes: the drone never swings past a shot and comes back
   shots.forEach((s, i) => {
     s.m = s.v.map((_, c) => {
@@ -76,6 +77,7 @@ function fly(t) {
   const v = a.v.map((p, c) => (2 * k3 - 3 * k2 + 1) * p + (k3 - 2 * k2 + k) * h * a.m[c] + (3 * k2 - 2 * k3) * b.v[c] + (k3 - k2) * h * b.m[c]);
   const mid = new THREE.Vector3(v[3], v[4], v[5]); if (rideAt && v[7] > 0) { const r = rideAt(t); mid.add(new THREE.Vector3(r.x, r.y, r.z).multiplyScalar(v[7])); v[0] += (r.turn ?? 0) * v[7]; }
   const { back } = aim(v[0], v[1]);
+  if (Math.abs(camera.fov - v[8]) > 1e-4) { camera.fov = v[8]; camera.updateProjectionMatrix(); }
   focus = Math.exp(v[2]); lensNow = v[6];
   camera.position.copy(mid).addScaledVector(back, focus);
   const floor = floorAt(camera.position) + 2;

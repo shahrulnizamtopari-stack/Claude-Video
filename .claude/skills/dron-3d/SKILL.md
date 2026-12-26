@@ -113,6 +113,15 @@ Voice too long for one part (long sentences early on)? Add `stretch`: that part 
 Sounds: `angin air derit ketuk` take `from, to`; `gemuruh retak hentak percik desir ting pop` take `at`; all take `gain`.
 Mix: voice at -14 LUFS, effects about 16 dB under it.
 
+   **Real trees, a city and a building site (`pokok-video/`):**
+   - `pokok.js`: `rangka({ seed, tall, bole, spread, ... })` makes a tall forest tree (skeleton + leaf cards), `daun(tex, lists)` draws all leaves from one photographed sprig sheet with sway and
+     shade, `kulit(tex, kulitU())` is bark that can flash or show a saw line. Give every tree group its own `kulitU()`, or they all flash. Leaves on the ground need `ikutTanah: true`, or they float over an open cut.
+     Turning a crown orange makes it look dead: keep a saved tree green.
+   - `dunia.js`: a pit inside a cut hill: `gali(depth, slump)` digs and collapses one side, `buka(zc)` slides the front of the land away (900 = closed; close it before a wide shot).
+     The city is one instanced mesh with windows from its own size and an age per block (`bandarU.umur`), so it can shrink back to 1900 and grow again.
+   - `tapak.js`: excavator, piling rig, mixer trucks, concrete pump, rows of piles, wet concrete, work lamps for a night shift (`light()` lowers sun, sky `gain` and `scene.environmentIntensity`).
+   - `fov` on a shot: 46-58 with a negative `tilt` = standing at the foot of something huge and looking up. Between a close shot and a 400 m one, add a shot halfway, or the subject dips behind the caption.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and
