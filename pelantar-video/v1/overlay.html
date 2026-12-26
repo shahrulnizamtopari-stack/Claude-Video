@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:500;src:url(assets/fonts/inter-latin-500-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/inter-latin-600-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(assets/fonts/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter;color:#fff}
+#r{position:absolute;inset:0;text-shadow:-1.2px 0 rgba(255,90,70,.35),1.2px 0 rgba(70,200,255,.35),0 1px 5px rgba(8,28,36,.7),0 2px 22px rgba(8,28,36,.65),0 0 60px rgba(8,28,36,.35)}
+.a{position:absolute}#sub{left:70px;right:70px;top:1412px;text-align:center;font-weight:600;font-size:52px;line-height:1.22;letter-spacing:-.6px;text-wrap:balance}#sub.big{font-size:170px;font-weight:800;letter-spacing:-7px;top:1290px}
+#st .n.t{margin-top:-60px;font-size:108px;letter-spacing:-4.5px;line-height:1.02;white-space:normal;text-wrap:balance}
+#st{left:84px;top:270px;width:900px}#st .n{font-weight:700;font-size:172px;line-height:.98;letter-spacing:-7px;font-variant-numeric:tabular-nums;white-space:nowrap}#st .n.m{font-size:138px;letter-spacing:-5px}#st .n.k{font-size:118px;letter-spacing:-4.5px}#st .l{font-weight:700;font-size:54px;letter-spacing:-1.2px;margin-top:14px}#st .d{font-weight:500;font-size:37px;line-height:1.32;margin-top:12px}#st .s{font-weight:500;font-size:28px;margin-top:16px}
+#st.side{left:562px;width:470px}#st.side .n.m{font-size:122px}#st.side .l{font-size:48px;line-height:1.15}.lab{position:absolute;font-weight:700;font-size:44px;letter-spacing:-.8px;white-space:nowrap;transform:translate(-50%,-50%)}#cr{left:70px;right:70px;top:1500px;text-align:center;font-weight:600;font-size:29px;line-height:1.4}svg{position:absolute;left:0;top:0;filter:drop-shadow(0 1px 6px rgba(8,28,36,.7))}
+</style><script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<div id="g1" class="a" style="inset:0 0 auto 0;height:900px;background:linear-gradient(rgba(20,18,14,.55),rgba(20,18,14,.42) 45%,rgba(20,18,14,0))"></div><div id="g2" class="a" style="left:0;right:0;top:1130px;height:620px;background:linear-gradient(rgba(20,18,14,0),rgba(20,18,14,.55) 45%,rgba(20,18,14,0))"></div><div id="r"><div id="st" class="a"></div><div id="lb"></div><div id="sub" class="a"></div><div id="cr" class="a">Dibina semula dalam 3D. Rupa pelantar, kapal, cara kaki<br>ditegakkan dan dipaku ialah ilustrasi.</div></div>
+<script type="module">
+import { SUBS, CUTS, DUR, w } from "./assets/timing.js"; import { makeState } from "./assets/film.js"; import { THREE, V } from "./assets/util.js";
+const $ = (q) => document.querySelector(q), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, eo = (x) => 1 - Math.pow(1 - cl(x), 4);
+const state = makeState(), cam = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.5, 9000), cut = (id) => CUTS.find((c) => c[0] === id)[1];
+const ST = [ // [in, out, count(u) -> text, label, detail, source, size class]
+  [0, cut("2"), () => "Macam mana pelantar ni berdiri tengah laut?", "", "", "", "t"],
+  [w(3.03), cut("3"), (u) => Math.round(200 * u) + " km", "dari pantai Terengganu", "", "Daily Express"],
+  [w(13.04), cut("7"), (u) => Math.round(5500 * u).toLocaleString("en-US") + " tan", "berat kaki, tinggi 70 meter", "", "MarineLink / Offshore Energy", "m"],
+  [w(34.28), cut("14"), (u) => Math.round(18000 * u).toLocaleString("en-US") + " tan", "berat bahagian atas", "", "MHB / Boskalis", "m"],
+  [cut("16") + 0.12, cut("17"), () => "Black Marlin", "kapal yang bawa bahagian atas", "", "Boskalis", "k"],
+  [cut("21") + 0.15, cut("22"), () => "Tapis R", "berdiri dalam air 64 meter", "", "MarineLink", "m"],
+  [w(54.94) - 0.05, DUR + 1, (u) => Math.round(24 * u) + " juta jam", "kerja untuk seluruh projek Tapis", "", "OE Digital", "m"],
+];
+const LAB = [ // [in, out, text, world point, dx, dy]
+  [cut("9") + 0.3, cut("10"), "Kaki, dibelah", [-2.6, -5.2, 0], -40, -330], [w(21.0), cut("10"), "Air laut masuk", [1.9, -5.3, 0], -120, -330],
+  [cut("12") + 0.35, cut("13"), "Cerucuk keluli", [35, -92, 39.6], -300, -130],
+  [cut("14") + 0.75, cut("15"), "3 kaki", [-30, 105, -60], 300, -190], [cut("14") + 1.0, cut("15"), "1 bahagian atas", [46, 62, -60], -40, -190],
+  [cut("18") + 0.3, cut("19"), "Kon", [-33, 9.6, 26], -210, -130], [cut("18") + 0.6, cut("19"), "Corong", [-33, 5.6, 26], -230, 170],
+  [cut("19") + 0.25, cut("20"), "Kapal isi air, turun", [-20, -4, 21], 60, 260],
+];
+const DIM = [[cut("3") + 0.75, cut("4"), [21.3, -0.5, 3], [21.3, -63.6, 3], "64 m"]], XX = [];
+let lastS = null; window.setT = (t) => {
+  const s = state(t); cam.position.copy(s.pos); cam.fov = s.fov; cam.updateProjectionMatrix(); cam.lookAt(s.look); cam.updateMatrixWorld(); const pr = (p) => { const v = V(...p).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
+  const q = SUBS.find(([a, b]) => t >= a && t < b), se = $("#sub"); if (q) { const big = q[2] === "Tak."; se.className = "a" + (big ? " big" : ""); se.textContent = q[2]; const o = big ? 1 : Math.min(ss(q[0] - 0.02, q[0] + 0.09, t), 1 - ss(q[1] - 0.09, q[1], t)); se.style.opacity = o; se.style.transform = big ? `scale(${(1.12 - 0.12 * eo((t - q[0]) / 0.2)).toFixed(4)})` : `translateY(${((1 - eo((t - q[0]) / 0.22)) * 10).toFixed(1)}px)`; } else se.style.opacity = 0;
+  const cr = ss(w(54.94) + 0.2, w(54.94) + 0.5, t); $("#cr").style.opacity = cr * 0.94;
+  let sv = "", h = ""; const head = (x, y, a) => { const c = Math.cos(a), n = Math.sin(a), f = (u, v) => `${x + u * c - v * n},${y + u * n + v * c}`; return `<polyline points="${f(-22, -15)} ${f(0, 0)} ${f(-22, 15)}"/>`; };
+  for (const [a, b, A, B, tx] of DIM) if (t >= a && t < b) { const P = pr(A), Q = pr(B), k = eo((t - a) / 0.4), mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2, e = (R) => [mx + (R[0] - mx) * k, my + (R[1] - my) * k], p = e(P), z = e(Q), g = Math.atan2(z[1] - p[1], z[0] - p[0]); sv += `<line x1="${p[0]}" y1="${p[1]}" x2="${z[0]}" y2="${z[1]}"/>` + head(z[0], z[1], g) + head(p[0], p[1], g + Math.PI); h += `<div class="lab" style="font-size:76px;letter-spacing:-3px;opacity:${ss(0.05, 0.25, t - a)};left:${mx - 150}px;top:${my}px">${tx}</div>`; }
+  for (const [a, b, P] of XX) if (t >= a && t < b) { const [x, y] = pr(P), z = 58 * (1.35 - 0.35 * eo((t - a) / 0.18)), o = ss(0, 0.08, t - a); sv += `<g opacity="${o}" stroke="#ff3a24" stroke-width="17"><line x1="${x - z}" y1="${y - z}" x2="${x + z}" y2="${y + z}"/><line x1="${x + z}" y1="${y - z}" x2="${x - z}" y2="${y + z}"/></g>`; }
+  for (const [a, b, tx, P, dx = 0, dy = 0] of LAB) if (t >= a && t < b) { const [x, y] = pr(P), o = ss(a, a + 0.2, t), X = cl(x + dx, 170, 900), Y = cl(y + dy, 120, 1360), up = dy < 0 ? 30 : -32; sv += `<g opacity="${o}"><line x1="${x}" y1="${y}" x2="${X}" y2="${Y + up}" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="8" fill="#fff"/></g>`; h += `<div class="lab" style="opacity:${o};left:${X}px;top:${Y + (1 - eo((t - a) / 0.3)) * 12}px">${tx}</div>`; }
+  if (sv) h += `<svg width="1080" height="1920" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${sv}</svg>`; $("#lb").innerHTML = h;
+  const c = ST.find(([a, b]) => t >= a && t < b), e = $("#st"); $("#g2").style.opacity = Math.max(q && q[2] !== "Tak." ? +se.style.opacity : 0, cr); if (!c) { e.style.opacity = 0; $("#g1").style.opacity = 0; lastS = null; return; }
+  const [a, , fn, l, d, src, z] = c; if (lastS !== c) { lastS = c; e.classList.toggle("side", (z || "").includes("rt")); e.innerHTML = `<div class="n ${z || ""}"></div>${l ? `<div class="l">${l}</div>` : ""}${d ? `<div class="d">${d}</div>` : ""}${src ? `<div class="s">${src}</div>` : ""}`; } e.children[0].textContent = fn(eo((t - a) / 0.85), t); e.style.opacity = 1; const b = c[1], fo = CUTS.some((q) => Math.abs(q[1] - b) < 0.02) || ST.some((q) => q[0] === b) ? 1 : 1 - ss(b - 0.22, b, t); e.style.opacity = fo; $("#g1").style.opacity = a === 0 ? 1 : fo * (ST.some((q) => q[1] === a) ? 1 : ss(a, a + 0.2, t)); if (a === 0) { [...e.children].forEach((x) => { x.style.opacity = 1; x.style.transform = "none"; }); return; } [...e.children].forEach((x, i, L) => { const dl = i * 0.07; x.style.opacity = ss(a + dl, a + dl + 0.18, t) * (i === L.length - 1 ? 0.88 : 1); x.style.transform = `translateY(${((1 - eo((t - a - dl) / 0.35)) * 18).toFixed(1)}px)`; });
+};
+document.fonts.load("600 20px Inter").then(() => Promise.all([500, 700, 800].map((k) => document.fonts.load(`${k} 20px Inter`)))).then(() => { setT(0); window.ready = true; });
+</script>

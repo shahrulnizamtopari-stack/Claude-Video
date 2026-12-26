@@ -24,7 +24,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   one-line captions, share ending): when the user says "merah biru", "style merah biru", "style PRU16" or "macam video SARA tu",
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
 - **KAU BINA** (how a big structure is built, realistic 3D, JADI / TAPI script, viewer is the builder): when the user says "kau bina" or
-  "macam video KLCC tu", start as a copy of `merdeka118-video/v1/` for towers and deep pits (older: `klcc-video/v2/`), or `mrt-video/v1/` for underground, streets, traffic and trains
+  "macam video KLCC tu", start as a copy of `merdeka118-video/v1/` for towers and deep pits (older: `klcc-video/v2/`), `pelantar-video/v1/` for sea, ships, underwater and steel frames, or `mrt-video/v1/` for underground, streets, traffic and trains
   (newer: tight voice pacing already set up; see each README). Sound: no music, every action has its own sound. Voice pacing:
   never add pauses; shorten the silence between sentences to about 0.2 s with `tools/trim_gaps.py` (user feedback: the KLCC video had too many gaps).
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says

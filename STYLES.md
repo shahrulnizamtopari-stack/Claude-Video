@@ -65,20 +65,21 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 ## 🏗️ Kau Bina (macam mana binaan besar dibina, rupa realistik)
 
 ![KLCC](docs/styles/kau-bina-klcc.jpg)
-![MRT bawah KL](docs/styles/kau-bina-mrt.jpg) ![Merdeka 118](docs/styles/kau-bina-merdeka118.jpg)
+![MRT bawah KL](docs/styles/kau-bina-mrt.jpg) ![Merdeka 118](docs/styles/kau-bina-merdeka118.jpg) ![Pelantar Tapis R](docs/styles/kau-bina-tapis-r.jpg)
 
 **Rupa:** 3D realistik (langit, tanah dan batu daripada tekstur sebenar, bandar ikut peta sebenar), teks putih bersih
 tanpa kotak warna, nombor besar kiri atas. Penonton jadi "kau" yang membina, setiap **JADI** selesaikan masalah,
 setiap **TAPI** buka masalah baru. Tanpa muzik, setiap aksi ada bunyi sendiri. Penutup pulangkan kredit kepada pekerja.
 
-**Sesuai untuk:** bangunan, jambatan, empangan, terowong.
+**Sesuai untuk:** bangunan, jambatan, empangan, terowong, pelantar dan benda tengah laut.
 
 **Suara:** rapat. Jangan tambah jeda; gap antara ayat dipendekkan kepada lebih kurang 0.2 saat (`tools/trim_gaps.py`). Lebih panjang
 hanya sebelum jawapan utama dan sekitar "Tak." Gerakan yang kena muat dalam masa ayat, bukan ayat tunggu gerakan.
 
 **Contoh projek:** `klcc-video/v2/` ("Kenapa jambatan KLCC tak patah?", loghat Ganu, sari kata bahasa baku),
 `mrt-video/v1/` ("Macam mana MRT lalu bawah KL?": bawah tanah, tanah dibelah, terowong, jalan sesak),
-`merdeka118-video/v1/` ("Macam mana mercu ni naik tanpa kren?": menara, lubang korekan bulat, cerucuk, pam konkrit, stadium)
+`merdeka118-video/v1/` ("Macam mana mercu ni naik tanpa kren?": menara, lubang korekan bulat, cerucuk, pam konkrit, stadium),
+`pelantar-video/v1/` ("Macam mana pelantar ni berdiri tengah laut?": laut, air dibelah sampai dasar, kapal, ribut, kerangka besi)
 
 ---
 
