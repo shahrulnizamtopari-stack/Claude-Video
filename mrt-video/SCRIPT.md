@@ -1,5 +1,5 @@
 # MRT bawah KL ("Macam mana MRT lalu bawah KL?") — skrip draf 2
-Style: KAU BINA (formula JADI / TAPI), mula dari salinan `klcc-video/v2/`. Status: tunggu kelulusan skrip.
+Style: KAU BINA (formula JADI / TAPI), mula dari salinan `klcc-video/v2/`. Status: skrip lulus, VO loghat Terengganu diterima, storyboard siap dan tunggu kelulusan (`STORYBOARD.md`).
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan.
 
 ## Voiceover
