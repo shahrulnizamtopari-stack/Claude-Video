@@ -187,7 +187,10 @@ Lessons:
 - Loose debris starts from where the roof is at that moment, not from where it was, or it hangs in the air.
 - Doll faces ruin a match scene. Follow the players from behind with a shallow focus.
 - Light and dark stripes on flat walls usually mean faces built inside out. Test with a green (front) / red (back) material before changing shadow bias.
-- Fly into a building through its opening, never through the roof skin.
+- Fly in **and out** of a building through its opening, never through the roof skin or the stands. Tile every whip move at step 1: three exits here
+  went through concrete for 2–4 frames and no preview at 10 fps showed it.
+- A time-lapse sun must ease back to the scene's own sun, or the light flicks on one frame. Compare neighbouring frames of the plate for sudden jumps.
+- Hide small labels while a year counter rolls, or it shows a false year for an event.
 - Voice over a crash: keep the low rumble, pull the metal down (−15 dB) only while the voice speaks. Then transcribe the finished mix with
   whisper to prove the words can be understood.
 - Compare the voice with the subtitle list automatically. One whole sentence was missing here and nobody saw it on the storyboard.
