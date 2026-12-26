@@ -161,6 +161,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Terowong mesin](docs/styles/dibina-terowong-mesin.jpg) | ![Dibina: Terowong panas](docs/styles/dibina-terowong-panas.jpg) |
 
+| Kerusi usung (Bukit Bendera) | Dua gerabak berselisih (Bukit Bendera) |
+|---|---|
+| ![Dibina: Bukit Bendera usung](docs/styles/dibina-bukitbendera-usung.jpg) | ![Dibina: Bukit Bendera selisih](docs/styles/dibina-bukitbendera-selisih.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
@@ -170,6 +174,7 @@ bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor b
 dari data ketinggian sebenar) `bukitbesi-video/` (kereta api Bukit Besi: orang, landasan, terowong)
 dan `stadium-video/` (bumbung Stadium Gong Badak runtuh: runtuhan, siasatan, perlawanan malam)
 dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut, gunung dibelah)
+dan `bukitbendera-video/` (kereta api Bukit Bendera: bukit dan bandar dari data peta, model cara kerja atas meja)
 
 **Cara minta:**
 > "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.

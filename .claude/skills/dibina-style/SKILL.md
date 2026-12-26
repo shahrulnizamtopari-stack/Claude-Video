@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) and stadium-video/ (stadium roof collapse, investigation, night match). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -230,3 +230,27 @@ Lessons:
 - Camera below the ground for one frame during a fast dive: measure camera height above ground over the whole shot, not only at the ends.
 - Only one waiting job may run `tools/final.sh`. Two at once write the same files and both videos come out broken. Always check the frame count of the finished MP4.
 - Opening a mountain: let the near half sink away with the rock wall already behind it. Cutting it out in one go leaves a white hole at the edge.
+
+## 11. Hills, ropeways and "how does it work" (copy `bukitbendera-video/`)
+
+`bukitbendera-video/` (Penang Hill funicular, 87.5 s) is the sixth film: "MACAM MANA KERETA API NI PANJAT BUKIT?". Facts, sources and what was
+left out: its `SCRIPT.md`. It is the best start for anything that climbs, for a real hill, and for a story that needs a working model.
+
+- **Real place from open data.** `tools/terrain.py` turns elevation tiles and OpenStreetMap lines into three nested height grids (3 m, 40 m, 400 m),
+  the exact track line, cuttings, viaduct gaps, tunnel, town mask and house footprints. The open map outlines only part of a town: low ground close to
+  a mapped road is counted as town too, or the city looks like empty fields. Credit both sources on the end card.
+- **Everything on the line is placed by metres along it:** `RP(s, l, h)` = s metres up the line, l metres to the right, h metres above the rails. Cameras,
+  people, platforms and coaches all use it, so a change of the line moves everything.
+- **Check the line for kinks before filming on it.** Print the sharpest bend per 5 m (under 1.6° is fine) and the spacing of the points. A straight tunnel
+  joined to a curve needs a long smooth blend, then points spread evenly again.
+- **Trees never stand in the camera's way:** `shot()` clears a 9.5 m corridor along each camera path by itself. Extra openings: `trees.clear`.
+- **Camera paths with very different distances** (close, then 1.7 km away) overshoot with splines, even below ground. Move the distance on a log scale
+  round a slowly moving look point instead (`far` in `assets/film.js`).
+- **The table model** (`assets/model.js`): a cut-out strip of hill on a dark studio stage, the real vehicles on it, one glowing rope, wheel and motor at the
+  top. Labels NAIK / TURUN / MOTOR follow the cars: `film.marks(t)` gives the world points, `tools/labels.mjs` writes `assets/labels.json`; run it again
+  after every camera or timing change.
+- **Carried chair, pony, porters:** poses `cl*/cr*` (pole on a shoulder), `sit`, `ride`, `horse(k)` in `assets/people.js`. The poles tilt with the slope, the
+  seat hangs level under them as its own object.
+- **Do not date what has no date.** While the principle is explained the corner reads "Cara kerja", during the building "1920–1923", and old scenes "Dulu".
+- **Voice with long gaps:** `tools/trim_voice.py` shortens silences only; `GAPS` in `assets/timing.js` keeps the old-to-new time table, so all timings can
+  still be written in seconds of the original recording with `w()`.

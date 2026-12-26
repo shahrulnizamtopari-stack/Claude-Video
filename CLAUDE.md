@@ -30,7 +30,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   `kenyir-video/` (landscape: real terrain, forest, lake, animals) and
   `bukitbesi-video/` (railway: people, train, tunnel, most realistic close-ups) and
   `stadium-video/` (a roof collapse: falling steel, investigation, night match; "macam video bumbung stadium") and
-  `terowong-video/` (underground: boring machine, water bursts, cut mountain, KL and Langat 2; "macam video terowong").
+  `terowong-video/` (underground: boring machine, water bursts, cut mountain, KL and Langat 2; "macam video terowong") and
+  `bukitbendera-video/` (hill railway on real map data, table model that explains it; "macam video Bukit Bendera").
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.
@@ -44,7 +45,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **HyperFrames skills:** `.agents/skills/hyperframes*`. Read `/hyperframes` before writing compositions.
 - **Approval stops:** always show a storyboard, then wait. Then show a 540×960 preview, then wait. Only after that, render the final 1080×1920.
 - **Before any long 1080p render, look at finished-size frames first:** at least three stills per shot, viewed at 100 % (not shrunk), plus a scan of every
-  frame of a tiny version. Fix everything, then render once. For "dibina" films run `terowong-video/tools/preflight.sh`. (User's rule: don't repeat the
+  frame of a tiny version. Fix everything, then render once. For "dibina" films run `bukitbendera-video/tools/preflight.sh`. (User's rule: don't repeat the
   mistake of finding faults after the full render.)
 - **Final render in two layers:** a clean plate (no captions) plus a transparent captions layer, composited with ffmpeg,
   so subtitles can change without re-rendering the 3D. Details in the `explainer-style` skill, §5 step 4.
