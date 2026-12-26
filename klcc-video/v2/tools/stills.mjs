@@ -1,0 +1,3 @@
+// node tools/stills.mjs outdir W H shot[,shot...] [text 0|1] [p] : storyboard stills (canvas + text) as JPEG
+import { open } from "./shot.mjs"; const [out, W, H, list, text = "1", q] = process.argv.slice(2); const { p, close } = await open(+W, +H);
+for (const n of list.split(",").map(Number)) { const t = Date.now(); try { await p.evaluate(([i, q, x]) => board(i, q, x), [n - 1, q === undefined ? undefined : +q, text === "1"]); await p.screenshot({ path: `${out}/shot-${String(n).padStart(2, "0")}.jpg`, type: "jpeg", quality: 92 }); console.log(n, Date.now() - t, "ms"); } catch (e) { console.log("FAIL", n, e.message.slice(0, 500)); } } await close();
