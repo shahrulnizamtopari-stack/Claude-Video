@@ -203,7 +203,7 @@ put(fx, whoosh(.9, 140, 1600), H3 - .4, .3); put(amb, fade(filt(noise(J1 - H3), 
 cut(J1, .25); rewind(RX0, RX1); put(fx, hit(2.4), W(56.95), .5); cut(J2, .22); put(fx, drip(), J2 + .6, .03, -.3)
 # ---- 10. everybody into the city ----
 put(fx, whoosh(1.0, 160, 3000), J3 - .4, .4); put(fx, fade(traffic(L1 - J3, 21) * np.interp(T(L1 - J3), [0, L1 - J3], [.4, 1.2]), .1, .2), J3, .3); count(W(61.7), .9, 24); put(fx, hit(2), W(62.6), .5); cut(L1); put(fx, fade(traffic(L2 - L1, 22), .1, .15), L1, .28); put(fx, fade(engine(L2 - L1, 29, 23), .1, .2), L1, .07, .4); put(fx, horn(420, .4), L1 + 1.4, .03, -.5)
-cut(L2); tr = L3 - L2; put(fx, fade(traffic(tr, 24) * np.interp(T(tr), [0, tr], [.7, 1.5]), .1, .08), L2, .3); r2 = np.random.default_rng(5)
+cut(L2); tr = L3 - L2; put(fx, fade(traffic(tr, 24) * np.interp(T(tr), [0, tr], [.6, .95]), .1, .08), L2, .3); r2 = np.random.default_rng(5)
 for i in range(18): put(fx, horn(r2.uniform(330, 520), r2.uniform(.2, .7)), L2 + .8 + (tr - 1.4) * (1 - (1 - i / 18) ** 1.7), .007 + .0008 * i, r2.uniform(-.9, .9))
 put(fx, whoosh(2.2, 140, 3600, .9), L3 - 2.3, .35); put(fx, hit(2), W(70.05), .6)
 # ---- 11. today ----
