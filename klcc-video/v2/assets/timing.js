@@ -1,7 +1,7 @@
 // Voice time -> film time. The voice is never stretched; short pauses are added at sentence breaks so the action can land.
 export const FPS = 30, LEAD = 0.25, DUR = 78.6;
-export const PAUSES = [[6.9, 0.3], [13.35, 0.35], [18.6, 0.4], [22.05, 0.2], [24.7, 0.6], [28.7, 0.4], [39.3, 0.8], [42.8, 0.4], [46.6, 0.4], [50.45, 0.35], [52.8, 0.5], [60.8, 0.4], [64.0, 0.45], [65.95, 1.1], [66.6, 0.55]]; // [voice second, added silence]
-export const w = (o) => LEAD + o + PAUSES.reduce((s, [t, d]) => s + (o > t ? d : 0), 0);
+export const PAUSES = [[6.9, 0.3], [13.35, 0.35], [18.6, 0.4], [22.05, 0.2], [24.7, 0.6], [28.7, 0.4], [39.3, 0.8], [42.8, 0.4], [46.6, 0.4], [50.45, 0.35], [52.8, 0.5], [60.8, 0.4], [64.0, 0.45], [65.95, 1.1], [66.6, 0.55]]; // [voice second, added silence]; a negative value removes that much silence instead (see tools/trim_gaps.py)
+export const w = (o) => LEAD + o + PAUSES.reduce((s, [t, d]) => s + (d < 0 ? Math.max(d, Math.min(0, t - o)) : o > t ? d : 0), 0);
 // a cut sits just before the first word of its line: [shot id, voice second]
 export const CUTS = [["1", -LEAD], ["2", 2.98], ["3a", 7.0], ["3b", 9.38], ["4", 10.45], ["5a", 13.45], ["5b", 17.1], ["6", 18.78], ["7", 22.18], ["8", 24.78], ["9a", 28.82], ["9b", 30.34], ["10a", 34.42], ["10b", 36.56], ["11", 39.55], ["12", 43.0], ["13", 46.85], ["14", 50.56], ["15a", 53.08], ["15b", 55.42], ["15c", 58.5], ["16", 61.02], ["17", 64.22], ["18", 66.1], ["19", 66.68]].map(([n, t]) => [n, t < 0 ? 0 : Math.round(w(t) * FPS) / FPS]);
 // subtitles in standard Malay (the voice is in Terengganu dialect): [voice start, voice end, text]

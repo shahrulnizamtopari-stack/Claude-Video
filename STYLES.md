@@ -72,6 +72,9 @@ setiap **TAPI** buka masalah baru. Tanpa muzik, setiap aksi ada bunyi sendiri. P
 
 **Sesuai untuk:** bangunan, jambatan, empangan, terowong.
 
+**Suara:** rapat. Jangan tambah jeda; gap antara ayat dipendekkan kepada lebih kurang 0.2 saat (`tools/trim_gaps.py`). Lebih panjang
+hanya sebelum jawapan utama dan sekitar "Tak." Gerakan yang kena muat dalam masa ayat, bukan ayat tunggu gerakan.
+
 **Contoh projek:** `klcc-video/v2/` ("Kenapa jambatan KLCC tak patah?", loghat Ganu, sari kata bahasa baku)
 
 ---

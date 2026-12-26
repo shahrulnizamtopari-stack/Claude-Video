@@ -6,7 +6,7 @@ import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.makedirs(f"{R}/renders", exist_ok=True)
 js = open(f"{R}/assets/timing.js").read(); DUR = float(re.search(r"DUR = ([\d.]+)", js)[1]); LEAD = float(re.search(r"LEAD = ([\d.]+)", js)[1])
-PAUSES = [tuple(map(float, x)) for x in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(r"PAUSES = \[(.*?)\];", js)[1])]
+PAUSES = [tuple(map(float, x)) for x in re.findall(r"\[([\d.]+), (-?[\d.]+)\]", re.search(r"PAUSES = \[(.*?)\];", js)[1])]
 SR = 48000; N = int(SR * DUR); rng = np.random.default_rng(7)
 def bus(): return np.zeros((2, N))
 def put(b, y, t, g=1.0, pan=0.0):
@@ -26,7 +26,7 @@ def fade(y, a, r):
     if r: y[-r:] *= np.cos(np.linspace(0, np.pi / 2, r)) ** 2
     return y
 def curve(p): return np.interp(np.arange(N) / SR, [a for a, _ in p], [b for _, b in p])
-W = lambda o: LEAD + o + sum(d for t, d in PAUSES if o > t)
+W = lambda o: LEAD + o + sum(max(d, min(0, t - o)) if d < 0 else d * (o > t) for t, d in PAUSES)
 CUT = {n: 0.0 if t < 0 else round(W(t) * 30) / 30 for n, t in ((a, float(b.replace("-LEAD", "-1"))) for a, b in re.findall(r'\["(\w+)", ([-\w.]+)\]', re.search(r"CUTS = \[(.*?)\]\.map", js)[1]))}
 
 fx, amb = bus(), bus()
@@ -137,7 +137,7 @@ wet = lambda x: np.stack([fftconvolve(x[c], ir[c])[:N] for c in (0, 1)])
 fx = fx + .15 * wet(fx)
 with wave.open(f"{R}/assets/voiceover.wav") as f: v = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float) / 32768; vr = f.getframerate(); assert f.getnchannels() == 1
 v = resample_poly(v, SR, vr); v = filt(v, 75); v = v + .22 * filt(v, 3000); parts, last = [np.zeros(int(LEAD * SR))], 0
-for t, d in PAUSES: i = int(t * SR); parts += [fade(v[last:i], .004, .004), np.zeros(int(d * SR))]; last = i
+for t, d in PAUSES: i = int(t * SR); parts += [fade(v[last:i], .004, .004), np.zeros(int(max(0, d) * SR))]; last = i + int(max(0, -d) * SR)
 vo = np.concatenate(parts + [v[last:]]); vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 env = np.sqrt(fftconvolve(vo ** 2, np.ones(int(.03 * SR)) / (.03 * SR), "same").clip(0)); g = np.where(env > .12, (.12 / env.clip(1e-6)) ** .35, 1); vo *= fftconvolve(g, np.ones(480) / 480, "same") # gentle compression
 sp = np.sqrt((vo ** 2)[env > .02].mean()); vo *= .15 / sp
