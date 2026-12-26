@@ -191,7 +191,7 @@ ch = W(75.0) + .9; put(amb, fade(crowd(3.2, 5), .35, 1.9), ch, .045, -.2); put(a
 # ---- 10. through ----
 put(fx, whoosh(.8, 150, 2400), W(78.2) - .45, .35); put(fx, hit(2.2), W(78.34), .5); put(fx, whoosh(W(82.2) - W(78.3), 200, 3400, .85), W(78.3), .4); count(W(78.34), 1.4, 26)
 for i in range(18): t = W(78.3) + (W(82.2) - W(78.3)) * i / 18; put(fx, filt(noise(.16) * np.hanning(int(.16 * SR)), 180, 1300), t, .1, -.4 if i % 2 else .4)
-f0_, f1_ = W(82.35), W(86.78); r = rush(f1_ - f0_ + .3, 90, 5200, 31); r *= np.interp(np.arange(len(r)) / SR, [0, .4, W(84.9) - f0_, W(85.8) - f0_, f1_ - f0_ + .3], [.04, .1, .5, 1.25, 1.1]); put(fx, fade(r, .1, .3), f0_, .55); rr = filt(noise(f1_ - f0_), 28, 120) * np.linspace(.1, 1.3, int((f1_ - f0_) * SR)); put(fx, fade(rr, .3, .3), f0_, .9); put(fx, hit(2.2), W(82.5), .5); put(fx, boom(2.6, 34), W(85.55), .8)
+put(fx, hit(2.2), W(80.8), .5); put(fx, chime(587, 2), W(80.85), .05); put(fx, whoosh(.8, 200, 3600, .5), W(80.75) - .4, .3); f0_, f1_ = W(82.35), W(86.78); r = rush(f1_ - f0_ + .3, 90, 5200, 31); r *= np.interp(np.arange(len(r)) / SR, [0, .4, W(84.9) - f0_, W(85.8) - f0_, f1_ - f0_ + .3], [.04, .1, .5, 1.25, 1.1]); put(fx, fade(r, .1, .3), f0_, .55); rr = filt(noise(f1_ - f0_), 28, 120) * np.linspace(.1, 1.3, int((f1_ - f0_) * SR)); put(fx, fade(rr, .3, .3), f0_, .9); put(fx, hit(2.2), W(82.5), .5); put(fx, boom(2.6, 34), W(85.55), .8)
 # ---- 11. Selangor ----
 put(fx, whoosh(1.2, 200, 4200, .4), f1_ - .35, .5); put(amb, fade(tap(W(90) - W(86.8), 41), .4, 1.6), W(86.8), .012); count(W(87.6), 1.6, 28); put(fx, whoosh(2.4, 160, 2400, .6), W(89.0), .3)
 for i in range(12): put(fx, chime(587 * 2 ** ((0, 3, 5, 7, 10, 12)[i % 6] / 12), 1.4), W(90.0) + i * .15, .012, -.8 + 1.6 * (i * .37 % 1)) # lights come on
