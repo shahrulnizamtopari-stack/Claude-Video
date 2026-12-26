@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) and stadium-video/ (stadium roof collapse, investigation, night match). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) and stadium-video/ (stadium roof collapse, investigation, night match). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -194,3 +194,28 @@ Lessons:
 - Voice over a crash: keep the low rumble, pull the metal down (−15 dB) only while the voice speaks. Then transcribe the finished mix with
   whisper to prove the words can be understood.
 - Compare the voice with the subtitle list automatically. One whole sentence was missing here and nobody saw it on the storyboard.
+
+## 10. Underground: tunnels, mines, machines (copy `terowong-video/`)
+
+`terowong-video/` (Pahang–Selangor raw water tunnel under the Titiwangsa range, 106.9 s) is the fifth film: "MACAM MANA GUNUNG NI DITEBUK?".
+Unlike the others it is a list of **shots** joined by rock wipes and white flashes, because no camera can fly through 44.6 km of rock in one take.
+Facts, sources, exclusions and estimates: `terowong-video/SCRIPT.md`.
+
+| File | What |
+|---|---|
+| `assets/inside.js` | lighting for underground: 6 local lamps (`lamp(i, pos, colour, dir, angle in RADIANS)`), a row of tube lamps, wet and dirt amounts, light glow in dusty air |
+| `assets/tunnel.js`, `tbm.js` | bored rock, launch cavern, gear in 8 m bays; the boring machine with 205 m of back-up train |
+| `assets/fx.js` | `jet` and `haze` (water, mist), `shards` (wall broken into real 3D pieces that land), `floorWater` (flood front), `bearing` |
+| `assets/terrain.js` | real height data; `U.cut` opens the mountain, `U.drv` moves the glowing tunnel line |
+| `assets/outdoor.js`, `tools/geodata.py` | KL and Langat 2 from OpenStreetMap footprints. Credit OpenStreetMap on the end card |
+| `assets/dapur.js` | kitchen tap that starts and ends the film (it loops) |
+| `tools/frames.sh`, `tile.sh` | stills at any film time on 4 browsers, tiled into one sheet |
+
+Lessons:
+
+- **Underground is dark.** The first pass was milky: too much lamp glow and exposure. Each shot now has its own `[glow, exposure]` pair in `g`.
+- Look at a cut mountain **along** the range, not flat on, with dark rock, so the glowing line stands out.
+- A tunnel mesh has a seam at the bottom. Hide it under a floor slab, rails, or a strip of wet silt.
+- Give workers their backs or keep them far away. A face near the lens looks like a doll.
+- A wall that bursts must leave a hole behind, or the pieces seem to come from nowhere.
+- When the year of a scene is not known, show the span ("2009–2014"), not a rolling year.

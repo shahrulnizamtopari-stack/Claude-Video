@@ -1,6 +1,6 @@
 # Macam mana gunung ni ditebuk? (Terowong air Pahang-Selangor, bawah Banjaran Titiwangsa)
 
-Status: skrip draf, menunggu kelulusan dan rakaman suara.
+Status: siap (106.9 s, 1080×1920). Fail akhir: `renders/terowong-titiwangsa.mp4`. Suara pengguna, sari kata bahasa Melayu biasa.
 
 ## Skrip
 Air paip kat Lembah Klang ni, ada yang datang dari sebalik gunung. Bukan ikut tepi. Bukan ikut atas. Dia tembus terus bawah Banjaran Titiwangsa, 44.6 kilometer. Macam mana gunung ni ditebuk? Kita undur balik. 2009. Orang makin ramai, air dijangka tak cukup. Pahang ada Sungai Semantan. Masalahnya, tengah-tengah tu ada gunung. Jadi, tiga mesin gergasi dibawa masuk. Satu mesin, panjang 205 meter, berat 420 tan. Tapi gunung melawan. Air menerjah masuk, sampai 15 tan seminit. Makin dalam, makin panas. Batu 55 darjah. Air 56 darjah. Atas kepala pekerja, 1,246 meter gunung. Tekanan kuat sangat, sampai batu dinding pecah, terpelanting sendiri. April 2013, dua mesin rosak hampir serentak, jauh dalam perut gunung. Paling lama, dua bulan setengah baru boleh jalan balik. Tapi diorang tak mengalah. Satu mesin korek dari sebelah Pahang. Satu lagi, dari sebelah Selangor. 19 Februari 2014, dinding terakhir pecah. Dua mesin tu bertemu, dalam perut gunung. Terowong terpanjang di Asia Tenggara masa tu, akhirnya tembus. Ogos 2015, air Pahang sampai ke Selangor buat kali pertama. Hari ni, lebih 790 ribu akaun di Lembah Klang dapat manfaatnya. Jadi lepas ni, bila kau buka paip, ingat. Mungkin air tu, baru lepas menyeberang bawah gunung.
@@ -16,3 +16,12 @@ Air paip kat Lembah Klang ni, ada yang datang dari sebalik gunung. Bukan ikut te
 
 ## Jangan sebut
 "Tiada kemalangan" (laporan keselamatan JICA merekodkan kemalangan di terowong), nama syarikat atau orang, kos (angka berbeza antara sumber).
+
+## Yang dianggarkan / ilustrasi
+- Laluan terowong: disesuaikan dengan keratan gunung dalam kertas jurutera (44.65 km pada peta kami; angka di skrin ialah 44.6 km rasmi).
+- Dalam terowong, lampu, pekerja, tempat air memancut dan batu pecah, serta kamera haba ialah ilustrasi. Bentuk mesin ikut gambar dalam kertas jurutera.
+- Dalam terowong bertemu, dua mesin dan pekerja di tengah ialah ilustrasi saat bertemu itu.
+- KL 2009: bangunan tinggi yang diketahui siap selepas 2009 disembunyikan; bangunan kecil diisi secara automatik.
+- Langat 2: tapak bangunan dari OpenStreetMap, tinggi dan butiran dianggar dari gambar pengguna (gambar tidak dipaparkan).
+- Tahun bagi babak air, panas dan batu pecah tidak diketahui, jadi skrin tunjuk "2009–2014".
+- Data peta: © penyumbang OpenStreetMap (dipapar pada kad penutup).

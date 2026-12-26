@@ -157,6 +157,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Stadium runtuh](docs/styles/dibina-stadium-runtuh.jpg) | ![Dibina: Stadium malam](docs/styles/dibina-stadium-malam.jpg) |
 
+| Mesin gergasi (Terowong) | Kamera haba 55 °C (Terowong) |
+|---|---|
+| ![Dibina: Terowong mesin](docs/styles/dibina-terowong-mesin.jpg) | ![Dibina: Terowong panas](docs/styles/dibina-terowong-panas.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
@@ -165,6 +169,7 @@ bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor b
 **Contoh projek:** `jambatan-video/` (Jambatan Angkat Kuala Terengganu, bandar) `kenyir-video/` (Empangan Kenyir: bukit, hutan, tasik
 dari data ketinggian sebenar) `bukitbesi-video/` (kereta api Bukit Besi: orang, landasan, terowong)
 dan `stadium-video/` (bumbung Stadium Gong Badak runtuh: runtuhan, siasatan, perlawanan malam)
+dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut, gunung dibelah)
 
 **Cara minta:**
 > "Buat video [bangunan] guna **style dibina**." Hantar sekali gambar bangunan dari semua sudut.
