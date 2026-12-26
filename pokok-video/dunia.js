@@ -14,7 +14,7 @@ export function bumi(x, z) {
   return BASE * k + (layered(x / 55 + 3, z / 55) - 0.45) * 13 * Math.sin(k * Math.PI);
 }
 world({ ground: bumi, water: false, terrain: false, shadowReach: 74, mood: { top: '#3f73ae', mid: '#7ba6cf', low: '#d3dde2', haze: '#c2cfd6', sun: '#ffdcaa', power: 5.2, dir: [-0.62, 0.56, 0.56], env: 0.66, exposure: 1.02, sky: { map: langit, sunAt: 0.595, gain: 0.44, horizon: true, glare: 0.4 } } });
-scene.fog = null; hazeU.hazeRange.value = 7200; hazeU.hazeTop.value = 460; Object.assign(mist, { amount: 0 });
+scene.fog = null; hazeU.hazeRange.value = 11000; hazeU.hazeTop.value = 460; Object.assign(mist, { amount: 0 });
 
 // ---------------------------------------------------------------- ground: forest floor, paved plaza (kini), pit
 export const tanahU = { dalam: { value: 0 }, runtuh: { value: 0 }, kini: { value: 0 }, tapak: { value: 0 } };
@@ -35,7 +35,7 @@ const soilGLSL = `float d0 = -wP.y; vec2 sp = vec2(abs(oN.x) > .5 ? wP.z : wP.x,
   vec3 red = vec3(.175, .074, .040), mot = mix(vec3(.215, .128, .070), vec3(.27, .205, .14), smoothstep(.4, .62, n_f(sp * vec2(.3, .5) + 4.))), schist = mix(vec3(.095, .092, .088), vec3(.175, .158, .135), smoothstep(.35, .65, n_v(vec2(sp.y * 1.5 + sp.x * .62, sp.x * .05)))); mot = mix(mot, red, smoothstep(.5, .66, w2) * .7);
   vec3 so = mix(red, mot, smoothstep(5., 8., d0 + 4. * (w1 - .5))); so = mix(so, schist, smoothstep(14.5, 17.5, d0 + 5. * (w1 - .5) + sp.x * .05)); so = mix(vec3(.052, .036, .022), so, smoothstep(.35, 1.5, d0 + 1.1 * (w2 - .5))); so *= .80 * mix(.72, 1.25, clamp(lum * .55, 0., 1.)) * (.82 + .36 * w1); so *= mix(1., .42, smoothstep(14., 48., d0)); diffuseColor.rgb = so;`;
 const soil = (extra, o = {}) => foto(tex.laterit, { world: true, size: 5.2, second: 17, bump: 1.5, rough: 0.97, envMapIntensity: 0.75, uniforms: tanahU, extraPars: LUB_GLSL, ...o, extra: `${extra} ${soilGLSL} ${o.after ?? ''}` });
-const faceMat = soil(`if (dalam > .02 && wP.x > ${f(LUB.x0)} && wP.y > -dalam + .32 && wP.x < tepi(wP.y, wP.z)) discard;`);
+const faceMat = soil(`if (dalam > .02 && wP.z < ${f(LUB.z1)} && wP.x > ${f(LUB.x0)} && wP.y > -dalam + .32 && wP.x < tepi(wP.y, wP.z)) discard;`);
 export const muka = (() => { const X = []; for (let x = -420; x < 420; x += Math.abs(x) < 90 ? 2.5 : 12) X.push(x); const P = [], N = [], I = []; X.forEach((x, i) => { P.push(x, bumi(x, CUT), 0, x, -330, 0); N.push(0, 0, 1, 0, 0, 1); if (i) { const a = i * 2 - 2; I.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); const m = put(new THREE.Mesh(g, faceMat), 0, 0, CUT); m.userData.skip = true; m.castShadow = false; return m; })();
 /** Slide the front of the ground away: everything with z > zc is gone. 900 = closed. */
 export const buka = (zc) => { const on = zc < 880; pit.min.value.set(-900, on ? -330 : -99, zc); pit.max.value.set(900, on ? 899 : -98, 900); pit.floor = -120; muka.visible = on; muka.position.set(0, zc > 50 ? Math.min(0, bumi(-12, zc) - 0.5) : 0, zc - 0.03); };
@@ -58,7 +58,7 @@ export const kotaU = { value: 1 };                                            //
 { const r = random(12), S = [];
   for (let x = -340; x < 340; x += 7.6) for (let z = -340; z < 250; z += 7.6) { const a = x + r() * 7.6, b = z + r() * 7.6, d = Math.hypot(a + 12, b), s = 17 + r() * 13; if (d < 66 || d > 325) continue; const y = bumi(a, b); if (b > 25 && y + s > -6 - 0.04 * b) continue; if (b > -10 && a > 0 && d < 120 && y + s > 14) continue; S.push([a, y - 1.2, b, s, Math.floor(r() * 3), clamp(0.5 * r() + 0.5 * noise(a / 40, b / 40)), 0]); }
   for (let i = 0; i < 5200; i++) { const a = r() * 6.283, d = 320 + 1500 * r() ** 1.4, x = Math.cos(a) * d - 12, z = Math.sin(a) * d; if (z > 700) continue; S.push([x, BASE - 1.5, z, 15 + r() * 12 + d * 0.006, Math.floor(r() * 3), r(), r() < 0.9 ? 1 : 0]); }
-  S.sort((p, q) => q[2] - p[2]); hutan(pokokTex, S, { hide: kotaU, gain: 1.35 }); }
+  S.sort((p, q) => q[2] - p[2]); const jauh = (p) => p[6] || Math.hypot(p[0] + 12, p[2]) > 135; hutan(pokokTex, S.filter((p) => !jauh(p)), { gain: 1.35 }); hutan(pokokTex, S.filter(jauh), { hide: kotaU, gain: 1.35, shadow: false }); }
 
 // ---------------------------------------------------------------- the city: every block is one box of a single instanced mesh, with windows from its own size
 export const bandarU = { umur: { value: 1 }, malam: { value: 0 } };           // umur: 0 nothing .. 0.5 = 1991 .. 1 = today

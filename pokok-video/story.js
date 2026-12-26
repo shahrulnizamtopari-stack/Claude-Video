@@ -31,11 +31,11 @@ const J1 = jengkaut(), J2 = jengkaut(), lori = Array.from({ length: 14 }, (_, i)
 const debu = dust([...[0, 0.12, 0.28, 0.5].flatMap((d) => [-20, -10, -3, 1].map((z) => ({ t: T.slide + d, x: LUB.x1 - 1 + d * -6, y: -11, z, n: 7, spread: 6, rise: 8, life: 1.9 }))), ...[0, 0.4, 0.8].map((d) => ({ t: T.dig + 0.15 + d, x: -28 - 8 * d, y: -4 - 9 * d, z: -8, n: 8, spread: 8, rise: 3, life: 1.3 })), ...[0, 0.35, 0.7].map((d) => ({ t: T.dig2 + 0.05 + d, x: -28 - 6 * d, y: -4 - 11 * d, z: -8, n: 8, spread: 8, rise: 3, life: 1.3 }))], { hex: '#b98f6c', dot: 4.2, opacity: 0.3 });
 const dalamAt = (t) => (t < BACK ? LUB.deep * ramp(t, T.dig - 0.05, T.deep + 0.4) : t < T.nonstop ? LUB.deep * (0.52 * ramp(t, T.wall - 0.42, T.here - 0.1) + 0.48 * ramp(t, T.here + 0.1, T.there + 0.1)) : LUB.deep * (1 - ramp(t, T.nonstop + 0.35, T.ready - 0.25)));
 const bukaAt = (t) => (t < 33 ? mix(76, CUT, 1 - (1 - clamp((t - T.more - 0.02) / 1.0)) ** 2.4) : mix(CUT, 900, clamp((t - T.nonstop - 0.32) / 0.7) ** 2.6));
-const sandar = (t) => (t > BACK || t < T.slide ? 0 : 0.15 * ramp(t, T.slide + 0.15, T.tree4 - 0.05) + 1.12 * clamp((t - T.tree4 + 0.15) / 0.98) ** 2.1);
-const jam = (t) => 31 * clamp((t - T.h31 + 0.15) / (T.nonstop + 0.35 - T.h31 + 0.15)), malam = (t) => { const h = 8 + jam(t); return ramp(h, 17.5, 20.5) * (1 - ramp(h, 28.5, 31)); };
+const sandar = (t) => (t > BACK || t < T.slide ? 0 : 0.13 * ramp(t, T.slide + 0.15, T.tree4 - 0.2) + 1.16 * clamp((t - T.tree4 + 0.3) / 0.98) ** 1.8);
+const jam = (t) => 31 * clamp((t - T.h31 + 0.15) / (T.nonstop + 0.35 - T.h31 + 0.15)), malam = (t) => { const h = 8 + jam(t); return ramp(h, 13, 22) * (1 - ramp(h, 26, 37)); };
 
 // 4. CAMERA
-const B = box3, C = CUT, HOOK = { see: B(-8, 8, 0, 59, -6, 6), turn: 48, tilt: -14, fill: 1, lens: 0.25, fov: 58 };
+const B = box3, C = CUT, HOOK = { see: B(-8, 8, 0, 64, -6, 6), turn: 48, tilt: -14, fill: 1, lens: 0.25, fov: 58 };
 drone([
   { t: 0, ...HOOK },
   { t: T.this + 0.1, see: B(-8, 8, 0, 56, -6, 6), turn: 40, tilt: -9, fill: 1, lens: 0.25, fov: 50 },
@@ -70,8 +70,8 @@ drone([
   { t: T.nonstop, see: B(-54, 8, -15, 22, -26, C), turn: 2, tilt: 25, fill: 1, lens: 0.2 },
   { t: T.ready + 0.2, see: B(TX - 20, 14, 0, 424, -20, 8), turn: 18, tilt: 4, fill: 1, lens: 0, fov: 32 },
   { t: T.stand + 0.05, see: B(TX - 14, 13, 0, 140, -12, 8), turn: 23, tilt: 2, fill: 1, lens: 0.1, fov: 35 },
-  { t: T.upright - 0.02, see: B(-13, 13, 0, 56, -9, 9), turn: 28, tilt: 1, fill: 1, lens: 0.25, fov: 38 },
-  { t: T.one, see: B(-9, 9, 0, 58, -7, 7), turn: 40, tilt: -8, fill: 1, lens: 0.25, fov: 50 },
+  { t: T.upright - 0.02, see: B(-13, 13, 0, 63, -9, 9), turn: 28, tilt: 1, fill: 1, lens: 0.25, fov: 38 },
+  { t: T.one, see: B(-9, 9, 0, 66, -7, 7), turn: 40, tilt: -8, fill: 1, lens: 0.25, fov: 50 },
   { t: END, ...HOOK },
 ]);
 
@@ -129,7 +129,7 @@ function overlay(t) {
   big(t, 'RM430,000', '', T.rm - 0.1, END + 1, 'kos tambahan');
 }
 const tahun = (t, text, t0, t1) => draw(hump(t, t0, t1, 0.15), () => pill(540, 206, text, { font: 54 }));
-const light = (t) => { const n = malam(t), c = hump(t, T.more, T.nonstop + 0.5, 1.0), h = clamp((t - T.h31 + 0.15) / 1.9), sw = hump(t, T.h31 - 0.1, T.nonstop + 0.5, 0.3); sunAt(mix(-0.62, -0.50, c) + 0.5 * sw * Math.sin(h * 12.6), mix(0.56, 0.60, c), mix(0.56, 0.72, c), mix(5.2, 0.55, n)); scene.environmentIntensity = mix(0.66, 0.10, n); sky.material.uniforms.gain.value = GAIN * mix(1, 0.028, n); hazeU.hazeRange.value = mix(7200, 90000, n); mood.exposure = EXPO; };
+const light = (t) => { const n = malam(t), c = hump(t, T.more, T.nonstop + 0.5, 1.0), h = clamp((t - T.h31 + 0.15) / 1.9), sw = hump(t, T.h31 - 0.1, T.nonstop + 0.5, 0.3); sunAt(mix(-0.62, -0.50, c) + 0.5 * sw * Math.sin(h * 12.6), mix(0.56, 0.60, c), mix(0.56, 0.72, c), mix(5.2, 0.55, n)); scene.environmentIntensity = mix(0.66, 0.10, n); sky.material.uniforms.gain.value = GAIN * mix(1, 0.028, n); hazeU.hazeRange.value = mix(11000, 90000, n); mood.exposure = EXPO; };
 film3d({ duration: END, update, overlay, light, sfx: [
   { type: 'angin', from: 0, to: T.age, gain: 0.6 }, { type: 'ting', at: T.save - 0.95, gain: 0.8 }, { type: 'desir', at: T.foot - 0.1, gain: 0.9 }, { type: 'desir', at: T.age + 0.3, gain: 0.9 }, { type: 'gemuruh', at: T.age + 0.4, gain: 0.7 }, { type: 'pop', at: T.notyet - 0.1, gain: 0.7 }, { type: 'angin', from: T.hundred, to: T.plan, gain: 0.7 }, { type: 'desir', at: T.had - 0.1, gain: 0.8 }, { type: 'derit', from: T.had, to: T.y91, gain: 0.25 },
   { type: 'desir', at: T.plan, gain: 0.9 }, { type: 'ting', at: T.up - 0.35, gain: 0.7 }, { type: 'hentak', at: T.block, gain: 0.9 }, { type: 'rel', from: T.fell - 0.1, to: T.done + 0.5, gain: 0.5 }, { type: 'pop', at: T.nofell - 0.15, gain: 0.9 }, { type: 'desir', at: T.shift - 0.1, gain: 1 }, { type: 'ting', at: T.shifted + 0.1, gain: 0.8 },
