@@ -3,7 +3,7 @@
 //   const tex = await fotoSet({ granit: 'assets/tex/granit', ... });       each name = <file>_c.jpg (colour) + <file>_n.jpg (normal x, y, roughness)
 // Pictures are CC0 (Poly Haven); see terowong-video/SUMBER.md for where each one comes from.
 import * as THREE from 'three';
-import { surface, scene, pit, W } from './look.js';
+import { surface, scene, pit, W, hazeU, HAZE_GLSL } from './look.js';
 import { mix } from './maths.js';
 
 const loader = new THREE.TextureLoader();
@@ -66,9 +66,9 @@ export function hutan(atlas, spots, { hide = { value: 0 }, shadow = true, gain =
   const u = { hide, pitMin: pit.min, pitMax: pit.max, tC: { value: atlas.c }, tN: { value: atlas.n } };
   const m = new THREE.MeshStandardMaterial({ color: tone, roughness: 0.78, metalness: 0, alphaToCoverage: true, envMapIntensity: 0.9 });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u);
+    const haze = hazeU.hazeMap.value !== null; Object.assign(s.uniforms, u, haze ? hazeU : {});
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}`).replace('#include <beginnormal_vertex>', `${PLACE} vec3 objectNormal = vec3(0., 1., 0.);`).replace('#include <begin_vertex>', 'vec3 transformed = at;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${LOOK}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${LOOK} ${haze ? HAZE_GLSL : ''}`).replace('#include <fog_fragment>', haze ? 'gl_FragColor.rgb = hazed(gl_FragColor.rgb, -vViewPosition);' : '#include <fog_fragment>')
       .replace('#include <color_fragment>', `vec2 q0 = cell(tRow), q1 = cell(tRow + 1.); vec4 n0 = texture2D(tN, q0), n1 = texture2D(tN, q1); vec3 tn = mix(n0.rgb, n1.rgb, tMix); float al = tn.b; al = clamp((al - .42) / max(fwidth(al), .02) + .5, 0., 1.); if (al < .04) discard; diffuseColor.a = al;
         vec3 leaf = mix(texture2D(tC, q0).rgb, texture2D(tC, q1).rgb, tMix); float lm = dot(leaf, vec3(.3, .6, .1)); vec3 warm = mix(leaf, vec3(lm), .25) * vec3(1.02, 1.14, .5), cool = mix(leaf, vec3(lm), .3) * vec3(.46, .92, .52); leaf = mix(cool, warm, tTint) * (.72 + .5 * fract(tTint * 7.31)); diffuseColor.rgb *= leaf * ${gain.toFixed(2)};`)
       .replace('#include <normal_fragment_maps>', 'vec2 nxy = tn.rg * 2. - 1.; normal = normalize(vec3(nxy, sqrt(max(1. - dot(nxy, nxy), .04))) + vec3(0., .12, 0.));')

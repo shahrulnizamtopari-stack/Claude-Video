@@ -161,6 +161,11 @@ Tak sesuai untuk politik, duit atau cerita orang.
 
 ![DRON 3D real: terowong](docs/styles/dron3d-real.jpg)
 
+**Versi laut:** ombak, pantulan dan silau matahari macam gambar kamera, dasar laut boleh dibelah. Contoh: `jambatan-video/`
+(Jambatan Kedua Pulau Pinang).
+
+![DRON 3D laut: jambatan](docs/styles/dron3d-laut.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."

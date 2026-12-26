@@ -26,7 +26,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **DRON 3D videos:** "kenapa ia dibina macam tu" stories about structures and places (jambatan, menara, empangan, terowong, pulau) as a detailed,
   film-lit architectural miniature, one drone take with no cuts, red flash = problem, orange flash = answer. When the user says "dron 3D", "style dron" or
   "macam video menara condong tu", use the `dron-3d` skill (`.claude/skills/dron-3d/SKILL.md`). Own engine, not HyperFrames; demo in its `demo/`, roads and city reference: `jem-video/`,
-  photographed "maximum realism" reference: `terowong-video/`.
+  photographed "maximum realism" reference: `terowong-video/`, open sea and long bridge reference: `jambatan-video/`.
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

@@ -49,13 +49,25 @@ export const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 32), new TH
       c += sunCol * (pow(s, 12.) * .10 + pow(s, 220.) * .8);
       gl_FragColor = vec4(c, 1.); }`,
 }));
+/** Haze that takes the colour of the horizon in the direction you look (warm under the sun, blue away from it). On when the mood has sky.horizon. range: distance at which about two thirds is lost. */
+export const hazeU = { hazeMap: { value: null }, hazeShift: { value: 0 }, hazeRange: { value: 5200 }, hazeTop: { value: 420 }, sunD: skyU.sunDir };
+export const HAZE_GLSL = `uniform sampler2D hazeMap; uniform float hazeShift, hazeRange, hazeTop; uniform vec3 sunD;
+  vec3 hazed(vec3 c, vec3 v){ float d = length(v); vec3 w = normalize((vec4(v, 0.) * viewMatrix).xyz); vec3 h = textureLod(hazeMap, vec2(fract(hazeShift - atan(w.x, w.z) / 6.2831853), .5), 0.).rgb;
+    float y0 = max(cameraPosition.y, 0.) / hazeTop, dy = w.y * d / hazeTop, thin = exp(-y0) * (abs(dy) < .001 ? 1. : (1. - exp(-dy)) / dy); return mix(h, c, exp(-pow(d / hazeRange, 1.25) * thin)); }`;
+function horizonStrip(map, gain) {   // average colour just over the horizon, 128 directions, blurred round the circle
+  const im = map.image, c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 128, 64);
+  const d = g.getImageData(0, 57, 128, 5).data, o = new Float32Array(128 * 4), raw = Array.from({ length: 128 }, (_, x) => [0, 1, 2].map((k) => { let s = 0; for (let y = 0; y < 5; y++) s += (d[(y * 128 + x) * 4 + k] / 255) ** 2.4; return s; }));
+  for (let x = 0; x < 128; x++) { for (let k = 0; k < 3; k++) { let s = 0, w = 0; for (let j = -9; j <= 9; j++) { const e = Math.exp(-j * j / 28); s += raw[(x + j + 128) % 128][k] * e; w += e; } o[x * 4 + k] = s / w * gain; } const l = o[x * 4] * 0.3 + o[x * 4 + 1] * 0.6 + o[x * 4 + 2] * 0.1, m = l > 0.42 ? (0.42 + (l - 0.42) * 0.25) / l : 1; for (let k = 0; k < 3; k++) o[x * 4 + k] *= m; o[x * 4 + 3] = 1; }
+  const t = new THREE.DataTexture(o, 128, 1, THREE.RGBAFormat, THREE.FloatType); t.wrapS = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
 /** A photographed sky (upper half of a panorama, stored as (light / 5) ^ (1 / 2.4)). sunAt: where its sun is, 0..1 across the picture; it is turned to match the real sun of the scene. */
-function photoSky({ map, sunAt = 0.5, gain = 1 }) {
+function photoSky({ map, sunAt = 0.5, gain = 1, horizon = false, glare = 1 }) {
+  if (horizon) { hazeU.hazeMap.value = horizonStrip(map, gain); hazeU.hazeShift.value = sunAt + Math.atan2(sunDir.x, sunDir.z) / (Math.PI * 2); }
   const u = { pic: { value: map }, shift: { value: sunAt + Math.atan2(sunDir.x, sunDir.z) / (Math.PI * 2) }, gain: { value: gain }, haze: skyU.haze, sunDir: skyU.sunDir, sunCol: skyU.sunCol };
-  return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: u, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `uniform sampler2D pic; uniform float shift, gain; uniform vec3 haze, sunDir, sunCol; varying vec3 d;
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { ...u, ...hazeU }, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `${horizon ? 'uniform sampler2D hazeMap;' : ''} uniform sampler2D pic; uniform float shift, gain; uniform vec3 haze, sunDir, sunCol; varying vec3 d;
       void main(){ vec3 n = normalize(d); float y = max(n.y, 0.); vec2 q = vec2(fract(shift - atan(n.x, n.z) / 6.2831853), clamp(asin(y) / 1.5707963, .002, .998));
-        vec3 c = pow(textureLod(pic, q, 0.).rgb, vec3(2.4)) * 5. * gain; c = mix(haze, c, smoothstep(-.005, .13, n.y)); float s = max(dot(n, sunDir), 0.); c += sunCol * (pow(s, 24.) * .12 + pow(s, 260.) * 1.2); gl_FragColor = vec4(c, 1.); }` });
+        vec3 c = pow(textureLod(pic, q, 0.).rgb, vec3(2.4)) * 5. * gain; c = mix(${horizon ? 'textureLod(hazeMap, vec2(q.x, .5), 0.).rgb' : 'haze'}, c, smoothstep(${horizon ? '.0, .075' : '-.005, .13'}, n.y)); float s = max(dot(n, sunDir), 0.); c += sunCol * (pow(s, 24.) * .12 + pow(s, 260.) * 1.2) * ${glare.toFixed(2)}; gl_FragColor = vec4(c, 1.); }` });
 }
 sky.renderOrder = -1; sky.frustumCulled = false;
 scene.add(sky);
@@ -90,10 +102,12 @@ const SKINS = {
 export const pit = { floor: -99, min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
 /** The sea as a volume, cut open at z = cut like an aquarium. Things under y = 0 fade into the water with distance and get light ripples. sea.on.value = 1 switches it on. */
 export const sea = { on: { value: 0 }, cut: { value: 0 }, clear: { value: 46 }, depth: { value: 22 }, near: { value: new THREE.Color('#3f9db0') }, deep: { value: new THREE.Color('#0d4159') }, time: { value: 0 } };
-export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraRough = '', extraNormal = '', basis = false, extraPars = '', uniforms = {}, ...rest } = {}) {
+export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraRough = '', extraNormal = '', basis = false, warp = null, extraPars = '', uniforms = {}, ...rest } = {}) {   // warp: { pars, code } GLSL that moves the vertex p and may turn the normal by the matrix `turn` (see bentang)
+  const haze = hazeU.hazeMap.value !== null;
   const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, vertexColors, side, ...rest });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes, seaOn: sea.on, seaCut: sea.cut, seaClear: sea.clear, seaDepth: sea.depth, seaNear: sea.near, seaDeep: sea.deep, seaTime: sea.time }, uniforms);
+    Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes, seaOn: sea.on, seaCut: sea.cut, seaClear: sea.clear, seaDepth: sea.depth, seaNear: sea.near, seaDeep: sea.deep, seaTime: sea.time }, haze ? hazeU : {}, warp?.uniforms ?? {}, uniforms);
+    if (warp) s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${warp.pars}`).replace('#include <beginnormal_vertex>', `vec3 p = position; mat3 turn = mat3(1.); ${warp.code}\n vec3 objectNormal = turn * normal;`).replace('#include <begin_vertex>', 'vec3 transformed = p;');
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 oP, oN, wP;${basis ? ' varying mat3 oM;' : ''}`)
       .replace('#include <fog_vertex>', `#include <fog_vertex>
         oP = position; oN = normal; vec4 wq = vec4(transformed, 1.);
@@ -105,9 +119,9 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
         #ifdef USE_INSTANCING
           bm = mat3(instanceMatrix);
         #endif
-        oM = normalMatrix * mat3(normalize(bm[0]), normalize(bm[1]), normalize(bm[2]));` : ''}`);
+        oM = normalMatrix * mat3(normalize(bm[0]), normalize(bm[1]), normalize(bm[2]))${warp ? ' * turn' : ''};` : ''}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 oP, oN, wP; ${basis ? 'varying mat3 oM;' : ''} uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; uniform float seaOn, seaCut, seaClear, seaDepth, seaTime; uniform vec3 seaNear, seaDeep; ${NOISE} ${extraPars}
+        varying vec3 oP, oN, wP; ${basis ? 'varying mat3 oM;' : ''} uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; uniform float seaOn, seaCut, seaClear, seaDepth, seaTime; uniform vec3 seaNear, seaDeep; ${NOISE} ${haze ? HAZE_GLSL : ''} ${extraPars}
         vec2 skin(){ vec3 ax = abs(oN); float vertical = step(ax.y, .7); vec2 q = ax.y > .7 ? oP.xz : ax.x > ax.z ? oP.zy : oP.xy; float h, tint; ${SKINS[skin]} return vec2(h, tint); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${cut ? 'if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard; for (int i = 0; i < 6; i++) if (wP.x > pitHoles[i].x && wP.x < pitHoles[i].y && wP.z > pitHoles[i].z && wP.z < pitHoles[i].w) discard;' : ''}
@@ -117,14 +131,14 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
         { vec3 vx = dFdx(-vViewPosition), vy = dFdy(-vViewPosition); vec3 r1 = cross(vy, normal), r2 = cross(normal, vx); float det = dot(vx, r1);
           float far = 1. - smoothstep(60., 190., length(vViewPosition));
           vec3 g = sign(det) * (dFdx(sk.x) * r1 + dFdy(sk.x) * r2) * 3. * far; normal = normalize(abs(det) * normal - g); } ${extraNormal}`)
-      .replace('#include <fog_fragment>', `#include <fog_fragment>
+      .replace('#include <fog_fragment>', `${haze ? 'gl_FragColor.rgb = hazed(gl_FragColor.rgb, -vViewPosition);' : '#include <fog_fragment>'}
         if (seaOn > .5 && wP.y < 0. && wP.z < seaCut) {
           vec3 up = normalize(cross(dFdx(wP), dFdy(wP))); vec2 cq = wP.xz * .42 + wP.y * .1; float ca = n_v(cq + seaTime * .32), cb = n_v(cq * 1.7 - seaTime * .4 + 5.); float rip = pow(1. - abs(ca - cb), 9.);
           gl_FragColor.rgb *= 1. + rip * .95 * abs(up.y) * exp(wP.y / seaDepth * .55);
           float through = cameraPosition.z > seaCut ? (seaCut - wP.z) / (cameraPosition.z - wP.z) : 1.; float run = through * length(wP - cameraPosition);
           vec3 tone = mix(seaDeep, seaNear, smoothstep(-seaDepth * 1.15, 0., wP.y)); gl_FragColor.rgb = mix(gl_FragColor.rgb, tone, 1. - exp(-run / seaClear)); }`);
   };
-  m.customProgramCacheKey = () => [skin, cut, extra, extraPars, extraRough, extraNormal, basis].join('|');
+  m.customProgramCacheKey = () => [skin, cut, extra, extraPars, extraRough, extraNormal, basis, warp?.code].join('|');
   return m;
 }
 

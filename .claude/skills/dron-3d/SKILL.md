@@ -113,6 +113,15 @@ Voice too long for one part (long sentences early on)? Add `stretch`: that part 
 Sounds: `angin air derit ketuk` take `from, to`; `gemuruh retak hentak percik desir ting pop` take `at`; all take `gain`.
 Mix: voice at -14 LUFS, effects about 16 dB under it.
 
+   **Open sea and long bends (`jambatan-video/`):**
+   - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
+     of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and
+     `sky: { map, horizon: true }`, which gives haze in the colour of the photographed horizon (`hazeU.hazeRange`, `hazeU.hazeTop`; set `scene.fog = null`).
+   - A sea cut open like an aquarium: `buka(zc)` and `kaca(sea3)` in `dasar.js` (the waterline follows the real waves).
+   - `warp: { uniforms, pars, code }` on `paint` / `foto` moves vertices `p` and turns normals by `turn`: a 5 km bridge modelled straight and bent live, or rubber that shears.
+     Give such meshes a matching `customDepthMaterial`, and compute the same curve in JS for traffic (`jalan(x, z)`).
+   - `drone(shots, { ride })`: shots with `on: true` are filmed relative to a moving thing (`ride(t)` gives `{ x, y, z, turn }`), so the drone can follow a car and leave it again without a cut.
+
 ## 4. The look
 
 - **Never cut, never fade.** Change the world in front of the camera. After the hook, a `blink` can rewind time.

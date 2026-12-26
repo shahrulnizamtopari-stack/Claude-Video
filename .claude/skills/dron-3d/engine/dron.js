@@ -8,13 +8,14 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit, sea, mist, camera, sunAt } from './look.js';
+export { surface, pit, sea, mist, camera, sunAt, sunDir, sky, hazeU, gl } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
 export * from './effects.js';
 export * from './city.js';
 export * from './foto.js';
+export * from './laut.js';
 
 const film = document.getElementById('film');
 film.width = W; film.height = H;
@@ -52,8 +53,10 @@ function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min 
   return { t, see, v: [turn, tilt, Math.log(dist), mid.x, mid.y, mid.z, lens] };
 }
 /** The whole film's camera, in time order. First and last shots alike make the film loop. */
-export function drone(list) {
-  shots = list.map(solve);
+/** ride(t) -> { x, y, z, turn }: shots with on: true are given relative to a moving thing (a car): x, y, z of `see` count from it and turn from its heading. The drone slides on and off by itself. */
+let rideAt = null;
+export function drone(list, { ride = null } = {}) {
+  rideAt = ride; shots = list.map(solve); shots.forEach((s, i) => { s.on = !!list[i].on; s.v.push(s.on ? 1 : 0); });
   // monotone slopes: the drone never swings past a shot and comes back
   shots.forEach((s, i) => {
     s.m = s.v.map((_, c) => {
@@ -71,7 +74,8 @@ function fly(t) {
   let i = 0; while (i < shots.length - 2 && t >= shots[i + 1].t) i++;
   const a = shots[i], b = shots[i + 1] ?? a, h = b.t - a.t || 1, k = clamp((t - a.t) / h), k2 = k * k, k3 = k2 * k;
   const v = a.v.map((p, c) => (2 * k3 - 3 * k2 + 1) * p + (k3 - 2 * k2 + k) * h * a.m[c] + (3 * k2 - 2 * k3) * b.v[c] + (k3 - k2) * h * b.m[c]);
-  const { back } = aim(v[0], v[1]), mid = new THREE.Vector3(v[3], v[4], v[5]);
+  const mid = new THREE.Vector3(v[3], v[4], v[5]); if (rideAt && v[7] > 0) { const r = rideAt(t); mid.add(new THREE.Vector3(r.x, r.y, r.z).multiplyScalar(v[7])); v[0] += (r.turn ?? 0) * v[7]; }
+  const { back } = aim(v[0], v[1]);
   focus = Math.exp(v[2]); lensNow = v[6];
   camera.position.copy(mid).addScaledVector(back, focus);
   const floor = floorAt(camera.position) + 2;
@@ -163,7 +167,7 @@ export async function film3d({ duration, update, overlay = () => {}, sfx = [], l
   const problems = () => {
     const out = [];
     for (const s of shots) {
-      update(s.t); fly(s.t);
+      if (s.on) continue; update(s.t); fly(s.t);
       const cut = s.see.filter((p) => { const [x, y] = onScreen(p); return x < 0 || x > W || y < 0 || y > H; });
       if (cut.length) out.push(`${s.t}s: ${cut.length} of ${s.see.length} subject points are outside the frame`);
     }
