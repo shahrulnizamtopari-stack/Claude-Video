@@ -1,5 +1,5 @@
 # Merdeka 118 ("Macam mana mercu ni naik tanpa kren?"): skrip draf 1
-Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover.
+Style: KAU BINA (formula JADI / TAPI). Status: skrip lulus, voiceover (loghat Terengganu) diterima. Storyboard tunggu kelulusan.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`mrt-video/tools/trim_gaps.py`), tiada jeda tambahan.
 
 ## Voiceover
