@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>KLCC</title>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:Inter;font-weight:900;src:url(assets/fonts/inter-latin-900-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(assets/fonts/inter-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000;overflow:hidden}#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#cap{position:absolute;left:60px;right:60px;top:1440px;transform:translateY(-50%);text-align:center;font-weight:900;font-size:124px;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;color:#fff;paint-order:stroke fill;-webkit-text-stroke:24px #000;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+#cap .key{color:#ffd60a}#cap .jadi{color:#3ddc6a}#cap .tapi{color:#ff4136}
+.lb{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:46px;letter-spacing:-.01em;padding:12px 26px;border-radius:16px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.dark{background:#15181d;color:#fff}.red{background:#e0342b;color:#fff}.yel{background:#ffd60a;color:#15181d}.clock{background:#ffd60a;color:#15181d;font-size:92px;padding:18px 44px;border-radius:26px}
+</style></head><body><div id="root"><canvas id="c"></canvas><div id="lbs"></div><div id="cap"></div></div>
+<script type="module">
+import { createWorld } from "./assets/world.js"; import { SHOTS } from "./assets/shots.js";
+const k = +(new URLSearchParams(location.search).get("scale") || 1), W = createWorld(document.getElementById("c"), Math.round(1080 * k), Math.round(1920 * k));
+window.SHOTS = SHOTS.map((s) => ({ vo: s.vo, still: s.still }));
+window.__shot = (i, p) => { const t = performance.now(), r = W.render(i, p ?? SHOTS[i].still); document.getElementById("cap").innerHTML = SHOTS[i].cap.map(([t, c]) => `<span class="${c}">${t}</span>`).join(" ");
+  document.getElementById("lbs").innerHTML = r.labels.map((l) => `<div class="lb ${l.kind}" style="left:${l.xy[0] * 1080}px;top:${l.xy[1] * 1920}px">${l.t}</div>`).join(""); return Math.round(performance.now() - t); };
+document.fonts.load("900 40px Inter").then(() => document.body.dataset.ready = 1);
+</script></body></html>

@@ -1,5 +1,5 @@
 # KLCC ("Kenapa Jambatan Tu Tak Patah?") — skrip draf 1
-Style: ujian "KAU BINA" (formula JADI / TAPI). Status: tunggu kelulusan skrip. Storyboard belum dibuat.
+Style: ujian "KAU BINA" (formula JADI / TAPI). Status: skrip lulus. Storyboard v1 (STORYBOARD.md) tunggu kelulusan.
 
 ## Voiceover
 1. Kau nak bina menara paling tinggi di dunia.
