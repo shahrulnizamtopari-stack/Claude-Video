@@ -4,17 +4,17 @@ Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiad
 
 ## Voiceover
 1. Kau nak bina pelantar gas tengah laut Sarawak.
-2. Tapi dasar laut dia seratus empat meter ke bawah. Takde tempat nak pijak.
+2. Tapi air dia seratus empat meter dalam. Takde tempat nak pijak.
 3. Jadi kau bina kaki dia kat darat dulu. Baring. Tinggi macam bangunan tiga puluh tingkat.
 4. Tapi berat dia sembilan ribu lima ratus tan. Kren biasa tak larat.
-5. Jadi kau bawa dia naik tongkang, pergi tengah laut, lepas tu kau sengetkan tongkang. Dia gelongsor sendiri.
+5. Jadi kau bawa dia naik tongkang, lepas tu sengetkan tongkang. Dia gelongsor sendiri masuk laut.
 6. Sekali lepas, takde siapa boleh tahan.
-7. Tapi dia tak tenggelam. Kaki dia kosong macam botol tutup rapat, jadi dia terapung.
-8. Sekarang dia baring atas air. Jadi kau masukkan air dalam kaki dia, sikit-sikit. Dia pun tegak sendiri.
-9. Tapi ombak boleh tolak dia tumbang. Jadi kau paku dia ke dasar laut, pakai tiang besi.
+7. Tapi dia tak tenggelam. Kaki dia kosong, macam botol tutup rapat.
+8. Jadi kau masukkan air dalam kaki dia, sikit-sikit. Dia pun tegak.
+9. Tapi ombak boleh tolak dia tumbang. Jadi kau paku dia ke dasar laut.
 10. Tinggal bahagian atas. Tiga belas ribu tan. Lagi berat dari kaki dia.
 11. Macam mana nak letak kat atas tu?
-12. Kau masukkan tongkang celah kaki dia. Lepas tu kau turunkan tongkang, bukan angkat pelantar. Tak sampai empat jam, siap duduk.
+12. Kau masukkan tongkang celah kaki dia, lepas tu turunkan tongkang. Tak sampai empat jam, siap.
 13. Kau baru je bina pelantar NC3.
 14. Tak.
 15. Lebih tiga ratus pekerja yang tidur atas laut yang bina.
