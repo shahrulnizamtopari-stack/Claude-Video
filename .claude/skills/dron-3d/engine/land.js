@@ -80,9 +80,9 @@ export function foam(i, x, z, radius, amount) { if (water) water.material.unifor
 const WATERS = { sungai: ['#24505a', '#4a7568'], laut: ['#0e3f55', '#1f6d7c'], tasik: ['#1f4a4e', '#3a6a62'] };
 
 /** Call once, first. ground: grounds.sungai(...) etc. mood: 'siang' | 'senja'. water: 'sungai' | 'laut' | 'tasik' | false. */
-export function world({ ground = grounds.darat(), water: wet = 'sungai', mood: m = 'siang', flow = [0, 1], shadowReach = 95 } = {}) {
+export function world({ ground = grounds.darat(), water: wet = 'sungai', mood: m = 'siang', flow = [0, 1], shadowReach = 95, terrain = true } = {}) {
   setMood(m, shadowReach);
-  groundFn = ground; scene.add(groundMesh(ground));
+  groundFn = ground; if (terrain) scene.add(groundMesh(ground));   // terrain: false = the story brings its own land (foto.js: daratan)
   if (!wet) return;
   water = new Reflector(new THREE.PlaneGeometry(9000, 9000), { textureWidth: W >> 1, textureHeight: H >> 1, clipBias: 0.003, multisample: 0, shader: waterShader });
   water.rotation.x = -Math.PI / 2;

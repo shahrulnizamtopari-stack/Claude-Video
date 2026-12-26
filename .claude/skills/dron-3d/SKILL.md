@@ -94,6 +94,11 @@ Voice too long for one part (long sentences early on)? Add `stretch`: that part 
    a cable with peeled layers and light pulses, cable ship, cargo ship, trawler and net, anchor and chain, shark, fish, and a globe with routes and a coil.
    Put the sea bed on layer 1 so it stays out of the water reflection.
    **"Not this":** `cross(t, point, r, t0, t1)` draws a red cross over a 3D point.
+   **As real as possible (`terowong-video/`, "maximum realism"):** photographed materials instead of painted ones, from `engine/foto.js`: `foto(tex, {size, second, bump})` for rock, soil,
+   gravel and concrete, `hutan(...)` for a forest of photographed trees (24 angles), `daratan(...)` + `fotoHeights(...)` for ground with real terrain heights (then `world({ terrain: false })`), and a
+   photographed sky: pass a mood object with `sky: { map, sunAt, gain }`. `mist` (amount, top, fall, clear) adds drifting cloud. Use CC0 pictures only and list them in the film's `SUMBER.md`.
+   A shot may set `min` (closest distance, default 8) for a close-up, and `film3d({ light: (t) => sunAt(x, y, z, power) })` moves the sun as years pass. Two traps: fog hides wide shots, so let it
+   move back with the camera (`air(d)` in `gunung.js`); and an open `pit` changes the floor under the camera, so run `check`, which reports a camera that jumps.
    **Tunnels, caves and machines underground (`mrt-video/`):** its own section wall (soil over limestone) with `CAVES` that open one by one, hold water, and fill up (`fillU`: level, tone, hot);
    a road that falls into a hollow (`voidTop` / `voidLow`, slabs, grains); half tubes with `trough()`; a tunnel boring machine that opens up by discarding z > 0 (`cutX`), puts in wall
    pieces and pushes itself forward; a shophouse opened like a doll's house; two roads compared from above. Label an invented accident "Contoh" and rewind it with `blink`.

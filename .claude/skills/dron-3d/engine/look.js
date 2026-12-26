@@ -33,6 +33,8 @@ export const fill = new THREE.DirectionalLight('#dfe9f5', 0.3);
 scene.add(sun, sun.target, fill, fill.target);
 const skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, low: { value: new THREE.Color() }, haze: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3() }, sunCol: { value: new THREE.Color() }, cloud: { value: 0 }, drift: { value: 0 } };
 export const sunDir = skyU.sunDir.value;
+/** Move the sun (a time-lapse). Call it only from film3d's light(t), so every frame stays a pure function of t. */
+export const sunAt = (x, y, z, power = mood.power) => { sunDir.set(x, y, z).normalize(); sun.intensity = power; };
 export const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 32), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
   vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
@@ -47,16 +49,25 @@ export const sky = new THREE.Mesh(new THREE.SphereGeometry(4000, 48, 32), new TH
       c += sunCol * (pow(s, 12.) * .10 + pow(s, 220.) * .8);
       gl_FragColor = vec4(c, 1.); }`,
 }));
+/** A photographed sky (upper half of a panorama, stored as (light / 5) ^ (1 / 2.4)). sunAt: where its sun is, 0..1 across the picture; it is turned to match the real sun of the scene. */
+function photoSky({ map, sunAt = 0.5, gain = 1 }) {
+  const u = { pic: { value: map }, shift: { value: sunAt + Math.atan2(sunDir.x, sunDir.z) / (Math.PI * 2) }, gain: { value: gain }, haze: skyU.haze, sunDir: skyU.sunDir, sunCol: skyU.sunCol };
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: u, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform sampler2D pic; uniform float shift, gain; uniform vec3 haze, sunDir, sunCol; varying vec3 d;
+      void main(){ vec3 n = normalize(d); float y = max(n.y, 0.); vec2 q = vec2(fract(shift - atan(n.x, n.z) / 6.2831853), clamp(asin(y) / 1.5707963, .002, .998));
+        vec3 c = pow(textureLod(pic, q, 0.).rgb, vec3(2.4)) * 5. * gain; c = mix(haze, c, smoothstep(-.005, .13, n.y)); float s = max(dot(n, sunDir), 0.); c += sunCol * (pow(s, 24.) * .12 + pow(s, 260.) * 1.2); gl_FragColor = vec4(c, 1.); }` });
+}
 sky.renderOrder = -1; sky.frustumCulled = false;
 scene.add(sky);
 export function setMood(name, reach) {
-  mood = MOODS[name] ?? MOODS.siang;
+  mood = MOODS[name] ?? (typeof name === 'object' ? { ...MOODS[name.base ?? 'siang'], ...name } : MOODS.siang);
   for (const k of ['top', 'mid', 'low', 'haze']) skyU[k].value.set(mood[k]);
   skyU.sunCol.value.set(mood.sun); skyU.cloud.value = mood.cloud;
   sunDir.set(...mood.dir).normalize();
   sun.color.set(mood.sun); sun.intensity = mood.power; sun.position.copy(sunDir).multiplyScalar(300);
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 20, far: 620 });
   scene.fog = new THREE.Fog(mood.haze, 170, 1500);
+  if (mood.sky) sky.material = photoSky(mood.sky);
   // the sky itself lights the scene
   const dome = new THREE.Scene(), land = new THREE.Mesh(new THREE.CircleGeometry(3500, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#6d7355' }));
   land.position.y = -60; const copy = new THREE.Mesh(sky.geometry, sky.material); dome.add(copy, land);
@@ -79,27 +90,33 @@ const SKINS = {
 export const pit = { floor: -99, min: { value: new THREE.Vector3(0, -99, 0) }, max: { value: new THREE.Vector3(0, -98, 0) }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };   // holes: [x0, x1, z0, z1] open to the sky (tanks, wells)
 /** The sea as a volume, cut open at z = cut like an aquarium. Things under y = 0 fade into the water with distance and get light ripples. sea.on.value = 1 switches it on. */
 export const sea = { on: { value: 0 }, cut: { value: 0 }, clear: { value: 46 }, depth: { value: 22 }, near: { value: new THREE.Color('#3f9db0') }, deep: { value: new THREE.Color('#0d4159') }, time: { value: 0 } };
-export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraPars = '', uniforms = {}, ...rest } = {}) {
+export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = false, vertexColors = false, side = THREE.FrontSide, extra = '', extraRough = '', extraNormal = '', basis = false, extraPars = '', uniforms = {}, ...rest } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, vertexColors, side, ...rest });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { pitMin: pit.min, pitMax: pit.max, pitHoles: pit.holes, seaOn: sea.on, seaCut: sea.cut, seaClear: sea.clear, seaDepth: sea.depth, seaNear: sea.near, seaDeep: sea.deep, seaTime: sea.time }, uniforms);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 oP, oN, wP;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 oP, oN, wP;${basis ? ' varying mat3 oM;' : ''}`)
       .replace('#include <fog_vertex>', `#include <fog_vertex>
         oP = position; oN = normal; vec4 wq = vec4(transformed, 1.);
         #ifdef USE_INSTANCING
           wq = instanceMatrix * wq;
         #endif
-        wP = (modelMatrix * wq).xyz;`);
+        wP = (modelMatrix * wq).xyz;
+        ${basis ? `mat3 bm = mat3(1.);
+        #ifdef USE_INSTANCING
+          bm = mat3(instanceMatrix);
+        #endif
+        oM = normalMatrix * mat3(normalize(bm[0]), normalize(bm[1]), normalize(bm[2]));` : ''}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 oP, oN, wP; uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; uniform float seaOn, seaCut, seaClear, seaDepth, seaTime; uniform vec3 seaNear, seaDeep; ${NOISE} ${extraPars}
+        varying vec3 oP, oN, wP; ${basis ? 'varying mat3 oM;' : ''} uniform vec3 pitMin, pitMax; uniform vec4 pitHoles[6]; uniform float seaOn, seaCut, seaClear, seaDepth, seaTime; uniform vec3 seaNear, seaDeep; ${NOISE} ${extraPars}
         vec2 skin(){ vec3 ax = abs(oN); float vertical = step(ax.y, .7); vec2 q = ax.y > .7 ? oP.xz : ax.x > ax.z ? oP.zy : oP.xy; float h, tint; ${SKINS[skin]} return vec2(h, tint); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${cut ? 'if (all(greaterThan(wP, pitMin)) && all(lessThan(wP, pitMax))) discard; for (int i = 0; i < 6; i++) if (wP.x > pitHoles[i].x && wP.x < pitHoles[i].y && wP.z > pitHoles[i].z && wP.z < pitHoles[i].w) discard;' : ''}
         vec2 sk = skin(); diffuseColor.rgb *= sk.y; ${extra}`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${extraRough}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { vec3 vx = dFdx(-vViewPosition), vy = dFdy(-vViewPosition); vec3 r1 = cross(vy, normal), r2 = cross(normal, vx); float det = dot(vx, r1);
           float far = 1. - smoothstep(60., 190., length(vViewPosition));
-          vec3 g = sign(det) * (dFdx(sk.x) * r1 + dFdy(sk.x) * r2) * 3. * far; normal = normalize(abs(det) * normal - g); }`)
+          vec3 g = sign(det) * (dFdx(sk.x) * r1 + dFdy(sk.x) * r2) * 3. * far; normal = normalize(abs(det) * normal - g); } ${extraNormal}`)
       .replace('#include <fog_fragment>', `#include <fog_fragment>
         if (seaOn > .5 && wP.y < 0. && wP.z < seaCut) {
           vec3 up = normalize(cross(dFdx(wP), dFdy(wP))); vec2 cq = wP.xz * .42 + wP.y * .1; float ca = n_v(cq + seaTime * .32), cb = n_v(cq * 1.7 - seaTime * .4 + 5.); float rip = pow(1. - abs(ca - cb), 9.);
@@ -107,7 +124,7 @@ export function surface(hex, { skin = 'polos', rough = 0.8, metal = 0, cut = fal
           float through = cameraPosition.z > seaCut ? (seaCut - wP.z) / (cameraPosition.z - wP.z) : 1.; float run = through * length(wP - cameraPosition);
           vec3 tone = mix(seaDeep, seaNear, smoothstep(-seaDepth * 1.15, 0., wP.y)); gl_FragColor.rgb = mix(gl_FragColor.rgb, tone, 1. - exp(-run / seaClear)); }`);
   };
-  m.customProgramCacheKey = () => [skin, cut, extra, extraPars].join('|');
+  m.customProgramCacheKey = () => [skin, cut, extra, extraPars, extraRough, extraNormal, basis].join('|');
   return m;
 }
 
@@ -142,21 +159,39 @@ const aoBlur = pass({ map: aoA.texture, depth: shot.depthTexture, inv: aoPass.un
   void main(){ float z = at(uv0).z, s = 0., w = 0.;
     for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) { vec2 q = uv0 + vec2(x, y) * px; float k = exp(-abs(at(q).z - z) * .9); s += texture2D(map, q).r * k; w += k; }
     gl_FragColor = vec4(vec3(s / w), 1.); }`);
+/** Mist with real depth: clouds lying in the valleys and round the peaks. amount 0 = off (nothing is drawn). It fills everything under `top` (soft over `fall` units) and stays out of the opened ground. */
+export const mist = { amount: 0, top: 40, fall: 40, size: 70, reach: 1300, near: 30, color: new THREE.Color('#dfe7ee'), drift: new THREE.Vector2(), clear: new THREE.Vector3(0, 0, 0) };
+const NO_MIST = new THREE.DataTexture(new Float32Array([0, 0, 0, 1]), 1, 1, THREE.RGBAFormat, THREE.FloatType); NO_MIST.needsUpdate = true;
+let mistA = null, mistB = null;
+const mistPass = pass({ depth: shot.depthTexture, inv: aoPass.uniforms.inv.value, world: new THREE.Matrix4(), amount: 0, top: 0, fall: 1, size: 70, reach: 1300, near: 30, color: new THREE.Color(), sunCol: new THREE.Color(), sunDir: new THREE.Vector3(), drift: new THREE.Vector2(), clear: new THREE.Vector3(), pitMin: pit.min.value, pitMax: pit.max.value }, `${DEPTH} ${NOISE}
+  uniform mat4 world; uniform float amount, top, fall, size, reach, near; uniform vec3 color, sunCol, sunDir, pitMin, pitMax, clear; uniform vec2 drift;
+  void main(){ vec3 v = at(uv0), o = world[3].xyz, e = (world * vec4(v, 1.)).xyz, d = e - o; float len = length(d); d /= len; len = min(len, reach); float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+    float T = 1., was = 0.; vec3 S = vec3(0.); float s = max(dot(d, sunDir), 0.); vec3 lit = mix(color, sunCol, .25 + .45 * pow(s, 6.));
+    for (int i = 0; i < 20; i++) { float k = (float(i) + spin) / 20.; k = k * k * .6 + k * .4; float r = k * len, stepLen = r - was; was = r; vec3 q = o + d * r;
+      if (all(greaterThan(q, pitMin)) && all(lessThan(q, pitMax))) continue;
+      if (q.y > top + size * .5) continue;
+      vec2 p = q.xz / size + drift; float a = n_f(p + q.y * .006), b = n_f(p * 2.9 - drift * 1.7 + vec2(q.y * .021, 7.));
+      float h = top + (a - .5) * size * 1.1 + (b - .5) * size * .35, m = smoothstep(h, h - fall, q.y) * smoothstep(.22, .62, a * .6 + b * .4) * smoothstep(near * .4, near, r);
+      if (clear.z > 0.) m *= smoothstep(clear.z * .55, clear.z, length(q.xz - clear.xy));
+      float f = exp(-m * amount * stepLen); S += T * (1. - f) * lit * mix(.62, 1.12, smoothstep(h - fall * 1.2, h, q.y)); T *= f; }
+    gl_FragColor = vec4(S, T); }`);
+const mistBlur = pass({ map: null, px: new THREE.Vector2(3 / W, 3 / H) }, `uniform sampler2D map; uniform vec2 px; void main(){ vec4 s = vec4(0.); for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) s += texture2D(map, uv0 + vec2(x, y) * px); gl_FragColor = s / 9.; }`);
 const COC = `uniform float focus, blur; float coc(float z){ float d = -z; float k = (d - focus) / d; return clamp(abs(k) - .13, 0., .62) * blur; }`;
-const softPass = pass({ map: shot.texture, ao: aoB.texture, depth: shot.depthTexture, inv: aoPass.uniforms.inv.value, focus: 100, blur: 1 }, `${DEPTH} ${COC} uniform sampler2D map, ao;
+const VEIL = 'uniform sampler2D veil; vec3 seen(vec3 c, vec2 q){ vec4 m = texture2D(veil, q); return c * m.a + m.rgb; }';
+const softPass = pass({ veil: NO_MIST, map: shot.texture, ao: aoB.texture, depth: shot.depthTexture, inv: aoPass.uniforms.inv.value, focus: 100, blur: 1 }, `${DEPTH} ${COC} ${VEIL} uniform sampler2D map, ao;
   void main(){ float z = at(uv0).z, me = coc(z); vec3 s = vec3(0.); float w = 0.; float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.28318;
     for (int i = 0; i < 22; i++) { float k = sqrt((float(i) + .5) / 22.), a = float(i) * 2.39996 + spin; vec2 o = vec2(cos(a), sin(a)) * k * max(me, .002); o.y *= float(${(W / H).toFixed(5)});
       vec2 q = uv0 + o; float zq = at(q).z, c = coc(zq); float g = zq < z - 1. ? 1. : smoothstep(0., 1., c / max(k * me, 1e-4)); g = max(g, .02);
-      vec3 col = min(texture2D(map, q).rgb * mix(1., texture2D(ao, q).r, .85), vec3(6.)); g *= 1. + .35 * dot(col, vec3(.33)); s += col * g; w += g; }
+      vec3 col = min(seen(texture2D(map, q).rgb * mix(1., texture2D(ao, q).r, .85), q), vec3(6.)); g *= 1. + .35 * dot(col, vec3(.33)); s += col * g; w += g; }
     gl_FragColor = vec4(s / w, me); }`);
 const bright = pass({ map: softA.texture }, `uniform sampler2D map; void main(){ vec3 c = texture2D(map, uv0).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(min(c * smoothstep(.85, 1.8, l), vec3(4.)), 1.); }`);
 const blurPass = pass({ map: null, dir: new THREE.Vector2() }, `uniform sampler2D map; uniform vec2 dir; void main(){ vec3 s = vec3(0.); float w = 0.; for (int i = -9; i <= 9; i++) { float g = exp(-float(i * i) / 32.); s += texture2D(map, uv0 + dir * float(i)).rgb * g; w += g; } gl_FragColor = vec4(s / w, 1.); }`);
-const finish = pass({ map: shot.texture, soft: softA.texture, ao: aoB.texture, glow: glowA.texture, depth: shot.depthTexture, inv: aoPass.uniforms.inv.value, focus: 100, blur: 1, toneMappingExposure: 1, time: 0 }, `${DEPTH} ${COC} uniform sampler2D map, soft, ao, glow; uniform float time; ${NOISE}
+const finish = pass({ veil: NO_MIST, map: shot.texture, soft: softA.texture, ao: aoB.texture, glow: glowA.texture, depth: shot.depthTexture, inv: aoPass.uniforms.inv.value, focus: 100, blur: 1, toneMappingExposure: 1, time: 0 }, `${DEPTH} ${COC} ${VEIL} uniform sampler2D map, soft, ao, glow; uniform float time; ${NOISE}
   #define saturate(a) clamp(a, 0., 1.)
   #include <tonemapping_pars_fragment>
   void main(){
     float k = smoothstep(.0012, .0035, coc(at(uv0).z));
-    vec3 c = mix(texture2D(map, uv0).rgb * mix(vec3(1.), pow(vec3(texture2D(ao, uv0).r), vec3(1., 1.06, 1.1)), .85), texture2D(soft, uv0).rgb, k);
+    vec3 c = mix(seen(texture2D(map, uv0).rgb * mix(vec3(1.), pow(vec3(texture2D(ao, uv0).r), vec3(1., 1.06, 1.1)), .85), uv0), texture2D(soft, uv0).rgb, k);
     c += texture2D(glow, uv0).rgb * .32;
     c = AgXToneMapping(c * 1.42);
     c = pow(max(c, 0.), vec3(1. / 2.2));
@@ -177,7 +212,14 @@ export function develop(t, focus, lens) {
   aoPass.uniforms.scale.value = 0.5 / Math.tan(camera.fov * Math.PI / 360);
   for (const p of [softPass, finish]) { p.uniforms.inv.value = aoPass.uniforms.inv.value; p.uniforms.focus.value = focus; p.uniforms.blur.value = 0.012 * lens; }
   finish.uniforms.toneMappingExposure.value = mood.exposure; finish.uniforms.time.value = t;
-  draw(aoPass, aoA); draw(aoBlur, aoB); draw(softPass, softA); draw(bright, glowA);
+  draw(aoPass, aoA); draw(aoBlur, aoB);
+  if (mist.amount > 0) {
+    mistA ??= target(1 / 3); mistB ??= target(1 / 3); const u = mistPass.uniforms;
+    for (const k of ['amount', 'top', 'fall', 'size', 'reach', 'near', 'drift', 'color', 'clear']) u[k].value = mist[k];
+    u.world.value.copy(camera.matrixWorld); u.sunCol.value.copy(skyU.sunCol.value); u.sunDir.value.copy(sunDir); draw(mistPass, mistA); mistBlur.uniforms.map.value = mistA.texture; draw(mistBlur, mistB);
+  }
+  softPass.uniforms.veil.value = finish.uniforms.veil.value = mist.amount > 0 ? mistB.texture : NO_MIST;
+  draw(softPass, softA); draw(bright, glowA);
   for (const s of [1, 2.2]) {
     blurPass.uniforms.map.value = glowA.texture; blurPass.uniforms.dir.value.set(4 * s / W, 0); draw(blurPass, glowB);
     blurPass.uniforms.map.value = glowB.texture; blurPass.uniforms.dir.value.set(0, 4 * s / H); draw(blurPass, glowA);

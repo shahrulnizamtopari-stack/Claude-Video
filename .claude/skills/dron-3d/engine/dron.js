@@ -8,12 +8,13 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit, sea, camera } from './look.js';
+export { surface, pit, sea, mist, camera, sunAt } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
 export * from './effects.js';
 export * from './city.js';
+export * from './foto.js';
 
 const film = document.getElementById('film');
 film.width = W; film.height = H;
@@ -23,6 +24,7 @@ export const pen = film.getContext('2d');
 // A shot says WHAT to see, not where to stand: { t, see: [[x,y,z], ...], turn, tilt, fill }.
 //   see   points that must be inside the frame (box(...) gives the corners of a box)
 //   turn  degrees around the subject (0 = from +z, 90 = from +x)     tilt  degrees above the horizon
+//   min   closest the drone may come, 8 units unless a shot asks for less (a wheel, a bolt; set camera.near = 1.2 in the story first)
 //   fill  how much of the free width/height the subject takes (0.9 = tight)     lens  background blur (1 = normal, 0 = none)
 // The distance is worked out from `see`, so nothing is cut off, and turn / tilt / distance are blended (a real orbit).
 const FREE = { width: 0.93, top: 0.085, bottom: 0.655 };      // subject band; the caption sits under it
@@ -36,14 +38,14 @@ function aim(turn, tilt) {
   const right = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a));
   return { back, right, up: back.clone().cross(right) };
 }
-function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1 }) {
+function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min = 8 }) {
   const { back, right, up } = aim(turn, tilt), pts = see.map((p) => new THREE.Vector3(...p));
   const tanV = Math.tan(camera.fov * Math.PI / 360), ky = tanV * (FREE.bottom - FREE.top) * tight, kx = tanV * (W / H) * FREE.width * tight;
   const mid = pts.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(pts.length);
   let dist = 10;
   for (let pass = 0; pass < 12; pass++) {
     const rel = pts.map((p) => { const d = p.clone().sub(mid); return [d.dot(right), d.dot(up), d.dot(back)]; });
-    dist = Math.max(...rel.map(([x, y, z]) => z + Math.max(Math.abs(x) / kx, Math.abs(y) / ky)), 8);
+    dist = Math.max(...rel.map(([x, y, z]) => z + Math.max(Math.abs(x) / kx, Math.abs(y) / ky)), min);
     const sx = rel.map(([x, , z]) => x / (dist - z)), sy = rel.map(([, y, z]) => y / (dist - z));
     mid.addScaledVector(right, (Math.max(...sx) + Math.min(...sx)) / 2 * dist * 0.8).addScaledVector(up, (Math.max(...sy) + Math.min(...sy)) / 2 * dist * 0.8);
   }
@@ -148,12 +150,12 @@ export async function voice() {
   };
 }
 /** film3d({ duration, update(t), overlay(t), sfx: [...] }) starts everything. Must be the last call in story.js. */
-export async function film3d({ duration, update, overlay = () => {}, sfx = [] }) {
+export async function film3d({ duration, update, overlay = () => {}, sfx = [], light = () => {} }) {   // light(t): moves the sun, before the camera and shadows are set
   await document.fonts.load('700 60px Inter'); await document.fonts.load('600 36px Inter');
   const caps = await loadCaptions(true);
   const paintFrame = (t, layer = 'full') => {
     if (layer === 'captions') { pen.clearRect(0, 0, W, H); drawCaptions(pen, caps, t, W); return; }
-    fly(t); update(t);   // camera first, so a story may use its position
+    light(t); update(t); fly(t); update(t);   // the camera needs this frame's pit, and a story may use the camera's position
     if (water) water.material.uniforms.time.value = t;
     cullPlants(camera); pen.drawImage(develop(t, focus, lensNow), 0, 0); overlay(t);
     if (layer === 'full') drawCaptions(pen, caps, t, W);
@@ -165,13 +167,17 @@ export async function film3d({ duration, update, overlay = () => {}, sfx = [] })
       const cut = s.see.filter((p) => { const [x, y] = onScreen(p); return x < 0 || x > W || y < 0 || y > H; });
       if (cut.length) out.push(`${s.t}s: ${cut.length} of ${s.see.length} subject points are outside the frame`);
     }
+    let p1, p2, last = -1; for (let i = 0; i <= duration * 30; i++) {   // one smooth take: no sudden change of speed between frames
+      update(i / 30); fly(i / 30); const p = camera.position.clone();
+      if (p2 && p.clone().add(p2).addScaledVector(p1, -2).length() > 0.05 * focus && i / 30 - last > 0.5) { last = i / 30; out.push(`${last.toFixed(2)}s: the camera jumps`); } p2 = p1; p1 = p;
+    }
     const solids = scene.children.filter((o) => o !== sky && o !== water && !o.isInstancedMesh && !o.isSprite && !o.userData.skip), plants = [], M = new THREE.Matrix4();
     for (const o of scene.children) if (o.isInstancedMesh && !o.userData.traffic && o.instanceColor && o.layers.mask & 1) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); plants.push(new THREE.Vector3().setFromMatrixPosition(M).add(new THREE.Vector3(0, 4, 0))); }
     for (let t = 0; t <= duration; t += 0.25) {
       update(t); scene.updateMatrixWorld(); fly(t); const p = camera.position;
       if (p.y < floorAt(p) + 2.05) out.push(`${t}s: the ground is pushing the camera up`);
-      const ray = new THREE.Raycaster(p, camera.getWorldDirection(new THREE.Vector3()), 0, 8);
-      if (ray.intersectObjects(solids.filter((o) => o.visible), true).some(({ point: q }) => floorAt(q) >= groundAt(q.x, q.z) || q.y > pit.max.value.y) || plants.some((q) => q.distanceToSquared(p) < 100)) out.push(`${t}s: something is right in front of the camera`);
+      const ray = new THREE.Raycaster(p, camera.getWorldDirection(new THREE.Vector3()), 0, Math.min(8, focus * 0.7)), near = Math.min(100, focus * focus * 0.5);   // a planned close-up (min) may come nearer
+      if (ray.intersectObjects(solids.filter((o) => o.visible), true).some(({ point: q }) => floorAt(q) >= groundAt(q.x, q.z) || q.y > pit.max.value.y) || plants.some((q) => q.distanceToSquared(p) < near)) out.push(`${t}s: something is right in front of the camera`);
     }
     if (shots[0]?.t !== 0 || shots.at(-1)?.t !== duration) out.push(`shots must start at 0 and end at ${duration}`);
     if (caps.length && caps.at(-1).out > duration + 0.05) out.push(`captions run to ${caps.at(-1).out}s, past the end`);

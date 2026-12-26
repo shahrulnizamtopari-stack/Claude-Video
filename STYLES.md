@@ -156,6 +156,11 @@ Tak sesuai untuk politik, duit atau cerita orang.
 
 **Contoh:** demo "Menara Condong Teluk Intan" (25 saat) dalam skill `dron-3d`.
 
+**Versi paling real:** batu, tanah, pokok dan langit daripada gambar sebenar, plus kabus dan rupa bumi sebenar. Contoh: `terowong-video/`
+(Terowong ECRL Genting). Sebut **"maximum realism"** kalau nak yang ni.
+
+![DRON 3D real: terowong](docs/styles/dron3d-real.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."
