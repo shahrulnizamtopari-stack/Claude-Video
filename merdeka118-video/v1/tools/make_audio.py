@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound for the MRT film: no music, every action has its own sound. All effects are synthesised here (no samples); only the voice is a recording.
+"""Sound for the Merdeka 118 film: no music, every action has its own sound. All effects are synthesised here (no samples); only the voice is a recording.
 Output: renders/mix.wav (48 kHz stereo). All times are film seconds; W(x) turns a voice second into a film second."""
 import os, re, subprocess, wave
 import numpy as np
@@ -95,65 +95,73 @@ def bed(segs): # [(from, to, gain)]
     for a, b, g in segs: p += [(max(0, a - E), 0), (a, g), (b - E, g), (b, 0)]
     return curve(sorted(p))
 def st(lo, hi): return np.stack([filt(noise(DUR), lo, hi)[:N] for _ in (0, 1)])
-air = st(90, 700); hiss = st(1400, 6500); low = st(28, 120); cave = st(140, 420)
-amb += air * bed([(0, C["2a"], .7), (C["2b"], C["3"], .8), (C["3"], C["4a"], .6), (C["7b"], C["9"], .7), (C["12"], C["13b"], .6)]) * .040
-amb += hiss * bed([(0, C["3"], .5), (C["7b"], C["9"], .4), (C["12"], C["13a"], .5)]) * .009
-amb += low * bed([(C["4a"], C["7b"], 1), (C["9"], C["12"], .6), (C["13b"], C["15"], .8), (C["16"], DUR, .7)]) * .10
-amb += cave * bed([(C["4a"], C["6a"], 1), (C["6b"], C["7b"], .6)]) * .030
-S0 = lambda a, b: idle(b - a)
-for a, b, g in ((C["2a"], C["2b"], .20), (C["2b"], C["3"], .10), (C["7a"], C["7b"], .05), (C["8b"], C["8c"], .12), (C["8c"], C["9"], .07), (C["9"], C["10"], .07), (C["13a"], C["13b"], .20), (C["14"], C["15"], .05)): put(fx, idle(b - a), a, g, -.2); put(fx, idle(b - a), a, g, .2)
-# 1: the train comes past, the track runs out
-put(fx, train(2.4, .55, 330), -.15, .50, -.35); put(fx, whoosh(.5), C["2a"] - .3, .3)
-# 2: horns, motorbikes, the whole street
-put(fx, hit(1.2), C["2a"], .35)
-for t, f, p, g in ((.10, 415, -.5, .20), (.55, 350, .5, .17), (.95, 440, .1, .14), (1.30, 392, -.7, .12)): put(fx, carhorn(.32 if t < .5 else .2, f), C["2a"] + t, g, p)
-put(fx, bike(1.4), C["2a"] + .25, .16, .2); put(fx, bike(1.3, 80, 140), C["2b"] + .4, .08, -.5)
-put(fx, whoosh(1.6, 180, 1800, .5), C["2b"] - .15, .28)
-for t, f, p in ((.6, 370, .6), (1.5, 415, -.6), (1.9, 330, .2)): put(fx, carhorn(.22, f), C["2b"] + t, .055, p)
-# 3: the city cut open, then the line runs
-put(fx, whoosh(1.1, 90, 1500, .75), C["3"] - .05, .55); put(fx, rumble(1.2), C["3"], .7); put(fx, stones(1.0, 80), C["3"] + .1, .4); put(fx, hit(2.2), C["3"] + .88, .75)
-for i in range(22): put(fx, tick(900 + 45 * i), C["3"] + 1.0 + i * .062, .15, -.8 + i * .073)
-put(fx, clunk(170), C["3"] + 1.62, .35, -.2); put(fx, clunk(190), C["3"] + 1.98, .35, .6)
-# 4: down through the rock to the water
-put(fx, whoosh(1.9, 80, 1100, .55), C["4a"], .5); put(fx, boom(2, 38), C["4a"] + 1.55, .55)
-for t, f, p, g in ((.15, 1150, -.4, .30), (.62, 900, .5, .24), (1.02, 1420, -.1, .26), (1.45, 1050, .3, .22)): put(fx, drip(f), C["4b"] + t, g, p); put(fx, drip(f), C["4b"] + t + .21, g * .35, -p); put(fx, drip(f), C["4b"] + t + .42, g * .14, p)
-put(fx, bubbles(1.7, 14, 160, 500), C["4b"], .10)
-# 5: the machine breaks in and its slurry runs away
-put(fx, tbm(C["6a"] - C["5"]), C["5"], .30, -.4); put(fx, hit(1.6), C["5"] + .02, .6, -.3); put(fx, stones(.8, 90), C["5"] + .02, .6, -.1); put(fx, pourm(2.45), C["5"] + .15, .62, .25); put(fx, bubbles(2.2, 60, 60, 220), C["5"] + .4, .35, .35)
-# 6: the special machine starts to turn, then pushes through thick slurry
-put(fx, clunk(70), C["6a"] + .02, .7); put(fx, tbm(C["7a"] - C["6a"]), C["6a"], .42); y = motor(1.5) * np.linspace(.2, 1, int(1.5 * SR)); put(fx, y, C["6a"] + .1, .16)
-for t in np.arange(.35, 2.9, .42): put(fx, clang(170 + 30 * rng.random(), .5), C["6a"] + t, .06, rng.uniform(-.5, .5))
-put(fx, bubbles(1.2, 55, 45, 170), C["6b"], .55, .2); put(fx, stones(1.0, 40), C["6b"] + .1, .18)
-# 7: pressure climbs, the mud comes out, the road drops
-d7 = C["7b"] - C["7a"]; put(fx, tbm(d7), C["7a"], .22, -.4); y = filt(noise(1.5), 60, 700); y *= np.linspace(0, 1, len(y)) ** 1.6; put(fx, y, C["7a"], .55); put(fx, creak(1.3, 60, 110), C["7a"] + .15, .4); put(fx, bubbles(1.4, 60, 60, 260), C["7a"] + .1, .4); put(fx, pourm(d7 - 1.35, 200, 2600), C["7a"] + 1.35, .5, .1); put(fx, hit(1.0), C["7a"] + 1.35, .45)
-B = C["7b"] + .03; put(fx, hit(2.6), B, 1.2); put(fx, rumble(1.1), B, .9); put(fx, stones(.9, 150), B, .65)
-for i in range(9): put(fx, filt(noise(.06), 500, 6500) * np.exp(-T(.06) * 52), B + i * .035 + rng.random() * .02, .6, rng.uniform(-.7, .7))
-put(fx, boom(1.4, 46), B + .36, .8); put(fx, bubbles(.5, 25, 60, 200), B + .4, .4)
-# 8: cement pumped in, then the measuring
-put(fx, pumpm(C["8b"] - C["8a"]), C["8a"], .30, -.2); put(fx, pourm(C["8b"] - C["8a"] - .02, 180, 2400), C["8a"], .50, .1)
-for t in (.42, .62, 1.12): put(fx, beep(), C["8b"] + t, .10, .15)
-for t in (.10, .30, .72): put(fx, beep(2350 if t < .5 else 3100, .1 if t < .5 else .22), C["8c"] + t, .10, -.4)
-put(fx, clunk(260), C["8b"] + .05, .18, -.2)
-# 9: one tunnel fits, the second one does not
-put(fx, whoosh(1.4, 100, 1500, .55), C["9"], .4)
-T1, T2 = W(35.86), W(36.42); 
-for t, p in ((T1, .45), (T2, -.45)): put(fx, drill(.42), t - .1, .30, p); put(fx, hit(1.4), t + .16, .8, p); put(fx, stones(.4, 40), t + .1, .4, p)
-for t, p in ((W(36.95), .4), (W(37.1), -.4)): put(fx, filt(np.sign(np.sin(2 * np.pi * 155 * T(.16))), 80, 1500) * np.exp(-T(.16) * 9), t, .22, p)
-# 10: upper train, lower train
-put(fx, clunk(80), C["10"] + .02, .5); 
-for t, p in ((W(38.05), .3), (W(39.15), .1)): y = train(1.5, .62, 260); put(fx, y, t - .15, .42, p); put(fx, hit(1.2), t + .85, .5, p)
-put(fx, door(), W(39.55), .12, .3); put(fx, door(), W(40.55), .10, 0)
-# 11: one knock per level
-for i in range(7): t = C["11"] + .32 + [0, .42, .70, .93, 1.15, 1.40, 1.78][i]; put(fx, clunk(190 - i * 17), t, .34, (-.3, .3)[i % 2]); 
-put(fx, whoosh(2.4, 80, 1000, .5), C["11"] + .05, .34); put(fx, boom(2, 33), C["11"] + 2.2, .7)
-# 12: out into the light
-put(fx, train(2.5, .82, 300), C["12"] - .15, .60, 0); put(fx, filt(noise(1.0), 60, 300) * np.linspace(1, 0, SR), C["12"], .5)
-# 13: horns above; below, the train goes straight through
-for t, f, p, g in ((.06, 392, .4, .20), (.42, 440, -.5, .18), (.62, 440, -.5, .15), (1.02, 350, .2, .2), (1.3, 415, -.2, .13)): put(fx, carhorn(.28 if t < .1 or t > .9 else .14, f), C["13a"] + t, g, p)
-put(fx, whoosh(.65, 90, 1700, .5), C["13b"] - .1, .65); put(fx, hit(1.2), C["13b"] + .42, .5); put(fx, train(1.7, .66, 350), C["13b"] + .15, .85, 0)
+def thunder(d=2.6): # dry crack, then the roll
+    y = np.zeros(int(d * SR)); t = T(d)
+    for q in (0, .018, .05, .085, .15, .21): put1(y, filt(noise(.12) * np.exp(-T(.12) * 38), 300, 9000) * rng.uniform(.6, 1.2), q)
+    return y + filt(noise(d), 35, 420) * np.exp(-t * 1.5) * (1 + .7 * np.interp(t, np.linspace(0, d, 22), rng.standard_normal(22))) * 1.5 + boom(d, 38) * .9
+def siren(d): t = T(d); f = 620 + 260 * np.sin(2 * np.pi * .9 * t - 1.2); p = 2 * np.pi * np.cumsum(f) / SR; return fade(filt(sum(np.sin(p * h) / h for h in (1, 2, 3, 4)), 300, 3600), .06, .1)
+def hyd(d): t = T(d); return fade(filt(noise(d), 1500, 6500) * .35 + motor(d) * .35 + .18 * np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, d], [180, 290])) / SR), .05, .1)
+def crack(): k = T(.16); return filt(noise(.16) * np.exp(-k * 60), 500, 7000) + .4 * np.sin(2 * np.pi * 210 * k) * np.exp(-k * 45)
+air = st(90, 700); hiss = st(1400, 6500); low = st(28, 120); wnd = st(170, 620) * (1 + .5 * np.sin(2 * np.pi * .43 * T(DUR)[:N]))
+amb += air * bed([(C["2a"], C["4"], .8), (C["5b"], C["6a"], .6), (C["7a"], C["7b"], .3), (C["9a"], C["9b"], .6), (C["14"], C["15"], .6), (C["16"], DUR, .7)]) * .040
+amb += wnd * bed([(0, C["2a"], .8), (C["6a"], C["6b"], .7), (C["7b"], C["8"], .9), (C["8"], C["9a"], 2.0), (C["9a"], C["9b"], .5), (C["10a"], C["11"], 1.3), (C["11"], C["14"], .75), (C["14"], C["15"], .5)]) * .045
+amb += hiss * bed([(0, C["2a"], .5), (C["7b"], C["8"], .5), (C["8"], C["9a"], 1.0), (C["10a"], C["11"], .9)]) * .009
+amb += low * bed([(C["4"], C["5b"], 1), (C["8"], C["9a"], .7), (C["9b"], C["10a"], 1), (C["10a"], C["11"], .9), (C["16"], DUR, .5)]) * .10
+for a, b, g in ((C["2a"], C["2b"], .14), (C["2b"], C["3a"], .15), (C["3a"], C["3b"], .15), (C["3b"], C["4"], .10), (C["5b"], C["6a"], .10), (C["7b"], C["8"], .05)): put(fx, idle(b - a), a, g, -.2); put(fx, idle(b - a), a, g, .2)
+# 1: steel sliding up through the crown
+put(fx, slide(2.6, .5), 0, .22, .1); put(fx, creak(1.3), .1, .30, -.1); put(fx, creak(1.1, 70, 120), 1.35, .26, .2); put(fx, motor(2.7), 0, .10); put(fx, clunk(150), 2.55, .40); put(fx, gust(2.4), .3, .10)
+# 2: cranes over the plot, then the bank gives way
+put(fx, whoosh(.6), C["2a"] - .3, .35); put(fx, motor(1.7), C["2a"] + .05, .10, .5); put(fx, creak(1.0, 80, 130), C["2a"] + .5, .14, -.4); put(fx, clunk(200), C["2a"] + 1.1, .15, .4)
+put(fx, clunk(110), C["2b"] + .25, .35, .1); put(fx, stones(.8, 40), C["2b"] + .3, .22); put(fx, creak(.6, 55, 90), C["2b"] + .55, .22)
+B = W(6.87); put(fx, rumble(1.5), B - .05, 1.0); put(fx, hit(2.0), B + .02, .75); put(fx, stones(1.2, 220), B, .65); put(fx, pourm(1.1, 90, 900), B + .1, .45); put(fx, boom(1.4, 44), B + .55, .7)
+# 3: the wall, then the ground pushing on it
+put(fx, hit(2.0), C["3a"], .95); put(fx, clunk(75), C["3a"] + .04, .6); put(fx, clunk(120), C["3a"] + .9, .18, -.4); put(fx, stones(.6, 30), C["3a"] + 1.0, .16, .3)
+put(fx, whoosh(1.1, 70, 900, .75), C["3b"], .55); put(fx, rumble(1.3), C["3b"] + .05, .6); put(fx, creak(1.0, 50, 85), C["3b"] + .3, .35)
+L = W(12.72); put(fx, clunk(85), L, .85); put(fx, hit(1.2), L, .55); put(fx, clunk(105), L + .09, .4, .4); put(fx, clunk(95), L + .15, .4, -.4)
+# 4: the weight lands
+put(fx, hit(2.8), C["4"], 1.15); put(fx, boom(2.2, 30), C["4"] + .05, .9); put(fx, rumble(1.9), C["4"], .8); put(fx, creak(1.6, 45, 75), C["4"] + .35, .38); put(fx, stones(.9, 40), C["4"] + .3, .2)
+# 5: piles, faster and faster, then the pour
+d5 = (C["5b"] - C["5a"]) * .86; n5 = 15
+for i in range(n5): put(fx, pile(), C["5a"] + .04 + d5 * (i / n5) ** .8, .50 - .012 * i, (-.5, .1, .5)[i % 3])
+put(fx, hit(1.4), C["5a"] + d5, .5); d = C["6a"] - C["5b"]; put(fx, pumpm(d), C["5b"], .32, -.3); put(fx, pumpm(d - .1), C["5b"] + .1, .22, .4); put(fx, pourm(d), C["5b"], .55); put(fx, bubbles(d - .3, 90, 60, 240), C["5b"], .30, .2)
+# 6: up the pipe, then stuck in it
+d = C["6b"] - C["6a"]; put(fx, pumpm(d), C["6a"], .26); put(fx, whoosh(d, 120, 2600, .8), C["6a"], .50); put(fx, pourm(d, 200, 1400), C["6a"], .22)
+for i in range(20): put(fx, tick(700 + 60 * i), C["6a"] + .15 + 1.75 * i / 20, .13, .15)
+put(fx, clunk(170), C["6a"] + 1.95, .45)
+d = C["7a"] - C["6b"]; put(fx, pourm(d * .75, 110, 800) * np.linspace(1, 0, int(d * .75 * SR)) ** 1.2, C["6b"], .75); put(fx, creak(1.1, 50, 85), C["6b"] + .25, .40); put(fx, clunk(70), C["6b"] + .02, .4)
+for t, g in ((.75, .3), (.98, .45), (1.12, .3), (1.30, .55), (1.38, .35), (1.52, .5)): put(fx, crack(), C["6b"] + t, g, rng.uniform(-.4, .4))
+# 7: the test cone lifts, the mix spreads; then the deck
+put(fx, clang(520, .7), C["7a"] + .14, .16, .1); put(fx, slide(.55, .8), C["7a"] + .15, .24); put(fx, pourm(1.4, 160, 1900) * np.linspace(1, .1, int(1.4 * SR)), C["7a"] + .2, .50); put(fx, bubbles(1.3, 45, 90, 320), C["7a"] + .25, .40)
+d = C["8"] - C["7b"]; put(fx, hit(1.1), C["7b"], .28); put(fx, pourm(d, 140, 2200), C["7b"], .46, -.1); put(fx, pumpm(d), C["7b"], .22, .4); put(fx, gust(d), C["7b"], .16, .3)
+# 8: the storm leans on it
+put(fx, gust(1.5), C["8"] - .05, .62, -.5); put(fx, gust(1.4), C["8"] + .85, .62, .5); put(fx, creak(1.3, 45, 80), C["8"] + .25, .42); put(fx, creak(1.0, 60, 100), C["8"] + 1.2, .36, .2); put(fx, boom(1.8, 34), C["8"] + .05, .5)
+# 9: eight columns rise, steel arms lock on
+put(fx, whoosh(1.4, 90, 1500, .8), C["9a"], .5); put(fx, motor(1.4), C["9a"], .14)
+for i in range(8): put(fx, clunk(100 + 9 * i), C["9a"] + .16 + i * .15, .38, (-.6, .6)[i % 2])
+B = W(36.8); put(fx, whoosh(.5, 200, 3000, .85), B - .45, .3)
+for i, t in enumerate((0, .16, .32, .48, .64)): put(fx, clang(230 + 24 * i, .8), B + t, .20, (-.5, .4, 0, .6, -.3)[i]); put(fx, clunk(130), B + t, .42, (-.5, .4, 0, .6, -.3)[i])
+put(fx, hit(1.4), B + .78, .55)
+d = C["10a"] - C["9b"]; put(fx, train(d + 1.4, .5, 240), C["9b"] - .7, .42); put(fx, creak(1.0, 110, 170), C["9b"] + .4, .12, .4); put(fx, creak(.8, 100, 160), C["9b"] + 1.4, .12, -.4); put(fx, fade(filt(np.sin(2 * np.pi * np.cumsum(np.interp(T(.8), [0, .8], [2600, 2250])) / SR), 800), .2, .3), C["9b"] + d - .85, .035)
+# 10: lightning, then the siren and boots
+put(fx, gust(1.4), C["10a"], .40, -.3); put(fx, rumble(1.0), C["10a"], .5); B = W(42.2); put(fx, thunder(), B - .01, 1.15); put(fx, thunder(1.6), B + .18, .55, .4)
+d = C["11"] - C["10b"]; put(fx, siren(d), C["10b"] + .02, .17, -.25)
+for i in range(120): put(fx, step(), C["10b"] + rng.random() * (d - .1), .55 * rng.random(), rng.uniform(-.7, .7))
+for t in (.35, .8, 1.3): put(fx, clang(300 + 60 * t, .4), C["10b"] + t, .07, .5)
+# 11: the outline of the spire, and its two numbers
+put(fx, whoosh(1.2, 300, 5000, .7), C["11"], .28); y = sum(np.sin(2 * np.pi * f * T(2.6)) * a for f, a in ((392, 1), (588, .6), (785, .35))) * np.minimum(1, T(2.6) / .5) * np.exp(-T(2.6) * .7); put(fx, y, C["11"] + .1, .045)
+for t, g in ((W(47.36), .8), (W(48.86), 1.15)):
+    for i in range(9): put(fx, tick(1500 + 90 * i), t + i * .055, .10)
+    put(fx, hit(1.8), t, g * .7)
+put(fx, boom(2.0, 32), W(48.86) + .02, .7)
+# 12: the crane strains and stops short
+put(fx, motor(.95), C["12"], .24, -.2); put(fx, creak(.8, 95, 160), C["12"] + .1, .34, .1); put(fx, clunk(120), C["12"] + .86, .5)
+# 13: jacks take the load, the spire comes up
+put(fx, clunk(80), C["13a"] + .02, .75); put(fx, hyd(C["13b"] - C["13a"]), C["13a"], .42); put(fx, creak(.8, 60, 100), C["13a"] + .15, .28)
+d = C["14"] - C["13b"]; put(fx, hyd(d), C["13b"], .20); put(fx, whoosh(d, 130, 3200, .85), C["13b"], .55); put(fx, slide(d, .6), C["13b"], .26); put(fx, creak(1.4, 80, 140), C["13b"] + .2, .30); put(fx, rumble(d), C["13b"], .5)
 # 14: everything together
-put(fx, whoosh(1.5, 120, 2600, .6), C["14"], .4); put(fx, train(2.4, .35, 300), C["14"], .30, .3); put(fx, hit(2.6), C["14"] + 1.3, .7); put(fx, clang(392, 1.0), C["14"] + 1.3, .10); put(fx, clang(588, 1.0), C["14"] + 1.32, .07)
-for t, f, p in ((.5, 415, -.6), (1.2, 370, .6)): put(fx, carhorn(.2, f), C["14"] + t, .05, p)
+put(fx, hit(2.6), C["14"], .85); put(fx, clunk(140), C["14"], .5); put(fx, whoosh(1.5, 120, 2600, .5), C["14"] + .1, .3)
+for f, t in ((392, 0), (588, .02), (784, .05)): put(fx, clang(f, 1.3), C["14"] + t, .08)
+put(fx, gust(2.0), C["14"] + .4, .14)
 # 15: one knock, then nothing
 put(fx, clunk(80), C["15"], 1.0)
 # 16: hundreds of boots walk up and stop together
@@ -172,7 +180,7 @@ vo = np.concatenate(parts + [v[last:]]); vo = np.pad(vo, (0, max(0, N - len(vo))
 env = np.sqrt(fftconvolve(vo ** 2, np.ones(int(.03 * SR)) / (.03 * SR), "same").clip(0)); g = np.where(env > .12, (.12 / env.clip(1e-6)) ** .35, 1); vo *= fftconvolve(g, np.ones(480) / 480, "same") # gentle compression
 sp = np.sqrt((vo ** 2)[env > .02].mean()); vo *= .15 / sp
 k = np.ones(int(.2 * SR)) / int(.2 * SR); talk = fftconvolve((env > .012).astype(float), k, "same").clip(0, 1); duck = 1 - .45 * talk
-S = fx * .42 + amb; S *= curve([(0, 1), (C['5'], 1), (C['5'] + .3, .62), (C['7b'] - .15, .55), (C['7b'], 1), (C['8a'], 1), (C['8a'] + .2, .7), (C['8b'], .7), (C['8b'] + .1, 1), (DUR, 1)]); S *= curve([(0, 1), (DUR - .7, 1), (DUR, 0)])
+S = fx * .42 + amb; S *= curve([(0, 1), (DUR - .7, 1), (DUR, 0)])
 # complete silence under "Tak." after the knock
 S *= curve([(0, 1), (C["15"] + .26, 1), (C["15"] + .42, 0), (C["16"] - .02, 0), (C["16"], 1), (DUR, 1)])
 mix = S * duck + vo; mix = np.stack([filt(m, 28) for m in mix])
