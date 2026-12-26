@@ -1,7 +1,7 @@
 // "Tengah banjir, empangan lepas air lagi?"  Why a dam lets water out during a flood, told in one drone take.
 // See dunia.js (valley, lake, forest, rain), empang.js (dam, spillway, gates, torrent), kampung.js (village).
 import { THREE, voice, box3, drone, film3d, followShadows, clamp, mix, ramp, camera, pen, W, H, label, sunAt, dust, blink, cross, scene, sky, mood, hazeU } from 'dron';
-import { tasik, banjir, airU, landU, streamU, tiraiU, hujanU, awan, bumi, alurY, CREST, SILL, SX, SW, ZEND } from './dunia.js';
+import { tasik, banjir, airU, jatuh, landU, streamU, tiraiU, hujanU, awan, bumi, alurY, CREST, SILL, SX, SW, ZEND } from './dunia.js';
 import { hakis, puncak, bankU, empangan, atasEmpangan, pintu, limpahan, lapisan, arus, alirU, semburan, butang, BUTANG, SIREN, XB, empangY } from './empang.js';
 import { kenderaan, bot, hanyutkan } from './kampung.js';
 followShadows();
@@ -18,7 +18,7 @@ const masa = (t) => (t < T.wait ? t : t < T.look ? T.wait + 0.12 * (1 - Math.exp
 const tasikY = (t) => (t < T.none ? key(t, [[0, 39.6], [T.look, 39.6], [T.rain, 33.2], [T.into - 0.2, 33.6], [T.dam, 35.0], [T.none, 36.6]]) : t < B1 ? key(t, [[T.none, 36.6], [T.water, 36.6], [B1, 29]]) : t < B2 ? key(t, [[B1, 35.5], [T.lake + 0.1, 35.5], [T.limit + 0.35, 43.3], [T.over + 0.1, 44.35], [T.brk, 44.35], [B2, 35.5]]) : key(t, [[B2, 34.5], [T.before, 34.5], [T.out - 0.35, 38.2], [T.out + 0.6, 39.5], [T.many, 39.5], [T.kenyir + 0.2, 35.6], [T.past, 35.8], [T.meter + 0.1, 38.0], [T.itself, 39.2], [T.button + 0.5, 39.4], [T.gate, 40.0], [T.late - 0.2, 40.6], [T.late + 0.65, 43.5], [T.alarm + 0.1, 43.4], [T.hit + 0.5, 41.4], [T.guard + 0.5, 39.8], [END, 39.6]]));
 const banjirY = (t) => (t < 20 ? key(t, [[0, 1.72], [T.look, 1.72], [T.rain - 0.1, -2.2], [40, -2.2]]) : key(t, [[24, -2.2], [T.out, -2.2], [T.special, -1.5], [T.many, -1.4], [T.kenyir, -2.2], [T.itself, -2.0], [T.gate, -1.6], [T.alarm + 0.5, -1.4], [T.you + 0.1, 1.72], [END, 1.72]]));
 const alur = (t) => { if (t < T.rain) return [1.2 * (1 - ramp(t, T.look, T.rain - 0.4)), 120]; if (t < T.out - 0.5) return [0, -9]; if (t < T.nogate) return [1.2 * (1 - ramp(t, T.many, T.kenyir)), mix(-6, 120, clamp((t - T.out + 0.3) / 1.45) ** 1.25)]; if (t < T.gate - 0.3) return [0.85 * ramp(t, T.meter + 0.2, T.itself + 0.3) * (1 - ramp(t, T.other - 0.05, T.gate - 0.35)), mix(-6, 120, clamp((t - T.meter - 0.35) / 1.9) ** 1.2)]; const a = T.alarm - 0.42; return t < a ? [0, -9] : [mix(1.9, 1.2, ramp(t, T.you, T.early)), mix(-6, 120, clamp((t - a) / 0.8) ** 1.2)]; };
-const gelombang = (t) => { if (t > T.water - 0.1 && t < B1) return { lake: tasikY(t), dalam: 6.5, front: mix(-34, 176, clamp((t - T.water + 0.1) / (B1 - T.water + 0.1)) ** 0.9) }; if (t > T.brk - 0.02 && t < B2) return { lake: tasikY(t) + 0.2, dalam: 7.5, front: mix(-10, 172, clamp((t - T.brk + 0.02) / (B2 - T.brk)) ** 0.82) }; if (t > T.alarm - 0.05 && t < T.you + 0.6) return { lake: 0, dalam: 3.3 * (1 - 0.62 * ramp(t, T.hit, T.you + 0.55)), front: mix(98, 268, clamp((t - T.alarm + 0.05) / 2.1)), from: 98 }; return null; };
+const gelombang = (t) => { if (t > T.water - 0.1 && t < B1) return { lake: tasikY(t), dalam: 6.5, front: mix(-34, 192, clamp((t - T.water + 0.1) / (B1 - T.water + 0.1)) ** 0.9) }; if (t > T.brk - 0.02 && t < B2) return { lake: tasikY(t) + 0.2, dalam: 7.5, front: mix(8, 206, clamp((t - T.brk + 0.02) / (B2 - T.brk)) ** 0.72) }; if (t > T.alarm + 0.28 && t < T.you + 0.6) return { lake: 0, dalam: 3.3 * (1 - 0.62 * ramp(t, T.hit, T.you + 0.55)), front: mix(98, 268, clamp((t - T.alarm - 0.28) / 1.8)), from: 98 }; return null; };
 const bank = (t) => { if (t < T.over || t > B2) return null; const p = clamp((t - T.brk) / 0.75); return { alur: 0.35 * ramp(t, T.over + 0.5, T.soil + 0.2) + 0.65 * ramp(t, T.soil + 0.2, T.s2 + 0.2), dalam: 2.2 * ramp(t, T.wear, T.s1 + 0.25) + 2.8 * ramp(t, T.s2 - 0.05, T.s2 + 0.35) + 3 * ramp(t, T.s2 + 0.5, T.brk) + 34 * p ** 1.3, lebar: 3 + 5 * ramp(t, T.wear, T.brk) + 44 * p ** 1.1 }; };
 
 // 3. CAMERA
@@ -71,10 +71,10 @@ function update(t) {
   tasik.level(L); banjir.level(F); landU.tasik.value = L; landU.banjir.value = F; tasik.set(s, camera); banjir.set(s, camera);
   // which sheet of water shows mirror images: the flood when the drone is low over the village, else the lake
   const m = clamp((camera.position.z - 235) / 40) * (camera.position.y < 70 ? 1 : 0); banjir.mirror(m); tasik.mirror(1 - m);
-  airU.limpah.value = q; airU.deras.value = Math.max(hump(t, -1, T.rain - 0.3, 0.3), ramp(t, T.alarm, T.you)); airU.lubang.value.set(XB, bocor ? (tiada ? 200 : 42) : 0, bocor ? 1 : 0, 0);
+  airU.limpah.value = q; jatuh.value = q * ramp(front, 100, 118); airU.deras.value = Math.max(hump(t, -1, T.rain - 0.3, 0.3), ramp(t, T.alarm, T.you)); airU.lubang.value.set(XB, bocor ? (tiada ? 200 : 42) : 0, bocor ? 1 : 0, 0);
   // the bank: sinks away when "there is no dam", wears down, breaks
   hakis(S); puncak(S); const turun = tiada ? ramp(t, T.gone - 0.25, T.water + 0.05) : 0; empangan.position.y = -56 * turun; empangan.visible = turun < 0.99; for (const o of atasEmpangan) { o.position.y = (o.isInstancedMesh ? 0 : o.position.y) - 56 * turun; if (turun > 0.98) o.visible = false; else if (o.isInstancedMesh) o.visible = true; }
-  bankU.merah.value = 0.5 * hump(t, T.wear - 0.05, T.s2 + 0.1, 0.25); bankU.basahB.value = S ? ramp(t, T.over, T.soil) : 0; lapisan.set(S, S ? 0.80 * ramp(t, T.over - 0.1, T.soil) * (1 - ramp(t, T.brk - 0.05, T.brk + 0.3)) : 0, L);
+  bankU.merah.value = 0.5 * hump(t, T.wear - 0.05, T.s2 + 0.1, 0.25); bankU.basahB.value = S ? ramp(t, T.over, T.soil) : 0; lapisan.set(S, S ? 0.80 * ramp(t, T.over - 0.1, T.soil) * (1 - ramp(t, T.brk + 0.05, T.brk + 0.45)) : 0, L);
   alirU.masa.value = s; alirU.hujung.value = mix(-6, 82, clamp((t - T.over) / 0.85) ** 1.5);
   // spillway, gates, torrent
   limpahan.set(s, q, front, F, L); const pg = hump(t, T.other + 0.05, T.guard + 0.35, 0.5); pintu.G.visible = pg > 0.01; pintu.G.position.y = -20 * (1 - pg); pintu.buka(ramp(t, T.alarm - 0.45, T.alarm + 0.15)); arus.set(s, !!g, g ?? {});
