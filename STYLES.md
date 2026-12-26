@@ -65,6 +65,7 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 ## 🏗️ Kau Bina (macam mana binaan besar dibina, rupa realistik)
 
 ![KLCC](docs/styles/kau-bina-klcc.jpg)
+![MRT bawah KL](docs/styles/kau-bina-mrt.jpg)
 
 **Rupa:** 3D realistik (langit, tanah dan batu daripada tekstur sebenar, bandar ikut peta sebenar), teks putih bersih
 tanpa kotak warna, nombor besar kiri atas. Penonton jadi "kau" yang membina, setiap **JADI** selesaikan masalah,
@@ -75,7 +76,8 @@ setiap **TAPI** buka masalah baru. Tanpa muzik, setiap aksi ada bunyi sendiri. P
 **Suara:** rapat. Jangan tambah jeda; gap antara ayat dipendekkan kepada lebih kurang 0.2 saat (`tools/trim_gaps.py`). Lebih panjang
 hanya sebelum jawapan utama dan sekitar "Tak." Gerakan yang kena muat dalam masa ayat, bukan ayat tunggu gerakan.
 
-**Contoh projek:** `klcc-video/v2/` ("Kenapa jambatan KLCC tak patah?", loghat Ganu, sari kata bahasa baku)
+**Contoh projek:** `klcc-video/v2/` ("Kenapa jambatan KLCC tak patah?", loghat Ganu, sari kata bahasa baku),
+`mrt-video/v1/` ("Macam mana MRT lalu bawah KL?": bawah tanah, tanah dibelah, terowong, jalan sesak)
 
 ---
 
