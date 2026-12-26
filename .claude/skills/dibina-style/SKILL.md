@@ -254,3 +254,8 @@ left out: its `SCRIPT.md`. It is the best start for anything that climbs, for a 
 - **Do not date what has no date.** While the principle is explained the corner reads "Cara kerja", during the building "1920–1923", and old scenes "Dulu".
 - **Voice with long gaps:** `tools/trim_voice.py` shortens silences only; `GAPS` in `assets/timing.js` keeps the old-to-new time table, so all timings can
   still be written in seconds of the original recording with `w()`.
+
+**Render speed with thick forest:** most of the frame time went into tree shadows, not the picture. `forest.js` now leaves out trees whose shadow cannot
+reach the view and lets trees more than 45 m from the camera path cast with a lighter crown (`keep`, fixed per shot so shadows never change shape mid-shot).
+A full preflight scan plus the 2,625-frame 1080p render each take more than an hour: give background jobs a two-hour limit; both resume where they stopped.
+Lay the small frames out as one strip and read it against the voiceover: that is how the "gerabak baru" shot without a coach was caught before the long render.

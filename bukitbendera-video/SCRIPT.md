@@ -1,6 +1,6 @@
 # MACAM MANA KERETA API NI PANJAT BUKIT? (Bukit Bendera, Pulau Pinang)
 
-Status: script v1, waiting for the user's voiceover and photos. Subtitles in standard Malay.
+Status: finished (final 1080×1920, 87.5 s) with the user's voiceover. Subtitles in standard Malay.
 
 ## Voiceover
 Kereta api ni tak ada enjin. Tapi dia panjat bukit setinggi 691 meter, secepat lima minit je. Jadi, macam mana kereta api ni panjat bukit? Dulu, nak naik Bukit Bendera, Pulau Pinang, orang jalan kaki, naik kuda, atau kalau kaya, duduk atas kerusi, orang lain yang pikul. Kadang-kadang sampai enam jam. Awal 1900-an, ada orang cuba bina kereta api ke atas. Gagal. Masalah teknikal. Tahun 1920, kerja bermula sekali lagi. Kali ni ikut idea dari Switzerland. Dua gerabak, satu kabel besi. Satu turun, satu naik. Berat yang turun, tolong tarik yang naik. Motor elektrik buat selebihnya. Kat tengah, landasan bercabang dua, supaya dua gerabak boleh berselisih. Nampak mudah. Tapi laluan dia hutan dan lereng curam. Sebelas jejambat dibina. Satu terowong ditebuk, antara yang paling curam di dunia. 21 Oktober 1923, kereta api ni akhirnya bawa orang naik. Setengah jam ke puncak, dan kena tukar gerabak kat tengah jalan. Tahun 2010, sistem lama ditutup. Landasan baru, gerabak baru. Sekarang, satu gerabak muat seratus orang, terus sampai puncak. Dalam seratus tahun, lebih 48 juta penumpang dah naik. Jadi lepas ni, bila kau naik Bukit Bendera, tengok gerabak yang turun tu. Dia yang tengah tolong tarik kau naik.
