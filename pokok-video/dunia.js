@@ -38,7 +38,7 @@ const soil = (extra, o = {}) => foto(tex.laterit, { world: true, size: 5.2, seco
 const faceMat = soil(`if (dalam > .02 && wP.z < ${f(LUB.z1)} && wP.x > ${f(LUB.x0)} && wP.y > -dalam + .32 && wP.x < tepi(wP.y, wP.z)) discard;`);
 export const muka = (() => { const X = []; for (let x = -420; x < 420; x += Math.abs(x) < 90 ? 2.5 : 12) X.push(x); const P = [], N = [], I = []; X.forEach((x, i) => { P.push(x, bumi(x, CUT), 0, x, -330, 0); N.push(0, 0, 1, 0, 0, 1); if (i) { const a = i * 2 - 2; I.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); const m = put(new THREE.Mesh(g, faceMat), 0, 0, CUT); m.userData.skip = true; m.castShadow = false; return m; })();
 /** Slide the front of the ground away: everything with z > zc is gone. 900 = closed. */
-export const buka = (zc) => { const on = zc < 880; pit.min.value.set(-900, on ? -330 : -99, zc); pit.max.value.set(900, on ? 899 : -98, 900); pit.floor = -120; muka.visible = on; muka.position.set(0, zc > 50 ? Math.min(0, bumi(-12, zc) - 0.5) : 0, zc - 0.03); };
+export const buka = (zc) => { const on = zc < 880; pit.min.value.set(-900, on ? -330 : -99, zc); pit.max.value.set(900, on ? 899 : -98, 900); pit.floor = -120; muka.visible = on; muka.position.set(0, zc > 74 ? bumi(-12, zc) - 0.5 * ramp(zc, 110, 160) : 0, zc - 0.03); };
 
 // the inside of the pit: three earth walls and a floor
 const kotak = new THREE.Group(); scene.add(kotak);
