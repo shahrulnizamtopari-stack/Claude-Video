@@ -151,6 +151,11 @@ AI pour clip + animated hook), `nuklear-video/` (top 5 countdown with caricature
   plot-twist + 3 re-hooks), `rohingya-video/` (ICJ ruling, camera flies Asia → Africa → Asia via a high midpoint key),
   `myid-gaduh-video/` (user's own script, Sukarno vs Tunku). The user likes extra visual life: flags, caricatures, simple
   animated diagrams, not just cards over the map. Ask before speeding the VO up (recent videos kept it as recorded).
+- **Fact-check format** (`sabah-siaga-video/`, Dec 2026, "Betul ke Tipu?"): answers a viral question from a social post. Title readable from frame 0,
+  "SEPARUH BETUL" stamp, date strip at the top (dots fill as the story moves), rows that push a card open one by one, ending checklist
+  with ✓ / ? / ! and a source + date on each row. Say "kami tak jumpa pengumuman", never "tak ada". Plain words: "tipu", not "hoax".
+- **Sabah close-ups:** switch the Jalur Gemilang to a gold fill when the camera is near (cropped stripes read as another flag).
+- **Render faster:** add `-w 4` to `hyperframes render`; auto picked one worker (about 22 min for 79 s), four took about 7 min.
 - **Caricature pairs must face each other** (user caught Prabowo/Anwar facing away on a cover). Check each figure's
   facing direction and mirror with `transform:scaleX(-1)` when needed, in the film and on the cover.
 - **Faster final render (user choice, Dec 2026):** the user does NOT use the transparent captions .mov. Render the full film
