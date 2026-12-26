@@ -1,4 +1,4 @@
-# MRT bawah KL ("Macam mana MRT lalu bawah KL?") — skrip draf 1
+# MRT bawah KL ("Macam mana MRT lalu bawah KL?") — skrip draf 2
 Style: KAU BINA (formula JADI / TAPI), mula dari salinan `klcc-video/v2/`. Status: tunggu kelulusan skrip.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan.
 
@@ -15,7 +15,7 @@ Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiad
 10. Jadi kau susun. Satu atas, satu bawah.
 11. Sampai TRX, kau dah empat puluh empat meter bawah tanah.
 12. Lepas Maluri, tren keluar balik ke atas.
-13. Hari ni, orang lalu bawah tu sambil tengok telefon.
+13. Hari ni, atas sana jem. Bawah ni, tren jalan terus.
 14. Kau baru je bina MRT bawah KL.
 15. Tak.
 16. Pekerja bawah tanah yang bina.
