@@ -346,8 +346,8 @@ const ping = ([la, lo]) => { const p = g.project(la, lo); html(`<div class="ping
 const tint = () => html(`<div id="tintS"></div>`);
 const FR = {
   1() { both(); g.setView(V0); g.render(); tint(); locPin(5.98, 116.07, "SABAH", "MALAYSIA"); locPin(6.05, 121.0, "SULU", "FILIPINA", true);
-    html(`<div class="title" style="top:900px"><div class="a">TENTERA DIKERAH KE SABAH?</div><div class="b" style="font-size:150px!important;line-height:1.02!important;margin-top:14px">BETUL<br><span>KE HOAX?</span></div><div class="ln"></div></div>`);
-    capB(`Betul… <span class="r">ke hoax?</span>`); },
+    html(`<div class="title" style="top:900px"><div class="a">TENTERA DIKERAH KE SABAH?</div><div class="b" style="font-size:150px!important;line-height:1.02!important;margin-top:14px">BETUL<br><span>KE TIPU?</span></div><div class="ln"></div></div>`);
+    capB(`Betul… <span class="r">ke tipu?</span>`); },
   2() { both(); g.setView(LD); g.render(); ping(TB); locPin(...TB, "TANJUNG BATU", "LAHAD DATU", true);
     gcard(860, `<div class="no">8 DISEMBER · 8.40 MALAM</div><div class="num">7<span class="un"> LELAKI DITAHAN</span></div><div class="ex"><b>OLEH <i>TENTERA DARAT</i> · WARGA FILIPINA</b></div>`);
     capB(`Dalam tu ada <span class="r">tujuh lelaki Filipina</span>`); },
@@ -373,7 +373,7 @@ const FR = {
     capB(`Status Sabah <span class="r">dah selesai</span>`); },
   8() { sabahFlag(); g.setView({ ...V0, dist: 0.62 }); g.render(); ping([5.2, 118.9]);
     const row = (ok, t, s, col) => `<div class="lr" style="padding:18px;font-size:34px;line-height:1.2;align-items:center"><s style="font-size:52px;width:60px;color:${col}">${ok}</s><span>${t}<br><i style="font:700 19px Mono;letter-spacing:1px;color:#9aa3ad">${s}</i></span></div>`;
-    html(`<div class="lb" style="top:790px"><div class="k">JADI, TENTERA DIKERAH?</div>${row("✓", "Kesiapsiagaan tinggi, kawalan diperketat", "PANGLIMA ATM · 25 DIS", "#4cff8a")}${row("✓", "Pantau darat, laut dan udara", "PANGLIMA ATM · 25 DIS", "#4cff8a")}${row("!", "Sabah MINTA tambah anggota dan aset", "HAJIJI · 10 DIS", "#ffcf4a")}${row("?", "Pasukan tambahan dihantar", "TIADA PENGUMUMAN DIJUMPAI · SETAKAT 26 DIS", "#ff2d46")}</div>`);
+    html(`<div class="lb" style="top:790px"><div class="k">JADI, TENTERA DIKERAH?</div>${row("✓", "Tentera bersedia, kawalan diperketat", "PANGLIMA ATM · 25 DIS", "#4cff8a")}${row("✓", "Pantau darat, laut dan udara", "PANGLIMA ATM · 25 DIS", "#4cff8a")}${row("!", "Sabah MINTA tambah anggota dan aset", "HAJIJI · 10 DIS", "#ffcf4a")}${row("?", "Pasukan tambahan dihantar", "TIADA PENGUMUMAN DIJUMPAI · SETAKAT 26 DIS", "#ff2d46")}</div>`);
     capB(`kami <span class="r">tak jumpa pengumuman</span> tu`); },
   9() { const L = g.layer("sbg", 6, SBR), c = L.ctx; c.fillStyle = "rgba(255,196,40,.6)"; c.strokeStyle = "#ffe08a"; c.lineWidth = 4; L.path(SABAH.geometry); c.fill("evenodd"); c.stroke(); L.tex.needsUpdate = true;
     g.setView(V0); g.render(); html(`<div class="title" style="top:700px"><div class="c" style="font-size:50px;letter-spacing:3px">TAMBAH TENTERA DI SABAH?</div></div>`);
