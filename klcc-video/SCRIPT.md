@@ -1,5 +1,5 @@
 # KLCC ("Kenapa Jambatan Tu Tak Patah?") — skrip draf 1
-Style: ujian "KAU BINA" (formula JADI / TAPI). Status: storyboard v2 lulus, voiceover loghat Terengganu diterima, sari kata bahasa Melayu biasa (lihat `v2/assets/timing.js`).
+Style: ujian "KAU BINA" (formula JADI / TAPI). Status: siap (video akhir 78.6 saat), voiceover loghat Terengganu, sari kata bahasa Melayu biasa (lihat `v2/assets/timing.js`).
 
 ## Voiceover
 1. Kau nak bina menara paling tinggi di dunia.

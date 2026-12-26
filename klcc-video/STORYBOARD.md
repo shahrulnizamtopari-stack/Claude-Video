@@ -1,6 +1,6 @@
 # KLCC: storyboard v2 (rupa realistik)
 
-Status: tunggu kelulusan. Anggaran 74 s, 1080x1920, 30 fps, 19 syot. Masa sebenar ikut suara.
+Status: lulus dan siap. Video akhir 78.6 s, 1080x1920, 30 fps, 19 syot (25 potongan).
 Kod syot: `v2/assets/film.js`, dunia 3D: `v2/assets/`. Bina semula: `cd v2 && node tools/stills.mjs ../boards/stills 1080 1920 1,2,3` (senarai syot), kemudian `python3 tools/make_board.py`.
 
 | # | Masa | Suara | Gambar | Bunyi |
