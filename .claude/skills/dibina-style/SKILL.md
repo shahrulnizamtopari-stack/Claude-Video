@@ -46,6 +46,10 @@ Script in the user's dialect if asked; subtitles always standard Malay. Never cl
 5. Model, site, camera, text layer. **Storyboard = real frames with text** (24 in one sheet).
 6. **Small moving preview for yourself** (360×640 at 6 fps, `tools/render.mjs`), tiled into sheets. It finds what stills cannot:
    lamps through the lens, empty pans, things that pop.
+   **Hard stop before the 1080p render (user's rule, "jangan repeat mistake ni"):** run `tools/preflight.sh outdir` (in `terowong-video/tools/`, with
+   `ground.mjs`, `scan.py`, `frames.sh`, `tile.sh`; copy all of them to a new film). It checks camera height all along every outdoor shot, makes three 1080p stills
+   per shot with crops at 100 %, and scans all 30 frames a second of a tiny version. Open `whole.jpg`, every `crop_*.jpg` and each time under `odd`, fix, run again.
+   Start the long render only when nothing is left. On the titiwangsa film this was skipped and the whole render had to be done twice.
 7. Final: clean plate + text layer + mix, joined by `tools/final.sh`. The first film went straight from storyboard to final because the
    user said so. Otherwise follow the approval stops in CLAUDE.md.
 

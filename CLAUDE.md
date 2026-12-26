@@ -43,6 +43,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   Reference project: `siber-video/` ("Suhu Naik").
 - **HyperFrames skills:** `.agents/skills/hyperframes*`. Read `/hyperframes` before writing compositions.
 - **Approval stops:** always show a storyboard, then wait. Then show a 540×960 preview, then wait. Only after that, render the final 1080×1920.
+- **Before any long 1080p render, look at finished-size frames first:** at least three stills per shot, viewed at 100 % (not shrunk), plus a scan of every
+  frame of a tiny version. Fix everything, then render once. For "dibina" films run `terowong-video/tools/preflight.sh`. (User's rule: don't repeat the
+  mistake of finding faults after the full render.)
 - **Final render in two layers:** a clean plate (no captions) plus a transparent captions layer, composited with ffmpeg,
   so subtitles can change without re-rendering the 3D. Details in the `explainer-style` skill, §5 step 4.
 - Talk to the user in casual Malay if they write in Malay.
