@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/gm.css">
+<style>
+html,body{width:1900px;height:auto;overflow:visible;background:#0D0807}
+.wrap{padding:50px 50px 40px}
+h1{font:900 60px Inter;letter-spacing:-.04em}h1 span{background:#E4221B;padding:0 12px 4px;border-radius:5px}
+.sub{font:700 20px Mono;letter-spacing:.18em;color:#8A8380;margin:14px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(6,280px);gap:30px 25px}
+.c img{width:280px;height:498px;display:block;border-radius:10px;border:1px solid #2a1f1d}
+.c .t{font:700 18px Mono;color:#E4221B;letter-spacing:.12em;margin:12px 0 4px}
+.c p{font:500 17px/1.3 Inter;color:#d9d2cf}
+</style></head><body><div class="wrap">
+<h1>UMNO Masuk Balik · storyboard v1 <span>Globe Merah</span></h1>
+<div class="sub">17 SHOT · 64 S · MASA IKUT VO SEBENAR · GAMBAR 21-27 DIS 2026</div>
+<div class="grid" id="g"></div></div>
+<script>
+const N = [["01 · 0:00", "“Baru 6 hari umum keluar…” Gambar hari ni masuk besar, kotak merah hentak.", "frame-01.jpg"], ["02 · 0:02", "Dua tajuk berita sebenar: tolak semua → kembali.", "frame-02.jpg"], ["03 · 0:05", "Anak panah U-turn dilukis, kad FMT disorot.", "frame-03.jpg"], ["04 · 0:10", "Potret Zahid hari ni, petikan kenyataan dia.", "frame-04.jpg"], ["05 · 0:16", "Kamera junam ke Johor, merah merebak, pin.", "frame-05.jpg"], ["06 · 0:18", "Gambar menghadap Agong, zoom perlahan.", "frame-06.jpg"], ["07 · 0:22", "TPM, Menteri, Timbalan: cop KEMBALI satu-satu.", "frame-07.jpg"], ["08 · 0:27", "Bulan menyala satu-satu sampai JUN.", "frame-08.jpg"], ["09 · 0:35", "Sidang media UMNO, 9 Jan.", "frame-09.jpg"], ["10 · 0:38", "Senyap sekejap, tanda tanya hentak.", "frame-10.jpg"], ["11 · 0:40", "Gambar istiadat 22 Dis, zoom masuk.", "frame-11.jpg"], ["12 · 0:43", "Johan angkat sumpah.", "frame-12.jpg"], ["13 · 0:46", "Potong ke Amirudin.", "frame-13.jpg"], ["14 · 0:49", "Zahid → Saifuddin, siapa pegang KKDW?", "frame-14.jpg"], ["15 · 0:53", "Anwar dan Agong, kotak “?” berkelip.", "frame-15.jpg"], ["16 · 0:57", "A kekal / B pulangkan, ikut sebutan VO.", "frame-16.jpg"], ["17 · 1:02", "Zoom keluar, Ikuti, KOMEN.", "frame-17.jpg"]];
+document.getElementById("g").innerHTML = N.map(([t, p, im]) => `<div class="c"><img src="${im}"><div class="t">${t}</div><p>${p}</p></div>`).join("");
+Promise.all([...document.images].map((im) => im.decode())).then(() => document.body.dataset.ready = 1);
+</script></body></html>
