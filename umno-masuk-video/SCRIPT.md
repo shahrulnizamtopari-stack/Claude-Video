@@ -1,5 +1,5 @@
 # UMNO Masuk Balik Kabinet: skrip ikut VO (63.8 s)
-Style: Globe Merah (sambungan `umno-keluar-video`). Fakta setakat 27 Dis 2026. Status: storyboard v1, tunggu kelulusan.
+Style: Globe Merah (sambungan `umno-keluar-video`). Fakta setakat 27 Dis 2026. Status: final 1080p dirender (17 shot, 66.4 s).
 
 | Masa | VO | Semakan |
 |---|---|---|

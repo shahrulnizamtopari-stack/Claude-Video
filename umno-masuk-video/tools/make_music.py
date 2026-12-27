@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dramatic background score for umno-keluar-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
+"""Dramatic background score for umno-masuk-video (assets/music.wav, 48 kHz mono), made from scratch (no samples,
 no copyright). D minor, 112 BPM, Dm-Bb-Gm-A. Intensity follows the chapters in assets/story.js (shot starts S)."""
 import os, re, wave
 import numpy as np
@@ -33,15 +33,14 @@ def hz(m): return 440 * 2 ** ((m - 69) / 12)
 # intensity per time (0..1) for each layer
 def level(t):
     # returns dict of layer gains at time t (piecewise by chapter)
-    if t < S[3]: return dict(bass=0.0, pad=0.7, arp=0.0, drum=0.5, hat=0.0)
-    if t < S[5]: return dict(bass=0.8, pad=0.7, arp=0.0, drum=0.6, hat=0.4)
-    if t < S[13]: return dict(bass=1.0, pad=0.8, arp=0.8, drum=1.0, hat=0.7)
-    if t < S[14]: return dict(bass=0.0, pad=0.6, arp=0.0, drum=0.0, hat=0.0)   # breakdown: "kerajaan jatuh?"
-    if t < S[16]: return dict(bass=0.8, pad=0.8, arp=0.4, drum=0.6, hat=0.4)
-    if t < S[19]: return dict(bass=1.0, pad=0.9, arp=0.9, drum=1.0, hat=0.8)
-    if t < S[21]: return dict(bass=0.6, pad=0.9, arp=0.3, drum=0.5, hat=0.3)
-    if t < S[22]: return dict(bass=0.9, pad=1.0, arp=0.7, drum=1.0, hat=0.6)
-    return dict(bass=0.5, pad=0.9, arp=0.3, drum=0.3, hat=0.0)
+    if t < S[2]: return dict(bass=0.9, pad=0.8, arp=0.5, drum=1.0, hat=0.5)
+    if t < S[4]: return dict(bass=0.8, pad=0.7, arp=0.4, drum=0.6, hat=0.4)
+    if t < S[7]: return dict(bass=0.7, pad=1.0, arp=0.3, drum=0.6, hat=0.3)
+    if t < S[10]: return dict(bass=1.0, pad=0.8, arp=0.8, drum=1.0, hat=0.7)
+    if t < S[11]: return dict(bass=0.0, pad=0.6, arp=0.0, drum=0.0, hat=0.0)   # breakdown: "tanda tanya besar"
+    if t < S[15]: return dict(bass=1.0, pad=0.9, arp=0.9, drum=1.0, hat=0.8)
+    if t < S[16]: return dict(bass=0.6, pad=0.9, arp=0.3, drum=0.5, hat=0.3)
+    return dict(bass=0.9, pad=1.0, arp=0.7, drum=0.9, hat=0.5)
 
 CH = [(50, [62, 65, 69]), (46, [62, 65, 70]), (43, [62, 67, 70]), (45, [61, 64, 69])]   # Dm Bb Gm A (root midi, triad)
 nbars = int(DUR / BAR) + 2
@@ -85,11 +84,6 @@ for b in range(nbars):
                 n = int(0.05 * SR); x = rng.standard_normal(n); x = np.diff(np.concatenate([[0], x])) * np.exp(-np.arange(n) / SR * 90)
                 put("hat", x, th, 0.05 * level(th)["hat"] * (1.3 if h else 0.8))
 
-# heartbeat in the intro
-for i in range(int(S[3] / 0.85)):
-    for o, g in ((0, 1), (0.16, 0.6)):
-        n = int(0.25 * SR); tt = np.arange(n) / SR
-        put("drum", np.sin(2 * np.pi * (60 * np.exp(-tt * 12) + 40) * tt) * np.exp(-tt * 14), i * 0.85 + o, 0.45 * g)
 # risers into the big chapter changes + boom on them
 def riser(t_end, d=2.0, g=0.25):
     n = int(d * SR); tt = np.linspace(0, 1, n); x = rng.standard_normal(n)
@@ -100,8 +94,8 @@ def riser(t_end, d=2.0, g=0.25):
 def boom(t, g=0.9):
     n = int(2.0 * SR); tt = np.arange(n) / SR
     put("fx", np.sin(2 * np.pi * (70 * np.exp(-tt * 3) + 32) * tt) * np.exp(-tt * 1.8), t, g)
-for t in (S[3], S[5], S[9], S[14], S[19], S[22]): riser(t, 2.0, 0.22); boom(t, 0.8)
-boom(K["umno"], 1.0)
+for t in (S[2], S[4], S[7], S[11], S[16]): riser(t, 2.0, 0.22); boom(t, 0.8)
+boom(0.02, 1.0); boom(K["tanda"], 1.0)
 
 mix = out["bass"] + out["pad"] + out["arp"] + out["drum"] + out["hat"] + out["fx"]
 # fade out the tail

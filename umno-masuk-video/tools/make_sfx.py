@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for umno-keluar-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for umno-masuk-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time)."""
 import os, re, json, wave
 import numpy as np
@@ -76,32 +76,34 @@ def typing(a, b, g=0.35):
         put(tone(2600 + 300 * (i % 3), .012, .001, .01) * .6 + 0, t, g); put(lp(noise(.02), 2500) * env(int(.02 * SR), .001, .015) * .5, t, g)
         t += 0.055 + 0.03 * ((i * 7) % 3) / 3; i += 1
 
-# hook
-put(whoosh(1.4), 0.0, 0.7); put(impact(.5), K["politik"], 0.6); sub(K["politik"], 0.6); riser(K["kecoh"], 0.8, 0.35)
-for k in ("kecoh", "umno", "tak", "tarik", "belum"): put(impact(.8), K[k], 0.9); sub(K[k], 0.7); glitch(K[k], 0.22, 0.45)
-put(impact(.5), K["tak"] + .2, 0.7)
-# leaving
-put(whoosh(1.1), S[3], 0.5); put(pop(), S[3] + 0.8, 0.7); put(ping(990), K["dis21"], 0.4)
-for i in range(6): beep(K["panggil"] + (i // 2) * 0.45 + (i % 2) * 0.13, 880 if i % 2 else 700, 0.4)
-put(pop(), K["pemimpin"] - .1, 0.7); put(pop(), K["ganti"], 0.7)
-put(whoosh(.7), K["langgar"], 0.4); put(impact(.6), K["nafi"] - .1, 0.8)
-for k, n in (("lapan", 8), ("lima", 5)):
-    for i in range(n): lockclick(K[k] + i * 0.09, 0.6)
-# reply
-put(whoosh(.5), K["letak"] - .1, 0.6); put(impact(.4), K["letak"] + .25, 0.5); put(whoosh(.6), K["khaled"] - .3, 0.45); put(pop(), K["khaled"], 0.8); put(pop(), K["juga"], 0.7)
-for z in (K["tolak"], K["tolak"] + .28, K["tolak"] + .56, K["termasuk"] + .3): put(impact(.4), z + .14, 0.75); lockclick(z + .14, 0.6)
-put(pop(), K["johan"] - .1, 0.7); put(ping(880), K["hadir"], 0.4); put(pop(), K["khaled2"], 0.5); put(impact(.5), K["tidak"] + .15, 0.8)
-# seats
-riser(K["belum"], 0.7, 0.35)
-for i in range(30): put(tick(), S[14] + i * .025, 1)
-for i in range(30): put(pop() * .5, K["n30"] + i * .015, 0.3)
-bass_hit(K["n30"], 0.9); ticks(K["n126"] - .7, 1.2, 40); bass_hit(K["n126"] + .5, 0.8); put(ping(1100), K["cukup"], 0.5); put(impact(.5), K["hilang"], 0.6)
-put(whoosh(1.2), S[16], 0.5); put(impact(.5), K["sarawak"], 0.6); ticks(K["n23"] - .3, 0.7, 16); put(pop(), S[16] + 1.3, 0.5)
-for i in range(23): put(tone(420 - i * 8, .05, .002, .04), K["gps"] + i * .025, 0.25)
-bass_hit(K["n103"], 0.9); put(impact(.6), K["takcukup"], 0.8); put(whoosh(.6), K["terus"] - .3, 0.4); put(whoosh(.6), K["bubar"], 0.4)
-# next
-put(impact(.5), K["siapa"], 0.6); put(ping(600), K["siapa"] + .1, 0.4); put(pop(), S[21] + .6, 0.7); put(pop(), K["sebab"], 0.7)
-put(whoosh(1.2), S[22], 0.5); put(impact(.7), K["atau"], 0.8); sub(K["atau"], 0.6); put(pop(), K["komen"], 0.8); lockclick(K["komen"] + 1.3, 1.0); put(ping(990), K["komen"] + 1.35, 0.4)
+# hook: 21 Dec -> 27 Dec
+put(whoosh(1.0), 0.0, 0.7); put(impact(.8), 0.05, 0.8); sub(0.05, 0.7); put(pop(), 0.4, 0.6)
+riser(S[1], 0.8, 0.4); put(impact(.6), S[1], 0.7); put(pop(), S[1] + .4, 0.5)
+for k in ("keluar", "masuk", "uturn", "tanda"): put(impact(.8), K[k], 0.85); sub(K[k], 0.65); glitch(K[k], 0.2, 0.4)
+# critics: the arrow draws, lands on U-turn
+put(pop(), S[2] + .4, 0.6); riser(K["uturn"], 1.8, 0.4); put(impact(.5), K["malu"], 0.6); put(whoosh(.5), K["malu"] - .2, 0.3)
+# titah
+put(pop(), S[3] + .1, 0.6); put(ping(660), K["titah"], 0.4); put(pop(), K["keputusan"], 0.6); put(whoosh(.5), K["stabil"], 0.35)
+put(whoosh(1.2), S[4], 0.6); put(impact(.5), K["sultan"], 0.7); put(ping(880), K["sultan"] + .1, 0.35); put(ping(700), K["sultan"] + .4, 0.25)
+put(whoosh(.5), K["dia"] - .25, 0.45); put(pop(), K["bertitah"] - .25, 0.6); put(ping(990), K["bertitah"], 0.35)
+for z in (K["tpm"], K["menteri"] + .15, K["timbalan"] + .3): put(impact(.4), z + .14, 0.75); lockclick(z + .14, 0.6)
+put(pop(), K["portfolio"] + .15, 0.8)
+# PRU16 calendar
+put(pop(), K["junjung2"] + .5, 0.7); put(impact(.4), K["junjung2"], 0.4)
+for i in range(6): lockclick(K["diadakan"] + i * .31, 0.8); put(tone(420 + 60 * i, .09, .003, .08), K["diadakan"] + i * .31, 0.3)
+riser(K["jun"], 1.0, 0.4); bass_hit(K["jun"], 0.9); put(impact(.7), K["jun"], 0.9); put(ping(1100), K["jun"] + .05, 0.4)
+put(impact(.5), K["jan9"], 0.7); put(pop(), K["tetap"], 0.5)
+riser(K["tanda"], 0.8, 0.4)
+# last week's reshuffle
+put(impact(.5), K["rombakan"], 0.6); put(pop(), K["rombakan"] + .3, 0.6)
+for k in ("baharu", "jpm"): put(impact(.4), K[k], 0.6)
+put(whoosh(.6), K["saif"] - .3, 0.45); put(pop(), K["alih"] - .05, 0.8); put(impact(.6), K["kkdw"], 0.8); put(pop(), K["kkdw"] + .3, 0.6)
+put(impact(.6), K["jawapan"], 0.7)
+for i in range(4): beep(K["jawapan"] + .5 + i * .52, 760, 0.18)
+# outro
+put(impact(.5), K["pada"] + .15, 0.6); put(pop(), K["lantikan"], 0.7); put(pop(), K["lantikan"] + .2, 0.7)
+put(ping(880), K["kekal"], 0.45); put(ping(660), K["pulang"], 0.45); bass_hit(K["pulang"], 0.5)
+put(impact(.7), K["komen"], 0.8); sub(K["komen"], 0.6); lockclick(K["komen"] + 1.4, 1.0); put(ping(990), K["komen"] + 1.45, 0.4)
 for t in S[1:]: put(whoosh(.5), t - 0.25, 0.35)
 
 pk = np.max(np.abs(out)); out = out / pk * 0.85

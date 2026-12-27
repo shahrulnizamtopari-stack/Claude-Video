@@ -8,3 +8,5 @@
 | anwar-agong, anwar22 | Anwar dan Agong, Istana Negara | 22 Dis 2026 | Bernama | freemalaysiatoday.com (25 Dis) |
 | johan, amirudin | Angkat sumpah menteri | 22 Dis 2026 | Kosmo | kosmo.com.my |
 | saifuddin | Saifuddin Nasution | 24 Nov 2026 | Utusan | newswav.com (Utusan) |
+| pau | Perhimpunan UMNO (gambar fail) | tidak bertarikh | Malay Mail | malaymail.com (24 Dis) |
+| zahid-nov | Zahid Hamidi | 14 Nov 2026 | FMT | freemalaysiatoday.com (26 Dis) |
