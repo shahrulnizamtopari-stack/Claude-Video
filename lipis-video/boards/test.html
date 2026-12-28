@@ -1,0 +1,4 @@
+<!doctype html><base href="../"><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas><script type="module">
+import * as THREE from "./assets/lib/three.module.min.js";import{createMap}from"./assets/map.js";import{createDrive}from"./assets/drive.js";import{T}from"./assets/story.js";
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(1080,1920,false);const o={W:1080,H:1920};
+const M=await createMap(r,o),D=createDrive(r,o);window.X={M,D,T};window.ready=1;</script>

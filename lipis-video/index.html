@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#gl,#ui{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.el{position:absolute;display:none;transform-origin:50% 50%}
+.red{color:#ff2d46}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.72) 0%,rgba(4,6,10,.12) 17%,rgba(4,6,10,0) 30%,rgba(4,6,10,0) 62%,rgba(4,6,10,.8) 80%,rgba(4,6,10,.92) 100%)}
+#tint{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,20,40,0) 25%,rgba(255,20,40,.6) 100%);opacity:0}
+#flash,#fade{position:absolute;inset:0;background:#fff;opacity:0}#fade{background:#05070b}
+#cap{position:absolute;left:40px;right:40px;top:1492px;text-align:center;font:800 57px/1.2 Inter;letter-spacing:-.8px;text-shadow:0 4px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+.hud{left:60px;top:168px;background:rgba(9,11,16,.92);border-left:9px solid #ff2d46;padding:20px 30px 20px 26px;border-radius:0 10px 10px 0}
+.hud b{display:block;font:700 70px/1 Mono;letter-spacing:-2px}.hud i{display:block;font:700 27px/1 Mono;color:#b7c0ca;margin-top:14px;font-style:normal}
+.pin{width:0;height:0}.pin .d{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:#fff;border:10px solid #0b0d12;box-shadow:0 0 0 4px #fff,0 6px 20px rgba(0,0,0,.6)}
+.pin .r{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:5px solid #ff2d46}
+.pin .t{position:absolute;left:46px;top:-32px;white-space:nowrap}.pin.l .t{left:auto;right:46px;text-align:right}
+.pin b{display:inline-block;font:700 36px/1 Mono;background:#0b0d12;padding:14px 18px;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.pin em{display:table;font:700 28px/1 Mono;background:#ff2d46;padding:10px 14px;border-radius:6px;font-style:normal;margin-top:6px}.pin.l em{margin-left:auto}
+.lbl{transform:translate(-50%,-100%);font:700 34px/1 Mono;background:#0b0d12;padding:13px 17px;border-radius:7px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.lbl:after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top:14px solid #0b0d12}
+.lbl.r{background:#ff2d46}.lbl.r:after{border-top-color:#ff2d46}.lbl.b{background:#2456d6}.lbl.b:after{border-top-color:#2456d6}
+.tag{right:60px;top:176px;text-align:right;font:700 28px/1 Mono;background:rgba(9,11,16,.9);color:#ffcf4a;padding:14px 18px;border-radius:7px}.tag i{display:block;font:700 22px/1 Mono;color:#b7c0ca;margin-top:10px;font-style:normal}
+.card{left:90px;width:900px;border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.75);background:#fff}
+.card .im{height:520px;overflow:hidden;position:relative;background:#0b0d12}.card .im img,.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.hd{background:#0e1015;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;font:800 34px/1 Inter}.hd span:before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:#ff2d46;margin-right:14px;vertical-align:4px}.hd i{font:700 25px/1 Mono;color:#a6afb9;font-style:normal}
+.bd{color:#111;padding:28px 34px 26px;font:400 60px/1.13 Serif;letter-spacing:-.6px}.bd mark{color:#111;background:linear-gradient(rgba(255,64,110,.45),rgba(255,64,110,.45)) no-repeat 0 0/0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone}.bd small{display:block;font:700 24px/1 Mono;color:#5d656f;letter-spacing:0;margin-top:22px}
+.ph{left:90px;width:900px;height:600px;border:7px solid #fff;border-radius:22px;overflow:hidden;clip-path:inset(0 round 22px);background:#111}
+.ph .c{position:absolute;left:0;bottom:0;background:rgba(9,11,16,.92);font:700 27px/1 Mono;padding:14px 20px}
+.stat{left:120px;width:840px;top:960px;background:rgba(10,12,17,.93);border-radius:22px;padding:34px 44px 36px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.stat .row{display:flex;align-items:center;gap:44px}.stat .n{font:700 300px/.78 Serif;font-style:italic;color:#ff2d46;width:230px;text-align:center;padding-bottom:34px}.stat .k{font:700 28px/1.25 Mono;color:#c4ccd4}.stat .u{font:800 68px/1.06 Inter;letter-spacing:-1.5px;margin:10px 0 14px}
+.trio{left:60px;width:960px;top:760px;background:rgba(10,12,17,.94);border-radius:24px;padding:38px 24px 40px;box-shadow:0 30px 80px rgba(0,0,0,.7);text-align:center}.trio .k{font:700 30px/1 Mono;color:#c4ccd4;margin-bottom:26px}.trio .g{display:flex}.trio .g>div{flex:1}.trio svg{width:170px;height:200px}.trio b{display:block;font:800 38px/1.18 Inter;margin-top:14px}
+.stamp{left:140px;width:800px;top:1105px;border:11px solid #ff2d46;color:#ff2d46;background:rgba(9,11,16,.93);font:800 74px/1.08 Inter;letter-spacing:-1px;text-align:center;padding:24px 20px 28px;border-radius:10px}
+#split{left:0;top:0;width:1080px;height:760px;background:#e8ecf1;color:#10141a;overflow:hidden;border-bottom:12px solid #ff2d46}
+#split .phone{position:absolute;left:92px;top:150px;width:330px;height:620px;border-radius:46px;background:#0f1216;padding:16px;box-shadow:0 26px 60px rgba(20,30,40,.4)}#split .scr{position:relative;width:100%;height:100%;border-radius:32px;background:#fff;overflow:hidden}
+#split .q{position:absolute;left:20px;right:20px;height:92px;display:flex;gap:14px}#split .q u{width:52px;height:52px;border-radius:50%;background:#c3ccd6;flex:none}#split .q s{display:block;height:17px;border-radius:9px;background:#d9dfe6;margin-top:6px}
+#split .tx{position:absolute;left:480px;top:236px}#split .tx i{display:block;font:700 34px/1.2 Mono;font-style:normal;color:#4a545f}#split .tx b{display:block;font:700 122px/1 Mono;letter-spacing:-8px;margin:22px 0 14px -6px}#split .tx em{display:block;font:800 76px/1 Inter;letter-spacing:-2px;font-style:normal}
+#scene{left:0;width:1080px;text-align:center}#scene i{display:inline-block;font:700 34px/1 Mono;font-style:normal;background:rgba(9,11,16,.85);padding:14px 20px;border-radius:8px}
+#few{left:0;width:1080px;text-align:center;font:800 104px/1 Inter;letter-spacing:-3px;color:#ff2d46;text-shadow:0 8px 40px #000}
+#hook{left:0;top:236px;width:1080px;text-align:center}#hook .a{font:800 138px/1 Inter;letter-spacing:-6px;text-shadow:0 8px 40px #000}#hook .n{font:700 230px/1 Serif;font-style:italic;color:#ff2d46;margin-top:26px;text-shadow:0 8px 50px #000}
+#ask{left:0;top:250px;width:1080px;text-align:center;font:800 150px/.98 Inter;letter-spacing:-6px;text-shadow:0 8px 40px #000}
+#komen{left:310px;width:460px;top:1290px;background:#ff2d46;border-radius:26px;text-align:center;font:800 68px/1 Inter;padding:30px 0 32px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#attr{position:absolute;left:0;right:0;top:1748px;text-align:center;font:700 19px/1 Mono;color:rgba(255,255,255,.5)}
+#outro{inset:0;background:rgba(5,7,11,.8);text-align:center}#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;margin:620px 0 0 -40px}#outro .nm{font:800 100px/1 Inter;letter-spacing:-2px;margin-top:20px}#outro .fol{display:inline-flex;align-items:center;gap:20px;margin-top:56px;background:#14171e;border-radius:20px;padding:20px 22px 20px 30px}#outro .h{font:800 32px Inter}#outro .btn{font:800 31px Inter;background:#ff2d46;border-radius:11px;padding:16px 0;width:216px;text-align:center}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65.0667" data-width="1080" data-height="1920" data-fps="30">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <div class="vig"></div><div id="tint"></div>
+    <div id="pins"></div>
+    <div id="split" class="el"><div class="phone"><div class="scr" id="feed"></div></div><div class="tx"><i>DARI SKRIN TELEFON</i><b id="clk2">00:00:00</b><em>BERJAM-JAM</em></div></div>
+    <div id="scene" class="el"><i>DI TEMPAT KEJADIAN</i></div>
+    <div id="few" class="el">BEBERAPA SAAT</div>
+    <div id="hook" class="el"><div class="a">BERAPA SAAT<br><span class="red">KAU ADA?</span></div><div class="n" id="cd">3.0</div></div>
+    <div id="hud" class="el hud"><b id="hudA">3:40 PAGI</b><i id="hudB">AHAD · 27 DIS 2026</i></div>
+    <div id="tag" class="el tag">REKONSTRUKSI<i>ikut kenyataan polis</i></div>
+    <div id="sinar" class="el card" style="top:250px"><div class="hd"><span>SINAR HARIAN</span><i>28 DIS 2026</i></div><div class="im"><img src="assets/photos/sinar1.jpg" style="object-position:50% 30%"></div><div class="bd"><mark id="mk1">Cuba rempuh polis</mark>, lelaki disyaki geng curi kabel maut ketika melarikan diri<small>Tajuk dan foto asal · sinarharian.com.my</small></div></div>
+    <div id="foto" class="el ph" style="top:300px"><img id="fotoI" src="assets/photos/bernama-meja.jpg"><div class="c">ALATAN RAMPASAN · FOTO: BERNAMA</div></div>
+    <div id="stat" class="el stat"><div class="row"><div class="n" id="sn">0</div><div><div class="k">MENURUT POLIS</div><div class="u">DAS<br>TEMBAKAN</div><div class="k">KE ARAH TAYAR<br><span style="color:#8a939d">Sumber: Malaysiakini</span></div></div></div></div>
+    <div id="trio" class="el trio"><div class="k">3 ORANG DALAM PAJERO</div><div class="g" id="g3"></div></div>
+    <div id="foto2" class="el ph" style="top:170px;height:500px"><img id="foto2I" src="assets/photos/nst-pegang.jpg" style="object-position:50% 25%"><div class="c">SIDANG MEDIA POLIS PAHANG · FOTO: NST</div></div>
+    <div id="mkini" class="el card" style="top:700px"><div class="hd"><span>MALAYSIAKINI</span><i>28 DIS 2026</i></div><div class="bd">Suspek curi kabel <mark id="mk2">ditemukan maut</mark> lepas kenderaan terbabas<small>Tajuk asal · malaysiakini.com</small></div></div>
+    <div id="stamp" class="el stamp">PUNCA KEMATIAN<br>BELUM DISAHKAN</div>
+    <div id="ask" class="el">APA KORANG<br><span class="red">AKAN BUAT?</span></div>
+    <div id="komen" class="el">KOMEN ↓</div>
+    <div id="attr">Satelit: Sentinel-2 cloudless 2016, EOX (Copernicus) · Jalan: © OpenStreetMap</div>
+    <div id="cap"></div>
+    <div id="outro" class="el"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="fol"><span class="h">Kes seterusnya</span><span class="btn" id="fb">Follow</span><span class="btn" id="sb">Subscribe</span></div></div>
+    <div id="flash"></div><div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="62" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="65.0667" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import * as THREE from "./assets/lib/three.module.min.js";
+import { createMap } from "./assets/map.js";
+import { createDrive } from "./assets/drive.js";
+import { DURATION, T, CAPS } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const $ = (id) => document.getElementById(id), W = 1080, H = 1920;
+await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px Serif", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
+await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
+const R = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Number(vars.previewScale) || 1); R.setSize(W, H, false);
+const M = await createMap(R, { W, H }), D = createDrive(R, { W, H });
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, ez = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, eo = (x) => 1 - Math.pow(1 - cl(x), 3), bk = (x) => { x = cl(x); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); }, win = (t, a, b, i = 0.3, o = 0.25) => cl((t - a) / i) * (1 - cl((t - b + o) / o));
+
+// ---------------- cuts: hook | map | ram | map | chase | crash | map | road again ----------------
+const C = { hook: T.inilah - 0.12, ram: T.bertindak - 0.22, map2: T.ketika - 0.1, chase: T.sebuah3 - 0.12, crash: T.pajero2 - 0.12, map3: T.pemandu + 0.05, road: T.kita - 0.12 };
+const E = M.end, Pm = M.pmu, mid = [(Pm[0] + E[0]) / 2, (Pm[1] + E[1]) / 2];
+// map camera [t, x, z, dist, tilt, azimuth, screen shift]
+const K = [
+  [C.hook, 6, 40, 1500, 0, 0, 0.04], [T.jam, 4, 30, 1330, 2, 0, 0.04], [T.lipis - 0.75, 2, 24, 1260, 3, 0, 0.04], [T.lipis + 0.55, 0, 0, 36, 24, 0, 0.0], [T.menurut + 0.35, Pm[0], Pm[1], 5.2, 46, 12, -0.22], [T.kegiatan - 0.7, Pm[0], Pm[1], 4.3, 48, 26, -0.22], [C.ram - 0.35, Pm[0], Pm[1], 3.7, 48, 34, -0.2], [C.ram, Pm[0], Pm[1], 1.0, 40, 40, -0.05],
+  [C.map2, Pm[0] + 0.3, Pm[1] + 0.35, 6, 34, 128, 0.0], [C.map2 + 0.75, mid[0], mid[1], 17.2, 22, 138, 0.03], [T.enam + 0.35, mid[0], mid[1], 16.4, 24, 144, 0.03], [C.chase, M.rb[0] + 0.6, M.rb[1] + 0.6, 3.2, 40, 150, 0],
+  [C.map3, E[0], E[1], 2.1, 40, 150, 0.24], [C.map3 + 1.0, E[0], E[1], 4.4, 46, 156, 0.24], [T.punca - 0.2, E[0], E[1], 3.6, 48, 176, 0.24], [T.punca + 0.7, E[0], E[1], 6.4, 44, 186, 0.2], [C.road, E[0], E[1], 5.6, 44, 204, 0.2],
+];
+const ZP = [[T.lipis + 0.7, -0.08, 0.3], [T.pajero, -0.1, 0.4], [T.kegiatan + 0.4, -0.12, 0.5], [T.enam, -0.05, 0.4], [T.ditahan, -0.1, 0.4], [T.maut, -0.16, 0.6], [T.bedah, -0.14, 0.5]];
+const zp = (t) => { let m = 0; for (const [a, k, h] of ZP) { const x = t - a + 0.08; if (x > 0 && x < h + 1.6) m += k * ez(x / 0.3) * (1 - ez((x - 0.3 - h) / 1.3)); } return 1 + m; };
+function mcam(t) { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const A = K[i], B = K[i + 1], r = cl((t - A[0]) / (B[0] - A[0])), big = Math.abs(Math.log(B[3] / A[3])) > 1, u = big || B[0] - A[0] < 1.4 ? ez(r) : r * r * (3 - 2 * r), L = (k) => lerp(A[k], B[k], u); const d = Math.exp(lerp(Math.log(A[3]), Math.log(B[3]), u)); // pan with the zoom so the target stays in frame
+  const w = big ? cl((A[3] - d) / (A[3] - B[3])) : u; return { x: lerp(A[1], B[1], w), z: lerp(A[2], B[2], w), d: d * zp(t), tilt: L(4), az: L(5), y: L(6) }; }
+const inMap = (t) => (t >= C.hook && t < C.ram) || (t >= C.map2 && t < C.chase) || (t >= C.map3 && t < C.road);
+// how far the car is during the opening, and in the freeze at the end
+const hookD = (t) => t < T.rempuh1 - 0.2 ? 74 - 1.5 * t : t < T.berapa ? lerp(72, 24, ((x) => x * x * (3 - 2 * x) * 0.6 + x * 0.4)((t - T.rempuh1 + 0.2) / (T.berapa - T.rempuh1 + 0.2))) : 24 * Math.pow(5.2 / 24, Math.pow(cl((t - T.berapa) / (C.hook - T.berapa)), 1.25));
+const roadD = (t) => 19 - 8.5 * cl((t - C.road) / (T.end + 0.3 - C.road));
+
+// ---------------- HTML pieces ----------------
+const mk = (cls, html) => { const e = document.createElement("div"); e.className = "el " + cls; e.innerHTML = html; $("pins").appendChild(e); return e; };
+const PINS = [
+  { p: [-1.0, -0.3], n: "BENTA, LIPIS", s: "PAHANG", a: T.lipis - 0.55, b: T.menurut - 0.2 },
+  { p: Pm, n: "PENCAWANG TNB JERKOH", s: "LOKASI ANGGARAN", a: T.kegiatan - 0.75, b: C.ram - 0.1, l: 0 },
+  { p: Pm, n: "JERKOH", a: C.map2 + 0.05, b: C.chase }, { p: M.rb, n: "BULATAN BENTA", a: C.map2 + 1.1, b: C.chase, l: 1 }, { p: E, n: "KM 3", a: T.enam - 0.1, b: C.chase, l: 1 },
+  { p: E, n: "KM 3, JLN BENTA-JERANTUT", s: "TERBABAS", a: C.map3 + 0.15, b: T.punca - 0.15, c: 1 },
+].map((q) => ({ ...q, e: mk("pin" + (q.l ? " l" : ""), `<div class="r"></div><div class="d"></div><div class="t"><b>${q.n}</b>${q.s ? `<em>${q.s}</em>` : ""}</div>`) }));
+for (const q of PINS) if (q.c) { const s = q.e.querySelector(".t"); s.style.cssText = "left:-330px;width:660px;top:-160px;text-align:center"; s.querySelector("em").style.margin = "6px auto 0"; }
+const lab = { pajero: mk("lbl r", "PAJERO"), hilux: mk("lbl", "HILUX"), polis: mk("lbl b", "POLIS") };
+const man = (c) => `<svg viewBox="-85 -125 170 200"><g fill="${c}"><circle cy="-72" r="44"/><path d="M-72 72V26Q-72 -18 0 -18T72 26V72Z"/></g></svg>`;
+$("g3").innerHTML = [["#ffcf4a", "PEMANDU", "MASIH DIBURU"], ["#ffffff", "PENUMPANG", "DITAHAN"], ["#ff2d46", "PENUMPANG", "MAUT"]].map(([c, a, b]) => `<div style="color:${c}">${man(c)}<b>${a}<br>${b}</b></div>`).join("");
+for (let i = 0; i < 26; i++) { const q = document.createElement("div"); q.className = "q"; q.innerHTML = `<u></u><div style="flex:1"><s style="width:${46 + (i * 37) % 40}%"></s><s style="width:${70 + (i * 53) % 30}%"></s><s style="width:${30 + (i * 29) % 45}%"></s></div>`; $("feed").appendChild(q); }
+const feed = [...$("feed").children];
+const spans = CAPS.map((c) => c.w.map((w) => { const s = document.createElement("span"); s.textContent = w.t; return s; }));
+const show = (e, k) => { e.style.display = k > 0.001 ? "block" : "none"; e.style.opacity = k; return k > 0.001; };
+const cardIn = (e, t, a, b, rot = 0) => { const k = win(t, a, b, 0.16, 0.2); if (show(e, k)) { const u = bk((t - a) / 0.42), o = cl((t - b + 0.2) / 0.2); e.style.transform = `translateY(${120 * (1 - u) - 60 * o * o}px) scale(${0.9 + 0.1 * u}) rotate(${rot}deg)`; } return k; };
+const slam = (e, t, a, b, rot) => { const k = win(t, a, b, 0.07, 0.2); if (show(e, k)) { const u = eo((t - a) / 0.2); e.style.transform = `rotate(${rot}deg) scale(${1.9 - 0.9 * u + 0.05 * Math.sin(cl((t - a - 0.2) / 0.25) * Math.PI)})`; } };
+const mark = (e, t, a) => (e.style.backgroundSize = 100 * eo((t - a) / 0.5) + "% 100%");
+
+function renderAt(t) {
+  t = cl(t, 0, DURATION); let L = null; const map = inMap(t);
+  // ---- 3D ----
+  if (t < C.hook) D.hook(hookD(t), t < 0.1 ? 0 : t < 0.17 ? 0.5 : t < 0.24 ? 0.1 : 1, t, 0.0, lerp(38, 33, ez((t - T.berapa) / 2.4)));
+  else if (map) { const s = mcam(t); if (t >= C.map3 && t < C.map3 + 0.5) s.shake = [0.004 * Math.sin(t * 70) * (1 - (t - C.map3) / 0.5), 0.004 * Math.cos(t * 61) * (1 - (t - C.map3) / 0.5)]; M.view(s);
+    const o = { t, pahang: win(t, T.jam - 1.2, T.lipis + 0.9, 0.8, 0.6) }; if (t >= C.map2 && t < C.chase) { const u = ez((t - C.map2 - 0.1) / (T.enam + 0.25 - C.map2)); o.route = u; o.heads = [u, Math.max(0, u - 0.045)]; } if (t >= C.map3) { o.route = 1; o.heads = [1, 1]; } M.draw(o); }
+  else if (t < C.map2) L = D.ram(t, T); else if (t < C.crash) L = D.chase(t, T); else if (t < C.map3) L = D.crash(t, T);
+  else { const u = ez((t - T.kalau2 + 0.35) / 0.7); D.hook(roadD(t), 1, t, lerp(lerp(-0.17, -0.08, ez((t - T.tapi2) / 0.6)), 0.02, u), 30); }
+
+  // ---- pins and vehicle labels ----
+  for (const q of PINS) { const k = win(t, q.a, q.b, 0.12, 0.15); if (show(q.e, map ? k : 0)) { const s = M.proj(q.p[0], q.p[1]), u = bk((t - q.a) / 0.35), r = ((t - q.a) % 1.1) / 1.1; q.e.style.left = s.x + "px"; q.e.style.top = s.y + "px"; q.e.children[1].style.transform = `scale(${u})`; q.e.children[2].style.transform = `scale(${0.7 + 0.3 * u})`; q.e.children[0].style.transform = `scale(${0.3 + 1.3 * eo(r)})`; q.e.children[0].style.opacity = 1 - r; } }
+  const lw = { pajero: t < C.map2 ? win(t, C.ram + 0.15, T.demi, 0.15, 0.2) : t < C.crash ? win(t, C.chase + 0.15, T.himpit + 1.9, 0.15, 0.2) : 0, hilux: win(t, T.hilux - 0.05, C.crash, 0.12, 0.15), polis: t < C.map2 ? win(t, C.ram + 0.35, T.demi, 0.15, 0.2) : t < C.crash ? win(t, C.chase + 0.15, C.crash, 0.15, 0.15) : 0 };
+  for (const n in lab) if (show(lab[n], L && L[n] ? lw[n] : 0)) { lab[n].style.left = cl(L[n].x, 130, 950) + "px"; lab[n].style.top = cl(L[n].y, 330, 1400) + "px"; }
+
+  // ---- HUD ----
+  const h1 = win(t, T.jam - 0.1, C.ram - 0.1, 0.2, 0.2), h2 = win(t, C.map2 + 0.1, C.chase, 0.2, 0.12), hc = h1 > 0 && t < T.menurut + 0.2 ? h1 * (1 - cl((t - T.menurut) / 0.2)) : 0;
+  if (show($("hud"), Math.max(hc, h2))) { const u = bk((t - (h2 > 0 ? C.map2 + 0.1 : T.jam - 0.1)) / 0.35); $("hud").style.transform = `translateX(${-80 * (1 - u)}px)`;
+    if (h2 > 0) { $("hudA").textContent = (6 * ez((t - C.map2 - 0.1) / (T.enam + 0.25 - C.map2))).toFixed(1) + " KM"; $("hudB").textContent = "DIKEJAR ± 6 KM · LALUAN ANGGARAN"; } else { const m = Math.round(31 + 9 * eo((t - T.jam) / 0.7)); $("hudA").textContent = `3:${m} PAGI`; $("hudB").textContent = "AHAD · 27 DIS 2026"; } }
+  show($("tag"), Math.max(win(t, C.ram + 0.1, C.map2, 0.2, 0.1), win(t, C.chase + 0.1, C.map3, 0.2, 0.1)));
+  $("attr").style.opacity = map ? 1 : 0;
+
+  // ---- cards ----
+  cardIn($("sinar"), t, T.menurut + 0.3, T.kegiatan - 0.72); mark($("mk1"), t, T.pajero - 0.6);
+  cardIn($("foto"), t, T.kegiatan - 0.55, C.ram - 0.02); $("fotoI").style.transform = `scale(${1.04 + 0.07 * cl((t - T.kegiatan + 0.5) / 1.6)})`;
+  { const S = D.shots(T), n = S.filter((q) => t >= q).length, a = S[0] - 0.25; if (cardIn($("stat"), t, a, T.ketika - 0.35) > 0) { $("sn").textContent = n; const q = n ? cl((t - S[n - 1]) / 0.2) : 1; $("sn").style.transform = `scale(${1.22 - 0.22 * eo(q)})`; } }
+  if (cardIn($("trio"), t, T.pemandu + 0.3, T.punca - 0.15) > 0) [T.pemandu + 0.3, T.ditahan, T.maut].forEach((a, i) => { const e = $("g3").children[i], u = cl((t - a) / 0.18); e.style.opacity = 0.16 + 0.84 * u; e.style.transform = `scale(${0.94 + 0.06 * bk((t - a) / 0.35)})`; });
+  cardIn($("foto2"), t, T.punca - 0.1, C.road); $("foto2I").style.transform = `scale(${1.03 + 0.08 * cl((t - T.punca) / 4)})`;
+  cardIn($("mkini"), t, T.punca + 0.45, C.road); mark($("mk2"), t, T.punca + 1.0); slam($("stamp"), t, T.bedah - 0.1, C.road, -4);
+
+  // ---- phone against road ----
+  { const up = ez((t - T.kalau2 + 0.35) / 0.6), sm = ez((t - T.tapi2) / 0.6), a = eo((t - C.road) / 0.45), h = 760 - 200 * sm; if (show($("split"), t >= C.road && up < 1 ? 1 : 0)) { $("split").style.height = h + "px"; $("split").style.transform = `translateY(${-800 * (1 - a) - 800 * up}px)`; $("split").firstElementChild.style.transform = $("split").children[1].style.transform = `translateY(${-70 * sm}px)`; const s = Math.floor(10800 * ez((t - T.jam2 + 0.2) / 3.4)), p = (n) => String(n).padStart(2, "0"); $("clk2").textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; const y = 1500 * ez((t - C.road) / 5.2); feed.forEach((q, i) => (q.style.transform = `translateY(${22 + i * 104 - y}px)`)); $("split").style.filter = `brightness(${1 - 0.42 * sm})`; }
+    if (show($("scene"), win(t, C.road + 0.3, T.kalau2 - 0.2, 0.25, 0.2))) $("scene").style.top = h + 44 + "px";
+    if (show($("few"), win(t, T.saat2 - 0.75, T.kalau2 - 0.2, 0.1, 0.2))) { $("few").style.top = "1270px"; $("few").style.transform = `scale(${1.5 - 0.5 * eo((t - T.saat2 + 0.75) / 0.25)})`; } }
+  { const e = $("hook"), k = win(t, T.berapa - 0.12, C.hook, 0.1, 0.05); if (show(e, k)) { e.style.transform = `scale(${1.35 - 0.35 * eo((t - T.berapa + 0.12) / 0.22) + 0.03 * (t - T.berapa)})`; $("cd").textContent = Math.min(3, 3 * (1 - (t - T.berapa) / (C.hook - 0.12 - T.berapa))).toFixed(1).replace("-", ""); } }
+  slam($("ask"), t, T.apa - 0.12, T.end + 0.35, 0); { const k = win(t, T.apa + 0.45, T.end + 0.35, 0.1, 0.2); if (show($("komen"), k)) $("komen").style.transform = `translateY(${-16 * Math.abs(Math.sin((t - T.apa) * 5))}px) scale(${bk((t - T.apa - 0.45) / 0.35)})`; }
+
+  // ---- captions ----
+  const ci = CAPS.findIndex((c) => t >= c.a && t < c.b), ce = $("cap"); if (ci < 0 || t > T.end + 0.35) ce.style.display = "none"; else { ce.style.display = "block"; if (ce.dataset.i != ci) { ce.replaceChildren(); spans[ci].forEach((s, i) => ce.append(i ? " " : "", s)); ce.dataset.i = ci; } CAPS[ci].w.forEach((w, j) => (spans[ci][j].style.color = t >= w.at - 0.04 ? (w.k ? "#ff3b52" : "#fff") : "rgba(255,255,255,.4)")); }
+
+  // ---- impacts, cuts, outro ----
+  const pulse = (a, d = 0.6) => cl((t - a) / 0.05) * (1 - cl((t - a - 0.05) / d)); $("tint").style.opacity = Math.max(0.7 * pulse(T.rempuh1), 0.85 * pulse(T.rempuh2 + 0.55, 0.8), 0.6 * pulse(T.himpit + 0.4), 0.8 * pulse(T.maut + 0.05, 0.9), 0.5 * pulse(T.apa));
+  let f = 0; for (const [a, k] of [[C.hook, 1], [C.ram, 0.75], [C.map2, 0.55], [C.chase, 0.55], [C.crash, 0.4], [C.map3, 0.7], [C.road, 0.5]]) f = Math.max(f, k * (t < a ? cl((t - a + 0.07) / 0.07) * (a === C.hook ? 1 : 0.6) : 1 - cl((t - a) / 0.22))); $("flash").style.opacity = f;
+  const ot = T.end + 0.25; if (show($("outro"), cl((t - ot) / 0.3))) { $("outro").children[0].style.transform = `translateX(${-40 + 40 * eo((t - ot) / 0.5) + 8 * Math.sin(t * 6)}px)`; const a = t > ot + 1.2, b = t > ot + 1.8; $("fb").textContent = a ? "Following" : "Follow"; $("fb").style.background = a ? "#2a2f38" : "#ff2d46"; $("sb").textContent = b ? "Subscribed" : "Subscribe"; $("sb").style.background = b ? "#2a2f38" : "#ff2d46"; }
+  $("fade").style.opacity = cl((t - DURATION + 0.4) / 0.36);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tl;
+renderAt(0); resolveWorld();
+</script>
+</body>
+</html>
