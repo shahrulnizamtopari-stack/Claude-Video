@@ -1,6 +1,6 @@
 # RTS Link: storyboard
 
-Status: tunggu kelulusan. 47.8 s ikut VO sebenar (gap dirapatkan), 1080x1920, 30 fps, 24 syot.
+Status: diluluskan, video akhir siap. 47.8 s ikut VO sebenar (gap dirapatkan), 1080x1920, 30 fps, 24 syot.
 Kod syot: `v1/assets/film.js`. Bina semula: `python3 tools/stills.py boards/stills 1080 1920`, kemudian `python3 tools/make_board.py`.
 VO loghat Terengganu, sari kata Bahasa Melayu biasa.
 
