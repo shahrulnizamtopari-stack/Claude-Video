@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:2000px;background:#0b0d12;color:#e9eef3;font-family:Inter;padding:48px}
+h1{font:800 50px Inter;letter-spacing:-1px}h1 span{color:#ff2d46}
+.meta{font:700 17px/1.5 Mono;color:#98a1ab;margin:10px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(5,356px);justify-content:space-between;row-gap:40px}
+.w{width:356px;height:633px;overflow:hidden;border-radius:14px;position:relative}
+.p{width:1080px;height:1920px;transform:scale(.3297);transform-origin:0 0;position:absolute;overflow:hidden;background:#05070b}
+.n{font:700 17px Mono;color:#ff2d46;margin-top:14px}.t{font:800 23px Inter;margin:4px 0 7px}
+.vo{font:italic 400 16px/1.4 Inter;margin-bottom:8px}.fx{font:400 15px/1.45 Inter;color:#a6afb9}.fx b{color:#ffcf4a}
+.map{position:absolute;left:0;top:0;width:2048px;height:1536px;transform-origin:0 0}
+.map img{filter:brightness(1.05) saturate(.7) contrast(1.12) hue-rotate(12deg)}
+.map svg,.full{position:absolute;inset:0;overflow:visible}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.95),rgba(5,7,11,.1) 24%,rgba(5,7,11,0) 65%,rgba(5,7,11,.85) 96%)}
+.cap{position:absolute;top:1500px;left:60px;right:60px;text-align:center;font:700 54px/1.2 Inter;text-shadow:0 3px 14px #000}
+.cap b,.red{color:#ff2d46}.cap i{font-style:normal;color:#ffffff80}
+.clk{position:absolute;top:150px;left:60px;background:#0b0d12e8;border-left:8px solid #ff2d46;padding:18px 26px;font:700 58px/1 Mono}.clk small{display:block;font:700 24px Mono;color:#b7c0ca;margin-top:10px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;border:9px solid #0b0d12;box-shadow:0 0 0 4px #fff}
+.pin span{position:absolute;left:44px;top:-22px;white-space:nowrap;font:700 32px Mono;background:#0b0d12;padding:9px 14px;border-radius:6px}
+.pin em{position:absolute;left:44px;top:37px;white-space:nowrap;font:700 25px Mono;background:#ff2d46;padding:6px 12px;border-radius:5px;font-style:normal}
+.pin.l span,.pin.l em{left:auto;right:44px}
+.card{position:absolute;left:110px;width:860px;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #000c}
+.hd{background:#0e1015;display:flex;justify-content:space-between;padding:20px 28px;font:800 32px Inter}.hd i{font:700 24px Mono;color:#a6afb9}
+.bd{background:#fff;color:#111;padding:26px 32px;font:400 56px/1.14 Serif}.bd mark{background:#ff406e66}.bd small{display:block;font:700 22px Mono;color:#666e78;margin-top:16px}
+.ph{position:absolute;border:6px solid #fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #000c;background-size:cover}
+.ph span{position:absolute;left:0;bottom:0;background:#0b0d12e8;font:700 25px Mono;padding:10px 16px}
+.stat{position:absolute;left:140px;width:800px;background:#0a0c11f0;border-radius:20px;text-align:center;padding:36px}
+.stat .k{font:700 29px Mono;color:#c9d0d8}.stat .b{font:italic 700 290px/.95 Serif;color:#ff2d46}.stat .u{font:800 46px Inter}
+.tag{position:absolute;font:700 25px Mono;background:#0b0d12e0;color:#ffcf4a;padding:9px 14px;border-radius:5px}
+.stamp{position:absolute;border:9px solid #ff2d46;color:#ff2d46;font:800 70px/1.1 Inter;padding:20px 32px;transform:rotate(-5deg);text-align:center;background:#0b0d12d9}
+.cm{position:absolute;background:#fff;color:#111;border-radius:30px;padding:24px 34px;font:700 42px/1.25 Inter}
+</style></head><body>
+<h1>BERAPA SAAT <span>KAU ADA?</span> · storyboard</h1>
+<div class="meta">MAP ANIMATION, versi jenayah malam · 1080×1920 · 62 s + outro 3 s · VO asal, tak dilajukan · fakta: research/lipis-pajero-2026.md</div>
+<div class="grid" id="g"></div>
+<script src="data.js"></script><script>
+const R=D.route,cut=D.na;
+const line=(a,b)=>'M'+R.slice(a,b).map(p=>p.join(' ')).join('L');
+function map(cx,cy,k,o={}){const x=540-cx*k,y=(o.y||860)-cy*k;const at=o.at||0;
+ return `<div class="map" style="transform:translate(${x}px,${y}px) scale(${k})"><img src="../assets/geo/benta-sat.jpg"><svg width="2048" height="1536" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ ${o.route?`<path d="${line(0,R.length)}" stroke="#fff" stroke-opacity=".45" stroke-width="${7/k}" stroke-dasharray="${4/k} ${16/k}"/><path d="${line(0,at||R.length)}" stroke="#ff2d46" stroke-width="${30/k}" stroke-opacity=".3"/><path d="${line(0,at||R.length)}" stroke="#ff2d46" stroke-width="${11/k}"/>`:''}</svg></div><div class="vig"></div>${(o.pins||[]).map(([p,a,b,l])=>`<div class="pin ${l?'l':''}" style="left:${p[0]*k+x}px;top:${p[1]*k+y}px"><span>${a}</span>${b?`<em>${b}</em>`:''}</div>`).join('')}`}
+const car=(x,y,r,c,s=1,lamp=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${lamp?'<path d="M-50 -135L-210 -640H210L50 -135Z" fill="url(#hl)"/>':''}<rect x="-72" y="-150" width="144" height="300" rx="30" fill="${c}" stroke="#ffffff50" stroke-width="3"/><path d="M-54 -70Q0 -100 54 -70L46 -20H-46Z" fill="#0a0f16"/><rect x="-48" y="70" width="96" height="42" rx="8" fill="#0a0f16"/><rect x="-62" y="-146" width="34" height="16" rx="6" fill="#fff6d0"/><rect x="28" y="-146" width="34" height="16" rx="6" fill="#fff6d0"/><rect x="-62" y="134" width="34" height="14" rx="5" fill="#ff2d46"/><rect x="28" y="134" width="34" height="14" rx="5" fill="#ff2d46"/></g>`;
+const moto=(x,y,r,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-14 -80L-110 -420H110L14 -80Z" fill="url(#hl)"/><rect x="-13" y="-88" width="26" height="176" rx="13" fill="#dfe7ef"/><rect x="-44" y="-48" width="88" height="12" rx="6" fill="#9fb0c0"/><ellipse cy="10" rx="36" ry="28" fill="#1c3f8f"/><circle cy="2" r="20" fill="#fff"/><circle cx="-16" cy="66" r="11" fill="#3d7bff"/><circle cx="16" cy="66" r="11" fill="#ff2d46"/></g>`;
+const defs='<defs><linearGradient id="hl" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff3c4" stop-opacity=".6"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const trees=(f)=>Array.from({length:150},()=>{const x=rnd()*1300-100,y=rnd()*2000-40;return f(x,y)?`<circle cx="${x}" cy="${y}" r="${50+rnd()*50}" fill="hsl(150 25% ${5+rnd()*5}%)"/>`:''}).join('');
+const road=(d,w=430)=>`<path d="${d}" stroke="#1b2027" stroke-width="${w}" fill="none"/><path d="${d}" stroke="#d9dee4" stroke-opacity=".5" stroke-width="7" stroke-dasharray="60 60" fill="none"/>`;
+const scene=(c)=>`<svg class="full" width="1080" height="1920" style="background:#0a1210">${defs}${c}</svg><div class="vig"></div><div class="tag" style="right:60px;top:150px">REKONSTRUKSI</div>`;
+const cap=t=>`<div class="cap">${t}</div>`,clk=(a,b)=>`<div class="clk">${a}<small>${b}</small></div>`;
+const news=(top,o,h,s)=>`<div class="card" style="top:${top}px"><div class="hd"><span><span class="red">●</span> ${o}</span><i>28 DIS 2026</i></div><div class="bd">${h}<small>Tajuk asal · ${s}</small></div></div>`;
+const ph=(f,x,y,w,h,c,pos='center')=>`<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(../assets/photos/${f});background-position:${pos}"><span>FOTO: ${c}</span></div>`;
+const man=(x,c,op=1)=>`<g transform="translate(${x} 0)" fill="${c}" opacity="${op}"><circle cy="-70" r="42"/><path d="M-70 80V30Q-70 -15 0 -15T70 30V80Z"/></g>`;
+const st=`<svg class="full" width="1080" height="1920" style="background:radial-gradient(#0d1c2c,#05070b)"><g transform="translate(60 160) scale(1.05)">${D.states.map(([n,p])=>`<path d="${p}" fill="${n=='Pahang'?'#8f1626':'#172420'}" stroke="${n=='Pahang'?'#ff5a6e':'#ffffff70'}" stroke-width="${n=='Pahang'?5:2}"/>`).join('')}</g></svg>`;
+const bx=60+(101.968-99.4)*190*1.05,by=160+(7-4.015)*190*1.05;
+const F=[
+['0:00','Hook: gelap','Kalau sebuah kereta cuba merempuh kau dalam keadaan gelap, berapa saat kau ada…?','Skrin hitam, dua <b>lampu kereta</b> menyala dan meluru ke kamera. Jam saat berdetik: 3… 2… 1.',
+ `<svg class="full" width="1080" height="1920"><defs><radialGradient id="rg"><stop stop-color="#fff"/><stop offset=".12" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffe9a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><path d="M380 1000L-200 1920H1280L700 1000Z" fill="#14181e"/><path d="M400 1010Q400 850 440 840H640Q680 850 680 1010V1120H400Z" fill="#090b0f" stroke="#ffffff20" stroke-width="4"/><circle cx="425" cy="1010" r="330" fill="url(#rg)"/><circle cx="655" cy="1010" r="330" fill="url(#rg)"/></svg><div style="position:absolute;top:260px;width:100%;text-align:center;font:800 124px/1 Inter;letter-spacing:-4px">BERAPA SAAT<br><span class="red">KAU ADA?</span></div><div style="position:absolute;top:580px;width:100%;text-align:center;font:italic 700 210px/1 Serif" class="red">2.0<span style="font:800 60px Inter"> s</span></div>`+cap('kau dalam keadaan <b>gelap</b>, <i>berapa saat</i>')],
+['0:06','3.40 pagi, Lipis','Inilah situasi yang dihadapi anggota polis sekitar jam 3.40 pagi semalam di Lipis, Pahang.','Glob menjunam ke Pahang (merah), terus ke Benta. Jam <b>3:40 PAGI</b> dan tarikh <b>AHAD 27 DIS</b> kekal di penjuru.',
+ st+`<div class="pin" style="left:${bx}px;top:${by}px"><span>BENTA, LIPIS</span><em>PAHANG</em></div>`+clk('3:40 PAGI','AHAD · 27 DIS 2026')+cap('di <b>Lipis, Pahang</b>')],
+['0:12','Curi kabel','Menurut polis, sebuah Mitsubishi Pajero yang disyaki terlibat dalam kegiatan mencuri kabel…','Satelit rapat ke pencawang TNB Jerkoh. <b>Foto sebenar</b> alatan rampasan masuk atas "mencuri kabel".',
+ map(R[0][0],R[0][1]+60,2.6,{y:1180,pins:[[R[0],'PENCAWANG TNB JERKOH','LOKASI ANGGARAN']]})+ph('bernama-meja.jpg',90,330,900,590,'BERNAMA')+cap('kegiatan <b>mencuri kabel</b>')],
+['0:17','Cuba merempuh','…bertindak agresif dan cuba merempuh anggota yang mahu melakukan pemeriksaan.','Babak <b>rekonstruksi 3D</b> dari atas: Pajero mengundur laju ke arah motosikal polis. Zoom punch pada "merempuh".',
+ scene(trees((x)=>x<250||x>830)+road('M540 -50V1970')+`<path d="M470 560V900M610 560V900" stroke="#ff2d46" stroke-width="14" stroke-dasharray="34 22"/><path d="M500 1010l40 50 40-50" stroke="#ff2d46" stroke-width="16" fill="none"/>`+car(540,740,0,'#6d747c',1.25)+moto(540,1270,0,1.25))+cap('cuba <b>merempuh</b> anggota')],
+['0:22','Tembakan','Demi mempertahankan diri, polis terpaksa melepaskan beberapa das tembakan.','Enam kilat putih + bunyi. Stat <b>6 DAS</b>, ke arah tayar. Tak tunjuk orang ditembak.',
+ map(R[0][0],R[0][1],4,{y:900})+`<div class="stat" style="top:480px"><div class="k">MENURUT POLIS</div><div class="b">6</div><div class="u">DAS TEMBAKAN</div><div class="k" style="margin-top:20px">KE ARAH TAYAR</div></div>`+`<div class="tag" style="left:140px;top:1100px">SUMBER: KETUA POLIS PAHANG / MALAYSIAKINI</div>`+cap('melepaskan <b>beberapa das tembakan</b>')],
+['0:28','Kejar 6 km','Ketika suspek dikejar sejauh enam kilometer…','Garis merah berlari atas <b>jalan sebenar</b> ke Jalan Benta-Jerantut, meter kilometer naik 0 → 6.',
+ map((R[0][0]+R.at(-1)[0])/2,(R[0][1]+R.at(-1)[1])/2,1.85,{route:1,at:cut+Math.round((R.length-cut)*.55),y:880,pins:[[R[0],'JERKOH'],[R[cut-1],'BULATAN BENTA','',1],[R.at(-1),'KM 3','',1]]})+clk('4.4 KM','KEJAR-MENGEJAR · ± 6 KM')+`<div class="tag" style="left:60px;top:1390px">LALUAN ANGGARAN</div>`+cap('dikejar sejauh <b>6 kilometer</b>')],
+['0:31','Hilux menghimpit','…sebuah Toyota Hilux pula muncul dan menghimpit motosikal anggota polis.','Hilux hitam masuk dari belakang, <b>menghimpit</b> motosikal ke tepi jalan. Kamera bergegar.',
+ scene(trees((x)=>x<230||x>850)+road('M540 -50V1970',560)+car(420,480,0,'#6d747c',1.05)+car(500,1080,9,'#15181d',1.2)+moto(745,950,6,1.2)+`<path d="M640 1010l50 -10M640 1060l50 -10" stroke="#ff2d46" stroke-width="14"/>`+'<g font-family="Mono" font-weight="700" font-size="32" fill="#fff"><text x="205" y="640">PAJERO</text><text x="250" y="1330">HILUX</text><text x="800" y="1110">POLIS</text></g>')+cap('<b>menghimpit</b> motosikal polis')],
+['0:36','Terbabas','Pajero itu akhirnya terbabas. Pemandunya melarikan diri, seorang penumpang ditahan, manakala seorang lagi ditemukan maut.','Pin <b>KM 3</b>, garisan terhenti. Tiga ikon menyala ikut VO. Tiada nama, tiada muka suspek.',
+ map(R.at(-1)[0],R.at(-1)[1],3.2,{route:1,y:560,pins:[[R.at(-1),'KM 3, BENTA-JERANTUT','TERBABAS',1]]})+`<div class="stat" style="top:820px;left:90px;width:900px"><div class="k">3 ORANG DALAM PAJERO</div><svg width="820" height="230" viewBox="0 -135 820 230">${man(137,'#ffcf4a')}${man(410,'#fff')}${man(683,'#ff2d46')}</svg><div style="display:flex;font:800 30px/1.3 Inter;text-align:center"><div style="flex:1;color:#ffcf4a">PEMANDU<br>MASIH DIBURU</div><div style="flex:1">PENUMPANG<br>DITAHAN</div><div style="flex:1" class="red">PENUMPANG<br>MAUT</div></div></div>`+cap('seorang lagi <b>ditemukan maut</b>')],
+['0:43','Punca belum pasti','Punca sebenar kematian masih menunggu keputusan bedah siasat.','<b>Foto sidang media</b> + kad berita tajuk asal. Cop <b>PUNCA BELUM DISAHKAN</b>.',
+ map(R.at(-1)[0],R.at(-1)[1],2.2)+ph('nst-pegang.jpg',110,190,860,480,'NST','center 30%')+news(710,'MALAYSIAKINI','Suspek curi kabel <mark>ditemukan maut</mark> lepas kenderaan terbabas','malaysiakini.com')+`<div class="stamp" style="left:190px;top:1130px">PUNCA KEMATIAN<br>BELUM DISAHKAN</div>`+cap('menunggu keputusan <b>bedah siasat</b>')],
+['0:47','Apa korang buat?','Kita ada berjam-jam… mereka mungkin beberapa saat. Kalau korang di tempat anggota polis itu, apa yang korang akan buat?','Skrin belah dua: telefon <b>berjam-jam</b> vs lampu kereta <b>beberapa saat</b>. Lepas tu gelembung komen + <b>KOMEN ↓</b>.',
+ `<div style="position:absolute;inset:0 0 1210px;background:#e9edf2;color:#111;text-align:center;padding-top:200px;font:700 34px Mono">DARI SKRIN TELEFON<div style="font:italic 700 190px/1.1 Serif">03:00:00</div>BERJAM-JAM</div><div style="position:absolute;inset:710px 0 0;background:radial-gradient(circle at 35% 26%,#fff3c4 0,#ffe9a055 7%,transparent 24%),radial-gradient(circle at 65% 26%,#fff3c4 0,#ffe9a055 7%,transparent 24%),#05070b;text-align:center;padding-top:60px;font:700 34px Mono;border-top:10px solid #ff2d46">DI TEMPAT KEJADIAN<div style="font:italic 700 190px/1.1 Serif;color:#ff2d46;margin-top:180px">00:0?</div>BEBERAPA SAAT</div><div class="cm" style="left:70px;top:1310px">Korang akan buat apa?</div><div class="cm" style="right:70px;top:1310px;background:#ff2d46;color:#fff">KOMEN ↓</div>`+cap('apa yang <b>korang</b> akan buat?')]
+];
+g.innerHTML=F.map((f,i)=>`<div><div class="w"><div class="p">${f[4]}</div></div><div class="n">${String(i+1).padStart(2,'0')} · ${f[0]}</div><div class="t">${f[1]}</div><div class="vo">"${f[2]}"</div><div class="fx">${f[3]}</div></div>`).join('');
+</script></body></html>
