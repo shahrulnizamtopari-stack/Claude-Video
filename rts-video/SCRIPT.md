@@ -1,5 +1,5 @@
 # RTS Link ("Macam mana dua negara jumpa tengah laut?"): skrip draf 1
-Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover.
+Style: KAU BINA (formula JADI / TAPI). Status: VO siap (54.5 s, jadi 47.4 s selepas gap dirapatkan). Storyboard tunggu kelulusan.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Anggaran 50 hingga 55 saat.
 
 ## Voiceover
