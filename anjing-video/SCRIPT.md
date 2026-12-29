@@ -1,31 +1,19 @@
 # Kena kejar anjing, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 1)
 
-9:16, sasaran 60–70 saat. Suara: rakaman pengguna. Sari kata: bahasa Melayu biasa. Status: **draf 1, tunggu kelulusan skrip**.
+9:16, lebih kurang 52 saat. Gaya: **macam Zack D. Films** (siang, terang, potongan setiap 2-4 saat, kamera sentiasa bergerak, tunjuk terus apa yang
+disebut, tiada HUD atau kad nombor). Papan cerita: `boards/storyboard.jpg`. Status: **draf 2, tunggu kelulusan papan cerita dan rakaman VO**.
+
+Muzik: "Suspense Dark" (ArctSound) dari pengguna, 57.7 s, tiada suara, tidak disimpan dalam repo. Hentakan: 0.6, 8.6, 16.6, 24.6, 32.6, 40.6, 48.6 s.
 
 ## Untuk dirakam: loghat Ganu (satu perenggan)
-Tengoh malang. Balik dari kedai. Tibe-tibe... grrr! Kalu mung lari, mung silak beso. Kena kejar anjing, nok buat guane? Taung duwe ribu duwe puluh lime, lebih tujoh belah ribu kes anjing gigit orang, satu Malaysia. Sehari, dekat lime puluh kes! Bakpe dok leh lari? Sebab anjing memang ade naluri mengejar. Mung lari, dia lagi nok kejar. Laju pulok tu! Anjing ni, dia tangkak tige bende. Gerok, bunyi, dengang mate. Jadi, kite padang tige-tige. Satu, berhenti. Jadi pokok. Kaki rapak, tangang lipat ke dade. Duwe, jangang jerik. Tige, jangang tenung mate dia. Tundok, tengok tanoh. Dia mari dekat, dia hidu, biar je. Pokok ni bosang. Selalunye, dia hilang minat. Bila dia doh gi, undur slow-slow. Jangang pusing, lari! Tapi kalu dia terkang, mung jatoh? Jadi batu. Meringkok, muke ke bawoh, duwe tangang tutup tengkok. Diang. Kalu kena gigit jugok, basuh dengang sabung, air paip, lime belah minit. Pahtu, terus gi klinik. Jangang tunggu, sebab rabies ni, bila gejale doh keluar, hampir mesti mati. Ingat tige je. Pokok. Batu. Sabung. Hantar ke member mung, hok napok anjing je, terus pecut!
+Kalu anjing kejar mung, jangang lari! Sebab anjing ade naluri mengejar. Mung lari, mung jadi mangse dia. Dan dia, lagi laju dari mung. Jadi, berhenti. Rapakkang kaki. Lipat tangang ke dade, tundok, tengok tanoh. Jangang jerik, jangang tenung mate dia. Bagi dia, mung doh jadi pokok. Dia mari hidu mung, biar je. Selalunye, dia bosang. Bila dia gi, undur slow-slow. Tapi kalu dia terkang, mung jatoh? Jadi batu. Meringkok, diang, jangang lawang. Duwe tangang, tutup tengkok dengang leher. Kena gigit? Air liur dia buleh bawok rabies. Virus tu merayak ikut saraf, sapa ke otok. Bila gejale keluar, hampir mesti mati. Jadi, basuh dengang sabung, air paip, lime belah minit. Pahtu, terus gi klinik. Hantar ke member mung, hok napok anjing je, terus pecut!
 
-## Jadual babak
-| # | Bahasa biasa (sari kata, atau VO kalau tak guna loghat) | Visual 3D |
-|---|---|---|
-| 1 | Tengah malam. Balik dari kedai. Tiba-tiba… grrr! | Lorong kampung, satu lampu jalan. Pemuda jinjing plastik. Dua mata menyala dalam gelap |
-| 2 | Kalau kau lari, kau silap besar. | Dia pecut, selipar tercabut. Anjing menderu keluar. Masa beku tengah udara |
-| 3 | Kena kejar anjing, nak buat macam mana? | Kamera pusing keliling adegan beku. Tajuk besar: **KENA KEJAR ANJING. NOK BUAT GUANE?** |
-| 4 | Tahun 2025, lebih 17 ribu kes gigitan anjing di seluruh Malaysia. Sehari, hampir 50 kes! | Kamera naik atas kampung. Nombor mengira: **17,343** → **±47 sehari** |
-| 5 | Kenapa tak boleh lari? Sebab anjing memang ada naluri mengejar. Kau lari, dia lagi nak kejar. Laju pula tu! | Lumba sisi: orang lawan anjing, jarak makin rapat. Kad: orang ±20 km/j, anjing ±30 km/j (anggaran) |
-| 6 | Anjing ni, dia tangkap tiga benda. Gerak, bunyi, dan mata. | Masuk pandangan anjing: dunia malap, orang yang lari menyala. Tiga meter penuh: GERAK, BUNYI, MATA |
-| 7 | Jadi, kita padam tiga-tiga. Satu, berhenti. Jadi pokok. Kaki rapat, tangan lipat ke dada. | Pemuda berhenti. Bayang pokok bertindih pada badan dia, akar keluar dari kaki. Meter GERAK jatuh ke kosong |
-| 8 | Dua, jangan jerit. | Gelombang suara dari mulut mengecil lalu hilang. Meter BUNYI kosong |
-| 9 | Tiga, jangan tenung mata dia. Tunduk, tengok tanah. | Garis pandangan antara dua mata putus. Meter MATA kosong |
-| 10 | Dia datang dekat, dia hidu, biar je. Pokok ni bosan. Selalunya, dia hilang minat. | Close-up hidung anjing. Dalam pandangan anjing, pemuda bertukar jadi pokok. Anjing menguap, berpaling |
-| 11 | Bila dia dah pergi, undur perlahan-lahan. Jangan pusing, lari! | Undur setapak-setapak. Jejak hijau (undur) lawan jejak merah (lari) |
-| 12 | Tapi kalau dia terkam, kau jatuh? Jadi batu. Meringkuk, muka ke bawah, dua tangan tutup tengkuk. Diam. | Jatuh, meringkuk, bayang batu bertindih. Tengkuk dan leher menyala, kemudian ditutup tangan |
-| 13 | Kalau kena gigit juga, basuh dengan sabun, air paip, 15 minit. Lepas tu, terus pergi klinik. | Kaki bawah paip rumah kampung, buih sabun, jam 15:00 berputar. Tiada darah atau luka dekat |
-| 14 | Jangan tunggu, sebab rabies ni, bila gejala dah keluar, hampir pasti maut. | Titik merah merayap ikut saraf kaki ke otak. Berhenti bila klinik muncul |
-| 15 | Ingat tiga je. Pokok. Batu. Sabun. | Tiga ikon 3D jatuh satu-satu ikut suara |
-| 16 | Hantar kat member kau, yang nampak anjing je, terus pecut! | Member pecut melintas skrin, selipar melayang. Sambung balik ke babak 1 (loop) |
+## Versi bahasa biasa
+Kalau anjing kejar kau, jangan lari! Sebab anjing ada naluri mengejar. Kau lari, kau jadi mangsa dia. Dan dia lagi laju dari kau. Jadi, berhenti. Rapatkan kaki. Lipat tangan ke dada, tunduk, tengok tanah. Jangan jerit, jangan tenung mata dia. Bagi dia, kau dah jadi pokok. Dia datang hidu kau, biar je. Selalunya, dia bosan. Bila dia pergi, undur perlahan-lahan. Tapi kalau dia terkam, kau jatuh? Jadi batu. Meringkuk, diam, jangan lawan. Dua tangan tutup tengkuk dan leher. Kena gigit? Air liur dia boleh bawa rabies. Virus tu merayap ikut saraf, sampai ke otak. Bila gejala keluar, hampir pasti maut. Jadi, basuh dengan sabun dan air paip, 15 minit. Lepas tu, terus pergi klinik. Hantar kat member kau, yang nampak anjing je, terus pecut!
 
-Kad penutup kecil: "Panduan umum. Kena gigit atau cakar, terus ke klinik." Sambungan: **"Kalau atas motor?"**
+## Kod
+`assets/sdf.js` (badan licin dari medan jarak), `human.js` dan `dog.js` (watak ikut pose), `world.js` (lorong kampung siang/malam, kabur kedalaman, pandangan
+anjing), `shots.js` (20 babak). `node tools/shot.mjs DIR 1080 1920 all`, kemudian `node tools/board.mjs DIR`.
 
 ## Fakta dan sumber
 | Fakta | Sumber |
@@ -47,4 +35,5 @@ Kad penutup kecil: "Panduan umum. Kena gigit atau cakar, terus ke klinik." Sambu
 ## Jangan sebut
 - "Confirm selamat". Guna "selalunya". Nasihat ini kurang diuji untuk sekumpulan anjing liar yang sudah menyerang.
 - Pukul, tendang atau racun anjing. Baka tertentu "jahat". Kes mangsa sebenar dengan nama.
-- Babak pandangan anjing, akar pokok dan titik virus ialah ilustrasi.
+- Babak pandangan anjing, orang jadi pokok, saiz virus dan titik merah pada saraf ialah ilustrasi. Bentuk virus rabies memang macam peluru.
+- Nombor kes gigitan dan kelajuan (km/j) tak dipakai dalam draf 2.
