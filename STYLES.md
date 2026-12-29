@@ -169,6 +169,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Putrajaya tajuk](docs/styles/dibina-putrajaya-tajuk.jpg) | ![Dibina: Putrajaya jem](docs/styles/dibina-putrajaya-jem.jpg) |
 
+| Tajuk (Jambatan Monorel) | Hari pembukaan (Jambatan Monorel) |
+|---|---|
+| ![Dibina: Monorel tajuk](docs/styles/dibina-monorel-tajuk.jpg) | ![Dibina: Monorel buka](docs/styles/dibina-monorel-buka.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
@@ -180,6 +184,7 @@ dan `stadium-video/` (bumbung Stadium Gong Badak runtuh: runtuhan, siasatan, per
 dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut, gunung dibelah)
 dan `bukitbendera-video/` (kereta api Bukit Bendera: bukit dan bandar dari data peta, model cara kerja atas meja)
 dan `putrajaya-video/` (bandar Putrajaya: tasik, kementerian, jem KL, "kalau tak pernah dibina")
+dan `monorel-video/` (jambatan monorel Putrajaya: projek terbiar, 20 tahun dalam enam saat, dibaiki dan dibuka semula)
 
 **Tanda page:** nama "Tahu Dok?" kecik bawah tajuk, lepas tu tanda pudar yang berpindah tempat setiap lebih kurang 8 saat, supaya orang susah nak
 guna balik video.

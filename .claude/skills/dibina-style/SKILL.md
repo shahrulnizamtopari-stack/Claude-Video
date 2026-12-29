@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", "macam video Putrajaya", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works) and putrajaya-video/ (planned city, lake, traffic, what-if). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", "macam video Putrajaya", "macam video monorel", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works) and putrajaya-video/ (planned city, lake, traffic, what-if) and monorel-video/ (abandoned bridge, ageing, reopening). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -278,3 +278,19 @@ a city, a lake, roads full of cars, or a story that asks what would have happene
 - **Black cars** need their reflections turned down (`cars.js`), or they look grey against a bright sky.
 - **Do not edit files while a full scan runs,** and do not draw stills beside it: it mixes versions and slows both. Fix everything, copy the project to a
   frozen folder, scan that copy, then render the final from the same copy.
+
+## 13. Something built, abandoned, then used again (copy `monorel-video/`)
+
+`monorel-video/` (74.6 s) is the eighth film: "KENAPA JAMBATAN NI TERBIAR?". Facts, sources and what was left out: its `SCRIPT.md`. Best start for a
+suspension bridge, an unfinished project, or any "why is this empty" story. The title may be a question other than "macam mana ... dibina".
+
+- **The thing that never came is a ghost:** the monorail is a see-through train of light (`X.ghost.put(s, opacity, dissolve, t, z)`) that passes in the hook and
+  breaks up at the end. It is labelled "Monorel (ilustrasi)", so nobody takes it for something that happened.
+- **One bridge, many ages:** all of `bridge.js` is driven by a few numbers (`gT` tower, `gC` cables, `gD` deck, `gR` walkway, `gW` paint, `old` ageing, `bN` + `lc`
+  night light), so any shot can show any year without another model.
+- **Twenty years in six seconds:** camera stands still, trees and city grow, concrete stains, the year counter runs; then three hard cuts closer (+1, +10, +20).
+- **Corner label without a false date:** the bridge's completion year has no firm source, so building shots say "Sebelum 2004", never a year.
+- **Coloured flood light** goes flat and neon fast. Keep it low, let it fade with height and differ between the faces of a leg.
+- **People:** faces are crude close up. Let them walk or ride away from the camera.
+- **Clear the view:** `open(c, to, k, far)` removes trees in the wedge between camera and subject.
+- **Same numbers twice are a hint:** when a sound change does not move the "voice least clear" list, the fault is elsewhere (here the music, not the effects).
