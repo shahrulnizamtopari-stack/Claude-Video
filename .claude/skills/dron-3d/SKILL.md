@@ -132,6 +132,15 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - Stopping the world on "kejap": run waves, rain and foam on `masa(t)`, not on `t`.
    - Undoing an imagined accident: `blink` and jump the levels at the same moment, with a "Kalau ..." tag while it is on screen. Never name a real dam while showing it fail.
 
+   **History, ships, trains and explosions (`tambak-video/`):**
+   - `keadaan(t)` in `story.js` is the whole state of the causeway (front, lock, bomb gap, repair, width). `tinggi(x, z, S)` turns it into one height function, and the mound, loose rocks
+     and cut face all follow it, so building, blowing up and repairing need no extra models.
+   - Time jumps: `blink`, a big year tag, and one variable per era (`kotaU.umur` grows the city, `modenU.siap` sweeps today's road out along z). Label anything imagined ("Gambaran: ...").
+   - `letupan(t0, at, size, seed)`: fireball, smoke lit from the upper left, spray, stones and a point light that glitters on the sea. Keep the white `blink` under 0.3 or it hides the blast.
+     `asap(...)`: lasting smoke; it needs 50+ puffs at 0.6 opacity to be seen. Show blasts on structures only, never people.
+   - `kapal.js`: `wap`, `tongkang`, `tongkangBatu`, `feri`, `keretapi(n)`, `barisan(n)`. Wakes come from `lautU.jejak`, filled by `apung()`.
+   - For a channel or lock, film from about 60 degrees to the side (`turn: 60`): head-on, the traffic in front hides the ships.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and

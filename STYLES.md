@@ -176,6 +176,11 @@ Contoh: `empangan-video/` (Tengah banjir, empangan lepas air lagi?).
 
 ![DRON 3D banjir: empangan](docs/styles/dron3d-banjir.jpg)
 
+**Versi sejarah:** lompat dari zaman sekarang ke 1909 dan balik, kapal wap, tongkang, feri gerabak, keretapi, jambatan angkat, letupan dan asap.
+Contoh: `tambak-video/` (Tambak Johor ni, dulu boleh dibuka).
+
+![DRON 3D sejarah: Tambak Johor](docs/styles/dron3d-sejarah.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."
