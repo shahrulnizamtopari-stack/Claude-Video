@@ -1,0 +1,971 @@
+[
+ {
+  "in": 0,
+  "out": 2.92,
+  "words": [
+   {
+    "text": "Tambak",
+    "say": [
+     "tambak"
+    ],
+    "start": 0.05
+   },
+   {
+    "text": "Johor",
+    "say": [
+     "johor"
+    ],
+    "start": 0.55
+   },
+   {
+    "text": "ni...",
+    "say": [
+     "ni"
+    ],
+    "start": 1.0
+   },
+   {
+    "text": "dulu",
+    "say": [
+     "dulu"
+    ],
+    "start": 1.52
+   },
+   {
+    "text": "boleh",
+    "say": [
+     "boleh"
+    ],
+    "start": 1.85
+   },
+   {
+    "text": "dibuka.",
+    "say": [
+     "dibuka"
+    ],
+    "start": 2.15
+   }
+  ]
+ },
+ {
+  "in": 2.92,
+  "out": 5.0,
+  "words": [
+   {
+    "text": "Betul.",
+    "say": [
+     "betul"
+    ],
+    "start": 2.95
+   },
+   {
+    "text": "Untuk",
+    "say": [
+     "untuk"
+    ],
+    "start": 3.92
+   },
+   {
+    "text": "kapal",
+    "say": [
+     "kapal"
+    ],
+    "start": 4.17
+   },
+   {
+    "text": "lalu.",
+    "say": [
+     "lalu"
+    ],
+    "start": 4.43
+   }
+  ]
+ },
+ {
+  "in": 5.0,
+  "out": 8.06,
+  "words": [
+   {
+    "text": "Sebelum",
+    "say": [
+     "sebelum"
+    ],
+    "start": 5.01
+   },
+   {
+    "text": "ada",
+    "say": [
+     "ada"
+    ],
+    "start": 5.45
+   },
+   {
+    "text": "tambak,",
+    "say": [
+     "tambak"
+    ],
+    "start": 5.65
+   },
+   {
+    "text": "keretapi",
+    "say": [
+     "keretapi"
+    ],
+    "start": 6.35
+   },
+   {
+    "text": "kena",
+    "say": [
+     "kena"
+    ],
+    "start": 7.0
+   },
+   {
+    "text": "naik",
+    "say": [
+     "naik"
+    ],
+    "start": 7.25
+   },
+   {
+    "text": "feri.",
+    "say": [
+     "feri"
+    ],
+    "start": 7.5
+   }
+  ]
+ },
+ {
+  "in": 8.06,
+  "out": 9.98,
+  "words": [
+   {
+    "text": "Enam",
+    "say": [
+     "enam"
+    ],
+    "start": 8.08
+   },
+   {
+    "text": "gerabak",
+    "say": [
+     "gerabak"
+    ],
+    "start": 8.3
+   },
+   {
+    "text": "je",
+    "say": [
+     "je"
+    ],
+    "start": 8.75
+   },
+   {
+    "text": "sekali",
+    "say": [
+     "sekali"
+    ],
+    "start": 8.95
+   },
+   {
+    "text": "jalan.",
+    "say": [
+     "jalan"
+    ],
+    "start": 9.4
+   }
+  ]
+ },
+ {
+  "in": 9.98,
+  "out": 11.35,
+  "words": [
+   {
+    "text": "Memang",
+    "say": [
+     "memang"
+    ],
+    "start": 10.0
+   },
+   {
+    "text": "tak",
+    "say": [
+     "tak"
+    ],
+    "start": 10.35
+   },
+   {
+    "text": "cukup.",
+    "say": [
+     "cukup"
+    ],
+    "start": 10.6
+   }
+  ]
+ },
+ {
+  "in": 11.35,
+  "out": 14.77,
+  "words": [
+   {
+    "text": "Jadi,",
+    "say": [
+     "jadi"
+    ],
+    "start": 11.37
+   },
+   {
+    "text": "tahun",
+    "say": [
+     "tahun"
+    ],
+    "start": 12.08
+   },
+   {
+    "text": "1919,",
+    "say": [
+     "sembilan",
+     "belas"
+    ],
+    "start": 12.4
+   },
+   {
+    "text": "mereka",
+    "say": [
+     "mereka"
+    ],
+    "start": 13.49
+   },
+   {
+    "text": "tambak",
+    "say": [
+     "tambak"
+    ],
+    "start": 13.85
+   },
+   {
+    "text": "laut.",
+    "say": [
+     "laut"
+    ],
+    "start": 14.22
+   }
+  ]
+ },
+ {
+  "in": 14.77,
+  "out": 17.14,
+  "words": [
+   {
+    "text": "Guna",
+    "say": [
+     "guna"
+    ],
+    "start": 14.79
+   },
+   {
+    "text": "batu.",
+    "say": [
+     "batu"
+    ],
+    "start": 15.05
+   },
+   {
+    "text": "Berjuta",
+    "say": [
+     "berjuta"
+    ],
+    "start": 15.6
+   },
+   {
+    "text": "tan.",
+    "say": [
+     "tan"
+    ],
+    "start": 16.52
+   }
+  ]
+ },
+ {
+  "in": 17.14,
+  "out": 19.25,
+  "words": [
+   {
+    "text": "Tapi",
+    "say": [
+     "tapi"
+    ],
+    "start": 17.16
+   },
+   {
+    "text": "ada",
+    "say": [
+     "ada"
+    ],
+    "start": 17.45
+   },
+   {
+    "text": "masalah.",
+    "say": [
+     "masalah"
+    ],
+    "start": 17.62
+   },
+   {
+    "text": "Laut",
+    "say": [
+     "laut"
+    ],
+    "start": 18.21
+   },
+   {
+    "text": "dah",
+    "say": [
+     "dah"
+    ],
+    "start": 18.48
+   },
+   {
+    "text": "tertutup.",
+    "say": [
+     "tertutup"
+    ],
+    "start": 18.62
+   }
+  ]
+ },
+ {
+  "in": 19.25,
+  "out": 20.6,
+  "words": [
+   {
+    "text": "Kapal",
+    "say": [
+     "kapal"
+    ],
+    "start": 19.27
+   },
+   {
+    "text": "nak",
+    "say": [
+     "nak"
+    ],
+    "start": 19.75
+   },
+   {
+    "text": "lalu",
+    "say": [
+     "lalu"
+    ],
+    "start": 19.9
+   },
+   {
+    "text": "mana?",
+    "say": [
+     "mana"
+    ],
+    "start": 20.08
+   }
+  ]
+ },
+ {
+  "in": 20.6,
+  "out": 23.6,
+  "words": [
+   {
+    "text": "Jadi,",
+    "say": [
+     "jadi"
+    ],
+    "start": 20.61
+   },
+   {
+    "text": "hujung",
+    "say": [
+     "hujung"
+    ],
+    "start": 21.16
+   },
+   {
+    "text": "sebelah",
+    "say": [
+     "sebelah"
+    ],
+    "start": 21.45
+   },
+   {
+    "text": "Johor,",
+    "say": [
+     "johor"
+    ],
+    "start": 21.8
+   },
+   {
+    "text": "mereka",
+    "say": [
+     "mereka"
+    ],
+    "start": 22.31
+   },
+   {
+    "text": "buat",
+    "say": [
+     "buat"
+    ],
+    "start": 22.65
+   },
+   {
+    "text": "pintu",
+    "say": [
+     "pintu"
+    ],
+    "start": 22.86
+   },
+   {
+    "text": "air.",
+    "say": [
+     "air"
+    ],
+    "start": 23.12
+   }
+  ]
+ },
+ {
+  "in": 23.6,
+  "out": 26.48,
+  "words": [
+   {
+    "text": "Atas",
+    "say": [
+     "atas"
+    ],
+    "start": 23.62
+   },
+   {
+    "text": "dia,",
+    "say": [
+     "dia"
+    ],
+    "start": 23.95
+   },
+   {
+    "text": "jambatan",
+    "say": [
+     "jambatan"
+    ],
+    "start": 24.35
+   },
+   {
+    "text": "570",
+    "say": [
+     "lima",
+     "ratus"
+    ],
+    "start": 25.0
+   },
+   {
+    "text": "tan.",
+    "say": [
+     "tan"
+    ],
+    "start": 26.05
+   }
+  ]
+ },
+ {
+  "in": 26.48,
+  "out": 27.31,
+  "words": [
+   {
+    "text": "Boleh",
+    "say": [
+     "boleh"
+    ],
+    "start": 26.5
+   },
+   {
+    "text": "angkat.",
+    "say": [
+     "angkat"
+    ],
+    "start": 26.75
+   }
+  ]
+ },
+ {
+  "in": 27.31,
+  "out": 30.28,
+  "words": [
+   {
+    "text": "Setahun,",
+    "say": [
+     "setahun"
+    ],
+    "start": 27.33
+   },
+   {
+    "text": "lebih",
+    "say": [
+     "lebih"
+    ],
+    "start": 28.13
+   },
+   {
+    "text": "13",
+    "say": [
+     "tiga",
+     "belas"
+    ],
+    "start": 28.4
+   },
+   {
+    "text": "ribu",
+    "say": [
+     "ribu"
+    ],
+    "start": 28.95
+   },
+   {
+    "text": "kapal",
+    "say": [
+     "kapal"
+    ],
+    "start": 29.25
+   },
+   {
+    "text": "lalu.",
+    "say": [
+     "lalu"
+    ],
+    "start": 29.7
+   }
+  ]
+ },
+ {
+  "in": 30.28,
+  "out": 31.69,
+  "words": [
+   {
+    "text": "Lepas",
+    "say": [
+     "lepas"
+    ],
+    "start": 30.3
+   },
+   {
+    "text": "tu,",
+    "say": [
+     "tu"
+    ],
+    "start": 30.65
+   },
+   {
+    "text": "perang.",
+    "say": [
+     "perang"
+    ],
+    "start": 31.12
+   }
+  ]
+ },
+ {
+  "in": 31.69,
+  "out": 34.83,
+  "words": [
+   {
+    "text": "Januari",
+    "say": [
+     "januari"
+    ],
+    "start": 31.71
+   },
+   {
+    "text": "1942,",
+    "say": [
+     "empat",
+     "dua"
+    ],
+    "start": 32.3
+   },
+   {
+    "text": "Jepun",
+    "say": [
+     "jepun"
+    ],
+    "start": 33.71
+   },
+   {
+    "text": "makin",
+    "say": [
+     "makin"
+    ],
+    "start": 34.05
+   },
+   {
+    "text": "dekat.",
+    "say": [
+     "dekat"
+    ],
+    "start": 34.3
+   }
+  ]
+ },
+ {
+  "in": 34.83,
+  "out": 36.97,
+  "words": [
+   {
+    "text": "Tambak",
+    "say": [
+     "tambak"
+    ],
+    "start": 34.85
+   },
+   {
+    "text": "ni",
+    "say": [
+     "ni"
+    ],
+    "start": 35.2
+   },
+   {
+    "text": "kena",
+    "say": [
+     "kena"
+    ],
+    "start": 35.36
+   },
+   {
+    "text": "letup.",
+    "say": [
+     "letup"
+    ],
+    "start": 35.6
+   },
+   {
+    "text": "Dua",
+    "say": [
+     "dua"
+    ],
+    "start": 36.08
+   },
+   {
+    "text": "kali.",
+    "say": [
+     "kali"
+    ],
+    "start": 36.35
+   }
+  ]
+ },
+ {
+  "in": 36.97,
+  "out": 39.52,
+  "words": [
+   {
+    "text": "Bukan",
+    "say": [
+     "bukan"
+    ],
+    "start": 36.99
+   },
+   {
+    "text": "Jepun",
+    "say": [
+     "jepun"
+    ],
+    "start": 37.25
+   },
+   {
+    "text": "yang",
+    "say": [
+     "yang"
+    ],
+    "start": 37.55
+   },
+   {
+    "text": "buat.",
+    "say": [
+     "buat"
+    ],
+    "start": 37.7
+   },
+   {
+    "text": "British",
+    "say": [
+     "british"
+    ],
+    "start": 38.23
+   },
+   {
+    "text": "sendiri.",
+    "say": [
+     "sendiri"
+    ],
+    "start": 38.7
+   }
+  ]
+ },
+ {
+  "in": 39.52,
+  "out": 41.35,
+  "words": [
+   {
+    "text": "Jambatan",
+    "say": [
+     "jambatan"
+    ],
+    "start": 39.54
+   },
+   {
+    "text": "angkat",
+    "say": [
+     "angkat"
+    ],
+    "start": 40.0
+   },
+   {
+    "text": "hancur.",
+    "say": [
+     "hancur"
+    ],
+    "start": 40.59
+   }
+  ]
+ },
+ {
+  "in": 41.35,
+  "out": 43.67,
+  "words": [
+   {
+    "text": "Tambak",
+    "say": [
+     "tambak"
+    ],
+    "start": 41.37
+   },
+   {
+    "text": "putus,",
+    "say": [
+     "putus"
+    ],
+    "start": 41.7
+   },
+   {
+    "text": "21",
+    "say": [
+     "dua",
+     "puluh"
+    ],
+    "start": 42.13
+   },
+   {
+    "text": "meter.",
+    "say": [
+     "meter"
+    ],
+    "start": 42.95
+   }
+  ]
+ },
+ {
+  "in": 43.67,
+  "out": 45.41,
+  "words": [
+   {
+    "text": "Lepas",
+    "say": [
+     "lepas"
+    ],
+    "start": 43.69
+   },
+   {
+    "text": "perang,",
+    "say": [
+     "perang"
+    ],
+    "start": 43.95
+   },
+   {
+    "text": "jalan",
+    "say": [
+     "jalan"
+    ],
+    "start": 44.35
+   },
+   {
+    "text": "dibaiki.",
+    "say": [
+     "dibaiki"
+    ],
+    "start": 44.65
+   }
+  ]
+ },
+ {
+  "in": 45.41,
+  "out": 48.68,
+  "words": [
+   {
+    "text": "Tapi",
+    "say": [
+     "tapi"
+    ],
+    "start": 45.43
+   },
+   {
+    "text": "pintu",
+    "say": [
+     "pintu"
+    ],
+    "start": 45.67
+   },
+   {
+    "text": "kapal",
+    "say": [
+     "kapal"
+    ],
+    "start": 45.93
+   },
+   {
+    "text": "tu,",
+    "say": [
+     "tu"
+    ],
+    "start": 46.4
+   },
+   {
+    "text": "tak",
+    "say": [
+     "tak"
+    ],
+    "start": 46.87
+   },
+   {
+    "text": "pernah",
+    "say": [
+     "pernah"
+    ],
+    "start": 47.0
+   },
+   {
+    "text": "dibuat",
+    "say": [
+     "dibuat"
+    ],
+    "start": 47.45
+   },
+   {
+    "text": "balik.",
+    "say": [
+     "balik"
+    ],
+    "start": 47.95
+   }
+  ]
+ },
+ {
+  "in": 48.68,
+  "out": 50.69,
+  "words": [
+   {
+    "text": "Sampai",
+    "say": [
+     "sampai"
+    ],
+    "start": 48.7
+   },
+   {
+    "text": "sekarang,",
+    "say": [
+     "sekarang"
+    ],
+    "start": 49.0
+   },
+   {
+    "text": "laut",
+    "say": [
+     "laut"
+    ],
+    "start": 49.6
+   },
+   {
+    "text": "tu",
+    "say": [
+     "tu"
+    ],
+    "start": 49.85
+   },
+   {
+    "text": "tersekat.",
+    "say": [
+     "tersekat"
+    ],
+    "start": 50.0
+   }
+  ]
+ },
+ {
+  "in": 50.69,
+  "out": 53.8,
+  "words": [
+   {
+    "text": "Jadi,",
+    "say": [
+     "jadi"
+    ],
+    "start": 50.71
+   },
+   {
+    "text": "kalau",
+    "say": [
+     "kalau"
+    ],
+    "start": 51.19
+   },
+   {
+    "text": "kau...",
+    "say": [
+     "kau"
+    ],
+    "start": 51.45
+   },
+   {
+    "text": "buka",
+    "say": [
+     "buka"
+    ],
+    "start": 51.88
+   },
+   {
+    "text": "balik,",
+    "say": [
+     "balik"
+    ],
+    "start": 52.1
+   },
+   {
+    "text": "ke",
+    "say": [
+     "ke"
+    ],
+    "start": 52.58
+   },
+   {
+    "text": "biar",
+    "say": [
+     "biar"
+    ],
+    "start": 52.75
+   },
+   {
+    "text": "je?",
+    "say": [
+     "je"
+    ],
+    "start": 53.05
+   }
+  ]
+ }
+]
