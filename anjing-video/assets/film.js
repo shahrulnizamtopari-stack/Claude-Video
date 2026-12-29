@@ -1,4 +1,4 @@
-// "Kena kejar anjing, nok buat guane?" 34 cuts on the voice. Every frame is a pure function of time; prev state (t - shutter) drives the motion blur.
+// "Kena kejar anjing, nok buat guane?" 30 cuts on the voice. Every frame is a pure function of time; prev state (t - shutter) drives the motion blur.
 import { THREE, V, rng, lerp, clamp, ss, tint, mergeGeometries, bar, canvas, Quads } from "./util.js"; import { buildHuman, solve as hs, POSE, looseSlipper, B as HB } from "./human.js"; import { buildDog, solve as ds, DOG } from "./dog.js"; import { Rig, mixQ, loop } from "./rig.js"; import { charMat, bite, wind, flap, skin, std, xray, tube, leafy, foliage } from "./world.js"; import { hex, cone, ell, mesh, merge, n3 } from "./sdf.js"; import { runQ, walkQ, gallopQ, dogWalkQ, track, shake, pop, blinkAt, VRUN, VWALK, VGAL, VDW } from "./moves.js"; import { CUTS } from "./timing.js";
 const PI = Math.PI, SH = 0.0135;
 export function makeFilm(w) {

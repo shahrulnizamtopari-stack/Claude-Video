@@ -31,6 +31,9 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   `bukitbesi-video/` (railway: people, train, tunnel, most realistic close-ups) and
   `stadium-video/` (a roof collapse: falling steel, investigation, night match; "macam video bumbung stadium") and
   `terowong-video/` (underground: boring machine, water bursts, cut mountain, KL and Langat 2; "macam video terowong").
+- **KALAU KENA (survival series, Zack D. Films look):** bright day, realistic moving people and animals, hard cuts every 2-4 s, x-ray / micro shots,
+  fact-based humour, big white outlined captions with yellow key words in plain Malay. When the user says "style kalau kena", "style zack d" or "macam video anjing tu",
+  start from `anjing-video/` (own Three.js engine; process and commands in its `SCRIPT.md`).
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

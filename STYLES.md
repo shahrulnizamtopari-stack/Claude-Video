@@ -176,6 +176,17 @@ dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut,
 
 ---
 
+## 🐕 Kalau Kena (cara selamat, gaya Zack D. Films)
+
+![Anjing toleh, kawan pecut](docs/styles/kalau-kena-anjing.jpg)
+
+**Projek rujukan:** `anjing-video/` ("Kena kejar anjing, nok buat guane?"). **Sebut:** *"style kalau kena"* atau *"macam video anjing tu"*.
+
+- Siang, terang, kampung; orang dan anjing 3D yang betul-betul bergerak (kulit, bulu, baju, selipar tercabut).
+- Potongan setiap 2–4 saat, kamera dekat dan bergerak, tunjuk terus apa yang disebut; babak x-ray dan mikroskop.
+- Lawak yang berfakta (jadi pokok, jadi batu, denda RM23,000). Tiada kad nombor atau HUD.
+- Sari kata putih besar bergaris hitam, kata kunci kuning, bahasa Melayu biasa walaupun suara loghat.
+
 ## 🧊 Library 3D (73 style siap)
 
 | Duit dan skala | Siasatan dan kemalangan |

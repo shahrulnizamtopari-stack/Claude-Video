@@ -1,11 +1,11 @@
 # Kena kejar anjing, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 1)
 
-9:16, lebih kurang 66 saat. Gaya: **macam Zack D. Films** (siang, terang, potongan setiap 2-4 saat, kamera sentiasa bergerak, tunjuk terus apa yang
-disebut, tiada HUD atau kad nombor). Papan cerita: `boards/storyboard.jpg`. Status: **draf 3 (versi lawak, 25 babak), tunggu kelulusan papan cerita dan rakaman VO**.
+9:16, 75.2 saat, 30 potongan. Gaya: **macam Zack D. Films** (siang, terang, potongan setiap 2-4 saat, kamera sentiasa bergerak, tunjuk terus apa yang
+disebut, tiada HUD atau kad nombor). Papan cerita: `boards/storyboard.jpg`. Status: **versi akhir**: VO Ganu dari pengguna (74.5 s), sari kata bahasa Melayu biasa (`assets/timing.js`).
 
 Muzik: "Suspense Dark" (ArctSound) dari pengguna, 57.7 s, tiada suara, tidak disimpan dalam repo. Hentakan: 0.6, 8.6, 16.6, 24.6, 32.6, 40.6, 48.6 s.
 
-Muzik 57.7 s lebih pendek dari video, jadi kena sambung/ulang; berhenti sekejap pada babak denda.
+Muzik dipotong ikut babak supaya hentakan jatuh tepat pada potongan; senyap pada babak denda, petikan lawak pada j1, j5, j4 dan s18b.
 
 ## Untuk dirakam: loghat Ganu (satu perenggan)
 Kalu anjing kejar mung, jangang lari! Sebab anjing ade naluri mengejar. Mung lari, mung jadi mangse dia. Dan dia, lagi laju dari mung. Greyhound pong buleh potong Usain Bolt. Mung? Lari ke kedai pong semput. Jadi, berhenti. Rapakkang kaki. Lipat tangang ke dade, tundok, tengok tanoh. Jangang jerik, jangang tenung mate dia. Bagi dia, mung doh jadi pokok. Dia mari hidu mung, biar je. Kalu dia angkak kaki... redha je lah. Selalunye, dia bosang. Bila dia gi, undur slow-slow. Nok ketok dia dengang kayu? Ade orang kene kejar, dia kejar balik, ketok anjing tu. Kene dende, duwe puluh tige ribu! Kayu tu, buat penghadang je. Tapi kalu dia terkang, mung jatoh? Jadi batu. Meringkok, diang. Duwe tangang, tutup tengkok dengang leher. Kena gigit? Air liur dia buleh bawok rabies. Virus tu merayak ikut saraf, sapa ke otok. Bila gejale keluar, hampir mesti mati. Jadi, basuh dengang sabung, lime belah minit. Ye, lagi lame dari mung mandi. Pahtu, terus gi klinik. Hantar ke member mung, hok napok anjing je, terus pecut!
@@ -14,8 +14,13 @@ Kalu anjing kejar mung, jangang lari! Sebab anjing ade naluri mengejar. Mung lar
 Kalau anjing kejar kau, jangan lari! Sebab anjing ada naluri mengejar. Kau lari, kau jadi mangsa dia. Dan dia lagi laju dari kau. Greyhound pun boleh potong Usain Bolt. Kau? Lari ke kedai pun semput. Jadi, berhenti. Rapatkan kaki. Lipat tangan ke dada, tunduk, tengok tanah. Jangan jerit, jangan tenung mata dia. Bagi dia, kau dah jadi pokok. Dia datang hidu kau, biar je. Kalau dia angkat kaki... redha je lah. Selalunya, dia bosan. Bila dia pergi, undur perlahan-lahan. Nak ketuk dia guna kayu? Ada orang kena kejar, dia kejar balik, ketuk anjing tu. Kena denda, dua puluh tiga ribu! Kayu tu, buat penghadang je. Tapi kalau dia terkam, kau jatuh? Jadi batu. Meringkuk, diam. Dua tangan tutup tengkuk dan leher. Kena gigit? Air liur dia boleh bawa rabies. Virus tu merayap ikut saraf, sampai ke otak. Bila gejala keluar, hampir pasti maut. Jadi, basuh dengan sabun, 15 minit. Ya, lagi lama dari kau mandi. Lepas tu, terus pergi klinik. Hantar kat member kau, yang nampak anjing je, terus pecut!
 
 ## Kod
-`assets/sdf.js` (badan licin dari medan jarak), `human.js` dan `dog.js` (watak ikut pose), `world.js` (lorong kampung siang/malam, kabur kedalaman, pandangan
-anjing), `shots.js` (25 babak; `j1`–`j5` babak lawak). `node tools/shot.mjs DIR 1080 1920 all`, kemudian `node tools/board.mjs DIR`.
+`assets/sdf.js` (badan licin dari medan jarak), `human.js` dan `dog.js` (watak), `rig.js` (tulang), `moves.js` (lari, jalan, galop), `world.js` (lorong kampung, kulit
+tembus cahaya, AO, kabur kedalaman dan gerakan), `film.js` (30 babak, semuanya fungsi masa), `timing.js` (potongan dan sari kata), `overlay.html` (lapisan sari kata).
+1. Semak: `bash tools/preflight.sh DIR` (3 gambar penuh setiap babak); versi kecil: `node tools/render.mjs DIR 216 384 30 K 4`, kemudian `python3 tools/scan.py DIR 30`.
+2. Plat: `for k in 0 1 2 3; do node tools/render.mjs renders/plate 1080 1920 30 $k 4 & done` (sejam lebih, boleh sambung semula).
+3. Teks: `node tools/overlay.mjs renders/text 0 2256`. Bunyi: `python3 tools/make_audio.py VO.wav MUZIK.mp3`. Gabung: `bash tools/final.sh`.
+
+Tukar sari kata sahaja: ulang langkah 3, plat tak perlu dilukis semula. VO dan muzik tidak disimpan dalam repo.
 
 ## Fakta dan sumber
 | Fakta | Sumber |
