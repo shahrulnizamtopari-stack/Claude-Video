@@ -18,40 +18,40 @@ const depan = (t) => (t < B1 ? FAR + 60 : lin(t, [[B1, -90], [T.they - 0.1, -90]
 const keadaan = (t) => ({ depan: depan(t), lubang: t < B1 ? 1 : t > T.openq - 0.9 ? 1 : ramp(t, T.side - 0.3, T.door - 0.2) * (1 - ramp(t, T.road - 0.2, T.fixed)), celah: t < E2 ? 0 : ramp(t, E2, E2 + 0.35), isi: ramp(t, T.after2 + 0.1, T.road + 0.45), lebar: t < B1 ? 1 : ramp(t, T.until - 0.1, T.until + 0.7) });
 
 // 3. CAMERA
-const B = box3, HOOK = { see: B(-10, 27, 0, 12, -15, 10), turn: 60, tilt: 17, fill: 1.22, lens: 0.25, fov: 40 };
+const B = box3, HOOK = { see: B(-6.7, 23.7, 1.1, 10.9, -12.7, 7.7), turn: 60, tilt: 17, fill: 1, lens: 0.25, fov: 40 };
 drone([
   { t: 0, ...HOOK },
-  { t: T.opened, see: B(-10, 27, 0, 15, -16, 10), turn: 63, tilt: 13, fill: 1.2, lens: 0.25, fov: 40 },
-  { t: T.past + 0.1, see: B(-12, 30, 0, 15, -14, 12), turn: 58, tilt: 11, fill: 1.2, lens: 0.25, fov: 40 },
-  { t: T.before + 0.4, see: B(-22, 22, 0, 14, -30, 36), turn: 30, tilt: 14, fill: 1.15, lens: 0.2, fov: 40 },
-  { t: T.ferry, see: B(-13, 15, 0, 10, -6, 34), turn: 36, tilt: 12, fill: 1.2, lens: 0.3, fov: 38 },
-  { t: T.six + 1.2, see: B(-12, 12, 0, 9, -26, 14), turn: 26, tilt: 14, fill: 1.2, lens: 0.3, fov: 38 },
-  { t: T.short + 0.4, see: B(-19, 21, 0, 10, -100, -58), turn: 14, tilt: 15, fill: 1.15, lens: 0.3, fov: 38 },
-  { t: T.they, see: B(-24, 24, 0, 10, -82, -14), turn: 14, tilt: 16, fill: 1.15, lens: 0.2, fov: 40 },
-  { t: T.rock, see: B(-20, 24, -11, 9, 10, 44), turn: 17, tilt: 9, fill: 1.1, lens: 0.2, fov: 40 },
-  { t: T.tons + 1.2, see: B(-22, 22, -13, 8, 30, 40), turn: 12, tilt: 6, fill: 1.1, lens: 0.2, fov: 40 },
-  { t: T.but + 0.2, see: B(-30, 30, -4, 12, 0, 80), turn: 10, tilt: 19, fill: 1.15, lens: 0.1, fov: 42 },
-  { t: T.shut + 0.3, see: B(-46, 40, 0, 14, -20, 50), turn: 2, tilt: 24, fill: 1.2, lens: 0.1, fov: 42 },
-  { t: T.where + 0.1, see: B(-54, 6, 0, 14, -14, 20), turn: -24, tilt: 14, fill: 1.2, lens: 0.25, fov: 40 },
-  { t: T.side, see: B(-14, 26, 0, 8, -14, 14), turn: 34, tilt: 25, fill: 1.15, lens: 0.2, fov: 40 },
-  { t: T.door + 0.5, see: B(4, 32, -2, 7, -10, 10), turn: 58, tilt: 22, fill: 1.15, lens: 0.3, fov: 38 },
-  { t: T.t570, see: B(-12, 16, 0, 13, -16, 12), turn: 48, tilt: 12, fill: 1.15, lens: 0.3, fov: 38 },
-  { t: T.up + 0.5, see: B(-12, 24, 0, 21, -16, 10), turn: 56, tilt: 10, fill: 1.15, lens: 0.25, fov: 40 },
-  { t: T.n13 + 0.3, see: B(-14, 32, 0, 19, -14, 12), turn: 60, tilt: 12, fill: 1.15, lens: 0.25, fov: 42 },
-  { t: T.after + 0.2, see: B(-30, 32, 0, 20, -18, 44), turn: 26, tilt: 14, fill: 1.15, lens: 0.1, fov: 42 },
-  { t: T.jan + 0.8, see: B(-50, 50, 0, 50, -120, 70), turn: 12, tilt: 8, fill: 1.15, lens: 0, fov: 42 },
-  { t: T.near, see: B(-24, 24, 0, 22, -18, 56), turn: 22, tilt: 12, fill: 1.2, lens: 0.1, fov: 42 },
-  { t: T.blown + 0.2, see: B(-24, 24, 0, 28, -18, 58), turn: 27, tilt: 12, fill: 1.2, lens: 0.1, fov: 42 },
-  { t: T.not + 0.6, see: B(-32, 32, 0, 40, -18, 62), turn: 32, tilt: 12, fill: 1.15, lens: 0, fov: 42 },
-  { t: T.wreck, see: B(-14, 20, 0, 14, -18, 12), turn: 50, tilt: 13, fill: 1.2, lens: 0.2, fov: 40 },
-  { t: T.gone + 0.3, see: B(-10, 18, 0, 11, -15, 10), turn: 56, tilt: 15, fill: 1.2, lens: 0.3, fov: 40 },
-  { t: T.cut + 0.5, see: B(-11, 15, -2, 7, 30, 62), turn: 50, tilt: 24, fill: 1.2, lens: 0.3, fov: 40 },
-  { t: T.meter + 0.2, see: B(-11, 13, -2, 7, 31, 61), turn: 58, tilt: 22, fill: 1.25, lens: 0.3, fov: 40 },
-  { t: T.road + 0.3, see: B(-16, 18, 0, 8, -10, 60), turn: 44, tilt: 20, fill: 1.2, lens: 0.2, fov: 40 },
-  { t: T.door2 + 0.4, see: B(-20, 27, 0, 14, -14, 14), turn: 40, tilt: 21, fill: 1.2, lens: 0.2, fov: 40 },
-  { t: T.back, see: B(-20, 27, 0, 14, -14, 14), turn: 35, tilt: 22, fill: 1.2, lens: 0.2, fov: 40 },
-  { t: T.stuck, see: B(-40, 40, 0, 30, -60, 90), turn: 20, tilt: 19, fill: 1.15, lens: 0, fov: 42 },
-  { t: T.you, see: B(-18, 28, 0, 14, -18, 18), turn: 44, tilt: 19, fill: 1.2, lens: 0.2, fov: 40 },
+  { t: T.opened, see: B(-6.9, 23.9, 1.2, 13.8, -13.8, 7.8), turn: 63, tilt: 13, fill: 1, lens: 0.25, fov: 40 },
+  { t: T.past + 0.1, see: B(-8.5, 26.5, 1.2, 13.8, -11.8, 9.8), turn: 58, tilt: 11, fill: 1, lens: 0.25, fov: 40 },
+  { t: T.before + 0.4, see: B(-19.1, 19.1, 0.9, 13.1, -25.7, 31.7), turn: 30, tilt: 14, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.ferry, see: B(-10.7, 12.7, 0.8, 9.2, -2.7, 30.7), turn: 36, tilt: 12, fill: 1, lens: 0.3, fov: 38 },
+  { t: T.six + 1.2, see: B(-10, 10, 0.8, 8.2, -22.7, 10.7), turn: 26, tilt: 14, fill: 1, lens: 0.3, fov: 38 },
+  { t: T.short + 0.4, see: B(-16.4, 18.4, 0.7, 9.3, -97.3, -60.7), turn: 14, tilt: 15, fill: 1, lens: 0.3, fov: 38 },
+  { t: T.they, see: B(-20.9, 20.9, 0.7, 9.3, -77.6, -18.4), turn: 14, tilt: 16, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.rock, see: B(-18, 22, -10.1, 8.1, 11.5, 42.5), turn: 17, tilt: 9, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.tons + 1.2, see: B(-20, 20, -12, 7, 30.5, 39.5), turn: 12, tilt: 6, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.but + 0.2, see: B(-26.1, 26.1, -3, 11, 5.2, 74.8), turn: 10, tilt: 19, fill: 1, lens: 0.1, fov: 42 },
+  { t: T.shut + 0.3, see: B(-38.8, 32.8, 1.2, 12.8, -14.2, 44.2), turn: 2, tilt: 24, fill: 1, lens: 0.1, fov: 42 },
+  { t: T.where + 0.1, see: B(-49, 1, 1.2, 12.8, -11.2, 17.2), turn: -24, tilt: 14, fill: 1, lens: 0.25, fov: 40 },
+  { t: T.side, see: B(-11.4, 23.4, 0.5, 7.5, -12.2, 12.2), turn: 34, tilt: 25, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.door + 0.5, see: B(5.8, 30.2, -1.4, 6.4, -8.7, 8.7), turn: 58, tilt: 22, fill: 1, lens: 0.3, fov: 38 },
+  { t: T.t570, see: B(-10.2, 14.2, 0.8, 12.2, -14.2, 10.2), turn: 48, tilt: 12, fill: 1, lens: 0.3, fov: 38 },
+  { t: T.up + 0.5, see: B(-9.7, 21.7, 1.4, 19.6, -14.3, 8.3), turn: 56, tilt: 10, fill: 1, lens: 0.25, fov: 40 },
+  { t: T.n13 + 0.3, see: B(-11, 29, 1.2, 17.8, -12.3, 10.3), turn: 60, tilt: 12, fill: 1, lens: 0.25, fov: 42 },
+  { t: T.after + 0.2, see: B(-26, 28, 1.3, 18.7, -14, 40), turn: 26, tilt: 14, fill: 1, lens: 0.1, fov: 42 },
+  { t: T.jan + 0.8, see: B(-43.5, 43.5, 3.3, 46.7, -107.6, 57.6), turn: 12, tilt: 8, fill: 1, lens: 0, fov: 42 },
+  { t: T.near, see: B(-20, 20, 1.8, 20.2, -11.8, 49.8), turn: 22, tilt: 12, fill: 1, lens: 0.1, fov: 42 },
+  { t: T.blown + 0.2, see: B(-20, 20, 2.3, 25.7, -11.7, 51.7), turn: 27, tilt: 12, fill: 1, lens: 0.1, fov: 42 },
+  { t: T.not + 0.6, see: B(-27.8, 27.8, 2.6, 37.4, -12.8, 56.8), turn: 32, tilt: 12, fill: 1, lens: 0, fov: 42 },
+  { t: T.wreck, see: B(-11.2, 17.2, 1.2, 12.8, -15.5, 9.5), turn: 50, tilt: 13, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.gone + 0.3, see: B(-7.7, 15.7, 0.9, 10.1, -12.9, 7.9), turn: 56, tilt: 15, fill: 1, lens: 0.3, fov: 40 },
+  { t: T.cut + 0.5, see: B(-8.8, 12.8, -1.2, 6.2, 32.7, 59.3), turn: 50, tilt: 24, fill: 1, lens: 0.3, fov: 40 },
+  { t: T.meter + 0.2, see: B(-8.6, 10.6, -1.1, 6.1, 34, 58), turn: 58, tilt: 22, fill: 1, lens: 0.3, fov: 40 },
+  { t: T.road + 0.3, see: B(-13.2, 15.2, 0.7, 7.3, -4.2, 54.2), turn: 44, tilt: 20, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.door2 + 0.4, see: B(-16.1, 23.1, 1.2, 12.8, -11.7, 11.7), turn: 40, tilt: 21, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.back, see: B(-16.1, 23.1, 1.2, 12.8, -11.7, 11.7), turn: 35, tilt: 22, fill: 1, lens: 0.2, fov: 40 },
+  { t: T.stuck, see: B(-34.8, 34.8, 2, 28, -50.2, 80.2), turn: 20, tilt: 19, fill: 1, lens: 0, fov: 42 },
+  { t: T.you, see: B(-14.2, 24.2, 1.2, 12.8, -15, 15), turn: 44, tilt: 19, fill: 1, lens: 0.2, fov: 40 },
   { t: END, ...HOOK },
 ]);
 
@@ -91,7 +91,7 @@ function update(t) {
   const buka0 = kini ? ramp(t, 0.12, T.opened + 0.1) : 0; papak.visible = siap > 10; papak.rotation.x = -1.22 * buka0; modenU.garisan.value = kini ? 1 : ramp(t, T.openq - 0.4, T.openq);
   if (siap > -100) sesak(s, siap, kini ? 0 : 1 - ramp(t, T.you - 0.1, T.openq - 0.2)); else sesak(s, -999);
   // lock and lifting bridge
-  const naik = kini || akhir ? 1 : ramp(t, T.side - 0.1, T.door + 0.15) * (1 - ramp(t, T.road - 0.1, T.fixed + 0.1)); kunci.visible = naik > 0.01; kunci.position.y = -13.5 * (1 - naik); const lama = t > T.so && t < T.road; pondok.visible = lama && naik > 0.5; pondok.position.y = -16 * (1 - naik);
+  const naik = kini || akhir ? 1 : ramp(t, T.side - 0.1, T.door + 0.15) * (1 - ramp(t, T.road - 0.1, T.fixed + 0.1)); kunci.visible = naik > 0.01; kunci.position.y = -13.5 * (1 - naik); const lama = t > T.so && t < T.road; pondok.visible = lama && naik > 0.86; pondok.scale.y = Math.max(0.01, ramp(naik, 0.86, 1));
   pintu(kini || akhir ? 1 : lin(t, [[T.door + 0.25, 1], [T.door + 0.6, 0], [T.over + 0.1, 0], [T.bridge, 1]]));
   const pasang = ramp(t, T.bridge - 0.55, T.bridge + 0.05), jatuh = clamp((t - T.wreck - 0.55) / 0.85) ** 2; jambatan.visible = pasang > 0.01 && t < T.road - 0.1; jambatan.position.y = 26 * (1 - pasang) - 12 * ramp(t, T.after2 + 0.05, T.road - 0.1);
   angkat(lin(t, [[T.up - 0.12, 0], [T.up + 0.85, 1], [T.after + 0.35, 1], [T.war + 0.3, 0]]) ** 1.2, ramp(t, E1, E1 + 0.12), jatuh);
@@ -112,7 +112,7 @@ function update(t) {
   // war far behind the hills, then the two blasts
   const p1 = ramp(t, T.war - 0.1, T.jan) * (1 - ramp(t, T.after2, T.after2 + 0.5)); perang.set(t * 0.35 + 7, p1, (l) => { const c = Math.floor(l.d * 5), x = [-170, 70, 300, -420, 560][c]; return [x + 30 * (l.b - 0.5), 34, -820 - 50 * c, 26 + 22 * l.c, 80, 0]; }, 150, 2.6);
   kilat.set(t, p1 * (0.4 + 0.6 * (noise(t * 6, 3) > 0.5 ? 1 : 0)) * (t < T.blown ? 1 : 0), (l) => [[-170, 70, 300, -420, 560][Math.floor(l.d * 5)], 34, -815 - 50 * Math.floor(l.d * 5), 60, 0, 0], 20, 0.5);
-  L1(t); L2(t); bara.set(t, ramp(t, E2, E2 + 0.4) * (1 - ramp(t, T.cut - 0.4, T.m21)), (l) => (l.d < 0.5 ? [8 * (l.b - 0.5), 4, -6 + 6 * l.c, 4.5, 9, 0] : [10 * (l.b - 0.5), 2, GAP - 9 + 18 * l.c, 4.5, 9, 0]), 24, 2.4, E1);
+  L1(t); L2(t); bara.set(t, ramp(t, E2, E2 + 0.4) * mix(1, 0.4, ramp(t, T.brit, T.wreck)) * (1 - ramp(t, T.cut - 0.4, T.m21)), (l) => (l.d < 0.5 ? [8 * (l.b - 0.5), 4, -6 + 6 * l.c, 4.5, 9, 0] : [10 * (l.b - 0.5), 2, GAP - 9 + 18 * l.c, 4.5, 9, 0]), 24, 2.4, E1);
   const deras = S.celah * (1 - S.isi); lautU.arus.value = deras; buih.set(t, deras, (l) => [-7 + 16 * l.d, 0.2, GAP - 6 + 12 * l.b, 2.4 + 2 * l.c, 10, 0], 1.3, 0.9); lautU.percik.value.set(0, t < T.wreck ? GAP : 0, t < T.wreck ? 26 : 13, t < T.wreck ? ramp(t, E2, E2 + 0.3) * (1 - ramp(t, T.not, T.brit)) : ramp(t, T.gone - 0.2, T.gone + 0.1) * (1 - ramp(t, T.gone + 0.5, T.cut + 0.4)));
 }
 
