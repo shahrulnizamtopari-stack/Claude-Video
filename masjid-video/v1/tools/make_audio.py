@@ -158,7 +158,6 @@ for i in range(16): put(fx, step(), C["6"] + rng.random() * d, .14 * rng.random(
 put(fx, hit(1.4), C["6"] + d * .92, .45)
 # 7: up in the air on its legs
 d = L("7"); put(fx, whoosh(.9, 60, 900, .5), C["7"] - .2, .42); put(fx, gust(2.6), C["7"] + .3, .20); put(fx, creak(1.0, 60, 100), C["7"] + 1.2, .08, .3)
-for q in (0, .16): t = T(.13); put(fx, fade(filt(np.sign(np.sin(2 * np.pi * 148 * t)) + np.sign(np.sin(2 * np.pi * 157 * t)), 90, 1800), .004, .03), W(14.45) + q, .15)
 # 8: down until it almost touches
 d = L("8"); put(fx, hyd(d * .7), C["8"] + .1, .16); put(fx, whoosh(1.5, 50, 700, .8), C["8"] + .05, .34); put(fx, clunk(72), C["8"] + d * .72, .50); put(fx, splash(.8), C["8"] + d * .72, .12); put(fx, boom(1.2, 36), C["8"] + d * .72, .45)
 # 9: far away; almost nothing

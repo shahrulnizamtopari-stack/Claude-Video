@@ -34,7 +34,7 @@ const LAB = [ // [in, out, text, world point, dx, dy, size]
   [w(28.15), w(29.05), "Besi kembang", [2.9, 0.6, 0.3], -260, -380, 60], [w(29.08), cut("15"), "Konkrit pecah", [3.3, -0.3, 0.0], -300, -480, 60],
   [w(39.58), cut("19"), "Tiang", [4.7, -0.7, 4.1], 160, -470, 84], [cut("19") + 0.04, cut("20"), "Rasuk", [6.45, 0.28, 5.85], 0, -430, 84], [cut("20") + 0.02, cut("21"), "Teritip", [8.42, -0.42, 7.66], 0, -470, 84],
 ];
-const DIM = [[cut("11") + 0.55, cut("12"), [-6, 0, 42], [-172, 0, 586], "± 600 m", 190, 30]], XX = [[w(14.45), cut("8"), [13.5, 1.9, 13]]];
+const DIM = [[cut("11") + 0.55, cut("12"), [-6, 0, 42], [-172, 0, 586], "± 600 m", 190, 30]], XX = [];
 let lastS = null; window.setT = (t) => {
   const s = state(t); cam.position.copy(s.pos); cam.fov = s.fov; cam.updateProjectionMatrix(); cam.up.set(Math.sin(s.roll || 0), Math.cos(s.roll || 0), 0); cam.lookAt(s.look); cam.updateMatrixWorld(); const pr = (p) => { const v = V(...p).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
   const q = SUBS.find(([a, b]) => t >= a && t < b), se = $("#sub"); if (q) { const big = q[2] === "Tak."; se.className = "a" + (big ? " big" : ""); se.textContent = q[2]; const o = big ? 1 : Math.min(ss(q[0] - 0.02, q[0] + 0.09, t), 1 - ss(q[1] - 0.09, q[1], t)); se.style.opacity = o; se.style.transform = big ? `scale(${(1.12 - 0.12 * eo((t - q[0]) / 0.2)).toFixed(4)})` : `translateY(${((1 - eo((t - q[0]) / 0.22)) * 10).toFixed(1)}px)`; } else se.style.opacity = 0;
