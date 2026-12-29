@@ -1,0 +1,16 @@
+// Bones without a bone tree: each bone is a frame worked out from the pose, skinning = pose frame * inverse(bind frame).
+import { THREE, lerp } from "./util.js"; import { norm, cross, sub } from "./sdf.js";
+export const F = (o, y, z) => { y = norm(y); let x = norm(cross(y, z)); const w = cross(x, y); return new THREE.Matrix4().set(x[0], y[0], w[0], o[0], x[1], y[1], w[1], o[1], x[2], y[2], w[2], o[2], 0, 0, 0, 1); };
+const T = (v, k = 1) => new THREE.Matrix4().makeTranslation(v[0] * k, v[1] * k, v[2] * k);
+// frame m turned about point p by r = [rx, ry, rz], all in m's own space
+export const turn = (m, p, r, move) => { const q = m.clone().multiply(T(p)); if (move) q.multiply(T(move)); return q.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r[0], r[1], r[2], "ZYX"))).multiply(T(p, -1)); };
+export function mixQ(a, b, t) { if (t <= 0) return a; if (t >= 1) return b; const f = (x, y) => (x === undefined ? y : y === undefined ? x : typeof x === "number" ? lerp(x, y, t) : Array.isArray(x) ? x.map((v, i) => f(v, y[i])) : t < 0.5 ? x : y), o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) o[k] = f(a[k], b[k]); return o; }
+// closed smooth curve through keys [[phase, v...], ...]
+export function loop(K, p) { p -= Math.floor(p); const n = K.length; let i = 0; while (i < n - 1 && K[i + 1][0] <= p) i++; if (p < K[0][0]) i = -1; const g = (k) => { const q = ((k % n) + n) % n; return [K[q][0] + Math.floor(k / n), K[q]]; }, [t0, a] = g(i - 1), [t1, b] = g(i), [t2, c] = g(i + 1), [t3, d] = g(i + 2), u = (p - t1) / (t2 - t1); return b.slice(1).map((_, j) => { j++; const m1 = ((c[j] - a[j]) / (t2 - t0)) * (t2 - t1), m2 = ((d[j] - b[j]) / (t3 - t1)) * (t2 - t1), u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * b[j] + (u3 - 2 * u2 + u) * m1 + (-2 * u3 + 3 * u2) * c[j] + (u3 - u2) * m2; }); }
+export class Rig extends THREE.Group {
+  constructor(parts, bindF, solve) { super(); this.solve = solve; const n = bindF.length; this.inv = bindF.map((m) => m.clone().invert()); this.sk = new THREE.Skeleton(Array.from({ length: n }, () => new THREE.Bone())); this.sk.computeBoneTexture(); this.sk.update = () => {}; this.pre = new THREE.DataTexture(new Float32Array(this.sk.boneTexture.image.data.length), this.sk.boneTexture.image.width, this.sk.boneTexture.image.height, THREE.RGBAFormat, THREE.FloatType); this.pre.needsUpdate = true; this.parts = {}; const I = new THREE.Matrix4();
+    for (const [k, g, m] of parts) { const q = new THREE.SkinnedMesh(g, m); q.bindMode = "detached"; q.bind(this.sk, I); q.bindMatrixInverse.copy(I); q.updateMatrixWorld = THREE.Mesh.prototype.updateMatrixWorld; q.frustumCulled = false; q.castShadow = q.receiveShadow = true; q.userData.rig = this; this.parts[k] = q; this.add(q); } }
+  pose(Q) { const R = this.solve(Q), d = this.sk.boneMatrices, m = new THREE.Matrix4(); R.f.forEach((f, i) => m.multiplyMatrices(f, this.inv[i]).toArray(d, i * 16)); this.sk.boneTexture.needsUpdate = true; this.j = R; return this; }
+  keep() { this.pre.image.data.set(this.sk.boneMatrices.subarray ? this.sk.boneMatrices : new Float32Array(this.sk.boneMatrices)); this.pre.needsUpdate = true; }
+  show(k) { for (const n in this.parts) if (n !== "body") this.parts[n].visible = n === k; return this; }
+}

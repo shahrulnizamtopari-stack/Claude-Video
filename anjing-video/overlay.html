@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:800;src:url(assets/fonts/inter-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#s{position:absolute;left:60px;right:60px;top:1330px;height:190px;display:flex;align-items:center;justify-content:center}
+#s div{position:relative;text-align:center;font:800 78px/1.14 Inter;letter-spacing:-1.6px;color:#fff;transform-origin:50% 55%;white-space:nowrap}
+#s .b{position:absolute;inset:0;-webkit-text-stroke:15px #0b0c10;paint-order:stroke;color:#0b0c10;filter:drop-shadow(0 7px 12px rgba(0,0,0,.45));transform:none}#s .f{transform:none}
+#s i{font-style:normal;color:#ffd21f}#s .b i{color:#0b0c10}</style><div id="s"></div>
+<script type="module">
+import { SUBS } from "./assets/timing.js"; const s = document.getElementById("s"); let k = -2;
+const h = (x) => x.replace(/\|/g, "<br>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+window.setT = (t) => { let i = -1; SUBS.forEach((q, j) => { const e = q[2] ?? SUBS[j + 1][0]; if (t >= q[0] - 0.05 && t < e - (q[2] ? 0 : 0.05)) i = j; }); if (i !== k) { k = i; s.innerHTML = i < 0 ? "" : `<div id="d"><div class="b">${h(SUBS[i][1])}</div><div class="f">${h(SUBS[i][1])}</div></div>`; } if (i >= 0) { const u = t - SUBS[i][0] + 0.05, z = 1 - 0.16 * Math.exp(-u * 26) * Math.cos(u * 24); document.getElementById("d").style.transform = `scale(${z.toFixed(4)})`; } return i; };
+await document.fonts.load("800 78px Inter"); window.ready = true;
+</script>
