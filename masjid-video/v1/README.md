@@ -17,3 +17,5 @@ Plain Three.js, metres. Origin = the middle of the mosque on its real footprint,
 - Under a floor the sky light is far too blue: lower `env`, raise `hemi`, add one warm lamp.
 - To show a level dropping, look down over the water with the machines low in the frame; at eye level the pumps hide it.
 - No red X over a mosque; use a plain label.
+- Look at faces at full size before the long render: the helmet shell used to cover the eyes (now cut at the brim in `people.js`; older projects still have the old one).
+- Hoses and cables must sample the ground height along their whole length, or they dive into the bank.
