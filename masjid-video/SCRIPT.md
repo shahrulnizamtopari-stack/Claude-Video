@@ -1,9 +1,9 @@
-# Masjid Terapung Kuala Ibai ("Apa ada bawah masjid terapung?"): skrip draf 1
-Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover.
-Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Anggaran 50 saat.
+# Masjid Terapung Kuala Ibai ("Apa ada bawah masjid terapung?"): skrip akhir
+Style: KAU BINA (formula JADI / TAPI). Status: skrip diluluskan, siap dirender 29 Dis 2026 (`v1/`).
+Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Siap: 49.0 saat, 27 syot.
 
 ## Voiceover
-Kau nak bina masjid yang nampak terapung. Tapi masjid ni konkrit. Letak atas air, tenggelam. Jadi kau pacak tiang dalam tasik, ikat dengan rasuk, letak lantai atas dia. Tapi kalau tiang nampak, orang tahu dia tak terapung. Jadi kau buat lantai tu rapat dengan air. Dari jauh, tiang hilang. Seribu orang boleh sembahyang atas dia. Tapi tasik ni dekat dengan laut. Air masin boleh masuk dalam konkrit, makan besi kat dalam. Besi kembang, konkrit pecah. Dari atas, kau tak nampak apa-apa. Jadi lepas tiga puluh dua tahun, buat kali pertama, kau keringkan tasik dia. Baru nampak. Tiang, rasuk, teritip. Ikan dalam tu pun dijual, duit masuk tabung masjid. Sekarang tiang dengan rasuk tu tengah dibaiki. Nanti air masuk balik, dan dia terapung semula. Kau baru je bina Masjid Terapung. Tak. Pekerja yang bina.
+Kau nak bina masjid yang nampak terapung. Tapi masjid ni konkrit. Letak atas air, tenggelam. Jadi kau pacak tiang dalam tasik, ikat dengan rasuk, letak lantai atas dia. Tapi kalau tiang nampak, orang tahu dia tak terapung. Jadi kau buat lantai tu rapat dengan air. Dari jauh, tiang hilang. Seribu orang boleh sembahyang atas dia. Tapi tasik ni dekat dengan laut. Air masin boleh masuk dalam konkrit, makan besi kat dalam. Besi kembang, konkrit pecah. Dari atas, kau tak nampak apa-apa. Jadi lepas tiga puluh dua tahun, buat kali pertama, kau keringkan tasik dia. Baru nampak. Tiang, rasuk, teritip. Ikan dalam tu pun dijual, duit masuk tabung masjid. Sekarang tiang dengan rasuk tu tengah dibaiki. Nanti air masuk balik, dan dia terapung semula. Kau baru je bina Masjid Terapung Kuala Ibai. Tak. Pekerja yang bina.
 
 (Habis terus. Tiada "follow".)
 
