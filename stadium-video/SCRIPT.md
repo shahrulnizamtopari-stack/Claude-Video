@@ -1,6 +1,6 @@
 # Stadium Nasional Bukit Jalil ("Mana tiang bumbung ni?"): skrip draf 1
 Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover.
-Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Anggaran 50 hingga 55 saat.
+Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Anggaran 58 saat (160 patah kata, ikut rentak video masjid).
 
 ## Voiceover
 Kau nak tutup kepala lapan puluh tujuh ribu orang. Tapi kalau kau letak tiang, ada yang tak nampak padang. Jadi kau buang semua tiang depan penonton. Tapi bumbung ni kena menganjur enam puluh enam meter. Kalau guna rasuk besi, berat dia sendiri tarik dia ke bawah. Jadi kau guna kabel. Tapi kabel lembik. Dia cuma kuat bila ditarik. Jadi kau tarik, tiga puluh lapan pasang, keliling stadium. Tapi bila semua tarik ke tengah, yang luar nak masuk ke dalam. Jadi kau pasang gelang besi kat luar, tahan semua. Tapi kat tengah tu padang. Kabel nak ikat kat mana? Jadi kau ikat kat dua lagi gelang, tergantung atas udara. Cuba tengok basikal kau. Rim, jejari, hab. Sama je. Tapi bumbung ni ringan, angin boleh angkat dia. Jadi satu kabel tahan dia dari jatuh, satu lagi tahan dia dari terbang. Lepas tu kau hampar kain. Ya, kain. Lebih lima padang bola. Kau baru je bina Stadium Bukit Jalil. Tak. Pekerja yang bina.
