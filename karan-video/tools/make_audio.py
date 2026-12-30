@@ -105,8 +105,8 @@ for b in beats: # compressions: hits just after the push starts
 put(fx, whoosh(.5, 120, 1800), rel("k17", -.2), .3); put(fx, glide(320, 520, .3, .4), rel("k16b", .1), .07)
 put(fx, squeak(900, .2), rel("k18", .1), .13, -.4); put(fx, whoosh(.4, 300, 3000), rel("k18", .02), .2, -.4); [put(comic, pluck(m), rel("k18", u), .16) for m, u in ((74, .55), (77, .8), (81, 1.05))]
 put(fx, whoosh(.3, 400, 3000), rel("k18b", -.08), .2); put(fx, nz(filt(noise(.12), 300, 1600)) * np.exp(-T(.12) * 30), rel("k18b", .02), .25); put(fx, nz(filt(noise(.4), 2200, 7000) * np.hanning(int(.4 * SR))), rel("k18b", .72), .13); put(fx, squeak(1100, .16), rel("k18b", 1.12), .13, .3); put(fx, popp(), rel("k18b", 1.2), .25, .3)
-put(fx, pant(1.0, 2.0, 500, 2200), rel("k19a", .02), .2); sr = siren(C["k19"] + 1.6 - C["k19a"] + .4); t = np.linspace(0, 1, len(sr)); put(fx, fade(sr * np.interp(t, [0, .42, .62, 1], [.12, .7, 1, .5]), .1, .35), C["k19a"], .075, .1)
-put(fx, whoosh(1.1, 90, 1500, .8), rel("k19", 0), .4); put(fx, nz(filt(noise(.5), 900, 4200) * np.hanning(int(.5 * SR))), rel("k19", .62), .12)
+put(fx, pant(1.0, 2.0, 500, 2200), rel("k19a", .02), .2); sr = siren(C["k19"] + 1.6 - C["k19a"] + .4); t = np.linspace(0, 1, len(sr)); put(fx, fade(sr * np.interp(t, [0, .42, .62, 1], [.12, .7, 1, .5]), .1, .35), C["k19a"], .058, .1)
+put(fx, whoosh(1.1, 90, 1500, .8), rel("k19", 0), .2); put(fx, nz(filt(noise(.5), 900, 4200) * np.hanning(int(.5 * SR))), rel("k19", .62), .12)
 put(fx, glide(260, 760, .3, .3), rel("k20", .08), .1); put(fx, popp(), rel("k20", .3), .45); put(fx, thud(.6, 60), rel("k20", .5), .45); [put(fx, squeak(500, .12), rel("k20", u), .09) for u in (.95, 1.6)]
 wl = nz(filt(noise(1.4), 250, 1500)) * (.7 + .3 * np.sin(2 * np.pi * 11 * T(1.4))); put(fx, fade(wl, .08, .1), C["k22a"], .16); [put(fx, squeak(1900, .09), rel("k22a", .1 + i * .42), .05, .2) for i in range(3)]; put(fx, thud(.5, 80), rel("k22a", 1.25), .3)
 for u in (.05, .42, .62, .74, 1.0, 1.12, 1.22, 1.45, 1.55): put(fx, heart(), rel("k21", u - .08), .5); put(fx, tone((1046,), .07), rel("k21", u), .055)
