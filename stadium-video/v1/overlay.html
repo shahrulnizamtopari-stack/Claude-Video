@@ -15,14 +15,14 @@ const state = makeState({}), cam = new THREE.PerspectiveCamera(50, 1080 / 1920, 
 const ST = [ // [in, out, count(u, t) -> text, label, detail, source, size class]
   [0, cut("2"), () => "Mana tiang bumbung ni?", "", "", "", "t"],
   [cut("2") + 0.05, cut("3"), (u) => Math.round(87000 * u).toLocaleString("en-US"), "orang", "", "", ""],
-  [cut("12") + 0.1, cut("13"), (u) => Math.round(36 * u) + " pasang", "kabel, keliling stadium", "", "", "m"],
+  [cut("12") + 0.1, cut("13"), (u, t) => { let k = ((t - cut("12")) / (cut("13") - cut("12")) + 0.08) / 0.98; k = Math.max(0, Math.min(1, k)); return Math.max(1, Math.round(36 * k * k * (3 - 2 * k))) + " pasang"; }, "kabel, keliling stadium", "", "", "m"],
   [cut("22") + 0.02, cut("23"), () => "Sama je", "", "", "", "m"],
   [cut("29") + 0.1, cut("30"), (u) => "± " + Math.round(38500 * u).toLocaleString("en-US") + " m²", "lebih 5 padang bola", "", "Sumber: sbp (jurutera bumbung)", "k"],
   [cut("30") + 0.12, cut("31"), () => "Stadium Nasional Bukit Jalil", "Kuala Lumpur, 1998", "", "", "t"],
 ];
 const O = (k) => { const a = k / 36 * Math.PI * 2; return [143 * Math.cos(a), 43, 112.5 * Math.sin(a)]; }, inw = (k, f) => { const q = O(k); return [q[0] * f, 43, q[2] * f]; };
 const LAB = [ // [in, out, text, world point, dx, dy, size]
-  [cut("3") + 0.25, w(5.55), "Tiang", [8.7, 34, 60], 30, -420, 60],
+  [cut("3") + 1.2, w(5.55), "Tiang", [8.7, 34, 60], 30, -420, 60],
   [cut("4") + 0.12, cut("5"), "Tak nampak padang", [8.7, 9, 60], 0, -330, 60],
   [cut("7") + 0.1, cut("8"), "Rasuk besi", [0, 43, 84], 60, -330, 60], [cut("8") + 0.45, cut("9"), "Berat sendiri", [0, 22.5, 52.5], -60, 250, 60],
   [cut("9") + 0.3, cut("10"), "Kabel", [5.6, 1.0, 2.4], 250, 330, 60],
@@ -36,7 +36,7 @@ const LAB = [ // [in, out, text, world point, dx, dy, size]
   [cut("25") + 0.2, cut("26"), "Tahan dari jatuh", [2, 36.4, 58], -330, 330, 60], [cut("26") + 0.2, cut("27"), "Tahan dari terbang", [2, 49.0, 62], -260, -560, 60],
   [cut("27") + 0.2, cut("28"), "Kain", [40, 48, 70], -60, -470, 72],
 ];
-const DIM = [[w(12.95), cut("7"), [0, 47, 109], [0, 55, 43.2], "66 m", 30, -110]], XX = [];
+const DIM = [[cut("6") + 1.3, cut("7"), [0, 47, 109], [0, 55, 43.2], "66 m", 30, -110]], XX = [];
 // single arrows: [in, out, from, to, colour]
 const ARW = [...[2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35].map((k, i) => [cut("13") + 0.15 + i * 0.03, cut("14"), inw(k, 0.93), inw(k, 0.60), "#ff5a2a"]), ...[8, 9.5, 11, 12.5, 14, 15.5].map((k) => [cut("14") + 0.2, cut("15"), inw(k, 1.02), inw(k, 0.80), "#ff5a2a"]),
   [cut("8") + 0.4, cut("9"), [0, 40, 60], [0, 14, 58], "#ff5a2a"], [cut("24") + 0.15, cut("25"), [30, 58, 60], [30, 82, 60], "#ff5a2a"], [cut("25") + 0.25, cut("26"), [6, 26, 43], [6, 33, 43], "#ff5a2a"], [cut("26") + 0.25, cut("27"), [6, 62, 43], [6, 53.5, 43], "#ff5a2a"]];
