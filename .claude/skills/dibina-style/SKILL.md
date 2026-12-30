@@ -1,6 +1,6 @@
 ---
 name: dibina-style
-description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", "macam video Putrajaya", "macam video monorel", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works) and putrajaya-video/ (planned city, lake, traffic, what-if) and monorel-video/ (abandoned bridge, ageing, reopening). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
+description: House style "MACAM MANA DIBINA" for vertical 3D films that show how a real building, bridge or landmark was built - one continuous camera take over a realistic hazy 3D rebuild of the real site, a huge white "MACAM MANA … DIBINA?" title that breaks into slices while time rewinds, then the structure rises piece by piece in date order with a year counter, big count-up numbers with sources, cranes, boats and workers, and a "today" end card. Made in plain code (Three.js, no Blender, no HyperFrames). Use whenever the user says "style dibina", "macam mana dibina", "macam video jambatan angkat", "macam video KLCC tu", "macam video Kenyir", "macam video kereta api Bukit Besi", "macam video bumbung stadium", "macam video terowong", "macam video Bukit Bendera", "macam video Putrajaya", "macam video monorel", "macam video Kuala Kubu", "macam video banjir Ampang Pecah", or asks for a construction / history film of a building, tower, mosque, dam, stadium or bridge. Reference projects - jambatan-video/ (Jambatan Angkat Kuala Terengganu, city) kenyir-video/ (Empangan Kenyir, landscape) bukitbesi-video/ (Bukit Besi railway: people, train, close-ups) stadium-video/ (stadium roof collapse, investigation, night match) terowong-video/ (underground) and bukitbendera-video/ (hill railway on real map data, table model that explains how it works) and putrajaya-video/ (planned city, lake, traffic, what-if) and monorel-video/ (abandoned bridge, ageing, reopening) and kualakubu-video/ (simulated flood, broken dam, lost town, four ages of one street). Holds the look in numbers, the story template, the process, the reusable code and the pitfalls already solved.
 ---
 
 # MACAM MANA DIBINA
@@ -294,3 +294,24 @@ suspension bridge, an unfinished project, or any "why is this empty" story. The 
 - **People:** faces are crude close up. Let them walk or ride away from the camera.
 - **Clear the view:** `open(c, to, k, far)` removes trees in the wedge between camera and subject.
 - **Same numbers twice are a hint:** when a sound change does not move the "voice least clear" list, the fault is elsewhere (here the music, not the effects).
+
+## 14. Floods, dams that break, a town that is no longer there (copy `kualakubu-video/`)
+
+`kualakubu-video/` (93 s) is the ninth film: "KENAPA PEKAN NI HILANG?". Facts, sources, what the sources disagree on and what was left out: its `SCRIPT.md`.
+Best start for water disasters, old Malay or mining towns, and "this place used to be ..." stories.
+
+- **Water is simulated, not faked:** `tools/flood.py` runs a shallow-water simulation on the real ground (dam + town); the shader replays the frames
+  (`assets/geo/dam.bin.gz`, `town.bin.gz`). River, pond and flood are one mesh in `water.js`. Water that falls (over the crest, jets through rotten wood) is
+  `buildFalls`: thin sheets, light brown, never pure white. Big white droplets look like confetti; keep them small and few.
+- **Water level for underwater tint:** set `wl` well below the camera in dam and pit shots, or the picture turns teal.
+- **One street, four ages:** thatch 1883, zinc 1885, shophouses 1913, today. All from the same kit (`arch.js`, `town.js`): boxes with a surface id per vertex.
+- **Height people can feel:** a red and white post with 1 ft bands, not only a number.
+- **Real shop lots:** OpenStreetMap maps old shophouses lot by lot (about 6 × 25 m). `rowsOf` in `modern.js` joins lots side by side into rows. Filtering out
+  "small buildings" removes the whole town centre and leaves empty fields.
+- **Trees and houses:** the `tame` mask keeps today's houses and streets free of forest. When time rewinds, check each tree group's weight at both ends of the move
+  (a group that starts at 0 instead of 1 makes the forest vanish in one frame; the scan does not flag it, so look at a strip of every third frame).
+- **Buildings that are not there yet** must leave the shadow pass too (push their vertices far below), or their shadows lie on an empty field.
+- **Walls on uneven ground** go 3-4 m below floor level, or they float when seen from the low side.
+- **Legend is labelled as legend:** the white crocodile shot is cold and misty and says "Lagenda, bukan fakta sejarah". Unsure causes keep "dikatakan".
+- **Plan on paper** (`desk.js`): old town crossed out, dashed arrow, new town ringed. Good for any "they moved it" story.
+- **Puddles** only on flat ground close to the river; on a slope they look like patches of paint.
