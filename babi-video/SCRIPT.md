@@ -1,6 +1,6 @@
 # Kena kejar babi hutan, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 3)
 
-9:16, lebih kurang 70 saat. Gaya sama macam `karan-video/` (style kalau kena). Status: **draf skrip, tunggu kelulusan**.
+9:16, lebih kurang 70 saat. Gaya sama macam `karan-video/` (style kalau kena). Status: **papan cerita siap (`boards/storyboard.jpg`, 25 gambar), tunggu kelulusan dan suara**. Bina semula: `node tools/shot.mjs DIR 540 960 "k01:0.5,…"`, kemudian `node tools/board.mjs DIR`. Gambar dalam telefon (`assets/selfie.jpg`) ialah gambar pegun babak `k23s`. `tools/` lain, `timing.js` dan `overlay.html` masih perlu disesuaikan lepas suara siap.
 
 Idea utama: caranya **terbalik** dengan episod 1. Anjing: jadi pokok, jadi batu. Babi hutan: panjat pokok, jangan jadi batu.
 
