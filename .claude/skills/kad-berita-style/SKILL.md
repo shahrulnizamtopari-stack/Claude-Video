@@ -122,6 +122,9 @@ Set `NODE_PATH=$(npm root -g)` if `require("playwright")` fails.
   shots. It shows only at full size AND in sequence, so stills and the tiny scan both look fine. `final.cjs` now
   forces a full repaint per frame; keep it, and always run `verify.cjs`. A few hundred differing px on a pulsing pill or a cut
   is normal; tens of thousands is a fault.
+- `verify.cjs` ignores alpha: flatten `caps.mov` onto black with ffmpeg `overlay` before checking it, or every grey word counts as different.
+- One late photo need not hold up the render: `final.cjs out plate 1 30 1 <from s> <to s>` renders one range; join ranges with ffmpeg concat `-c copy`.
+- Check what is printed on clothes and walls behind a person (party names, logos): crop it out, or blur the background text and say so in `CREDITS.md`.
 - **End state on the first frame.** `fromTo` with `immediateRender:false` shows an element finished until its tween starts. The
   wrapper at the top of `film.js` sets the start state; do not bypass it with raw `tl.to` on a hidden element.
 - **Hide with opacity, not visibility** inside a shot: seeking back restores `visible` and the element shows through every shot.
