@@ -13,8 +13,8 @@ html,body{background:var(--ink);overflow:hidden}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:Mont;color:var(--wht);transform-origin:0 0}
 .abs{position:absolute}
 #cam{position:absolute;inset:0}
-.shot{position:absolute;inset:0;visibility:hidden}
-.pic{position:absolute;left:0;top:0;width:1080px;height:1420px;overflow:hidden}
+.shot{position:absolute;inset:0;visibility:hidden;background:var(--ink)}
+.pic{transform-origin:50% 100%;position:absolute;left:0;top:0;width:1080px;height:1420px;overflow:hidden}
 .bg{position:absolute;inset:-40px;background-size:cover;background-position:50% 50%}
 .dim .bg{filter:brightness(.42) saturate(.75)}
 .lift .bg{filter:brightness(1.7) saturate(1.1)}
@@ -24,7 +24,7 @@ html,body{background:var(--ink);overflow:hidden}
  radial-gradient(700px 900px at -6% 66%,rgba(255,60,40,.42),rgba(255,60,40,0) 70%)}
 .hero{position:absolute;left:0;top:0;width:1080px;height:920px;perspective:1700px;perspective-origin:50% 60%;clip-path:inset(0 0 -490px 0)}
 .p3{transform-style:preserve-3d}
-.scrim{position:absolute;left:0;top:0;width:1080px;height:1420px;background:linear-gradient(180deg,rgba(3,10,18,0) 800px,rgba(3,10,18,.55) 940px,rgba(3,10,18,.8) 1080px,rgba(3,10,18,.92) 1300px,var(--ink) 1410px)}
+.scrim{position:absolute;left:0;top:0;width:1080px;height:1440px;background:linear-gradient(180deg,rgba(3,10,18,0) 800px,rgba(3,10,18,.55) 940px,rgba(3,10,18,.8) 1080px,rgba(3,10,18,.92) 1300px,var(--ink) 1410px)}
 .scrim.hard{background:linear-gradient(180deg,rgba(3,10,18,.96) 0,rgba(3,10,18,.86) 225px,rgba(3,10,18,0) 330px,rgba(3,10,18,0) 730px,rgba(3,10,18,.9) 930px,var(--ink) 1010px)}
 .txt{position:absolute;left:75px;top:932px;width:960px}
 .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:28px;letter-spacing:.4px;padding:11px 19px 12px;white-space:nowrap}
@@ -53,7 +53,7 @@ html,body{background:var(--ink);overflow:hidden}
 .cal .pg{position:absolute;inset:0;background:linear-gradient(180deg,#fff,#e9eef2);border-radius:14px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.55);transform-origin:50% 0;backface-visibility:hidden}
 .cal .pg h4{height:112px;background:var(--red);color:#fff;text-align:center;font:800 40px/112px Mont;letter-spacing:1px}
 .cal .pg p{height:328px;color:#0b1016;text-align:center;font:700 296px/318px Barlow;letter-spacing:-4px}
-.cal .ring{position:absolute;top:-22px;width:20px;height:56px;border-radius:10px;background:linear-gradient(90deg,#9aa6b0,#fff,#7d8994);z-index:5;transform:translateZ(4px)}
+.cal .ring{position:absolute;top:-22px;width:20px;height:56px;border-radius:10px;background:linear-gradient(90deg,#9aa6b0,#fff,#7d8994);z-index:5;transform:translateZ(60px)}
 .lbl{position:absolute;white-space:nowrap;font:700 30px/1 Mont;letter-spacing:.5px}
 .pill{background:rgba(3,10,18,.78);border:2px solid rgba(255,255,255,.28);border-radius:40px;padding:15px 26px;font:700 28px/1 Mont;position:absolute;white-space:nowrap}
 /* letter */

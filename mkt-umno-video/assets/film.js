@@ -1,6 +1,9 @@
 const {DUR,S,WIPES,K,SHOTS,CAPS,HOT}=STORY, P="assets/photos/", q=new URLSearchParams(location.search);
 const cam=document.getElementById("cam"), $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const tl=gsap.timeline({paused:true,defaults:{ease:"power3.out"}});
+// every element waits in its start state: the first fromTo on a property also sets that start value before the timeline runs
+const seen=new Map(), rawFromTo=tl.fromTo.bind(tl);
+tl.fromTo=(t,a,b,at)=>{ if(b.immediateRender===false) gsap.utils.toArray(t.nodeType||typeof t=="string"||Array.isArray(t)?t:[]).forEach(e=>{const k=seen.get(e)||seen.set(e,new Set()).get(e),v={};for(const p in a)if(!k.has(p)){v[p]=a[p];k.add(p);}if(Object.keys(v).length)gsap.set(e,{...v,...(b.transformOrigin?{transformOrigin:b.transformOrigin}:{})});}); return rawFromTo(t,a,b,at); };
 const el=(h,p)=>{const d=document.createElement("div");d.innerHTML=h.trim();const e=d.firstChild;p.appendChild(e);return e;};
 if(q.get("scale"))$("#root").style.transform=`scale(${q.get("scale")})`;
 // ---------- pictures: [file, background-position, zoom from, zoom to, x drift, dim]
@@ -8,7 +11,7 @@ const BG=[["pputra3.jpg","50% 60%",1.18,1.06,0,1],["istana.jpg","skyline",1.0,1.
 const shots=SHOTS.map((s,i)=>{
   const a=S[i],b=S[i+1]??DUR,g=BG[i];
   const e=el(`<div class="shot" id="s${i}"><div class="pic ${g&&g[5]?["","dim","lift"][g[5]]:""}">${g?`<div class="bg" style="background-image:url(${P+g[0]});${g[1]=="palace"?"background-size:2130px auto;background-repeat:no-repeat;background-position:-742px -168px":g[1]=="skyline"?"background-size:3000px auto;background-repeat:no-repeat;background-position:-40px 40px;background-color:#031a2a":"background-position:"+g[1]}"></div>`:""}</div><div class="hero"></div><div class="scrim ${[4,6,8].includes(i)?"hard":""}"></div><div class="txt"><div class="tag">${s.tag.replace("/","&nbsp;/&nbsp;")}</div><div class="hl"><span>${s.h[0]}</span></div><div class="hl h2"><span>${s.h[1]}</span></div></div><div class="rule"></div><div class="cr">Foto&nbsp; /&nbsp; ${s.cr}</div></div>`,cam);
-  if(i)tl.set(e,{visibility:"visible"},a);else e.style.visibility="visible"; if(i<SHOTS.length-1)tl.set(e,{visibility:"hidden"},b);
+  const IN=WIPES.includes(a)?a-.17:a, OUT=WIPES.includes(b)?b+.24:b; if(i)tl.set(e,{visibility:"visible"},IN);else e.style.visibility="visible"; if(i<SHOTS.length-1)tl.set(e,{visibility:"hidden"},OUT);
   if(g)tl.fromTo($(".bg",e),{scale:g[2],x:0},{scale:g[3],x:g[4],duration:b-a+.05,ease:"none",immediateRender:false},a);
   const H=$$(".hl span",e),T=$(".tag",e),R=$(".rule",e), same=i==17;
   if(i>0){
@@ -49,7 +52,7 @@ let H=i=>shots[i].hero, A=i=>shots[i].a, D=i=>shots[i].b-shots[i].a;
 { // 2 pages tear off from 31 to 9
   const c=cal(H(2),340,330,"JANUARI","9",1.12); from(c,[{y:120,opacity:0,rotationX:-30},{y:0,opacity:1,rotationX:0}],.45,A(2)+.05);
   const seq=[["DISEMBER",31],...[1,2,3,4,5,6,7,8].map(n=>["JANUARI",n])];
-  seq.forEach(([m,d],i)=>{const p=el(`<div class="pg" style="z-index:${20-i}"><h4>${m}</h4><p>${d}</p></div>`,c); gsap.set(p,{z:10-i});
+  seq.forEach(([m,d],i)=>{const p=el(`<div class="pg" style="z-index:${20-i};box-shadow:0 5px 14px rgba(0,0,0,.16)"><h4>${m}</h4><p>${d}</p></div>`,c); gsap.set(p,{z:10-i});
     const t=K.tunggu-.5+i*.115; tl.fromTo(p,{rotationX:0,y:0,x:0,rotationZ:0},{rotationX:105,y:-150,duration:.3,ease:"power2.in",immediateRender:false},t); tl.set(p,{visibility:"hidden"},t+.3);});
   tl.to(c,{scale:1.3,duration:.12,ease:"power3.out"},K.jan9+.42).to(c,{scale:1.16,duration:.5},K.jan9+.54); shake(K.jan9+.45,.9); burst(K.jan9+.45,540,560,50);
 }
@@ -87,7 +90,6 @@ let H=i=>shots[i].hero, A=i=>shots[i].a, D=i=>shots[i].b-shots[i].a;
 }
 { // 8 letter page 1 macro: item 4
   const p=paper(H(8),1,1700,-285,-1270,[[218,1392,908,31,""],[140,1424,985,31,""],[140,1456,190,31,"r"]]);
-  tl.fromTo(p,{rotationX:36,rotationZ:-7,scale:.72,y:-120},{rotationX:10,rotationZ:-2.2,scale:.62,y:0,duration:.01,immediateRender:false},A(8));
   gsap.set(p,{transformOrigin:"48% 80%"}); tl.fromTo(p,{scale:.5,rotationX:34,rotationZ:-9},{scale:.64,rotationX:12,rotationZ:-3,duration:.55,immediateRender:false},A(8)).to(p,{scale:.72,rotationX:5,rotationZ:.6,duration:D(8)-.55,ease:"sine.inOut"},A(8)+.55);
   const m=$$(".mk",p);[23.0,23.4,K.quo-.05].forEach((t,i)=>tl.fromTo(m[i],{scaleX:0},{scaleX:1,duration:i==2?.28:.42,ease:"power2.inOut",immediateRender:false},t));
 }
@@ -107,13 +109,13 @@ let H=i=>shots[i].hero, A=i=>shots[i].a, D=i=>shots[i].b-shots[i].a;
   const nd=$$(".nd",g),lb=$$(".lbl",g); pop(nd[0],A(12)+.05,.4); pop(lb[0],A(12)+.15,.4); tl.fromTo($(".ln",g),{scaleX:0},{scaleX:1,duration:.8,ease:"power2.inOut",immediateRender:false},A(12)+.35); pop(nd[1],K.sumpah,.45); pop(lb[1],K.sumpah+.1,.4); burst(K.sumpah+.1,845,565,30);
 }
 { // 13 waiting for an answer
-  const c=el(`<div class="abs" style="right:75px;top:560px;width:300px;height:150px;border-radius:34px 34px 6px 34px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:24px">${"<i style='width:34px;height:34px;border-radius:50%;background:#fff'></i>".repeat(3)}</div>`,H(13));
+  const c=el(`<div class="abs" style="right:45px;top:690px;width:264px;height:132px;border-radius:34px 34px 6px 34px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:24px">${"<i style='width:34px;height:34px;border-radius:50%;background:#fff'></i>".repeat(3)}</div>`,H(13));
   pop(c,K.tiada-.1,.4); $$("i",c).forEach((d,i)=>{for(let k=0;k<3;k++)tl.fromTo(d,{y:0},{y:-24,duration:.16,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},K.tiada+.35+k*.6+i*.12)});
 }
 { // 14 resignation letter: stamped, then torn in two
   const L=`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#fff,#e6ecf0);color:#0b1016;padding:46px 48px"><div style="font:700 60px/60px Barlow">PELETAKAN JAWATAN</div><div style="font:700 26px/40px Mont;color:#68737d">Menteri Barisan Nasional</div>${[94,86,92,60,90,74,40].map(w=>`<div style="height:13px;margin-top:29px;width:${w}%;background:#aeb9c2;border-radius:6px"></div>`).join("")}</div>`;
   const z="polygon(0 0,52% 0,47% 12%,55% 25%,46% 40%,54% 55%,47% 70%,55% 84%,49% 100%,0 100%)",y="polygon(52% 0,100% 0,100% 100%,49% 100%,55% 84%,47% 70%,54% 55%,46% 40%,55% 25%,47% 12%)";
-  const w=el(`<div class="abs p3" style="left:270px;top:265px;width:540px;height:620px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))"><div class="abs hf" style="inset:0;clip-path:${z}">${L}</div><div class="abs hf" style="inset:0;clip-path:${y}">${L}</div></div>`,H(14));
+  const w=el(`<div class="abs p3" style="left:270px;top:265px;width:540px;height:620px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))"><div class="abs hf" style="inset:0;clip-path:${z}">${L}</div><div class="abs hf" style="inset:0;clip-path:${y}">${L}</div><div class="abs wh" style="inset:0">${L}</div></div>`,H(14)); tl.set($(".wh",w),{visibility:"hidden"},K.terbatal+.5);
   from(w,[{y:600,rotationZ:-14},{y:0,rotationZ:-3}],.6,A(14)+.03); tl.to(w,{rotationZ:0,duration:1.2,ease:"sine.inOut"},A(14)+.65);
   const s=el(`<div class="stamp" style="left:300px;top:510px;font-size:130px;background:rgba(255,255,255,.94)">TERBATAL</div>`,H(14)); slam(s,K.terbatal+.1,-9); shake(K.terbatal+.1,1.4); burst(K.terbatal+.1,540,590,60);
   const h=$$(".hf",w); tl.to(h[0],{x:-85,rotation:-7,y:22,duration:.55},K.terbatal+.5).to(h[1],{x:85,rotation:7,y:34,duration:.55},K.terbatal+.5);
@@ -152,12 +154,12 @@ CAPS.forEach(([a,b],i)=>{const e=el(`<div class="cap">${WORDS.slice(a,b+1).map((
 const cx=$("#fx").getContext("2d"), rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 function fx(t){cx.clearRect(0,0,1080,1920);
   for(let i=0;i<46;i++){const z=.4+rnd(i)*1.2,x=(rnd(i+50)*1180+t*(8+16*z))%1180-50,y=((rnd(i+90)*1300-t*(14+26*z))%1300+1300)%1300+60,a=(.1+.25*rnd(i+7))*(1+Math.sin(t*2+i))/2*(y<260?.3:1);cx.fillStyle=i%4?`rgba(255,225,200,${a})`:`rgba(255,96,64,${a*1.6})`;cx.beginPath();cx.arc(x,y,1.4+z*2,0,7);cx.fill();}
-  for(const [b,x,y,n,g] of bursts){const d=t-b;if(d<0||d>1)continue;const k=1-Math.pow(1-d,3);
+  for(const [b,x,y,n,g] of bursts){const d=t-b;if(d<0||d>1||S.some(c=>c>b+.05&&t>=c))continue;const k=1-Math.pow(1-d,3);
     cx.strokeStyle=`rgba(255,255,255,${.7*(1-d)})`;cx.lineWidth=10*(1-d);cx.beginPath();cx.arc(x,y,40+k*430*g,0,7);cx.stroke();
     for(let i=0;i<n;i++){const an=rnd(i+b*9)*6.283,sp=(.35+rnd(i+3)*.9)*430*g,px=x+Math.cos(an)*sp*k,py=y+Math.sin(an)*sp*k+260*d*d;cx.save();cx.translate(px,py);cx.rotate(an+d*6);cx.globalAlpha=1-d;cx.fillStyle=["#ff4530","#ffc533","#f1f5f8"][i%3];const w=(6+rnd(i+20)*13)*(1-d*.6);cx.fillRect(-w,-w*.28,w*2,w*.56);cx.restore();}}
 }
 let sh=t=>{let x=0,y=0,z=0;for(const [b,g] of shakes){const d=t-b;if(d>=0&&d<.5){const e=Math.exp(-d*9)*g;x+=Math.sin(d*92)*13*e;y+=Math.cos(d*78)*15*e;z+=.022*e;}}return[x,y,z];};
-window.__renderAt=t=>{tl.seek(Math.max(.0001,Math.min(t,DUR-.001)),false);fx(t);const[x,y,z]=sh(t);cam.style.transform=`translate(${x}px,${y}px) scale(${1+z})`;};
+window.__renderAt=t=>{tl.seek(Math.max(.0001,Math.min(t,DUR-.001)),false);fx(t);const w=WIPES.findIndex(c=>t>=c-.17&&t<c+.24),X=+gsap.getProperty("#slash","x");shots.forEach((q,i)=>{const c=w>=0&&q.a==WIPES[w]?`polygon(0 -60px,${X+415}px -60px,${X+85}px 1980px,0 1980px)`:"none";if(q.e.style.clipPath!=c)q.e.style.clipPath=c;});const[x,y,z]=sh(t);cam.style.transform=`translate(${x}px,${y}px) scale(${1+z})`;};
 if(q.get("layer")=="plate")caps.style.display="none";
 if(q.get("layer")=="caps"){$("#plate").style.display=$("#fx").style.display=$("#hdr").style.display=$("#slash").style.display=$("#flash").style.display="none";$("#root").style.background="transparent";document.documentElement.style.background=document.body.style.background="transparent";}
 window.__timelines=window.__timelines||{};window.__timelines.main=tl;tl.eventCallback("onUpdate",()=>{});__renderAt(0);
