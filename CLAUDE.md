@@ -25,7 +25,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   use the `merah-biru-style` skill (`.claude/skills/merah-biru-style/SKILL.md`). Reference project: `sara-video/`.
 - **KAD BERITA** (news cards: full photo, red tag, giant white + yellow headline, slash wipes, 3D calendars / stamps / the real
   statement letter, "KOMEN A ATAU B"): when the user says "kad berita", "style kad berita", "style animoro" or "macam video MKT UMNO", use the
-  `kad-berita-style` skill (`.claude/skills/kad-berita-style/SKILL.md`). Own renderer, not HyperFrames. Reference project: `mkt-umno-video/`.
+  `kad-berita-style` skill (`.claude/skills/kad-berita-style/SKILL.md`). Own renderer, not HyperFrames. Reference projects: `mkt-umno-video/` (dates, documents) and
+  `bilik-mkt-video/` (real 3D meeting room; "macam video bilik MKT").
 - **MACAM MANA DIBINA (how a real building or bridge was built):** realistic hazy 3D rebuild of the real site, one camera take, huge
   "MACAM MANA … DIBINA?" title that breaks up as time rewinds, then the structure rises with a year counter and big numbers. When the
   user says "style dibina", "macam video jambatan angkat", "macam video KLCC tu" or "macam video Kenyir", use the `dibina-style` skill

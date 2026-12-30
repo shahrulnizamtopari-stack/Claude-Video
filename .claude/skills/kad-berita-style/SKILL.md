@@ -1,6 +1,6 @@
 ---
 name: kad-berita-style
-description: House style "KAD BERITA" for vertical 2D/3D news-card explainers on current affairs and politics - full-bleed real photos fading into near-black ink, a red tag above a two-line giant condensed headline (white line + yellow line) that changes with every shot, animoro studio header with date and progress bar, red-and-white diagonal slash wipes, one 3D prop per beat (tear-off calendar, clock, the real statement letter with highlighter, stamps, seat chart, torn letter, A/B cards), word-by-word captions, photo credit line, "KOMEN A ATAU B" ending, Malay voiceover-synced. Use whenever the user says "kad berita", "style kad berita", "style animoro", "macam video MKT UMNO", "macam video dua tarikh bertembung", or sends a voiceover plus a media statement / news screenshots and wants a news-card video. Not a globe (globe-merah), not text-only (merah-biru-style, readout-style). Reference project is mkt-umno-video/. Holds the look in numbers, the props, the process, reusable code and pitfalls.
+description: House style "KAD BERITA" for vertical 2D/3D news-card explainers on current affairs and politics - full-bleed real photos fading into near-black ink, a red tag above a two-line giant condensed headline (white line + yellow line) that changes with every shot, animoro studio header with date and progress bar, red-and-white diagonal slash wipes, one 3D prop per beat (tear-off calendar, clock, the real statement letter with highlighter, stamps, seat chart, torn letter, A/B cards), word-by-word captions, photo credit line, "KOMEN A ATAU B" ending, Malay voiceover-synced. Use whenever the user says "kad berita", "style kad berita", "style animoro", "macam video MKT UMNO", "macam video dua tarikh bertembung", or sends a voiceover plus a media statement / news screenshots and wants a news-card video. Not a globe (globe-merah), not text-only (merah-biru-style, readout-style). Reference projects are mkt-umno-video/ and bilik-mkt-video/ (with real 3D rooms; "macam video bilik MKT"). Holds the look in numbers, the props, the process, reusable code and pitfalls.
 ---
 
 # KAD BERITA
@@ -9,6 +9,9 @@ Reference film: `mkt-umno-video/` ("MKT UMNO: Dua Tarikh Bertembung", 31 Dis 202
 The look comes from a reference video the user sent (animoro studio news cards) with the request "make it better"; what was
 added is the 3D props that act out the sentence, the real letter, word-timed captions and the sound.
 Stills: `docs/styles/kad-berita-mkt-*.jpg`. Plain HTML/CSS 3D + a paused GSAP timeline + a small canvas; own renderer, no HyperFrames.
+
+Second film: `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", same day), 55 s, 19 shots. Seven of its shots are **real 3D sets** (§2b).
+Use it as the copy source when the story happens inside a place nobody could film; use `mkt-umno-video/` when it is about dates and documents.
 
 ## 1. Look (numbers)
 
@@ -56,7 +59,22 @@ One prop per shot, and it must **act out the verb** on the spoken word. Reuse be
 | Head-on collision, split photo | shot 15 | Two sides clash (the climax, biggest shake and burst) |
 | A/B cards | shots 16+17 | The question; the spoken side glows, the other dims, both return for the pill |
 
+| News quote card | `news(h,date,title,body)` in `bilik-mkt-video` | A report's own words, plain type, highlighter on the phrase; never a fake screenshot of the site |
+| Rumour phone | `phone()` | Hearsay, generic bubbles marked *ilustrasi; goes grey when stamped |
+| Warning sign and tapes | shot 8 | "Tapi hati-hati" |
+
 Helpers: `from`, `pop`, `slam`, `shake(t,strength)`, `burst(t,x,y,n,size)`, `cut()` for a cut-out person.
+
+## 2b. 3D sets (`bilik-mkt-video/assets/room.js`)
+
+A shot with `room:"name"` in `story.js` gets a canvas in place of the photo; `film.js` calls `ROOM.draw(name,t,canvas)` with film time.
+Ready sets: `luar` (closed doors, clock), `buka` (doors open, microphones, padlock), `kerusi` (empty chairs with nameplates), `hibrid`
+(wall screen of online tiles), `keluar` (figures walk out with "?"), `soal` (push to the door), `tegang` (table splits), `suara` (hall, cards raised).
+- Look at a set alone: `node tools/room.cjs out kerusi:15 kerusi:17`. Times inside a set are film times: change them with the story.
+- Scene centre is shifted to y ≈ 590 so the headline never covers it. Bloom is a cheap blurred copy; keep light on wood low or the table burns out.
+- Figures have no face features and stand for nobody. The credit line says `Ilustrasi 3D, bukan bilik atau orang sebenar`.
+- An unconfirmed claim keeps a BELUM DISAHKAN mark on screen for its whole shot, and names no one.
+- Chromium needs the WebGL arguments that are in `tools/{stills,final,verify}.cjs`; about 0.3 s per frame, so the plate takes 5 to 8 min.
 
 ## 3. Motion and sound
 

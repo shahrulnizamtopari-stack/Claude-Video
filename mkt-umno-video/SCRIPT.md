@@ -10,4 +10,4 @@ Lapisan render: `?layer=plate` (tanpa caption), `?layer=caps` (caption sahaja).
   Perkara 4 guna perkataan "tidak seiring"; "bercanggah" ada dalam Perkara 3 (rombakan kecil).
 - Tarikh akhir 31 Dis, angkat sumpah awal Januari: Malaysia Dateline, TVS, Newswav 29 Dis (sidang media Ipoh).
 - "Peletakan jawatan terbatal": petikan Anwar dalam UtusanMelayuPlus 29 Dis. Malaysia Dateline pula tulis "akan kehilangan jawatan".
-- "Hampir 4 jam": belum jumpa sumber; pemilik minta kekal. Mesyuarat dijadual 8 malam di Menara Dato' Onn.
+- "Hampir 4 jam": disahkan laporan FMT 31 Dis 2026 ("hampir empat jam"). Mesyuarat dijadual 8 malam di Menara Dato' Onn.

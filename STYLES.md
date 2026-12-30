@@ -114,11 +114,17 @@ Kapsyen menyala ikut suara, kredit foto di bawah, dan ending **KOMEN A ATAU B**.
 
 **Sesuai untuk:** berita politik dan isu semasa yang ada kenyataan media, tarikh, orang dan dua pihak bertembung.
 
-**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung")
+**Varian bilik 3D:** bila cerita berlaku di tempat yang tak ada gambar (mesyuarat tertutup), kad bertukar jadi set 3D: pintu bilik,
+kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua, dewan perwakilan angkat kad.
+
+![Kad Berita: kerusi kosong 3D](docs/styles/kad-berita-bilik-kerusi.jpg)
+
+**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung") dan `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D)
 
 **Cara minta:** hantar voiceover dan gambar kenyataan media atau berita, lepas tu:
 > "Buat video ni guna style **kad berita**."
 > "Macam video **MKT UMNO** tu."
+> "Macam video **bilik MKT**, ada bilik 3D."
 
 ---
 
