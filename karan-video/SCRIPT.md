@@ -1,6 +1,8 @@
 # Kawan kena karan, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 2)
 
-9:16, lebih kurang 75 saat. Gaya sama macam `anjing-video/` (style kalau kena). Status: **draf 1, tunggu kelulusan skrip**.
+9:16, lebih kurang 75 saat. Gaya sama macam `anjing-video/` (style kalau kena). Status: **papan cerita siap (`boards/storyboard.jpg`, 23 babak), tunggu kelulusan dan rakaman VO**.
+
+Watermark: "Tahu Dok", putih 60 %, kiri atas (x 60, y 242, 44 px), sepanjang video. Contoh: `boards/watermark.jpg`.
 
 ## Untuk dirakam: loghat Ganu (satu perenggan)
 Kawang mung kene karang, jangang tarik dia! Dia menggeletor tu, bukang joget. Dia nok lepah, tapi dok buleh. Arus buak tangang dia genggang sendiri. Mung pegang dia? Arus masuk badang mung pulok. Haa, duwe-duwe joget. Pernoh jadi, hok nolong pong ikut mati. Jadi, tutup suis dulu. Dok jumpe? Tutup suis utame. Tangang mesti kering. Dok buleh tutup jugok? Cari kayu kering. Ingat kayu hari tu? Haa, hari ni baru buleh guna. Tapi tolok wayar, bukang ketok kawang. Jangang guna besi, jangang guna bende basoh. Tapi kalu wayar tiang letrik putuh, kayu pong dok jalang. Duduk jauh-jauh. Doh lepah? Tengok dia nafah ke dok. Dok nafah? Telefong sembilang sembilang sembilang, tekang tengoh dade. Kuak, laju. Laju mane? Ikut lagu Baby Shark. Serius, ade hospital letok lagu tu dalang senarai. Jangang berhenti, sapa ambulans mari. Dia bangung, napok okey? Bawok gi hospital jugok. Arus buleh kacau jatung. Bende mula-mula dia tanye... fong aku cah penuh dok? Hantar ke member mung, hok suke cabuk plug tangang basoh!
@@ -9,6 +11,7 @@ Kawang mung kene karang, jangang tarik dia! Dia menggeletor tu, bukang joget. Di
 Kawan kau kena karan, jangan tarik dia! Dia menggeletar tu, bukan joget. Dia nak lepas, tapi tak boleh. Arus buat tangan dia menggenggam sendiri. Kau pegang dia? Arus masuk badan kau pulak. Haa, dua-dua joget. Pernah jadi, yang menolong pun ikut maut. Jadi, tutup suis dulu. Tak jumpa? Tutup suis utama. Tangan mesti kering. Tak boleh tutup juga? Cari kayu kering. Ingat kayu hari tu? Haa, hari ni baru boleh guna. Tapi tolak wayar, bukan ketuk kawan. Jangan guna besi, jangan guna benda basah. Tapi kalau wayar tiang elektrik putus, kayu pun tak jalan. Duduk jauh-jauh. Dah lepas? Tengok dia bernafas ke tidak. Tak bernafas? Telefon 999, tekan tengah dada. Kuat, laju. Laju mana? Ikut lagu Baby Shark. Serius, ada hospital letak lagu tu dalam senarai. Jangan berhenti, sampai ambulans datang. Dia bangun, nampak okey? Bawa pergi hospital juga. Arus boleh kacau jantung. Benda mula-mula dia tanya... telefon aku cas penuh tak? Hantar kat member kau, yang suka cabut plug tangan basah!
 
 ## Babak
+Senarai asal 18 babak; papan cerita pecahkan jadi 23 (`k01`–`k23` dalam `assets/film.js`). Prop baru dalam `assets/props.js`. Lukis semula: `node tools/shot.mjs DIR 540 960 k01:0.5,…`, kemudian `node tools/board.mjs DIR`.
 | # | Suara | Gambar | Lawak |
 |---|---|---|---|
 | 1 | jangan tarik dia | Kawan baju oren (dari episod 1) genggam wayar koyak, menggeletar; tangan kita hampir pegang, beku | |
