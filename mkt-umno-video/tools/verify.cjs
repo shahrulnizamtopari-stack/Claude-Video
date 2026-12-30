@@ -1,7 +1,7 @@
 // node tools/verify.cjs plate.mp4 plate [step=0.2] [workers=4] -> compares the rendered layer with frames drawn alone, out of order, on a page that is reset between frames.
 // Finds faults that single stills cannot show (stale tiles, state left over from the shot before). Prints every time where many pixels differ.
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"), os = require("os"), { execFileSync } = require("child_process");
-const root = path.resolve(__dirname, ".."), [vid, layer = "plate", step = 0.2, W = 4] = process.argv.slice(2), DUR = 56, FPS = 30;
+const root = path.resolve(__dirname, ".."), [vid, layer = "plate", step = 0.2, W = 4] = process.argv.slice(2), DUR = +fs.readFileSync(path.join(root, "assets/story.js"), "utf8").match(/DUR: ([\d.]+)/)[1], FPS = 30;
 const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "verify-")), k = Math.round(step * FPS), n = Math.floor(DUR * FPS / k);
 const order = [...Array(n).keys()].sort((a, b) => (a * 7919) % n - (b * 7919) % n);

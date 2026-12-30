@@ -1,7 +1,7 @@
 // node tools/final.cjs out layer [workers] [fps] [scale] -> every frame of index.html. layer: plate (x264 mp4) | caps (qtrle mov with alpha) | all
 // Several browsers render separate time slices at once; the slices are joined without re-encoding.
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"), { spawn, execFileSync } = require("child_process");
-const root = path.resolve(__dirname, ".."), DUR = 56;
+const root = path.resolve(__dirname, ".."), DUR = +fs.readFileSync(path.join(root, "assets/story.js"), "utf8").match(/DUR: ([\d.]+)/)[1];
 const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 const [out, layer = "all", workers = 3, fps = 30, scale = 1] = process.argv.slice(2), N = Math.round(DUR * fps), caps = layer === "caps", ext = caps ? "mov" : "mp4";
 async function slice(w, a, b, part) {

@@ -1,0 +1,114 @@
+---
+name: kad-berita-style
+description: House style "KAD BERITA" for vertical 2D/3D news-card explainers on current affairs and politics - full-bleed real photos fading into near-black ink, a red tag above a two-line giant condensed headline (white line + yellow line) that changes with every shot, animoro studio header with date and progress bar, red-and-white diagonal slash wipes, one 3D prop per beat (tear-off calendar, clock, the real statement letter with highlighter, stamps, seat chart, torn letter, A/B cards), word-by-word captions, photo credit line, "KOMEN A ATAU B" ending, Malay voiceover-synced. Use whenever the user says "kad berita", "style kad berita", "style animoro", "macam video MKT UMNO", "macam video dua tarikh bertembung", or sends a voiceover plus a media statement / news screenshots and wants a news-card video. Not a globe (globe-merah), not text-only (merah-biru-style, readout-style). Reference project is mkt-umno-video/. Holds the look in numbers, the props, the process, reusable code and pitfalls.
+---
+
+# KAD BERITA
+
+Reference film: `mkt-umno-video/` ("MKT UMNO: Dua Tarikh Bertembung", 31 Dis 2026), 1080×1920, 30 fps, 56 s, 18 shots.
+The look comes from a reference video the user sent (animoro studio news cards) with the request "make it better"; what was
+added is the 3D props that act out the sentence, the real letter, word-timed captions and the sound.
+Stills: `docs/styles/kad-berita-mkt-*.jpg`. Plain HTML/CSS 3D + a paused GSAP timeline + a small canvas; own renderer, no HyperFrames.
+
+## 1. Look (numbers)
+
+| Token | Value | Use |
+|---|---|---|
+| ink | `#030a12` | Background; every photo fades into it |
+| red | `#ff4530` | Tag, progress bar, wipe, stamps, calendar head, side 1 / option A |
+| yellow | `#ffc533` | Headline line 2, hot caption words, highlighter, side 2 / option B |
+| white | `#f1f5f8` | Headline line 1, spoken words |
+
+Only these four plus the photos. Photos are darkened (`brightness(.42)`) when a prop stands in front, left bright when the
+person IS the subject. A red glow comes in from the lower left edge of every photo.
+
+Type: **Barlow Condensed 700** for headlines and numbers, **Montserrat 500 to 800** for everything else (fonts in `assets/fonts`).
+
+| y (px) | What |
+|---|---|
+| 92 | Brand left (`animoro` 58 px, `STUDIO` yellow, spaced), date right 25 px |
+| 221 | Progress bar, x 75 to 1005, fills over the whole film |
+| 260–920 | The picture and its ONE prop (`.hero`) |
+| 932 | Red tag, 28 px capitals, `TOPIK / PERINCIAN` |
+| ~1010, ~1170 | Headline, two lines, 172 px, auto-shrinks to 930 px wide. Line 1 white, line 2 yellow |
+| 1376 | Thin rule |
+| ~1500 | Caption, one centred line, 52 px, ≤ 5 words |
+| 1606 | `Foto / …` credit, 20 px |
+| 1650–1920 | Empty (app buttons) |
+
+Headline = 2 to 4 words that carry the sentence alone, muted. No full stop; a question mark only for a real question.
+
+## 2. Props (all in `mkt-umno-video/assets/film.js`, one block per shot)
+
+One prop per shot, and it must **act out the verb** on the spoken word. Reuse before inventing:
+
+| Prop | Code | For |
+|---|---|---|
+| Calendar page | `cal(parent,x,y,"DISEMBER","31",scale)` | A date; slams in on the number |
+| Tear-off calendar | shot 2 | "Wait until": pages flip past, last one punches |
+| Clock with red arc | shot 1 | Length of a meeting |
+| Real letter | `paper(parent,page,width,x,y,marks)` | Statement: flies in, tilts, highlighter sweeps the exact line (`marks` = `[x,y,w,h,"r"?]` in half-size scan pixels) |
+| Stamp | `.stamp` + `slam(el,t,rot)` | DITANGGUH, DIGUGURKAN, TERBATAL |
+| Seat chart + counter | shot 5 | A count (191 divisions = 191 dots) |
+| Two portrait cards | shot 7 | People; go grey when stamped |
+| Countdown ring, timeline | shots 11, 12 | Deadline; from date to date |
+| Letter torn in two | shot 14 | Cancelled |
+| Head-on collision, split photo | shot 15 | Two sides clash (the climax, biggest shake and burst) |
+| A/B cards | shots 16+17 | The question; the spoken side glows, the other dims, both return for the pill |
+
+Helpers: `from`, `pop`, `slam`, `shake(t,strength)`, `burst(t,x,y,n,size)`, `cut()` for a cut-out person.
+
+## 3. Motion and sound
+
+- 2.5 to 4.7 s per shot, cut on the first word of a phrase. Every hit lands on its word: times go in `K`.
+- **Slash wipe** (0.41 s, red + white diagonal, new shot revealed behind it) only when the story turns: about 8 of 17 cuts.
+  Other cuts: a short zoom with blur and brightness (0.32 s). Never the same cut everywhere.
+- Text in: tag unrolls left to right, headline lines rise from a mask, rule draws. Frame 0 is already complete (thumbnail).
+- Photos always drift (scale 1.06 to 1.2). Dust floats over all of it.
+- `tools/make_audio.py` synthesises music (108 BPM, C minor pulse) and effects from `S`, `WIPES`, `K`. The effect lines near
+  the end and `lvl()` hold a few times typed for the MKT film: **rewrite them per story**. `tools/mix.sh` ducks the music and
+  lands at about −14.7 LUFS. The voiceover is never cut or sped up.
+
+## 4. Process
+
+1. **Facts first.** Read every line of the statement the user sent, then check each claim in the voiceover against it and the
+   news. Write ✅ / no source found in `SCRIPT.md`. Tell the user about unsourced claims and date-bound lines ("hari ini"),
+   offer a fix, and respect their answer. Quote the letter's own words in highlights; do not swap in a similar word.
+2. **Copy the project**: `mkt-umno-video/` → `<topik>-video/` without `renders/`, `boards/frame-*`, `assets/photos/*`,
+   `assets/*.wav`. Add `<topik>-video/renders/` and `<topik>-video/assets/mix.wav` to `.gitignore`.
+3. **Voice** → `assets/voiceover.wav`, `python3 tools/transcribe.py assets/voiceover.wav` (~1 min; prints word indexes).
+   Correct spelling in `words.js` without changing the number of entries.
+4. **`assets/story.js`**: `DUR` (voice + ~1 s), `S` shot starts, `WIPES` (must be values from `S`), `K` key times, `SHOTS`
+   (tag, headline, credit), `CAPS` `[first,last]` word indexes, `HOT` yellow words.
+5. **`assets/film.js`**: the `BG` list (one photo row per shot), then the block per shot. Also change: `i+1!=17` near the wipes
+   (the shot that continues the previous one, so its picture gets no cut effect), the date, `data-duration` and title in
+   `index.html`, the frame times in BOTH `tools/board.sh` and `boards/storyboard.html` (plus its title and shot notes), the output name in
+   `tools/finish.sh`. Renderer, mix and checker read `DUR` from `story.js`.
+6. **Photos**: real people = real, licensed photos (Wikimedia Commons, Unsplash) with credit on screen, in `CREDITS.md` and
+   in `TIKTOK.txt`. Never AI faces of real people. Look in earlier `*-video/assets/photos` first. Cut-outs: `tools/clean_cut.py`.
+7. **Storyboard**: `tools/board.sh` → `boards/storyboard.jpg`, send, **stop**. Then a 540×960 preview, **stop**, unless the user
+   says "proceed final".
+8. **Audio**: `python3 tools/make_audio.py && tools/mix.sh`.
+9. **Preflight**: `FULL=1 node tools/stills.cjs <out> t1 t2 …`, 3 per shot at 100 %, and a tiny full film
+   (`node tools/final.cjs tiny.mp4 all 3 30 0.2`, ~1 min) scanned frame by frame around every cut.
+10. **Final** (~2 min): `node tools/final.cjs renders/plate.mp4 plate 3` and `… renders/caps.mov caps 1` together, then
+    **`node tools/verify.cjs renders/plate.mp4 plate 0.2`**, then `tools/finish.sh`. Look at a contact sheet of the MP4 before
+    sending. A caption fix needs only the caps layer and `finish.sh`.
+11. Send the MP4 and `TIKTOK.txt` (caption, sources, photo credits). The MP4 is not in git: say so.
+
+Set `NODE_PATH=$(npm root -g)` if `require("playwright")` fails.
+
+## 5. Pitfalls already hit
+
+- **Stale tiles.** After a clip-path wipe Chromium kept old tiles: the dark gradient went missing in big blocks for whole
+  shots. It shows only at full size AND in sequence, so stills and the tiny scan both look fine. `final.cjs` now
+  forces a full repaint per frame; keep it, and always run `verify.cjs`. A few hundred differing px on a pulsing pill or a cut
+  is normal; tens of thousands is a fault.
+- **End state on the first frame.** `fromTo` with `immediateRender:false` shows an element finished until its tween starts. The
+  wrapper at the top of `film.js` sets the start state; do not bypass it with raw `tl.to` on a hidden element.
+- **Hide with opacity, not visibility** inside a shot: seeking back restores `visible` and the element shows through every shot.
+- Bursts are cut at shot boundaries (`fx()`); a ring from the last shot over a new photo looks like a bug.
+- Props must stay above y ~920 or they cover the headline; stamps must not cover a face; pills must fit 1080 px.
+- Photos need `transform-origin:50% 100%`, or a zoom opens a hard ink edge above the headline.
+- Cut-out people keep a coloured fringe from the old background: run `clean_cut.py`.
+- Wikimedia answers 429 quickly: one request at a time with waits, standard thumbnail widths only (e.g. 1280 px).
