@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound for the floating mosque film: no music, every action has its own sound. All effects are synthesised here (no samples); only the voice is a recording.
+"""Sound for the Bukit Jalil stadium film: no music, every action has its own sound. All effects are synthesised here (no samples); only the voice is a recording.
 Output: renders/mix.wav (48 kHz stereo). All times are film seconds; W(x) turns a voice second into a film second."""
 import os, re, subprocess, wave
 import numpy as np
@@ -119,94 +119,116 @@ def ticks(t, n=9, g=.09, f=1300):
     for i in range(n): put(fx, tick(f + 80 * i), t + i * .055, g)
 def drop(k, lo=90, hi=1100, g=.4): put(fx, whoosh(.7, lo, hi, .7), C[k] - .4, g) # a short push into the next shot
 def hum(d, f0, f1): t = T(d); p = 2 * np.pi * np.cumsum(np.interp(t, [0, d], [f0, f1])) / SR; return fade(sum(np.sin(p * h + h) / h ** 1.3 for h in range(1, 7)), .1, .1) * .5
-amb += wnd * bed([(*span(k), g) for k, g in (("1", .7), ("2", .6), ("3", .8), ("4", .6), ("5", .6), ("6", .6), ("7", .8), ("8", .6), ("9", .8), ("11", 1.2), ("15", .6), ("16", .8), ("17", .5), ("21", .5), ("24", .7), ("25", .7), ("27", .7))]) * .045
-amb += air * bed([(*span(k), g) for k, g in (("4", .8), ("5", .8), ("6", .8), ("17", .9), ("21", .8), ("23", .7), ("27", .6))]) * .035
-amb += low * bed([(*span(k), g) for k, g in (("12", .9), ("13", .9), ("14", .9), ("18", .8), ("19", .8), ("20", .8), ("23", .5))]) * .10
-def lap(a, d, g): # small lake waves against concrete
-    waves(a, a + d, g, 260, 1500, 1.7)
-    for _ in range(int(d * 3)): put(fx, drip(rng.uniform(420, 900), .25), a + rng.random() * d, g * .9, rng.uniform(-.8, .8))
 def bird(f=2900, n=4): # a few short sweeps
     y = np.zeros(int(1.2 * SR))
     for i in range(n): t = T(.09); put1(y, np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .045, .09], [f, f * 1.28, f * 1.02])) / SR) * np.sin(np.pi * t / .09) ** 2, i * .13 + rng.random() * .03)
     return y
-def cave(d, n): # drops falling in a wide, low, wet room
-    for _ in range(n): t = d[0] + rng.random() * d[1]; f = rng.uniform(700, 1700); p = rng.uniform(-.8, .8); put(fx, drip(f, .4), t, .17, p); put(fx, drip(f, .4), t + .19, .06, -p)
-def suck(d): t = np.linspace(0, 1, int(d * SR)); return (filt(noise(d), 90, 900) * (1 - t * .4) + bubbles(d, int(80 * d), 110, 700)[:len(t)] * .5) * np.sin(np.pi * t ** .8) ** .7
 def flap(d=.35): t = T(d); return filt(noise(d), 700, 6000) * np.exp(-t * 9) * (.5 + .5 * np.sin(2 * np.pi * 34 * t) ** 2)
-def paper(): k = T(.22); return filt(noise(.22), 1800, 8000) * np.sin(np.pi * k / .22) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 47 * k))
+K1 = lambda *ks: [(*span(k), g) for k, g in ks]
+amb += wnd * bed(K1(("1", .5), ("2", .4), ("3", .4), ("5", .6), ("6", .7), ("7", .7), ("8", .7), ("9", .4), ("10", .6), ("11", .7), ("12", .8), ("13", .7), ("14", .7), ("15", .7), ("16", 1.0), ("17", 1.1), ("18", .8), ("19", 1.2), ("20", .5), ("21", .3), ("22", .7), ("23", 1.6), ("24", 2.4), ("25", 1.2), ("26", .9), ("27", .8), ("28", .4), ("29", .8), ("30", .6), ("32", .6))) * .045
+amb += air * bed(K1(("9", .8), ("15", .8), ("20", .9), ("21", .7), ("30", .8), ("32", .6))) * .035
+amb += low * bed(K1(("1", .8), ("4", .8), ("13", 1.0), ("14", 1.0), ("28", .5), ("30", .7))) * .10
 def bang(f=200): k = T(.12); y = np.zeros(int(.6 * SR)); put1(y, filt(noise(.12) * np.exp(-k * 45), 250, 5000), 0); put1(y, clang(f, .5) * .45, 0); return y
-for k, g in (("1", .08), ("2", .06), ("5", .05), ("6", .05), ("7", .08), ("8", .08), ("9", .07), ("15", .05), ("16", .06), ("24", .08), ("25", .07)): lap(C[k], L(k), g)
-for k, t, f, p in (("1", .2, 2900, .6), ("2", .5, 3300, -.6), ("7", 1.4, 2700, .7), ("9", .3, 3100, -.6), ("15", .4, 3000, .6), ("16", 1.2, 3400, -.5), ("25", .5, 2900, .6), ("27", 1.0, 3100, -.6)): put(fx, bird(f, 3 + int(rng.random() * 3)), C[k] + t, .035, p)
-# 1: a mosque on still water, and the water goes
-put(fx, hit(2.2), 0, .42); put(fx, suck(1.75), .5, .55); put(fx, whoosh(1.7, 60, 900, .6), .5, .34); cave((1.5, .8), 6); put(fx, boom(1.4, 34), 1.95, .42)
-# 2: white paint off, concrete under it
-drop("2"); d = L("2"); put(fx, slide(d * .8, .7), C["2"] + .1, .16); put(fx, pourm(d * .85, 500, 4200), C["2"] + .1, .12); put(fx, clunk(90), C["2"] + d * .82, .40)
-# 3: on the water, and down
-d = L("3"); put(fx, splash(1.4), C["3"], .42); put(fx, hit(1.8), C["3"] + .02, .42); put(fx, groan(1.7, 40), C["3"] + .1, .42); put(fx, bubbles(d - .2, 150, 70, 420), C["3"] + .2, .32); put(fx, pourm(d, 70, 700), C["3"] + .1, .26); put(fx, boom(1.4, 31), W(5.80), .55)
-# 4: five blows of the hammer
-d = L("4"); drop("4", 60, 800, .4); put(fx, diesel(d), C["4"], .20, .2)
-for i in range(6):
-    t = C["4"] + (i - .35) * d / 5
-    if t > C["4"] - .02 and t < C["5"] - .05: put(fx, pile(), t, .62, .05); put(fx, boom(.8, 48), t + .01, .35); put(fx, filt(splash(.5), 200, 3000), t + .03, .06)
-# 5: beams land one after another
-d = L("5"); drop("5"); put(fx, motor(d), C["5"], .12, .5)
-for i in range(9): put(fx, clunk(130 - 5 * i), C["5"] + .08 + i * (d - .2) / 9, .16 + .015 * i, .7 - .16 * i)
-# 6: floor panels
-d = L("6")
-for i in range(7): put(fx, clunk(84 - 3 * i), C["6"] + .04 + i * (d - .25) / 7, .22 + .02 * i, .6 - .18 * i); put(fx, filt(noise(.12) * np.exp(-T(.12) * 30), 200, 2400), C["6"] + .04 + i * (d - .25) / 7, .10, .6 - .18 * i)
-for i in range(16): put(fx, step(), C["6"] + rng.random() * d, .14 * rng.random(), rng.uniform(-.2, .9))
-put(fx, hit(1.4), C["6"] + d * .92, .45)
-# 7: up in the air on its legs
-d = L("7"); put(fx, whoosh(.9, 60, 900, .5), C["7"] - .2, .42); put(fx, gust(2.6), C["7"] + .3, .20); put(fx, creak(1.0, 60, 100), C["7"] + 1.2, .08, .3)
-# 8: down until it almost touches
-d = L("8"); put(fx, hyd(d * .7), C["8"] + .1, .16); put(fx, whoosh(1.5, 50, 700, .8), C["8"] + .05, .34); put(fx, clunk(72), C["8"] + d * .72, .50); put(fx, splash(.8), C["8"] + d * .72, .12); put(fx, boom(1.2, 36), C["8"] + d * .72, .45)
-# 9: far away; almost nothing
-put(fx, gust(1.6), C["9"], .14)
-# 10: one thousand people (footsteps and cloth, no voices)
-d = L("10"); drop("10", 80, 900, .3); put(fx, whoosh(1.0, 60, 900, .45), C["10"], .26)
-for i in range(240): t = rng.random() ** .8 * d; put(fx, step(), C["10"] + t, .16 * rng.random(), rng.uniform(-.9, .9))
-for i in range(26): put(fx, flap(.25), C["10"] + rng.random() * d * .9, .012, rng.uniform(-.8, .8))
-ticks(C["10"] + .15, 8, .06, 1100); put(fx, hit(1.6), W(20.55), .42)
-# 11: the sea behind the trees
-d = L("11"); drop("11", 120, 1500, .4); waves(C["11"], C["12"], .20, 90, 2600, 2.6); put(fx, slide(.6, .7), C["11"] + .5, .12); put(fx, tick(1700), C["11"] + 1.1, .10); put(fx, boom(1.0, 40), C["11"] + 1.1, .22)
-# 12: salt water creeps in
-d = L("12"); put(fx, splash(.6), C["12"] - .05, .22); put(fx, under(d), C["12"], .42); put(fx, bubbles(d, 90, 150, 900), C["12"], .22); put(fx, pourm(d, 90, 700), C["12"] + .1, .18)
-# 13: the bar rusts
-d = L("13"); put(fx, under(d), C["13"], .38); put(fx, stones(d, 240), C["13"], .10); put(fx, filt(noise(d), 2500, 8000) * np.linspace(.2, 1, int(d * SR)) * .5, C["13"], .06); put(fx, creak(1.2, 110, 180), C["13"] + .1, .22)
-# 14: it swells, the concrete lets go
-d = L("14"); x = C["14"] + W(29.10) - W(28.06); put(fx, creak(1.0, 70, 130), C["14"], .40); put(fx, groan(1.0, 46), C["14"], .32)
-for i, q in enumerate((.18, .36, .5, .62, .72, .80)): put(fx, crack(), C["14"] + q, .20 + .05 * i, .3)
-put(fx, crack(), x, .85, .2); put(fx, hit(2.0), x, .90); put(fx, stones(1.3, 170), x + .05, .34, .3); put(fx, splash(1.2), x + .42, .30, .4); put(fx, boom(1.5, 30), x + .02, .5)
-# 15: nothing to see up here
-d = L("15")
-for i in range(26): put(fx, step(), C["15"] + rng.random() * d, .13 * rng.random(), rng.uniform(-.6, .8))
-# 16: thirty-two years in two seconds
-d = L("16"); put(fx, whoosh(d, 60, 1500, .7), C["16"] - .1, .34); ticks(C["16"] + .2, 28, .07, 900); put(fx, hit(1.6), C["17"] - .25, .40)
-# 17: pumps
-d = L("17"); put(fx, clunk(95), C["17"] + .02, .45, .2); put(fx, diesel(d, 41), C["17"], .30, .3); put(fx, diesel(d, 36), C["17"], .22, -.3); put(fx, pumpm(d), C["17"], .16); put(fx, pourm(d, 160, 2400), C["17"] + .1, .16, -.4); put(fx, suck(d * .9), C["17"] + .1, .26)
-# 18 to 20: under the floor, a wide wet room
-put(fx, whoosh(1.0, 50, 700, .6), C["18"] - .25, .46); cave((C["18"], L("18")), 12); put(fx, hit(1.8), W(39.58), .62); put(fx, clunk(76), W(39.58), .30)
-cave((C["19"], .6), 4); put(fx, hit(1.4), C["19"], .62); put(fx, clunk(98), C["19"], .30); cave((C["20"], .5), 4); put(fx, hit(1.4), C["20"], .55); put(fx, stones(.35, 40), C["20"], .20)
-# 21: the fish
-d = L("21"); put(fx, clunk(150), C["21"] + .02, .25, .3)
-for i in range(11): put(fx, filt(flap(.22), 300, 3800), C["21"] + .05 + i * .125 + rng.random() * .04, .22 * rng.uniform(.5, 1), rng.uniform(-.4, .6)); put(fx, drip(rng.uniform(260, 480), .16), C["21"] + .06 + i * .125, .10)
-for i in range(12): put(fx, step(), C["21"] + rng.random() * d, .16 * rng.random(), rng.uniform(-.8, .5))
-# 22: notes into the box
-for s in (.05, .42, .80, 1.12): put(fx, paper(), C["22"] + s, .15, -.1); put(fx, paper(), C["22"] + s + .38, .20, .1); put(fx, filt(noise(.07) * np.exp(-T(.07) * 60), 120, 1400), C["22"] + s + .60, .22)
-put(fx, clunk(170), C["22"], .16)
-# 23: repair
-d = L("23"); drop("23", 60, 900, .4); cave((C["23"], d), 5); put(fx, weld(.8), C["23"] + .15, .10, -.4); put(fx, weld(.75), C["23"] + 1.3, .10, -.4)
-for t, f, p in ((.10, 210, .4), (.52, 240, .4), (.94, 205, .4), (1.18, 330, -.5), (1.50, 215, .3), (1.92, 260, .5)): put(fx, bang(f), C["23"] + t, .28, p)
-put(fx, creak(.7, 120, 190), C["23"] + 1.2, .10, .4)
-# 24: the water comes back
-d = L("24"); put(fx, pourm(d * .8, 80, 1500), C["24"], .24); put(fx, bubbles(d * .75, 160, 100, 620), C["24"] + .05, .20); put(fx, whoosh(2.0, 60, 900, .75), C["24"] + .05, .42); put(fx, hit(2.4), W(49.55), .62); put(fx, splash(1.0), W(49.55), .12)
-# 25: the mosque
-put(fx, hit(2.6), C["25"] + .02, .55); put(fx, gust(2.2), C["25"] + .2, .12)
-# 26: one knock, then nothing
-put(fx, clunk(80), C["26"], 1.0)
-# 27: the people who did it
-for i in range(120): p = -1 if i % 2 else 1; t = rng.random() * 1.0; put(fx, step(), C["27"] + .02 + t, .30 * rng.random(), p * rng.uniform(.2, 1) * (1 - t / 1.2))
-put(fx, hit(3), W(54.16), .70); put(fx, gust(1.8), C["27"] + .4, .14)
+def crowd(d, bright=1.0): # tens of thousands of voices far away: vowel-coloured noise with slow swells, no words
+    t = T(d); y = np.zeros(len(t))
+    for f, q, a in ((420, 90, 1), (640, 120, .9), (980, 160, .6 * bright), (1500, 260, .35 * bright), (2500, 500, .16 * bright)): y += filt(noise(d), f - q, f + q) * a * (1 + .35 * np.interp(t, np.linspace(0, d, int(d * 5) + 3), rng.standard_normal(int(d * 5) + 3)))
+    return y * 1.5
+def crowdst(a, d, g, bright=1.0, lo=None, r=.15):
+    for p in (-.8, 0, .8): y = crowd(d, bright); put(fx, fade(filt(y, None, lo) if lo else y, .12, r), a, g, p)
+def cheer(a, d, g): # swell
+    for p in (-.7, .7): y = crowd(d, 1.5); e = np.sin(np.pi * np.linspace(0, 1, len(y)) ** .7) ** 1.3; put(fx, y * e, a, g, p)
+def twang(f=62, d=1.6, bend=.12): # a heavy cable going tight
+    t = T(d); k = f * (1 + bend * (1 - np.exp(-t * 14)) - bend); y = sum(np.sin(2 * np.pi * np.cumsum(k * h * (1 + .0009 * h * h)) / SR) * np.exp(-t * (2.0 + .7 * h)) / h ** .75 for h in range(1, 15)); n = noise(.05) * np.exp(-T(.05) * 80); y[:len(n)] += filt(n, 400, 6000) * .5; return y * np.minimum(1, t / .002) * .6
+def snap(): # a cable breaking: crack, whip, ringing steel
+    y = np.zeros(int(2.2 * SR)); put1(y, crack() * 1.6, 0); put1(y, filt(noise(.05) * np.exp(-T(.05) * 60), 1200, 11000) * 1.4, .004); put1(y, whoosh(.55, 500, 6500, .22) * .9, .03); put1(y, twang(48, 1.9, -.3) * 1.1, .01); put1(y, crack() * .5, .42); return y
+def cloth(d, r=7): t = T(d); g = np.maximum(0, np.sin(2 * np.pi * r * t + 1.4 * np.sin(2 * np.pi * 1.3 * t))) ** 3; return fade(filt(noise(d), 180, 2600) * (.25 + g) + .5 * filt(noise(d), 60, 260) * g, .1, .15)
+def coil(d): # cable slapping down over seats
+    y = np.zeros(int((d + .4) * SR))
+    for i in range(int(d * 15)): q = rng.random() ** .8 * d; put1(y, filt(noise(.09) * np.exp(-T(.09) * 42), 90, 1500) * rng.uniform(.4, 1), q); put1(y, clang(rng.uniform(160, 260), .22) * .10, q)
+    return y
+# 1: one cable lets go
+crowdst(0, L("1"), .10, .8, 1400); put(fx, creak(.45, 80, 140), 0, .45); put(fx, snap(), .30, .85, -.2); put(fx, hit(2.0), .32, .55); put(fx, groan(1.6, 42), .45, .55, -.1); put(fx, creak(1.3, 60, 110), .7, .30, .3); put(fx, boom(1.6, 32), 1.5, .5)
+for q in (.62, .86, 1.12, 1.36, 1.62): put(fx, twang(rng.uniform(70, 110), .7, -.2), q, .16, rng.uniform(-.6, .6))
+# 2: the crowd fills up
+crowdst(C["2"], L("2"), .22, 1.2); cheer(C["2"] - .1, L("2") + .5, .30); ticks(C["2"] + .1, 14, .06, 1100)
+# 3: columns, one after another
+d = L("3"); crowdst(C["3"], d, .12); put(fx, rumble(d), C["3"], .20)
+for i in range(9): t = C["3"] + .05 + i * (d - .35) / 9; put(fx, boom(.9, 46 - i), t, .26 + .02 * i, .7 - .17 * i); put(fx, filt(noise(.2) * np.exp(-T(.2) * 20), 90, 900), t, .26, .7 - .17 * i); put(fx, slide(.3, .3), t, .05)
+# 4: behind the column everything is dull
+put(fx, hit(1.8), C["4"], .62); crowdst(C["4"], L("4"), .26, .5, 420)
+# 5: pulled out like teeth, the sound opens again
+d = L("5")
+for i in range(8): t = C["5"] + .08 + i * .10; put(fx, clunk(88 + 6 * i), t, .26, .7 - .2 * i); put(fx, stones(.4, 26), t, .10, .7 - .2 * i)
+put(fx, whoosh(1.9, 90, 2600, .62), C["5"] + .15, .50); put(fx, rumble(1.3), C["5"], .32); cheer(C["5"] + .7, d - .5, .22)
+# 6: the roof slides out over nothing
+d = L("6"); put(fx, slide(1.5, .5), C["6"], .30); put(fx, motor(1.7), C["6"], .20); put(fx, clunk(76), C["6"] + 1.5, .42); put(fx, boom(1.4, 38), C["6"] + 1.5, .42); put(fx, creak(1.1, 60, 110), C["6"] + 1.6, .16)
+put(fx, tick(1700), W(12.95), .10); put(fx, tick(2100), W(12.95) + .12, .10)
+# 7, 8: the steel truss goes out, then bends
+d = L("7"); put(fx, hyd(d), C["7"], .26)
+for i in range(6): put(fx, bang(190 + 14 * i), C["7"] + .05 + i * d / 6.4, .28, .5 - .15 * i)
+d = L("8"); put(fx, groan(d + .1, 52), C["8"], .75); put(fx, creak(d, 70, 135), C["8"], .55); put(fx, whoosh(d, 50, 500, .7), C["8"], .30)
+for q in (.35, .7, .95, 1.2): put(fx, bang(150 + 200 * rng.random()), C["8"] + q, .20, rng.uniform(-.5, .5))
+put(fx, hit(1.4), C["8"] + d - .28, .50)
+# 9: drums and people
+d = L("9"); put(fx, rumble(d), C["9"], .22, -.4); put(fx, creak(d, 130, 200), C["9"], .12, -.5); put(fx, slide(d, .4), C["9"], .10)
+for i in range(18): put(fx, step(), C["9"] + rng.random() * d, .24 * rng.random(), rng.uniform(-.4, .6))
+# 10: limp
+put(fx, coil(.8), C["10"] + .02, .50); put(fx, whoosh(.6, 80, 700, .3), C["10"] - .1, .25)
+# 11: tight
+d = L("11"); put(fx, whoosh(.75, 90, 1800, .85), C["11"], .42); put(fx, creak(.7, 90, 190), C["11"], .28)
+for i, f in enumerate((58, 65, 73, 82, 92)): put(fx, twang(f, 1.3), C["11"] + d * .42 + i * .045, .36, .6 - .3 * i)
+put(fx, hit(1.4), C["11"] + d * .5, .42)
+# 12: all the way round; the pitch climbs as the count does
+d = L("12")
+for i in range(36): put(fx, twang(60 * 2 ** (i / 26), .5), C["12"] + .02 + (i + 1) / 36 * d * .84, .15 + .004 * i, np.sin(i / 36 * 2 * np.pi)); put(fx, tick(900 + 24 * i), C["12"] + .02 + (i + 1) / 36 * d * .84, .045)
+put(fx, hit(1.5), C["12"] + d * .88, .42)
+# 13, 14: everything pulls inwards
+d = L("13"); put(fx, hum(d + .1, 46, 74), C["13"], .60); put(fx, whoosh(d, 60, 700, .85), C["13"], .32); put(fx, creak(d, 60, 100), C["13"], .20)
+d = L("14"); put(fx, groan(d + .1, 40), C["14"], .85); put(fx, creak(d, 50, 90), C["14"], .55)
+for q in (.3, .55, .75, .95, 1.1, 1.22): put(fx, crack(), C["14"] + q, .24, rng.uniform(-.6, .6)); put(fx, stones(.3, 22), C["14"] + q, .14, rng.uniform(-.6, .6))
+put(fx, rumble(d), C["14"], .30)
+# 15: the ring goes on, segment by segment, and the groaning stops
+d = L("15"); put(fx, diesel(d, 40), C["15"], .20, .5); put(fx, motor(d), C["15"], .12, -.5)
+for i in range(9): put(fx, clunk(82 + 5 * i), C["15"] + .06 + i * d * .80 / 9, .26 + .016 * i, -.7 + .16 * i); put(fx, clang(330 + 14 * i, .7), C["15"] + .06 + i * d * .80 / 9, .06, -.7 + .16 * i)
+put(fx, weld(.6), C["15"] + .5, .06, .5); put(fx, weld(.5), C["15"] + 1.4, .06, -.5); put(fx, hit(2.2), C["15"] + d * .84, .72); put(fx, clang(196, 1.6), C["15"] + d * .84, .14)
+# 16, 17: nothing in the middle
+put(fx, whoosh(.9, 60, 800, .45), C["16"] - .2, .36); put(fx, gust(L("16")), C["16"], .30)
+put(fx, gust(1.4), C["17"], .34)
+for i in range(4): put(fx, twang(rng.uniform(80, 120), .8, .02), C["17"] + .1 + .28 * i, .18, rng.uniform(-.7, .7))
+# 18: two rings, clamps closing
+d = L("18"); put(fx, slide(d * .8, .6), C["18"], .16)
+for i in range(10): t = C["18"] + .08 + i * d * .82 / 10; put(fx, clunk(125 + 6 * i), t, .22, -.6 + .13 * i); put(fx, clang(420 + 16 * i, .5), t + .03, .05, -.6 + .13 * i)
+put(fx, hit(1.6), C["18"] + d * .88, .50)
+# 19: hanging in the air
+put(fx, gust(1.7), C["19"] - .1, .30); put(fx, creak(1.0, 90, 130), C["19"] + .2, .09, .4)
+# 20 to 22: bicycle, wheel, stadium
+def dring(): y = np.zeros(int(.9 * SR)); [put1(y, sum(np.sin(2 * np.pi * f * T(.5)) * np.exp(-T(.5) * 9) * a for f, a in ((2350, 1), (3920, .55), (6100, .25))) * (.6 if i % 2 else 1), i * .055) for i in range(5)]; return y * .5
+put(fx, dring(), C["20"] + .05, .30, .2); put(fx, dring(), C["20"] + .42, .20, .2); put(fx, bird(2900, 4), C["20"] + .3, .035, -.6)
+d = L("21")
+for i in range(int(d / .062)): put(fx, tick(3100 + 300 * (i % 2)), C["21"] + i * .062, .06)
+for x, f in ((40.80, 520), (41.34, 660), (42.08, 784)): put(fx, tick(f * 2), W(x), .16); put(fx, boom(.5, 60), W(x), .22)
+put(fx, hit(1.8), C["22"] + .01, .66); put(fx, whoosh(.5, 80, 1400, .8), C["22"] - .38, .40)
+# 23, 24: cloth and wind
+d = L("23"); put(fx, cloth(d, 4), C["23"], .30); put(fx, gust(d + .3), C["23"], .34)
+d = L("24"); put(fx, whoosh(d + .3, 70, 2200, .7), C["24"] - .1, .75); put(fx, cloth(d, 8), C["24"], .75); put(fx, rumble(d), C["24"], .30); put(fx, groan(1.0, 60), C["24"] + .2, .35)
+for q in (.15, .42, .66, .9): put(fx, filt(noise(.16) * np.exp(-T(.16) * 26), 120, 3500), C["24"] + q, .55, rng.uniform(-.5, .5))
+# 25: the lower cable takes the weight; 26: the upper one holds it down
+d = L("25"); put(fx, whoosh(.5, 80, 900, .8), C["25"] - .05, .30); [put(fx, twang(f, 1.8), C["25"] + .28 + .05 * i, .40, p) for i, (f, p) in enumerate(((52, -.4), (58, 0), (65, .4)))]; put(fx, boom(1.4, 38), C["25"] + .3, .45); put(fx, gust(d), C["25"], .18)
+d = L("26"); [put(fx, twang(f, 1.8), C["26"] + .22 + .05 * i, .40, p) for i, (f, p) in enumerate(((78, .4), (87, 0), (98, -.4)))]; put(fx, boom(1.2, 44), C["26"] + .24, .40); put(fx, gust(1.0), C["26"] - .2, .16); put(fx, clunk(110), C["26"] + 1.1, .30)
+# 27, 28: fabric pulled out panel by panel, then calm under it
+d = L("27"); put(fx, cloth(d, 9), C["27"], .40); put(fx, whoosh(d + .1, 160, 2600, .8), C["27"], .34)
+for i in range(12): put(fx, flap(.2), C["27"] + i * d / 12.5, .26, np.sin(i / 12 * 6.28)); put(fx, clunk(170), C["27"] + i * d / 12.5, .05, np.sin(i / 12 * 6.28))
+put(fx, hit(1.6), C["28"] + .03, .42); put(fx, muf(cloth(L("28"), 2)), C["28"], .14); put(fx, bird(3200, 5), C["28"] + .35, .03, .6)
+# 29: five pitches
+d = L("29")
+for i in range(5): t = C["29"] + (i * .10 + .14) * d; put(fx, clunk(96 + 12 * i), t, .42, -.5 + .25 * i); put(fx, boom(.7, 50 + 3 * i), t, .36)
+# 30: full house at night
+d = L("30"); put(fx, hit(2.6), C["30"] + .02, .66); crowdst(C["30"], d, .15, 1.3); cheer(C["30"] - .15, d + .15, .34)
+# 31: one knock, then nothing
+put(fx, clunk(80), C["31"], 1.0)
+# 32: the people who did it
+for i in range(120): p = -1 if i % 2 else 1; t = rng.random() * 1.0; put(fx, step(), C["32"] + .02 + t, .30 * rng.random(), p * rng.uniform(.2, 1) * (1 - t / 1.2))
+put(fx, hit(3), W(59.0), .62); put(fx, gust(1.7), C["32"] + .2, .14)
 
 ir = np.stack([filt(noise(2.4), 200, 5200) * np.exp(-T(2.4) * 2.6) for _ in range(2)]); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
 wet = lambda x: np.stack([fftconvolve(x[c], ir[c])[:N] for c in (0, 1)])
@@ -220,7 +242,7 @@ sp = np.sqrt((vo ** 2)[env > .02].mean()); vo *= .15 / sp
 k = np.ones(int(.2 * SR)) / int(.2 * SR); talk = fftconvolve((env > .012).astype(float), k, "same").clip(0, 1); duck = 1 - .45 * talk
 S = fx * .42 + amb; S *= curve([(0, 1), (DUR - .7, 1), (DUR, 0)])
 # complete silence under "Tak." after the knock
-S *= curve([(0, 1), (C["26"] + .20, 1), (C["26"] + .33, 0), (C["27"] - .02, 0), (C["27"], 1), (DUR, 1)])
+S *= curve([(0, 1), (C["31"] + .14, 1), (C["31"] + .24, 0), (C["32"] - .02, 0), (C["32"], 1), (DUR, 1)])
 mix = S * duck + vo; mix = np.stack([filt(m, 28) for m in mix])
 raw = f"{R}/renders/raw.wav"
 def save(p, y):
@@ -232,5 +254,5 @@ for _ in range(3): # set level, then a soft limiter; repeat until the loudness l
 for n, y in (("fx", S * duck), ("voice", np.stack([vo, vo]))): r = [20 * np.log10(np.sqrt((y[:, int(t * SR):int((t + 4) * SR)] ** 2).mean()) + 1e-9) for t in range(0, int(DUR) - 3, 4)]; print(n.ljust(6), " ".join(f"{x:4.0f}" for x in r))
 
 bp = lambda y: filt(y, 300, 4000)
-print("speech band, voice minus fx (dB):", " ".join(f"{k}:{20 * np.log10(np.sqrt((bp(vo)[int(C[k] * SR):int(C[k] * SR) + SR] ** 2).mean()) / np.sqrt((bp((S * duck)[0])[int(C[k] * SR):int(C[k] * SR) + SR] ** 2).mean() + 1e-12)):.0f}" for k in C if k != "26"))
+print("speech band, voice minus fx (dB):", " ".join(f"{k}:{20 * np.log10(np.sqrt((bp(vo)[int(C[k] * SR):int(C[k] * SR) + SR] ** 2).mean()) / np.sqrt((bp((S * duck)[0])[int(C[k] * SR):int(C[k] * SR) + SR] ** 2).mean() + 1e-12)):.0f}" for k in C if k != "31"))
 save(f"{R}/renders/vo.wav", np.stack([vo, vo]))

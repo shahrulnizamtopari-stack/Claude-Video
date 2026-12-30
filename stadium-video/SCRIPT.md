@@ -1,5 +1,5 @@
 # Stadium Nasional Bukit Jalil ("Mana tiang bumbung ni?"): skrip akhir
-Style: KAU BINA (formula JADI / TAPI). Status: VO diterima, storyboard tunggu kelulusan.
+Style: KAU BINA (formula JADI / TAPI). Status: VO diterima, storyboard diluluskan, video akhir siap.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan. Panjang akhir 51.4 saat.
 
 ## Voiceover
