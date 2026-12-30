@@ -13,7 +13,9 @@ async function slice(w, a, b, part) {
   await p.evaluate(async () => { const u = new Set([...document.querySelectorAll("*")].flatMap((e) => [...getComputedStyle(e).backgroundImage.matchAll(/url\("(.*?)"\)/g)].map((m) => m[1]))); await Promise.all([...u].map((s) => { const i = new Image(); i.src = s; return i.decode(); })); });
   const enc = caps ? ["-c:v", "qtrle", "-pix_fmt", "argb"] : ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-preset", "fast"];
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-threads", "2", ...enc, part], { stdio: ["pipe", "inherit", "inherit"] });
-  for (let i = a; i < b; i++) { await p.evaluate((t) => window.__renderAt(t), i / fps);
+  for (let i = a; i < b; i++) { 
+    // full repaint every frame: after a clip-path wipe Chromium keeps stale tiles (missing scrim in blocks), only at full size and only in sequence
+    await p.evaluate((t) => { window.__renderAt(t); const r = document.getElementById("root"); r.style.display = "none"; r.offsetHeight; r.style.display = ""; }, i / fps);
     const buf = await p.screenshot(caps ? { type: "png", omitBackground: true } : { type: "jpeg", quality: 97 }); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r)); }
   ff.stdin.end(); await new Promise((r) => ff.on("close", r)); await br.close();
 }
