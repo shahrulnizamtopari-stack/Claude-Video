@@ -1,6 +1,6 @@
 # Kereta masuk sungai, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 4)
 
-9:16, lebih kurang 65–70 saat. Gaya sama macam `babi-video/` (style kalau kena). Status: **draf skrip, tunggu kelulusan**. Belum ada storyboard.
+9:16, lebih kurang 65–70 saat. Gaya sama macam `babi-video/` (style kalau kena). Status: **storyboard 25 gambar siap (`boards/storyboard.jpg`), tunggu kelulusan dan suara**. Kod babak: `S.k01`–`S.k25` dalam `assets/film.js`; air `water.js`, sungai `river.js`, kereta `car.js`, prop `props4.js`.
 
 Idea utama: **terbalik** dengan episod 2 dan 3. Dua-dua suruh telefon 999. Kali ni, keluar dulu, baru telefon.
 
