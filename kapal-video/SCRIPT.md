@@ -1,10 +1,12 @@
 # MANA PERGI KAPAL PERANG NI? (video 11)
 
-Status: skrip v1, menunggu VO dan gambar.
+Status: skrip v2 (pendek), menunggu VO dan gambar.
+
+Had: filem siap MAKSIMUM 90 saat (permintaan pengguna). VO sasaran 85 saat atau kurang.
 
 ## Skrip (satu perenggan)
 
-> Kapal perang ni karam kat luar pantai Kuantan. Panjang dia lebih dua ratus meter. Tapi lepas lapan puluh tahun, dia hampir hilang. Dari dasar laut. Jadi, mana pergi kapal perang ni? Jom undur masa. Disember 1941. Jepun mendarat di Kota Bharu. British hantar dua kapal perang besar dari Singapura. Prince of Wales, dan Repulse. Tugasnya, cari dan tenggelamkan kapal Jepun. Tapi, tak ada pesawat yang lindung dari atas. 10 Disember, lebih lapan puluh pesawat Jepun datang. Mula-mula bom. Lepas tu, torpedo. Pukul 12.33, Repulse karam. Kurang sejam lepas tu, Prince of Wales pula terbalik. Lebih dua ribu orang terselamat. Lapan ratus empat puluh orang tak pernah balik. Dua-dua kapal terbaring terbalik kat dasar laut, jadi kubur perang. Puluhan tahun, penyelam datang tukar bendera, tanda hormat. Sampailah sekitar 2013. Penyelam turun, kipas kapal dah tak ada. Satu kipas, lebih kurang lima belas tan. Lepas tu, badan kapal pula. Kajian British kata, bangkai ni diletupkan, lepas tu besinya dicengkam dari atas. Tahun 2023, Malaysia tahan sebuah kapal korek. Atas kapal tu, ada besi buruk dan peluru lama. Disyaki, dari dua kapal ni. Sekarang, kata penyelam, Prince of Wales dah hampir tak ada apa. Repulse masih ada, tapi rosak teruk. Yang sempat diselamatkan, loceng kapal. Perang tenggelamkan kapal ni sekali. Manusia hilangkan dia, sekali lagi.
+> Kapal perang ni karam kat luar pantai Kuantan. Panjang dia lebih dua ratus meter. Tapi sekarang, dia hampir hilang. Dari dasar laut. Jadi, mana pergi kapal perang ni? Jom undur masa. Disember 1941. Jepun mendarat di Kota Bharu. British hantar dua kapal perang besar. Prince of Wales, dan Repulse. Tapi, tak ada pesawat yang lindung dari atas. 10 Disember, lebih lapan puluh pesawat Jepun datang. Mula-mula bom. Lepas tu, torpedo. Repulse karam dulu. Kurang sejam lepas tu, Prince of Wales pula terbalik. Lapan ratus empat puluh orang tak pernah balik. Bangkai kapal tu jadi kubur perang. Puluhan tahun, penyelam datang tukar bendera, tanda hormat. Sampailah sekitar 2013. Kipas kapal dah tak ada. Lepas tu, badan kapal pula. Kajian British kata, bangkai ni diletupkan, lepas tu besinya dicengkam dari atas. Tahun 2023, Malaysia tahan sebuah kapal korek. Atas dia, ada besi buruk dan peluru lama. Disyaki, dari dua kapal ni. Sekarang, kata penyelam, Prince of Wales dah hampir tak ada apa. Perang tenggelamkan kapal ni sekali. Manusia hilangkan dia, sekali lagi.
 
 ## Fakta dan sumber
 
