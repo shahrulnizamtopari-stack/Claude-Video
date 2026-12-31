@@ -37,3 +37,10 @@ Sungai Kelantan coklat susu, bayang jambatan jatuh atas air; tebing penuh semak 
 Landasan Maut (2 gambar, jejambat kayu tepi tebing sungai, nampak macam Tham Krasae / Wang Pho): rel tunggal melengkung rapat dinding batu kapur (kelabu, jalur hitam dan oren), balak segi empat
 bertingkat dengan batang silang serong, kepala balak terjulur keluar, bolt berkarat; lereng curam penuh semak, sungai hijau lebar di bawah. Tapak konkrit, plat besi tengah rel dan kereta api
 oren/merah = zaman sekarang, jangan guna untuk 1943 (belum tahu bila tapak konkrit dibuat; tunjuk kayu dan batu sahaja).
+
+Kereta api (3 gambar):
+- 564.02 "Kubang Pasu", kelas O4, 4-6-2, North British 1946 (https://www.flickr.com/photos/124446949@N06/52115854099): dandang silinder, plat penepis asap rata besar di depan, cerobong pendek berbibir,
+  dua kubah, kabin berbumbung melengkung, tiga roda besar. Ini model untuk adegan 1953. Kelas loko sebenar yang tarik Golden Blowpipe pada 1953 TIDAK diketahui, jadi label "ilustrasi".
+- 563.07, kelas O lebih awal (kelas mula dihantar 1938: http://searail.malayanrailways.com/Classes/O.htm): hitam, nombor jingga pada tender, tender dua bogi, asap perang; gerabak bumbung kelabu,
+  separuh atas krim, separuh bawah coklat kemerahan. Model untuk adegan sebelum perang + rupa gerabak.
+- 24104 diesel KTM: merah hati, jalur kuning bentuk V, hidung condong, belang kuning hitam di bawah. Untuk adegan pembuka/penutup hari ini, tanpa logo dan nama.
