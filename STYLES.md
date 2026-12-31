@@ -123,13 +123,15 @@ kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua,
 
 ![Kad Berita: analogi 3D](docs/styles/kad-berita-hadi-analogi.jpg)
 
+![Kad Berita: senarai Kabinet 3D](docs/styles/kad-berita-kabinet-senarai.jpg)
+
 **Varian peta + rakaman sebenar:** glob menjunam ke bandar 3D yang dibina daripada bangunan sebenar, diselang rakaman dan foto tokoh.
 
 | Peta jarak | Rakaman sebenar |
 |---|---|
 | ![Kad Berita: peta](docs/styles/kad-berita-rumah-peta.jpg) | ![Kad Berita: rakaman](docs/styles/kad-berita-rumah-rakaman.jpg) |
 
-**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) `hadi-tegur-video/` ("Hadi Awang Kena Tegur?", neraca, umpan dan kota gurun 3D), `zahid-umno-video/` ("Zahid Hilang Kawalan?", tali terburai dan peti undi 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
+**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) `hadi-tegur-video/` ("Hadi Awang Kena Tegur?", neraca, umpan dan kota gurun 3D), `kabinet-6jan-video/` ("4 Menteri UMNO, Kabinet 6 Jan", palang, senarai dan kerusi menteri 3D), `zahid-umno-video/` ("Zahid Hilang Kawalan?", tali terburai dan peti undi 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
 
 **Cara minta:** hantar voiceover dan gambar kenyataan media atau berita, lepas tu:
 > "Buat video ni guna style **kad berita**."

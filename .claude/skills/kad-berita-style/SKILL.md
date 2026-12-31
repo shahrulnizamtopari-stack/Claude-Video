@@ -109,6 +109,12 @@ set `scene.environmentIntensity` per set (material `envMapIntensity` does nothin
 Two people in the hook = split screen with a yellow slanted line, the second one lit up on his name. Name plates go under the chin (portrait width about 730 to 870).
 Wikimedia refusing downloads (429): the web-fetch agent saves the image files; check the person is the right one, names repeat across countries.
 
+Fourth 3D kit (`kabinet-6jan-video/assets/room.js`, 58 s), motif = the minister's empty chair: `palang` (barrier lifts, chairs roll through a door), `surat` (official
+stamp), `meja` (Cabinet table with name plates), `senarai` (3D checklist, dashed "?" rows for names still open), `hari` (calendars 6 to 9), `bolt` (chair bolted down), `jam`
+(hourglass). Lower-third text sits on the ink fade, so lift a set with `setViewOffset` and give its signs extra emissive. Four people in the hook = four slanted strips
+that light up on each name (`strips()` in `film.js`). **A partial list ("setakat ini") must say so on screen**: never imply that a person who is not named has refused.
+Cut-outs with flags or crests left behind: polygons in `tools/potong_tokoh.py`.
+
 ## 2d. Cover (animoro)
 
 The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to
