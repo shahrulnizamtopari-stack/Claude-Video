@@ -17,7 +17,7 @@ const order = [...Array(n).keys()].sort((a, b) => (a * 7919) % n - (b * 7919) % 
 import sys,subprocess,io,numpy as np
 from PIL import Image
 v,d,k,n=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); w,h=540,960
-p=subprocess.Popen(["ffmpeg","-v","error","-i",v,"-vf",f"select=not(mod(n\\\\,{k})),scale={w}:{h}:flags=area","-fps_mode","passthrough","-f","rawvideo","-pix_fmt","gray","-"],stdout=subprocess.PIPE)
+p=subprocess.Popen(["ffmpeg","-v","error","-i",v,"-vf",f"select=not(mod(n\\\\,{k})),"+("format=gbrap,premultiply=inplace=1," if v.endswith(".mov") else "")+f"scale={w}:{h}:flags=area","-fps_mode","passthrough","-f","rawvideo","-pix_fmt","gray","-"],stdout=subprocess.PIPE)
 bad=0;worst=0
 for i in range(n):
     a=np.frombuffer(p.stdout.read(w*h),np.uint8).reshape(h,w).astype(int); b=np.array(Image.open(f"{d}/{i:04d}.jpg").convert("L").resize((w,h),Image.BOX)).astype(int)
