@@ -30,7 +30,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   real trees, city and excavation reference: `pokok-video/`, floods, lakes, rushing water and rain reference: `empangan-video/`,
   history, ships, trains and explosions reference: `tambak-video/`,
   undersea works, floating and sinking things, moving sea cutaways reference: `dasarlaut-video/`,
-  fast close side-section look ("belahan sisi", bold captions, motion blur) reference: `dasarlaut2-video/`.
+  **current favourite, use it for new DRON 3D videos when the topic can be sliced:** fast close side-section look ("belahan sisi", bold captions, motion blur), reference `dasarlaut2-video/`.
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

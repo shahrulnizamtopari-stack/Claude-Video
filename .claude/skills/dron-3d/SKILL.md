@@ -149,7 +149,7 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `tutup(o, wall, see, air)` in `ketul.js`: walls that roll shut, a front wall that turns to glass, and tanks that fill.
    - From kilometres up: raise `camera.near`, `hazeU.hazeRange` and `hazeU.hazeTop` with height and lower the sea about 1 unit, otherwise the shoreline flickers.
 
-   **Side section, fast and close (`dasarlaut2-video/`)** ("belahan sisi", "macam terowong versi 2"):
+   **Side section, fast and close (`dasarlaut2-video/`)** ("belahan sisi", "macam terowong versi 2"). **The user's favourite DRON 3D look: start new videos from it unless the topic cannot be sliced or they ask for another.**
    - The subject runs along x; the whole world is sliced at `z = zc` and filmed from +z. `buka(zc, S, roof)` in `dunia.js` sets the pit box, `sea.cut` and rebuilds the cut face
      (layered soil, gravel, sand, rock) round the camera each frame. `zc = TUTUP` closes it; sweep it in about 0.3 s during a whip. Materials there have `cut: true` by default.
    - `sea.on`: everything under y = 0 behind the cut fades into teal. `sea.dry` / `sea.dryZ` = up to 5 boxes `[x0, x1, y0, y1]` of air (inside tunnels, a dry dock); without them interiors turn teal.

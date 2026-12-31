@@ -186,7 +186,7 @@ Contoh: `dasarlaut-video/` (Terowong bawah laut ni, tak dikorek), siap dengan st
 
 ![DRON 3D bawah laut: terowong](docs/styles/dron3d-bawahlaut.jpg)
 
-**Versi belahan sisi (rancak):** dunia dibelah memanjang dan ditengok dari tepi macam akuarium: langit, laut teal, terowong terang dengan kereta merah,
+**Versi belahan sisi (rancak), pilihan utama sekarang:** dunia dibelah memanjang dan ditengok dari tepi macam akuarium: langit, laut teal, terowong terang dengan kereta merah,
 tanah berlapis warna. Kamera dekat dan meluru dari babak ke babak (kabur gerakan, tanpa potongan), nombor besar, sari kata tebal 2 hingga 4 perkataan.
 Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong versi 2".
 
