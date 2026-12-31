@@ -1,0 +1,30 @@
+// Shot starts (s, voiceover time), headlines, captions. One source of truth for index.html, make_sfx.py and make_music.py.
+window.STORY = {
+  DUR: 56.0,
+  S: [0, 3.2, 6.15, 8.85, 11.48, 14.9, 17.75, 19.85, 22.8, 25.42, 27.86, 30.72, 33.86, 36.4, 41.1, 44.58, 46.78, 51.44],
+  WIPES: [3.2, 8.85, 14.9, 17.75, 27.86, 36.4, 44.58, 46.78],
+  K: { d31: 1.82, tunggu: 7.42, jan9: 8.0, ditangguh: 14.22, khas: 15.86, jan9b: 16.38, tpm: 20.88, kpt: 22.06, canggah: 23.44, quo: 24.78, kecil: 25.84, titah: 27.14, d31b: 31.5, sumpah: 34.92, awal: 35.56, tiada: 39.32, terbatal: 43.0, tembung: 45.72, a: 47.72, b: 51.84, asal: 54.36, end: 54.75 },
+  SHOTS: [
+    { tag: "KABINET / MENTERI BN", h: ["TARIKH AKHIR", "HARI INI"], cr: "Cabinet PR Office Jepun · CC BY 4.0 · Wikimedia Commons" },
+    { tag: "MKT UMNO / MALAM TADI", h: ["HAMPIR 4 JAM", "BERMESYUARAT"], cr: "Kuala Lumpur · Azreey · CC BY-SA 4.0" },
+    { tag: "JAWAPAN MKT UMNO", h: ["TUNGGU", "9 JANUARI"], cr: "Kuala Lumpur · Azreey · CC BY-SA 4.0" },
+    { tag: "KETUA PENERANGAN UMNO", h: ["AZALINA", "OTHMAN SAID"], cr: "Kedutaan AS Kuala Lumpur · Domain awam · 2023" },
+    { tag: "KENYATAAN MEDIA / PERKARA 5", h: ["KEPUTUSAN", "DITANGGUH"], cr: "Kenyataan media UMNO, 30 Dis 2026" },
+    { tag: "PERHIMPUNAN AGUNG KHAS", h: ["9 JANUARI", "2027"], cr: "Angka: Kenyataan media UMNO, Perkara 6" },
+    { tag: "30 DISEMBER 2026", h: ["KENYATAAN", "RASMI MKT"], cr: "Kenyataan media UMNO, 30 Dis 2026" },
+    { tag: "KENYATAAN MEDIA / PERKARA 4", h: ["DUA JAWATAN", "DIGUGURKAN"], cr: "Taufik · CC0  |  DFAT, Daniel Walding · CC BY 4.0" },
+    { tag: "HUJAH UMNO", h: ["BERCANGGAH", "STATUS QUO"], cr: "Kenyataan media UMNO, 30 Dis 2026" },
+    { tag: "TITAH AGONG", h: ["ROMBAKAN", "KECIL"], cr: "Istana Negara · Azreey · CC BY-SA 4.0" },
+    { tag: "DI PIHAK KERAJAAN", h: ["PENDIRIAN", "PM ANWAR"], cr: "Cabinet PR Office Jepun · CC BY 4.0  |  Ishan @seefromthesky · Unsplash" },
+    { tag: "PERDANA MENTERI", h: ["TARIKH AKHIR", "31 DISEMBER"], cr: "Perdana Putra · Ishan @seefromthesky · Unsplash" },
+    { tag: "ISTANA NEGARA", h: ["ANGKAT SUMPAH", "AWAL JANUARI"], cr: "Istana Negara · Azreey · CC BY-SA 4.0" },
+    { tag: "29 DISEMBER 2026 / IPOH", h: ["TIADA PENDIRIAN", "MUKTAMAD?"], cr: "Cabinet PR Office Jepun · CC BY 4.0 · Foto arkib" },
+    { tag: "SURAT LETAK JAWATAN", h: ["TERBATAL", "AUTOMATIK"], cr: "Perdana Putra · Ishan @seefromthesky · Unsplash" },
+    { tag: "KERAJAAN / UMNO", h: ["DUA TARIKH", "BERTEMBUNG"], cr: "Ishan @seefromthesky · Unsplash  |  Azreey · CC BY-SA 4.0" },
+    { tag: "PILIHAN ANDA / A", h: ["TUNGGU", "9 JANUARI?"], cr: "Parlimen Malaysia · CEphoto, Uwe Aranas · CC BY-SA 3.0" },
+    { tag: "PILIHAN ANDA / B", h: ["TERUS ANGKAT", "SUMPAH?"], cr: "Parlimen Malaysia · CEphoto, Uwe Aranas · CC BY-SA 3.0" },
+  ],
+  // caption lines = [first word, last word] in assets/transcript.json
+  CAPS: [[0,5],[6,7],[8,12],[13,15],[16,18],[19,21],[22,24],[25,27],[28,30],[31,34],[35,38],[39,42],[43,46],[47,49],[50,53],[54,56],[57,59],[60,62],[63,65],[66,70],[71,74],[75,78],[79,81],[82,85],[86,87],[88,92],[93,96],[97,100],[101,103],[104,107],[108,109],[110,111],[112,115],[116,119],[120,121],[122,124],[125,127]],
+  HOT: [6,7,11,12,20,21,34,40,41,49,51,52,53,55,58,59,77,78,86,87,101,107,112,118,119,121],
+};

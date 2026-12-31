@@ -101,6 +101,40 @@ Asal dari video **PRU16 Jaga Negara**, versi tambah baik: video **SARA**.
 
 ---
 
+## 📰 Kad Berita (politik, kenyataan media, isu panas)
+
+| Tarikh akhir | Dua tarikh bertembung |
+|---|---|
+| ![Kad Berita: tarikh](docs/styles/kad-berita-mkt-tarikh.jpg) | ![Kad Berita: bertembung](docs/styles/kad-berita-mkt-bertembung.jpg) |
+
+**Rupa:** gambar sebenar penuh skrin yang pudar ke hitam. Tag merah, lepas tu tajuk gergasi dua baris (putih, kemudian kuning) yang
+bertukar setiap babak. Nama page, tarikh dan bar kemajuan di atas. Transisi sapuan merah-putih. Setiap babak ada satu prop 3D
+yang "lakonkan" ayat: kalendar terkoyak, jam, surat kenyataan sebenar dengan highlight, cop, titik kerusi, surat koyak dua.
+Kapsyen menyala ikut suara, kredit foto di bawah, dan ending **KOMEN A ATAU B**.
+
+**Sesuai untuk:** berita politik dan isu semasa yang ada kenyataan media, tarikh, orang dan dua pihak bertembung.
+
+**Varian bilik 3D:** bila cerita berlaku di tempat yang tak ada gambar (mesyuarat tertutup), kad bertukar jadi set 3D: pintu bilik,
+kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua, dewan perwakilan angkat kad.
+
+![Kad Berita: kerusi kosong 3D](docs/styles/kad-berita-bilik-kerusi.jpg)
+
+**Varian peta + rakaman sebenar:** glob menjunam ke bandar 3D yang dibina daripada bangunan sebenar, diselang rakaman dan foto tokoh.
+
+| Peta jarak | Rakaman sebenar |
+|---|---|
+| ![Kad Berita: peta](docs/styles/kad-berita-rumah-peta.jpg) | ![Kad Berita: rakaman](docs/styles/kad-berita-rumah-rakaman.jpg) |
+
+**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
+
+**Cara minta:** hantar voiceover dan gambar kenyataan media atau berita, lepas tu:
+> "Buat video ni guna style **kad berita**."
+> "Macam video **MKT UMNO** tu."
+> "Macam video **bilik MKT**, ada bilik 3D."
+> "Macam video **rumah PM**, ada peta dan rakaman sebenar."
+
+---
+
 ## 🌙 UGC style 1 (video affiliate / UGC, gelap dan premium)
 
 ![UGC style 1: Careleaf gelap](docs/styles/ugc1-careleaf-gelap.jpg)
