@@ -4,7 +4,7 @@ const at = 'assets/tex/'; export const f = (x) => x.toFixed(4);
 const [tex, langit, pokok] = await Promise.all([fotoSet(Object.fromEntries(['konkrit', 'aspal', 'lumpur', 'tanah', 'granit', 'rumput', 'zink', 'kerikil'].map((k) => [k, at + k]))), fotoSky(at + 'langit.jpg'), fotoTrees(at + 'pokok')]);
 export { tex };
 camera.near = 1.2; camera.far = 16000; camera.updateProjectionMatrix();
-export const BED = -16, LANTAI = -28, SHORE = -400, FAR = 6400, KEDAI = -760;
+export const BED = -16, LANTAI = -28, SHORE = -400, FAR = 3600, KEDAI = -760;
 export const DOK = { x: -120, hw: 25.5, z0: -640, z1: -372, y: -9.8 };                  // the dry dock where an element is made ready
 const shoreN = (x) => SHORE - 46 * (layered(x / 260 + 3, 2) - 0.42) * ramp(Math.abs(x + 60), 260, 480) - 0.12 * Math.max(0, Math.abs(x) - 500);
 /** The trench: k 0..1 dug, from z = z0 on. */
@@ -48,6 +48,7 @@ const potong = new THREE.Group(); potong.userData.skip = true; scene.add(potong)
 const stripG = () => { const g = new THREE.BufferGeometry(), I = []; for (let i = 0; i < NS; i++) I.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array((NS + 1) * 6).map((_, i) => (i % 3 === 2 ? 1 : 0)), 3)); g.setIndex(I); return g; };
 const us = Array.from({ length: NS + 1 }, (_, i) => { const k = i / NS * 2 - 1; return Math.sign(k) * (Math.abs(k) < 0.7 ? Math.abs(k) / 0.7 * 60 : 60 + (HALF - 60) * ((Math.abs(k) - 0.7) / 0.3) ** 1.5); });
 const soil = foto(tex.lumpur, { size: 9, second: 41, bump: 0.75, gain: 2.1, rough: 0.92, extra: `vec2 q0 = oP.xy; float dp = ${f(BED)} - q0.y + 3. * (n_f(vec2(q0.x * .02, 3.)) - .5) + 1.4 * n_f(q0 * .12); vec3 tn = mix(vec3(.54, .60, .64), vec3(.90, .78, .60), smoothstep(5., 7., dp)); tn = mix(tn, vec3(.70, .66, .62), smoothstep(17., 20., dp)); float lm = dot(diffuseColor.rgb, vec3(.3, .6, .1)); diffuseColor.rgb = mix(vec3(lm), diffuseColor.rgb, mix(.2, .8, smoothstep(5., 7., dp))) * tn * (.80 + .4 * n_f(q0 * vec2(.05, .6)));` });
+export const TUTUP = 700;                    // the opened part of the sea ends here: sweep a cut to TUTUP to close it
 export const KTK = Array.from({ length: 4 }, () => new THREE.Vector4());                // holes in the water face (and in the murk behind it): u0, u1, y0, y1
 const soilO = new THREE.Mesh(stripG(), soil), back = new THREE.Mesh(new THREE.PlaneGeometry(1600, 24).translate(0, -13, -70), paint('#1b6068', { rough: 1, emissive: '#10363f', emissiveIntensity: 0.25, uniforms: { ktk: { value: KTK } }, extraPars: 'uniform vec4 ktk[4];', extra: 'if (wP.x > ktk[0].x && wP.x < ktk[0].y && wP.y > ktk[0].z && wP.y < ktk[0].w) discard;' })); potong.add(soilO, back);
 const BATU = `vec3 batu(vec2 q){ vec2 i = floor(q), fr = fract(q); float a = 9., b = 9.; vec2 id = i; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(x, y), c = o + .5 + .42 * (vec2(n_h(i + o), n_h(i + o + 17.)) * 2. - 1.) - fr; float d = dot(c, c); if (d < a) { b = a; a = d; id = i + o; } else if (d < b) b = d; } return vec3(sqrt(b) - sqrt(a), n_h(id + 3.), n_h(id + 8.)); }`;
@@ -61,8 +62,8 @@ const strip = (o, lo, hi) => { const P = o.geometry.attributes.position; us.forE
 /** mode null: closed. { z } or { x, mid }: where the sea is cut. timbus 0..1: rock over the element; atas: top of the element there, or null. */
 export function buka(cut, S, { timbus = 0, dasarBatu = 0 } = {}) {
   potong.visible = !!cut; if (!cut) { pit.min.value.set(0, -300, 0); pit.max.value.set(1, -299, 1); pit.floor = 0; return; } pit.floor = -200; const alongX = cut.x !== undefined;
-  if (alongX) { pit.min.value.set(cut.x, -300, cut.mid - HALF); pit.max.value.set(800, 899, cut.mid + HALF); potong.position.set(cut.x, 0, cut.mid); potong.rotation.y = Math.PI / 2; } else { pit.min.value.set(-800, -300, cut.z); pit.max.value.set(800, 899, 3000); potong.position.set(0, 0, cut.z); potong.rotation.y = 0; }
+  if (alongX) { pit.min.value.set(cut.x, -300, cut.mid - HALF); pit.max.value.set(800, 899, cut.mid + HALF); potong.position.set(cut.x, 0, cut.mid); potong.rotation.y = Math.PI / 2; } else { pit.min.value.set(-800, -300, cut.z); pit.max.value.set(800, 899, TUTUP); potong.position.set(0, 0, cut.z); potong.rotation.y = 0; }
   const g = alongX ? () => LANTAI + 0.01 : (u) => paritY(u, cut.z, S); strip(soilO, () => -190, g); soilO.position.z = 0.02;
-  const top = (u) => (alongX ? LANTAI + 0.6 : mix(LANTAI, BED + 0.6 - 0.5 * ramp(Math.abs(u), 16, 36), timbus) + 0.5 * (noise(u / 2.2, 7) - 0.5)), base = LANTAI + 0.55 * dasarBatu;
-  batuO.forEach((o) => { o.visible = timbus > 0 || dasarBatu > 0; o.position.z = 0.03; }); if (!batuO[0].visible) return;
-  strip(batuO[0], g, (u) => (alongX || Math.abs(u) < 24.5 ? base + 0.12 * noise(u, 2) : -99)); strip(batuO[1], (u) => (Math.abs(u) < 21 && timbus > 0 && !alongX ? LANTAI + 9.5 : g(u)), (u) => (timbus > 0 && !alongX ? top(u) : -99)); batuO[2].visible = false; }
+  const sisi = (u) => (Array.isArray(timbus) ? mix(timbus[0], timbus[1], ramp(u, -20, 20)) : timbus), ada = Array.isArray(timbus) ? Math.max(...timbus) > 0.01 : timbus > 0, top = (u) => (alongX ? LANTAI + 0.6 : mix(LANTAI, BED + 0.6 - 0.5 * ramp(Math.abs(u), 16, 36), sisi(u)) + 0.5 * (noise(u / 2.2, 7) - 0.5)), base = LANTAI + 0.55 * dasarBatu;
+  batuO.forEach((o) => { o.visible = ada || dasarBatu > 0; o.position.z = 0.03; }); if (!batuO[0].visible) return;
+  strip(batuO[0], g, (u) => (alongX || Math.abs(u) < 24.5 ? base + 0.12 * noise(u, 2) : -99)); strip(batuO[1], (u) => (Math.abs(u) < 21 && ada && !alongX ? LANTAI + 9.5 : g(u)), (u) => (ada && !alongX ? top(u) : -99)); batuO[2].visible = false; }

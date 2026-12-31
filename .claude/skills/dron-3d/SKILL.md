@@ -141,6 +141,14 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `kapal.js`: `wap`, `tongkang`, `tongkangBatu`, `feri`, `keretapi(n)`, `barisan(n)`. Wakes come from `lautU.jejak`, filled by `apung()`.
    - For a channel or lock, film from about 60 degrees to the side (`turn: 60`): head-on, the traffic in front hides the ships.
 
+   **Undersea works (`dasarlaut-video/`):**
+   - Image storyboard first: build the real world, give `story.js` one board per second (t = 1..12), render `stills`, lay them out as numbered panels with the script line. The final film reuses all of it.
+   - `buka(cut, S, {timbus})` in `dunia.js`: cut the sea across (`{ z }`), along (`{ x, mid }`) or not at all (`null`). Sweep `z` from 0 to `TUTUP` and the cut closes past the camera without a jump.
+     `KTK` = rectangles left out of the water face, for hollow things that stand in it. `timbus` may be `[left, right]`, so fill rises one side at a time.
+   - `selam(t, at)` in `story.js`: the drone dives through dark water with bubbles; it hides a jump between two far places or two cuts. Use it sparingly.
+   - `tutup(o, wall, see, air)` in `ketul.js`: walls that roll shut, a front wall that turns to glass, and tanks that fill.
+   - From kilometres up: raise `camera.near`, `hazeU.hazeRange` and `hazeU.hazeTop` with height and lower the sea about 1 unit, otherwise the shoreline flickers.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and

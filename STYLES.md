@@ -181,6 +181,11 @@ Contoh: `tambak-video/` (Tambak Johor ni, dulu boleh dibuka).
 
 ![DRON 3D sejarah: Tambak Johor](docs/styles/dron3d-sejarah.jpg)
 
+**Versi bawah laut:** laut dibelah macam akuarium sambil benda terapung dan tenggelam, parit dikorek, kilang tepi pantai, bot tunda, batu ditimbus.
+Contoh: `dasarlaut-video/` (Terowong bawah laut ni, tak dikorek), siap dengan storyboard bergambar (`storyboard-1.jpg`, `storyboard-2.jpg`).
+
+![DRON 3D bawah laut: terowong](docs/styles/dron3d-bawahlaut.jpg)
+
 **Cara minta:**
 > "Buat video [topik] guna style **DRON 3D**."
 > "Macam video **menara condong** tu."
