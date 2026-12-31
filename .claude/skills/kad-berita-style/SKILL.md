@@ -102,6 +102,13 @@ More 3D sets (`zahid-umno-video/assets/room.js`, 44 s): `sebulat` (everyone rais
 Set times come from `STORY.K`, so a new voiceover only needs new K values. New sets far from the room need weak spots (15 to 17), 100+ burns out.
 A cut-out portrait 770 px wide at top 230 keeps the chin above the tag; add a side mask so the photo edge does not show.
 
+Third 3D kit (`hadi-tegur-video/assets/room.js`, 55 s, no meeting room, fast to load): `umpan` (chair on a fishing hook), `tulis` (pen writing), `makkah` + `fajar`
+(old desert town, chest and crown, sunrise), `sama` (= becomes ≠), `rak` (one book pulled out), `mic`, `neraca` (brass scales), `garis` (block crosses a line).
+**Religious history: never draw a person, face or silhouette**; tell it with objects and landscape and say so in the credit line. Reflections come from `scene.environment`:
+set `scene.environmentIntensity` per set (material `envMapIntensity` does nothing for it), otherwise matt walls turn red.
+Two people in the hook = split screen with a yellow slanted line, the second one lit up on his name. Name plates go under the chin (portrait width about 730 to 870).
+Wikimedia refusing downloads (429): the web-fetch agent saves the image files; check the person is the right one, names repeat across countries.
+
 ## 2d. Cover (animoro)
 
 The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to
