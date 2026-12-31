@@ -97,6 +97,11 @@ footprints. Scenes: `terjun` (dive), `apartmen`, `rumah` (dashed distance line),
 - Old footage always carries a year label (`yr(i,t)` = ARKIB 2019), and people get a name plate the first time.
 - Wikimedia: one honest descriptive User-Agent, one file at a time, wait out Retry-After, stop when refused. ffmpeg `-ss … -i <url> -c copy` takes 10 s out of a long film.
 
+More 3D sets (`zahid-umno-video/assets/room.js`, 44 s): `sebulat` (everyone raises a yellow card), `skrin` (source name on the wall screen), `retak` (table splits),
+`pengaruh` (spotlight shrinks on the chair), `undi` (glass ballot box filling), `tali` (three-strand rope with two name tags, strands snap on chosen words; the last one holds).
+Set times come from `STORY.K`, so a new voiceover only needs new K values. New sets far from the room need weak spots (15 to 17), 100+ burns out.
+A cut-out portrait 770 px wide at top 230 keeps the chin above the tag; add a side mask so the photo edge does not show.
+
 ## 2d. Cover (animoro)
 
 The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to
