@@ -42,91 +42,96 @@ fx, amb, comic = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N))
 end = lambda n: ([v for v in sorted(C.values()) if v > C[n] + .01] + [DUR])[0]
 def rel(n, u): return C[n] + u
 # ---- this film: extra instruments ----
-def hum(d, k=1.0): t = T(d); y = sum(np.sin(2 * np.pi * 50 * n * t + n) / n ** .55 for n in (2, 3, 4, 6, 8, 11, 14, 20)); g = (rng.random(int(d * 30) + 2) > .32).astype(float) * rng.uniform(.4, 1, int(d * 30) + 2); g = uf(np.repeat(g, SR // 30)[:len(t)], 90); c = filt(noise(d), 1800, 9000) * g; return nz(fade(np.tanh(y * .8) * .5 * (.6 + .4 * g) + c * .32 * k, .01, .05))
-def spark(d=.3): t = T(d); y = filt(noise(d), 1500, 11000) * (rng.random(len(t)) > .5) * np.exp(-t * 11); return nz(y + .5 * thud(d, 90)[:len(t)] * np.exp(-t * 14))
 def click(f=1900): t = T(.09); return nz(filt(noise(.09), 900, 6500) * np.exp(-t * 160) + .7 * np.sin(2 * np.pi * f * t) * np.exp(-t * 120) + .5 * np.sin(2 * np.pi * 240 * t) * np.exp(-t * 70))
-def kick(): t = T(.24); return np.sin(2 * np.pi * (48 * t + 5.5 * (1 - np.exp(-t * 32)))) * np.exp(-t * 13)
-def hat(d=.06): return nz(filt(noise(d), 7000)) * np.exp(-T(d) * 60)
-def clap(): t = T(.16); return nz(filt(noise(.16), 900, 4500) * (np.exp(-t * 34) + .6 * np.exp(-np.abs(t - .018) * 260)))
-def bass(m, d=.2): t = T(d); f = 440 * 2 ** ((m - 69) / 12); return nz(filt(buzz(np.full(len(t), f)), None, 900)) * np.exp(-t * 7) * np.minimum(1, t / .004)
-def stab(ms, d=.16): t = T(d); return nz(sum(filt(buzz(np.full(len(t), 440 * 2 ** ((m - 69) / 12))), 300, 3800) for m in ms)) * np.exp(-t * 13)
-def pad(ms, d): t = T(d); y = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * (1 + e) * t + m) for m in ms for e in (-.003, 0, .0034)); return fade(nz(y * (.85 + .15 * np.sin(2 * np.pi * 5 * t))), .25, .5)
-def beat120(a, b, bus, g=1.0, disco=True): # own four-on-the-floor loop at 120, aligned to the picture's compressions (t * 2)
-    k = np.ceil(a * 4 - 1e-6)
-    while k / 4 < b - .02:
-        t = k / 4; q = int(k) % 8
-        if q % 2 == 0: put(bus, kick(), t, .5 * g)
-        if q % 4 == 2: put(bus, clap(), t, .22 * g)
-        if q % 2 == 1: put(bus, hat(), t, .13 * g)
-        if disco: put(bus, bass([38, 50, 38, 50, 41, 53, 43, 55][q]), t, .26 * g); (q in (3, 6)) and put(bus, stab((62, 65, 69)), t, .14 * g)
-        k += 1
-def scratch(): t = T(.38); f = np.interp(t, [0, .1, .2, .38], [900, 2600, 500, 90]); return nz(fade(filt(noise(.38), 400, 5000) * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(f) / SR * .5)) + .6 * np.sin(2 * np.pi * np.cumsum(f) / SR), .004, .08))
-def siren(d): t = T(d); f = 760 + 230 * np.sin(2 * np.pi * 1.35 * t - 1.2); p = 2 * np.pi * np.cumsum(f) / SR; return filt(np.sin(p) + .35 * np.sin(2 * p) + .2 * np.sin(3 * p), 350, 3600)
 def tone(fs, d): t = T(d); return fade(sum(np.sin(2 * np.pi * f * t) for f in fs) / len(fs), .004, .01)
 def squeak(f=1500, d=.13): return glide(f, f * 1.5, d, .3, .03)
-# ---- room and outdoor air ----
-out = ("k14", "k14b", "k14c", "k19", "k22a", "k22"); xr = ("k03", "k04", "k17", "k21"); air = fade(filt(noise(DUR), 200, 1100) * .02 + filt(noise(DUR), 3800, 7200) * .0035, .1, .3); g = np.full(N, .35)
-for n in out: g[int(C[n] * SR):int(end(n) * SR)] = 1
+def pad(ms, d): t = T(d); y = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * (1 + e) * t + m) for m in ms for e in (-.003, 0, .0034)); return fade(nz(y * (.85 + .15 * np.sin(2 * np.pi * 5 * t))), .25, .5)
+def grunt(p=1.0, d=.17): t = T(d); f = p * (118 - 40 * t / d + 9 * np.sin(2 * np.pi * 31 * t)); y = np.sign(buzz(f)) * np.abs(buzz(f)) ** .6 + .7 * noise(d) * (buzz(f) > -.2); y = form(y, ((170 * p, 520 * p, 1), (800 * p, 1500 * p, .5), (2300, 3600, .12))); return nz(np.tanh(y * 2.5) * np.sin(np.pi * np.minimum(1, t / d)) ** .6)
+def squeal(d=.5, p=1.0): t = T(d); f = p * (620 + 380 * np.sin(np.pi * t / d) + 40 * np.sin(2 * np.pi * 24 * t)); y = buzz(f) * .8 + .4 * noise(d); return nz(fade(np.tanh(form(y, ((700, 1500, 1), (1900, 3300, .8), (3600, 5200, .3))) * 2.4), .03, .14))
+def hoof(k=0): t = T(.11); return nz(filt(noise(.11), 180, 1500) * np.exp(-t * 60) + .9 * np.sin(2 * np.pi * (78 + 8 * k) * t) * np.exp(-t * 34) + .3 * filt(noise(.11), 1800, 4200) * np.exp(-t * 130))
+def chirp(): return glide(1500, 2300, .09, .15) # piglet squeak
+def gallop(a, b, cyc, g0, g1, pan=.2):
+    t, k = a, 0
+    while t < b:
+        for d in (0, .09, .46, .57): u = t + d * cyc; u < b and put(fx, hoof(k % 3), u, np.interp(u, [a, b], [g0, g1]) * rng.uniform(.8, 1.1), pan)
+        t += cyc; k += 1
+def steps(a, b, dt, g, pan=0, f=slap):
+    k = 0
+    while a + k * dt < b: put(fx, f(k % 3), a + k * dt, g * rng.uniform(.8, 1.1), pan * (1 if k % 2 else -1)); k += 1
+def rustle(d=.4): return nz(filt(noise(d), 1500, 7500) * (np.abs(filt(noise(d), None, 30)) ** 1.1) * np.hanning(int(d * SR)))
+# ---- air ----
+shop = ("k06", "k07s", "k07", "k07c"); xr = ("k15", "k15b"); air = fade(filt(noise(DUR), 200, 1100) * .02 + filt(noise(DUR), 3800, 7200) * .0035, .1, .3); g = np.full(N, 1.0)
+for n in shop: g[int(C[n] * SR):int(end(n) * SR)] = .3
 for n in xr: g[int(C[n] * SR):int(end(n) * SR)] = 0
-g = uf(g, 1400); put(amb, air * g, 0, .8)
-for n, u, f in (("k14", .1, 2900), ("k14b", .5, 2500), ("k22a", .4, 3000), ("k22", .3, 2700), ("k22", 2.0, 3100)): put(amb, birds(f), rel(n, u), .028, rng.uniform(-.7, .7))
-# ---- electricity: one hum per shot while the wire is live ----
-for n, a, b, k in (("k01", 0, None, .2), ("k01b", 0, None, .2), ("k02", 0, 1.25, .1), ("k02", 1.32, None, .17), ("k02b", 0, None, .22), ("k03", 0, None, .2), ("k03b", 0, None, .2), ("k04", 0, None, .22), ("k05", 0, None, .2), ("k07", 0, 1.0, .1), ("k08", 0, 1.5, .1), ("k09b", 0, None, .07), ("k11", 0, .6, .2), ("k11", .6, None, .1), ("k13", 0, None, .2), ("k13b", 0, None, .2), ("k14", .54, None, .19), ("k14b", 0, None, .1), ("k14c", 0, None, .18), ("k23", 0, None, .05), ("k23b", 0, None, .1)):
-    e = end(n) - C[n] if b is None else b; put(fx, hum(e - a), rel(n, a), k, .1)
-for n, u, k in (("k01", 0, .4), ("k03b", .5, .55), ("k05", 0, .4), ("k11", .5, .4), ("k13", .45, .35), ("k13b", .1, .35), ("k14", .54, .7), ("k20", 1.2, .22), ("k14c", .5, .3)): put(fx, spark(), rel(n, u), k)
+put(amb, air * uf(g, 1400), 0, .8)
+hall = filt(noise(C["k08"] - C["k06"]), 250, 900) * .012; put(amb, fade(hall, .05, .05), C["k06"], 1); [put(amb, bell(f, 1.1), rel("k06", .15 + i * .28), .02, .4) for i, f in enumerate((659, 523))] # shopping mall
+for n, u, f in (("k02", .2, 2900), ("k08", .4, 2500), ("k10", .3, 3000), ("k19", .3, 2700), ("k19", 1.0, 3100), ("k23", .5, 2900), ("k25a", .4, 2600), ("k25", .9, 3000)): put(amb, birds(f), rel(n, u), .028, rng.uniform(-.7, .7))
 # ---- one by one ----
-for i in range(3): put(fx, slap(i), rel("k01", .2 + i * .27), .22, .5 - i * .1)
-put(fx, whoosh(.45, 250, 3800), rel("k01", .55), .26); put(fx, whoosh(.24, 500, 4500, .3), rel("k01b", .2), .3); put(fx, thud(.9, 46), rel("k01b", .06), .5)
-put(fx, scratch(), rel("k02", 1.24), .42); put(fx, click(), rel("k02", 1.28), .3)
-for i in range(2): put(fx, glide(240, 330, .3, .5, .04), rel("k02b", .1 + i * .74), .06, -.2)
-put(fx, whoosh(.5, 120, 1800), rel("k03", -.2), .35); put(fx, thud(1.2, 44), rel("k03", 0), .4); put(fx, glide(160, 420, .75, .4), rel("k03", .52), .05); put(fx, thud(.5, 80), rel("k03", 1.2), .45)
-put(fx, whoosh(.3, 300, 3000), rel("k03b", .12), .2); put(fx, whoosh(.9, 200, 3500, .8), rel("k04", .05), .3); put(fx, thud(.9, 48), rel("k04", .95), .5)
-put(fx, thud(2.4, 34), rel("k06", 0), .85); put(fx, pad((38, 45, 50), 3.4), rel("k06", 0), .05); put(fx, nz(filt(noise(.05), 700, 3000)), rel("k06", 1.55), .03)
-put(fx, whoosh(.5, 250, 2200), rel("k07", .3), .13); put(fx, click(), rel("k07", 1.0), .8); put(fx, whoosh(.5, 200, 2500), rel("k08", .4), .14); put(fx, click(900), rel("k08", 1.5), .8); put(fx, thud(.6, 70), rel("k08", 1.5), .6); put(fx, glide(300, 60, .7, .3), rel("k08", 1.52), .07)
-for i in range(8): put(fx, nz(filt(noise(.15), 700, 4200) * np.hanning(int(.15 * SR))), rel("k09", .02 + i * .192), .13, .15 if i % 2 else -.15)
-for i in range(4): put(fx, glide(900 + 200 * i, 1700, .05, .1), rel("k09", .2 + i * .34), .07, .4)
-put(fx, popp(), rel("k09b", .22), .25); put(fx, whoosh(.26, 400, 3000), rel("k09b", 1.32), .12, .4); put(fx, whoosh(.3, 400, 3000), rel("k09b", 1.86), .12, -.4)
-put(comic, pad((62, 69, 74, 78, 81), 3.6), rel("k10", 0), .13); [put(comic, bell(f, 1.6), rel("k10", .1 + i * .13), .045, -.4 + i * .16) for i, f in enumerate((1175, 1480, 1760, 2349, 2960))]; put(fx, whoosh(1.7, 200, 2400, .7), rel("k10", 0), .12)
-put(fx, whoosh(.3, 300, 3800, .5), rel("k10b", -.05), .35); put(fx, thud(.7, 60), rel("k10b", .06), .5); put(comic, bell(1175, 1.4), rel("k10b", .06), .12); put(fx, bark(1.02), rel("k10b", .85), .22, .4)
-put(fx, whoosh(.34, 300, 3600, .6), rel("k11", .1), .3); put(fx, nz(filt(noise(.07), 300, 2400)) * np.exp(-T(.07) * 50), rel("k11", .36), .4); put(fx, whoosh(.4, 200, 3000), rel("k11", .5), .32); put(fx, glide(900, 1300, .22, .3), rel("k11", .62), .06, -.4)
-put(fx, whoosh(.34, 250, 2800, .6), rel("k12", -.02), .36); put(fx, glide(1100, 480, .3, .3), rel("k12", .24), .1, -.3); put(fx, popp(), rel("k12", .5), .25, -.3); put(fx, glide(420, 760, .2, .3), rel("k12", .95), .06, .4)
-put(fx, bell(392, 1.2), rel("k13", 1.2), .09); put(fx, bell(370, 1.2), rel("k13", 1.2), .08); put(fx, nz(filt(noise(.35), 300, 2800)) * np.exp(-T(.35) * 12), rel("k13b", 0), .22)
-put(fx, whoosh(.55, 200, 4200, .85), rel("k14", .05), .5, .2); put(fx, thud(1.4, 40), rel("k14", .54), .9)
-put(fx, whoosh(.32, 300, 3600, .6), rel("k14b", .72), .36, -.4); put(fx, nz(filt(noise(.1), 250, 1500)) * np.exp(-T(.1) * 30), rel("k14b", 1.2), .22, -.7)
-for i in range(3): put(fx, slap(i), rel("k14c", .15 + i * .475), .13, -.2)
-for i in range(4): put(fx, nz(filt(noise(.08), 200, 1500) * np.hanning(int(.08 * SR))), rel("k15", .05 + i * .125), .14)
-for u in (.9, 1.75, 2.55): put(fx, heart(), rel("k15", u), .4 * (1.15 - u / 5))
-put(fx, thud(1.0, 44), rel("k15b", .1), .7); put(fx, whoosh(.3, 400, 3800), rel("k15b", .02), .25)
-for u in (.5, .75, 1.0): put(fx, tone((852, 1477), .13), rel("k16a", u), .13)
-put(fx, tone((400, 425, 450), .3), rel("k16a", 1.34), .1)
-beats = [k / 2 for k in range(140)]
-for b in beats: # compressions: hits just after the push starts
-    if C["k16"] <= b < C["k18b"] - .1 or C["k19a"] <= b < C["k19"] - .1: x = C["k17"] <= b < C["k16b"]; put(fx, thud(.35, 62), b + .12, .34 if not x else .2); x and put(fx, heart(), b + .1, .75)
-put(fx, whoosh(.5, 120, 1800), rel("k17", -.2), .3); put(fx, glide(320, 520, .3, .4), rel("k16b", .1), .07)
-put(fx, squeak(900, .2), rel("k18", .1), .13, -.4); put(fx, whoosh(.4, 300, 3000), rel("k18", .02), .2, -.4); [put(comic, pluck(m), rel("k18", u), .16) for m, u in ((74, .55), (77, .8), (81, 1.05))]
-put(fx, whoosh(.3, 400, 3000), rel("k18b", -.08), .2); put(fx, nz(filt(noise(.12), 300, 1600)) * np.exp(-T(.12) * 30), rel("k18b", .02), .25); put(fx, nz(filt(noise(.4), 2200, 7000) * np.hanning(int(.4 * SR))), rel("k18b", .72), .13); put(fx, squeak(1100, .16), rel("k18b", 1.12), .13, .3); put(fx, popp(), rel("k18b", 1.2), .25, .3)
-put(fx, pant(1.0, 2.0, 500, 2200), rel("k19a", .02), .2); sr = siren(C["k19"] + 1.6 - C["k19a"] + .4); t = np.linspace(0, 1, len(sr)); put(fx, fade(sr * np.interp(t, [0, .42, .62, 1], [.12, .7, 1, .5]), .1, .35), C["k19a"], .058, .1)
-put(fx, whoosh(1.1, 90, 1500, .8), rel("k19", 0), .2); put(fx, nz(filt(noise(.5), 900, 4200) * np.hanning(int(.5 * SR))), rel("k19", .62), .12)
-put(fx, glide(260, 760, .3, .3), rel("k20", .08), .1); put(fx, popp(), rel("k20", .3), .45); put(fx, thud(.6, 60), rel("k20", .5), .45); [put(fx, squeak(500, .12), rel("k20", u), .09) for u in (.95, 1.6)]
-wl = nz(filt(noise(1.4), 250, 1500)) * (.7 + .3 * np.sin(2 * np.pi * 11 * T(1.4))); put(fx, fade(wl, .08, .1), C["k22a"], .16); [put(fx, squeak(1900, .09), rel("k22a", .1 + i * .42), .05, .2) for i in range(3)]; put(fx, thud(.5, 80), rel("k22a", 1.25), .3)
-for u in (.05, .42, .62, .74, 1.0, 1.12, 1.22, 1.45, 1.55): put(fx, heart(), rel("k21", u - .08), .5); put(fx, tone((1046,), .07), rel("k21", u), .055)
-put(fx, whoosh(.5, 120, 1800), rel("k21", -.2), .3); put(fx, whoosh(.35, 300, 2600), rel("k22", 1.78), .18); put(comic, tone((880,), .09), rel("k22", 2.2), .1); put(comic, tone((587,), .16), rel("k22", 2.33), .1); put(fx, popp(), rel("k22", .45), .2)
-for i in range(4): put(fx, slap(i), rel("k23", .05 + i * .22), .13, -.2)
-for i in range(7): put(fx, glide(900 + 170 * (i % 3), 1750, .05, .1), rel("k23", .3 + i * .27), .08, .2)
-put(fx, whoosh(1.0, 200, 4200, .95), rel("k23b", 0), .4); rise = glide(140, 620, 1.0, .5); put(fx, fade(rise, .3, .02), rel("k23b", 0), .05); put(fx, thud(1.3, 42), rel("k23c", .02), .9); put(fx, whoosh(.4, 400, 5000, .25), rel("k23c", -.05), .4); put(fx, bark(1.08), rel("k23c", .3), .24, .05); put(fx, bark(1.0), rel("k23c", .72), .3, .05)
-for n in ("k02b", "k07", "k09", "k15", "k16", "k22"): put(fx, whoosh(.22, 500, 5000, .7), C[n] - .14, .13)
+put(fx, squeal(.42, .85), 0, .2, .3); steps(.05, C["k01"], .3, .2, .2); gallop(0, C["k01"], .46, .2, .36); put(fx, grunt(1.0), .75, .3, .3); put(fx, grunt(.9), 1.35, .32, .3)
+gallop(C["k01"], rel("k01", .6), .4667, .3, .6, .3); put(fx, whoosh(.5, 200, 3800, .9), rel("k01", .12), .3); put(fx, thud(1.1, 48), rel("k01", .6), .8); put(fx, popp(), rel("k01", .6), .3); put(fx, glide(320, 1500, .5, .3, .02), rel("k01", .62), .13, -.4); put(fx, leaves(.7), rel("k01", .62), .22); put(fx, grunt(.9, .2), rel("k01", .52), .35)
+put(fx, whoosh(.25, 500, 4500, .5), rel("k02", -.08), .22); [put(comic, pluck(m), rel("k02", u), .15) for m, u in ((74, .18), (79, .42))]; put(comic, bell(1175, .8), rel("k02", .5), .08); gallop(rel("k02", .3), rel("k02", 1.4), .49, .15, .4, .2); put(fx, thud(.9, 60), rel("k02", .8), .7); put(fx, nz(filt(noise(.2), 500, 3200)) * np.exp(-T(.2) * 26), rel("k02", .8), .4); put(fx, whoosh(.5, 300, 4000, .3), rel("k02", .82), .3, -.4)
+steps(rel("k03", .02), C["k04"], .3, .22, .2); gallop(C["k03"], C["k04"], .48, .15, .34, -.4); put(fx, pant(.8, 3.4), rel("k03", 0), .1); put(fx, rustle(.8), rel("k03", 0), .16)
+for i in range(4): put(fx, nz(filt(noise(.12), 600, 3800) * np.hanning(int(.12 * SR))), rel("k04", .02 + i * .2), .22, .2 if i % 2 else -.2)
+put(fx, popp(), rel("k04", .26), .22); put(fx, slap(1), rel("k04", .72), .2); put(fx, grunt(1.05), rel("k04", .4), .34, -.3); put(fx, grunt(.95), rel("k04", .64), .34, -.3); put(fx, click(500), rel("k04", .52), .2)
+steps(C["k05"], C["k05b"] + .2, .3, .18, .1); gallop(C["k05"], C["k05b"], .36, .16, .55, -.2); put(fx, whoosh(.8, 150, 2800, .85), rel("k05", .2), .4); put(fx, grunt(1.0), rel("k05", .55), .34, -.2)
+put(fx, whoosh(.55, 180, 4200, .45), rel("k05b", -.05), .5, -.3); gallop(C["k05b"], rel("k05b", .6), .36, .5, .08, -.5); put(fx, pant(.7, 2.6, 500, 2400), rel("k05b", .4), .2); put(fx, nz(filt(noise(.12), 300, 1500)) * np.exp(-T(.12) * 30), rel("k05b", .62), .16)
+steps(rel("k06", .05), C["k07s"], .14, .13, .1, lambda k: click(1000 + 150 * k)); put(fx, grunt(1.1, .14), rel("k06", .5), .2, -.2); put(fx, squeak(700, .18), rel("k06", .85), .08, .3)
+put(fx, whoosh(.24, 500, 4500), rel("k07s", -.1), .14); put(fx, sniff(1.0), rel("k07s", .1), .26); [put(comic, pluck(m), rel("k07s", u), .13) for m, u in ((62, .1), (65, .45), (62, .8))]
+put(fx, sniff(1.1, 3.4), rel("k07", .02), .34, -.1); put(fx, squeak(1200, .08), rel("k07", .7), .07)
+steps(rel("k07c", .05), C["k08"], .15, .14, -.1, lambda k: click(1000 + 150 * k)); put(fx, grunt(.85, .24), rel("k07c", .1), .3); [put(comic, pluck(m), rel("k07c", u), .15) for m, u in ((67, .25), (65, .42), (62, .6))]
+for i in range(5): put(fx, nz(filt(noise(.09), 500, 3200)) * np.exp(-T(.09) * 40), rel("k08", .15 + i * .21), .2, -.2)
+put(fx, grunt(1.1), rel("k08", .3), .28); put(fx, grunt(1.2, .13), rel("k08", .75), .26)
+put(fx, whoosh(.25, 250, 2400), rel("k08b", .0), .18); put(fx, nz(filt(noise(.6), 700, 4200) * (.6 + .4 * np.sin(2 * np.pi * 26 * T(.6))) * np.hanning(int(.6 * SR))), rel("k08b", .3), .34, -.1); put(fx, glide(700, 260, .55, .3), rel("k08b", .32), .09); put(fx, squeal(.3, 1.0), rel("k08b", .45), .1)
+put(fx, whoosh(.45, 150, 2000), rel("k09", .15), .22); put(fx, thud(.7, 60), rel("k09", .52), .55); [put(fx, grunt(p, .18), rel("k09", u), .34) for p, u in ((1.0, .6), (.9, 1.0), (1.05, 1.45), (.92, 1.9))]; put(fx, glide(500, 1000, .2, .3), rel("k09", .62), .08, .3); put(fx, leaves(.6), rel("k09", .65), .16, .3)
+for i in range(4): put(fx, nz(filt(noise(.12), 600, 3800) * np.hanning(int(.12 * SR))), rel("k10a", .02 + i * .26), .2, .2 if i % 2 else -.2)
+put(fx, grunt(1.0, .2), rel("k10a", .3), .28, .3); put(fx, nz(filt(noise(.4), 2200, 7000) * np.hanning(int(.4 * SR))), rel("k10", .03), .12); put(fx, popp(), rel("k10", .42), .3, .2); put(comic, bell(1175, .9), rel("k10", .44), .07, .2)
+put(fx, squeak(420, .16), rel("k11", .1), .12); put(fx, rustle(.4), rel("k11", .1), .1)
+# the fall: no comedy, the music stops
+put(fx, nz(filt(noise(.3), 500, 3600)) * np.exp(-T(.3) * 12), rel("k12", .62), .34); put(fx, thud(1.8, 38), rel("k12", .64), .6); put(fx, pad((38, 45, 50), 3.4), rel("k12", .3), .05); put(fx, heart(), rel("k12", .95), .5); put(fx, heart(), rel("k12", 1.5), .55)
+put(fx, slap(1), rel("k12b", .355), .3); put(fx, slap(2), rel("k12b", .56), .13); [put(fx, hoof(i % 3), rel("k12b", .5 + i * .2), .2, -.3) for i in range(5)]; put(fx, sniff(.7, 2.6), rel("k12b", .75), .16); put(fx, heart(), rel("k12b", .1), .5)
+put(fx, whoosh(.25, 500, 4500, .5), rel("k13a", -.08), .2); [put(fx, nz(filt(noise(.2), 250, 1700) * np.hanning(int(.2 * SR))), rel("k13a", .05 + i * .455), .26, .4) for i in range(3)]; put(fx, grunt(.9, .22), rel("k13a", .6), .3, .4)
+put(fx, thud(.9, 50), rel("k13b", .08), .75); put(fx, whoosh(.3, 300, 3200), rel("k13b", .66), .16); put(fx, thud(1.0, 44), rel("k13b", 1.48), .85); put(fx, whoosh(.2, 500, 4800, .5), rel("k13b", 1.38), .3)
+put(fx, whoosh(.3, 400, 4200, .5), rel("k13c", -.05), .34); put(fx, nz(filt(noise(.06), 300, 2400)), rel("k13c", .12), .25); put(fx, grunt(1.0), rel("k13c", .5), .26, .4)
+put(fx, whoosh(.3, 300, 3600, .5), rel("k13", -.05), .34); put(fx, nz(filt(noise(.08), 500, 3000)) * np.exp(-T(.08) * 50), rel("k13", .08), .34); put(fx, grunt(1.25, .13), rel("k13", .4), .26, .4)
+for u in (.3, .75): put(fx, whoosh(.22, 400, 3600, .5), rel("k14", u - .08), .26); put(fx, click(900), rel("k14", u + .06), .18)
+put(fx, click(2300), rel("k14", 1.5), .55); put(fx, nz(filt(noise(.3), 3000, 11000)) * np.exp(-T(.3) * 18), rel("k14", 1.52), .22); put(fx, glide(2600, 5200, .5, .1), rel("k14", 1.6), .03); put(fx, grunt(1.5, .1), rel("k14", 1.72), .3, .4); [put(comic, pluck(m), rel("k14", u), .16) for m, u in ((62, 1.85), (69, 2.0), (66, 2.18))]
+for i in range(3): put(fx, whoosh(.26, 250, 2200), rel("k15a", .05 + i * .36), .16, .4 if i % 2 else -.4)
+put(fx, glide(520, 340, .9, .3, .07), rel("k15a", .1), .07); put(fx, grunt(.95, .2), rel("k15a", .7), .32, .3)
+put(fx, whoosh(.5, 120, 1800), rel("k15", -.2), .35); put(fx, thud(1.2, 44), rel("k15", 0), .45); put(fx, glide(160, 420, .6, .4), rel("k15", .1), .05); put(fx, bell(2349, 1.0), rel("k15", .7), .1); put(fx, tone((1046,), .06), rel("k15", .6), .06)
+for i in range(7): b = (i / 1.9); put(fx, heart(), rel("k15", b) if b < 1.47 else C["k15b"] + b - 1.47, .55)
+put(fx, whoosh(.45, 120, 2200), rel("k15b", -.2), .3)
+put(fx, glide(700, 240, .34, .3), rel("k16a", .02), .1); put(fx, thud(.9, 62), rel("k16a", .36), .8); put(fx, slap(0), rel("k16a", .37), .2); put(fx, grunt(.9, .22), rel("k16a", .75), .32, .4)
+put(fx, popp(), rel("k16", .1), .32); put(fx, nz(filt(noise(.25), 120, 900)) * np.exp(-T(.25) * 16), rel("k16", .11), .4); put(fx, bell(220, .5), rel("k16", .43), .2); put(fx, bell(233, .5), rel("k16", .43), .2); put(fx, thud(.7, 70), rel("k16", .43), .6); put(fx, sniff(.5), rel("k16", .72), .2, .3)
+put(fx, rustle(.4), rel("k17a", .1), .16); put(fx, whoosh(.35, 250, 2600), rel("k17a", .3), .18); steps(rel("k17a", .1), C["k17"], .28, .16, .4, hoof)
+for i in range(10):
+    u = (.3 + i * .5) * .36
+    if u < 1.6: put(fx, whoosh(.14, 500, 4200, .7), rel("k17", u - .1), .24, .25 if i % 2 else -.25); put(fx, slap(i % 3), rel("k17", u), .3, .25 if i % 2 else -.25); i % 3 == 1 and put(fx, grunt(1.3, .11), rel("k17", u + .04), .24)
+put(fx, popp(), rel("k18", .02), .28); [put(comic, bell(f, .7), rel("k18", u), .16, .1) for f, u in ((2093, .12), (2093, .24), (2093, .95), (2093, 1.07))]; [put(fx, click(2600), rel("k18", .3 + i * .075), .06) for i in range(14)]
+[put(fx, click(2200 if i % 2 else 1700), rel("k19w", .06 + i * .2), .3, -.2) for i in range(9)]; put(fx, grunt(.8, .3), rel("k19w", .45), .3, .3); steps(rel("k19w", .9), C["k19"], .24, .14, .3, hoof)
+steps(rel("k19", .05), C["k20"], .26, .1, .3, hoof); put(fx, rustle(1.0), rel("k19", .45), .22, .2); put(fx, pant(1.0, 1.4, 400, 2000), rel("k19", .35), .16)
+put(fx, whoosh(.2, 400, 3600, .5), rel("k20", -.02), .24); put(fx, glide(260, 620, .3, .4, .02), rel("k20", .05), .1); [put(fx, slap(i % 3), rel("k20", .1 + i * .21), .2) for i in range(7)]; [put(fx, squeak(520, .12), rel("k20", u), .09) for u in (.45, .9, 1.3)]
+put(fx, whoosh(.3, 250, 2200), rel("k21", .45), .14); put(fx, thud(.5, 74), rel("k21", .68), .5); put(fx, rustle(.25), rel("k21", .68), .14)
+for u in (.24, .62, .92): put(fx, tone((852, 1477), .13), rel("k22", u), .15)
+put(fx, tone((400, 425, 450), .3), rel("k22", 1.3), .1)
+[put(fx, chirp(), rel("k23", u), .1, p) for u, p in ((.1, -.4), (.28, .4), (.6, 0), (.72, .05), (1.05, .4))]; steps(rel("k23", .02), C["k23b"], .1, .07, .3, lambda k: paw()); [put(comic, pluck(m), rel("k23", u), .16) for m, u in ((74, .05), (78, .3), (81, .55), (78, .8), (74, 1.05))]
+put(fx, sniff(.9, 4), rel("k23b", .05), .24); put(fx, chirp(), rel("k23b", .6), .12); put(fx, chirp(), rel("k23b", .72), .12); put(comic, bell(1568, .9), rel("k23b", .6), .06)
+put(fx, whoosh(.24, 500, 4500), rel("k24", -.1), .13); put(fx, click(1500), rel("k24", .8), .55); put(fx, click(900), rel("k24", .88), .4)
+put(fx, growl(1.0), rel("k24b", .1), .22, .2); put(fx, thud(1.4, 42), rel("k24b", .62), .9); put(fx, nz(pad((74, 75, 80), .7)), rel("k24b", .62), .1); put(fx, squeal(.45, .7), rel("k24b", .72), .22, .2)
+put(fx, leaves(.5), rel("k25a", .05), .1); [put(fx, tone((1200,), .035), rel("k25a", u), .08) for u in (.55, .8)]; put(fx, whoosh(.35, 600, 5200, .4), rel("k25a", .85), .16, .3); [put(comic, pluck(m), rel("k25a", u), .13) for m, u in ((62, .1), (66, .4), (69, .7), (74, 1.0))]
+steps(rel("k25", .1), rel("k25", 1.45), .26, .16, .3, hoof); put(fx, whoosh(.2, 500, 4500), rel("k25", -.08), .14)
+put(fx, sniff(1.2, 3.6), rel("k25c", .02), .32, .2); put(comic, tone((880,), .08), rel("k25c", .62), .1); put(fx, heart(), rel("k25c", .75), .5); put(fx, heart(), rel("k25c", 1.02), .55); put(fx, whoosh(.45, 300, 4600, .3), rel("k25c", 1.24), .5, -.4); put(fx, popp(), rel("k25c", 1.28), .3); steps(rel("k25c", 1.3), rel("k25c", 1.75), .1, .24, -.6); put(fx, grunt(1.45, .12), rel("k25c", 1.5), .36, .3)
+for n in ("k03", "k08", "k10a", "k17a", "k21", "k25a"): put(fx, whoosh(.22, 500, 5000, .7), C[n] - .14, .13)
 # ---- music ----
 def load(p):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).reshape(-1, 2).T.astype(float)
 M = load(sys.argv[2]); music = np.zeros((2, N))
 def seg(a, b, src, g=1, fo=.12, lp=None):
     y = M[:, int(src * SR):int((src + b - a + fo) * SR)].copy(); y = np.stack([filt(c, None, lp) for c in y]) if lp else y; y = fade(y, .01, fo); i = int(a * SR); j = min(N, i + y.shape[1]); music[:, i:j] += y[:, :j - i] * g
-seg(0, C["k02"], .6, 1, .03); seg(C["k02b"], C["k05"], 8.6); seg(C["k07"], C["k10"], 16.6); seg(C["k11"], C["k14"], 24.6); seg(C["k14"], C["k15"], 32.6); seg(C["k15"], C["k15b"], 40.6, .7, .2, 500); seg(C["k15b"], C["k18"], 43.65); seg(C["k19a"], C["k20"], 32.6); seg(C["k22a"], C["k22"], 8.6); seg(C["k23"], DUR - .5, 48.6, 1, .5)
-beat120(C["k02"], C["k02"] + 1.24, comic, 1.0); put(fx, click(), rel("k05", .62), .3); beat120(C["k05"] + .6, C["k06"] - .03, comic, .9); beat120(C["k18"], C["k19a"], comic, .55, False)
 def tune(n, notes, st, g=.2):
     for i, m in enumerate(notes):
         if m: put(comic, pluck(m), rel(n, .05 + i * st), g * (1 if i % 2 == 0 else .7), -.15 if i % 2 else .15)
-tune("k18", [50, 57, 62, 57, 53, 57, 62, 57, 48, 55, 60, 55, 50, 57, 62, 57], .25, .15); tune("k20", [50, 57, 53, 57, 50, 57, 45], .245); tune("k22", [50, 0, 57, 0, 53, 0, 57, 0, 49, 0, 0, 0, 45], .245, .17)
+seg(0, rel("k01", .6), .6, 1, .03); seg(C["k03"], C["k06"], 8.6); seg(C["k08"], C["k12"] + .6, 16.6, 1, .05); seg(C["k13a"], C["k15"], 24.6); seg(C["k15"], C["k16a"], 40.6, .7, .2, 500); seg(C["k16a"], C["k19w"], 43.65); seg(C["k20"], C["k23"], 32.6); seg(C["k24b"], C["k25a"], 48.6, 1, .3); seg(C["k25"], C["k25c"] + 1.25, 8.6, .9, .04)
+tune("k06", [50, 57, 53, 57, 50, 57, 53, 57, 48, 55, 52, 55, 48, 55, 52, 55, 50, 57, 53, 57, 50], .245, .16); tune("k19w", [50, 0, 57, 0, 53, 0, 57, 0], .23, .13); tune("k23", [62, 66, 69, 66, 62, 66, 69, 66, 60, 64, 67, 64, 62, 66, 69], .245, .1)
 # ---- voice ----
 with wave.open(sys.argv[1]) as f: v = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(float) / 32768; vr = f.getframerate(); assert f.getnchannels() == 1
 v = filt(resample_poly(v, SR, vr), 75); v = v + .22 * filt(v, 3000); vo = np.pad(fade(v, .003, .03), (0, max(0, N - len(v))))[:N]

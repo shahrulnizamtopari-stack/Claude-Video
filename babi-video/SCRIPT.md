@@ -1,6 +1,18 @@
 # Kena kejar babi hutan, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 3)
 
-9:16, lebih kurang 70 saat. Gaya sama macam `karan-video/` (style kalau kena). Status: **papan cerita siap (`boards/storyboard.jpg`, 25 gambar), tunggu kelulusan dan suara**. Bina semula: `node tools/shot.mjs DIR 540 960 "k01:0.5,…"`, kemudian `node tools/board.mjs DIR`. Gambar dalam telefon (`assets/selfie.jpg`) ialah gambar pegun babak `k23s`. `tools/` lain, `timing.js` dan `overlay.html` masih perlu disesuaikan lepas suara siap.
+9:16, 61.2 saat, 1080×1920, 30 fps. Gaya sama macam `karan-video/` (style kalau kena). Fail siap: `renders/kena-kejar-babi-hutan.mp4` dan salinan muat naik `-upload.mp4` (tak masuk repo).
+
+## Bina semula
+Suara dan muzik tak disimpan dalam repo. Masa potongan dan sari kata ada dalam `assets/timing.js`; babak `S.k..` dalam `assets/film.js`.
+1. Tengok satu gambar: `node tools/shot.mjs DIR 540 960 "k01:0.5,k09:1.2"`. Saat dikira dari mula babak.
+2. Gambar dalam telefon: `node tools/shot.mjs DIR 540 1080 "k23s:0.5"`, salin jadi `assets/selfie.jpg`. Ulang kalau rupa orang atau anak babi berubah.
+3. Bunyi: `python3 tools/make_audio.py SUARA.wav MUZIK.mp3` jadi `renders/mix.wav` (−14 LUFS).
+4. Semak dulu: `bash tools/preflight.sh DIR` (3 gambar saiz penuh setiap babak). Jangan jalankan render lain serentak, pelayar boleh mati kehabisan memori.
+5. Gambar bersih: `bash tools/plate.sh 4` (lebih kurang sejam pada 4 CPU, boleh disambung kalau terhenti).
+6. Sari kata: `node tools/overlay.mjs renders/text 0 1836`. Tukar sari kata tak perlu render 3D semula.
+7. Imbas dan gabung: `python3 tools/scan.py renders/plate 30`, kemudian `bash tools/final.sh clean`.
+
+Perangkap yang dah jumpa: nama pemalar `SH` (masa pengatup) pernah ditindih oleh objek lain, dan motion blur mati tanpa ralat. Warna lubang hidung mesti ditentukan ikut kedudukan, bukan ikut warna bentuk yang ditolak.
 
 Idea utama: caranya **terbalik** dengan episod 1. Anjing: jadi pokok, jadi batu. Babi hutan: panjat pokok, jangan jadi batu.
 
@@ -23,11 +35,11 @@ Kalau babi hutan kejar kau, jangan jadi pokok! Itu untuk anjing. Kali ni, panjat
 | 8 | pernah jadi, orang jatuh | Tangan tergelincir, sebelah selipar jatuh. Muzik senyap, tiada lawak, tak tunjuk orang kena sondol | |
 | 9 | berdiri, hadap, lawan | Kaki kejap, kerusi plastik jadi perisai, kemudian tripod kamera | ya |
 | 10 | siung paras paha | X-ray kaki: siung dan salur darah paha pada paras yang sama | |
-| 11 | jangan jadi batu | Batu episod 1 muncul, palang merah, pecah | ya |
+| 11 | jangan jadi batu | Batu episod 1 muncul, palang merah | ya |
 | 12 | telentang, tendang muncung | Baring, kaki menghala babi, tendang laju; sekejap bertukar jadi kayuh basikal | ya |
 | 13 | tak sampai seminit; biar pergi | Babi pusing masuk semak; kawan baju oren nak kejar, kena tarik baju | ya |
 | 14 | luka: tekan, 999 | Kain ditekan kuat di paha, telefon 999. Darah sikit saja | |
-| 15 | anak belang comel, jangan selfie | Telefon nak selfie dengan anak babi; dalam skrin nampak mak dia di belakang | ya |
+| 15 | anak belang comel, jangan selfie | Telefon nak selfie dengan anak babi; kamera pusing, mak dia ada di belakang | ya |
 | 16 | baru habis belajar jadi pokok | Kawan baju oren berdiri jadi pokok, semua orang lain dah atas pokok | ya |
 
 ## Fakta dan sumber
