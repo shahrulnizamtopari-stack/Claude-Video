@@ -150,6 +150,8 @@ Set `NODE_PATH=$(npm root -g)` if `require("playwright")` fails.
   wrapper at the top of `film.js` sets the start state; do not bypass it with raw `tl.to` on a hidden element.
 - **Hide with opacity, not visibility** inside a shot: seeking back restores `visible` and the element shows through every shot.
 - Bursts are cut at shot boundaries (`fx()`); a ring from the last shot over a new photo looks like a bug.
+- A card that waits below the frame (`y:760`) shows faintly through the headline gradient: also set `opacity:0` until it starts.
+- Fix a few seconds without a new full plate: `final.cjs fix.mp4 plate 2 30 1 <from> <to>`, then `overlay=eof_action=pass` it on the plate with `setpts=PTS-STARTPTS+<from>/TB`.
 - Props must stay above y ~920 or they cover the headline; stamps must not cover a face; pills must fit 1080 px.
 - Photos need `transform-origin:50% 100%`, or a zoom opens a hard ink edge above the headline.
 - Cut-out people keep a coloured fringe from the old background: run `clean_cut.py`.

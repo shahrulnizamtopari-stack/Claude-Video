@@ -70,7 +70,7 @@ const card=(h,f,pos,x,y,w,hh,n,r,c="var(--red)",fg="#fff")=>el(`<div class="card
 { // 6 the deal
   yr(6,A(6)+.12); const s=stamp(H(6),650,300,92,"SETUJU",K.setuju+.1,7,"color:#fff;border-color:#fff;background:rgba(18,140,80,.92)"); shake(K.setuju+.1,1.0); burst(K.setuju+.1,800,360,30,.8);
   tl.fromTo(shots[6].cv,{filter:"brightness(1) blur(0px)"},{filter:"brightness(.42) blur(5px)",duration:.25,immediateRender:false},K.jan10-.42);
-  const c=cal(H(6),340,405,"JANUARI","10",.94); from(c,[{y:640,rotationX:70},{y:0,rotationX:0}],.36,K.jan10-.36,"back.out(1.3)"); tl.to($(".yr",H(6)),{x:-460,duration:.2},K.jan10-.4); shake(K.jan10,1.1); burst(K.jan10,540,620,50); tl.to(c,{scale:1.02,duration:1.3,ease:"sine.out"},K.jan10+.05);
+  const c=cal(H(6),340,405,"JANUARI","10",.94); tl.set(c,{opacity:0},0).set(c,{opacity:1},K.jan10-.35); from(c,[{y:640,rotationX:70},{y:0,rotationX:0}],.36,K.jan10-.36,"back.out(1.3)"); tl.to($(".yr",H(6)),{x:-460,duration:.2},K.jan10-.4); shake(K.jan10,1.1); burst(K.jan10,540,620,50); tl.to(c,{scale:1.02,duration:1.3,ease:"sine.out"},K.jan10+.05);
   tl.to(s,{opacity:0,duration:.12},K.jan10-.4);
   const w=el(`<div class="abs" style="left:0;width:1080px;top:270px;text-align:center"><span class="warn" style="display:inline-block;font-size:62px">DIA KELUAR</span></div>`,H(6)); pop(w,27.72,.35);
 }
@@ -111,7 +111,7 @@ const card=(h,f,pos,x,y,w,hh,n,r,c="var(--red)",fg="#fff")=>el(`<div class="card
 { // 15 the vote
   yr(15,A(15)+.12); tl.to($(".yr",H(15)),{x:-460,duration:.2},K.a-.55); tl.fromTo(shots[15].cv,{filter:"brightness(1) blur(0px)"},{filter:"brightness(.4) blur(6px)",duration:.35,immediateRender:false},K.a-.5);
   const [a,b]=[["A","SOAL","KESELAMATAN","#ffc533",75,K.a],["B","BELUM BOLEH","LEPAS KUASA","#ff4530",555,K.b-1.3]].map(([L,t1,t2,c,x,at])=>{const e=el(`<div class="abs p3" style="left:${x}px;top:285px;width:450px;height:580px;background:rgba(5,14,24,.9);border:6px solid ${c};border-radius:26px;text-align:center;box-shadow:0 0 60px ${c}66"><div style="font:700 330px/330px Barlow;color:${c}">${L}</div><div style="font:700 62px/68px Barlow">${t1}</div><div style="display:inline-block;margin-top:14px;background:${c};color:${L=="B"?"#fff":"#0b1016"};font:700 62px/86px Barlow;padding:0 24px;white-space:nowrap">${t2}</div></div>`,H(15)); shake(at+.1,.8); return e;});
-  from(a,[{y:760,rotationY:30},{y:0,rotationY:0}],.45,K.a-.45); from(b,[{y:760,rotationY:-30},{y:0,rotationY:0}],.45,K.b-1.4);
+  [[a,K.a-.44],[b,K.b-1.39]].forEach(([e,t])=>tl.set(e,{opacity:0},0).set(e,{opacity:1},t)); from(a,[{y:760,rotationY:30},{y:0,rotationY:0}],.45,K.a-.45); from(b,[{y:760,rotationY:-30},{y:0,rotationY:0}],.45,K.b-1.4);
   tl.to(a,{scale:1.06,duration:.12},K.a+.05).to(a,{scale:1,duration:.3},K.a+.17); tl.to(b,{scale:1.06,duration:.12},K.b).to(b,{scale:1,duration:.3},K.b+.12); shake(K.b,1.2); burst(K.b,780,560,40);
   [[a,61.5],[b,61.85],[a,62.2],[b,62.55]].forEach(([e,t])=>tl.to(e,{scale:1.04,duration:.14,ease:"power2.out"},t).to(e,{scale:1,duration:.2},t+.14));
   const p=el(`<div class="abs" style="left:250px;top:1440px;width:580px;height:118px;background:#f1f5f8;color:#0b1016;border-radius:60px;text-align:center;font:700 78px/112px Barlow;box-shadow:0 20px 60px rgba(0,0,0,.7);z-index:5">KOMEN A ATAU B</div>`,shots[15].e); pop(p,K.end+.08,.35); tl.to(p,{scale:1.06,duration:.22,yoyo:true,repeat:5,ease:"sine.inOut"},K.end+.45);
