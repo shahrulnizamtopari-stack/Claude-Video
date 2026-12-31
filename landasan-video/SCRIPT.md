@@ -27,3 +27,9 @@ TT = bab "Constructing Colonial Railway Networks in Malaya", buku Temple Tracks 
 Percanggahan: 240 km (laman pelancongan) lawan 200 batu; pilih 200 batu sebab ngam dengan jarak stesen. Siapa letup Jambatan Guillemard (satu blog kata Jepun 1942); memoir dan Wikipedia kata British masa berundur.
 Tak disebut: tarikh tepat rel dicabut, jumlah kematian, kos, serangan komunis pada landasan ni, siapa buruh yang mencabut rel, tarikh tepat 1953.
 Ilustrasi: rupa kem, buruh dan hutan yang menutup laluan.
+
+## Rujukan bentuk (gambar pengguna, rujukan sahaja, jangan commit)
+
+Jambatan Guillemard, Kusial (3 gambar): rel tunggal, 660.2 m; beberapa rentang kekuda besi bersambung, tepi atas setiap rentang melengkung (tinggi di tengah, rendah di hujung), hujung
+rentang condong, batang silang rapat bersilang; besi coklat tua hampir hitam, berkarat; tiang konkrit/batu tebal, dua silinder bercantum, bercalit air; tembok hujung blok batu besar.
+Sungai Kelantan coklat susu, bayang jambatan jatuh atas air; tebing penuh semak dan lalang, padang rumput dan kebun, bukit biru jauh. Kira bilangan rentang dari data peta sebelum bina.
