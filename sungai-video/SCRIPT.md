@@ -1,6 +1,10 @@
 # Kereta masuk sungai, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 4)
 
-9:16, lebih kurang 65–70 saat. Gaya sama macam `babi-video/` (style kalau kena). Status: **storyboard 25 gambar siap (`boards/storyboard.jpg`), tunggu kelulusan dan suara**. Kod babak: `S.k01`–`S.k25` dalam `assets/film.js`; air `water.js`, sungai `river.js`, kereta `car.js`, prop `props4.js`.
+9:16, lebih kurang 65–70 saat. Gaya sama macam `babi-video/` (style kalau kena). Status: **siap, 73.9 saat, 43 potongan** (storyboard asal: `boards/storyboard.jpg`). Kod babak: `S.k00`–`S.k25` dalam `assets/film.js`; masa dan sari kata `timing.js`; air `water.js`, sungai `river.js`, kereta `car.js`, prop `props4.js`.
+
+**Buat semula:** `tools/make_audio.py suara.wav muzik.mp3` → `tools/preflight.sh DIR` (tengok semua) → `tools/plate.sh 4` → `node tools/overlay.mjs renders/text 0 73.9` → `python3 tools/scan.py renders/plate 30` → `tools/final.sh clean`. Hasil: `renders/kereta-masuk-sungai.mp4` dan `-upload.mp4`.
+
+**Pembantu baru yang boleh guna semula** (`film.js`): `splash`/`crown` (titisan dan tirai air), `aim` (hujung jari tepat kena sasaran), `drive` (orang duduk dalam kereta), `wet.value` (baju, rambut dan kulit basah), `motes`/`rays` (air dalam), `shatter` (kaca jadi butir).
 
 Idea utama: **terbalik** dengan episod 2 dan 3. Dua-dua suruh telefon 999. Kali ni, keluar dulu, baru telefon.
 
