@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>Cover animoro</title>
+<!-- cover.html?v=a|b : one data row per cover in V below. node cover.cjs renders both to JPG. -->
+<style>
+@font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#070607;position:relative}
+#bg,#bg i,.lay{position:absolute;inset:0}
+#top{position:absolute;left:0;top:0;width:1080px;height:1120px;overflow:hidden;background:#1a0202}
+#city{position:absolute;inset:-60px;background:url(latar.jpg) center 100%/1500px auto;filter:grayscale(1) contrast(1.7) brightness(1.35) blur(3px)}
+#red{position:absolute;inset:0;background:linear-gradient(#e0140c,#7a0503);mix-blend-mode:multiply}
+#red2{position:absolute;inset:0;background:radial-gradient(60% 46% at 8% 4%,rgba(255,30,20,.62),transparent 70%),radial-gradient(50% 40% at 100% 42%,rgba(255,26,16,.42),transparent 72%),radial-gradient(70% 60% at 50% 40%,rgba(0,0,0,.42),transparent 75%)}
+.p{position:absolute;display:block}
+#fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,1,1,.92),transparent 17%,transparent 85%,rgba(12,1,1,.88)),linear-gradient(transparent 74%,rgba(6,2,2,.72));-webkit-mask:linear-gradient(transparent 58%,#000 78%)}
+#low{position:absolute;left:0;right:0;bottom:0;top:0}
+svg{position:absolute;left:0;top:0}
+#tx{position:absolute;left:0;right:0;top:1136px;text-align:center;color:#fff}
+#tag{display:inline-block;background:linear-gradient(90deg,#b50b0b,#e01414 45%,#c40d0d);font:800 44px/1 M;letter-spacing:.03em;padding:17px 34px 18px;box-shadow:0 8px 30px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.h{height:208px;margin-top:20px;position:relative}
+.h+.h{margin-top:14px}
+.h b{font:400 200px/1 Anton;white-space:nowrap;word-spacing:-.07em;position:absolute;left:50%;top:0;transform-origin:0 0;text-transform:uppercase}
+#h1 b{color:#fbf7ee}#h2 b{color:#ffc905}
+#sub{font:800 40px/1 M;letter-spacing:.02em;margin-top:30px}
+#brand{font:800 32px/1 M;letter-spacing:.42em;text-indent:.42em;position:absolute;left:0;right:0;top:1772px;text-align:center;color:#fff}
+#brand em{font-style:normal;color:#ffc905}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.34;pointer-events:none}
+</style>
+<div id="top"><div id="city"></div><div id="red"></div><div id="red2"></div><div id="ppl"></div><div id="fade"></div></div>
+<svg id="tear" width="1080" height="1920"></svg>
+<div id="tx"><div id="tag"></div><div class="h" id="h1"><b></b></div><div class="h" id="h2"><b></b></div><div id="sub"></div></div>
+<div id="brand">ANIMORO <em>STUDIO</em></div>
+<canvas id="grain" width="1080" height="1920"></canvas>
+<script>
+const V={
+ a:{tag:'ULASAN POLITIK',h1:'ZAHID HILANG',h2:'KAWALAN?',sub:'9 HARI LALU SEBULAT SUARA',p:[['zahid.webp',-28,52,1110]]},
+ b:{tag:'KEPUTUSAN 9 JANUARI',h1:'CENGKAMAN',h2:'ZAHID LONGGAR?',sub:'',p:[['zahid.webp',120,34,820,1],['tali.webp',0,712,1080]]}};
+const v=V[new URLSearchParams(location.search).get('v')||'a'],$=i=>document.getElementById(i);
+$('tag').textContent=v.tag;$('sub').textContent=v.sub;
+v.p.forEach(([f,x,y,w,m])=>{const i=new Image();i.src=f;i.className='p';i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;filter:drop-shadow(0 0 34px rgba(0,0,0,.65))`;if(m)i.style.webkitMaskImage='linear-gradient(90deg,transparent,#000 20%,#000 84%,transparent)';$('ppl').append(i)});
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const base=x=>1062-34*Math.sin(x/1080*3.1+.5)+22*Math.sin(x/150+1)-x*.035, noise=()=>{const g=[90,34,13,5].map(w=>[w,Array.from({length:Math.ceil(1200/w)+3},()=>R()-.5)]);return x=>g.reduce((t,[w,a])=>{const q=(x+30)/w,i=q|0,u=q-i;return t+(a[i]*(1-u)+a[i+1]*u)*Math.pow(w,.55)},0)},edge=(o,j)=>{const n=noise();let d='';for(let x=-20;x<=1100;x+=2)d+=(d?'L':'M')+x+' '+(base(x)+o+n(x)*j).toFixed(1);return d};
+const e1=edge(0,1.5),e2=edge(20,1.9);
+$('tear').innerHTML=`<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a0a"/><stop offset="1" stop-color="#060607"/></linearGradient>
+<radialGradient id="l" cx="0" cy=".2" r=".55"><stop offset="0" stop-color="#8e0c0a" stop-opacity=".85"/><stop offset="1" stop-color="#8e0c0a" stop-opacity="0"/></radialGradient>
+<radialGradient id="m" cx="1" cy=".32" r=".5"><stop offset="0" stop-color="#8e0c0a" stop-opacity=".7"/><stop offset="1" stop-color="#8e0c0a" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-5%" y="-10%" width="110%" height="120%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".75"/></filter></defs>
+<path d="${e1}L1100 1940L-20 1940Z" fill="#ece6da" filter="url(#sh)"/><path d="${edge(11,1.7)}L1100 1940L-20 1940Z" fill="#cfc7b8"/>
+<path d="${e2}L1100 1940L-20 1940Z" fill="url(#k)"/><path d="${e2}L1100 1940L-20 1940Z" fill="url(#l)"/><path d="${e2}L1100 1940L-20 1940Z" fill="url(#m)"/>`;
+const c=$('grain').getContext('2d'),im=c.createImageData(1080,1920);for(let i=0;i<im.data.length;i+=4){const n=128+(R()+R()-1)*120;im.data[i]=im.data[i+1]=im.data[i+2]=n;im.data[i+3]=255}c.putImageData(im,0,0);
+document.fonts.load('200px Anton').then(async()=>{await document.fonts.load('800 40px M');
+ for(const k of['h1','h2']){const b=$(k).firstChild;b.textContent=v[k];const g=document.createElement('canvas').getContext('2d');g.font='200px Anton';const m=g.measureText(v[k].toUpperCase()),w=b.offsetWidth,cap=m.actualBoundingBoxAscent,sy=208/cap,sx=Math.min(944/w,sy*1.12);
+  const f=m.fontBoundingBoxAscent,lh=200,off=(lh-(f+m.fontBoundingBoxDescent))/2+f-cap;b.style.transform=`translate(${-w*sx/2}px,${-off*sy}px) scale(${sx},${sy})`}
+ await Promise.all([...document.images].map(i=>i.decode()));document.body.dataset.ready=1});
+</script>
