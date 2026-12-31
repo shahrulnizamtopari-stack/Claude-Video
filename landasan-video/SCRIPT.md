@@ -44,3 +44,7 @@ Kereta api (3 gambar):
 - 563.07, kelas O lebih awal (kelas mula dihantar 1938: http://searail.malayanrailways.com/Classes/O.htm): hitam, nombor jingga pada tender, tender dua bogi, asap perang; gerabak bumbung kelabu,
   separuh atas krim, separuh bawah coklat kemerahan. Model untuk adegan sebelum perang + rupa gerabak.
 - 24104 diesel KTM: merah hati, jalur kuning bentuk V, hidung condong, belang kuning hitam di bawah. Untuk adegan pembuka/penutup hari ini, tanpa logo dan nama.
+
+Gua Musang (3 gambar): bukit batu kapur besar berbentuk kubah, dinding tegak kelabu dengan jalur putih, hitam dan oren, hutan menutup puncak dan celah; landasan lurus batu kerikil, tidur konkrit berkarat,
+platform panjang bumbung besi bertiang, garis kuning; stesen bumbung genting oren, tiang kuning, palma. Stesen ini BARU, kira-kira 1 km di selatan stesen lama yang sudah ditutup
+(https://en.wikipedia.org/wiki/Gua_Musang_railway_station), jadi hanya untuk adegan hari ini; zaman lama guna bukit + landasan sahaja (atau pondok stesen berlabel ilustrasi). Tanpa logo KTM, tulisan pada bukit dan tanda air.
