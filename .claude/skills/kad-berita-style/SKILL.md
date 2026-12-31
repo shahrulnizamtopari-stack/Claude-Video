@@ -121,6 +121,12 @@ calendars fill), `masa` (year wheels roll back), `a99` (Charter opens, highlight
 that cuts through a surface leaves a hard line (set `depthTest=false`); stacked transparent text planes need `depthWrite=false` or they bite each other; put the
 portrait's drop shadow on a wrapper, not on the masked element. Secret ballots stay "DILAPORKAN"; no UN emblem.
 
+Sixth 3D kit (`anwar-zahid-video/assets/room.js`, 44 s), motif = a minister is a chair: `mik` (lectern full of press microphones, speech bubble, camera
+flashes), `tamat` (month calendar crossed off day by day), `meja` (Cabinet table, lamps on seat by seat), `berat` (kitchen scale weighs "4 PERKATAAN", floor
+cracks), `kata` (letters drop into a word), `malam` (domes on a lake, fireworks), `pintu` (one take: chairs inside, pull back, one chair left in the rain, door
+shuts), `imbang` (beam scales that tip for A, then B). `CONT` in `story.js` lists cuts where the headline changes but the camera keeps moving.
+Don't tint a mosque photo red behind politicians on a cover; use the government building instead.
+
 ## 2d. Cover (animoro)
 
 The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to

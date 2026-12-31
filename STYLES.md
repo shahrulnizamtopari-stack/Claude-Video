@@ -120,6 +120,7 @@ kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua,
 ![Kad Berita: kerusi kosong 3D](docs/styles/kad-berita-bilik-kerusi.jpg)
 
 ![Kad Berita: tali terburai 3D](docs/styles/kad-berita-zahid-tali.jpg)
+![Kad Berita: pintu Kabinet 3D](docs/styles/kad-berita-anwar-pintu.jpg)
 
 ![Kad Berita: analogi 3D](docs/styles/kad-berita-hadi-analogi.jpg)
 
@@ -131,7 +132,7 @@ kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua,
 |---|---|
 | ![Kad Berita: peta](docs/styles/kad-berita-rumah-peta.jpg) | ![Kad Berita: rakaman](docs/styles/kad-berita-rumah-rakaman.jpg) |
 
-**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) `hadi-tegur-video/` ("Hadi Awang Kena Tegur?", neraca, umpan dan kota gurun 3D), `kabinet-6jan-video/` ("4 Menteri UMNO, Kabinet 6 Jan", palang, senarai dan kerusi menteri 3D), `pbb-video/` ("PBB Tak Ada Bos Tetap", meja kuasa besar terbelah, peti undi dan palang veto 3D), `zahid-umno-video/` ("Zahid Hilang Kawalan?", tali terburai dan peti undi 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
+**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) `hadi-tegur-video/` ("Hadi Awang Kena Tegur?", neraca, umpan dan kota gurun 3D), `kabinet-6jan-video/` ("4 Menteri UMNO, Kabinet 6 Jan", palang, senarai dan kerusi menteri 3D), `pbb-video/` ("PBB Tak Ada Bos Tetap", meja kuasa besar terbelah, peti undi dan palang veto 3D), `anwar-zahid-video/` ("Dia Bukan Menteri Dah", mikrofon, penimbang dan pintu Kabinet 3D), `zahid-umno-video/` ("Zahid Hilang Kawalan?", tali terburai dan peti undi 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
 
 **Cara minta:** hantar voiceover dan gambar kenyataan media atau berita, lepas tu:
 > "Buat video ni guna style **kad berita**."
