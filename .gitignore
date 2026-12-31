@@ -54,3 +54,7 @@ mkt-umno-video/renders/
 mkt-umno-video/assets/mix.wav
 bilik-mkt-video/renders/
 bilik-mkt-video/assets/mix.wav
+rumah-pm-video/renders/
+rumah-pm-video/assets/mix.wav
+rumah-pm-video/assets/clip/*/
+!rumah-pm-video/assets/clip/*.mp4

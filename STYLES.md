@@ -119,12 +119,19 @@ kerusi kosong dengan tag nama, skrin mesyuarat atas talian, meja yang retak dua,
 
 ![Kad Berita: kerusi kosong 3D](docs/styles/kad-berita-bilik-kerusi.jpg)
 
-**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung") dan `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D)
+**Varian peta + rakaman sebenar:** glob menjunam ke bandar 3D yang dibina daripada bangunan sebenar, diselang rakaman dan foto tokoh.
+
+| Peta jarak | Rakaman sebenar |
+|---|---|
+| ![Kad Berita: peta](docs/styles/kad-berita-rumah-peta.jpg) | ![Kad Berita: rakaman](docs/styles/kad-berita-rumah-rakaman.jpg) |
+
+**Contoh projek:** `mkt-umno-video/` ("Dua Tarikh Bertembung"), `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", ada bilik 3D) dan `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", peta + rakaman)
 
 **Cara minta:** hantar voiceover dan gambar kenyataan media atau berita, lepas tu:
 > "Buat video ni guna style **kad berita**."
 > "Macam video **MKT UMNO** tu."
 > "Macam video **bilik MKT**, ada bilik 3D."
+> "Macam video **rumah PM**, ada peta dan rakaman sebenar."
 
 ---
 

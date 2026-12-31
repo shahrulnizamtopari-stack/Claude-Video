@@ -1,6 +1,6 @@
 ---
 name: kad-berita-style
-description: House style "KAD BERITA" for vertical 2D/3D news-card explainers on current affairs and politics - full-bleed real photos fading into near-black ink, a red tag above a two-line giant condensed headline (white line + yellow line) that changes with every shot, animoro studio header with date and progress bar, red-and-white diagonal slash wipes, one 3D prop per beat (tear-off calendar, clock, the real statement letter with highlighter, stamps, seat chart, torn letter, A/B cards), word-by-word captions, photo credit line, "KOMEN A ATAU B" ending, Malay voiceover-synced. Use whenever the user says "kad berita", "style kad berita", "style animoro", "macam video MKT UMNO", "macam video dua tarikh bertembung", or sends a voiceover plus a media statement / news screenshots and wants a news-card video. Not a globe (globe-merah), not text-only (merah-biru-style, readout-style). Reference projects are mkt-umno-video/ and bilik-mkt-video/ (with real 3D rooms; "macam video bilik MKT"). Holds the look in numbers, the props, the process, reusable code and pitfalls.
+description: House style "KAD BERITA" for vertical 2D/3D news-card explainers on current affairs and politics - full-bleed real photos fading into near-black ink, a red tag above a two-line giant condensed headline (white line + yellow line) that changes with every shot, animoro studio header with date and progress bar, red-and-white diagonal slash wipes, one 3D prop per beat (tear-off calendar, clock, the real statement letter with highlighter, stamps, seat chart, torn letter, A/B cards), word-by-word captions, photo credit line, "KOMEN A ATAU B" ending, Malay voiceover-synced. Use whenever the user says "kad berita", "style kad berita", "style animoro", "macam video MKT UMNO", "macam video dua tarikh bertembung", or sends a voiceover plus a media statement / news screenshots and wants a news-card video. Not a globe (globe-merah), not text-only (merah-biru-style, readout-style). Reference projects are mkt-umno-video/, bilik-mkt-video/ (with real 3D rooms; "macam video bilik MKT") and rumah-pm-video/ (real footage + globe dive into a real 3D city; "macam video rumah PM", "macam video Netanyahu"). Holds the look in numbers, the props, the process, reusable code and pitfalls.
 ---
 
 # KAD BERITA
@@ -12,6 +12,9 @@ Stills: `docs/styles/kad-berita-mkt-*.jpg`. Plain HTML/CSS 3D + a paused GSAP ti
 
 Second film: `bilik-mkt-video/` ("Apa Jadi Dalam Bilik?", same day), 55 s, 19 shots. Seven of its shots are **real 3D sets** (§2b).
 Use it as the copy source when the story happens inside a place nobody could film; use `mkt-umno-video/` when it is about dates and documents.
+
+Third film: `rumah-pm-video/` ("PM Baharu Israel Duduk Hotel", same day), 63 s, 16 shots: **real footage + map animation** in this look (§2c).
+Copy it for world news that happens at a real address.
 
 ## 1. Look (numbers)
 
@@ -75,6 +78,24 @@ Ready sets: `luar` (closed doors, clock), `buka` (doors open, microphones, padlo
 - Figures have no face features and stand for nobody. The credit line says `Ilustrasi 3D, bukan bilik atau orang sebenar`.
 - An unconfirmed claim keeps a BELUM DISAHKAN mark on screen for its whole shot, and names no one.
 - Chromium needs the WebGL arguments that are in `tools/{stills,final,verify}.cjs`; about 0.3 s per frame, so the plate takes 5 to 8 min.
+
+## 2c. Map and real footage (`rumah-pm-video`)
+
+**Map** (`assets/map.js`, shot key `map:"name"`): globe (Blue Marble) → three Sentinel-2 patches → a 3D quarter extruded from real OpenStreetMap
+footprints. Scenes: `terjun` (dive), `apartmen`, `rumah` (dashed distance line), `iran` (country fill + arc), `undur` (years run back), `hotel` (facade).
+- New place: Overpass export (`out geom`: buildings, highways, parks; ~1.3 × 1.7 km) → `geo/city.json` `{B:[[id,height,pts]],R:[[kind,name,pts]],G:[pts]}` in metres from an origin;
+  EOX tiles layer `s2cloudless_3857` (2016, CC BY 4.0; the 2020 layer is non-commercial). **Tone-match each patch to its parent** (low frequencies from the
+  parent, detail from the patch) or the edges show as bright squares.
+- Look alone: `node tools/map.cjs out rumah:35`; `RAW=1` gives a plate without labels (used as the dim background `bandar.jpg`).
+- `pin()` fades itself out near the header (top < 215) and the headline (point > 900). After any camera punch check that the label is still there.
+- A distance reads best **left to right**: swing the camera until both points sit at the same height. Two or three zoom punches (`out(t,word,.4)`) per map shot.
+- An address nobody reported is marked "Lokasi anggaran"; for a private home light up the street, never a building.
+
+**Footage** (shot key `vid:[clip,frames,first,zoom from,zoom to,mode]`): `assets/clip/<name>.mp4`, split into jpegs by `tools/clips.sh`, drawn by film time.
+- Crop 1080×830 from 1080p source at 1:1, above burnt-in subtitles; it fills y 120 to 950 with soft edges. A narrower crop, scaled up, is soft and cuts faces.
+- 25 fps source plays frame for frame at 30 (1.2×). Drop frames after a cut inside the clip. The last frame holds.
+- Old footage always carries a year label (`yr(i,t)` = ARKIB 2019), and people get a name plate the first time.
+- Wikimedia: one honest descriptive User-Agent, one file at a time, wait out Retry-After, stop when refused. ffmpeg `-ss … -i <url> -c copy` takes 10 s out of a long film.
 
 ## 3. Motion and sound
 
