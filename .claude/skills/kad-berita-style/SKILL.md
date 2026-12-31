@@ -97,6 +97,15 @@ footprints. Scenes: `terjun` (dive), `apartmen`, `rumah` (dashed distance line),
 - Old footage always carries a year label (`yr(i,t)` = ARKIB 2019), and people get a name plate the first time.
 - Wikimedia: one honest descriptive User-Agent, one file at a time, wait out Retry-After, stop when refused. ffmpeg `-ss … -i <url> -c copy` takes 10 s out of a long film.
 
+## 2d. Cover (animoro)
+
+The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to
+944 px wide and 208 px tall), ANIMORO STUDIO in wide letters, near-black below. Copy `rumah-pm-video/cover/`: edit the `V` rows in `cover.html`
+(tag, h1, h2, sub, people), then `node cover.cjs a b`. Make two versions, one face and two faces, and let the user pick.
+- Cut out: `npm i @imgly/background-removal-node` in the scratchpad, run `potong.mjs in out.png`, then `tokoh.py cut.png out.png <scale> LR` (contrast, red rim, grain; never alter the face).
+  A 480 px portrait holds up at ×2.25. A frame from the footage was softer and brought bystanders along.
+- Keep tag and headline between y 1130 and 1660 so the 3:4 profile grid does not cut them. A claim the person denies gets a question mark.
+
 ## 3. Motion and sound
 
 - 2.5 to 4.7 s per shot, cut on the first word of a phrase. Every hit lands on its word: times go in `K`.

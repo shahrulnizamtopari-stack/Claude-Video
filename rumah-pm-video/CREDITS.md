@@ -11,3 +11,5 @@
 | `geo/city.json` | © OpenStreetMap contributors | ODbL | Tapak bangunan sebenar; tinggi banyak yang dianggar |
 | `geo/countries-50m.json` | Natural Earth | Domain awam | |
 CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/ · CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ · Muzik dan bunyi: dibuat sendiri (`tools/make_audio.py`).
+
+`cover/`: potret Netanyahu dan Eisenkot di atas dipotong latar, ditona dan diberi cahaya tepi merah (wajah tak diubah); latar ialah peta 3D filem ini. Fon Anton (OFL).
