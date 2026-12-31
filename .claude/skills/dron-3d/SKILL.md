@@ -149,6 +149,17 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `tutup(o, wall, see, air)` in `ketul.js`: walls that roll shut, a front wall that turns to glass, and tanks that fill.
    - From kilometres up: raise `camera.near`, `hazeU.hazeRange` and `hazeU.hazeTop` with height and lower the sea about 1 unit, otherwise the shoreline flickers.
 
+   **Side section, fast and close (`dasarlaut2-video/`)** ("belahan sisi", "macam terowong versi 2"):
+   - The subject runs along x; the whole world is sliced at `z = zc` and filmed from +z. `buka(zc, S, roof)` in `dunia.js` sets the pit box, `sea.cut` and rebuilds the cut face
+     (layered soil, gravel, sand, rock) round the camera each frame. `zc = TUTUP` closes it; sweep it in about 0.3 s during a whip. Materials there have `cut: true` by default.
+   - `sea.on`: everything under y = 0 behind the cut fades into teal. `sea.dry` / `sea.dryZ` = up to 5 boxes `[x0, x1, y0, y1]` of air (inside tunnels, a dry dock); without them interiors turn teal.
+   - A box cut open shows its hollow back: add flat caps on the cut plane (roof and floor slabs, tank water, rubber profile), just behind z = 0.
+   - Look: `gaya.mode = 'tebal'` (bold white captions, 2 to 4 words), `drone(..., { frame: [.01, .99] })` with `R(x, y, w)` boxes that fill the frame,
+     `film3d({ shutter: .55 })` for motion blur. Whips of 0.4 to 0.7 s replace cuts; `check` lists them as "the camera jumps", which is fine only for those.
+     Hold 0.3 s or more after each whip. Blur makes rendering about three times slower.
+   - `watak.js`: workers (`pekerja`), red car, diving robot, pump room, boring machine, `zarah()` for jets, bubbles, stones, fish.
+   - `daratan()` grids ignore the start of the second and later segments: put a tiny segment at every wall edge.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and

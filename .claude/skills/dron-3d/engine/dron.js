@@ -16,6 +16,7 @@ export * from './effects.js';
 export * from './city.js';
 export * from './foto.js';
 export * from './laut.js';
+export { gaya } from './captions.js';
 
 const film = document.getElementById('film');
 film.width = W; film.height = H;
@@ -30,8 +31,8 @@ export const pen = film.getContext('2d');
 //   fill  how much of the free width/height the subject takes (0.9 = tight)     lens  background blur (1 = normal, 0 = none)
 // The distance is worked out from `see`, so nothing is cut off, and turn / tilt / distance are blended (a real orbit).
 const FREE = { width: 0.93, top: 0.085, bottom: 0.655 };      // subject band; the caption sits under it
-const BAND_MID = (FREE.top + FREE.bottom) / 2;
-camera.setViewOffset(W, H, 0, H * (0.5 - BAND_MID), W, H);
+const band = (top, bottom) => { FREE.top = top; FREE.bottom = bottom; camera.setViewOffset(W, H, 0, H * (0.5 - (top + bottom) / 2), W, H); };
+band(FREE.top, FREE.bottom);
 export const box3 = (x0, x1, y0, y1, z0, z1) => [x0, x1].flatMap((x) => [y0, y1].flatMap((y) => [z0, z1].map((z) => [x, y, z])));
 let shots = [];
 function aim(turn, tilt) {
@@ -56,7 +57,8 @@ function solve({ t, see, turn = 30, tilt = 15, fill: tight = 0.9, lens = 1, min 
 /** The whole film's camera, in time order. First and last shots alike make the film loop. */
 /** ride(t) -> { x, y, z, turn }: shots with on: true are given relative to a moving thing (a car): x, y, z of `see` count from it and turn from its heading. The drone slides on and off by itself. */
 let rideAt = null;
-export function drone(list, { ride = null } = {}) {
+export function drone(list, { ride = null, frame = null } = {}) {   // frame: [top, bottom] of the subject band, 0..1 (captions that lie over the picture can use more of it)
+  if (frame) band(...frame);
   rideAt = ride; shots = list.map(solve); shots.forEach((s, i) => { s.on = !!list[i].on; s.v.push(s.on ? 1 : 0, list[i].fov ?? 30); });
   // monotone slopes: the drone never swings past a shot and comes back
   shots.forEach((s, i) => {
@@ -156,15 +158,21 @@ export async function voice() {
   };
 }
 /** film3d({ duration, update(t), overlay(t), sfx: [...] }) starts everything. Must be the last call in story.js. */
-export async function film3d({ duration, update, overlay = () => {}, sfx = [], light = () => {} }) {   // light(t): moves the sun, before the camera and shadows are set
+export async function film3d({ duration, update, overlay = () => {}, sfx = [], light = () => {}, shutter = 0 }) {   // light(t): moves the sun, before the camera and shadows are set. shutter 0..1: motion blur on fast moves (part of a 1/30 s frame that the shutter is open); such frames are drawn several times
   await document.fonts.load('700 60px Inter'); await document.fonts.load('600 36px Inter');
   const caps = await loadCaptions(true);
   const paintFrame = (t, layer = 'full') => {
     if (layer === 'captions') { pen.clearRect(0, 0, W, H); drawCaptions(pen, caps, t, W); return; }
-    light(t); update(t); fly(t); update(t);   // the camera needs this frame's pit, and a story may use the camera's position
-    if (water) water.material.uniforms.time.value = t;
-    cullPlants(camera); pen.drawImage(develop(t, focus, lensNow), 0, 0); overlay(t);
+    const one = (s) => { light(s); update(s); fly(s); update(s); if (water) water.material.uniforms.time.value = s; cullPlants(camera); };   // the camera needs this frame's pit, and a story may use the camera's position
+    const n = shutter ? smear(t) : 1; for (let i = 0; i < n; i++) { const s = n > 1 ? clamp(t + ((i + 0.5) / n - 0.5) * shutter / 30, 0, duration) : t; one(s); pen.globalAlpha = 1 / (i + 1); pen.drawImage(develop(s, focus, lensNow), 0, 0); }
+    pen.globalAlpha = 1; if (n > 1) one(t); overlay(t);
     if (layer === 'full') drawCaptions(pen, caps, t, W);
+  };
+  /** How many times to draw a frame: from how far the middle and the edges of the picture travel while the shutter is open. */
+  const smear = (t) => {
+    const at = (s) => { update(s); fly(s); const c = camera.clone(); c.updateMatrixWorld(); return c; }, a = at(clamp(t - shutter / 60, 0, duration)), b = at(clamp(t + shutter / 60, 0, duration)); let far = 0;
+    for (const [x, y] of [[0, 0], [-0.7, 0.5], [0.7, -0.5]]) { const p = new THREE.Vector3(x, y, 0.5).unproject(a).sub(a.position).normalize().multiplyScalar(focus).add(a.position).project(b); far = Math.max(far, Math.hypot((p.x - x) * W / 2, (p.y - y) * H / 2) * 1080 / W); }
+    return far < 14 ? 1 : Math.min(9, 3 + Math.floor(far / 26));
   };
   const problems = () => {
     const out = [];
