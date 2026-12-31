@@ -33,3 +33,7 @@ Ilustrasi: rupa kem, buruh dan hutan yang menutup laluan.
 Jambatan Guillemard, Kusial (3 gambar): rel tunggal, 660.2 m; beberapa rentang kekuda besi bersambung, tepi atas setiap rentang melengkung (tinggi di tengah, rendah di hujung), hujung
 rentang condong, batang silang rapat bersilang; besi coklat tua hampir hitam, berkarat; tiang konkrit/batu tebal, dua silinder bercantum, bercalit air; tembok hujung blok batu besar.
 Sungai Kelantan coklat susu, bayang jambatan jatuh atas air; tebing penuh semak dan lalang, padang rumput dan kebun, bukit biru jauh. Kira bilangan rentang dari data peta sebelum bina.
+
+Landasan Maut (2 gambar, jejambat kayu tepi tebing sungai, nampak macam Tham Krasae / Wang Pho): rel tunggal melengkung rapat dinding batu kapur (kelabu, jalur hitam dan oren), balak segi empat
+bertingkat dengan batang silang serong, kepala balak terjulur keluar, bolt berkarat; lereng curam penuh semak, sungai hijau lebar di bawah. Tapak konkrit, plat besi tengah rel dan kereta api
+oren/merah = zaman sekarang, jangan guna untuk 1943 (belum tahu bila tapak konkrit dibuat; tunjuk kayu dan batu sahaja).
