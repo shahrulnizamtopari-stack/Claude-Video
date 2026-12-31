@@ -91,7 +91,7 @@ b = rel("k01", .21); put(fx, splash(2.0, 1.7), b, .95); put(fx, thud(1.5, 40), b
 for k, n in enumerate((.52, .78, 1.02)): put(fx, tone((852, 1477), .11), rel("k02", n), .15)
 put(fx, whoosh(.25, 400, 3000), rel("k02", -.1), .15); [put(comic, pluck(m), rel("k02", u), .12) for m, u in ((62, .1), (65, .3))]; put(fx, bubl(.4, 6), rel("k02", .3), .14, .4)
 for i in range(6): put(comic, pluck(60 if i % 2 else 64, .3), rel("k02b", .2 + i * .15), .15); put(fx, whoosh(.12, 200, 1200), rel("k02b", .16 + i * .15), .1, .4 if i % 2 else -.4)
-put(fx, bubl(.9, 12, 300, 900), rel("k02b", .1), .2)
+put(fx, bubl(.9, 12, 300, 900), rel("k02b", .1), .12)
 put(comic, glide(620, 240, .45, .25, .02), rel("k03a", .62), .10); put(fx, knock(240), rel("k03a", 1.0), .3); put(comic, pluck(50, .8), rel("k03a", 1.05), .2)
 put(fx, splash(.6, .6), rel("k03", .1), .42, -.3); put(fx, bell(1568, .9), rel("k03", .1), .07); [put(fx, tick(i), rel("k03", .25 + i * .15), .26 + .01 * i, -.2) for i in range(12)]; put(fx, groan(1.2, 62), rel("k03", .8), .06)
 put(fx, popp(), rel("k04", .35), .3); put(fx, popp(), rel("k04", .7), .26, .3); put(fx, groan(1.2, 54), rel("k04", .4), .11); put(fx, bubl(1.4, 14, 200, 600), rel("k04", .1), .12)
