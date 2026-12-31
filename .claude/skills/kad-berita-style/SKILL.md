@@ -115,6 +115,12 @@ stamp), `meja` (Cabinet table with name plates), `senarai` (3D checklist, dashed
 that light up on each name (`strips()` in `film.js`). **A partial list ("setakat ini") must say so on screen**: never imply that a person who is not named has refused.
 Cut-outs with flags or crests left behind: polygons in `tools/potong_tokoh.py`.
 
+Fifth 3D kit (`pbb-video/assets/room.js`, 63 s), for world politics, motif = one empty blue chair: `kerusi` (name plate falls off the desk), `lima` (five flag
+chairs, table splits, VETO signs), `undi` (rounds counter + glass box), `halang` (flag barriers drop on a candidate), `sementara` (hanging sign), `bulan` (two
+calendars fill), `masa` (year wheels roll back), `a99` (Charter opens, highlight, stamp), `glob`. Flags are drawn in `assets/flags.js`. Lessons: a glow sprite
+that cuts through a surface leaves a hard line (set `depthTest=false`); stacked transparent text planes need `depthWrite=false` or they bite each other; put the
+portrait's drop shadow on a wrapper, not on the masked element. Secret ballots stay "DILAPORKAN"; no UN emblem.
+
 ## 2d. Cover (animoro)
 
 The user's cover look: big cut-out face over a red-graded scene, white torn-paper edge at ~55 %, red tag, two Anton lines (cream, then yellow, each stretched to

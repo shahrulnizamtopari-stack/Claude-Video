@@ -30,6 +30,7 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   `zahid-umno-video/` (3D metaphors: fraying rope, ballot box; "macam video Zahid") and
   `hadi-tegur-video/` (own 3D kit: scales, hook, old desert town without people; "macam video Hadi") and
   `kabinet-6jan-video/` (four-person strips, barrier, checklist, bolted chair, hourglass; "macam video Kabinet 6 Januari") and
+  `pbb-video/` (world politics: flags on chairs, splitting table, ballot box, veto barriers, year wheels, Charter book; "macam video PBB") and
   `rumah-pm-video/` (real footage + globe dive into a real 3D city; "macam video rumah PM").
 - **MACAM MANA DIBINA (how a real building or bridge was built):** realistic hazy 3D rebuild of the real site, one camera take, huge
   "MACAM MANA … DIBINA?" title that breaks up as time rewinds, then the structure rises with a year counter and big numbers. When the
