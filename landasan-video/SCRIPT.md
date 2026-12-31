@@ -48,3 +48,8 @@ Kereta api (3 gambar):
 Gua Musang (3 gambar): bukit batu kapur besar berbentuk kubah, dinding tegak kelabu dengan jalur putih, hitam dan oren, hutan menutup puncak dan celah; landasan lurus batu kerikil, tidur konkrit berkarat,
 platform panjang bumbung besi bertiang, garis kuning; stesen bumbung genting oren, tiang kuning, palma. Stesen ini BARU, kira-kira 1 km di selatan stesen lama yang sudah ditutup
 (https://en.wikipedia.org/wiki/Gua_Musang_railway_station), jadi hanya untuk adegan hari ini; zaman lama guna bukit + landasan sahaja (atau pondok stesen berlabel ilustrasi). Tanpa logo KTM, tulisan pada bukit dan tanda air.
+
+Stesen LAMA Gua Musang (3 gambar): betul-betul di kaki dinding batu kapur; bangunan setingkat rendah memanjang, bumbung landai coklat tua beralun, tiang empat segi, ruang menunggu terbuka, dinding krim/kuning
+(jalur biru-kuning = cat baru), lantai tinggi berkonkrit dengan tangga pendek. Halaman rel lebar: laluan utama kerikil, laluan sisi lama berkarat ditelan rumput, bangsal panjang papan putih bumbung karat,
+pokok sawit besar di kaki bukit. Tahun bangunan ni dibina TIDAK diketahui, jadi adegan 1938/1953 guna susun atur dan bentuk umum sahaja, warna pudar, tanpa jalur biru, berlabel "ilustrasi".
+Laluan sisi berkarat dalam rumput = rujukan terbaik untuk landasan terbiar lepas perang.
