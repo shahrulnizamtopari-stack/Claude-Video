@@ -80,7 +80,7 @@ shake(K.semua,1);
   tl.fromTo(n,{rotationY:-60,rotationX:18,x:-700,z:-400},{rotationY:7,rotationX:4,x:0,z:0,duration:.5,immediateRender:false},A(12)-.02).to(n,{rotationY:-5,rotationX:1,z:40,duration:D(12)-.5,ease:"sine.inOut"},A(12)+.5); const u=$$("u",n); tl.fromTo(u[0],{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:1.5,ease:"power1.inOut",immediateRender:false},K.sesuai-1.1); tl.fromTo(u[1],{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:.6,ease:"power1.inOut",immediateRender:false},K.beza); shake(K.sesuai,.8);
 }
 { // 13 no name was given
-  tint(13,RED); const h=face(shots[13].pic,"hadi-cut.png",85,250,930); tl.fromTo(h,{scale:1.02,filter:"brightness(.9)"},{scale:1.09,filter:"brightness(.9)",duration:D(13),ease:"none",immediateRender:false},A(13)); tl.to(h,{filter:"brightness(.05)",duration:.2},K.nama+.35);
+  tint(13,RED); const h=face(shots[13].pic,"hadi-cut.png",85,250,930); tl.fromTo(h,{scale:1.02},{scale:1.09,duration:D(13),ease:"none",immediateRender:false},A(13)); tl.fromTo(h,{filter:"brightness(.9)"},{filter:"brightness(.05)",duration:.2,immediateRender:false},K.nama+.35); /* one tween per property: two on "filter" flicker */
   stamp(H(13),185,640,120,"TIADA NAMA",K.sebut,-6,"background:rgba(255,255,255,.95)"); shake(K.sebut,1.5); burst(K.sebut,540,720,46);
 }
 { // 14 one day apart
