@@ -1,6 +1,6 @@
 # Tebuan serang, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 5)
 
-9:16, lebih kurang 70 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **draf skrip, menunggu kelulusan**. Belum ada storyboard.
+9:16, lebih kurang 70 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **skrip lulus, papan cerita siap (`boards/storyboard.jpg`, 25 gambar), menunggu kelulusan dan rakaman suara**.
 
 Idea utama: episod 1 kata jangan lari, episod 3 kata panjat pokok. Kali ni dua-dua terbalik: **lari, dan jauhkan diri dari pokok**. Penutup: peribahasa "menjolok sarang tebuan" jadi betul-betul.
 
@@ -30,8 +30,8 @@ Kalau tebuan serang kau, lari! Ya, kali ni baru boleh lari! Jangan jadi pokok, j
 | 15 | nyanyi sumbang | Karaoke bawah sarang; tebuan jaga pintu buat tak tahu | ya |
 | 16 | kayu hari tu, simpan | Kayu episod 1 turun bercahaya, nampak sarang, naik balik | ya |
 | 17 | lima budak | **Serius:** sarang tanah dekat buaian kosong, taman sunyi, muzik berhenti. Tiada budak, tiada lokasi sebenar | |
-| 18 | telefon bomba | Anggota bomba berpakaian penuh, waktu senja | |
-| 19 | jolok sarang tebuan | Kawan baju merah bawa galah, gaya hero; jolok; potong ke hitam. Bunyi dengung | ya |
+| 18 | telefon bomba | Anggota bomba berpakaian penuh, waktu malam | |
+| 19 | jolok sarang tebuan | Kawan baju oren bawa galah, gaya hero; jolok; potong ke hitam. Bunyi dengung | ya |
 
 ## Fakta dan sumber
 | Fakta | Sumber |
