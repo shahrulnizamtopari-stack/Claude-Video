@@ -24,17 +24,17 @@ const LAB = [ // [in, out, text, world point, dx, dy, size]
   [cut("5") + 0.25, cut("6"), "Tebang sikit je", [T[10].x - 3, T[10].g, 5], -60, 520, 60],
   [cut("8") + 0.9, cut("9"), "Tanah bergerak", [5.5, 1.2, 2.9], 190, -560, 60],
   [cut("9") + 0.5, cut("10"), "4 kaki konkrit", [-1.75, -8, 1.75], -190, -330, 60], [cut("10") + 0.15, cut("11"), "Batu granit", [3.9, -15.4, 1.8], -20, 240, 68],
-  [cut("11") + 0.2, cut("12"), "Tali kecil tarik kabel besar", (t) => { const x = T[12].x + 3.4; return [x, way.y(x), GA]; }, -260, 430, 52],
+  [cut("11") + 0.2, cut("12"), "Tali kecil tarik kabel besar", (t) => { const x = T[12].x + 2.6; return [x, way.y(x), GA]; }, -210, 250, 52],
   [cut("12") + 0.5, cut("13"), "Dianyam jadi satu", [5.9, P0 + 1.0, 0], 30, 190, 60],
   [cut("13") + 0.1, cut("14"), "Satu gelung", [70, way.y(70), -3.2], -230, -330, 72],
   [cut("18") + 0.35, cut("19"), "Tangan", (t) => { const c = state(t).cab[0]; return [c.x - 0.02, c.y + 0.03, c.z - 0.19]; }, 150, 250, 80], [cut("18") + 0.9, cut("19"), "Spring", (t) => { const c = state(t).cab[0]; return [c.x + 0.05, c.y + 0.42, c.z + 0.2]; }, 120, -330, 64],
-  [cut("19") + 1.0, cut("20"), "Lepas", (t) => { const c = cabAt(t); return [c.x, YS, c.z]; }, 60, -330, 76],
+  [w(35.28), cut("20"), "Lepas", (t) => { const c = cabAt(t); return [c.x, YS, c.z]; }, 60, -330, 76],
   [cut("21") + 0.1, cut("22"), "Perlahan", (t) => { const c = cabAt(t); return [c.x, YS - 2, -GA]; }, 0, -400, 76],
   [cut("23") + 0.05, cut("24"), "Kabel laju", (t) => { const c = cabAt(t); return [c.x - 1.0, YS - 0.34, GA]; }, -120, -330, 64], [cut("23") + 0.45, cut("24"), "Gondola perlahan", (t) => { const c = cabAt(t); return [c.x + 0.6, YS - 2.1, GA + 0.2]; }, 190, -190, 54],
-  [cut("24") + 0.7, cut("25"), "Tersentap!", (t) => { const c = cabAt(t); return [c.x - 0.6, YS - 2.0, GA + 0.9]; }, 60, -560, 84],
+  [w(43.02), cut("25"), "Tersentap!", (t) => { const c = cabAt(t); return [c.x - 0.6, YS - 2.0, GA + 0.9]; }, 60, -560, 84],
   [cut("25") + 0.1, cut("26"), "Tayar pecut dia", (t) => { const c = cabAt(t); return [c.x + 0.3, YS + 0.6, GA + 0.1]; }, 60, 560, 64],
   [cut("26") + 0.05, cut("27"), "Sama laju", (t) => { const c = cabAt(t); return [c.x + 0.1, YS - 0.1, GA]; }, 60, 470, 80],
-  [cut("27") + 1.1, cut("28"), "Klik!", (t) => { const c = cabAt(t); return [c.x, YS, GA - 0.05]; }, 40, 340, 96],
+  [w(48.20), cut("28"), "Klik!", (t) => { const c = cabAt(t); return [c.x, YS, GA - 0.05]; }, 40, 340, 96],
   [cut("29") + 0.15, cut("30"), "Spring tekan sendiri", (t) => { const c = state(t).cab[0]; return [c.x + 0.07, c.y + 0.28, c.z + 0.2]; }, 60, -430, 62], [cut("29") + 0.9, cut("30"), "Tak perlu elektrik", (t) => { const c = state(t).cab[0]; return [c.x + 0.35, c.y, c.z]; }, -60, 400, 58],
 ];
 const DIM = [], XX = [];
@@ -42,7 +42,7 @@ const DIM = [], XX = [];
 const mv = (f) => (t) => f(cabAt(t), t), ARW = [[cut("8") + 0.35, cut("9"), [7, 1.2, 3], [-3.6, -5.0, 3], "#ff5a2a"], [cut("14") + 0.25, cut("15"), mv((c) => [c.x - 1.45, c.y - 3.3, GA + 0.6]), mv((c) => [c.x - 1.45, c.y - 1.0, GA + 0.6]), "#ff5a2a"], [cut("14") + 1.35, cut("15"), mv((c) => [c.x - 1.0, c.y + 0.75, GA + 0.4]), mv((c) => [c.x + 1.9, c.y + 1.2, GA + 0.4]), "#ff5a2a"],
   [cut("15") + 0.3, cut("16"), [0.35, YS - 0.38, 1.5], [0.35, YS - 0.38, -1.5], "#ff5a2a"], [cut("23") + 0.1, cut("24"), mv((c) => [c.x - 1.2, YS - 0.62, GA]), mv((c) => [c.x + 2.2, YS - 0.62, GA]), "#ff5a2a"], [cut("23") + 0.5, cut("24"), mv((c) => [c.x - 0.25, YS - 4.0, GA + 1]), mv((c) => [c.x + 0.35, YS - 4.0, GA + 1]), "#ffffff"],
   [cut("26") + 0.1, cut("27"), mv((c) => [c.x - 0.75, YS - 0.50, GA - 0.1]), mv((c) => [c.x + 0.75, YS - 0.50, GA - 0.1]), "#ff5a2a"], [cut("29") + 0.25, cut("30"), mv((c) => [c.x + 0.02, c.y + 0.28, c.z + 0.36]), mv((c) => [c.x + 0.02, c.y + 0.28, c.z + 0.05]), "#ffffff"], [cut("20") + 0.05, cut("21"), mv((c) => [c.x + 0.30, YS - 0.27, -GA]), mv((c) => [c.x - 0.22, YS - 0.27, -GA]), "#ff5a2a"]];
-const PIN = [[cut("4"), cut("5")]], TAG = [[cut("11"), cut("13")], [cut("8"), cut("9")], [cut("24"), cut("25")]]; // tower pins; small "Ilustrasi" note
+const PIN = [[cut("4"), cut("5")]], TAG = [[cut("11"), cut("13")], [cut("18"), cut("19")], [cut("8"), cut("9")], [cut("24"), cut("25")]]; // tower pins; small "Ilustrasi" note
 let lastS = null; window.setT = (t) => {
   const s = state(t); cam.position.copy(s.pos); cam.fov = s.fov; cam.updateProjectionMatrix(); cam.up.set(Math.sin(s.roll || 0), Math.cos(s.roll || 0), 0); cam.lookAt(s.look); cam.updateMatrixWorld(); const pr = (p) => { const v = V(...p).project(cam); return [(v.x + 1) * 540, (1 - v.y) * 960]; };
   const q = SUBS.find(([a, b]) => t >= a && t < b), se = $("#sub"); if (q) { const big = q[2] === "Tak."; se.className = "a" + (big ? " big" : ""); se.textContent = q[2]; const o = big ? 1 : Math.min(ss(q[0] - 0.02, q[0] + 0.09, t), 1 - ss(q[1] - 0.09, q[1], t)); se.style.opacity = o; se.style.transform = big ? `scale(${(1.12 - 0.12 * eo((t - q[0]) / 0.2)).toFixed(4)})` : `translateY(${((1 - eo((t - q[0]) / 0.22)) * 10).toFixed(1)}px)`; } else se.style.opacity = 0;

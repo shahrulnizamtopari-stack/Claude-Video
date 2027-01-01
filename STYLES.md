@@ -65,7 +65,7 @@ pink, nombor merah besar yang count-up, B-roll AI dalam tetingkap kecil atas pet
 ## 🏗️ Kau Bina (macam mana binaan besar dibina, rupa realistik)
 
 ![KLCC](docs/styles/kau-bina-klcc.jpg)
-![MRT bawah KL](docs/styles/kau-bina-mrt.jpg) ![Merdeka 118](docs/styles/kau-bina-merdeka118.jpg) ![Pelantar Tapis R](docs/styles/kau-bina-tapis-r.jpg) ![RTS Link](docs/styles/kau-bina-rts.jpg) ![Masjid Terapung](docs/styles/kau-bina-masjid.jpg) ![Stadium Bukit Jalil](docs/styles/kau-bina-stadium.jpg)
+![MRT bawah KL](docs/styles/kau-bina-mrt.jpg) ![Merdeka 118](docs/styles/kau-bina-merdeka118.jpg) ![Pelantar Tapis R](docs/styles/kau-bina-tapis-r.jpg) ![RTS Link](docs/styles/kau-bina-rts.jpg) ![Masjid Terapung](docs/styles/kau-bina-masjid.jpg) ![Stadium Bukit Jalil](docs/styles/kau-bina-stadium.jpg) ![Genting SkyWay](docs/styles/kau-bina-genting.jpg)
 
 **Rupa:** 3D realistik (langit, tanah dan batu daripada tekstur sebenar, bandar ikut peta sebenar), teks putih bersih
 tanpa kotak warna, nombor besar kiri atas. Penonton jadi "kau" yang membina, setiap **JADI** selesaikan masalah,
@@ -82,7 +82,8 @@ hanya sebelum jawapan utama dan sekitar "Tak." Gerakan yang kena muat dalam masa
 `pelantar-video/v1/` ("Macam mana pelantar ni berdiri tengah laut?": laut, air dibelah sampai dasar, kapal, ribut, kerangka besi),
 `rts-video/v1/` ("Macam mana dua negara jumpa tengah laut?": jambatan atas laut, bandar ikut peta sebenar, jalan sesak, tren),
 `masjid-video/v1/` ("Apa ada bawah masjid terapung?": tasik ikut peta sebenar, air surut dan naik, tiang dibelah nampak karat, hutan tiang bawah lantai),
-`stadium-video/v1/` ("Mana tiang bumbung ni?": stadium penuh penonton, bumbung kabel dan kain, roda basikal, suasana malam)
+`stadium-video/v1/` ("Mana tiang bumbung ni?": stadium penuh penonton, bumbung kabel dan kain, roda basikal, suasana malam),
+`genting-video/v1/` ("Kabel ni tak berhenti. Macam mana kau naik?": gunung sebenar, hutan tebal, kabus, kereta kabel, helikopter, mesin rapat)
 
 ---
 

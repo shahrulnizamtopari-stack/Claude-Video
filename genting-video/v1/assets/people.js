@@ -24,7 +24,7 @@ function mesh(P, lo, hi, cell, fix) { // surface nets: one vertex per cell that 
 const lin = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const KIND = { // top, bottom, skin, head wear
   miner: { top: 0xa39c88, bot: 0x5c5342, hat: "cone", hc: 0xb39a63 }, miner2: { top: null, bot: 0x3a4146, hat: "cone", hc: 0xa58c58 }, miner3: { top: 0x5f6a63, bot: 0x4a4134, hat: "rag", hc: 0xc9c2b0 },
-  work: { top: 0x8a7f66, bot: 0x4a4538, hat: "helm", hc: 0xb48a2c }, work2: { top: 0x5a6b78, bot: 0x3d3f42, hat: "helm", hc: 0xc9c6ba }, work3: { top: 0xc2bdb0, bot: 0x4c4f55, hat: "hair" }, work4: { top: 0x6d5b48, bot: 0x33363a, hat: "cap", hc: 0x4a4a44 },
+  work: { top: 0x8a7f66, bot: 0x4a4538, hat: "helm", hc: 0xb48a2c }, work2: { top: 0x5a6b78, bot: 0x3d3f42, hat: "helm", hc: 0xc9c6ba }, work3: { top: 0xc2bdb0, bot: 0x4c4f55, hat: "hair" }, staff: { top: 0xb01a1c, bot: 0x17181b, hat: "hair" }, staff2: { top: 0xb01a1c, bot: 0x17181b, hat: "cap", hc: 0x17181b }, work4: { top: 0x6d5b48, bot: 0x33363a, hat: "cap", hc: 0x4a4a44 },
   pak: { top: 0xcfcabb, bot: 0x4d3550, hat: "songkok", hc: 0x121215, sarong: 1 }, pak2: { top: 0x7c8f86, bot: 0x5b3a30, hat: "songkok", hc: 0x121215, sarong: 1 }, telk: { top: 0xd3d0c8, bot: 0xd3d0c8, hat: "tudung", hc: 0xdedbd3, dress: 1 }, mak: { top: 0x8c4a3d, bot: 0x7a3b32, hat: "tudung", hc: 0xd6c6a4, dress: 1 }, mak2: { top: 0x3f6f66, bot: 0x37625a, hat: "tudung", hc: 0xcabfae, dress: 1 }, mak3: { top: 0x4f5563, bot: 0x434856, hat: "tudung", hc: 0x9c968c, dress: 1 },
   fan2: { top: 0x1c1f23, bot: 0x33404f, hat: "hair" }, fan3: { top: 0x7c2620, bot: 0x26282c, hat: "cap", hc: 0x23262a },
   fan: { top: 0xc99216, bot: 0x26282c, hat: "hair" },

@@ -4,7 +4,7 @@ import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V = os.path.join(R, "v1"); out, W, H = os.path.abspath(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-F = {str(i): .75 for i in range(1, 33)}; F.update({"1": .3, "3": .84, "4": .86, "8": .9, "9": .9, "14": .7, "19": .62, "18": .5, "20": .5, "22": .42, "24": .55, "26": .5, "28": .5, "30": .55, "31": .5, "32": .55})
+F = {str(i): .75 for i in range(1, 33)}; F.update({"1": .3, "3": .84, "4": .86, "8": .9, "9": .9, "14": .7, "19": .7, "18": .5, "20": .5, "22": .42, "24": .8, "27": .9, "14": .62, "26": .5, "28": .5, "30": .55, "31": .5, "32": .4})
 for a in sys.argv[4:]:
     k, _, f = a.partition(":"); F[k] = float(f or F[k])
 ids = [a.split(":")[0] for a in sys.argv[4:]] or list(F); raw = os.path.join(out, "raw"); os.makedirs(raw, exist_ok=True)

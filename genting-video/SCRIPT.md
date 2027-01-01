@@ -1,5 +1,5 @@
-# Genting SkyWay ("Kabel ni tak berhenti. Macam mana kau naik?"): skrip draf 1
-Style: KAU BINA (formula JADI / TAPI). Status: skrip tunggu kelulusan dan voiceover.
+# Genting SkyWay ("Kabel ni tak berhenti. Macam mana kau naik?"): skrip
+Style: KAU BINA (formula JADI / TAPI). Status: VO diterima, video akhir v1.
 Suara: rapat, gap antara ayat lebih kurang 0.2 saat (`tools/trim_gaps.py`), tiada jeda tambahan.
 
 ## Voiceover
@@ -17,4 +17,5 @@ Kau nak hantar orang naik Genting. Tapi gunung dia curam, hutan tebal. Jadi kau 
 
 ## Belum pasti (tanda ilustrasi, jangan sebut dalam suara)
 - Cara kabel ditarik merentas tiang, bilangan pekerja, kedalaman kaisson, tiang mana guna helikopter: tak dijumpai.
+- Rupa gondola asal (merah, kuning, putih; bumbung bertepi lebar; nombor kuning; penggantung coklat bentuk C) dan tiang kelabu: ikut foto laluan ini, Julai 2017, railtravelstation.com (A) https://railtravelstation.com/genting-skyway-gohtong-jaya-genting-skyway-complex-to-highlands-station-maxims-hotel-resorts-world-genting-by-cable-car/ . Foto itu rujukan rupa sahaja, tidak disimpan di sini. Rupa selepas 2024 tidak disemak.
 - Jangan campur dengan Awana SkyWay (2016, gondola 10 orang, tiang 53 m, kren 500 tan).
