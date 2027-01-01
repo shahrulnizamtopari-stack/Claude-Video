@@ -1,6 +1,6 @@
 # MANA PERGI KAPAL PERANG NI? (video 11)
 
-Status: skrip v2 (pendek), menunggu VO dan gambar.
+Status: siap. Filem 86.5 saat, 1080x1920, VO loghat Ganu (`assets/voiceover.wav`), sari kata bahasa Melayu biasa.
 
 Had: filem siap MAKSIMUM 90 saat (permintaan pengguna). VO sasaran 85 saat atau kurang.
 
@@ -46,4 +46,11 @@ Had: filem siap MAKSIMUM 90 saat (permintaan pengguna). VO sasaran 85 saat atau 
 - "Hampir tak ada apa" ialah kata penyelam, jadi ayat "kata penyelam" mesti kekal.
 - Nilai besi, siapa pembeli dan teori "besi tanpa radiasi": belum pasti, tak sebut.
 - Dakwaan rangka manusia dijumpai: MOD kata tiada maklumat, tak sebut.
-- Kubur perang: tiada mayat, tiada muka, orang kecil dan jauh sahaja. Tiada bendera atau lambang dekat dengan lensa.
+- Kubur perang: tiada mayat, tiada muka, tiada mangsa ditunjuk. Babak bendera hanya tunjuk penyelam memberi hormat (fakta S3, S4).
+
+## Anggaran dalam gambar 3D (bukan dakwaan)
+
+- Bentuk kapal dibina dari ukuran rasmi dan gambar lama. Corak cat, kedudukan lubang torpedo dan bom ialah ilustrasi.
+- Susunan pesawat (G3M dan G4M, bukan Zero), ombak, asap dan cara kapal terbalik ialah ilustrasi.
+- Keadaan bangkai bagi setiap tahun, letupan, pencengkam dan kapal korek ialah ilustrasi. Kapal korek dalam filem bukan model kapal sebenar.
+- Lokasi di peta ialah anggaran kawasan, bukan koordinat bangkai.
