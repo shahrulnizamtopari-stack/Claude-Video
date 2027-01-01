@@ -83,3 +83,16 @@ clips. Copy the structure and the look, never their sentences, scenes or models.
 - Night fill light is blue: put the lamp on the camera's side for a close-up of a face, or skin turns purple.
 - Noise around a round post must not spiral (angle + height in one sine looks like a drill bit).
 - Voice in dialect, captions in standard Malay.
+
+## 7. Next film: the person comes first (user's request after "Rumah Atas Tiang")
+
+The user was happy with the film overall but wants a **more realistic person** in the next one. Do this before building any scene,
+and show the person alone (still close-ups plus a short walking / working test) before the storyboard.
+
+- Weak points of `orang.glb`: fused fingers, block-like feet, stretched colour at the sides of the arms and head, hair as a smooth cap,
+  stiff cloth, poses that slide from one to the next with no shift of weight.
+- Aim: separate bending fingers that grip what they hold, real feet, side views that hold up, hair with an uneven edge, cloth folds (normal map),
+  skin with soft shine, breathing and weight shift, head turning before the hands move.
+- Options (none tried yet): a rigged GLB / FBX model with fingers supplied by the user; a free human base model with fingers, dressed here;
+  or rebuilding from more pictures (front, back, both sides, face, hands, feet, same clothes and light).
+- Keep the same man and clothes unless the user says otherwise.
