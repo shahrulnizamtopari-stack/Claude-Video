@@ -14,6 +14,8 @@ const BEDS = {
   derit: (d) => (t) => 0.35 * Math.sin(TAU * 74 * t + 4 * Math.sin(TAU * 0.6 * t)) * (0.6 + 0.4 * Math.sin(TAU * 9 * t)) * fade(t, d, 0.5, 0.3),
   ketuk: (d, s) => { const n = noise(s); return (t) => { const k = t % 0.16; return (0.4 * Math.sin(TAU * 620 * k) + 0.2 * n()) * Math.exp(-45 * k) * fade(t, d, 0.05, 0.1); }; },
   enjin: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(190) * 3.2 + (0.5 + 0.5 * Math.sin(TAU * 0.31 * t)) * (b(900) - a(190)) * 0.35 + 0.05 * Math.sin(TAU * 58 * t + 2 * Math.sin(TAU * 0.4 * t))) * fade(t, d, 0.4, 0.5); },
+  bara: (d, s) => { const a = soft(s), n = noise(s + 1), r = noise(s + 2); let e = 0; return (t) => { if (r() > 0.9994) e = 0.3 + 0.7 * Math.abs(r()); e *= 0.9935; return (a(260) * 2.6 + n() * e * 0.8) * fade(t, d, 0.25, 0.3); }; },   // a fire: roar and crackle
+  loceng: (d) => (t) => { const k = t % 0.075; return (Math.sin(TAU * 1180 * t) + 0.6 * Math.sin(TAU * 2990 * t) + 0.3 * Math.sin(TAU * 4410 * t)) * 0.16 * (0.35 + 0.65 * Math.exp(-38 * k)) * fade(t, d, 0.06, 0.25); },   // fire alarm bell
   rel: (d, s) => { const a = soft(s); return (t) => { const k = t % 0.62; return (a(420) * 1.6 + 0.35 * Math.sin(TAU * 95 * k) * Math.exp(-30 * k) + 0.25 * Math.sin(TAU * 110 * Math.max(0, k - 0.12)) * Math.exp(-30 * Math.max(0, k - 0.12))) * fade(t, d, 0.6, 0.8); }; },
 };
 const HITS = {
