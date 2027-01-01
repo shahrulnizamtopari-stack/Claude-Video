@@ -87,6 +87,13 @@ decorative card text.
   invented claims; dramatisation starts with "Bayangkan".
 - Portable write-up of the whole style (for other assistants): `docs/MERAH-BIRU-EXPLAINER-SKILL.md`.
 
+### Satellite zoom map + news photos add-on (`jmf-video/`, "23 Minit", Jan 2027)
+
+- `jmf-video/tools/make_map.py`: Esri imagery layers z5-z15 graded navy, all centred on one point; `mapscene()` + `MAPJS` in `tools/build.py`
+  stack them by zoom and draw state fill, road, moving dots and labels with one `CAM(T)` function. Credit Esri + OpenStreetMap on screen.
+- News photos: fire / scene in a red duotone, people and ceremonies in greyscale, each with a credit line. Crop children out.
+- Every scene needs something big from its first word: a scan at 2 fps showed 1-2 s empty screens before the first beat.
+
 ## 4. Captions
 
 One line, centred at y 1452. The whole group appears dim (`rgba(255,255,255,.36)`), and each word turns white (or blue/red if

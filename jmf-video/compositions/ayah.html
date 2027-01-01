@@ -1,0 +1,36 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+</style>
+<div id="root" data-composition-id="ayah" data-width="1080" data-height="1920" data-start="0" data-duration="4.45">
+<div class="cam" id="ayah-cam" data-layout-allow-overlap>
+<div class="kick">AYAH MEREKA</div><div class="por" id="ay-p" style="left:290px;top:400px;width:500px;height:500px;box-shadow:0 0 0 12px #2f6bff,0 0 166px #2f6bff88"><img src="../assets/photos/farid-sq.jpg"></div><div class="c" id="ay-l" style="top:965px;font:900 40px Inter;line-height:1.04;letter-spacing:-2px;color:#5b8cff;letter-spacing:9px">LEFTENAN</div><div class="c" id="ay-n" style="top:1030px;font:900 104px Inter;line-height:1.04;letter-spacing:-2px;color:#eef0ff;">MOHAMAD FARID</div><div class="c" id="ay-j" style="top:1180px"><span class="pill pb" style="">PEGAWAI JMF · 34 TAHUN</span></div><div class="note" style="top:1290px;font-size:28px">Gambar: Istana Negara / Sinar Harian</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#ayah-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#ayah-cam",{scale:1.035,duration:4.15,ease:"none"},0.28);
+tl.to("#ayah-cam",{opacity:0,duration:.16},4.280);
+tl.fromTo("#ay-p",{scale:.9},{scale:1,duration:.45,ease:"power3.out"},0);
+tl.set("#ay-l",{opacity:0},0);tl.fromTo("#ay-l",{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.94);
+tl.set("#ay-n",{opacity:0},0);tl.fromTo("#ay-n",{opacity:0,y:40},{opacity:1,y:0,duration:0.35,ease:"power3.out"},1.49);
+tl.set("#ay-j",{opacity:0},0);tl.fromTo("#ay-j",{opacity:0,scale:1.45},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},2.29);
+
+window.__timelines["ayah"] = tl;
+})();
+</script>
+</template>

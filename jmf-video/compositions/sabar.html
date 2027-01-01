@@ -1,0 +1,36 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+</style>
+<div id="root" data-composition-id="sabar" data-width="1080" data-height="1920" data-start="0" data-duration="9.23">
+<div class="cam" id="sabar-cam" data-layout-allow-overlap>
+<div class="kick">LORI DEPAN LAMBAT?</div><div class="c" id="sb-q" style="top:560px;font:900 150px Inter;line-height:1.04;letter-spacing:-2px;color:#8a93ad;">LORI DEPAN<br>LAMBAT?</div><div class="c" id="sb-s" style="top:400px;font:900 250px Inter;line-height:1.04;letter-spacing:-2px;color:#eef0ff;letter-spacing:-8px;text-shadow:0 0 110px rgba(47,107,255,.7)">SABAR.</div><div id="sb-c" style="position:absolute;inset:0"><div class="glass" style="left:80px;top:740px;width:920px;height:330px"></div><div class="por" id="sb-p" style="left:130px;top:795px;width:220px;height:220px;box-shadow:0 0 0 5px #2f6bff,0 0 73px #2f6bff88"><img src="../assets/photos/farid-sq.jpg"></div><div style="position:absolute;left:400px;top:820px;font:900 82px Inter;line-height:1;letter-spacing:-2px">Al-Fatihah</div><div style="position:absolute;left:404px;top:925px;width:560px;font:700 31px Inter;line-height:1.4;letter-spacing:-.5px;color:#aab3cc;white-space:nowrap">Lt Mohamad Farid dan dua anaknya.<br>Takziah buat semua keluarga.</div></div><div class="c" id="sb-t" style="top:1190px"><span class="pill pb" style="font-size:36px;padding:26px 44px">TAG KAWAN YANG SUKA POTONG ↓</span></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#sabar-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#sabar-cam",{scale:1.035,duration:8.93,ease:"none"},0.28);
+tl.to("#sb-q",{opacity:0,duration:.12},1.120);
+tl.set("#sb-s",{opacity:0},0);tl.fromTo("#sb-s",{opacity:0,scale:2.1},{opacity:1,scale:1,duration:.2,ease:"power4.in"},1.240);
+tl.set("#sb-c",{opacity:0},0);tl.fromTo("#sb-c",{opacity:0,y:50},{opacity:1,y:0,duration:0.5,ease:"power3.out"},2.06);
+tl.set("#sb-t",{opacity:0},0);tl.fromTo("#sb-t",{opacity:0,scale:1.45},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)"},4.36);
+tl.fromTo("#sb-t",{scale:1},{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"},6.828);
+
+window.__timelines["sabar"] = tl;
+})();
+</script>
+</template>

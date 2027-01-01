@@ -1,0 +1,35 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+</style>
+<div id="root" data-composition-id="jangan" data-width="1080" data-height="1920" data-start="0" data-duration="3.04">
+<div class="cam" id="jangan-cam" data-layout-allow-overlap>
+<div class="kick">GARISAN BERKEMBAR</div><div id="jg-a" data-layout-ignore style="position:absolute;left:464px;top:380px;width:46px;height:860px;background:#fff;border-radius:8px;transform-origin:50% 0;box-shadow:0 0 50px rgba(255,255,255,.25)"></div><div id="jg-b" data-layout-ignore style="position:absolute;left:570px;top:380px;width:46px;height:860px;background:#fff;border-radius:8px;transform-origin:50% 0;box-shadow:0 0 50px rgba(255,255,255,.25)"></div><div class="c" id="jg-s" style="top:640px"><div style="display:inline-block;background:#e5484d;padding:38px 64px;border-radius:30px;transform:rotate(-4deg);font:900 140px Inter;line-height:1;letter-spacing:-4px;box-shadow:0 0 110px rgba(229,72,77,.7)">JANGAN<br>POTONG</div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#jangan-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#jangan-cam",{scale:1.035,duration:2.74,ease:"none"},0.28);
+tl.to("#jangan-cam",{opacity:0,duration:.16},2.870);
+tl.fromTo("#jg-a",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},.1);tl.fromTo("#jg-b",{scaleY:0},{scaleY:1,duration:.5,ease:"power2.out"},.22);
+tl.set("#jg-s",{opacity:0},0);tl.fromTo("#jg-s",{opacity:0,scale:2.1},{opacity:1,scale:1,duration:.2,ease:"power4.in"},2.210);
+tl.fromTo("#jg-s",{x:0},{x:12,duration:.04,yoyo:true,repeat:7},2.430);
+
+window.__timelines["jangan"] = tl;
+})();
+</script>
+</template>

@@ -7,7 +7,9 @@
 - ⚠️ SUV "dipercayai" cuba memotong lori di garisan berkembar: siasatan awal, Seksyen 41(1) APJ 1987. Kekalkan "dipercayai".
 - ✅ Dikebumikan dalam satu liang lahad, Jumaat kira-kira 2.45 petang, Parit Kerimon. (Sinar 810769)
 - ⚠️ Memancing: hasrat yang disebut bersama saudaranya semasa kenduri bulan lepas, bukan rancangan bertarikh. (Sinar 810774)
-- ⚠️ Arah perjalanan keluarga bercanggah (dari / ke Kelantan): jangan sebut.
+- ✅ Arah perjalanan: dari Kelantan pulang ke Johor, lokasi terakhir dikongsi di Labis (abang mangsa, Sinar Harian, 1 Jan 2027). Satu laporan awal tulis sebaliknya.
+- ⚠️ Titik Batu 4 pada peta = 7 km dari pekan Yong Peng ikut jalan (anggaran); laluan dari OSRM.
+- ⚠️ Foto kereta terbakar: media tak nyatakan kereta siapa. Label 'lokasi kejadian' sahaja.
 - ⚠️ Jenama kenderaan (Lexus, Exora, Bezza) hanya daripada ringkasan carian: tidak digunakan.
 - ❌ "Budak sekolah memandu pun tahu", "jimat beberapa minit": retorik, bukan fakta kes.
 

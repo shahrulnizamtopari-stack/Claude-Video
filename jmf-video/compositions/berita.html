@@ -1,0 +1,36 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+#root .hl { background-image:linear-gradient(#e5484d,#e5484d); background-repeat:no-repeat; background-size:0% 100%; }</style>
+<div id="root" data-composition-id="berita" data-width="1080" data-height="1920" data-start="0" data-duration="3.71">
+<div class="cam" id="berita-cam" data-layout-allow-overlap>
+<div data-layout-ignore style="position:absolute;left:0;top:0;width:1080px;height:1120px;overflow:hidden"><img id="br-i" src="../assets/photos/api.jpg" style="position:absolute;left:-300px;top:0;width:1650px;height:1120px;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(#030407 14%,rgba(3,4,7,.5) 30%,transparent 48%,transparent 62%,#05070d 99%)"></div></div><div class="kick" style="color:#fff">LOKASI KEJADIAN</div><div class="glass" id="br-c" style="left:60px;top:930px;width:960px;height:375px;background:rgba(10,13,24,.94)"></div><div id="br-t" style="position:absolute;left:110px;top:972px;width:860px"><div style="font:900 28px Inter;letter-spacing:4px;color:#8a93ad"><span style="color:#e5484d">●</span> SINAR HARIAN · 1 JAN 2027</div><div style="font:900 54px Inter;line-height:1.16;letter-spacing:-1px;margin-top:24px">SUV gagal memotong lori, <span class="hl" id="br-h1">pegawai JMF dan </span><span class="hl" id="br-h2">dua anak</span> antara empat maut</div><div style="font:700 28px Inter;color:#8a93ad;margin-top:24px">Gambar: Utusan Malaysia · tajuk asal: sinarharian.com.my</div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#berita-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#berita-cam",{scale:1.035,duration:3.41,ease:"none"},0.28);
+tl.to("#berita-cam",{opacity:0,duration:.16},3.540);
+tl.fromTo("#br-i",{scale:1.12,x:30},{scale:1,x:-30,duration:3.71,ease:"none"},0);
+tl.set("#br-c",{opacity:0},0);tl.fromTo("#br-c",{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.12);
+tl.set("#br-t",{opacity:0},0);tl.fromTo("#br-t",{opacity:0,y:80},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.12);
+tl.to("#br-h1",{backgroundSize:"100% 100%",duration:.45,ease:"power1.inOut"},2.090);tl.to("#br-h2",{backgroundSize:"100% 100%",duration:.3,ease:"power1.inOut"},2.540);
+
+window.__timelines["berita"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,36 @@
+<template>
+<style>
+#root { position:absolute; inset:0; color:#eef0ff; font-family:"Inter",sans-serif; }
+#root .cam { position:absolute; inset:0; }
+#root .kick { position:absolute; left:0; right:0; top:318px; text-align:center; font:900 28px "Inter"; line-height:1; letter-spacing:9px; color:#8a93ad; }
+#root .c { position:absolute; left:0; right:0; text-align:center; }
+#root .pill { display:inline-block; font:900 30px "Inter"; line-height:1; letter-spacing:2px; color:#fff; padding:20px 38px; border-radius:60px; white-space:nowrap; }
+#root .pb { background:#2f6bff; box-shadow:0 0 48px rgba(47,107,255,.55); }
+#root .pr { background:#e5484d; box-shadow:0 0 48px rgba(229,72,77,.5); }
+#root .pw { background:#fff; color:#0a0f1f; box-shadow:0 0 40px rgba(255,255,255,.36); }
+#root .glass { position:absolute; background:rgba(14,18,32,.82); border:2px solid rgba(255,255,255,.09); border-radius:32px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+#root .note { position:absolute; left:0; right:0; text-align:center; font:700 26px "Inter"; color:#5b6582; letter-spacing:1px; }
+#root .por { position:absolute; border-radius:50%; overflow:hidden; background:#1d2948; }
+#root .por img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.08) brightness(1.05); }
+#root .tag { position:absolute; width:48px; height:48px; border-radius:50%; background:#2f6bff; box-shadow:0 0 0 4px #fff,0 0 24px #2f6bff; font:900 24px "Inter"; line-height:48px; text-align:center; }
+</style>
+<div id="root" data-composition-id="pancing" data-width="1080" data-height="1920" data-start="0" data-duration="4.56">
+<div class="cam" id="pancing-cam" data-layout-allow-overlap>
+<div class="kick">HASRAT TERAKHIR</div><svg id="pc-v" data-layout-ignore style="position:absolute;left:0;top:370px" width="1080" height="640" viewBox="0 0 1080 640"><path d="M120 590L690 90" stroke="#eef0ff" stroke-width="12" stroke-linecap="round"/><path d="M120 590L220 502" stroke="#5b6582" stroke-width="26" stroke-linecap="round"/><path d="M690 90C750 220 770 320 770 430" stroke="rgba(255,255,255,.65)" stroke-width="4" fill="none"/><ellipse id="pc-r0" cx="770" cy="478" rx="240" ry="52" fill="none" stroke="#5b8cff" stroke-width="5"/><ellipse id="pc-r1" cx="770" cy="478" rx="240" ry="52" fill="none" stroke="#5b8cff" stroke-width="5"/><ellipse id="pc-r2" cx="770" cy="478" rx="240" ry="52" fill="none" stroke="#5b8cff" stroke-width="5"/><g id="pc-b"><circle cx="770" cy="455" r="28" fill="#e5484d"/><path d="M742 455a28 28 0 0 1 56 0" fill="#fff"/></g></svg><div class="glass" id="pc-c" style="left:80px;top:1000px;width:920px;height:330px"><div style="padding:40px 46px"><div style="font:900 28px Inter;letter-spacing:4px;color:#8a93ad"><span style="color:#e5484d">●</span> SINAR HARIAN · 1 JAN 2027</div><div style="font:900 64px Inter;line-height:1.1;letter-spacing:-2px;margin-top:24px">‘Kami rancang nak pergi memancing’</div></div></div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#pancing-cam",{opacity:0,y:40,scale:.985},{opacity:1,y:0,scale:1,duration:.28,ease:"power2.out"},0);
+tl.to("#pancing-cam",{scale:1.035,duration:4.26,ease:"none"},0.28);
+tl.to("#pancing-cam",{opacity:0,duration:.16},4.390);
+tl.set("#pc-c",{opacity:0},0);tl.fromTo("#pc-c",{opacity:0,y:70},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0.47);
+tl.fromTo("#pc-b",{y:0},{y:14,duration:.55,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#pc-r0",{scale:.12,opacity:.9,transformOrigin:"50% 50%"},{scale:1,opacity:0,duration:1.9,ease:"power1.out"},0.00);tl.fromTo("#pc-r1",{scale:.12,opacity:.9,transformOrigin:"50% 50%"},{scale:1,opacity:0,duration:1.9,ease:"power1.out"},0.62);tl.fromTo("#pc-r2",{scale:.12,opacity:.9,transformOrigin:"50% 50%"},{scale:1,opacity:0,duration:1.9,ease:"power1.out"},1.24);
+tl.to("#pc-v",{opacity:.2,duration:.8},2.750);tl.to("#pc-c",{opacity:.45,duration:.9},2.950);
+
+window.__timelines["pancing"] = tl;
+})();
+</script>
+</template>
