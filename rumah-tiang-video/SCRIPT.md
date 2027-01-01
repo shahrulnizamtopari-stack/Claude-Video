@@ -1,6 +1,7 @@
 # Rumah Atas Tiang (style TAPI… JADI, page Tahu Dok?)
 
-Status: **draf skrip dan senarai shot, tunggu kelulusan.** Anggaran 65-70 s.
+Status: **siap** (66.4 s, 1992 frame, 24 shot, 1080×1920). Skrip diluluskan, suara dirakam sendiri (loghat Terengganu), kapsyen guna BM standard.
+Masa sebenar setiap shot ada dalam `assets/timing.js`; gambar setiap shot dalam `assets/film.js`. Senarai di bawah ialah rancangan asal 22 shot.
 
 ## Skrip untuk dirakam
 
@@ -58,3 +59,15 @@ Status: **draf skrip dan senarai shot, tunggu kelulusan.** Anggaran 65-70 s.
 | Bilah condong pada tebar layar tahan tempias | **Belum ada sumber** |
 
 Urutan masalah dalam skrip ialah cara bercerita, bukan sejarah sebenar. Jangan tulis "mula-mula orang Melayu…".
+
+## Render semula
+
+```
+cp -r rumah-tiang-video /tmp/beku                                        # beku dulu, jangan edit sambil render
+for k in 0 1 2 3; do ROOT=/tmp/beku node /tmp/beku/tools/frames.mjs PLATE 1080 1920 --range 0 1992 4 $k & done   # sambung sendiri kalau terputus
+node tools/pins.mjs pins.json && node tools/overlay.mjs OV pins.json     # lapisan kapsyen
+python tools/make_audio.py suara.wav mix.wav                             # suara + hujan, air, ketukan, guruh
+ffmpeg -framerate 30 -i PLATE/f%05d.jpg -framerate 30 -i OV/o%05d.png -i mix.wav -filter_complex "[0][1]overlay=format=auto,format=yuv420p" \
+  -c:v libx264 -crf 17 -preset slow -c:a aac -b:a 256k -movflags +faststart final.mp4
+```
+Ubah kapsyen sahaja: buat semula `OV` dan gabung; 3D tak perlu render lagi.

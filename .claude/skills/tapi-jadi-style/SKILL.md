@@ -1,12 +1,13 @@
 ---
 name: tapi-jadi-style
-description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. First project - rumah-tiang-video/.
+description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. Reference project - rumah-tiang-video/.
 ---
 
 # TAPI… JADI
 
-Status: studied from two reference clips (cave fire 67.8 s, hammock under a tarp 61.0 s). **No film made yet**: the numbers in §1-§4 are
-measured from the clips; the build plan in §5 is untested. Copy the structure and the look, never their sentences, scenes or models.
+Status: studied from two reference clips (cave fire 67.8 s, hammock under a tarp 61.0 s), then used for a finished film:
+`rumah-tiang-video/` ("Rumah Atas Tiang", 66.4 s, 24 shots). **New films start as a copy of it.** The numbers in §1-§4 are measured from the
+clips. Copy the structure and the look, never their sentences, scenes or models.
 
 ## 1. Story (this is what makes it work)
 
@@ -53,10 +54,32 @@ measured from the clips; the build plan in §5 is untested. Copy the structure a
 
 1. Facts with sources → script → user records voice. 2. Storyboard, **wait**. 3. 540×960 preview, **wait**. 4. Preflight, clean plate + caption layer.
 
-- Engine: start from `landasan-video/` (renderer, haze, rain, trees, preflight tools). See the `dibina-style` skill §4 and §8.
 - **Jointed person: done.** `rumah-tiang-video/assets/orang.glb` (17 bones), made from a front and a back picture by `tools/cutout.py` + `tools/make_person.py`;
   `orang.html` has `two()` (arm / leg reaches a target) and sample poses. Joint positions in `make_person.py` are read off the picture: re-read them for a new person.
   Good from behind and three-quarter back. Avoid a pure side view close up (colour seam) and close-ups of the fingers (they do not bend).
-- New work needed: (b) a clip plane with a
-  filled cut face for the side view. (c) flow dashes along a curve.
 - Shots are a table `[t0, t1, camera, state]`; the house / cave is one model with a state number, so the side view always agrees with the close-ups.
+
+## 6. The engine (`rumah-tiang-video/`, three.js, no HyperFrames)
+
+| File | Holds |
+|---|---|
+| `assets/timing.js` | film length, cut times, label times. Set the cuts from the voiceover first. |
+| `assets/film.js` | one function per shot: `(u, t) => state` (u 0-1, t seconds). Pure functions, so any frame renders alone. |
+| `assets/world.js` | weather moods (rain, dusk, sun, night), ground with puddles, cut ground with soil face, water, plants, rain, post effects |
+| `assets/house.js` | the house with `set({fy, posts, stone, rot, steep, cover, slat…})`, white flow dashes, heat puffs |
+| `assets/man.js` | the person: `put`, `hand(side, point)`, `squat`, `sit`, `lie`, `bend`; eyes close by themselves when lying |
+| `overlay.html` + `tools/overlay.mjs` | captions, labels, page name as a transparent layer |
+| `tools/make_audio.py` | voice + synthesised rain, river, knocks, thunder, to -14 LUFS |
+| `tools/tex_fix.py` | cleans the person's texture at the sides and paints the closed eyes |
+
+- The side cut is a second, open copy of the house (front wall and front half of the ground left out), not a clip plane.
+- Speed here (4 cores, no GPU): about 7 min for a 270×480 test of every frame.
+
+**Pitfalls solved**
+- Lightning shows up as "jump" in a frame scan; every other jump is a fault.
+- Rain streaks near the camera become thick white bars: shrink streak width with distance and drop those closer than 0.9 m.
+- In the side cut, stop the rain at the cut plane, or it falls over the soil face.
+- The person faces away, so their right hand is at +x. Keep hands in front of the head out of the first frames.
+- Night fill light is blue: put the lamp on the camera's side for a close-up of a face, or skin turns purple.
+- Noise around a round post must not spiral (angle + height in one sine looks like a drill bit).
+- Voice in dialect, captions in standard Malay.

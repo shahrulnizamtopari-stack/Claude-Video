@@ -257,6 +257,20 @@ badan manusia, angkasa, belah kilang atau kabel.
 
 ---
 
+## TAPI… JADI: kenapa benda direka macam tu
+
+| Belah rumah | Hujung cerita |
+|---|---|
+| ![Belah](docs/styles/tapi-jadi-belah.jpg) | ![Malam](docs/styles/tapi-jadi-malam.jpg) |
+
+**Rupa:** 3D separa realistik, hujan, biru sejuk di luar dan oren hangat di dalam. Rumah dibelah untuk tunjuk air, angin dan haba bergerak.
+
+**Cerita:** "Kalau kau… Tapi… Jadi kau…". Setiap penyelesaian bawa masalah baru. Kapsyen 1-3 patah perkataan, satu perkataan kuning. Tiada muzik.
+
+**Sebut:** *"style tapi jadi"* atau *"macam video rumah tiang"*. **Contoh projek:** `rumah-tiang-video/`
+
+---
+
 ## Style lama (masih boleh guna)
 
 | v2: Lif | v1: Kapal terbang |
