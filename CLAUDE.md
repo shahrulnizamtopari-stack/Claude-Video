@@ -40,7 +40,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
   `putrajaya-video/` (a whole planned city: lake, ministries, KL traffic jams, "what if"; "macam video Putrajaya") and
   `monorel-video/` (an abandoned project: suspension bridge, ghost train, twenty years of ageing, reopening; "macam video monorel") and
   `kualakubu-video/` (a lost town: simulated flood, dam break, one street in four ages, plan on paper; "macam video Kuala Kubu") and
-  `landasan-video/` (a railway across several places: relief map with moving lines, steam trains, limestone cliffs, blown bridge, wartime scenes; "macam video landasan").
+  `landasan-video/` (a railway across several places: relief map with moving lines, steam trains, limestone cliffs, blown bridge, wartime scenes; "macam video landasan") and
+  `kapal-video/` (sea and underwater: warships, bombers, a sinking, a wreck that is torn apart, a dredger; "macam video kapal perang").
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

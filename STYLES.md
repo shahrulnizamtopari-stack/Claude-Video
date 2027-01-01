@@ -215,6 +215,10 @@ Versi lebih tenang: **UGC style 1** (`careleaf-beetroot/`) atau style "clean" (`
 |---|---|
 | ![Dibina: Landasan tajuk](docs/styles/dibina-landasan-tajuk.jpg) | ![Dibina: Landasan muat](docs/styles/dibina-landasan-muat.jpg) |
 
+| Tajuk (Kapal Perang) | Besi dicengkam (Kapal Perang) |
+|---|---|
+| ![Dibina: Kapal tajuk](docs/styles/dibina-kapal-tajuk.jpg) | ![Dibina: Kapal cengkam](docs/styles/dibina-kapal-cengkam.jpg) |
+
 **Rupa:** tapak sebenar dibina semula dalam 3D, berjerebu dan nampak macam filem. Satu kamera tanpa potong. Tajuk putih gergasi pecah
 bila masa berundur, lepas tu bangunan naik satu-satu ikut tahun, dengan nombor besar dan sumber.
 
@@ -229,6 +233,7 @@ dan `putrajaya-video/` (bandar Putrajaya: tasik, kementerian, jem KL, "kalau tak
 dan `monorel-video/` (jambatan monorel Putrajaya: projek terbiar, 20 tahun dalam enam saat, dibaiki dan dibuka semula)
 dan `kualakubu-video/` (Ampang Pecah: empangan pecah, banjir simulasi, pekan yang hilang, satu jalan empat zaman)
 dan `landasan-video/` (landasan Pantai Timur: peta timbul, kereta api wap, tebing batu kapur, jambatan diletup, zaman perang)
+dan `kapal-video/` (kapal perang karam di Kuantan: laut terbuka, pesawat, kapal terbalik, dasar laut, bangkai yang dicuri, kapal korek)
 
 **Tanda page:** nama "Tahu Dok?" kecik bawah tajuk, lepas tu tanda pudar yang berpindah tempat setiap lebih kurang 8 saat, supaya orang susah nak
 guna balik video.
