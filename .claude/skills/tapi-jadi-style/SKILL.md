@@ -54,6 +54,9 @@ measured from the clips; the build plan in §5 is untested. Copy the structure a
 1. Facts with sources → script → user records voice. 2. Storyboard, **wait**. 3. 540×960 preview, **wait**. 4. Preflight, clean plate + caption layer.
 
 - Engine: start from `landasan-video/` (renderer, haze, rain, trees, preflight tools). See the `dibina-style` skill §4 and §8.
-- New work needed: (a) a **jointed person** whose hands follow a target; the repo's `people.js` only has fixed poses. (b) a clip plane with a
-  filled cut face for the side view. (c) flow dashes along a curve. Prove (a) with one test shot before building the rest.
+- **Jointed person: done.** `rumah-tiang-video/assets/orang.glb` (17 bones), made from a front and a back picture by `tools/cutout.py` + `tools/make_person.py`;
+  `orang.html` has `two()` (arm / leg reaches a target) and sample poses. Joint positions in `make_person.py` are read off the picture: re-read them for a new person.
+  Good from behind and three-quarter back. Avoid a pure side view close up (colour seam) and close-ups of the fingers (they do not bend).
+- New work needed: (b) a clip plane with a
+  filled cut face for the side view. (c) flow dashes along a curve.
 - Shots are a table `[t0, t1, camera, state]`; the house / cave is one model with a state number, so the side view always agrees with the close-ups.

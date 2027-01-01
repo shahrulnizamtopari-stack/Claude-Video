@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#888}canvas{display:block}</style>
+<script type=importmap>{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<script type=module>
+// test page for the rigged man: show(pose, camera angle in degrees, distance, look height)
+import * as T from 'three'; import {GLTFLoader} from './assets/lib/jsm/loaders/GLTFLoader.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(innerWidth,innerHeight); r.setPixelRatio(devicePixelRatio); document.body.append(r.domElement);
+r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(); s.background=new T.Color(0x59636b); s.add(new T.HemisphereLight(0xc4d4e4,0x5a4a3a,1.9));
+const k=new T.DirectionalLight(0xffe2bd,2.6); s.add(k); k.castShadow=true; k.shadow.mapSize.set(2048,2048); Object.assign(k.shadow.camera,{left:-2,right:2,top:2,bottom:-2}); k.shadow.normalBias=.02;
+const g=new T.Mesh(new T.CircleGeometry(6,40),new T.MeshStandardMaterial({color:0x6d5b47,roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g);
+const cam=new T.PerspectiveCamera(30,innerWidth/innerHeight,.05,50); const B={},rest={};
+const gl=await new GLTFLoader().loadAsync('assets/orang.glb'); gl.scene.traverse(o=>{if(o.isBone){B[o.name]=o;rest[o.name]=o.position.clone()} if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.material.map.anisotropy=8}}); s.add(gl.scene);
+const X=new T.Vector3(1,0,0);
+// point a bone at a world target: turns it from where its child sits now
+function aim(b,child,target){ b.updateWorldMatrix(true,true); const p=b.getWorldPosition(new T.Vector3()),c=child.getWorldPosition(new T.Vector3()); const q=new T.Quaternion().setFromUnitVectors(c.sub(p).normalize(),target.clone().sub(p).normalize()); const w=b.getWorldQuaternion(new T.Quaternion()),pw=b.parent.getWorldQuaternion(new T.Quaternion()); b.quaternion.copy(pw.invert().multiply(q.multiply(w))); b.updateWorldMatrix(false,true); }
+function two(a,b,c,t,pole){ a.updateWorldMatrix(true,true); const A=a.getWorldPosition(new T.Vector3()),E=b.getWorldPosition(new T.Vector3()),C=c.getWorldPosition(new T.Vector3()); const l1=A.distanceTo(E),l2=E.distanceTo(C); const d=t.clone().sub(A); let L=Math.min(d.length(),(l1+l2)*.998); d.normalize(); const x=(l1*l1-l2*l2+L*L)/(2*L),y=Math.sqrt(Math.max(0,l1*l1-x*x)); const o=pole.clone().addScaledVector(d,-pole.dot(d)).normalize(); const el=A.clone().addScaledVector(d,x).addScaledVector(o,y); aim(a,b,el); aim(b,c,A.clone().addScaledVector(d,L)); }
+const v=(...a)=>new T.Vector3(...a), rx=(n,a)=>B[n].quaternion.premultiply(new T.Quaternion().setFromAxisAngle(X,a));
+const props=new T.Group(); s.add(props); const wood=new T.MeshStandardMaterial({color:0x6b4a2e,roughness:.9});
+const poses={rest(){},
+ tiang(){ rx('spine',.12);rx('chest',.1);rx('head',-.1); two(B.armR,B.foreR,B.handR,v(-.10,1.25,.50),v(-1,-.6,0)); two(B.armL,B.foreL,B.handL,v(.10,.98,.50),v(1,-.6,0)); const p=new T.Mesh(new T.CylinderGeometry(.07,.08,2.4,20),wood); p.position.set(0,1.2,.56); p.castShadow=true; props.add(p); },
+ atap(){ rx('chest',-.05);rx('head',-.35); two(B.armR,B.foreR,B.handR,v(-.22,1.92,.28),v(-1,-.2,.3)); two(B.armL,B.foreL,B.handL,v(.22,1.92,.28),v(1,-.2,.3)); const p=new T.Mesh(new T.BoxGeometry(1.3,.05,.12),wood); p.position.set(0,1.86,.34); props.add(p); },
+ jongkok(){ B.hips.position.y-=.47; B.hips.position.z-=.14; rx('hips',.35);rx('spine',.25);rx('chest',.15);rx('head',-.25); for(const[q,x]of[['R',-.19],['L',.19]]){ two(B['thigh'+q],B['shin'+q],B['foot'+q],v(x,rest['hips'].y+rest['thigh'+q].y+rest['shin'+q].y+rest['foot'+q].y,0),v(x*1.6,0,1)); aim(B['foot'+q],{getWorldPosition:o=>B['foot'+q].localToWorld(o.copy(toe))},B['foot'+q].getWorldPosition(v()).add(toe)); two(B['arm'+q],B['fore'+q],B['hand'+q],v(x*.75,.26,.50),v(x*4,.3,0)); } const p=new T.Mesh(new T.BoxGeometry(.42,.14,.34),new T.MeshStandardMaterial({color:0x77736c,roughness:1})); p.position.set(0,.07,.60); p.castShadow=true; props.add(p); }};
+const toe=v(0,-.07,.14);
+window.show=(pose,deg,dist=4.2,y=.95,fov=30)=>{ for(const n in B){B[n].quaternion.identity();B[n].position.copy(rest[n])} props.clear(); poses[pose](); const a=deg*Math.PI/180; cam.position.set(Math.sin(a)*dist,y+.25,Math.cos(a)*dist); cam.lookAt(0,y,.1); cam.fov=fov; cam.updateProjectionMatrix(); k.position.set(Math.sin(a+.8)*3,3.4,Math.cos(a+.8)*3); r.render(s,cam); return 1 };
+window.ready=1;
+</script>
