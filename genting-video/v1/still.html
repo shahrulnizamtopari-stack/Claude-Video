@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}body{background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0}</style><script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<script type="module">
+import { createWorld } from "./assets/world.js"; import { THREE, V } from "./assets/util.js";
+const p = new URLSearchParams(location.search), W = +(p.get("w") || 540), H = +(p.get("h") || 960);
+try { const w = await createWorld(W, H, { shadow: +(p.get("sh") || 4096), samples: +(p.get("aa") || 4), refl: +(p.get("rf") || 0.5) }); document.body.append(w.renderer.domElement); window.world = w; window.V = V; window.THREE = THREE; window.film = (await import("./assets/film.js")).makeFilm(w); window.ready = true; } catch (e) { window.err = String(e.stack || e); }
+</script>
