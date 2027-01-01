@@ -1,0 +1,7 @@
+// node tools/shoot.cjs : boards/frame-0N.jpg and boards/storyboard.jpg (no server needed)
+const{chromium}=require("playwright"),fs=require("fs"),path=require("path"),root=path.resolve(__dirname,"../..");
+const T={".js":"text/javascript",".html":"text/html",".json":"application/json",".jpg":"image/jpeg",".woff2":"font/woff2"};
+(async()=>{const b=await chromium.launch();const open=async v=>{const p=await b.newPage({viewport:v});p.on("pageerror",e=>console.log("ERR",e.message));await p.route("http://x/**",r=>{const f=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));fs.existsSync(f)?r.fulfill({body:fs.readFileSync(f),contentType:T[path.extname(f)]||"application/octet-stream"}):r.fulfill({status:404,body:""})});return p};
+const B="http://x/tudm2-video/boards/",out=path.join(root,"tudm2-video/boards/");const q=[1,2,3,4,5,6,7,8,9];
+await Promise.all([0,1,2].map(async()=>{const p=await open({width:1080,height:1920});let n;while(n=q.shift()){await p.goto(B+"frame.html?f="+n);await p.waitForSelector("body[data-ready]",{timeout:60000});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:out+`frame-0${n}.jpg`,type:"jpeg",quality:88})}}));
+const p=await open({width:1800,height:1000});await p.goto(B+"storyboard.html");await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:out+"storyboard.jpg",type:"jpeg",quality:90,fullPage:true});await b.close()})();
