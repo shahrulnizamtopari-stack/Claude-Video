@@ -5,7 +5,7 @@ Status: skrip v1, menunggu kelulusan, VO dan gambar. Sasaran VO: bawah 85 saat.
 
 ## Skrip (satu perenggan)
 
-> Ni kapal. Berat dia, empat ribu lima ratus tan. Tapi dia tak duduk kat laut. Dia duduk tengah darat, kat Perak. Dan kerja dia, makan tanah. Jadi, macam mana kapal empat ribu lima ratus tan ni makan tanah? Jom undur masa. Tahun 1938. Dalam tanah Lembah Kinta, ada bijih timah. Masalahnya, dia bercampur dengan pasir dan lumpur. Jadi orang bina kilang, yang boleh terapung. Kat depan, ada 115 timba besi. Satu timba, lebih kurang dua tan. Timba ni turun, lebih tiga puluh meter ke bawah. Korek. Angkat. Tuang. Kat dalam, tanah tu diayak, sambil disembur air. Lepas tu digoncang dalam air. Bijih timah berat, dia tenggelam. Pasir ringan, dia hanyut, keluar ikut belakang. Tapi yang paling pelik, ni. Depan dia korek. Belakang dia timbus. Jadi kolam tu, ikut dia berjalan. Dia tarik badan sendiri, guna kabel. Siang malam, tak berhenti. Tahun 1940, ada 123 kapal korek kat Tanah Melayu. Tapi tahun 1982, harga timah jatuh. Kapal ni pun senyap. Lama-lama, badan dia bocor. Orang takut dia terbalik. Nasib baik, dia sempat diselamatkan. Sekarang, kat Malaysia, tinggal dia sorang. Dulu, dia makan tanah. Sekarang, dia simpan cerita kita.
+> Ni kapal. Berat dia, empat ribu lima ratus tan. Tapi dia tak duduk kat laut. Dia duduk tengah darat, kat Perak. Dan kerja dia, makan tanah. Jadi, macam mana kapal empat ribu lima ratus tan ni makan tanah? Jom undur masa. Tahun 1938. Dalam tanah Lembah Kinta, ada bijih timah. Masalahnya, dia bercampur dengan pasir dan lumpur. Jadi orang bina kilang, yang boleh terapung. Kat depan, ada 115 timba besi. Satu timba, lebih kurang dua tan. Timba ni turun, lebih tiga puluh meter ke bawah. Korek. Angkat. Tuang. Kat dalam, tanah tu diayak, sambil disembur air. Lepas tu digoncang dalam air. Bijih timah berat, dia tenggelam. Pasir ringan, dia hanyut, keluar ikut belakang. Tapi yang paling pelik, ni. Depan dia korek. Belakang dia timbus. Jadi kolam tu, ikut dia berjalan. Dia tarik badan sendiri, guna kabel. Siang malam, tak berhenti. Tahun 1940, ada 123 kapal korek kat Tanah Melayu. Tapi tahun 1982, harga timah jatuh. Kapal ni pun senyap. Lama-lama, badan dia bocor, sampai senget. Orang takut dia terbalik. Nasib baik, dia sempat diselamatkan. Sekarang, kat Malaysia, tinggal dia sorang. Dulu, dia makan tanah. Sekarang, dia simpan cerita kita.
 
 ## Fakta dan sumber
 
@@ -24,7 +24,7 @@ Status: skrip v1, menunggu kelulusan, VO dan gambar. Sasaran VO: bawah 85 saat.
 | Stim ditukar elektrik 1963 | S1, S3, S5 |
 | 1940: 123 kapal korek wujud, 104 bekerja | S4, S8 |
 | Berhenti 1982, harga timah jatuh | S1, S2, S3, S4, S5 |
-| Ditutup 2012 sebab bocor; amaran boleh terbalik | S9, S10 |
+| Bocor dan senget (2009); amaran "may simply fall over"; ditutup 2012 | S5, S9, S10 |
 | Dibaiki mulai 2015, RM8.5 juta | S5, S10, S11 |
 | Yang terakhir di Malaysia | S2, S12 |
 
@@ -41,7 +41,7 @@ Status: skrip v1, menunggu kelulusan, VO dan gambar. Sasaran VO: bawah 85 saat.
 - S11 https://www.thesundaily.my/news/1706169
 - S12 https://www.thestar.com.my/lifestyle/travel/2024/03/04/visit-malaysia039s-last-surviving-mining-dredge-in-tanjung-tualang
 
-S6, S9, S11 setakat ini dibaca melalui petikan carian sahaja. Baca halaman penuh sebelum model dan teks skrin dibuat.
+S6 dan S9 dah dibaca penuh. S11 tak boleh dibuka (404), petikan carian sahaja. S12 sebahagian (berbayar).
 
 ## Tak disebut (sumber bercanggah atau tak cukup)
 
@@ -51,4 +51,3 @@ S6, S9, S11 setakat ini dibaca melalui petikan carian sahaja. Baca halaman penuh
 - Jarak bunyi: 2 hingga 3 km atau 8 km.
 - "Malaysia pengeluar timah terbesar dunia": tiada sumber kukuh dengan tahun.
 - Kos sebuah kapal RM40 juta: bukan angka khusus TT5.
-- "Dah senget": satu sumber sahaja. Skrip tulis "orang takut dia terbalik".
