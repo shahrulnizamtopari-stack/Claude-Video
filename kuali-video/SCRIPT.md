@@ -1,6 +1,6 @@
-# Kuali terbakar, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 5)
+# Kuali terbakar, nok buat guane? (siri "Kalau kena, nok buat guane?", disimpan untuk episod akan datang)
 
-9:16, lebih kurang 65–70 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **draf skrip, menunggu kelulusan**. Belum ada storyboard.
+9:16, lebih kurang 65–70 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **draf skrip siap, disimpan dulu (pengguna pilih tebuan untuk episod 5)**. Belum ada storyboard.
 
 Idea utama: air ialah jawapan salah untuk api minyak, tapi jawapan betul untuk kulit yang melecur. Pusingan tu datang dekat hujung.
 
