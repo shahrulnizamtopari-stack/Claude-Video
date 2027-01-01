@@ -1,6 +1,10 @@
 # Tebuan serang, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 5)
 
-9:16, lebih kurang 70 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **skrip lulus, papan cerita siap (`boards/storyboard.jpg`, 25 gambar), menunggu kelulusan dan rakaman suara**.
+9:16, 62.5 saat. Gaya sama macam `sungai-video/` (style kalau kena). Status: **siap, 62.5 saat, 42 potongan** (storyboard asal: `boards/storyboard.jpg`). Kod babak: `S.k00`–`S.k20` dalam `assets/film.js`; masa dan sari kata `timing.js`; tebuan dan kumpulan `hornet.js`, prop `props5.js`.
+
+**Buat semula:** `tools/make_audio.py suara.wav muzik.mp3` → `tools/preflight.sh DIR` (tengok semua) → `tools/plate.sh 4` → `node tools/overlay.mjs renders/text 0 1875` → `python3 tools/scan.py renders/plate 30` → `bash tools/final.sh clean`. Hasil: `renders/tebuan-serang.mp4` dan `-upload.mp4`.
+
+**Pembantu baru yang boleh guna semula** (`film.js`): `flow`/`ring`/`chase` (kumpulan serangga ikut laluan, keliling benda, atau kejar orang), `suitOn` (sut pelindung penuh ikut gerakan badan), `bite.s` (bengkak sengatan pada kulit), `bite.h.value = 1` (sorok kulit bawah sut), `hoodOn` (baju tarik tutup kepala).
 
 Idea utama: episod 1 kata jangan lari, episod 3 kata panjat pokok. Kali ni dua-dua terbalik: **lari, dan jauhkan diri dari pokok**. Penutup: peribahasa "menjolok sarang tebuan" jadi betul-betul.
 
