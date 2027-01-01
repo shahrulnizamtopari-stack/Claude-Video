@@ -110,7 +110,7 @@ Voice too long for one part (long sentences early on)? Add `stretch`: that part 
 6. **overlay(t)**: `blink` (rewind, impact), `label(t, point, 'Tanah lembut', from, to, [dx, dy])` for the two or three parts that need a name, and one
    `arrow` at the end. Then `film3d({...})` with the sounds, as the last call.
 
-Sounds: `angin air derit ketuk` take `from, to`; `gemuruh retak hentak percik desir ting pop` take `at`; all take `gain`.
+Sounds: `angin air derit ketuk enjin rel bara loceng` take `from, to`; `gemuruh retak hentak percik desir ting pop` take `at`; all take `gain`.
 Mix: voice at -14 LUFS, effects about 16 dB under it.
 
    **Real trees, a city and a building site (`pokok-video/`):**
@@ -164,6 +164,13 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `kondo.js`: `reka(name, fn)` makes a home-made model, `letak(name, x, y, z, ry, scale, colour)` puts any model down, `susun()` every frame draws only what the camera can see and what is bigger than about 2 pixels. 40 furnished floors render as fast as an older film because of it. `paip()` draws a pipe cut in half with the water running inside (`naik`, `turun`, `panas`, `sejuk`, `keruh`), `tangki()` a panel tank with a cut water face.
    - New people or furniture: `alat/orang.py`, `alat/gltf.cjs`, `alat/tex.py` (set `KERJA` to the folder with the downloads).
    - Lessons: a face close-up needs `min: 0.4` in the shot; lay captions on the chest (`gaya.mid = 1470`), not on the face; spray looks like water only as thin streaks turned along their own path, never as balls; red water must be dark in the shader or it turns pink; nothing may pop into view (mud grows, people switch on while outside the frame).
+
+   **Smoke, fire, lifts and stairs (`api-video/`).** The kondo tower with a lift shaft, a fire escape stair and fire doors. Reusable:
+   - `asap.js`: `asap(zones)` every frame, after the camera moved. A zone is a box filled with thin sheets that read one repeating 3D noise, so people sink into the smoke by themselves. Kinds: `bilik` (from a source, along the ceiling, then sinks; `c: [source x, source y, reach, lower edge]`), `lajur` (rises in a shaft; `c: [foot, 0, top, 0]`), `lantai` (wells up from a floor), `api` (flames; `c: [x, foot, half width, height]`). `kepul(n)` makes puffs that face the camera, for gaps and under doors: keep them soft and many, hard ones look like mould.
+   - `bangunan.js`: `letakKabin(y, lamp)`, `bukaLif(floor, 0..1)`, `bukaKabin`, `bukaDaun(floor, degrees)`, `turunTangga(floor, floors walked)`, `taruh(name, on, x, y, z, turn, pose)` for the eight new people (coughing, walking down, pushing a door, kneeling, phoning at a window; made by `kondo-video/alat/orang.py`). `bilikU.api` is the light of the fire, `bilikU.kabin` the lamp of the cabin.
+   - `assets/perabot`, `assets/orang1` and `assets/tex` are links into `kondo-video/`, so nothing is stored twice.
+   - Sounds `bara` (fire) and `loceng` (alarm bell), both with `from, to`.
+   - Lessons: never show victims, let the smoke close over the scene; two copies of one person share a geometry, so convert its poses only once (`g.userData.siap`); a colour that must read as red needs the whole object recoloured at once, a half mix of blue and red turns purple. Blurred whips through smoke make this look slow to render: allow more time than for kondo.
 
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections

@@ -194,6 +194,10 @@ Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong v
 
 ![DRON 3D dalam bangunan: kondo](docs/styles/dron3d-kondo.jpg)
 
+**Api, asap, lif dan tangga:** `api-video/`. Kondo yang sama, tapi ada lubang lif, tangga dan pintu api. Asap nampak berisi, orang boleh hilang dalam asap. Sebut "macam video api kondo".
+
+![DRON 3D kebakaran: kondo](docs/styles/dron3d-api.jpg)
+
 ![DRON 3D belahan sisi: terowong](docs/styles/dron3d-belahan.jpg)
 
 **Cara minta:**
