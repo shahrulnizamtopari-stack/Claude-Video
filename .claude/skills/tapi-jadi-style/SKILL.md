@@ -1,0 +1,59 @@
+---
+name: tapi-jadi-style
+description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. First project - rumah-tiang-video/.
+---
+
+# TAPI… JADI
+
+Status: studied from two reference clips (cave fire 67.8 s, hammock under a tarp 61.0 s). **No film made yet**: the numbers in §1-§4 are
+measured from the clips; the build plan in §5 is untested. Copy the structure and the look, never their sentences, scenes or models.
+
+## 1. Story (this is what makes it work)
+
+| Part | Rule | Cave | Hammock |
+|---|---|---|---|
+| Hook, 0-5 s | "Kalau kau [buat X], kau ada [Y]." It looks solved. No title, no greeting. Action already moving in frame 1. | fire = home for the night | tarp = dry bed |
+| Chain | "Tapi…" (new problem) → "Jadi kau…" (fix by hand) → result in a few words | 5 fixes | 3 fixes |
+| Rule | **The fix itself, or the same force, causes the next problem.** Wall stops wind → wall traps smoke. | yes | closed tarp → breath → damp |
+| Middle | One outside fact, or one false ending with a mystery | 23,000-year-old wall in Greece, at 21 s | "you sleep right through it… but your bag is damp. You probably breathed it out", 24-42 s |
+| End | Everything works at once, short calm line. No "follow", no summary. | stones stay warm | dry enough to stay in |
+
+- About 145-165 words in English for 60-65 s. Malay words are longer: aim for 125-145.
+- Problem line 3-5 s, fix line 3-5 s, 0.3-0.6 s of silence between them. Each sentence has one physical cause you can draw.
+- Always "kau", present tense, no numbers except the one fact. Hedge what is uncertain ("is reported", "probably").
+- Test a script by deleting one fix: if the rest still makes sense, the chain is only a list. Rewrite it.
+
+## 2. Shots
+
+- 27 and 21 shots: one every 2.5-3 s, **hard cuts only**. Cut on the first word of the sentence, or up to 0.3 s before it.
+- Three shot types in rotation:
+  1. **Problem:** wide, or a close-up of the spot that fails (wet strap, doorway).
+  2. **Hands:** person from behind or over the shoulder, doing the fix. Parts land one by one.
+  3. **Proof:** the cave clip returns 9 times to the **same locked side cut** (sliced hill, same camera, same scale). Only the changed part differs,
+     so the viewer compares without being told. White dashes show the flow; smoke, cold or heat fills the space.
+- Camera: slow push, drift or orbit, never still, never fast. The last shot pulls back and up for 2-3 s after the voice ends.
+- One place and one person for the whole film. Time of day changes with the story (day → night → morning).
+- Show the result inside the thing too: wet patch spreading, droplets growing on the cloth, hand touching the bed.
+
+## 3. Look
+
+- Semi-realistic real-time 3D: scanned-looking rock, bark and soil, soft fog, rain in every shot, strong vignette.
+- Two colours only: cold blue-grey outside, warm orange inside. The one bright object carries the film (fire; orange tarp + blue bag).
+- Person: dark hair, striped shirt, jeans. Face almost never seen. Motion blur on the hands.
+- Labels: 1-2 per film, small white capitals on a dark strip, thin white line to the part. One longer fact label on the fact shot.
+
+## 4. Captions and sound (1080×1920 values, scaled ×3 from the 360×640 clips)
+
+- Condensed heavy capitals (Anton), about 66 px high, off-white, black outline about 9 px, soft shadow. Centred at y ≈ 1450.
+- 1-3 words at a time, 0.4-1 s each. New group grows from about 0.87 to 1 in 3 frames. No fade, no movement.
+- **One yellow (#F5C330) word or phrase** per problem: the verb that hurts (TENGGELAM, REPUT, MENITIK), and the promise in the hook.
+- **No music found.** Voice, then quiet rain / fire / wind about 25-30 dB under it. Programme -14 LUFS. 1-2.5 s of only ambience at the end.
+
+## 5. Process and code plan
+
+1. Facts with sources → script → user records voice. 2. Storyboard, **wait**. 3. 540×960 preview, **wait**. 4. Preflight, clean plate + caption layer.
+
+- Engine: start from `landasan-video/` (renderer, haze, rain, trees, preflight tools). See the `dibina-style` skill §4 and §8.
+- New work needed: (a) a **jointed person** whose hands follow a target; the repo's `people.js` only has fixed poses. (b) a clip plane with a
+  filled cut face for the side view. (c) flow dashes along a curve. Prove (a) with one test shot before building the rest.
+- Shots are a table `[t0, t1, camera, state]`; the house / cave is one model with a state number, so the side view always agrees with the close-ups.
