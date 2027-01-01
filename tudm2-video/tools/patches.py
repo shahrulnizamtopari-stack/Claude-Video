@@ -39,4 +39,4 @@ def mk(name,z,lo0,lo1,la0,la1,ppd):
 # tone: match mean/std on inland Pahang
 ref=pen[int((7-4.4)*360):int((7-3.6)*360),int(3*360):int(3.8*360),:3];src=raw(9,102,102.8,3.6,4.4,360)
 CAL=(ref.mean((0,1)),ref.std((0,1)),src.mean((0,1)),src.std((0,1)));print([c.round(1) for c in CAL])
-mk("s2-borneo",9,113.6,119.6,1.8,7.6,360);mk("s2-kv",11,101.2,102.1,2.6,3.5,1400)
+mk("s2-borneo",9,108.6,119.6,-4.4,7.6,300);mk("s2-kv",11,101.2,102.1,2.6,3.5,1400)

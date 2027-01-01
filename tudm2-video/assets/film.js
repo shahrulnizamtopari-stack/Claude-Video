@@ -6,7 +6,7 @@ if (LAYER === 1) document.documentElement.classList.add("clean");
 await Promise.all(["400 40px Inter", "700 40px Inter", "800 40px Inter", "700 20px Mono", "400 40px Serif", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
 const W = 1080, H = 1920, $ = (i) => document.getElementById(i);
 const g = await createGlobe($("gl"), { W, H, base: "assets/", scale: Number(vars.previewScale) || 1, patches: [
-  { url: "tex/s2-pen.png", lon0: 99, lon1: 106, lat0: -1, lat1: 7, feather: 0.1 }, { url: "tex/s2-borneo.png", lon0: 113.6, lon1: 119.6, lat0: 1.8, lat1: 7.6, feather: 0.1 },
+  { url: "tex/s2-pen.png", lon0: 99, lon1: 106, lat0: -1, lat1: 7, feather: 0.1 }, { url: "tex/s2-borneo.png", lon0: 108.6, lon1: 119.6, lat0: -4.4, lat1: 7.6, feather: 0.03 },
   { url: "tex/s2-kv.png", lon0: 101.2, lon1: 102.1, lat0: 2.6, lat1: 3.5, feather: 0.14 }] });
 const topo = await (await fetch("assets/geo/countries-10m.json")).json();
 const countries = topojson.feature(topo, topo.objects.countries).features, byId = (n) => countries.find((c) => +c.id === n);
@@ -155,7 +155,7 @@ function renderAt(t) {
     let d = "M0 190"; for (let x = 0; x <= 1080; x += 30) d += ` L${x} ${190 + 6 * Math.sin(x / 60 + t * 3)}`; $("iceW").setAttribute("d", d); }
 
   // ---- calendar rewinds Nov 2026 -> Ogos 2024 ----
-  if (show(cal, t, T.sejak - 0.75, T.kemudahan - 0.1, 860) > 0) { const m = Math.round(lerp(2026 * 12 + 10, 2024 * 12 + 7, ease(clamp((t - T.sejak + 0.5) / (T.ogos - T.sejak + 0.75))))); calM.textContent = MON[m % 12]; calY.textContent = Math.floor(m / 12); const done = clamp((t - T.ogos - 0.25) / 0.2); calY.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * done)})`; }
+  if (show(cal, t, T.sejak - 0.75, T.kemudahan - 0.27, 860) > 0) { const m = Math.round(lerp(2026 * 12 + 10, 2024 * 12 + 7, ease(clamp((t - T.sejak + 0.5) / (T.ogos - T.sejak + 0.75))))); calM.textContent = MON[m % 12]; calY.textContent = Math.floor(m / 12); const done = clamp((t - T.ogos - 0.25) / 0.2); calY.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * done)})`; }
   if (show(s21, t, T.kemudahan - 0.05, T.n14 - 0.05, 930) > 0) { const n = FLY.filter((f) => t >= f.t0 + f.d).length, e = s21.children[1]; e.textContent = n; const hit = eout((t - T.n21) / 0.3); e.style.transform = `scale(${t > T.n21 ? 1.35 - 0.25 * hit : 1})`; }
   if (show(two, t, T.n14 - 0.05, T.jumlah, 960, "flex") > 0) for (const [i, a, n] of [[0, T.n14, 14], [1, T.n7, 7]]) { const e = two.children[i], u = clamp((t - a) / 0.25); e.style.opacity = u; e.style.transform = `translateY(${80 * (1 - back((t - a) / 0.4))}px)`; e.children[1].textContent = Math.round(n * eout((t - a) / 0.6)) + "×"; }
 
