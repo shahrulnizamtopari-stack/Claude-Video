@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25},{"id":"layer","type":"number","label":"0 full, 1 clean plate (no captions), 2 captions only (transparent)","default":0,"min":0,"max":2,"step":1}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070b}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff}
+#world,#ui{position:absolute;inset:0}
+#broll{position:absolute;left:220px;top:380px;width:640px;height:800px;z-index:1;opacity:0;overflow:hidden;clip-path:inset(0 round 18px);background:#000;border-radius:18px;border:3px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#ui{z-index:2}
+html.clean #cap{display:none!important}
+html.caps,html.caps body{background:transparent}
+html.caps #world,html.caps #broll,html.caps #fx,html.caps .vig,html.caps #tint,html.caps #pins,html.caps #cards,html.caps #hook,html.caps #outro,html.caps #broll,html.caps .tl,html.caps .duo,html.caps .letter,html.caps .seats,html.caps .ncard,html.caps #fade{visibility:hidden}
+.bw{position:absolute;inset:0;opacity:0}.bw video{width:100%;height:100%;object-fit:cover}
+.bshade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 18%)}
+.btag{position:absolute;right:16px;top:16px;font:700 18px Mono;color:#fff;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:4px;letter-spacing:3px}
+
+#gl{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#fx{position:absolute;inset:0;width:1080px;height:1920px}
+.vig{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.92) 7%,rgba(5,7,11,.15) 20%,rgba(5,7,11,0) 36%,rgba(5,7,11,0) 70%,rgba(5,7,11,.55) 88%,#05070b 100%)}
+#tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,50,0) 40%,rgba(255,30,50,.55) 100%);opacity:0}
+.el{position:absolute;display:none}
+/* captions */
+.ztag{font:700 23px/1 Mono;color:#fff;background:#0b0d12;border:2px solid #ff2d46;padding:8px 12px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-50%)}
+#cap{position:absolute;top:1492px;left:40px;right:40px;text-align:center;font:800 57px/1.2 Inter;letter-spacing:-.8px;text-shadow:0 4px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9);z-index:5}
+#cap span{white-space:pre}
+.lpin{flex-direction:row;align-items:center}
+.lab{font:700 27px/1 Mono;letter-spacing:1.5px;color:#fff;background:#0b0d12;padding:9px 12px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.sub{font:700 23px/1 Mono;letter-spacing:1px;color:#0b0d12;background:#fff;padding:7px 10px 6px;border-radius:4px;white-space:nowrap}.sub.red{background:#ff2d46;color:#fff}
+.dot{position:relative;width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff;margin-right:12px;flex:none}.dot.red{border-color:#ff2d46}
+.ring{position:absolute;inset:-7px;border-radius:50%;border:4px solid #ff2d46}
+.flag{width:54px;height:36px;border-radius:4px;box-shadow:0 0 0 2px #fff;overflow:hidden;margin-right:10px;flex:none}.flag svg{width:100%;height:100%;display:block}
+.pan{background:rgba(9,11,16,.95);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.09);text-align:center}
+.k{font:700 26px/1.2 Mono;letter-spacing:2px;color:#c9d0d8}
+.src{font:700 20px/1.2 Mono;color:#98a1ab;letter-spacing:.5px}
+.card{left:110px;width:860px;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hd{background:#0e1015;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 26px}
+.hd b{font:800 28px Inter}.hd b:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#ff2d46;margin-right:12px;vertical-align:3px}
+.hd i{font:700 21px Mono;color:#9aa3ad;font-style:normal}
+.bd{background:#fff;color:#111;padding:22px 28px 16px;font:400 50px/1.16 Serif}
+.bd mark{color:#111;background:linear-gradient(rgba(255,64,110,.45),rgba(255,64,110,.45)) no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.ft{font:700 19px Mono;color:#6d757e;margin-top:12px}
+.stamp{position:absolute;font:800 48px/1.1 Inter;letter-spacing:1px;color:#ff2d46;border:6px solid #ff2d46;border-radius:10px;padding:10px 22px;background:rgba(10,12,17,.9);white-space:nowrap}
+.big{font:italic 700 210px/1 Serif;color:#ff2d46}
+#hook{top:215px;left:0;right:0;text-align:center;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+#hook .p{display:inline-block;font:800 36px Inter;letter-spacing:5px;background:#ff2d46;padding:10px 24px;border-radius:8px;text-shadow:none}
+#hook .b{font:800 250px/1 Inter;letter-spacing:-10px;color:#fff;margin-top:14px}
+#hook .c{font:800 88px/1.05 Inter;letter-spacing:-3px;color:#ff2d46}
+#ice{left:0;top:640px;width:1080px;height:860px}
+#cal{left:260px;width:560px;overflow:hidden}
+#cal .m{background:#ff2d46;font:800 62px/1 Inter;padding:26px 0;letter-spacing:3px;color:#fff}#cal .y{font:800 190px/1 Inter;letter-spacing:-8px;padding:34px 0 18px;color:#fff}
+#two{left:110px;width:860px;display:none;gap:24px}#two>div,#sus>div{flex:1;padding:30px 16px}
+#two .x{font:italic 700 180px/1 Serif;color:#ff2d46;margin:6px 0 10px}#two .d{font:800 40px/1.25 Inter;color:#fff}
+#ton{left:90px;width:900px;padding:34px 34px 30px}
+#ton .u{font:800 52px Inter;color:#fff}#ton svg{display:block;margin:18px auto 0}
+#court,#sprm{left:110px;width:860px;padding:32px 20px 28px}
+.row{display:flex;justify-content:center;gap:50px;margin:24px 0 18px}.ic{display:flex;justify-content:center;gap:12px}.gl{font:800 34px Inter;margin-top:14px}
+#sus{left:90px;width:900px;gap:24px}#sus .t{font:800 40px/1.15 Inter;color:#fff;margin-top:12px}#sus .s{font:700 23px/1.3 Mono;color:#aeb7c0;margin-top:8px;height:60px}#sus .v{font:800 40px Inter;border-radius:10px;padding:14px 4px;margin-top:16px;color:#fff;background:#2a2f38}
+#tl{left:70px;width:940px;padding:34px 40px 30px}#tl .ax{position:relative;height:330px;margin-top:26px}
+#tl .yr{position:absolute;bottom:0;transform:translateX(-50%);font:700 30px Mono;color:#9aa3ad}
+#tl .bar{position:absolute;height:96px;border-radius:12px;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center;font:800 34px Inter}
+#roll{top:215px;left:0;right:0;text-align:center;font:800 300px/1 Inter;letter-spacing:-14px;text-shadow:0 10px 50px rgba(0,0,0,.9)}
+#q{top:330px;left:0;right:0;text-align:center;font:800 122px/1.02 Inter;letter-spacing:-5px;text-shadow:0 8px 40px rgba(0,0,0,.9)}#q b{display:block;color:#ff2d46}
+.bub{background:#fff;color:#111;font:700 40px/1.2 Inter;border-radius:30px;padding:22px 32px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.5)}.bub i{display:block;font:700 22px Inter;color:#7b838c;font-style:normal;margin-bottom:4px}
+#kom{left:330px;top:1210px;width:420px;text-align:center;background:#ff2d46;font:800 70px Inter;padding:26px 0;border-radius:22px;box-shadow:0 0 60px rgba(255,45,70,.5)}
+#outro{inset:0;background:rgba(5,7,11,.78);z-index:6}
+#outro .box{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;color:#fff;margin-left:-40px}
+#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .fol .h{font:800 30px Inter}
+#outro .fol .btn{font:800 28px Inter;background:#ff2d46;border-radius:10px;padding:14px 28px;min-width:190px;text-align:center}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="70.12" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="70.12" data-track-index="0" data-track-kind="graphics" data-layout-ignore><canvas id="gl" width="1080" height="1920"></canvas></div>
+  <div id="ui" class="clip" data-start="0" data-duration="70.12" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <div id="dim" style="position:absolute;inset:0;background:#05070b;opacity:0"></div>
+    <canvas id="fx" width="1080" height="1920"></canvas>
+    <div class="vig"></div><div id="tint"></div><div id="pins"></div><div id="cards"></div><div id="cap"></div>
+    <div id="hook" class="el"><div class="p">KES TUDM · PART 2</div><div class="b">96 KG</div><div class="c">CUMA HUJUNGNYA?</div></div>
+    <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+    <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">ISU SEMASA · DALAM BAHASA KITA</div><div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div></div>
+    <div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="67.2" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="70.12" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module" src="./assets/film.js"></script>
+</body>
+</html>
