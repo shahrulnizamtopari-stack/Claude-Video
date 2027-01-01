@@ -1,6 +1,6 @@
 # Siapa Telefon Polis? (isu UTeM) · style KAD BERITA
 
-Draf 1, fakta setakat 1 Jan 2027. Semak semula sebelum post.
+Skrip yang dirakam sebut "universiti" di beberapa tempat ganti "UTeM", dan berakhir dengan "Komen". Fakta setakat 1 Jan 2027. Semak semula sebelum post.
 
 ## Skrip VO
 
@@ -22,7 +22,7 @@ Dua-dua boleh jadi betul. Mungkin pelajar lapor pada polis bantuan dulu. Tapi se
 **6. Penutup**
 Ujian dah selesai. Soalan belum. Apa asas maklumat itu? Pada anda: A, penjelasan UTeM dah cukup. B, perlu siasatan bebas. Komen A atau B.
 
-## Headline atas skrin (putih / kuning)
+## Headline cadangan asal (yang dipakai: `assets/story.js`)
 
 1. SIANG BERHIMPUN / MALAM DISERBU?
 2. 3 DIUJI / 3 NEGATIF
@@ -53,3 +53,10 @@ Ujian dah selesai. Soalan belum. Apa asas maklumat itu? Pada anda: A, penjelasan
 Sengaja ditinggalkan: dakwaan telefon dirampas / gambar dipadam (belum disahkan), nama pensyarah dan pelajar,
 jawatan wakil MPP yang didakwa (mereka negatif, jangan kaitkan sesiapa dengan dadah), nama "Himpunan UTeMku Sayang" (tiada dalam laporan yang dibaca).
 Gambar bilik asrama yang tular: jangan guna, atau kaburkan wajah.
+
+## Binaan
+
+- Latar: 4 set 3D (`assets/sets.js`) dirender sekali ke `assets/clip/` (tiada dalam git). Bina semula:
+  `node tools/sets.cjs seq kampus:112 malam:92:0.1 pintu:145 malam2:90 dewan:130 kampus2:118 koridor:112`
+- Kemudian: `python3 tools/make_audio.py && tools/mix.sh`, `tools/final.cjs` (plate + caps), `tools/verify.cjs`, `tools/finish.sh`.
+- Plak kad, figura dan tulisan pada sepanduk ialah ilustrasi, bukan bukti kejadian.

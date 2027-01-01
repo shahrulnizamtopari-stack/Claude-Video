@@ -97,6 +97,15 @@ footprints. Scenes: `terjun` (dive), `apartmen`, `rumah` (dashed distance line),
 - Old footage always carries a year label (`yr(i,t)` = ARKIB 2019), and people get a name plate the first time.
 - Wikimedia: one honest descriptive User-Agent, one file at a time, wait out Retry-After, stop when refused. ffmpeg `-ss … -i <url> -c copy` takes 10 s out of a long film.
 
+## 2d. No photos available: pre-rendered 3D backgrounds (`utem-video`)
+
+Fourth film: `utem-video/` ("Siapa Hubungi Polis?", 71 s, 21 shots). Copy it when stock photos cannot be fetched or the people must not be shown.
+- `assets/sets.js` holds four sets (`kampus` crowd with placards, `malam` hostel + patrol cars, `koridor` / `pintu` hostel corridor, `dewan` lecture hall).
+  `tools/sets.cjs look name:k` for stills, `seq name:frames:t0` writes 1080x1420 jpegs once (~0.2 s a frame), so the film itself stays fast.
+- Shot key `vid:[clip, frames, first]`, `dim:1` dark, `dim:2` half. Frames load on demand through `__prep(t)`: never preload them all (6 MB each in memory).
+- Props: phone with unknown caller (answered later in the film), sample cups, staff passes, fan of letters, mark screen, three-box flow. `CONT` lists shots that carry on.
+- Hold back headline line 2 until the word is spoken when it gives away the answer. Police light flashes stay near 1.25 per second.
+
 ## 3. Motion and sound
 
 - 2.5 to 4.7 s per shot, cut on the first word of a phrase. Every hit lands on its word: times go in `K`.
