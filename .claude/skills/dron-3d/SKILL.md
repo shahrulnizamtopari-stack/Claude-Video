@@ -159,6 +159,11 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
      Hold 0.3 s or more after each whip. Blur makes rendering about three times slower.
    - `watak.js`: workers (`pekerja`), red car, diving robot, pump room, boring machine, `zarah()` for jets, bubbles, stones, fish.
    - `daratan()` grids ignore the start of the second and later segments: put a tiny segment at every wall edge.
+   **Inside buildings, with real furniture and people (`kondo-video/`).** Same side-section camera, for houses, flats, hotels, hospitals. What it adds, all reusable:
+   - `model.js`: `muat(dir, name)` loads scanned furniture (`assets/perabot/`, Poly Haven) and clothed people (`assets/orang/`, MakeHuman CC0, some with two poses). `BILIK_PARS` / `BILIK_N` / `dalamS()` is a cheap room light (ceiling lamp, daylight from the open side, dark corners) that works on `foto()` materials too: pass it as `extraNormal`. It assumes floors 3.2 m apart and the back wall at z = -5; change those numbers for another building.
+   - `kondo.js`: `reka(name, fn)` makes a home-made model, `letak(name, x, y, z, ry, scale, colour)` puts any model down, `susun()` every frame draws only what the camera can see and what is bigger than about 2 pixels. 40 furnished floors render as fast as an older film because of it. `paip()` draws a pipe cut in half with the water running inside (`naik`, `turun`, `panas`, `sejuk`, `keruh`), `tangki()` a panel tank with a cut water face.
+   - New people or furniture: `alat/orang.py`, `alat/gltf.cjs`, `alat/tex.py` (set `KERJA` to the folder with the downloads).
+   - Lessons: a face close-up needs `min: 0.4` in the shot; lay captions on the chest (`gaya.mid = 1470`), not on the face; spray looks like water only as thin streaks turned along their own path, never as balls; red water must be dark in the shader or it turns pink; nothing may pop into view (mud grows, people switch on while outside the frame).
 
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections

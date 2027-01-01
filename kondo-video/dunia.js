@@ -2,9 +2,9 @@
 // 1 unit = 1 m, the street is y = 0.
 import { THREE, world, hutan, foto, fotoSet, fotoSky, fotoTrees, paint, mist, camera, random, mix, scene, hazeU, bangunan, teres, jalan } from 'dron';
 const at = 'assets/tex/';
-const [tex, langit, pokok] = await Promise.all([fotoSet(Object.fromEntries(['konkrit', 'aspal', 'lumpur', 'tanah', 'granit', 'rumput', 'kerikil', 'papan'].map((k) => [k, at + k]))), fotoSky(at + 'langit.jpg'), fotoTrees(at + 'pokok')]);
+const [tex, langit, pokok] = await Promise.all([fotoSet(Object.fromEntries(['konkrit', 'aspal', 'lumpur', 'rumput', 'plaster', 'lantai', 'jubin', 'lantaik', 'veneer', 'kayu'].map((k) => [k, at + k]))), fotoSky(at + 'langit.jpg'), fotoTrees(at + 'pokok')]);
 export { tex };
-camera.near = 0.35; camera.far = 9000; camera.updateProjectionMatrix();
+camera.near = 0.12; camera.far = 9000; camera.updateProjectionMatrix();
 export const BX = 13.4, BASE = -10.2;          // half width of the building, floor of the basement
 world({ ground: (x, z) => (z > -0.5 ? -400 : 0), water: false, terrain: false, shadowReach: 70, mood: { top: '#2f64a8', mid: '#6b9ed0', low: '#d3e0ea', haze: '#c3d3df', sun: '#fff0d8', power: 3.6, dir: [-0.42, 0.66, 0.78], env: 0.95, exposure: 1.06, sky: { map: langit, sunAt: 0.597, gain: 0.66, horizon: true, glare: 0.3 } } });
 scene.fog = null; hazeU.hazeRange.value = 2600; hazeU.hazeTop.value = 260; Object.assign(mist, { amount: 0 });

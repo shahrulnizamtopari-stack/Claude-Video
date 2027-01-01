@@ -12,5 +12,10 @@
 ## Gambaran, bukan ukuran
 - Kondo, bandar, tangki dan paip ialah model umum; paip dan injap dibesarkan. Tidak semua kondo guna susunan ini, dan tiada bangunan sebenar digambarkan.
 
-## Bahan gambar (semua CC0, Poly Haven)
-- Sama seperti `dasarlaut2-video/`; papan sama seperti `tambak-video/`.
+- Nombor bar pada skrin dikira daripada ketinggian air (10.2 m = 1 bar), tanpa injap. "± 3 m" ialah jarak lantai tangki ke kepala pancur dalam model ini.
+- Lumpur, bulu burung dan warna air dibesarkan supaya nampak. Ia contoh tangki yang lama tak dicuci, bukan keadaan semua tangki.
+
+## Bahan gambar (semua CC0)
+- Tekstur, langit dan pokok: Poly Haven (https://polyhaven.com/license), sama seperti `dasarlaut2-video/`, tambah plaster, lantai laminat, jubin, konkrit lusuh, venir dan kayu.
+- Perabot imbasan dalam `assets/perabot/`: Poly Haven, nama fail sama dengan nama aset (contoh https://polyhaven.com/a/sofa_02). Dikecilkan dengan `alat/gltf.cjs`.
+- Orang dalam `assets/orang/`: dibina dengan `alat/orang.py` daripada badan, kulit dan pakaian MakeHuman berlesen CC0 (http://www.makehumancommunity.org, pek aset sistem, shirts01, pants01, skirts01). Bukan orang sebenar. Pakaian berlogo tidak digunakan.

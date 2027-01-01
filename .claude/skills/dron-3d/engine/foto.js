@@ -41,7 +41,7 @@ export function foto(tex, { hex = '#ffffff', size = 6, bump = 1, world = false, 
       ${second ? `{ vec3 b2 = vec3(0.); float r2; vec3 c2 = ftPick(ftC, ftN, ${P} / ${second.toFixed(3)} + .37, fw, oN, b2, r2); float k2 = .5; fc = mix(fc, c2, k2) ; fBent = fBent * .7 + b2 * .6; }` : ''}
       diffuseColor.rgb *= fc * ${gain.toFixed(3)}; ${extra}`,
     extraRough: 'roughnessFactor = clamp(roughnessFactor * mix(.75, 1.15, fRough), .05, 1.);',
-    extraNormal: `{ vec3 nb = normalize(oN + fBent * ${(bump * 1.7).toFixed(3)}); vec3 vb = normalize(oM * nb); normal = normalize(${rest.side !== undefined && rest.side !== THREE.FrontSide ? 'gl_FrontFacing ? vb : -vb' : 'vb'}); }` });
+    extraNormal: `{ vec3 nb = normalize(oN + fBent * ${(bump * 1.7).toFixed(3)}); vec3 vb = normalize(oM * nb); normal = normalize(${rest.side !== undefined && rest.side !== THREE.FrontSide ? 'gl_FrontFacing ? vb : -vb' : 'vb'}); } ${rest.extraNormal ?? ''}` });
 }
 
 // ---------------------------------------------------------------- photographed trees

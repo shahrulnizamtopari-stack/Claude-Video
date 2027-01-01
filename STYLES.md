@@ -190,6 +190,8 @@ Contoh: `dasarlaut-video/` (Terowong bawah laut ni, tak dikorek), siap dengan st
 tanah berlapis warna. Kamera dekat dan meluru dari babak ke babak (kabur gerakan, tanpa potongan), nombor besar, sari kata tebal 2 hingga 4 perkataan.
 Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong versi 2".
 
+**Dalam bangunan, ada orang dan perabot sebenar:** `kondo-video/`. Sama gaya belahan sisi, tapi masuk dalam rumah: sofa, katil, dapur dan orang yang nampak betul, air mengalir dalam paip yang dibelah. Sebut "macam video kondo".
+
 ![DRON 3D belahan sisi: terowong](docs/styles/dron3d-belahan.jpg)
 
 **Cara minta:**
