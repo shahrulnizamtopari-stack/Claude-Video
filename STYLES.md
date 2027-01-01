@@ -192,6 +192,8 @@ Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong v
 
 **Dalam bangunan, ada orang dan perabot sebenar:** `kondo-video/`. Sama gaya belahan sisi, tapi masuk dalam rumah: sofa, katil, dapur dan orang yang nampak betul, air mengalir dalam paip yang dibelah. Sebut "macam video kondo".
 
+![DRON 3D dalam bangunan: kondo](docs/styles/dron3d-kondo.jpg)
+
 ![DRON 3D belahan sisi: terowong](docs/styles/dron3d-belahan.jpg)
 
 **Cara minta:**

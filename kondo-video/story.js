@@ -50,7 +50,7 @@ const PERIOD = 1.02, HX = MANDI.x, HY = PH + 2.3, HZ = MANDI.z, TAPAK = PH + 1.5
 const MIN = -1.55;                                                                // the street main is always full
 const naik = (t) => key(t, [[0, 200], [T.follow, 200], [T.follow + 0.02, ROOF + 2], [T.road - 0.15, MIN], [T.press - 0.1, MIN], [T.eight, lv(8) + 2.1], [T.push, lv(8) + 2.1], [T.up, lv(9)], [T.roof + 0.35, ROOF + 6], [T.roof + 0.4, 200]]);
 const turun = (t) => key(t, [[0, -20], [T.road - 0.2, -20], [T.road - 0.15, 200], [T.from - 0.05, 200], [T.from, TB.y0 + 0.2], [T.hard + 0.1, -2], [T.hard + 0.2, -20]]);
-const kotor = (t) => t > T.who && t < T.last + 0.5;
+const kotor = (t) => t > T.who && t < T.last + 0.68;
 function update(t) {
   U.t.value = t; U.naik.value = naik(t); U.turun.value = turun(t); U.merah.value = hump(t, T.eight - 0.25, T.you + 0.9, 0.3) * 0.95;
   U.panas.value = key(t, [[0, 0], [T.self, 0], [T.hard, 1.15], [T.so, 1.15], [T.so + 0.5, 0], [T.weak + 0.5, 0], [T.down + 0.3, 1.15], [T.top, 1.15], [T.top + 0.5, 0]]); U.sejuk.value = key(t, [[0, 999], [T.hold - 0.1, 999], [T.hold - 0.08, INJAP[2]], [T.that + 0.2, -3], [T.top + 0.6, -3], [T.top + 0.62, 999]]);
