@@ -24,6 +24,6 @@ for i,f in enumerate(fs,1):
     for a,b,s in CAP:
         if a<=i<b:
             from PIL import ImageFilter
-            sh=Image.new('L',im.size,0); d=ImageDraw.Draw(sh); xy=(540,1455); d.text((540,1460),s,font=font,anchor='mm',fill=190,stroke_width=3); im.paste((0,0,0),mask=sh.filter(ImageFilter.GaussianBlur(7))); ImageDraw.Draw(im).text(xy,s,font=font,anchor='mm',fill='white')
+            sh=Image.new('L',im.size,0); d=ImageDraw.Draw(sh); cy=1800 if 39<=i<93 else 1490; xy=(540,cy); d.text((540,cy+5),s,font=font,anchor='mm',fill=190,stroke_width=3); im.paste((0,0,0),mask=sh.filter(ImageFilter.GaussianBlur(7))); ImageDraw.Draw(im).text(xy,s,font=font,anchor='mm',fill='white')
     p.stdin.write(im.tobytes())
 p.stdin.close(); assert p.wait()==0
