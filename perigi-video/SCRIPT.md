@@ -1,8 +1,25 @@
 # Perigi Kampung (style TAPI… JADI + humor, page Tahu Dok?)
 
 Status: **skrip menunggu kelulusan.** Idea daripada pengguna. Orang: `orang-v2/`.
-Humor: macam siri "Kalau kena, nok buat guane?" (`anjing-video/`, branch `claude/upbeat-keller-uilqtg`): satu usikan pendek lepas setiap fakta, ejek "kau" terus,
-gambar lawan kata suara, tutup dengan "hantar kat member kau". Draf 1 (lawak perlahan) ditolak pengguna.
+Pengguna pilih **versi tanpa lawak** (draf 1, ayat usikan dibuang). Draf 2 yang lawak disimpan di bawah untuk rujukan sahaja.
+
+## Skrip untuk dirakam (versi dipilih)
+
+> Kalau rumah kau jauh dari sungai, air mungkin ada bawah kaki kau. Kau cuma kena gali.
+> Tapi makin dalam, tanah makin basah. Dindingnya runtuh.
+> Jadi kau susun cincin batu, dari dasar sampai ke atas. Tanah menolak, cincin tu menahan.
+> Tapi air masuk bawa pasir sekali. Keruh, tak boleh diminum.
+> Jadi kau hampar batu kerikil di dasar. Pasir tersangkut, air jernih naik.
+> Tapi air tu jauh di bawah. Setiap timba, berat kau tarik ke atas.
+> Jadi kau pasang takal. Sekarang kau tarik ke bawah, guna berat badan sendiri.
+> Tapi air tumpah keliling perigi, jadi lumpur, lalu mengalir masuk balik.
+> Jadi kau tinggikan bibir perigi, dan buat lantai condong. Air kotor lari ke luar.
+> Tapi bila kemarau, air turun lebih rendah dari dasar perigi kau.
+> Jadi kau gali lagi, masa tanah paling kering. Kalau waktu tu ada air, musim lain pun insya-Allah ada.
+> Akhirnya, setimba air jernih. Dari bawah kaki kau sendiri.
+> Sekarang, kau tahu dok?
+
+# Draf 2 (lawak, tidak dipakai)
 
 ## Untuk dirakam: loghat Ganu (draf 2)
 
@@ -47,4 +64,4 @@ gambar lawan kata suara, tutup dengan "hantar kat member kau". Draf 1 (lawak per
 | Takal: tarik ke bawah guna berat badan | Fizik biasa, tiada sumber dicari |
 | Cincin **batu** di perigi kampung Melayu | **Belum ada sumber khusus** |
 | Ikan puyu dalam perigi makan jentik-jentik | Tiada sumber. **Tidak disebut** |
-| Bahaya: runtuh dan kurang oksigen dalam perigi | Disokong: PMC4371558, nachi.org. Disebut dalam skrip, tanpa lawak |
+| Bahaya: runtuh dan kurang oksigen dalam perigi | Disokong: PMC4371558, nachi.org. Letak dalam kapsyen post |
