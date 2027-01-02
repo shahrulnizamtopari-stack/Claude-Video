@@ -1,0 +1,2 @@
+// node tools/papan.mjs STILLS_DIR OUT_DIR
+import { createRequire } from "node:module"; const { chromium } = createRequire("/")("playwright"); const [d, o] = process.argv.slice(2); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1560, height: 1000 } }); for (const i of [1, 2, 3, 4]) { await p.goto(`file://${d}/papan_${i}.html`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${o}/papan-${i}.jpg`, type: "jpeg", quality: 88, fullPage: true }); } await b.close();
