@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Baloo;font-weight:600;src:url(assets/fonts/baloo-2-latin-600-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(assets/fonts/baloo-2-latin-800-normal.woff2)}
+body{margin:0;background:#2a3488;overflow:hidden;font-family:Baloo;color:#fff}canvas{display:block}
+#o{position:absolute;inset:0}.n{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1}
+.n b{display:block;font-size:62px;font-weight:800}.n span{display:block;font-size:31px;font-weight:600;color:#ffd35c;margin-top:2px}
+</style><div id="c"></div><div id="o"></div>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<script type="module">
+const q = new URLSearchParams(location.search), W = +(q.get("w") || 1920), H = +(q.get("h") || 1080), N = +(q.get("n") || 8);
+try {
+  const { createStage, backdrop } = await import("./assets/stage.js"), C = await import("./assets/cast.js"), { LOOKS } = await import("./assets/looks.js"); await document.fonts.load("800 20px Baloo"); await document.fonts.load("600 20px Baloo");
+  const s = createStage(W, H); document.getElementById("c").append(s.renderer.domElement); const t = performance.now(); const L = LOOKS[q.get("look") || "barisan"]; const c = L(s, C, backdrop); s.render(N, c.center); if (q.get("text") !== "0") document.getElementById("o").innerHTML = (c.labels || []).map(([x, y, a, b]) => `<div class="n" style="left:${x}%;top:${y}%;zoom:${W / 1920}"><b>${a}</b><span>${b}</span></div>`).join("");
+  window.ms = performance.now() - t; window.ready = true;
+} catch (e) { window.err = String(e.stack || e); }
+</script>
