@@ -96,3 +96,7 @@ and show the person alone (still close-ups plus a short walking / working test) 
 - Options (none tried yet): a rigged GLB / FBX model with fingers supplied by the user; a free human base model with fingers, dressed here;
   or rebuilding from more pictures (front, back, both sides, face, hands, feet, same clothes and light).
 - Keep the same man and clothes unless the user says otherwise.
+- Checked in the cloud machine (4 cores, 15 GB, no GPU): **Blender works** (`pip install bpy` in a venv, 428 MB; a 480 px test render took 1.5 s on the CPU).
+  Reachable: Blender's human base meshes (`download.blender.org/demo/asset-bundles/human-base-meshes/`; licence not read yet) and MakeHuman's CC0 `base.obj`.
+  TRELLIS (image to 3D) needs an NVIDIA GPU with 16 GB, UniRig 8 GB: not possible here. The user can run TRELLIS.2 on its Hugging Face page and send the GLB.
+  Plan: GLB from the user for face and clothes → hands and feet from a base mesh → skeleton, skinning and baked textures in Blender → GLB for `man.js`.
