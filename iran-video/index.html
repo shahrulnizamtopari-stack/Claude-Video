@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ms" data-composition-variables='[{"id":"previewScale","type":"number","label":"3D render scale (0.5 for previews)","default":1,"min":0.25,"max":1,"step":0.25}]'>
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/lib/gsap.min.js"></script><script src="assets/lib/topojson-client.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-family:Inter;color:#fff}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.15) 18%,rgba(5,7,11,0) 40%,rgba(5,7,11,0) 65%,rgba(5,7,11,.6) 88%,#05070b 100%)}
+#ov{position:absolute;inset:0}
+.pin{position:absolute;display:none;align-items:center;gap:12px;transform:translate(-13px,-50%)}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 13px),-50%)}
+.pin s{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff;flex:none}
+.pin.hit s{background:#ff2d46;box-shadow:0 0 0 3px #ff2d46,0 0 0 16px rgba(255,45,70,.28),0 0 40px 18px rgba(255,45,70,.5)}
+.pin u{text-decoration:none;font:700 26px/1 Mono;letter-spacing:2px;background:#0b0d12;padding:9px 12px;border-radius:5px;white-space:nowrap}
+.pin.big u{font-size:42px;background:#ff2d46}
+.flag{position:absolute;transform:translate(-50%,-50%);width:92px;height:60px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 8px 20px rgba(0,0,0,.6)}
+.flag svg{width:100%;height:100%;display:block}
+.panel{position:absolute;background:rgba(10,12,17,.94);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.k{font:700 24px/1.3 Mono;letter-spacing:3px;color:#c9d0d8}
+.src{font:700 24px/1.35 Mono;letter-spacing:.5px;color:#9aa3ad}
+.num{font:italic 700 190px/1 Serif;color:#ff2d46}
+.un{font:800 46px/1.15 Inter}
+.cal{position:absolute;width:430px;border-radius:20px;overflow:hidden;background:#fff;color:#111;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.cal .h{background:#2b313b;color:#fff;font:800 36px Inter;padding:14px;letter-spacing:3px}.cal.r .h{background:#d5162e}
+.cal .d{font:800 150px/1 Inter;padding-top:14px;letter-spacing:-6px}.cal .m{font:800 28px Inter;color:#59616c}.cal .q{font:800 36px/1.15 Inter;padding:14px 14px 22px}.cal.r .q{color:#d5162e}
+.title{position:absolute;left:0;right:0;top:200px;text-align:center;font:800 74px/1 Inter;text-shadow:0 8px 30px #000}.title b{display:block;color:#ff2d46;font-size:150px;letter-spacing:-5px;margin:8px 0}
+.stamp{position:absolute;font:800 58px Inter;color:#ff2d46;border:6px solid #ff2d46;padding:10px 24px;border-radius:10px;transform:rotate(-6deg);letter-spacing:1px;background:rgba(10,12,17,.94);white-space:nowrap}
+.opt{position:absolute;width:420px;height:300px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:800 58px Inter;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#tint{opacity:0;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,30,50,0) 35%,rgba(255,30,50,.42) 100%)}
+
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#world,#ui{position:absolute;inset:0}#gl,#fx{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.el{position:absolute;display:none}
+.cal,.panel,.stamp,.opt,.title{display:none}
+.src{color:#b4bcc6}
+#cap{position:absolute;top:1490px;left:60px;right:60px;text-align:center;font:700 50px/1.18 Inter;letter-spacing:-.5px;text-shadow:0 3px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#cap{isolation:isolate}
+#cap span{white-space:pre-wrap}
+#cap::before{content:"";position:absolute;left:-60px;right:-60px;top:-26px;bottom:-26px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.6) 30%,rgba(5,7,11,.6) 70%,rgba(5,7,11,0));z-index:-1}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#dim{position:absolute;inset:0;background:#05070b;opacity:0}
+.half{width:465px;text-align:center}
+#outro{inset:0;background:rgba(5,7,11,.78)}#outro .box{position:absolute;top:640px;left:0;right:0;text-align:center}
+#outro .chev{font:800 170px/1 Inter;letter-spacing:-40px;margin-left:-40px}#outro .nm{font:800 92px Inter;letter-spacing:-1px;margin-top:20px}
+#outro .tg{font:700 24px Mono;letter-spacing:6px;color:#9aa3ad;margin-top:16px}
+#outro .fol{display:inline-flex;align-items:center;gap:22px;margin-top:44px;background:#14171e;border-radius:18px;padding:18px 22px 18px 28px}
+#outro .h{font:800 30px Inter}#outro .btn{font:800 28px Inter;background:#ff2d46;border-radius:10px;padding:14px 28px;min-width:190px}
+#fade{position:absolute;inset:0;background:#05070b;opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="75.95" data-width="1080" data-height="1920" data-fps="30">
+  <div id="world" class="clip" data-start="0" data-duration="75.95" data-track-index="0" data-track-kind="graphics" data-layout-ignore><canvas id="gl" width="1080" height="1920"></canvas></div>
+  <div id="ui" class="clip" data-start="0" data-duration="75.95" data-track-index="1" data-track-kind="graphics" data-layout-ignore>
+    <canvas id="fx" width="1080" height="1920"></canvas><div class="vig"></div><div id="tint"></div><div id="dim"></div>
+    <div id="pins"></div><div id="cards"></div><div id="cap"></div>
+    <div id="outro" class="el"><div class="box"><div class="chev">›››</div><div class="nm">JANGAN TERLEPAS</div><div class="tg">FAKTA DUNIA · DALAM BAHASA KITA</div><div class="fol"><span class="h">Untuk part seterusnya</span><span class="btn" id="fbtn">Follow</span><span class="btn" id="sbtn">Subscribe</span></div></div></div>
+    <div id="flash"></div><div id="fade"></div>
+  </div>
+  <audio id="vo" class="clip" src="assets/voiceover.mp3" data-start="0" data-duration="73" data-track-index="5" data-volume="1"></audio>
+  <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="75.95" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  let resolveWorld; window.__hf.buildReady["world"] = new Promise((r) => (resolveWorld = r));
+</script>
+<script type="module">
+import { createGlobe } from "./assets/globe.js";
+import { DURATION, T, CAPS } from "./assets/story.js";
+const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+const scale = Number(vars.previewScale) || 1, $ = (id) => document.getElementById(id);
+await Promise.all(["700 40px Inter", "800 40px Inter", "700 20px Mono", "italic 700 40px Serif", "700 40px Serif"].map((f) => document.fonts.load(f)));
+const W = 1080, H = 1920, g = await createGlobe($("gl"), { W, H, base: "assets/", scale });
+const topo = await (await fetch("assets/geo/countries-10m.json")).json();
+const C = topojson.feature(topo, topo.objects.countries).features, by = (id) => C.find((c) => +c.id === id);
+const IR = by(364), IL = by(376), US = by(840);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2), eout = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eback = (x) => { x = clamp(x); return 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = 0.3, fo = 0.3) => clamp((t - a) / fi) * (1 - clamp((t - b) / fo));
+
+// ---------- globe layers ----------
+const bl = (name, z, R, w, a) => { const L = g.layer(name, z, R), c = L.ctx; c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = w; c.lineJoin = "round"; for (const f of C) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; return L; };
+const bW = bl("bw", 0, { lon0: -180, lon1: 180, lat0: -60, lat1: 80, ppd: 12 }, 1, .35), bR = bl("br", 1, { lon0: 25, lon1: 75, lat0: 8, lat1: 48, ppd: 80 }, 2, .4);
+function fill(name, f, R, paint, z, w = 4, edge = "#fff") { const L = g.layer(name, z, R), c = L.ctx; c.save(); L.path(f.geometry); c.clip("evenodd"); paint(c, L); c.restore(); c.strokeStyle = edge; c.lineWidth = w; L.path(f.geometry); c.stroke(); L.tex.needsUpdate = true; }
+const RI = { lon0: 43, lon1: 64, lat0: 24, lat1: 41, ppd: 130 };
+const redIran = (a = .5) => fill("iran", IR, RI, (c, L) => { c.fillStyle = `rgba(190,18,40,${a})`; c.fillRect(0, 0, L.OW, L.OH); c.fillStyle = "rgba(60,0,8,.28)"; for (let y = 0; y < L.OH; y += 12) c.fillRect(0, y, L.OW, 5); }, 2, 6, "#ff3d55");
+const flagIran = () => fill("iranf", IR, RI, (c, L) => { const y0 = L.oy(39.8), y1 = L.oy(25), h = (y1 - y0) / 3; ["rgba(35,159,64,.66)", "rgba(255,255,255,.66)", "rgba(218,0,0,.66)"].forEach((q, i) => { c.fillStyle = q; c.fillRect(0, y0 + i * h, L.OW, h + 1); }); }, 2, 5);
+const blueIL = () => fill("il", IL, { lon0: 33.5, lon1: 36.5, lat0: 29, lat1: 34, ppd: 200 }, (c, L) => { c.fillStyle = "rgba(40,110,230,.7)"; c.fillRect(0, 0, L.OW, L.OH); }, 3, 4);
+const flagUS = () => fill("us", US, { lon0: -126, lon1: -66, lat0: 24, lat1: 50, ppd: 40 }, (c, L) => { const h = L.OH / 13; for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? "rgba(255,255,255,.62)" : "rgba(178,34,52,.72)"; c.fillRect(0, i * h, L.OW, h + 1); }
+  c.fillStyle = "rgba(60,59,110,.9)"; c.fillRect(0, 0, L.OW * .42, h * 7); c.fillStyle = "#fff"; for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) { c.beginPath(); c.arc(L.OW * .42 * ((k + (r % 2 ? 1 : .5)) / 6), h * 7 * (r + .6) / 9, 9, 0, 7); c.fill(); } }, 2, 3);
+
+redIran(.5); flagIran(); blueIL(); flagUS();
+const Lr = g.layers.iran, Lf = g.layers.iranf, Li = g.layers.il, Lu = g.layers.us;
+const CITY = { tehran: [35.69, 51.39], mashhad: [36.30, 59.61], isfahan: [32.65, 51.67], tabriz: [38.08, 46.29], telaviv: [32.08, 34.78], ahvaz: [31.32, 48.68] }, HZ = [26.57, 56.25];
+const measure = g.ribbon([[34.78, 32.08], [59.61, 36.30]], { color: 0xffffff, width: 3.2, dash: 26, seg: 60 });
+// smooth shipping lane (Catmull-Rom through the strait)
+const LP = [[50.4, 27.9], [51.9, 26.9], [53.6, 26.05], [55.2, 26.1], [56.15, 26.55], [56.7, 26.2], [57.1, 25.4], [58.6, 24.8], [60.5, 24.3]];
+const cr = (a, b, c, d, u) => .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
+const LANE = []; for (let i = 0; i < LP.length - 1; i++) for (let k = 0; k < 12; k++) { const q = [-1, 0, 1, 2].map((o) => LP[clamp(i + o, 0, LP.length - 1)]), u = k / 12; LANE.push([0, 1].map((x) => cr(q[0][x], q[1][x], q[2][x], q[3][x], u))); }
+const lane = g.ribbon(LANE, { color: 0xffcf4a, width: 3.4, dash: 34, seg: 2 });
+
+// ---------- beats and camera ----------
+const B = [0, T.amerika - .25, T.lebih - .15, T.menurut - .2, T.kenapa2 - .15, T.skrg - .15, T.kenapa3 - .15, T.jadi - .15, T.korang - .45, T.end_vo + .4];
+const K = [[0, 32, 53.5, 2.6, 0, 0], [1.2, 32, 53.5, 1.8, 0, 0], [B[1], 32, 53.5, 1.7, 0, 0], [B[1] + .8, 33, 53.3, 1.0, 0, .03], [T.pelik, 33, 53.5, .98, 0, .03],
+  [T.mashhad + .3, 34.6, 56.6, .78, 0, .05], [B[2], 34.6, 56.6, .76, 0, .05], [B[2] + 1.0, 32.5, 47.2, 1.55, 0, 0], [B[3], 32.6, 47.6, 1.5, 0, 0], [B[3] + 1.1, 35.6, 59.2, .55, 0, .13], [B[4], 35.7, 59.3, .48, 0, .13],
+  [B[4] + 1.1, 32.6, 53.6, 1.05, 0, .2], [B[5], 32.6, 53.6, 1.0, 0, .2], [B[5] + .8, 46, -15, 4.2, 0, .1], [B[5] + 1.8, 38, -95, 2.5, 0, .17], [B[6], 38, -94, 2.4, 0, .17],
+  [B[6] + .7, 42, -15, 4.2, 0, .1], [Math.max(B[6] + 1.6, T.selat - .1), 26.3, 55.9, .42, 0, .17], [B[7], 26.3, 56, .36, 0, .17], [B[7] + 1, 31, 53, 2.1, 0, 0], [B[8], 31, 54, 2.0, 0, 0], [B[8] + .9, 32, 53.5, 1.6, 0, .17], [DURATION, 32, 53.5, 1.8, 0, .17]];
+const ZP = [[T.bom, -.14, .5], [T.tehran, -.06, .2], [T.isfahan, -.06, .2], [T.mashhad, -.1, .5], [T.kenapa, .08, .4], [T.mojtaba, -.1, .5], [T.terbunuh, -.08, .4], [T.disahkan, -.12, .5], [T.nuklear, -.1, .4], [T.cnn, .08, .4], [T.demokrat, -.1, .5], [T.kebetulan, -.08, .3], [T.bukti, .08, .4],
+  [T.hormuz, -.14, .5], [T.perlima, .08, .4], [T.sembilan, -.1, .5], [T.tentu, -.1, .4], [T.belas, -.12, .5], [T.masa, -.08, .4]];
+const zoomMod = (t) => { let m = 0; for (const [a, amt, hold] of ZP) { const x = t - a + .08; if (x > 0 && x < hold + 1.6) m += amt * ease(clamp(x / .3)) * (1 - ease(clamp((x - .3 - hold) / 1.3))); } return (1 + m) * (1 - .025 * Math.sin(t * .9)); };
+function cam(t) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], u = ease(clamp((t - a[0]) / (b[0] - a[0]))), L = (k) => a[k] + (b[k] - a[k]) * u;
+  return { lat: L(1), lon: L(2), dist: Math.exp(Math.log(a[3]) + (Math.log(b[3]) - Math.log(a[3])) * u) * zoomMod(t), tilt: 0, yShift: L(5) }; }
+
+// ---------- html ----------
+const mk = (p, cls, css, html) => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; $(p).appendChild(e); return e; };
+const isl = `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 2.5h30M0 17.5h30" stroke="#0038b8" stroke-width="2.6"/><path d="M15 6l3.5 6h-7zM15 14l-3.5-6h7z" fill="none" stroke="#0038b8" stroke-width=".9"/></svg>`;
+const P = (ll, txt, cls, a, b) => ({ ll, a, b, el: mk("pins", "pin " + cls, "", `<s></s><u>${txt}</u>`), l: cls.includes("l") && / l$/.test(cls) });
+const PINS = [P(CITY.tehran, "TEHRAN", "hit", T.tehran - .1, B[2]), P(CITY.isfahan, "ISFAHAN", "hit", T.isfahan - .1, B[2]), P(CITY.tabriz, "TABRIZ", "hit", T.serentak - .3, T.pelik), P(CITY.ahvaz, "AHVAZ", "hit", T.serentak, T.pelik),
+  P(CITY.mashhad, "MASHHAD", "hit big l", T.mashhad - .1, B[2]), P(CITY.mashhad, "MASHHAD", "hit l", B[2] + .9, B[3]), P(CITY.mashhad, "MASHHAD", "hit big", B[3] + .6, B[4]), P(HZ, "SELAT HORMUZ", "hit big l", T.selat, B[7])];
+const flIL = mk("pins", "el", "", `<div class="flag" style="left:0;top:-70px">${isl}</div><div style="position:absolute;transform:translate(-50%,24px);font:700 26px/1 Mono;letter-spacing:2px;background:#0b0d12;padding:9px 12px;border-radius:5px">ISRAEL</div>`);
+const card = (cls, css, html) => mk("cards", cls, css, html);
+// 1
+const title = card("title", "", `KENAPA IRAN<b>DISERANG</b>LAGI SEKARANG?`);
+const cal1 = card("cal", "left:85px;top:840px", `<div class="h">KHAMIS</div><div class="d">31</div><div class="m">DISEMBER</div><div class="q">“Belum buat keputusan”</div>`);
+const cal2 = card("cal r", "left:565px;top:880px", `<div class="h">JUMAAT</div><div class="d">1</div><div class="m">JANUARI</div><div class="q">BOM JATUH<br>DI IRAN</div>`);
+const s1 = card("el src", "top:1395px;left:270px;width:540px;text-align:center;background:rgba(10,12,17,.9);color:#fff;border-radius:8px;padding:10px", "WAKTU AMERIKA · SUMBER: AXIOS");
+// 2
+const c2 = card("panel", "left:130px;width:820px;top:1210px;padding:26px 30px;text-align:center", `<div class="un">SERANGAN SERENTAK</div><div class="src" style="margin-top:8px">ANTARA BANDAR YANG DILAPORKAN DISERANG<br>SUMBER: MEDIA IRAN</div>`);
+// 3
+const c3 = card("panel", "left:110px;width:860px;top:1050px;padding:30px;text-align:center", `<div class="k">ISRAEL KE MASHHAD</div><div class="num">0</div><div class="un">KILOMETER</div><div class="src" style="margin-top:12px">ANGGARAN JARAK LURUS · BUKAN LALUAN PESAWAT</div>`), n3 = c3.querySelector(".num");
+// 4
+const c4 = card("panel", "left:90px;width:900px;top:850px;padding:36px;gap:34px;align-items:center", `<svg width="230" height="270" viewBox="0 0 230 270" style="flex:none"><rect width="230" height="270" rx="14" fill="#232a34"/><circle cx="115" cy="105" r="52" fill="#05070b"/><path d="M15 270c0-76 44-108 100-108s100 32 100 108z" fill="#05070b"/><text x="115" y="130" text-anchor="middle" font-family="Serif" font-style="italic" font-weight="700" font-size="80" fill="#ff2d46">?</text></svg>
+ <div><div class="k" style="color:#ffcf4a;letter-spacing:2px">SASARAN · MENURUT AXIOS</div><div style="font:800 62px/1.05 Inter;margin:14px 0">MOJTABA KHAMENEI</div><div class="src" style="color:#fff">PEMIMPIN TERTINGGI IRAN</div><div class="src dad" style="margin-top:12px;color:#ff8a98">BAPANYA, ALI KHAMENEI,<br>TERBUNUH 28 FEB 2026</div></div>`), dad = c4.querySelector(".dad");
+const st4 = card("stamp", "left:130px;top:1250px", "NASIB: BELUM DISAHKAN");
+// 5
+const half = (x, hd, col, t, sub) => card("panel", `left:${x}px;width:465px;top:850px;height:470px;overflow:hidden`, `<div style="background:${col};padding:20px 24px;font:800 42px Inter">${hd}</div><div style="padding:28px 24px"><div style="font:800 44px/1.22 Inter">${t}</div><div class="src" style="position:absolute;left:24px;right:20px;bottom:24px">${sub}</div></div>`);
+const c5a = half(60, "TRUMP KATA", "#d5162e", `Iran bangunkan senjata kimia<br><span class="nk" style="color:#ff6b7c">+ kejar semula nuklear</span>`, "TRUTH SOCIAL · 1 JAN"), nk = c5a.querySelector(".nk");
+const c5b = half(555, "SUMBER CNN", "#2b5fd0", `Tiada ancaman kimia <span style="color:#8db4ff">yang terdekat</span> dikesan`, "TENTANG PERISIKAN AMERIKA");
+// 6
+const c6 = card("panel", "left:80px;width:920px;top:870px;padding:38px 40px 42px", `<div class="k" style="text-align:center">TENGOK KALENDAR</div><div style="position:relative;display:flex;justify-content:space-between;margin-top:34px"><div class="ln6" style="position:absolute;left:170px;right:170px;top:54px;height:8px;background:linear-gradient(90deg,#ff2d46,#4b86ff);transform-origin:0 50%"></div>
+ ${[["1 JAN", "#ff2d46", "SERANGAN<br>BERMULA"], ["3 JAN", "#2b6cf0", "DEMOKRAT AMBIL<br>ALIH KONGRES"]].map(([d, c, t]) => `<div class="d6" style="width:340px;text-align:center;position:relative"><div style="display:inline-block;background:${c};border-radius:16px;padding:20px 30px;font:800 62px Inter">${d}</div><div style="font:800 32px/1.25 Inter;margin-top:20px">${t}</div></div>`).join("")}
+ <div class="g6" style="position:absolute;left:0;right:0;top:28px;text-align:center"><span style="display:inline-block;font:800 40px Inter;background:#ffcf4a;color:#111;padding:8px 18px;border-radius:10px">2 HARI</span></div></div>`), d6 = c6.querySelectorAll(".d6"), ln6 = c6.querySelector(".ln6"), g6 = c6.querySelector(".g6");
+const Y = "color:#ffcf4a;border-color:#ffcf4a;left:0;right:0;margin:auto;width:max-content;top:1300px;", s6 = [card("stamp", Y, "KEBETULAN?"), card("stamp", Y, "PELUANG TERAKHIR?"), card("stamp", Y + "color:#fff;border-color:#fff", "BELUM ADA BUKTI")];
+// 7
+const c7a = card("panel half", "left:60px;top:900px;height:480px;padding:30px", `<div class="k">MINYAK DUNIA</div><svg width="250" height="250" viewBox="0 0 42 42" style="margin:14px 0 8px"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#333b47" stroke-width="7"/><circle class="arc" cx="21" cy="21" r="15.9" fill="none" stroke="#ff2d46" stroke-width="7" stroke-dasharray="0 100" stroke-dashoffset="25"/><text x="21" y="24.5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="10" fill="#fff">1/5</text></svg><div class="src">SETARA PENGGUNAAN<br>DUNIA, 2024 · EIA</div>`), arc = c7a.querySelector(".arc");
+const c7b = card("panel half", "left:555px;top:900px;height:480px;padding:30px", `<div class="k">MINYAK BRENT</div><div class="num" style="font-size:180px;margin:36px 0 8px">?</div><div class="un" style="color:#ff6b7c">▲ 7% SEHARI</div><div class="src" style="margin-top:20px">31 DIS, SEBELUM<br>SERANGAN · CNBC</div>`), n7 = c7b.querySelector(".num");
+// 8
+const t8 = card("title", "top:250px;font-size:64px", `PERANG = EMAS NAIK?<b style="color:#ffcf4a;font-size:120px">BELUM TENTU</b>`), t8b = t8.querySelector("b");
+const c8 = card("panel", "left:80px;width:920px;top:640px;padding:36px 40px;height:720px", `<div class="k" style="color:#ffcf4a">EMAS · MAC 2026 (SEBULAN)</div><div class="num" style="margin-top:14px">0%</div>
+ <svg width="840" height="340" viewBox="0 0 840 340" style="margin-top:22px;overflow:visible"><path d="M30 50H780" stroke="#56606d" stroke-width="3" stroke-dasharray="10 10"/><path class="gl8" d="M40 50L760 265" stroke="#ff2d46" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="0 2"/><g class="bar8"><path d="M-52 22L-34 -22H34L52 22Z" fill="#ffcf4a"/><path d="M-34 -22L-26 -34H42L34 -22Z" fill="#ffe9a3"/><path d="M34 -22L42 -34L60 10L52 22Z" fill="#c98e12"/><text y="12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#7a5200">EMAS</text></g><g font-family="Inter" font-weight="800" font-size="30" fill="#fff"><text x="110" y="24">AWAL MAC</text><text class="e8" x="800" y="336" text-anchor="end">US$4,608 · AKHIR MAC</text></g></svg>
+ <div class="src" style="margin-top:14px">GRAFIK ARAH SAHAJA · WORLD GOLD COUNCIL</div>`), n8 = c8.querySelector(".num"), gl8 = c8.querySelector(".gl8"), bar8 = c8.querySelector(".bar8"), e8 = c8.querySelector(".e8");
+// 9
+const t9 = card("title", "top:210px;font-size:66px", "KENAPA SEKARANG?");
+const oA = card("opt", "left:100px;top:930px;background:#b3121f", `<svg width="120" height="110" viewBox="0 0 120 110"><path d="M60 6l56 98H4z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M60 42v30M60 84v6" stroke="#fff" stroke-width="10"/></svg>ANCAMAN`);
+const oB = card("opt", "left:560px;top:930px;background:#2b5fd0", `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10"/><path class="hand" d="M60 62V26" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 62l20 12" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>MASA`), hand = oB.querySelector(".hand");
+const kom = card("el", "left:0;right:0;text-align:center;font:800 64px Inter;color:#ffcf4a;letter-spacing:3px;text-shadow:0 4px 18px #000", "KOMEN ↓");
+
+// every card: fade window + transform-only entrance
+const on = (el, t, a, b, disp, tf) => { const k = win(t, a, b, .16, .22); if (k <= 0) { el.style.display = "none"; return false; } el.style.display = disp; el.style.opacity = k; el.style.transform = tf((t - a)); return true; };
+const rise = (x) => `translateY(${70 * (1 - eout(x / .4))}px)`, slam = (r, big = 1.9) => (x) => `rotate(${r}deg) scale(${big - (big - 1) * clamp(eback(x / .35), 0, 1.1)})`, drop = (r) => (x) => `translateY(${-900 * (1 - clamp(eback(x / .5), 0, 1.05))}px) rotate(${r}deg)`;
+const side = (d) => (x) => `translateX(${d * 700 * (1 - eout(x / .45))}px)`, popS = (r) => (x) => `scale(${.4 + .6 * eback(x / .4)}) rotate(${r * Math.sin(x * 3)}deg)`;
+const capEl = $("cap"), capSpans = CAPS.map((c) => c.w.map((w, i) => { const s = document.createElement("span"); s.textContent = w.t + (i < c.w.length - 1 ? " " : ""); return s; }));
+const fx = $("fx").getContext("2d");
+function ring(ll, t, a, every, R, col = "255,45,70") { const p = g.project(...ll); if (!p.visible || t < a) return; const x = (t - a) % every / every;
+  for (const o of [0, .5]) { const u = (x + o) % 1; if (t - a < o * every) continue; fx.beginPath(); fx.arc(p.x, p.y, 12 + R * u, 0, 7); fx.strokeStyle = `rgba(${col},${.75 * (1 - u)})`; fx.lineWidth = 7 * (1 - u) + 1; fx.stroke(); } }
+function blast(ll, t, a, R = 190) { const x = t - a; if (x < 0 || x > 1.1) return; const p = g.project(...ll); if (!p.visible) return; const u = eout(x / 1.1), r = 20 + R * u, q = fx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+  q.addColorStop(0, `rgba(255,255,235,${1 - u})`); q.addColorStop(.3, `rgba(255,190,70,${.9 * (1 - u)})`); q.addColorStop(.7, `rgba(255,60,40,${.45 * (1 - u)})`); q.addColorStop(1, "rgba(255,30,40,0)"); fx.fillStyle = q; fx.beginPath(); fx.arc(p.x, p.y, r, 0, 7); fx.fill(); }
+function tanker(p, ang, s) { fx.save(); fx.translate(p.x, p.y); fx.rotate(ang); fx.scale(s, s); fx.shadowColor = "rgba(0,0,0,.6)"; fx.shadowBlur = 10; fx.fillStyle = "#b3261e"; fx.beginPath(); fx.moveTo(-46, -13); fx.lineTo(34, -13); fx.quadraticCurveTo(52, 0, 34, 13); fx.lineTo(-46, 13); fx.closePath(); fx.fill(); fx.shadowBlur = 0; fx.fillStyle = "#e9dcc5"; fx.fillRect(-24, -8, 52, 16); fx.fillStyle = "#fff"; fx.fillRect(-43, -11, 15, 22); fx.strokeStyle = "#7c5a3a"; fx.lineWidth = 2; fx.beginPath(); fx.moveTo(-24, 0); fx.lineTo(28, 0); fx.stroke(); fx.restore(); }
+
+function renderAt(t) {
+  const v = cam(t); g.setView(v);
+  const kick = (a, amp, k = 6) => (t > a ? amp * Math.exp(-k * (t - a)) : 0), sh = kick(T.bom, 22, 4) + kick(T.mashhad, 9) + kick(T.disahkan, 10) + kick(T.belas, 8) + kick(T.demokrat, 6) + kick(T.terbunuh, 7);
+  $("gl").style.transform = sh > .02 ? `scale(${1 + .03 * clamp(sh / 6)}) translate(${sh * Math.sin(t * 90)}px,${sh * Math.cos(t * 77)}px)` : "";
+  const reg = clamp((2.9 - v.dist) / .6) * (v.lon > 0 ? 1 : 0); bR.mesh.material.opacity = reg; bW.mesh.material.opacity = 1 - reg;
+  const fl = Math.max(win(t, B[4], B[5] + .5, .7, .4), win(t, B[8], DURATION, .6, .3));
+  Lf.mesh.material.opacity = fl; Lr.mesh.material.opacity = (1 - fl) * (t < T.bom ? .55 : .95 + .05 * Math.sin(t * 5)) * (1 - .6 * win(t, B[7], B[8], .6, .4)) * (1 - .35 * win(t, B[6], B[7]));
+  Li.mesh.material.opacity = win(t, B[2], B[3] + .4); Lu.mesh.material.opacity = win(t, B[5] + .3, B[6] + .6, .6, .5);
+  measure.u.op.value = win(t, B[2] + .3, B[3]); measure.u.prog.value = ease(clamp((t - B[2] - .5) / 1.3));
+  lane.u.op.value = win(t, T.selat - .1, B[7]); lane.u.off.value = t * 1.1;
+  g.render();
+  // fx
+  fx.clearRect(0, 0, W, H);
+  if (t < B[1] + .2) { blast(CITY.tehran, t, T.bom, 300); blast(CITY.isfahan, t, T.bom + .22, 220); blast(CITY.mashhad, t, T.bom + .4, 220); blast(CITY.tabriz, t, T.bom + .55, 180); blast(CITY.ahvaz, t, T.bom + .3, 180); }
+  for (const p of PINS.slice(0, 5)) { blast(p.ll, t, p.a, p.ll === CITY.mashhad ? 280 : 170); }
+  for (const p of PINS) if (t > p.a && t < p.b) ring(p.ll, t, p.a + .2, 1.6, p.el.classList.contains("big") ? 120 : 70);
+  const kl = win(t, T.selat - .1, B[7]); if (kl > 0) { fx.globalAlpha = kl; for (let i = 0; i < 4; i++) { const q = ((t * .045 + i * .25) % 1) * (LANE.length - 3), j = Math.floor(q), A = LANE[j], Bb = LANE[j + 1], f = q - j, p = g.project(A[1] + (Bb[1] - A[1]) * f, A[0] + (Bb[0] - A[0]) * f), p2 = g.project(LANE[j + 2][1], LANE[j + 2][0]), p1 = g.project(A[1], A[0]); tanker(p, Math.atan2(p2.y - p1.y, p2.x - p1.x), 1.25); } fx.globalAlpha = 1; }
+  for (const p of PINS) { const k = win(t, p.a, p.b, .12, .2); if (k <= 0) { p.el.style.display = "none"; continue; } const s = g.project(...p.ll); p.el.style.display = "flex"; p.el.style.opacity = k; p.el.style.left = s.x + "px"; p.el.style.top = s.y + "px"; p.el.style.transformOrigin = p.l ? "100% 50%" : "0 50%"; p.el.style.transform = `translate(${p.l ? "calc(-100% + 13px)" : "-13px"},-50%) scale(${.5 + .5 * eback((t - p.a) / .3)})`; }
+  { const k = win(t, B[2] + .3, B[3]); flIL.style.display = k > 0 ? "block" : "none"; flIL.style.opacity = k; const s = g.project(...CITY.telaviv); flIL.style.left = s.x + "px"; flIL.style.top = s.y + "px"; }
+  // cards
+  on(title, t, -1, B[1] - .1, "block", () => `scale(${1 + .04 * Math.sin(t * 1.4) + .1 * Math.exp(-5 * Math.max(0, t - T.bom)) * (t > T.bom)})`);
+  on(cal1, t, T.khamis - .05, B[1] - .1, "block", drop(-3)); on(cal2, t, T.jumaat - .1, B[1] - .1, "block", drop(3)); on(s1, t, .6, B[1] - .1, "block", rise);
+  cal2.querySelector(".q").style.opacity = clamp((t - T.bom + .1) / .15);
+  on(c2, t, T.serentak - .2, B[2], "block", rise);
+  if (on(c3, t, B[2] + .2, B[3], "block", rise)) n3.textContent = (Math.round(2300 * eout((t - B[2] - .4) / 1.3) / 10) * 10).toLocaleString("en-US");
+  if (on(c4, t, T.mojtaba - .4, B[4], "flex", rise)) dad.style.opacity = clamp((t - T.bapanya + .1) / .25);
+  on(st4, t, T.belum2 - .05, B[4], "block", slam(-5));
+  if (on(c5a, t, T.trump2 - .2, B[5], "block", side(-1))) nk.style.opacity = clamp((t - T.nuklear + .7) / .25);
+  on(c5b, t, T.tapi2 - .05, B[5], "block", side(1));
+  if (on(c6, t, T.kalendar - .2, B[6], "block", rise)) { d6[1].style.opacity = clamp((t - T.tiga + .1) / .15); d6[1].style.transform = `scale(${1.5 - .5 * eback((t - T.tiga + .1) / .35)})`; ln6.style.transform = `scaleX(${ease(clamp((t - T.tiga + .3) / .5))})`; g6.style.opacity = clamp((t - T.demokrat - .1) / .2); }
+  on(s6[0], t, T.kebetulan - .05, T.peluang - .45, "block", slam(-5)); on(s6[1], t, T.peluang - .15, T.bukti - .75, "block", slam(-5)); on(s6[2], t, T.bukti - .45, B[6], "block", slam(0));
+  if (on(c7a, t, T.perlima - 2.2, B[7], "block", side(-1))) arc.setAttribute("stroke-dasharray", `${20 * eout((t - T.perlima + .3) / .8)} ${100 - 20 * eout((t - T.perlima + .3) / .8)}`);
+  if (on(c7b, t, T.sebelum2 - .05, B[7], "block", side(1))) { n7.textContent = t < T.sembilan - 1 ? "?" : "$" + Math.round(90 * eout((t - T.sembilan + 1) / 1.1)); c7b.querySelector(".un").style.opacity = clamp((t - T.sembilan) / .3); }
+  if (on(t8, t, B[7] + .05, B[8], "block", rise)) { t8b.style.opacity = clamp((t - T.tentu + .35) / .12); t8b.style.transform = `scale(${1.6 - .6 * clamp(eback((t - T.tentu + .35) / .35), 0, 1.1)})`; }
+  if (on(c8, t, T.mac - .2, B[8], "block", rise)) { const u = ease(clamp((t - T.jatuh2 + .5) / 1.5)); n8.textContent = u < .02 ? "0%" : "−" + Math.round(12 * u) + "%"; gl8.setAttribute("stroke-dasharray", `${Math.max(.001, u)} 2`); bar8.setAttribute("transform", `translate(${40 + 720 * u},${50 + 215 * u}) rotate(${16 * Math.sin(Math.PI * u)})`); e8.style.opacity = clamp((u - .9) * 10); }
+  on(t9, t, B[8] + .1, B[9], "block", rise); on(oA, t, T.ancaman2 - .2, B[9], "flex", popS(2)); on(oB, t, T.masa - .2, B[9], "flex", popS(-2)); hand.setAttribute("transform", `rotate(${t * 90} 60 62)`);
+  on(kom, t, T.komen - .1, B[9], "block", () => ""); kom.style.top = 1300 - 14 * Math.abs(Math.sin(t * 5)) + "px";
+  $("dim").style.opacity = .62 * win(t, B[7], B[8], .5, .4);
+  $("tint").style.opacity = Math.max(win(t, T.bom, B[1] + .3, .08, .6), .7 * win(t, T.mashhad, T.mashhad + .5, .1, .5), .7 * win(t, T.terbunuh, T.terbunuh + .6, .1, .5), .6 * win(t, T.disahkan, T.disahkan + .4, .1, .4));
+  $("flash").style.opacity = t > T.bom ? .8 * Math.exp(-9 * (t - T.bom)) : 0;
+  // captions
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i].a && t < CAPS[i].b) ci = i;
+  if (ci < 0 || t > B[9]) capEl.style.display = "none"; else { capEl.style.display = "block"; if (capEl.dataset.i != ci) { capEl.replaceChildren(...capSpans[ci]); capEl.dataset.i = ci; } CAPS[ci].w.forEach((w, j) => { capSpans[ci][j].style.color = t >= w.at - .03 ? (w.k ? "#ff4257" : "#fff") : "rgba(255,255,255,.4)"; }); }
+  const ok = win(t, B[9], DURATION + 1, .4, .1), o = $("outro"); o.style.display = ok > 0 ? "block" : "none"; o.style.opacity = ok; o.firstElementChild.style.transform = `translateY(${40 * (1 - eout((t - B[9]) / .5))}px)`;
+  for (const [id, a, x, y] of [["fbtn", 1.2, "Follow", "Following"], ["sbtn", 1.7, "Subscribe", "Subscribed"]]) { const f = t > B[9] + a; $(id).textContent = f ? y : x; $(id).style.background = f ? "#2a2f38" : "#ff2d46"; }
+  $("fade").style.opacity = clamp((t - (DURATION - .45)) / .4);
+}
+window.__renderAt = renderAt;
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DURATION }, 0); window.__timelines["main"] = tl;
+renderAt(0); resolveWorld();
+</script></body></html>
