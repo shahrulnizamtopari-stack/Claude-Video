@@ -1,6 +1,6 @@
 # Duit Dadah Masuk Politik? (kes Devid Udin / TUDM)
 Style: KAD BERITA + set 3D sendiri (`assets/room.js`). Teks, masa dan syot: `tools/build_story.py` → `assets/story.js`, `assets/words.js`.
-Masa sekarang anggaran. Bila VO siap: transkripsi → `assets/transcript_words.json` (143 perkataan, sama urutan) → jalankan `tools/build_story.py`.
+Masa sekarang anggaran. Bila VO siap: transkripsi → `assets/transcript_words.json` (162 perkataan, sama urutan) → jalankan `tools/build_story.py`.
 
 ## Skrip VO
 > Dadah didakwa diseludup guna aset tentera. Sekarang, polis siasat: ada tak duitnya masuk ke politik?
@@ -13,7 +13,9 @@ Masa sekarang anggaran. Bila VO siap: transkripsi → `assets/transcript_words.j
 >
 > Kenapa timbul politik? Satu transkrip tular, didakwa perbualan dia dengan penyiasat Indonesia. Tapi kesahihannya belum disahkan. Polis kini siasat kemungkinan dana politik. Tapi setakat ini, tiada parti, dan tiada penerima, yang dinamakan.
 >
-> Siasatan bukan sabitan. Kalau betul ada duit dadah dalam politik, siapa patut jawab? A, individu. Atau B, parti sekali? Komen.
+> Tapi ini bukan main-main. Aset berkaitan boleh dibekukan. Dan kalau terbukti ada parti terlibat, pendaftarannya boleh dibatalkan. Parti itu boleh diharamkan. Atau dibubarkan.
+>
+> Sebab di hujung setiap kilo dadah, ada anak orang yang hancur. Jadi, siapa patut jawab? Komen.
 
 ## Semakan fakta (2 Jan 2027). Semak semula sebelum post.
 | Dakwaan | Status | Sumber |
@@ -27,6 +29,11 @@ Masa sekarang anggaran. Bila VO siap: transkripsi → `assets/transcript_words.j
 | Parti Harapan Rakyat Sabah: permohonan belum diluluskan | ✅ | The Star 9 Dis (FMT 8 Dis petik "tidak pernah sertai") |
 | Transkrip tular | belum disahkan | Malaysiakini 2 Jan |
 | Polis siasat kemungkinan dana politik; tiada penerima dinamakan | ✅ | Malay Mail / Newswav, Utusan Melayu+ 2 Jan |
+| Aset boleh dibekukan | ✅ Seksyen 44 AMLA: semasa siasatan, atas syak munasabah (polis belum umum guna seksyen ini) | ICJ / BNM, teks Akta 613 |
+| Pendaftaran parti boleh dibatalkan | ✅ bersyarat. Seksyen 13(1)(c)(ii): digunakan untuk tujuan menyalahi undang-undang; notis 30 hari dulu. 18A: terpakai kepada parti politik | Akta Pertubuhan 1966 (Akta 832), teks penuh |
+| Boleh diharamkan | ✅ bersyarat. Seksyen 5: perintah Menteri, pendaftaran terbatal serta-merta | sama |
+
+"Kalau terbukti" mesti kekal dalam VO dan pada skrin. Jangan letak nama atau logo parti pada babak 14 hingga 17.
 
 Tiada laporan Devid sudah didakwa, jadi jangan guna "dalang", "raja dadah" atau "penyeludup". Figura 3D tanpa muka; tiada foto Devid. Isi transkrip tidak dipaparkan.
 

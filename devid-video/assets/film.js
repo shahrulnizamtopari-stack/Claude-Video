@@ -90,18 +90,23 @@ const phone=i=>el(`<div class="abs p3 phone" style="left:340px;top:255px"><div c
 }
 { shake(K[12][1]+.05,.9); burst(K[12][1]+.05,800,520,36); } // 12 board (3D)
 { [0,1].forEach(j=>shake(K[13][j]+.03,.5)); } // 13 empty chairs (3D)
-{ // 14 investigation is not conviction: two plates and a red "not equal"
-  const mk=(x,n,sb,c)=>el(`<div class="abs p3" style="left:${x}px;top:400px;width:380px;height:330px;background:rgba(5,14,24,.9);border:6px solid ${c};border-radius:26px;text-align:center"><div style="font:700 90px/120px Barlow;margin-top:78px">${n}</div><div style="font:600 27px/40px Mont;color:#c5d0da">${sb}</div></div>`,H(14));
-  const a=mk(75,"SIASATAN","polis cari bukti","#ffc533"),b=mk(625,"SABITAN","mahkamah putuskan","#f1f5f8"); from(a,[{x:-520,rotationY:40},{x:0,rotationY:8}],.5,A(14)+.05); from(b,[{x:520,rotationY:-40},{x:0,rotationY:-8}],.5,K[14][1]-.3);
-  const e=el(`<div class="abs" style="left:465px;top:480px;width:150px;height:170px;border-radius:50%;text-align:center;font:700 210px/160px Barlow;color:#ff4530">\u2260</div>`,H(14)); tl.set(e,{opacity:0},0); tl.fromTo(e,{opacity:0,scale:2.6},{opacity:1,scale:1,duration:.17,ease:"power4.in",immediateRender:false},K[14][1]-.05); shake(K[14][1]+.12,1.2); burst(K[14][1]+.12,540,565,50);
+{ // 14 money freezes (3D)
+  shake(K[14][1]+.05,1.2); burst(K[14][1]+.05,540,560,60); tl.set("#flash",{opacity:.35},K[14][1]+.03).to("#flash",{opacity:0,duration:.3,ease:"power2.out"},K[14][1]+.06);
 }
-{ // 15+16 the vote
-  const mk=h=>[["A","INDIVIDU","Siapa buat,<br>dia tanggung","#ff4530",75],["B","PARTI","Yang terima pun<br>kena jawab","#ffc533",555]].map(([L,t1,t2,c,x])=>el(`<div class="abs p3" style="left:${x}px;top:285px;width:450px;height:580px;background:rgba(5,14,24,.9);border:6px solid ${c};border-radius:26px;text-align:center;box-shadow:0 0 0 ${c}"><div style="font:700 290px/300px Barlow;color:${c}">${L}</div><div style="display:inline-block;background:${c};color:${L=="A"?"#fff":"#0b1016"};font:700 76px/96px Barlow;padding:0 30px">${t1}</div><div style="font:600 29px/42px Mont;color:#c5d0da;margin-top:26px">${t2}</div></div>`,h));
-  const [a,b]=mk(H(15)); from(a,[{y:760,rotationY:30,opacity:0},{y:0,rotationY:0,opacity:1}],.55,K[15][0]-.2); from(b,[{y:760,rotationY:-30,opacity:0},{y:0,rotationY:0,opacity:1}],.55,K[15][0]-.08);
-  const on=(e,o,c,t)=>{tl.to(e,{scale:1.05,boxShadow:`0 0 90px ${c}`,opacity:1,duration:.25},t);tl.to(o,{scale:.94,opacity:.38,boxShadow:"0 0 0px rgba(0,0,0,0)",duration:.3},t);};
-  on(a,b,"#ff4530cc",K[15][2]); shake(K[15][2]+.05,.6);
-  const [c,d]=mk(H(16)); tl.set(c,{scale:1.05,boxShadow:"0 0 90px #ff4530cc"},A(16)).set(d,{scale:.94,opacity:.38},A(16)); on(d,c,"#ffc533cc",K[16][0]); shake(K[16][0]+.05,.6); tl.to([c,d],{scale:1,opacity:1,boxShadow:"0 0 50px rgba(255,255,255,.22)",duration:.3},STORY.end);
-  const p=el(`<div class="abs" style="left:250px;top:1440px;width:580px;height:118px;background:#f1f5f8;color:#0b1016;border-radius:60px;text-align:center;font:700 78px/112px Barlow;box-shadow:0 20px 60px rgba(0,0,0,.7)">KOMEN A ATAU B</div>`,shots[16].e); pop(p,STORY.end+.9,.35); gsap.set(p,{zIndex:5}); tl.to(p,{scale:1.06,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut"},STORY.end+1.25);
+{ // 15 a blank registration certificate: stamped, torn in two
+  const L=`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#fff,#e6ecf0);color:#0b1016;padding:40px 48px"><div style="font:700 64px/64px Barlow">SIJIL PENDAFTARAN</div><div style="font:600 25px/40px Mont;color:#68737d">Parti politik</div><div style="margin-top:34px;border-bottom:7px dashed #ff4530;height:60px;font:600 24px/60px Mont;color:#8a949d">Nama parti</div>${[94,86,92,60].map(w=>`<div style="height:13px;margin-top:29px;width:${w}%;background:#aeb9c2;border-radius:6px"></div>`).join("")}<div style="position:absolute;right:44px;bottom:60px;width:110px;height:110px;border-radius:50%;border:8px double #aeb9c2"></div><div style="position:absolute;left:48px;bottom:24px;font:600 19px/1 Mont;color:#68737d">*ilustrasi</div></div>`;
+  const z="polygon(0 0,52% 0,47% 12%,55% 25%,46% 40%,54% 55%,47% 70%,55% 84%,49% 100%,0 100%)",y="polygon(52% 0,100% 0,100% 100%,49% 100%,55% 84%,47% 70%,54% 55%,46% 40%,55% 25%,47% 12%)",t=K[15][1];
+  const w=el(`<div class="abs p3" style="left:270px;top:265px;width:540px;height:620px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))"><div class="abs hf" style="inset:0;clip-path:${z}">${L}</div><div class="abs hf" style="inset:0;clip-path:${y}">${L}</div><div class="abs wh" style="inset:0">${L}</div></div>`,H(15)); tl.set($(".wh",w),{opacity:0},t+.45);
+  from(w,[{y:640,rotationZ:-14},{y:0,rotationZ:-3}],.6,A(15)+.03); tl.to(w,{rotationZ:0,duration:1.2,ease:"sine.inOut"},A(15)+.65);
+  const s=el(`<div class="stamp" style="left:345px;top:520px;font-size:150px;background:rgba(255,255,255,.94)">BATAL</div>`,H(15)); slam(s,t+.08,-9); shake(t+.08,1.6); burst(t+.08,540,600,70);
+  const h=$$(".hf",w); tl.to(h[0],{x:-85,rotation:-7,y:22,duration:.5},t+.45).to(h[1],{x:85,rotation:7,y:34,duration:.5},t+.45);
+}
+{ // 16 lights go out in the party hall (3D), headline lines land on their words
+  [0,1].forEach(j=>{shake(K[16][j]+.05,1.7);burst(K[16][j]+.05,540,j?760:420,30);});
+  const h=$$(".hl span",shots[16].e); h.forEach((e,j)=>{tl.fromTo(e,{opacity:0},{opacity:1,duration:.01,immediateRender:false},K[16][j]-.05);tl.fromTo(e,{scale:1.5},{scale:1,duration:.2,ease:"power4.in",immediateRender:false},K[16][j]-.05);});
+}
+{ // 18 comment pill
+  const p=el(`<div class="abs" style="left:250px;top:1440px;width:580px;height:118px;background:#f1f5f8;color:#0b1016;border-radius:60px;text-align:center;font:700 72px/112px Barlow;box-shadow:0 20px 60px rgba(0,0,0,.7)">KOMEN DI BAWAH</div>`,shots[18].e); pop(p,STORY.end+.75,.35); gsap.set(p,{zIndex:5}); tl.to(p,{scale:1.06,duration:.22,yoyo:true,repeat:3,ease:"sine.inOut"},STORY.end+1.1);
 }
 // ---------- map: Borneo, Tawau and Tarakan (Natural Earth 1:10m), drawn by film time
 let GEO=null; window.MAPREADY=fetch("assets/lib/countries-10m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;const near=f.filter(x=>["458","360","096","608"].includes(String(x.id).padStart(3,"0")));
@@ -123,7 +128,7 @@ S.slice(1).forEach((t,i)=>{ if(!WIPES.includes(t)&&!SHOTS[i+1].cont) tl.fromTo(s
 // ---------- captions
 const caps=$("#caps"), hot=new Set(HOT);
 CAPS.forEach(([a,b],i)=>{const e=el(`<div class="cap">${WORDS.slice(a,b+1).map((w,k)=>`<u>${w[2]}</u>`).join("")}</div>`,caps);
-  const t0=i?Math.max(WORDS[a][0]-.06,WORDS[a-1][1]-.02):0,t1=i<CAPS.length-1?Math.max(WORDS[b+1][0]-.06,WORDS[b][1]-.02):STORY.end+.9;
+  const t0=i?Math.max(WORDS[a][0]-.06,WORDS[a-1][1]-.02):0,t1=i<CAPS.length-1?Math.max(WORDS[b+1][0]-.06,WORDS[b][1]-.02):STORY.end+.75;
   if(i)tl.set(e,{visibility:"visible"},t0);else e.style.visibility="visible";tl.set(e,{visibility:"hidden"},t1);
   if(i)tl.fromTo(e,{y:14},{y:0,duration:.18,immediateRender:false},t0);
   $$("u",e).forEach((u,k)=>tl.to(u,{opacity:1,color:hot.has(a+k)?"#ffc533":"#f1f5f8",duration:.09,ease:"none"},Math.max(0,WORDS[a+k][0]-.03)));});

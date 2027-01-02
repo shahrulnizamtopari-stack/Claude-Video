@@ -20,9 +20,11 @@ SH = [
  dict(bg=["court.jpg","50% 40%",1.15,1.25,0,1], tag="AWAS / DAKWAAN", h=["BELUM", "DISAHKAN"], cr="Kompleks Mahkamah KL · Renek78 · CC BY-SA 4.0", cont=1, vo="Tapi kesahihannya | *belum *^disahkan."),
  dict(room="papan", tag="2 JANUARI / BUKIT AMAN", h=["POLIS SIASAT", "KEMUNGKINAN"], cr=I, wipe=1, vo="Polis kini siasat | ^kemungkinan *dana *^politik."),
  dict(room="kosong", tag="SETAKAT INI", h=["TIADA PARTI", "DINAMAKAN"], cr=I, vo="Tapi setakat ini, | *tiada *^parti, | dan *tiada *^penerima, | yang dinamakan."),
- dict(bg=["court.jpg","50% 30%",1.05,1.18,0,1], tag="INGAT / PRADUGA TAK BERSALAH", h=["SIASATAN BUKAN", "SABITAN"], cr="Kompleks Mahkamah KL · Renek78 · CC BY-SA 4.0", wipe=1, vo="*^Siasatan | bukan *^sabitan."),
- dict(bg=["parlimen.jpg","50% 50%",1.12,1.2,0,1], tag="PILIHAN ANDA / A", h=["INDIVIDU", "SAHAJA?"], cr="Parlimen Malaysia · CEphoto, Uwe Aranas · CC BY-SA 3.0", wipe=1, vo="Kalau ^betul ada | *duit *dadah dalam politik, | siapa patut ^jawab? | A, *^individu."),
- dict(bg=["parlimen.jpg","50% 50%",1.2,1.28,0,1], tag="PILIHAN ANDA / B", h=["ATAU PARTI", "SEKALI?"], cr="Parlimen Malaysia · CEphoto, Uwe Aranas · CC BY-SA 3.0", cont=1, vo="Atau B, | *^parti sekali? | ^Komen."),
+ dict(room="beku", tag="SEKSYEN 44 / AMLA", h=["ASET BOLEH", "DIBEKUKAN"], cr=I, wipe=1, vo="Tapi ini ^bukan main-main. | Aset berkaitan | boleh *^dibekukan."),
+ dict(bg=["parlimen.jpg","50% 50%",1.1,1.2,0,1], tag="SEKSYEN 13 / AKTA PERTUBUHAN", h=["PENDAFTARAN", "BOLEH BATAL"], cr="Parlimen Malaysia · CEphoto, Uwe Aranas · CC BY-SA 3.0", vo="Dan *kalau *^terbukti | ada parti terlibat, | pendaftarannya | boleh *^dibatalkan."),
+ dict(room="gelap", tag="KALAU TERBUKTI", h=["DI-HARAM-KAN", "DI-BUBAR-KAN"], cr=I, wipe=1, vo="Parti itu boleh | *^diharamkan. | Atau *^dibubarkan."),
+ dict(room="buai", tag="YANG JADI MANGSA", h=["ANAK-ANAK", "KITA"], cr=I, wipe=1, vo="Sebab di hujung | setiap ^kilo dadah, | ada *^anak orang | yang *^hancur."),
+ dict(room="buai2", tag="SUARA ANDA", h=["SIAPA PATUT", "JAWAB?"], cr=I, cont=1, vo="Jadi, siapa | patut *^jawab? | ^Komen."),
 ]
 toks = []; caps = []; hot = []; first = []; K = []
 for i, s in enumerate(SH):
