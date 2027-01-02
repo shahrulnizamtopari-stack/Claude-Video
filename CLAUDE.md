@@ -13,8 +13,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **Bongkar (teardown) videos:** use the `bongkar-style` skill (`.claude/skills/bongkar-style/SKILL.md`): dark studio, object sliced open
   in real 3D, captions synced to the user's voiceover. Reference project: `lighter-video/`.
 - **Map animation (PETA) videos:** geopolitics / current affairs on a dark satellite 3D globe (flag fills, pins, news cards,
-  zoom punches, small B-roll windows). When the user says "map animation", "style peta" or "macam video LCS", use the
-  `map-animation` skill (`.claude/skills/map-animation/SKILL.md`). Reference project: `lcs-video/` ("Laut Yang Direbut").
+  zoom punches, small B-roll windows). When the user says "map animation", "style peta" or "macam video LCS" or "macam video Iran", use the
+  `map-animation` skill (`.claude/skills/map-animation/SKILL.md`). Copy source: `iran-video/` (current look); original: `lcs-video/`.
 - **PETA SEJARAH videos (relief map, Python):** history / old-border stories told on a tropical relief 3D map with three.js
   props (e.g. "Brunei pernah hilang 97%", "Perjanjian 1909"). When the user says "peta sejarah", "style peta sejarah" or
   "macam video Brunei tu", use the `map-shorts-malay` skill (`.claude/skills/map-shorts-malay/SKILL.md`); its code is in

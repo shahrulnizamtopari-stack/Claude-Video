@@ -1,16 +1,62 @@
 ---
 name: map-animation
-description: House style "MAP ANIMATION" (PETA) for vertical geopolitics / current-affairs explainers on a dark satellite 3D globe - continuous flying camera with zoom punches, country flag fills and red-tinted rival countries, flag/location pins, glowing dashed lines and routes, news headline cards with a pink highlight sweep, big red serif count-up stat cards, small framed AI B-roll windows over the map, top word-by-word captions, hook title and a Follow + Subscribe outro, Malay voiceover-synced. Use whenever the user says "map animation", "style peta", "macam video laut china selatan / LCS", "macam Motion Media", or asks for a geopolitics, border, conflict, trade-route or country-vs-country explainer on a map. Reference project: lcs-video/ ("Laut Yang Direbut"). Holds the look, the process with its approval stops, the reusable code and the pitfalls already solved.
+description: House style "MAP ANIMATION" (PETA) for vertical geopolitics / current-affairs explainers on a dark satellite 3D globe - continuous flying camera with zoom punches, country flag fills and red-tinted rival countries, flag/location pins, glowing dashed lines and routes, news headline cards with a pink highlight sweep, big red serif count-up stat cards, small framed AI B-roll windows over the map, word-by-word captions, hook title and a Follow + Subscribe outro, Malay voiceover-synced. Use whenever the user says "map animation", "style peta", "macam video laut china selatan / LCS", "macam Motion Media", or asks for a geopolitics, border, conflict, trade-route or country-vs-country explainer on a map. Also "macam video Iran". Reference projects: iran-video/ (current look) and lcs-video/ (original). Holds the look, the process with its approval stops, the reusable code and the pitfalls already solved.
 ---
 
 # Map Animation style (PETA): geopolitics on a 3D globe
 
-Reference film: **`lcs-video/`** ("Laut Yang Direbut", South China Sea, 67.7 s). A new topic copies it and replaces
-only the story-specific parts. Inspiration: TikTok geopolitics explainers (e.g. @motionmedialabs). **Never** use their
+Original film: **`lcs-video/`** ("Laut Yang Direbut", South China Sea, 67.7 s). New topics now copy **`iran-video/`** (§0) and
+replace only the story-specific parts. Inspiration: TikTok geopolitics explainers (e.g. @motionmedialabs). **Never** use their
 name, logo or handle; the outro has no channel name (the user asked), just a Follow + Subscribe call to action.
 
 Engine: **HyperFrames** (read `/hyperframes` first) with a **Three.js** globe driven by the seek protocol (every frame a
 pure function of time). For 3D object explainers see `explainer-style`; for text-only news see `readout-style`.
+
+## 0. Current look: the "Iran" version (Jan 2027). Start here
+
+Copy source: **`iran-video/`** (finished film, 76 s). Next one in the same look: `devid-peta-video/` (storyboard only so far; Malaysia map).
+**Where this section and a later one disagree, this section wins.** The later sections are kept for engine details, extras and pitfalls.
+
+**Colours:** ink `#05070b`, panel `rgba(10,12,17,.94)`, red `#ff2d46` (key word, number, pin, stamp), dark red `#d5162e` (headers, option A),
+yellow `#ffcf4a` (secondary emphasis, caution), blue `#2b5fd0` (other side, option B), grey text `#b4bcc6`.
+**Type:** Inter 800 titles, Inter 700 captions, EB Garamond italic 700 for big numbers, JetBrains Mono 700 for labels and sources (24 px or more).
+
+| y (px) | What |
+|---|---|
+| 200 | Title, hook and ending only: white line 74 px + red line(s) ~150 px |
+| 200 to 840 | The map subject. Use `yShift` .13 to .20 to lift it clear of the cards |
+| 840 to 1420 | One panel, or two cards of 465 px side by side. Nothing ends below ~1420 |
+| 1490 | Caption, 50 px, soft dark band behind, spoken words white, key words red |
+| 1650 to 1920 | Empty (app buttons) |
+
+**Pieces** (all in `iran-video/index.html`; static versions in `devid-peta-video/boards/frame.html`):
+- `.pin` (`.hit` red pulse, `.big` red label, `.l` label on the left), country fill with scanlines, flag painted inside the country, dashed ribbon.
+- `.panel` with `.k` kicker, `.num` count-up, `.un` unit, `.src` source; `.cal` calendar page; `.stamp` slammed on the spoken word; `.opt` A/B buttons.
+- Small window: white 5 px frame, radius 18, tag `ILUSTRASI 3D` or `ILUSTRASI · AI`. Stills from another project's 3D sets work well here.
+- Person card: real photo 292 × 400 with a credit strip, name, role, status stamp.
+
+**Rhythm:** hook (title by ~1 s) → one fact per beat, a new map view on most beats → doubt beat ("belum disahkan") → question → two options + KOMEN ↓ → outro.
+Camera `K` and punches `ZP` are keyed on spoken words (`T.*`); ~15 punches a minute; screen shake on slams must fade to zero, never stop dead.
+An emotional line gets silence: map dims, one image, no panel.
+
+**Voice:** the user records it. Do **not** speed it up unless asked.
+
+**Process:** facts and sources → `SCRIPT.md` → storyboard (12 frames) → **stop** → VO → 540×960 preview → **stop** (skip only when the user says "proceed final") → final.
+1. `node tools/shoot_frames.cjs 1 2 3 4` (three jobs in parallel), then `node tools/shoot_board.cjs`.
+2. VO in → transcribe → `tools/build_story.py` → `tools/make_sfx.py`. Both hold story-specific words and times: rewrite them per film.
+3. Preflight: full-size stills (`tools/snap.cjs`, 3 per shot), then every frame tiny: `node tools/scan.cjs out part 4`, parts 0 to 3 in parallel.
+4. Final in **one pass** (no captions layer): `node tools/capture.cjs out part 4` ×4 in parallel (~8 min; it resumes), ffmpeg x264 crf 17 at 30 fps,
+   then `tools/remix_audio.sh IN OUT DUR`. The official HyperFrames render took ~32 min for the same film.
+5. Contact sheet of the MP4, then send MP4, cover and `TIKTOK.txt`. MP4s are not in git.
+
+**New place on the map:** `assets/globe.js` has one sharp patch (`hi`). Iran uses `tex/iran-hi.jpg` (lon 28 to 70, lat 10 to 45); Southeast Asia uses
+`tex/scs-hi.jpg` (lon 92 to 140, lat 0 to 34). Malaysian states: `assets/geo/my-states.json`. All Malaysia fits at `lat 4.2, lon 109.4, dist 1.5`.
+
+**People and accusations:**
+- Never an AI face of a real person. Real photo with its source on screen; prefer an official handout (PDRM). A handout is not copyright-free: say so to the user.
+- A suspect's photo appears only in the card that names them, with the true status (DITAHAN, BELUM DIDAKWA). Never next to the drugs, penalties, the emotional beat or on the cover.
+- Keep "didakwa", "belum disahkan", "kalau terbukti" in the voice **and** on screen. No party name or logo in a penalty beat. Leave unknown names blank.
+- A line between two places is an illustration unless a source gives the route: say so in the notes.
 
 ## 1. The look
 
@@ -115,7 +161,7 @@ pure function of time). For 3D object explainers see `explainer-style`; for text
 - Later films in this style: `mb9-video/` (state politics: state outline glow, timeline strip, 36-seat hemicycle, user
   portraits), `tudm-video/` (crime: bag icons + X-ray scan, people grids, "BELUM DIDAKWA" stamp), `emas-kasut-video/`
   (AI stills with slow push + gold shine, flight line that stops, engagement ending with comment bubbles + "KOMEN ↓").
-- Crime/politics: no suspect names or faces, "ditahan / direman / belum didakwa", show conflicting official numbers
+- Crime/politics: no suspect names or faces unless the user asks (then follow §0), "ditahan / direman / belum didakwa", show conflicting official numbers
   side by side with their source, never draw a route no source gives. The user likes an ending that asks viewers a
   question to comment on (risk vs reward), not a guess about who is guilty.
 
