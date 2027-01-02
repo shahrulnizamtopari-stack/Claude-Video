@@ -15,24 +15,24 @@ def txt(im,xy,s,font,fill='white',al=1.,sc=1.,anchor='mm',shadow=True):
     c=Image.new('RGB',(1,1),fill).getpixel((0,0)); ImageDraw.Draw(L).text(xy,s,font=font,anchor=anchor,fill=(*c,int(255*al))); im.paste(L,mask=L.getchannel('A')) if False else im.alpha_composite(L)
 def tag(im,p,q,s,al): # thin leader line from p to label at q
     L=Image.new('RGBA',im.size,0); d=ImageDraw.Draw(L); d.line([p,q],fill=(255,255,255,int(235*al)),width=5); d.ellipse([p[0]-11,p[1]-11,p[0]+11,p[1]+11],fill=(255,255,255,int(255*al))); w=F(46).getlength(s); x=min(max(q[0],w/2+45),1080-w/2-45); d.rounded_rectangle([x-w/2-26,q[1]-42,x+w/2+26,q[1]+42],18,fill=(12,20,34,int(225*al))); d.text((x,q[1]),s,font=F(46),anchor='mm',fill=(255,255,255,int(255*al))); im.alpha_composite(L)
-WM=[(210,300),(860,470),(200,1180),(850,1270),(540,250)]
+WM=[(210,300),(860,470),(840,700),(850,1270),(540,250)]
 def overlay(im,g):
     k=next(i for i in range(11) if CUTS[i]<=g<CUTS[i+1]); sh=k+1; f=g-CUTS[k]; lb=lab.get(sh,{}).get(str(f),{})
     if sh==2:
-        if 4<=f<36: a=ss(4,9,f)*(1-ss(33,36,f)); p=lb.get('fruit',(700,900)); txt(im,(805,1130),'3 KG',F(130),'#ffd21f',a,.7+.3*ss(4,10,f))
-        if f>=42: a=ss(42,46,f); txt(im,(540,420),'10 METER',F(150),'#ffd21f',a,1.25-.25*ss(42,48,f))
+        if 4<=f<36: a=ss(4,9,f)*(1-ss(33,36,f)); p=lb.get('fruit',(700,900)); txt(im,(850,1310),'3 KG',F(130),'#ffd21f',a,.7+.3*ss(4,10,f))
+        if f>=42: a=ss(42,46,f); txt(im,(540,1210),'10 METER',F(150),'#ffd21f',a,1.25-.25*ss(42,48,f))
     if sh==3: v=round(50*min(1,f/48)); big=1+.10*math.exp(-max(0,f-48)/4)*(f>=48); txt(im,(540,370),'%d'%v,F(250),'#ffd21f' if v<50 else '#ff4b3a',ss(0,4,f),big); txt(im,(540,530),'KM/J',F(80),'white',ss(0,4,f))
     if sh==6 and lb:
-        for n_,s,q,f0 in(('shell','CANGKERANG',(285,330),3),('eps','GABUS',(190,1060),9)):
-            a=ss(f0,f0+5,f)*(1-ss(56,61,f) if n_=='shell' else 1)
+        for n_,s,q,f0 in(('shell','CANGKERANG',(285,330),3),('eps','GABUS',(190,1225),9)):
+            a=ss(f0,f0+5,f)*(1-ss(34,39,f) if n_=='shell' else 1)
             if a>0: tag(im,tuple(lb[n_]),q,s,a)
     if sh==8: a=ss(4,10,f); txt(im,(540,330),'SEGAMAT, 2015',F(84),'white',a)
     if sh==9:
         d=lb.get('dist',9); a=ss(.55,.12,d) if False else 1-ss(.10,.5,d)
         if a>0: im.alpha_composite(Image.new('RGBA',im.size,(0,0,0,int(255*a))))
-    if sh==11: a=ss(12,16,f); txt(im,(540,330),'TAHU DOK?',F(160),'#ffd21f',a,1.3-.3*ss(12,18,f))
+    if sh==11: a=ss(12,16,f); txt(im,(540,285),'TAHU DOK?',F(150),'#ffd21f',a,1.3-.3*ss(12,18,f))
     i=max((j for j,(t0,_) in enumerate(CAP) if t0<=g+.5),default=0); t0,t=CAP[i]
-    if t!='|': e=g-t0; txt(im,(540,1400),t,CF,'#ffd21f' if t in KEY else 'white',1,.9+.1*ss(-1,2.5,e))
+    if t!='|': e=g-t0; txt(im,(540,1480),t,CF,'#ffd21f' if t in KEY else 'white',1,.9+.1*ss(-1,2.5,e))
     if sh not in(11,) and not(sh==9 and f>56): x,y=WM[(g//192)%5]; txt(im,(x,y),'Tahu Dok?',F(36),'white',.42,shadow=False)
 def sound():
     SR=48000; T=N/FPS; n=int(SR*T); t=np.arange(n)/SR; rng=np.random.default_rng(1); mix=np.zeros(n); fr=np.fft.rfftfreq(n,1/SR); norm=lambda x:x/abs(x).max()

@@ -47,6 +47,9 @@ b.inputs['Subsurface Weight'].default_value=1; b.inputs['Subsurface Scale'].defa
 h.data.materials.clear(); h.data.materials.append(skin)
 # shirt: keep its picture, add weave and folds
 for m in D['suit'].data.materials:
+    if SH!=8:
+        for x in m.node_tree.nodes:
+            if x.type=='TEX_IMAGE' and 'diffuse' in x.image.name: im_=bpy.data.images.load(R+'assets/shirt.png'); im_.name='shirt_diffuse'; x.image=im_
     nt=m.node_tree; n=nt.nodes.new; L=nt.links.new; src=next(x for x in nt.nodes if x.type=='TEX_IMAGE' and 'diffuse' in x.image.name); out=next(x for x in nt.nodes if x.type=='OUTPUT_MATERIAL')
     b=n('ShaderNodeBsdfPrincipled'); L(src.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.85; b.inputs['Sheen Weight'].default_value=.25; tc=n('ShaderNodeTexCoord')
     mp=n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1,1,.45); mp.inputs['Rotation'].default_value=(0,.5,0); L(tc.outputs['Object'],mp.inputs[0]); w=n('ShaderNodeTexNoise'); w.inputs['Scale'].default_value=9; w.inputs['Detail'].default_value=2.5; w.inputs['Distortion'].default_value=1.1; L(mp.outputs[0],w.inputs['Vector'])
@@ -205,7 +208,7 @@ if CUTAWAY: # helmet sliced down the middle; the half towards the camera is gone
         bm=bmesh.new(); W=bm.verts.layers.float.new('w'); idx={}
         def P(i,j,k):
             if (i,j,k) in idx: return idx[i,j,k]
-            az=180*i/NA; lo=low(az)+drop; ph1=math.pi/2-math.asin(max(-1,min(1,lo/(RT if lo>0 else RB)))); ph=max(.004,ph1*j/NV); z=math.cos(ph)*(RT if math.cos(ph)>0 else RB); v=bm.verts.new(shell(az,z,mixf(oa,ob,k/T))); v[W]=mixf(wa,wb,k/T); idx[i,j,k]=v; return v
+            az=180*i/NA; lo=low(az)+drop; ph1=math.pi/2-math.asin(max(-1,min(1,lo/(RT if lo>0 else RB)))); ph=max(.0002,ph1*j/NV); z=math.cos(ph)*(RT if math.cos(ph)>0 else RB); v=bm.verts.new(shell(az,z,mixf(oa,ob,k/T))); v[W]=mixf(wa,wb,k/T); idx[i,j,k]=v; return v
         def q(a,b_,c,d,s=True): f=bm.faces.new((a,b_,c,d)); f.smooth=s
         for j in range(NV):
             for i in range(NA): q(P(i,j,0),P(i,j+1,0),P(i+1,j+1,0),P(i+1,j,0)); q(P(i,j,T),P(i+1,j,T),P(i+1,j+1,T),P(i,j+1,T))
@@ -281,7 +284,7 @@ if SH==9:
     world_tree=tree_(.5,.55,11,.2,6,30,3.2,0,22); [extra_durian(Vector(p),1.,i) for i,p in enumerate([(-.95,.75,5.1),(.75,-.85,5.6),(-.75,-1.1,6.3),(1.1,.2,5.2)])]
 if SH==10: imp('tree_small_02',(-1.9,4.2,-.05),.6,1.4); imp('tree_small_02',(2.5,6.4,-.05),2.2,1.6); imp('tree_small_02',(-3.6,9.5,-.05),4.,1.7)
 if SH in(2,3):
-    bpy.ops.mesh.primitive_plane_add(size=60); gp=bpy.context.object; gp.data.materials.append(box_mat('ground','leafy_grass',.45,.9,(.36,.52,.20,1)))
+    bpy.ops.mesh.primitive_plane_add(size=60 if SH==2 else 900); gp=bpy.context.object; gp.data.materials.append(box_mat('ground','leafy_grass',.45,.9,(.36,.52,.20,1) if SH==2 else (.20,.32,.11,1)))
     gm_=gp.data.materials[0]; nt=gm_.node_tree; n=nt.nodes.new; L=nt.links.new; b=nt.nodes['Principled BSDF']; src=b.inputs['Base Color'].links[0].from_socket; tc=n('ShaderNodeTexCoord'); pn=tex(n,L,tc,'ShaderNodeTexNoise',.9,7); mx=n('ShaderNodeMix'); mx.data_type='RGBA'; L(rng_(n,L,pn.outputs[0],0,1,.48,.60),mx.inputs[0]); L(src,mx.inputs[6]); L(mul(n,L,src,(1.5,.72,.95,1)),mx.inputs[7]); L(mx.outputs[2],b.inputs['Base Color'])
     lv=[]
     for i in range(2600): x_,y_=random.gauss(0,2.6),random.gauss(0,2.6); lv.append((Vector((x_,y_,.02)),Vector((random.gauss(0,1),random.gauss(0,1),.15)),random.uniform(.10,.17),random.random()))
@@ -338,8 +341,8 @@ AWE=lambda a:dict(wide=.9*a,up=.72*a,inner=.45*a,op=.58*a)
 # ================= the eleven shots (f = local frame) =================
 def s1(f):
     a=kf(f,(4,0),(20,1)); Mh_=man(pit=kf(f,(0,-6),(16,-13),(42,-13),(44,-30),(83,-34)),ey=kf(f,(0,-4),(12,-15),(42,-15),(43,-23)),**AWE(a))
-    gap=kf(f,(0,.345),(12,.235)) if f<12 else (.235-.0030*(f-12) if f<42 else max(.012,.20-.0038*(f-42)-.00002*(f-42)**2)); q=Quaternion(SPIN,-.5+.017*f)@rot; c,ip,nr=rest_on(Mh_,q,gap); put(du,c,q)
-    if f<42: u=f/42; aim=H+Vector((.0,0,.125-.01*u)); view(aim+Vector((.38,-1.80+.16*u,-.10)),aim,84,H+Vector((0,-.11,-.01)))
+    gap=kf(f,(0,.245),(12,.165)) if f<12 else (.165-.0022*(f-12) if f<42 else max(.012,.20-.0038*(f-42)-.00002*(f-42)**2)); q=Quaternion(SPIN,-.5+.017*f)@rot; c,ip,nr=rest_on(Mh_,q,gap); put(du,c,q)
+    if f<42: u=f/42; aim=H+Vector((.0,0,.055-.01*u)); view(aim+Vector((.38,-1.80+.16*u,-.10)),aim,84,H+Vector((0,-.11,-.01)))
     else: u=(f-42)/42; aim=H+Vector((.01,-.045,.05)); view(H+Vector((.20-.07*u,-.52+.05*u,.86-.05*u)),aim,47,H+Vector((0,-.10,.02)),9)
 def s2(f):
     if f<40:
@@ -362,7 +365,7 @@ def s5(f):
     put(du,c,q); val(vr,max(0,t)*.0085); val(vp,t*.55); val(vs,kf(t,(-1,0),(2,2.8),(24,2.3),(44,0)))
     for i,(o,v0,ax_,sp_) in enumerate(chips):
         o.hide_render=t<0; o.keyframe_insert('hide_render'); tt=max(0,t)/24; put(o,ip+nr*.004+v0*1.7*tt/(1+.35*tt)+Vector((0,0,-.13*tt*tt)),Quaternion(ax_,sp_*tt))
-    u=f/LEN; aim=H+Vector((.03,-.02,.055)); sh=.006*math.exp(-max(0,t)/5)*(t>=0); aim=aim+Vector((math.sin(f*2.7),0,math.cos(f*3.9)))*sh; view(aim+Vector((-.80+.18*u,-1.06-.07*u,.27)),aim,64,Mh_@IMP+Vector((-.03,-.06,-.03)))
+    u=f/LEN; aim=H+Vector((.03,-.02,.012)); sh=.006*math.exp(-max(0,t)/5)*(t>=0); aim=aim+Vector((math.sin(f*2.7),0,math.cos(f*3.9)))*sh; view(aim+Vector((-.80+.18*u,-1.06-.07*u,.27)),aim,64,Mh_@IMP+Vector((-.03,-.06,-.03)))
 def s6(f):
     Mh_=man(cl=1); cp=kf(f,(18,0),(25,1),(34,.93)); IP_=IMP-IMPN*AMP*cp
     for o in layers.values(): o.data.shape_keys.key_blocks['hit'].value=cp; o.data.shape_keys.key_blocks['hit'].keyframe_insert('value')
@@ -370,13 +373,13 @@ def s6(f):
     a=math.radians(-34); pt=lambda off,az_y,zz: shell(0 if az_y<0 else 180,zz,off); label(f,'shell',pt(-.002,1,.083)); label(f,'eps',pt(-.017,1,.045)); label(f,'pad',pt(-.033,1,.005))
 def s7(f):
     op_=kf(f,(4,1),(9,0)); sm=kf(f,(10,0),(19,.95),(31,.95),(38,0)); wr=kf(f,(33,0),(42,1)); Mh_=man(pit=kf(f,(0,-1),(20,-3),(34,-3),(46,-9)),yaw=kf(f,(0,3),(20,-3),(34,-3),(42,0)),cl=max(op_,math.exp(-((f-27)/1.6)**2)),ey=kf(f,(33,0),(41,-15)),ex=kf(f,(10,-6),(18,5),(30,0)),sm=sm,op=.16*sm+.30*wr,wide=.35*sm+.8*wr,up=.25*sm+.3*wr,inner=.95*wr)
-    q=Quaternion(SPIN,.02*f)@rot; c,_,_=rest_on(Mh_,q,kf(f,(38,.36),(LEN,.17))); put(du,c,q); u=f/LEN; aim=H+Vector((.005,0,.06)); view(aim+Vector((-.18,-1.52+.10*u,-.03)),aim,78,H+Vector((0,-.11,-.01)))
+    q=Quaternion(SPIN,.02*f)@rot; c,_,_=rest_on(Mh_,q,kf(f,(36,.29),(LEN,.08))); put(du,c,q); u=f/LEN; aim=H+Vector((.005,0,-.012)); view(aim+Vector((-.18,-1.52+.10*u,-.03)),aim,78,H+Vector((0,-.11,-.01)))
 def s8(f):
     st=f/24*2*math.pi*.85; Mh_=man(loc=(.006*math.sin(st),0,.007*abs(math.sin(st))),pit=kf(f,(14,2),(50,-20)),yaw=kf(f,(0,8),(40,-6)),arm=(5*math.sin(st),-5*math.sin(st)),elbow=8); put(du,Vector((0,0,-50)),rot)
     for e in world: put(e,Vector(e.get('l0') or e.location)+Vector((0,.004*f,0)) if 0 else e.location)
     u=f/LEN; aim=H+Vector((.02,0,.04)); view(aim+Vector((.62-.15*u,1.95-.15*u,-.05)),aim,58,H+Vector((0,.08,0)),3.2)
 def s9(f):
-    t=max(0,f-26); z=4.9-.0036*t*t; z=max(.06,z); q=Quaternion(SPIN,.035*t)@rot; s_=1-sstep(0,30,t); c=Vector((.55*s_*(z/4.9)**.5*0+-.14*z/4.9,-.10*z/4.9,z)); put(du,c,q); view((0,0,0),(.05+.015*math.sin(f*.06),.06,3.),30,(0,0,max(z,.35)),8,roll=kf(f,(0,-4),(LEN,3))); label(f,'z',(0,0,z)); LAB[str(f)]['dist']=round(z,3)
+    t=max(0,f-20); z=4.9-.0029*t*t; z=max(.06,z); q=Quaternion(SPIN,.035*t)@rot; s_=1-sstep(0,30,t); c=Vector((.55*s_*(z/4.9)**.5*0+-.14*z/4.9,-.10*z/4.9,z)); put(du,c,q); view((0,0,0),(.05+.015*math.sin(f*.06),.06,3.),30,(0,0,max(z,.35)),8,roll=kf(f,(0,-4),(LEN,3))); label(f,'z',(0,0,z)); LAB[str(f)]['dist']=round(z,3)
 def s10(f):
     st=f/24*2*math.pi*.9; bl=max(math.exp(-((f-30)/1.6)**2),math.exp(-((f-73)/2.)**2)); sm=kf(f,(60,.1),(72,.0),(82,.75)); Mh_=man(loc=(.010*math.sin(st),0,.014*abs(math.sin(st))),pit=kf(f,(0,1),(74,1),(76,3),(84,0)),yaw=2*math.sin(st*.5),rol=1.2*math.sin(st),cl=min(1,bl),sm=sm,op=.08*sm,up=kf(f,(70,0),(76,.5),(90,.35)),wide=.2,arm=(13*math.sin(st),-13*math.sin(st)),elbow=16)
     z=2.9-.5*9.81*.42*(max(0,f-60)/24)**2; put(du,Vector((.14,1.1,z)),Quaternion(SPIN,.08*f)@rot)
@@ -385,7 +388,7 @@ def s10(f):
         put(e,Vector(e['l'])+Vector((0,.022*f,0)))
     u=f/LEN; aim=H+Vector((.03,0,-.155)); view(aim+Vector((.28,-2.05,.02+.004*math.sin(st*2))),aim,66,H+Vector((0,-.11,0)),3.2)
 def s11(f):
-    Mh_=man(pit=kf(f,(0,0),(8,3),(18,-1)),rol=kf(f,(0,0),(12,5)),yaw=-3,up=kf(f,(4,0),(8,1),(12,.15),(16,1),(36,.8)),wide=.25,sm=kf(f,(0,.3),(14,1)),op=.1,cl=math.exp(-((f-24)/1.5)**2),ex=-2); put(du,Vector((0,0,-50)),rot); u=f/LEN; aim=H+Vector((0,0,.03)); view(aim+Vector((-.12,-1.50+.12*u,0)),aim,82,H+Vector((0,-.11,-.01)))
+    Mh_=man(pit=kf(f,(0,0),(8,3),(18,-1)),rol=kf(f,(0,0),(12,5)),yaw=-3,up=kf(f,(4,0),(8,1),(12,.15),(16,1),(36,.8)),wide=.25,sm=kf(f,(0,.3),(14,1)),op=.1,cl=math.exp(-((f-24)/1.5)**2),ex=-2); put(du,Vector((0,0,-50)),rot); u=f/LEN; aim=H+Vector((0,0,-.035)); view(aim+Vector((-.12,-1.50+.12*u,0)),aim,82,H+Vector((0,-.11,-.01)))
 POSE=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11][SH-1]; SPLIT={1:[42],2:[40]}.get(SH,[])   # camera cuts inside a shot: no motion blur across them
 
 rig.data.pose_position='POSE'; fr=[]

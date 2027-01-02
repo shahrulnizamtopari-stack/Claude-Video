@@ -15,3 +15,4 @@ done
 [ -s assets/Montserrat-Bold.ttf ] || { venv/bin/pip install -q fonttools; curl -fsSL -o assets/Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"; venv/bin/fonttools varLib.instancer assets/Montserrat.ttf wght=700 -o assets/Montserrat-Bold.ttf; }
 venv/bin/python fetch_ph.py
 BLENDER_USER_RESOURCES=$PWD/assets/buser venv/bin/python man.py; SUIT=male_casualsuit01 MAN=assets/man2.blend BLENDER_USER_RESOURCES=$PWD/assets/buser venv/bin/python man.py
+venv/bin/python shirt.py
