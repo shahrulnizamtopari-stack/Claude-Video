@@ -1,0 +1,33 @@
+# Duit Dadah Masuk Politik? (kes Devid Udin / TUDM)
+Style: KAD BERITA + set 3D sendiri (`assets/room.js`). Teks, masa dan syot: `tools/build_story.py` → `assets/story.js`, `assets/words.js`.
+Masa sekarang anggaran. Bila VO siap: transkripsi → `assets/transcript_words.json` (143 perkataan, sama urutan) → jalankan `tools/build_story.py`.
+
+## Skrip VO
+> Dadah didakwa diseludup guna aset tentera. Sekarang, polis siasat: ada tak duitnya masuk ke politik?
+>
+> Tujuh belas November, di Pangkalan Udara Subang, hampir sembilan puluh tujuh kilo syabu dijumpai. Kini, jumlah rampasan lebih satu tan. Nilainya hampir lima puluh tujuh juta ringgit. Tiga puluh lapan orang dah ditahan. Tiga belas dah didakwa.
+>
+> Satu nama jadi tumpuan: Devid Udin. Bekas Timbalan Ketua UMNO Bahagian Kalabakan, Sabah. Dia ditangkap di Tarakan, Indonesia. Dan kini ditahan di bawah SOSMA.
+>
+> UMNO Sabah kata, dia bukan lagi ahli. Parti Harapan Rakyat pula kata, permohonannya belum diluluskan.
+>
+> Kenapa timbul politik? Satu transkrip tular, didakwa perbualan dia dengan penyiasat Indonesia. Tapi kesahihannya belum disahkan. Polis kini siasat kemungkinan dana politik. Tapi setakat ini, tiada parti, dan tiada penerima, yang dinamakan.
+>
+> Siasatan bukan sabitan. Kalau betul ada duit dadah dalam politik, siapa patut jawab? A, individu. Atau B, parti sekali? Komen.
+
+## Semakan fakta (2 Jan 2027). Semak semula sebelum post.
+| Dakwaan | Status | Sumber |
+|---|---|---|
+| 17 Nov 2026, 96.64 kg, Subang | ✅ | Malaysiakini 7 Dis, 2 Jan |
+| 1,136 kg, RM56.88 juta (jumlah kes, bukan satu kumpulan sahaja) | ✅ | Malaysiakini 7 Dis, 2 Jan |
+| 38 ditahan, 13 didakwa (2 daripada 29 yang awal dibebaskan) | ✅ satu sumber | Malaysiakini 2 Jan |
+| Timbalan Ketua UMNO Kalabakan 2020-2023 | ✅ | The Star, Malaysia Dateline |
+| Ditangkap di Tarakan 9 Dis, SOSMA 28 Dis | ✅ | Sinar Harian, Malaysiakini |
+| UMNO Sabah: bukan lagi ahli | ✅ | Malaysiakini 7 Dis, Malay Mail 8 Dis |
+| Parti Harapan Rakyat Sabah: permohonan belum diluluskan | ✅ | The Star 9 Dis (FMT 8 Dis petik "tidak pernah sertai") |
+| Transkrip tular | belum disahkan | Malaysiakini 2 Jan |
+| Polis siasat kemungkinan dana politik; tiada penerima dinamakan | ✅ | Malay Mail / Newswav, Utusan Melayu+ 2 Jan |
+
+Tiada laporan Devid sudah didakwa, jadi jangan guna "dalang", "raja dadah" atau "penyeludup". Figura 3D tanpa muka; tiada foto Devid. Isi transkrip tidak dipaparkan.
+
+Gambar: court.jpg Renek78 CC BY-SA 4.0; parlimen.jpg CEphoto, Uwe Aranas CC BY-SA 3.0. Peta: Natural Earth.
