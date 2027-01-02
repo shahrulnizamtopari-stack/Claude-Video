@@ -20,7 +20,7 @@ rig=HS.add_builtin_rig(h,'default')
 def add(kind,path): return HS.add_mhclo_asset(glob.glob(P+path)[0],h,asset_type=kind,subdiv_levels=1)
 parts=[add('Eyes','eyes/high-poly/high-poly.mhclo'),add('Teeth','teeth/teeth_base/*.mhclo'),add('Tongue','tongue/*/*.mhclo'),
        add('Eyebrows','eyebrows/eyebrow008/*.mhclo'),add('Eyelashes','eyelashes/eyelashes01/*.mhclo')]
-suit=add('Clothes','clothes/male_casualsuit02/*.mhclo'); suit.name='suit'
+SUIT=os.environ.get('SUIT','male_casualsuit02'); suit=add('Clothes','clothes/%s/*.mhclo'%SUIT); suit.name='suit'
 # lashes, brows, teeth and tongue: refit to each expression and keep the difference as a shape key of the same name
 CS=svc('clothesservice','ClothesService')
 Mh=importlib.import_module(M+'.entities.clothes.mhclo').Mhclo
@@ -40,4 +40,4 @@ for o,(base,ds) in res.items():
         k=o.shape_key_add(name='X-'+n,from_mix=False); k.data.foreach_set('co',base+d); k.value=0
 s=h.modifiers.new('sub','SUBSURF'); s.levels=1; s.render_levels=2
 for o,n in zip(parts,('eyes','teeth','tongue','brows','lashes')): o.name=n
-bpy.ops.wm.save_as_mainfile(filepath=R+'assets/man.blend')
+bpy.ops.wm.save_as_mainfile(filepath=R+os.environ.get('MAN','assets/man.blend'))
