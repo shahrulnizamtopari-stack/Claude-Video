@@ -36,6 +36,6 @@ Versi kad berita: `devid-video/` (disimpan, tidak dirender).
 
 "Kalau terbukti" mesti kekal dalam VO dan pada skrin. Jangan letak nama atau logo parti pada babak 14 hingga 17.
 
-Tiada laporan Devid sudah didakwa, jadi jangan guna "dalang", "raja dadah" atau "penyeludup". Figura 3D tanpa muka; tiada foto Devid. Isi transkrip tidak dipaparkan.
+Tiada laporan Devid sudah didakwa, jadi jangan guna "dalang", "raja dadah" atau "penyeludup". Foto Devid (edaran PDRM) hanya dalam babak 5, lihat `assets/photos/CREDITS.md`. Isi transkrip tidak dipaparkan.
 
 Gambar: court.jpg Renek78 CC BY-SA 4.0; parlimen.jpg CEphoto, Uwe Aranas CC BY-SA 3.0. Peta: Natural Earth.
