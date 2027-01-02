@@ -1,6 +1,12 @@
 # Jumpa ular, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 6)
 
-9:16, lebih kurang 65 saat. Gaya sama macam `tebuan-video/` (style kalau kena). Status: **storyboard ringkas 6 gambar siap (`boards/storyboard.jpg`), menunggu kelulusan dan VO**. Model ular: `assets/snake.js` (tedung, katam tebu). `timing.js` dan `make_audio.py` masih salinan ep 5, perlu ditulis semula ikut VO.
+9:16, 74.8 saat. Gaya sama macam `tebuan-video/` (style kalau kena). Status: **siap, 74.8 saat, 44 potongan** (storyboard asal: `boards/storyboard.jpg`). Kod babak: `S.k00`–`S.k42` dalam `assets/film.js`; masa dan sari kata `timing.js`; ular `snake.js`.
+
+**Buat semula:** `tools/make_audio.py suara.wav muzik.mp3` → `tools/preflight.sh DIR` (tengok semua) → `tools/plate.sh 4` → `node tools/overlay.mjs renders/text 0 2244` → `python3 tools/scan.py renders/plate 30` → `bash tools/final.sh clean`. Hasil: `renders/ular-patuk.mp4` dan `-upload.mp4`.
+
+**Pembantu baru yang boleh guna semula** (`film.js`): `cobra`/`COB` (tedung bangun, kembang tudung, patuk dengan `ext`), `slither` (ular menjalar ikut laluan), `snk` dengan `inst` (beratus ular serentak), `welts` (dua titik gigitan), `splinted` (kaki berbelat), `clapG`/`filmLamp` (set filem), `pumpS`, `ropeG`, `knife`, `ghTw` dalam k32 (x-ray tanpa bahagian dalam badan bertindih). `pd(v)` = tapak tangan hadap arah `v`.
+
+**Tangan dibetulkan:** dalam `human.js` salinan episod ni, ibu jari dah kat sebelah yang betul (dulu terbalik). Episod 1–5 masih guna yang lama.
 
 Idea utama: semua benda yang hero filem buat (hisap, toreh, ikat ketat) salah. Yang betul nampak bosan: undur, duduk diam, pergi hospital. Kayu episod 1 akhirnya naik pangkat: bukan untuk ketuk, tapi jadi belat kaki.
 
@@ -9,6 +15,27 @@ Kalu jupe ular, berhenti! Undur sikik-sikik. Jangang ketok die! Ramai hok kene p
 
 ## Versi bahasa biasa (untuk sari kata)
 Kalau jumpa ular, berhenti! Undur sikit-sikit. Jangan ketuk dia! Ramai yang kena patuk, sebab nak tangkap, nak bunuh. Ular patuk lagi laju dari kau kelip mata! Ular masuk rumah? Telefon 999 dulu, live TikTok kemudian. Kat Terengganu, setahun lebih 11,000 kes tangkap ular! Kena patuk? Jangan hisap! Kau bukan hero filem. Orang dah uji, guna pam. 10,000 titik, dapat empat titik je! Jangan toreh, jangan ikat ketat, jangan tuam ais. Habis tu, nak buat apa? Duduk diam. Cabut cincin, takut bengkak. Kayu hari tu? Haa, naik pangkat! Jadi belat, bagi kaki tak bergerak. Telefon 999, pergi hospital. Tak sakit? Jangan tunggu! Ada ular patuk masa kau tidur, kau tak sedar pun. Lepas tu, nafas boleh berhenti. Jangan bawa ular pergi hospital! Ambil gambar dari jauh, cukup. Ular mati pun jangan pegang. Kepala putus pun boleh patuk! Kena sembur kat mata? Basuh air banyak-banyak, terus pergi hospital. Hantar kat member kau, yang nampak tali pun jerit ular!
+
+## Babak
+| # | Suara | Gambar | Lawak |
+|---|---|---|---|
+| k00–k02 | berhenti, undur | Tedung bangun depan kamera; dia kaku, selipar jatuh; undur dengan tangan terbuka | |
+| k03 | jangan ketuk | Kayu dah naik, terus turun balik jadi tongkat | ya |
+| k04–k05 | nak tangkap, nak bunuh | Kawan baju oren cuba tangkap; pandangan ular ke orang pegang kayu | |
+| k06–k06b | lagi laju dari kelip mata | Ular patuk selipar gerak perlahan; dia kelip sekali, ular dah ada selipar | ya |
+| k07–k09 | rumah, 999, live | Ular masuk rumah; dia atas kerusi telefon 999; kawan buat live dengan tedung | ya |
+| k10 | 11,000 kes | Dia dikelilingi beratus tedung | ya |
+| k11–k13 | kena patuk, hero filem | Patuk betis; kawan kembung pipi; set filem "HERO HISAP", take 47 | ya |
+| k14–k16 | pam, 10,000 titik, empat | Pam atas kaki; balang penuh; sudu dapat empat titik | ya |
+| k17–k20 | toreh, ikat, ais | Tiga kali "jangan", lepas tu dua-dua angkat bahu | ya |
+| k21–k22 | duduk diam, cincin | Duduk tenang; cincin ditarik keluar | |
+| k23–k25 | kayu naik pangkat, belat | Kayu turun bercahaya, dapat bintang, jadi belat | ya |
+| k26–k29 | 999, hospital, tak sakit | Telefon, pengusung, ambulans; "tak sakit", pengusung memecut | ya |
+| k30–k32 | tidur, nafas berhenti | **Serius:** katam tebu waktu malam, dua titik kecil, x-ray nafas berhenti. Tiada lawak | |
+| k33–k34 | jangan bawa ular, gambar | Ular dalam balang kat kaunter, staf menjerit; gambar zoom 5x dari jauh | ya |
+| k35–k36 | ular mati, kepala putus | Ular "mati"; kepala dalam balang "JANGAN USIK" menyambar. Tiada darah | ya |
+| k37–k39 | kena sembur | Sembur ke mata; siram dengan gayung; ambulans | |
+| k40–k42 | hantar kat kawan, tali | Hantar video; kawan jerit nampak tali; tedung datang tengok tali | ya |
 
 ## Fakta dan sumber
 | Fakta | Sumber |
