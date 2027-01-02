@@ -1,6 +1,6 @@
 # Jumpa ular, nok buat guane? (siri "Kalau kena, nok buat guane?", episod 6)
 
-9:16, lebih kurang 65 saat. Gaya sama macam `tebuan-video/` (style kalau kena). Status: **draf skrip siap, menunggu kelulusan**. Belum ada storyboard.
+9:16, lebih kurang 65 saat. Gaya sama macam `tebuan-video/` (style kalau kena). Status: **storyboard ringkas 6 gambar siap (`boards/storyboard.jpg`), menunggu kelulusan dan VO**. Model ular: `assets/snake.js` (tedung, katam tebu). `timing.js` dan `make_audio.py` masih salinan ep 5, perlu ditulis semula ikut VO.
 
 Idea utama: semua benda yang hero filem buat (hisap, toreh, ikat ketat) salah. Yang betul nampak bosan: undur, duduk diam, pergi hospital. Kayu episod 1 akhirnya naik pangkat: bukan untuk ketuk, tapi jadi belat kaki.
 
