@@ -183,6 +183,8 @@ for vi,ti in tri:
     if abs(de)<1e-9: continue
     q=np.linalg.inv(M)@np.stack([xx.ravel()-t[0,0],yy.ravel()-t[0,1]]); l=np.stack([1-q[0]-q[1],q[0],q[1]],1); ok=(l>-.06).all(1); yi=(yy.ravel()-.5).astype(int)[ok]; xi=(xx.ravel()-.5).astype(int)[ok]; pos[yi,xi]=l[ok]@V[vi]; nor[yi,xi]=l[ok]@VN[vi]; cov[yi,xi]=1
 yi,xi=np.where(cov); Q=X2(pos[yi,xi]); mp=np.zeros((G,G,2),np.float32); mp[yi,xi]=Q
+# the closed lid shows this strip: fill it with the clean skin just under the brow instead of the lash line
+ax_=np.abs(mp[...,0]-muka.CX); lu=np.interp(ax_,*muka.LU); ld=np.interp(ax_,*muka.LD); q_=(ax_>19)&(ax_<69)&(mp[...,1]>lu-5)&(mp[...,1]<lu*.45+ld*.55)&cov; mp[...,1]=np.where(q_,lu-6.5-.25*(mp[...,1]-lu+5),mp[...,1]).astype(np.float32)
 big=cv2.resize(ph,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC); face=cv2.remap(big,mp[...,0]*2+.5,mp[...,1]*2+.5,cv2.INTER_CUBIC)
 # even out the studio light: keep detail, pull the slow shading toward its own mirror image
 skin=cv2.imread(glob.glob(P+'skins/young_asian_male/*diffuse3.png')[0])[...,:3].astype(np.float32); tone=np.median(ph[335:380,690:780].reshape(-1,3),0)*.9; print('tone',tone)

@@ -63,8 +63,8 @@ Urutan masalah dalam skrip ialah cara bercerita, bukan sejarah sebenar. Jangan t
 ## Render semula
 
 ```
-cp -r rumah-tiang-video /tmp/beku                                        # beku dulu, jangan edit sambil render
-for k in 0 1 2 3; do ROOT=/tmp/beku node /tmp/beku/tools/frames.mjs PLATE 1080 1920 --range 0 1992 4 $k & done   # sambung sendiri kalau terputus
+mkdir /tmp/beku && cp -r rumah-tiang-video orang-v2 /tmp/beku            # beku dulu, jangan edit sambil render (orang dari orang-v2/)
+for k in 0 1 2 3; do ROOT=/tmp/beku node /tmp/beku/rumah-tiang-video/tools/frames.mjs PLATE 1080 1920 --range 0 1992 4 $k & done   # sambung sendiri kalau terputus
 node tools/pins.mjs pins.json && node tools/overlay.mjs OV pins.json     # lapisan kapsyen
 python tools/make_audio.py suara.wav mix.wav                             # suara + hujan, air, ketukan, guruh
 ffmpeg -framerate 30 -i PLATE/f%05d.jpg -framerate 30 -i OV/o%05d.png -i mix.wav -filter_complex "[0][1]overlay=format=auto,format=yuv420p" \

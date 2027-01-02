@@ -67,7 +67,8 @@ clips. Copy the structure and the look, never their sentences, scenes or models.
 | `assets/film.js` | one function per shot: `(u, t) => state` (u 0-1, t seconds). Pure functions, so any frame renders alone. |
 | `assets/world.js` | weather moods (rain, dusk, sun, night), ground with puddles, cut ground with soil face, water, plants, rain, post effects |
 | `assets/house.js` | the house with `set({fy, posts, stone, rot, steep, cover, slat…})`, white flow dashes, heat puffs |
-| `assets/man.js` | the person: `put`, `hand(side, point)`, `squat`, `sit`, `lie`, `bend`; eyes close by themselves when lying |
+| `assets/aksi.js` | what the person (`orang-v2`) does in each shot: push a board, wade, lift, slide a stone, lay thatch, sit, fan, sleep. Copy poses from here. |
+| `assets/man.js` | the first, old person (`orang.glb`); only used by `orang.html` now |
 | `overlay.html` + `tools/overlay.mjs` | captions, labels, page name as a transparent layer |
 | `tools/make_audio.py` | voice + synthesised rain, river, knocks, thunder, to -14 LUFS |
 | `tools/tex_fix.py` | cleans the person's texture at the sides and paints the closed eyes |
@@ -83,6 +84,11 @@ clips. Copy the structure and the look, never their sentences, scenes or models.
 - Night fill light is blue: put the lamp on the camera's side for a close-up of a face, or skin turns purple.
 - Noise around a round post must not spiral (angle + height in one sine looks like a drill bit).
 - Voice in dialect, captions in standard Malay.
+- A lamp right behind the person makes white specks along their outline: put the light a little in front (`lampAt`), which also shows the face.
+- Palms that hold something up: straight fingers (`fist` 0). Any curl sticks the fingers up in front of the beam.
+- Repeated work (slats, thatch): give the hands a way back to the next piece, or they jump.
+- Moving the camera of a shot with a label: run `tools/pins.mjs` again and redo those caption frames.
+- Serve from the repo root: the film page loads `../orang-v2/`.
 
 ## 7. Next film: the person comes first (user's request after "Rumah Atas Tiang")
 
