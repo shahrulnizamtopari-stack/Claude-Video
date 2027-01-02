@@ -19,6 +19,7 @@ const BEDS = {
   jengkerik: (d) => (t) => { const a = t % 0.92, k = (t % 0.046) / 0.046, b = (t + 0.4) % 1.31; return (Math.sin(TAU * 4350 * t) * (a < 0.33 ? Math.sin(Math.PI * k) ** 2 : 0) * 0.13 + Math.sin(TAU * 3720 * t) * (b < 0.5 ? Math.sin(Math.PI * k) ** 2 : 0) * 0.07) * fade(t, d, 0.4, 0.5); },   // crickets at night
   seram: (d, s) => { const a = soft(s); return (t) => (0.34 * Math.sin(TAU * 55 * t) + 0.24 * Math.sin(TAU * 58.3 * t) + 0.10 * Math.sin(TAU * 116.5 * t + 2 * Math.sin(TAU * 0.3 * t)) + a(240) * 0.9) * (0.7 + 0.3 * Math.sin(TAU * 0.45 * t)) * fade(t, d, 0.5, 0.35); },   // uneasy low hum
   rel: (d, s) => { const a = soft(s); return (t) => { const k = t % 0.62; return (a(420) * 1.6 + 0.35 * Math.sin(TAU * 95 * k) * Math.exp(-30 * k) + 0.25 * Math.sin(TAU * 110 * Math.max(0, k - 0.12)) * Math.exp(-30 * Math.max(0, k - 0.12))) * fade(t, d, 0.6, 0.8); }; },
+  gesek: (d, s) => { const a = soft(s), n = noise(s + 1); return (t) => { const w = 1 + 0.035 * Math.sin(TAU * 5.3 * t) + 0.02 * Math.sin(TAU * 23 * t); return (0.30 * Math.sin(TAU * 1830 * w * t) + 0.22 * Math.sin(TAU * 2710 * w * t + 1.3 * Math.sin(TAU * 37 * t)) + 0.12 * Math.sin(TAU * 4020 * w * t) + 0.30 * n() * (0.5 + 0.5 * Math.sin(TAU * 31 * t)) + a(300) * 2.2) * 0.62 * fade(t, d, 0.05, 0.18); }; },   // steel jaws on a steel rail
 };
 const HITS = {
   gemuruh: [2, (d, s) => { const a = soft(s); return (t) => a(110) * 5 * fade(t, d, 0.15, 1.2); }],
@@ -31,6 +32,7 @@ const HITS = {
   guli: [0.30, (d, s) => { const n = noise(s), f = 1 + 0.03 * Math.sin(s * 2.7); return (t) => 0.55 * (Math.sin(TAU * 2310 * f * t) * Math.exp(-62 * t) + 0.55 * Math.sin(TAU * 4870 * f * t) * Math.exp(-95 * t) + 0.3 * Math.sin(TAU * 7630 * f * t) * Math.exp(-150 * t) + 0.75 * Math.sin(TAU * 205 * t) * Math.exp(-34 * t) + 0.35 * n() * Math.exp(-420 * t)); }],   // a glass marble on a hard floor
   tok: [0.25, (d, s) => { const n = noise(s); return (t) => (0.9 * Math.sin(TAU * 148 * t) * Math.exp(-26 * t) + 0.4 * Math.sin(TAU * 390 * t) * Math.exp(-48 * t) + 0.3 * n() * Math.exp(-200 * t)); }],   // knuckles on a door
   dentum: [0.5, (d, s) => { const n = noise(s); return (t) => 0.6 * (Math.sin(TAU * 523 * t) * Math.exp(-16 * t) + 0.6 * Math.sin(TAU * 1317 * t) * Math.exp(-24 * t) + 0.35 * Math.sin(TAU * 2890 * t) * Math.exp(-40 * t) + 0.8 * Math.sin(TAU * 120 * t) * Math.exp(-20 * t) + 0.3 * n() * Math.exp(-180 * t)); }],   // a metal pipe knocking on its hook
+  tang: [1.1, (d, s) => { const n = noise(s), f = 1 + 0.06 * Math.sin(s * 3.1); return (t) => { const k = 1 - 0.18 * Math.min(1, t * 3); return 0.62 * (Math.sin(TAU * 196 * f * k * t) * Math.exp(-4.5 * t) + 0.7 * Math.sin(TAU * 517 * f * k * t) * Math.exp(-6 * t) + 0.5 * Math.sin(TAU * 1240 * f * k * t) * Math.exp(-10 * t) + 0.3 * Math.sin(TAU * 2870 * f * t) * Math.exp(-18 * t)) + 0.9 * n() * Math.exp(-60 * t); }; }],   // a steel rope that snaps
   pop: [0.16, () => (t) => Math.sin(TAU * (320 * t + 1500 * t * t)) * 0.5 * Math.exp(-22 * t)],
 };
 export const SOUNDS = { beds: Object.keys(BEDS), hits: Object.keys(HITS) };
