@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-700.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(../assets/fonts/JetBrainsMono-700.woff2);font-weight:700}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-400.woff2);font-weight:400}
+@font-face{font-family:Serif;src:url(../assets/fonts/EBGaramond-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#05070b;overflow:hidden;font-family:Inter;color:#fff}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.15) 18%,rgba(5,7,11,0) 40%,rgba(5,7,11,0) 65%,rgba(5,7,11,.6) 88%,#05070b 100%)}
+#ov{position:absolute;inset:0}
+.cap{position:absolute;top:1490px;left:0;right:0;text-align:center;font:700 48px/1.2 Inter;letter-spacing:-.5px;padding:10px 80px;text-shadow:0 3px 14px #000,0 0 4px #000;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.6) 30%,rgba(5,7,11,.6) 70%,rgba(5,7,11,0))}
+.cap b{color:#ff2d46}
+.pin{position:absolute;display:flex;align-items:center;gap:12px;transform:translate(-13px,-50%)}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 13px),-50%)}
+.pin s{width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #0b0d12;box-shadow:0 0 0 3px #fff;flex:none}
+.pin.hit s{background:#ff2d46;box-shadow:0 0 0 3px #ff2d46,0 0 0 16px rgba(255,45,70,.28),0 0 40px 18px rgba(255,45,70,.5)}
+.pin u{text-decoration:none;font:700 26px/1 Mono;letter-spacing:2px;background:#0b0d12;padding:9px 12px;border-radius:5px;white-space:nowrap}
+.pin.big u{font-size:42px;background:#ff2d46}
+.flag{position:absolute;transform:translate(-50%,-50%);width:92px;height:60px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 8px 20px rgba(0,0,0,.6)}
+.flag svg{width:100%;height:100%;display:block}
+.panel{position:absolute;background:rgba(10,12,17,.94);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.k{font:700 24px/1.3 Mono;letter-spacing:3px;color:#c9d0d8}
+.src{font:700 20px/1.35 Mono;letter-spacing:.5px;color:#9aa3ad}
+.num{font:italic 700 190px/1 Serif;color:#ff2d46}
+.un{font:800 46px/1.15 Inter}
+.cal{position:absolute;width:430px;border-radius:20px;overflow:hidden;background:#fff;color:#111;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.cal .h{background:#2b313b;color:#fff;font:800 36px Inter;padding:14px;letter-spacing:3px}.cal.r .h{background:#d5162e}
+.cal .d{font:800 150px/1 Inter;padding-top:14px;letter-spacing:-6px}.cal .m{font:800 28px Inter;color:#59616c}.cal .q{font:800 36px/1.15 Inter;padding:14px 14px 22px}.cal.r .q{color:#d5162e}
+.title{position:absolute;left:0;right:0;top:200px;text-align:center;font:800 74px/1 Inter;text-shadow:0 8px 30px #000}.title b{display:block;color:#ff2d46;font-size:150px;letter-spacing:-5px;margin:8px 0}
+.stamp{position:absolute;font:800 58px Inter;color:#ff2d46;border:6px solid #ff2d46;padding:10px 24px;border-radius:10px;transform:rotate(-6deg);letter-spacing:1px;background:rgba(10,12,17,.94);white-space:nowrap}
+.opt{position:absolute;width:420px;height:300px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:800 58px Inter;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,30,50,0) 35%,rgba(255,30,50,.42) 100%)}
+.cd{position:absolute;width:465px;overflow:hidden}.cd>div:first-child{padding:20px 24px;font:800 38px Inter}.cd>div:last-child{padding:26px 24px 28px}.src{color:#b4bcc6}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><div class="vig"></div><div id="ov"></div>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script type="module">
+import { createGlobe } from "../assets/globe.js";
+const F = +(new URLSearchParams(location.search).get("f") || 1), ov = document.getElementById("ov");
+const g = await createGlobe(document.getElementById("gl"), { W: 1080, H: 1920, base: "../assets/" });
+const topo = await (await fetch("../assets/geo/countries-10m.json")).json();
+const C = topojson.feature(topo, topo.objects.countries).features, by = (id) => C.find((c) => +c.id === id);
+const IR = by(364), GULF = [682, 414, 634, 784].map(by);
+const html = (s) => ov.insertAdjacentHTML("beforeend", s);
+// borders
+const world = false;
+{ const L = g.layer("borders", 0, world ? { lon0: -130, lon1: -60, lat0: 15, lat1: 60, ppd: 40 } : { lon0: 25, lon1: 75, lat0: 8, lat1: 48, ppd: 80 }), c = L.ctx;
+  c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = world ? 1.5 : 2; for (const f of C) { L.path(f.geometry); c.stroke(); } L.tex.needsUpdate = true; }
+function fill(name, f, R, paint, z, w = 4, edge = "#fff") { const L = g.layer(name, z, R), c = L.ctx; c.save(); L.path(f.geometry); c.clip("evenodd"); paint(c, L); c.restore(); c.strokeStyle = edge; c.lineWidth = w; L.path(f.geometry); c.stroke(); L.tex.needsUpdate = true; }
+const RI = { lon0: 43, lon1: 64, lat0: 24, lat1: 41, ppd: 130 };
+const redIran = (a = .5) => fill("iran", IR, RI, (c, L) => { c.fillStyle = `rgba(190,18,40,${a})`; c.fillRect(0, 0, L.OW, L.OH); c.fillStyle = "rgba(60,0,8,.28)"; for (let y = 0; y < L.OH; y += 12) c.fillRect(0, y, L.OW, 5); }, 2, 6, "#ff3d55");
+const flagIran = () => fill("iran", IR, RI, (c, L) => { const y0 = L.oy(39.8), y1 = L.oy(25), h = (y1 - y0) / 3; ["rgba(35,159,64,.66)", "rgba(255,255,255,.66)", "rgba(218,0,0,.66)"].forEach((q, i) => { c.fillStyle = q; c.fillRect(0, y0 + i * h, L.OW, h + 1); }); }, 2, 5);
+const gulf = (a = .34) => GULF.forEach((f, i) => fill("g" + i, f, { lon0: 34, lon1: 57, lat0: 16, lat1: 33, ppd: 120 }, (c, L) => { c.fillStyle = `rgba(14,58,170,${a + .3})`; c.fillRect(0, 0, L.OW, L.OH); }, 1, 4, "rgba(150,190,255,.85)"));
+// flags
+const pin = (lat, lon, t, cls = "") => { const p = g.project(lat, lon); html(`<div class="pin ${cls}" style="left:${p.x}px;top:${p.y}px"><s></s><u>${t}</u></div>`); };
+const cap = (s) => html(`<div class="cap">${s}</div>`);
+const view = (lat, lon, dist, yShift = 0, tilt = 0) => g.setView({ lat, lon, dist, yShift, tilt });
+const rib = (pts, o, prog = 1) => { const r = g.ribbon(pts, { seg: 40, ...o }); r.u.op.value = 1; r.u.prog.value = prog; return r; };
+const P = { minhad: [25.03, 55.37], udeid: [25.12, 51.31], salem: [29.35, 47.52], kharj: [24.06, 47.58], riyadh: [24.71, 46.67], kuwait: [29.37, 47.98], dubai: [25.2, 55.27], hormuz: [26.57, 56.25] };
+const panel = (x, y, w, s, st = "") => html(`<div class="panel" style="left:${x}px;top:${y}px;width:${w}px;padding:30px;text-align:center;${st}">${s}</div>`);
+const card = (x, y, h, hd, col, b, src) => html(`<div class="panel cd" style="left:${x}px;top:${y}px;height:${h}px"><div style="background:${col}">${hd}</div><div><div style="font:800 40px/1.25 Inter">${b}</div><div class="src" style="margin-top:22px">${src}</div></div></div>`);
+const stamp = (x, y, t, c = "#ff2d46", z = 58, r = -5) => html(`<div class="stamp" style="left:${x}px;top:${y}px;color:${c};border-color:${c};font-size:${z}px;transform:rotate(${r}deg)">${t}</div>`);
+const dim = (a) => html(`<div style="position:absolute;inset:0;background:rgba(5,7,11,${a})"></div>`);
+// attack arcs: bowed lines from inside Iran (launch points unknown, so they are labelled as an illustration)
+const arc = (from, to, bow = 1.3, o = {}) => { const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24, b = Math.sin(Math.PI * u) * bow; pts.push([from[1] + (to[1] - from[1]) * u + b * .5, from[0] + (to[0] - from[0]) * u + b * .35]); } rib(pts, { color: 0xff2d46, width: 3.4, dash: 22, seg: 2, ...o }); const e = g.project(...to); };
+const hitRing = (ll, r = 70) => { const p = g.project(...ll); html(`<div style="position:absolute;left:${p.x}px;top:${p.y}px;width:${2 * r}px;height:${2 * r}px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(255,245,210,.95) 0,rgba(255,180,60,.8) 18%,rgba(255,60,40,.35) 48%,rgba(255,40,40,0) 70%)"></div>`); };
+const TO = [[P.minhad, [28.6, 55.8]], [P.udeid, [29, 52.6]], [P.salem, [32, 49.6]], [P.kharj, [30.4, 50.6]]];
+const drone = `<svg width="150" height="92" viewBox="0 0 150 92"><path d="M75 4L146 78H98L75 88 52 78H4Z" fill="#c9d0d8"/><path d="M75 4v84" stroke="#56606d" stroke-width="5"/><circle cx="75" cy="86" r="6" fill="#ff2d46"/></svg>`;
+const SC = {
+  1() { redIran(.6); gulf(.3); view(28.3, 51.6, 1.02, .02); TO.forEach(([t, f]) => arc(f, t)); TO.forEach(([t]) => hitRing(t, 62));
+    html(`<div id="tint"></div><div class="title" style="font-size:80px">IRAN DAH<b style="font-size:190px">BALAS</b></div>`);
+    panel(100, 1130, 880, `<div class="un" style="font-size:52px">SASARAN: PANGKALAN AS</div><div class="un" style="color:#ffcf4a;margin-top:12px;font-size:42px;white-space:nowrap">DILAPOR TERBUNUH: ORANG AWAM</div><div class="src" style="margin-top:16px">SABTU, 2 JANUARI 2027</div>`); cap("Iran <b>dah balas</b>"); },
+  2() { redIran(.5); gulf(.42); view(27.3, 51.2, .82, .17); TO.forEach(([t, f]) => arc(f, t)); TO.forEach(([t]) => hitRing(t, 48));
+    pin(...P.minhad, "AL MINHAD", "hit l"); pin(...P.udeid, "AL UDEID", "hit l"); pin(...P.salem, "ALI AL SALEM", "hit"); pin(...P.kharj, "ARAB SAUDI", "hit");
+    panel(90, 990, 900, `<div class="k">PANGKALAN JADI SASARAN DI</div><div class="num" style="font-size:180px">4</div><div class="un">NEGARA</div><div class="un" style="font-size:34px;color:#c9d0d8;margin-top:14px">UAE · QATAR · KUWAIT · ARAB SAUDI</div><div class="src" style="margin-top:16px">PEGAWAI PENTAGON KEPADA CBS · GARISAN ILUSTRASI</div>`); cap("pangkalan di <b>empat negara</b> jadi sasaran"); },
+  3() { redIran(.4); gulf(.42); view(25.4, 52.4, .36, .17); arc([28.2, 52.9], P.udeid, .6); hitRing(P.udeid, 80); pin(...P.udeid, "AL UDEID", "hit big l");
+    card(60, 870, 400, "IRAN DAKWA", "#d5162e", `Radar dan tangki minyak <span style="color:#ff6b7c">musnah</span>`, "KENYATAAN IRGC"); card(555, 870, 400, "AMERIKA", "#2b5fd0", `Sahkan jadi sasaran. Kerosakan <span style="color:#8db4ff">belum diumumkan</span>`, "CBS · DEFENSE POST");
+    stamp(215, 1310, "BELUM DISAHKAN", "#ff2d46", 72); cap("Tapi kerosakan tu <b>belum disahkan</b>"); },
+  4() { gulf(.42); view(24.9, 46.9, .3, .17); hitRing(P.riyadh, 90); pin(...P.riyadh, "RIYADH", "hit big");
+    panel(75, 800, 930, `<div style="display:flex;align-items:center;gap:34px;text-align:left"><div style="display:flex;gap:10px">${drone}${drone}</div><div><div class="k" style="color:#ffcf4a">KEDUTAAN AMERIKA</div><div style="font:800 66px/1.1 Inter;margin-top:8px">2 DRON,<br><span style="color:#ff2d46">TERBAKAR</span></div></div></div><div class="src" style="margin-top:20px;text-align:center">SAUDI: KEBAKARAN KECIL, TIADA MANGSA<br>AP: KEROSAKAN KETARA</div>`);
+    panel(75, 1190, 930, `<div style="font:800 42px/1.25 Inter">Iran: kedutaan <span style="color:#8db4ff">bukan sasaran</span></div><div class="src" style="margin-top:12px">MENTERI LUAR IRAN KEPADA CNN</div>`, "border-left:12px solid #2b5fd0"); cap("Kedutaan Amerika di Riyadh <b>kena dua dron</b>"); },
+  5() { gulf(.3); view(26.4, 51.2, .66, .17); pin(...P.riyadh, "RIYADH", "hit big l"); document.querySelector(".pin").style.marginLeft = "150px"; pin(...P.kuwait, "KUWAIT", "hit big"); pin(...P.dubai, "DUBAI", "hit big l");
+    panel(60, 860, 960, `<div class="k">TERBUNUH KENA SERPIHAN</div><div style="display:flex;justify-content:space-around;margin-top:14px">${[["12", "RIYADH"], ["3", "KUWAIT"], ["1", "DUBAI"]].map(([n, t]) => `<div style="width:290px"><div class="num" style="font-size:190px">${n}</div><div class="un">${t}</div></div>`).join("")}</div><div class="src" style="margin-top:26px">SEKURANG-KURANGNYA · KENYATAAN RASMI SAUDI, KUWAIT DAN DUBAI</div>`);
+    cap("Semua kena <b>serpihan yang jatuh dari langit</b>"); },
+  6() { redIran(.34); view(32, 53.5, 1.25, .17); dim(.3);
+    panel(90, 790, 900, `<div class="k">TERBUNUH DI IRAN</div><div class="num" style="font-size:230px">97</div><div style="display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin:20px 30px 0">${Array.from({ length: 97 }, (_, i) => `<i style="width:22px;height:22px;border-radius:50%;background:${i === 96 ? "#ffcf4a" : "#8a95a3"};${i === 96 ? "box-shadow:0 0 24px 8px rgba(255,207,74,.7)" : ""}"></i>`).join("")}</div><div class="un" style="color:#ffcf4a;margin-top:26px">PALING MUDA: 18 BULAN</div><div class="src" style="margin-top:12px">KEMENTERIAN KESIHATAN IRAN · ISNA LAPOR 161</div>`);
+    cap("Yang paling muda, <b>lapan belas bulan</b>"); },
+  7() { redIran(.4); gulf(.25); view(26.3, 55.9, .36, .17); rib([[51.6, 27.0], [53.6, 26.0], [55.2, 26.1], [56.1, 26.55]], { color: 0xffcf4a, width: 5, dash: 24 });
+    { const p = g.project(...P.hormuz); html(`<svg style="position:absolute;left:${p.x - 75}px;top:${p.y - 75}px" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="rgba(255,45,70,.25)" stroke="#ff2d46" stroke-width="12"/><path d="M48 48l54 54M102 48l-54 54" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg><div style="position:absolute;left:${p.x - 230}px;top:${p.y - 155}px;width:460px;text-align:center"><span style="font:700 42px Mono;background:#ff2d46;padding:10px 16px;border-radius:5px">SELAT HORMUZ</span></div>`); }
+    card(60, 920, 420, "IRAN KATA", "#d5162e", `Selat Hormuz<br><span style="color:#ff6b7c;font-size:66px">DITUTUP</span>`, "MENTERI LUAR IRAN<br>KEPADA CNN"); panel(555, 920, 465, `<div class="k">MINYAK BRENT</div><div class="num" style="font-size:150px;margin:26px 0 8px">&gt;$100</div><div class="un" style="color:#ff6b7c;font-size:40px">▲ LEBIH 12%</div><div class="src" style="margin-top:16px">PENUNJUK HUJUNG MINGGU<br>NBC NEWS</div>`, "height:420px");
+    cap("minyak Brent <b>atas seratus dolar</b>"); },
+  8() { redIran(.5); gulf(.3); view(30, 52, 1.5, .18);
+    card(60, 850, 440, "TRUMP KATA", "#2b5fd0", `Iran balas <span style="color:#8db4ff">“agak sederhana”</span> saja, sebab dah lemah`, "SIDANG MEDIA, 2 JAN<br>CNN"); card(555, 850, 440, "IRAN KATA", "#d5162e", `Serangan <span style="color:#ff6b7c">“hebat dan dahsyat”</span> akan datang`, "KETUA STAF TENTERA IRAN<br>CBS"); cap("Iran pula janji, <b>serangan dahsyat</b>"); },
+  9() { view(29, 51.2, 1.35, .13); dim(.66); const R = ((a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(11), N = () => (R() + R() + R()) / 3 - .5;
+const at = (ll, n, sx, sy) => Array.from({ length: n }, () => { const p = g.project(ll[0] + N() * 1.5 * sy, ll[1] + N() * 1.5 * sx); return `<i style="position:absolute;left:${p.x}px;top:${p.y}px;width:13px;height:13px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 22px 8px rgba(255,180,70,.55)"></i>`; }).join("");
+    html(at(P.riyadh, 12, 2.4, 2) + at(P.kuwait, 3, .9, .8) + at(P.dubai, 1, .1, .1) + at([32.4, 53.4], 97, 11, 8)); html(`<div style="position:absolute;left:0;right:0;top:1130px;text-align:center;font:800 60px/1.25 Inter;text-shadow:0 6px 30px #000">YANG MATI<br><span style="color:#ffcf4a;font-size:84px">TAK PERNAH DITANYA</span></div><div class="src" style="position:absolute;left:0;right:0;top:1370px;text-align:center">1 CAHAYA = 1 NYAWA · KEDUDUKAN ILUSTRASI</div>`); cap("Yang mati, <b>tak pernah ditanya pun</b>"); },
+  10() { flagIran(); view(33, 52.5, 1.9, .14);
+    html(`<div class="title" style="top:190px;font-size:64px">SIAPA PATUT<b style="font-size:118px">BERHENTI DULU?</b></div><div class="opt" style="left:100px;top:950px;background:#2b5fd0;font-size:50px;text-align:center;line-height:1.15">AMERIKA &amp;<br>ISRAEL</div><div class="opt" style="right:100px;top:950px;background:#b3121f">IRAN</div><div style="position:absolute;top:1310px;left:0;right:0;text-align:center;font:800 64px Inter;color:#ffcf4a;letter-spacing:3px">KOMEN ↓</div>`); cap("Siapa patut <b>berhenti dulu?</b>"); },
+};
+SC[F](); g.setView({}); g.render(); document.body.dataset.ready = 1;
+</script></body></html>
