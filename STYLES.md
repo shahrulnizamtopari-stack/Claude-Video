@@ -180,7 +180,7 @@ dan `terowong-video/` (terowong air bawah Titiwangsa: mesin korek, air memancut,
 
 ![Anjing toleh, kawan pecut](docs/styles/kalau-kena-anjing.jpg)
 
-**Projek rujukan:** `anjing-video/` ("Kena kejar anjing, nok buat guane?"), `karan-video/` ("Kawan kena karan, nok buat guane?"), `babi-video/` ("Kena kejar babi hutan, nok buat guane?") dan `sungai-video/` ("Kereta masuk sungai, nok buat guane?"). **Sebut:** *"style kalau kena"* atau *"macam video anjing tu"*.
+**Projek rujukan:** `anjing-video/` ("Kena kejar anjing, nok buat guane?"), `karan-video/` ("Kawan kena karan, nok buat guane?"), `babi-video/` ("Kena kejar babi hutan, nok buat guane?"), `sungai-video/` ("Kereta masuk sungai, nok buat guane?"), `tebuan-video/` ("Tebuan serang, nok buat guane?") dan `ular-video/` ("Jumpa ular, nok buat guane?", paling baru). **Sebut:** *"style kalau kena"* atau *"macam video anjing tu"*.
 
 - Siang, terang, kampung; orang dan anjing 3D yang betul-betul bergerak (kulit, bulu, baju, selipar tercabut).
 - Potongan setiap 2–4 saat, kamera dekat dan bergerak, tunjuk terus apa yang disebut; babak x-ray dan mikroskop.
