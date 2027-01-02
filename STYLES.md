@@ -263,12 +263,13 @@ badan manusia, angkasa, belah kilang atau kabel.
 |---|---|
 | ![Belah](docs/styles/tapi-jadi-belah.jpg) | ![Malam](docs/styles/tapi-jadi-malam.jpg) |
 | ![Hutan, asap](docs/styles/tapi-jadi-hutan-asap.jpg) | ![Hutan, api](docs/styles/tapi-jadi-hutan-api.jpg) |
+| ![Perigi, dinding runtuh](docs/styles/tapi-jadi-perigi-runtuh.jpg) | ![Perigi, paras air](docs/styles/tapi-jadi-perigi-perigi.jpg) |
 
 **Rupa:** 3D separa realistik, hujan, biru sejuk di luar dan oren hangat di dalam. Rumah dibelah untuk tunjuk air, angin dan haba bergerak.
 
 **Cerita:** "Kalau kau… Tapi… Jadi kau…". Setiap penyelesaian bawa masalah baru. Kapsyen 1-3 patah perkataan, satu perkataan kuning. Tiada muzik.
 
-**Sebut:** *"style tapi jadi"* *"macam video rumah tiang"* atau *"macam video hutan"*. **Contoh projek:** `rumah-tiang-video/`, `hutan-video/`
+**Sebut:** *"style tapi jadi"* *"macam video rumah tiang"* atau *"macam video hutan"* atau *"macam video perigi"*. **Contoh projek:** `rumah-tiang-video/`, `hutan-video/`, `perigi-video/` (perigi kampung: tanah berlapis, cincin batu, paras air naik turun)
 
 ---
 

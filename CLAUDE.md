@@ -44,7 +44,8 @@ Vertical 3D explainer videos (Malay voiceover) made with HyperFrames + Three.js.
 - **TAPI… JADI** (survival / "kenapa direka macam ni" story told to "kau": each fix causes the next problem, hard cuts, repeated sliced side
   view, no music): when the user says "style tapi jadi", "macam video gua tu" or "macam video buaian tu", use the `tapi-jadi-style` skill
   (`.claude/skills/tapi-jadi-style/SKILL.md`). Own engine, not HyperFrames. Reference projects: `rumah-tiang-video/` ("Rumah Atas Tiang"; "macam video rumah tiang") and
-  `hutan-video/` ("Satu Malam Dalam Hutan": rainforest shelter, fire, smoke, night; "macam video hutan").
+  `hutan-video/` ("Satu Malam Dalam Hutan": rainforest shelter, fire, smoke, night; "macam video hutan") and
+  `perigi-video/` ("Perigi Kampung": digging a village well, real hole in layered soil, stone rings, water table; "macam video perigi").
 - **3D styles library (73 ready-made 3D looks):** use the `3d-styles` skill (`.claude/skills/3d-styles/SKILL.md`) when the user says
   "3d-styles", names a style from its catalogue, or wants a 3D look the house styles don't cover (size / money comparison, crime scene,
   crash replay, anatomy, space, factory cutaway). It has its own engine, not HyperFrames. Approval stops still apply.

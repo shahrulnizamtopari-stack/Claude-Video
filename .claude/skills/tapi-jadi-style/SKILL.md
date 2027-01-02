@@ -1,12 +1,12 @@
 ---
 name: tapi-jadi-style
-description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. Reference projects - rumah-tiang-video/ and hutan-video/ ("macam video hutan").
+description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. Reference projects - rumah-tiang-video/, hutan-video/ ("macam video hutan") and perigi-video/ ("macam video perigi").
 ---
 
 # TAPI… JADI
 
 Status: studied from two reference clips (cave fire 67.8 s, hammock under a tarp 61.0 s), then used for a finished film:
-`rumah-tiang-video/` ("Rumah Atas Tiang", 66.4 s, 24 shots). Second film: `hutan-video/` ("Satu Malam Dalam Hutan", 67.6 s, 24 shots).
+`rumah-tiang-video/` ("Rumah Atas Tiang", 66.4 s, 24 shots). Second film: `hutan-video/` ("Satu Malam Dalam Hutan", 67.6 s, 24 shots). Third: `perigi-video/` ("Perigi Kampung", 69.4 s, 29 shots).
 **New films start as a copy of the nearer one** (house / village: rumah-tiang; forest, fire, smoke: hutan). The numbers in §1-§4 are measured from the
 clips. Copy the structure and the look, never their sentences, scenes or models.
 
@@ -99,6 +99,15 @@ clips. Copy the structure and the look, never their sentences, scenes or models.
 - Hands near a fire: move the body back until the fingers clear the flames. Smoke in front of a face: keep it thin.
 - Squatting with arms forward: keep the elbow between the knees (pole `[0.3, -1, 0]`), or the sleeve sinks into the thigh.
 - Full render at 1080×1920 here: about 80 min with 4 workers (one shot per worker, resumes by skipping existing frames).
+
+**Added by `perigi-video/`**
+- `assets/perigi.js`: a real hole in the ground. The soil face is one plane at z = 0 whose shader discards the well shape and paints the layers, damp soil and
+  the water table (`wt`); the same model serves the slice (`cut`) and the close-ups. `B.set({ d, ring, deep, lip, apr, grav, wt, wl, clr, gal, bite … })` is the whole state.
+- Cut stones: back faces draw the cut surface (texture looked up where the view ray meets the cut plane, flat light); a custom depth material drops the near half from shadows.
+- `A.dig` (hoe swing), `A.rope` (hand over hand), `B.over` (rope round the pulley), `pour` (thrown water), `burst` (flying dirt).
+- **three.js shares one program between materials whose `onBeforeCompile` has the same source text.** Give each variant a `customProgramCacheKey`, or floor and wall swap shaders.
+- Eye bones are scaled 1.24: from the side the small eyeballs showed the red socket. Hands only reach about 0.6 m: if a prop floats, move the person closer, not the hand target.
+- `tools/scan.py framesdir` finds sudden jumps and dark frames; run it on a 108×192 render of every frame (about 5 minutes) before the final.
 
 ## 7. Next film: the person comes first (user's request after "Rumah Atas Tiang")
 

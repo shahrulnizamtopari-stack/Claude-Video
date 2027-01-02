@@ -1,6 +1,6 @@
-# Perigi Kampung (style TAPI… JADI + humor, page Tahu Dok?)
+# Perigi Kampung (style TAPI… JADI, page Tahu Dok?)
 
-Status: **skrip menunggu kelulusan.** Idea daripada pengguna. Orang: `orang-v2/`.
+Status: **siap, filem 69.4 s, 29 shot** (suara pengguna, tanpa storyboard atas permintaan). Idea daripada pengguna. Orang: `orang-v2/`.
 Pengguna pilih **versi tanpa lawak** (draf 1, ayat usikan dibuang). Draf 2 yang lawak disimpan di bawah untuk rujukan sahaja.
 
 ## Skrip untuk dirakam (versi dipilih)
