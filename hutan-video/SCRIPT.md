@@ -1,6 +1,6 @@
 # Satu Malam Dalam Hutan (style TAPI… JADI, page Tahu Dok?)
 
-Status: **storyboard bergambar siap (`storyboard/papan-1..4.jpg`), menunggu kelulusan dan rakaman suara.** Orang: `orang-v2/`. Masa shot dalam `assets/timing.js` masih sementara.
+Status: **siap dirender (67.6 s, 1080×1920).** Orang: `orang-v2/`. Masa shot dalam `assets/timing.js` ikut rakaman suara.
 
 ## Skrip untuk dirakam (lebih kurang 145 patah perkataan)
 

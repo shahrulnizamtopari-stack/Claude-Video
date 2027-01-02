@@ -1,12 +1,13 @@
 ---
 name: tapi-jadi-style
-description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. Reference project - rumah-tiang-video/.
+description: House style "TAPI… JADI" for vertical 3D survival / how-it-solves-it stories told to "kau" (Malay voiceover) - a chain of problem ("Tapi…") and fix ("Jadi kau…") where every fix causes the next problem, one place, one person seen from behind, hard cuts every 2-3 s between close action shots and ONE repeated sliced side view that shows air, water, smoke or heat moving as white dashes, 1-3 word captions with yellow danger words, no music, quiet ending in the rain. Use when the user says "style tapi jadi", "macam video gua tu", "macam video hammock / buaian tu", or wants a survival or "kenapa benda ni direka macam ni" story for the Tahu Dok page. Reference projects - rumah-tiang-video/ and hutan-video/ ("macam video hutan").
 ---
 
 # TAPI… JADI
 
 Status: studied from two reference clips (cave fire 67.8 s, hammock under a tarp 61.0 s), then used for a finished film:
-`rumah-tiang-video/` ("Rumah Atas Tiang", 66.4 s, 24 shots). **New films start as a copy of it.** The numbers in §1-§4 are measured from the
+`rumah-tiang-video/` ("Rumah Atas Tiang", 66.4 s, 24 shots). Second film: `hutan-video/` ("Satu Malam Dalam Hutan", 67.6 s, 24 shots).
+**New films start as a copy of the nearer one** (house / village: rumah-tiang; forest, fire, smoke: hutan). The numbers in §1-§4 are measured from the
 clips. Copy the structure and the look, never their sentences, scenes or models.
 
 ## 1. Story (this is what makes it work)
@@ -89,6 +90,15 @@ clips. Copy the structure and the look, never their sentences, scenes or models.
 - Repeated work (slats, thatch): give the hands a way back to the next piece, or they jump.
 - Moving the camera of a shot with a label: run `tools/pins.mjs` again and redo those caption frames.
 - Serve from the repo root: the film page loads `../orang-v2/`.
+
+**Added by `hutan-video/`**
+- `assets/world.js` forest with moods senja / gelap / malam / pagi; `assets/fx.js` flow dashes, smoke puffs, fire with embers; `assets/pondok.js` lean-to and parang;
+  `tools/voice.py` adds a pause to the voice; `tools/papan.*` makes the picture storyboard.
+- Smoke missing in some frames: puffs were turned to the previous frame's camera. The shot function runs twice per frame so they use the current one.
+- No depth pre-pass to save time: it leaves white specks on leaf edges. Update shadow maps only when something moved (`still:1` shots).
+- Hands near a fire: move the body back until the fingers clear the flames. Smoke in front of a face: keep it thin.
+- Squatting with arms forward: keep the elbow between the knees (pole `[0.3, -1, 0]`), or the sleeve sinks into the thigh.
+- Full render at 1080×1920 here: about 80 min with 4 workers (one shot per worker, resumes by skipping existing frames).
 
 ## 7. Next film: the person comes first (user's request after "Rumah Atas Tiang")
 
