@@ -19,3 +19,9 @@ Status: storyboard menunggu kelulusan pengguna.
 
 Fakta: 10 m -> sqrt(2*9.81*10) = 14 m/s = 50 km/j (tanpa rintangan angin). Kes Segamat: Sinar Harian, 17 Feb 2019 (kejadian Jun 2015, durian 2.5 kg,
 "ketika itu saya sedang dongak"). Jangan sebut nama atau tunjuk wajah mangsa.
+
+## Status (2 Jan 2027)
+- Storyboard approved by the user; final render running (`render_all.sh`, resumable; finished shots in `plates/`).
+- This look is called **"style real"** (name agreed with the user). After the film is delivered and the user is happy: make it a skill
+  (`.claude/skills/style-real/`), split `film.py` into reusable parts (man, durian, helmet, dummy, orchard), and add it to `CLAUDE.md` and `STYLES.md`.
+- Idea for later films: body motion and clothes from Crayon Humans (github.com/hyp3rclaw/crayon-humans; credit "Made with Crayon Humans by Crayon").
