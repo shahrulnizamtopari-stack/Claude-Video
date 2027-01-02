@@ -172,6 +172,15 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - Sounds `bara` (fire) and `loceng` (alarm bell), both with `from, to`.
    - Lessons: never show victims, let the smoke close over the scene; two copies of one person share a geometry, so convert its poses only once (`g.userData.siap`); a colour that must read as red needs the whole object recoloured at once, a half mix of blue and red turns purple. Blurred whips through smoke make this look slow to render: allow more time than for kondo.
 
+   **Night, suspense and a detective story (`guli-video/`).** The same kind of flat at 3 a.m.: dark rooms, lit windows, one lamp that follows the story. Reusable:
+   - `dunia.js`: `siang(0..1)` turns the whole world from night to day and back; `bangunan(..., { malam: true })` lights the city windows (`malamU`). `bilikU.L[...]` dims or lights each room by itself (`LAMPU` names them).
+   - `suluh(x, y, z, aim..., colour, power, angle, beam, [beam x, top, z, radius, height])` in `story.js`: one shadow lamp moved from scene to scene, with an optional visible cone. Put the lamp in front of a face and the cone above it: a lamp straight overhead draws a moustache under the nose.
+   - `lantun(start, length, height, n)` gives bounces that get shorter and lower; the same list drives a marble, a jumping pipe (`lompat(floor, h)`), the rings in the concrete (`bilikU.pukul`, `bilikU.gel`) and the sound (`tuk(list)`), so eye and ear always agree.
+   - `rumah.js`: `U.belah` slides the false ceiling open, `U.kejut` is the red pressure shock running along the pipe, `bukaDaun`, `baringkan(name, floor, on, pose)` for people in bed, `rambut` (long hair over a face), a guard's cap.
+   - `person(..., muka=[{}, {}])` in `alat/orang.py` gives each pose its own face (eyes shut, eyes wide, cheeky).
+   - Sounds: `guli` (glass marble), `tok` (knuckles), `dentum` (pipe on its hook), beds `jengkerik` (crickets) and `seram` (uneasy hum).
+   - Story shape worth repeating: eerie hook, three suspects each crossed out with a joke, the cut that shows the real cause, an honest "not proven 100%", and a twist that points at the viewer.
+
    **Open sea and long bends (`jambatan-video/`):**
    - `laut.js`: `const sea3 = laut({ height, wind, toward, deep, shoal, pars, foam, uniforms })`, then `sea3.set(t, camera)` in `update()`. Waves from a wind spectrum, reflections
      of sky and objects, sun glitter. `foam` is GLSL: raise `fo` (white water) or `calm` (smooth wake) from `p` (world x, z). Use `world({ water: false })`, `camera.far = 24000` and

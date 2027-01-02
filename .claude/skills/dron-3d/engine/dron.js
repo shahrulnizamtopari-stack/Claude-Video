@@ -8,7 +8,7 @@ import { COLOR } from './kit.js';
 import { clamp, mix, ramp } from './maths.js';
 import { drawCaptions, captionKey, loadCaptions } from './captions.js';
 export { THREE, W, H, scene };
-export { surface, pit, sea, mist, camera, sunAt, sunDir, sky, hazeU, gl, mood } from './look.js';
+export { surface, pit, sea, mist, camera, sunAt, sunDir, sun, sky, hazeU, gl, mood } from './look.js';
 export * from './maths.js';
 export * from './land.js';
 export * from './kit.js';
@@ -97,7 +97,7 @@ function fly(t) {
 }
 
 // ---------------------------------------------------------------- 2D overlay
-const onScreen = (p) => { const v = new THREE.Vector3(...p).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
+export const onScreen = (p) => { const v = new THREE.Vector3(...p).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 /** Red arrow moving along from -> to (3D points) between t0 and t1. */
 export function arrow(t, from, to, t0, t1, hex = COLOR.merah) {
   if (t < t0 || t > t1) return;

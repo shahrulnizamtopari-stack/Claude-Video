@@ -198,6 +198,10 @@ Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong v
 
 ![DRON 3D kebakaran: kondo](docs/styles/dron3d-api.jpg)
 
+**Malam, seram dan siasatan:** `guli-video/`. Rumah gelap pukul 3 pagi, lampu sorot pada suspek, siling dibelah untuk tunjuk punca sebenar, twist di hujung. Sebut "macam video bunyi guli".
+
+![DRON 3D malam dan siasatan: guli](docs/styles/dron3d-guli.jpg)
+
 ![DRON 3D belahan sisi: terowong](docs/styles/dron3d-belahan.jpg)
 
 **Cara minta:**

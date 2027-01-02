@@ -211,13 +211,19 @@ export function teres(n = 6, { seed = 1 } = {}) {
   for (const s of [-1, 1]) p.add(new THREE.ExtrudeGeometry(new THREE.Shape(V2([[-5, 0], [5, 0], [0, 2.1]])), { depth: 0.2, bevelEnabled: false }), mat('teresWall0', () => paint(walls[0], { skin: 'plaster', rough: 0.9 })), move(s * (n * U / 2 - 0.1) - 0.1, 6.25, 0, Math.PI / 2));
   return p.build();
 }
+/** Windows with their lights on: bangunan(..., { malam: true }); malamU.value = how bright (0 = day). */
+export const malamU = { value: 1 };
+const NYALA = {
+  kaca: 'if (abs(oN.y) < .5) { float u = abs(oN.x) > abs(oN.z) ? oP.z : oP.x; vec2 c = vec2(u / 1.6, oP.y / 3.7), f = fract(c), k = floor(c); float r1 = n_h(floor(k / vec2(4., 1.)) + 5.), r2 = n_h(k + 11.); float on = step(.84, r1) * step(.25, r2) * step(f.x, .9) * step(f.y, .78); totalEmissiveRadiance += mix(vec3(1., .70, .36), vec3(.62, .80, 1.), step(.55, n_h(floor(k / vec2(4., 1.)) + 31.))) * on * (.35 + .5 * r2) * malamK; }',
+  pangsa: 'if (abs(oN.y) < .5) { float u = abs(oN.x) > abs(oN.z) ? oP.z : oP.x; vec2 c = vec2(u / 3.6, oP.y / 3.1), f = fract(c), k = floor(c); float w = step(.2, f.x) * step(f.x, .72) * step(.32, f.y) * step(f.y, .82), r2 = n_h(k + 17.); totalEmissiveRadiance += mix(vec3(1., .66, .32), vec3(.75, .88, 1.), step(.7, n_h(k + 41.))) * w * step(.84, r2) * (.3 + 2.4 * (r2 - .84)) * malamK; }',
+};
 const FACADE = { // windows drawn from the shape of the building itself
   kaca: `if (abs(oN.y) < .5) { float u = abs(oN.x) > abs(oN.z) ? oP.z : oP.x; vec2 c = vec2(u / 1.6, oP.y / 3.7), f = fract(c); float line = max(step(.93, f.x), step(.8, f.y)); float lit = n_h(floor(c) + 3.); diffuseColor.rgb = mix(diffuseColor.rgb * (.55 + .6 * lit), vec3(.62, .66, .68), line * .7); }`,
   pangsa: `if (abs(oN.y) < .5) { float u = abs(oN.x) > abs(oN.z) ? oP.z : oP.x; vec2 c = vec2(u / 3.6, oP.y / 3.1), f = fract(c); float w = step(.2, f.x) * step(f.x, .72) * step(.32, f.y) * step(f.y, .82); float lit = n_h(floor(c)); diffuseColor.rgb = mix(diffuseColor.rgb * (1. - .3 * step(.94, f.y)), vec3(.07, .1, .13) + .1 * lit, w * .92); }`,
 };
 /** A tower block. style 'kaca' (glass office) or 'pangsa' (flats). */
-export function bangunan(w, d, h, { style = 'kaca', hex = '#5f7f92', seed = 1 } = {}) {
-  const r = random(seed), p = new Parts(), key = style + hex, wall = mat(key, () => paint(hex, { rough: style === 'kaca' ? 0.18 : 0.9, metal: style === 'kaca' ? 0.35 : 0, extra: FACADE[style] }));
+export function bangunan(w, d, h, { style = 'kaca', hex = '#5f7f92', seed = 1, malam = false } = {}) {
+  const r = random(seed), p = new Parts(), key = style + hex + (malam ? 'm' : ''), wall = mat(key, () => paint(hex, { rough: style === 'kaca' ? 0.18 : 0.9, metal: style === 'kaca' ? 0.35 : 0, extra: FACADE[style] + (malam ? NYALA[style] : ''), ...(malam ? { extraPars: 'uniform float malamK;', uniforms: { malamK: malamU } } : {}) }));
   p.add(boxG(w, h, d), wall).add(boxG(w + 5, 7, d + 5), concrete());
   if (style === 'kaca') { p.add(boxG(w * 0.72, h * 0.12, d * 0.72), wall, move(0, h, 0)); if (r() > 0.4) p.add(tubeG(0.5, 0.1, h * 0.16, 8), steel(), move(0, h * 1.12, 0)); for (const x of [-1, 1]) for (const z of [-1, 1]) p.add(boxG(0.9, h + 1, 0.9), white(), move(x * w / 2, 0, z * d / 2)); }
   else { for (const s of [-1, 1]) for (let y = 9; y < h - 2; y += 3.1) p.add(boxG(w * 0.86, 0.95, 0.9), white(), move(0, y, s * (d / 2 + 0.4))); p.add(boxG(w * 0.3, 3.4, d * 0.6), concrete(), move(0, h, 0)).add(boxG(w + 0.8, 0.6, d + 0.8), white(), move(0, h, 0)); }

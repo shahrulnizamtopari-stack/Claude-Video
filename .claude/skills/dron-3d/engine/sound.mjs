@@ -16,6 +16,8 @@ const BEDS = {
   enjin: (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(190) * 3.2 + (0.5 + 0.5 * Math.sin(TAU * 0.31 * t)) * (b(900) - a(190)) * 0.35 + 0.05 * Math.sin(TAU * 58 * t + 2 * Math.sin(TAU * 0.4 * t))) * fade(t, d, 0.4, 0.5); },
   bara: (d, s) => { const a = soft(s), n = noise(s + 1), r = noise(s + 2); let e = 0; return (t) => { if (r() > 0.9994) e = 0.3 + 0.7 * Math.abs(r()); e *= 0.9935; return (a(260) * 2.6 + n() * e * 0.8) * fade(t, d, 0.25, 0.3); }; },   // a fire: roar and crackle
   loceng: (d) => (t) => { const k = t % 0.075; return (Math.sin(TAU * 1180 * t) + 0.6 * Math.sin(TAU * 2990 * t) + 0.3 * Math.sin(TAU * 4410 * t)) * 0.16 * (0.35 + 0.65 * Math.exp(-38 * k)) * fade(t, d, 0.06, 0.25); },   // fire alarm bell
+  jengkerik: (d) => (t) => { const a = t % 0.92, k = (t % 0.046) / 0.046, b = (t + 0.4) % 1.31; return (Math.sin(TAU * 4350 * t) * (a < 0.33 ? Math.sin(Math.PI * k) ** 2 : 0) * 0.13 + Math.sin(TAU * 3720 * t) * (b < 0.5 ? Math.sin(Math.PI * k) ** 2 : 0) * 0.07) * fade(t, d, 0.4, 0.5); },   // crickets at night
+  seram: (d, s) => { const a = soft(s); return (t) => (0.34 * Math.sin(TAU * 55 * t) + 0.24 * Math.sin(TAU * 58.3 * t) + 0.10 * Math.sin(TAU * 116.5 * t + 2 * Math.sin(TAU * 0.3 * t)) + a(240) * 0.9) * (0.7 + 0.3 * Math.sin(TAU * 0.45 * t)) * fade(t, d, 0.5, 0.35); },   // uneasy low hum
   rel: (d, s) => { const a = soft(s); return (t) => { const k = t % 0.62; return (a(420) * 1.6 + 0.35 * Math.sin(TAU * 95 * k) * Math.exp(-30 * k) + 0.25 * Math.sin(TAU * 110 * Math.max(0, k - 0.12)) * Math.exp(-30 * Math.max(0, k - 0.12))) * fade(t, d, 0.6, 0.8); }; },
 };
 const HITS = {
@@ -26,6 +28,9 @@ const HITS = {
   desir: [0.7, (d, s) => { const a = soft(s), b = soft(s + 1); return (t) => (a(400 + 5200 * t / d) - b(300)) * 0.9 * Math.sin(Math.PI * t / d) ** 2; }],
   ting: [0.9, () => (t) => (Math.sin(TAU * 1046 * t) + 0.4 * Math.sin(TAU * 2637 * t)) * 0.28 * Math.exp(-7 * t)],
   hon: [0.42, (d) => (t) => (Math.sign(Math.sin(TAU * 415 * t)) * 0.5 + Math.sin(TAU * 523 * t) * 0.6 + 0.3 * Math.sin(TAU * 1046 * t)) * 0.22 * fade(t, d, 0.015, 0.06)],
+  guli: [0.30, (d, s) => { const n = noise(s), f = 1 + 0.03 * Math.sin(s * 2.7); return (t) => 0.55 * (Math.sin(TAU * 2310 * f * t) * Math.exp(-62 * t) + 0.55 * Math.sin(TAU * 4870 * f * t) * Math.exp(-95 * t) + 0.3 * Math.sin(TAU * 7630 * f * t) * Math.exp(-150 * t) + 0.75 * Math.sin(TAU * 205 * t) * Math.exp(-34 * t) + 0.35 * n() * Math.exp(-420 * t)); }],   // a glass marble on a hard floor
+  tok: [0.25, (d, s) => { const n = noise(s); return (t) => (0.9 * Math.sin(TAU * 148 * t) * Math.exp(-26 * t) + 0.4 * Math.sin(TAU * 390 * t) * Math.exp(-48 * t) + 0.3 * n() * Math.exp(-200 * t)); }],   // knuckles on a door
+  dentum: [0.5, (d, s) => { const n = noise(s); return (t) => 0.6 * (Math.sin(TAU * 523 * t) * Math.exp(-16 * t) + 0.6 * Math.sin(TAU * 1317 * t) * Math.exp(-24 * t) + 0.35 * Math.sin(TAU * 2890 * t) * Math.exp(-40 * t) + 0.8 * Math.sin(TAU * 120 * t) * Math.exp(-20 * t) + 0.3 * n() * Math.exp(-180 * t)); }],   // a metal pipe knocking on its hook
   pop: [0.16, () => (t) => Math.sin(TAU * (320 * t + 1500 * t * t)) * 0.5 * Math.exp(-22 * t)],
 };
 export const SOUNDS = { beds: Object.keys(BEDS), hits: Object.keys(HITS) };
