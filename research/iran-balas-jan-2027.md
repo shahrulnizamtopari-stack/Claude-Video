@@ -11,8 +11,8 @@ Situasi bergerak. Semak semula setiap angka sebelum VO dan sebelum post.
 | Iran: tiada niat sasarkan kedutaan | ✅ Araghchi | CNN |
 | Riyadh sekurang-kurangnya 12 terbunuh, 13 cedera, serpihan pintasan | ✅ Pertahanan Awam Saudi | NBC, CBS, Stripes |
 | Kuwait 3 warga Mesir; Dubai 1 warga India | ✅ tentera Kuwait; Pejabat Media Dubai | CBS, Stripes |
-| Iran 97 terbunuh, 389 cedera, termuda 18 bulan | ✅ Kementerian Kesihatan Iran. ISNA: 161. Tak diketahui berapa orang awam | CBS, NBC, CNN |
-| Iraq 42 terbunuh | ⚠️ pihak yang menyerang tak jelas; tak digunakan | Khaleej Times |
+| Iran 161 terbunuh, 765 cedera | ✅ Ketua Pertubuhan Kecemasan Kebangsaan Iran (CBS, 15:30 UTC). VO dirakam sebut 97 (Kementerian Kesihatan, lebih awal); skrin kira 97 lalu naik ke 161 "angka kemas kini". Termuda 18 bulan, Hormozgan. Tak diketahui berapa orang awam | CBS, NBC, CNN |
+| Iraq 42 terbunuh | ⚠️ CNN: balasan Iran bunuh "dozens" di Iraq, Qatar dan Saudi, tanpa butiran siapa. Tak digunakan; hook berlabel "di negara Teluk" | Khaleej Times, CNN |
 | Selat Hormuz ditutup | ✅ sebagai kenyataan Araghchi | NBC (petik CNN) |
 | Brent atas US$100, naik lebih 12% | ⚠️ penunjuk dagangan hujung minggu, bukan harga rasmi | NBC |
 | Trump: Iran balas "somewhat modestly" | ✅ | CNN |
