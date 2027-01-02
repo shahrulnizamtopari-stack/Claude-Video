@@ -79,5 +79,5 @@ export async function makeFilm(W, H, opt) {
     if (s.vill && !built) { built = true; for (const a of [[9, -6, 0.5, 1], [-17.5, -9, -0.7, 0.95], [3.6, -15, 0.15, 1], [14.5, -17, 0.3, 1], [-15.8, -24, -0.3, 1.05], [-2.6, -27, 0.1, 1]]) cloneAt(...a); } extra.forEach((g) => (g.visible = !!s.vill));
     if (s.eaveK) eave(T_, s.eaveK, 60); D.end(); P.end(); drops.count = dn; drops.visible = dn > 0; drops.instanceMatrix.needsUpdate = true; s.t = T_; s.roof = RF(s.h); if (!s.lampAt) s.lampAt = V(house.lamp.position.x, house.lamp.position.y + s.h.fy + 0.09, house.lamp.position.z + 0.12); house.root.updateMatrixWorld(true); w.render(s); lastS = s;
     return i; }
-  const mark = (T_) => { const i = draw(T_); const p = i === 7 ? V(-1.85, 0.06, 2.6) : V(0.3, 4.6, 2.5); return w.proj(p); };
+  const mark = (T_) => { const i = draw(T_); const p = i === 7 ? V(-1.67, 0.1, lerp(2.86, 2.35, io((T_ - CUTS[7] - 0.25) / 1.25)) + 0.1) : V(0.3, 4.6, 2.5); return w.proj(p); };
   return { draw, mark, w, state, END, CUTS }; }
