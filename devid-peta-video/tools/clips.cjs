@@ -1,0 +1,14 @@
+// node tools/clips.cjs name ... -> assets/clip/<name>/0000.jpg: moving 3D windows (30 fps, 1080x900 crop) from devid-video's sets, timed to THIS film
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path"), SRC = path.resolve(__dirname, "../../devid-video"), OUT = path.resolve(__dirname, "../assets/clip");
+const T = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../assets/story.js"), "utf8").match(/export const T = (\{.*?\});/)[1]), DUR = T.end_vo + 3.8;
+// name: [shot index in devid-video, next shot index, film start, film end, crop y, hit times]
+const C = { hangar: [0, 1, 0, T.tujuh, 150, []], sel: [7, 8, T.tarakan + .6, T.umno2 + .5, 180, [T.sosma, T.sosma]], beku: [14, 15, T.mainmain - .5, T.kalau - .1, 250, [T.aset2, T.dibekukan]],
+  gelap: [16, 17, T.kalau - .3, T.sebab, 150, [T.dibatalkan, T.diharamkan, T.dibubarkan]], buai: [17, 18, T.sebab - .1, T.jadi2 + .2, 120, []] };
+const types = { ".html": "text/html", ".js": "text/javascript", ".woff2": "font/woff2" };
+(async () => { const br = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  for (const n of process.argv.slice(2)) { const [i, j, a, e, y, k] = C[n], p = await br.newPage({ viewport: { width: 1080, height: 1420 } }); p.on("pageerror", (x) => console.log("pageerror:", x.message));
+    const page = `<style>@font-face{font-family:Mont;font-weight:700;src:url(assets/fonts/montserrat-latin-700-normal.woff2)}@font-face{font-family:Barlow;font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2)}body{margin:0}</style><canvas id=c width=1080 height=1420></canvas><script src="assets/story.js"></script><script>STORY.S[${i}]=${a};STORY.S[${j}]=${e};STORY.K[${i}]=${JSON.stringify(k)};STORY.DUR=${n == "buai" ? e : DUR}</script><script type=module src="assets/room.js"></script>`;
+    await p.route("http://local/**", (r) => { const u = new URL(r.request().url()).pathname; if (u == "/") return r.fulfill({ body: page, contentType: "text/html" }); const f = path.join(SRC, u); fs.existsSync(f) ? r.fulfill({ body: fs.readFileSync(f), contentType: types[path.extname(f)] || "application/octet-stream" }) : r.fulfill({ status: 404, body: "" }); });
+    await p.goto("http://local/"); await p.waitForFunction(() => window.ROOM); await p.evaluate(() => ROOM.ready); fs.mkdirSync(`${OUT}/${n}`, { recursive: true });
+    const N = Math.ceil((e - a) * 30); for (let f = 0; f < N; f++) { const o = `${OUT}/${n}/${String(f).padStart(4, "0")}.jpg`; if (fs.existsSync(o)) continue; await p.evaluate(([n, t]) => ROOM.draw(n, t, document.getElementById("c")), [n, a + f / 30]); await p.screenshot({ path: o, type: "jpeg", quality: 86, clip: { x: 0, y, width: 1080, height: 900 } }); }
+    fs.writeFileSync(`${OUT}/${n}/info.json`, JSON.stringify({ a, n: N })); console.log(n, N); await p.close(); } await br.close(); })();

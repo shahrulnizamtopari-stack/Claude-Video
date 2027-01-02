@@ -1,6 +1,6 @@
 # Duit Dadah Masuk Politik? (versi PETA)
 Style: MAP ANIMATION, asas `iran-video/` (peta) + `tudm-video/` (tekstur Asia Tenggara). Tingkap 3D kecil: still daripada `devid-video/assets/room.js`.
-Storyboard: `boards/frame.html?f=1..12`, `tools/shoot_frames.cjs`, `tools/shoot_board.cjs`. `tools/` lain masih salinan projek Iran, perlu ditukar bila VO siap.
+Storyboard: `boards/frame.html?f=1..12`, `tools/shoot_frames.cjs`, `tools/shoot_board.cjs`. Filem: `index.html`. Turutan: `tools/build_story.py`, `tools/clips.cjs hangar sel beku gelap buai` (tingkap 3D, tidak dalam git), `tools/make_sfx.py`, `tools/scan.cjs`, `tools/capture.cjs` x4, ffmpeg, `tools/remix_audio.sh`.
 Versi kad berita: `devid-video/` (disimpan, tidak dirender).
 
 ## Skrip VO

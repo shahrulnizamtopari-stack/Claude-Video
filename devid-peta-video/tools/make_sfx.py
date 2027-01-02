@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound bed for iran-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
+"""Sound bed for devid-peta-video (assets/sfx.wav, 48 kHz mono). Every sound sits on something visible; times come from
 assets/story.js (VO time), so run tools/build_story.py first."""
 import os, re, json, wave
 import numpy as np
@@ -46,37 +46,48 @@ def tick(): return tone(2400, .025, .001, .02) * .25
 n = N; tt = np.arange(n) / SR
 drone = sum(np.sin(2 * np.pi * f * tt + k) / k for k, f in enumerate([55, 110, 165, 220], 1))
 drone *= (0.6 + 0.4 * np.sin(2 * np.pi * tt / 9)) * env(n, 2.0, 2.5)
+j0, j1 = int((T["sebab"] - .3) * SR), int((T["jadi2"] - .1) * SR); drone[j0:j1] *= .25  # quiet bed under the child beat
 put(drone * 0.035, 0, 1)
 
 def boom(t, g=0.9):
     n = int(1.2 * SR); tt = np.arange(n) / SR
     put(np.sin(2 * np.pi * (110 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt * 2.4), t, g); put(impact(.8), t, g * 0.8)
-# 1 hook
-put(whoosh(.8), 0.0, .3); put(impact(.5), T["khamis"] + .15, .6); put(whoosh(.8), T["jumaat"] - .5, .4); put(impact(.5), T["jumaat"] + .15, .6)
-boom(T["bom"], 1.3); boom(T["bom"] + .25, .6); boom(T["bom"] + .45, .6)
-# 2 cities
-put(whoosh(1.2), T["amerika"] - .3, .4)
-for k, g_ in (("serentak", .6), ("tehran", .7), ("isfahan", .7), ("mashhad", 1.1)): boom(T[k] - (.3 if k == "serentak" else .1), g_)
-# 3 measure
-put(whoosh(1.6), T["lebih"] - .2, .4)
 def count(t, d=1.2, k=16):
     for i in range(k): put(tick(), t + d * (1 - (1 - i / k) ** .5), 1)
-count(T["lebih"] + .25); put(ping(990), T["lebih"] + 1.6, .5)
-# 4 target
-put(whoosh(1.2), T["menurut"] - .2, .4); put(pop(), T["mojtaba"] - .4, .9); put(impact(.6), T["terbunuh"], .7); boom(T["belum2"], .9)
-# 5 two cards
-put(whoosh(1.0), T["kenapa2"] - .1, .35); put(whoosh(.6), T["trump2"] - .4, .4); put(ping(660), T["nuklear"] - .6, .5); put(whoosh(.6), T["tapi2"] - .2, .4); put(impact(.4), T["tapi2"] + .3, .4)
-# 6 America
-put(whoosh(2.2), T["skrg"] - .1, .5); put(pop(), T["kalendar"] - .2, .9); put(impact(.6), T["tiga"] + .1, .8); put(ping(1320), T["demokrat"] + .1, .5)
-put(impact(.5), T["kebetulan"] + .1, .6); put(impact(.5), T["peluang"], .6); put(impact(.6), T["bukti"] - .3, .7)
-# 7 Hormuz
-put(whoosh(2.0), T["kenapa3"] - .1, .5); put(ping(880), T["selat"], .5); put(whoosh(.6), T["perlima"] - 2.4, .35); put(ping(1100), T["perlima"], .5); put(whoosh(.6), T["sebelum2"] - .2, .35); count(T["sembilan"] - 1, 1.0); put(impact(.5), T["sembilan"] + .1, .6)
-# 8 gold
-put(whoosh(1.0), T["jadi"] - .2, .35); put(impact(.6), T["tentu"] - .25, .8); put(pop(), T["mac"] - .2, .8); count(T["jatuh2"] - .4); boom(T["belas"], .9)
-# 9 ending
-put(whoosh(1.0), T["korang"] - .5, .35); put(pop(), T["ancaman2"] - .2, 1); put(pop(), T["masa"] - .2, 1); put(ping(990), T["komen"], .5)
-put(whoosh(.8), T["end_vo"] + .3, .3); put(pop(), T["end_vo"] + 1.6, 1); put(pop(), T["end_vo"] + 2.1, 1)
-
+def hit(t, g=.6, d=.5): put(impact(d), t, g)
+def wh(t, g=.4, d=.8): put(whoosh(d), t, g)
+# 0 hook
+wh(0, .3); hit(.02, .6); hit(T["tentera"], .5); boom(T["politik"], 1.2)
+# 1 Subang
+wh(T["tujuh"] - .2, .5, 1.3); hit(T["tujuh"] + .25, .6); put(ping(880), T["subang"] - .6, .5); wh(T["hampir"] - .2, .35, .5); count(T["hampir"], 1.0); hit(T["sembilan"], .6)
+for i in range(5): put(pop(), T["dijumpai"] - .5 + i * .1, .7)
+# 2 one tonne
+wh(T["kini"] - .1, .45, 1.2); count(T["rampasan"], 1.1, 24); boom(T["tan"], .9); put(ping(1100), T["nilainya"] + .5, .5); hit(T["nilainya"] + .6, .4)
+# 3 people
+wh(T["tiga"] - .2, .3); count(T["tiga"], 1.0, 20); count(T["tiga2"], .5, 13); hit(T["tiga2"] + .5, .6)
+# 4 Devid
+wh(T["satu2"] - .1, .5, 1.6); wh(T["devid"] - .4, .35, .5); hit(T["devid"], .7); hit(T["devid"] + .5, .5); put(ping(880), T["kalabakan"] - .5, .5)
+# 5 Tarakan
+wh(T["dia"] - .1, .45, 1.2); wh(T["ditangkap"], .3, .5); boom(T["tarakan"], .7); wh(T["dan"] - .2, .35, .5); boom(T["sosma"], 1.0); put(ping(420), T["sosma"] + .02, .6)
+# 6 two answers
+wh(T["umno2"] - .1, .45, 1.1); hit(T["umno2"] + .35, .4); wh(T["parti"] - .2, .35, .5); hit(T["parti"] + .2, .4); put(ping(660), T["diluluskan"], .4)
+# 7 transcript
+wh(T["kenapa"] - .1, .4); hit(T["kenapa"] + .2, .5); wh(T["transkrip"] - .5, .45, .7)
+for i in range(5): put(pop(), T["transkrip"] + .15 + i * .45, .6)
+boom(T["disahkan"] - .15, 1.0)
+# 8 funds
+wh(T["polis2"] - .15, .5, 1.6); put(pop(), T["polis2"] + .85, .8); put(ping(660), T["dana"], .5)
+for k in ("tiada", "tiada2"): put(pop(), T[k] - .05, .9); hit(T[k], .35)
+# 9 penalties
+wh(T["tapi3"] - .1, .45, 1.2); hit(T["mainmain"], .7); wh(T["aset2"] - .2, .3, .5); put(ping(1760), T["dibekukan"], .6); hit(T["dibekukan"], .6); wh(T["kalau"] - .3, .35)
+wh(T["terlibat"] + .4, .3, .5); hit(T["dibatalkan"], .7); boom(T["diharamkan"], 1.1); boom(T["dibubarkan"], 1.3)
+# 10 child: almost silent, only the swing creaks
+def creak(t, g):
+    d = .5; n_ = int(d * SR); q = np.arange(n_) / SR; f = 620 + 90 * np.sin(2 * np.pi * 1.6 * q); put(np.sin(2 * np.pi * np.cumsum(f) / SR) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 38 * q))) * env(n_, .15, .3), t, g)
+for i in range(3): creak(T["sebab"] + .5 + i * 1.46, .07)
+# 11 question and outro
+wh(T["jadi2"] - .1, .35); hit(T["siapa"], .7); put(pop(), T["siapa"] + .25, 1); put(pop(), T["siapa"] + .6, 1); put(ping(990), T["komen"], .5)
+wh(T["end_vo"] + .8, .3); put(pop(), T["end_vo"] + 2.1, 1); put(pop(), T["end_vo"] + 2.6, 1)
 pk = np.max(np.abs(out)); out = np.tanh(out / pk * 1.6); out = out / np.max(np.abs(out)) * .85
 with wave.open(os.path.join(ROOT, "assets", "sfx.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
