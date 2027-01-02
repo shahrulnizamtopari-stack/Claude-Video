@@ -16,6 +16,7 @@ Status: **skrip dan storyboard menunggu kelulusan.** Orang: `orang-v2/`. Enjin: 
 > Tapi bila depan terbuka luas, haba pun lari sekali.
 > Jadi kau susun dinding kayu di belakang api. Haba terpantul balik pada kau. Kayu basah pun kering, sedia untuk dibakar.
 > Esok pagi, orang yang mencari lebih cepat jumpa kau. Sebab malam tadi, kau tak berjalan.
+> Sekarang, kau tahu dok?
 
 ## Storyboard
 
@@ -46,7 +47,7 @@ Status: **skrip dan storyboard menunggu kelulusan.** Orang: `orang-v2/`. Enjin: 
 | 21 | Kayu basah kering | Dekat: wap naik dari kayu, sebatang masuk api | | |
 | 22 | (senyap) | Luas, malam: satu cahaya oren kecil dalam hutan gelap, hujan | | |
 | 23 | Esok pagi | Kabus pagi, asap nipis naik; lampu suluh bergerak antara pokok | | |
-| 24 | tak berjalan | Kamera undur: dia duduk, angkat muka. 2-3 s tanpa suara | | Tahu Dok? |
+| 24 | tak berjalan. Sekarang, kau tahu dok? | Kamera undur: dia duduk, angkat muka. Tulisan "Tahu Dok?" muncul tepat masa disebut, lepas tu 2 s bunyi hutan sahaja | TAHU DOK? | |
 
 ## Fakta (setakat hasil carian; halaman asal belum dibaca penuh)
 
