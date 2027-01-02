@@ -95,7 +95,7 @@ and show the person alone (still close-ups plus a short walking / working test) 
   skin with soft shine, breathing and weight shift, head turning before the hands move.
 - Keep the same man and clothes unless the user says otherwise.
 
-**Built: `orang-v2/`** (character test, waiting for the user's verdict). TRELLIS / UniRig need an NVIDIA GPU and do not run here; not needed.
+**Built: `orang-v2/`** (**approved by the user: use this person in the next films**, not `orang.glb`). TRELLIS / UniRig need an NVIDIA GPU and do not run here; not needed.
 - `tools/bina.py` builds `assets/orang2.glb` in about 15 s: MakeHuman body (CC0: 85 joints, all fingers and toes) + face from the front picture +
   striped shirt and trousers (MakeHuman "male_casualsuit03", recoloured, sleeves and legs cut and given rolled cuffs) + 22 000 hair strands.
   `<venv>/bin/python bina.py front.jpg ../assets/orang2.glb` (venv: `bpy`, `scipy`, `opencv-python-headless`). Data: clone `makehumancommunity/makehuman`
