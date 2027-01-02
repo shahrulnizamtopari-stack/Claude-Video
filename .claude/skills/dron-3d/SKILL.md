@@ -179,6 +179,14 @@ Mix: voice at -14 LUFS, effects about 16 dB under it.
    - `rumah.js`: `U.belah` slides the false ceiling open, `U.kejut` is the red pressure shock running along the pipe, `bukaDaun`, `baringkan(name, floor, on, pose)` for people in bed, `rambut` (long hair over a face), a guard's cap.
    - `person(..., muka=[{}, {}])` in `alat/orang.py` gives each pose its own face (eyes shut, eyes wide, cheeky).
    - Sounds: `guli` (glass marble), `tok` (knuckles), `dentum` (pipe on its hook), beds `jengkerik` (crickets) and `seram` (uneasy hum).
+   **Something that falls or races, seen from beside it (`kabel-lif-video/`).** A lift whose ropes snap, in the same cut-open tower. Reusable:
+   - **Camera rides with the thing:** `drone(shots, { ride: (t) => ({ x: 0, y: yk(t), z: 0, turn: 0 }) })`; shots marked `on: true` are relative to it, the others stay in the world. Without `ride`, the camera
+     interpolates in world space and loses anything fast. One function `yk(t)` holds the height for the whole film; the floors behind give the speed, `shutter: .55` the blur.
+   - Hold the rider until about 0.55 s before a whip to a far place, or the frame shows a second of empty shaft.
+   - `menara.js`: six ropes that snap one by one, safety wedges that bite the rail with sparks (`percik`), speed governor whose arms fly out, drum brake (red = failed, orange = the answer), counterweight, landing doors, concrete dust.
+   - People: `gayut` (calm to braced), `lompat` (crouch to jump), `baring` (lying, shoes on), `himpit` (arms over the head), `leka` (walks while looking at a phone), made by `kondo-video/alat/orang.py`. Blink the lamp for 0.1 s when the pose changes model.
+   - The same noun comes back often ("lif", "kabel", "brek")? `say(word, n)` counts whole words over the whole script, and `dua-dua` is one word: count again after every change to the captions.
+   - Sounds: `tang` (a steel rope snaps), `gesek` (bed, steel jaws on a rail).
    - Story shape worth repeating: eerie hook, three suspects each crossed out with a joke, the cut that shows the real cause, an honest "not proven 100%", and a twist that points at the viewer.
 
    **Open sea and long bends (`jambatan-video/`):**

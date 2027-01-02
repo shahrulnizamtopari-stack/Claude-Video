@@ -202,6 +202,10 @@ Contoh: `dasarlaut2-video/`. Sebut "DRON 3D belahan sisi" atau "macam terowong v
 
 ![DRON 3D malam dan siasatan: guli](docs/styles/dron3d-guli.jpg)
 
+**Kamera ikut benda laju:** `kabel-lif-video/`. Lif jatuh dan meluncur naik, kamera melekat pada lif sementara tingkat berlari di belakang, nombor tingkat mengira, mesin dibuka untuk tunjuk brek. Sebut "macam video kabel lif".
+
+![DRON 3D lif jatuh: kabel lif](docs/styles/dron3d-lif.jpg)
+
 ![DRON 3D belahan sisi: terowong](docs/styles/dron3d-belahan.jpg)
 
 **Cara minta:**
