@@ -35,6 +35,9 @@ def overlay(im,g):
     if t0<CUTS[k]-3: t='|' # a caption never runs on into the next shot
     if t!='|': e=g-t0; cy=1610 if sh==1 and f>=42 else 1270 if sh==4 and t in('kena satu','titik kecil.') else 1630 if sh==4 else 1480; txt(im,(540,cy),t,CF,'#ffd21f' if t in KEY else 'white',1,.9+.1*ss(-1,2.5,e))
     if sh not in(11,) and not(sh==9 and f>56): x,y=WM[(g//192)%5]; txt(im,(x,y),'Tahu Dok?',F(36),'white',.42,shadow=False)
+def crown(im): # shot 8: scalp showing at the hair whorl looked like a wound -> hair colour
+    a=np.asarray(im).astype(float); y,x=np.mgrid[0:a.shape[0],0:a.shape[1]]; reg=np.clip(1.6-1.0*np.hypot((x-292)/62,(y-440)/42),0,1); red=np.clip((a[...,0]-a[...,1]-3)/9,0,1)
+    w=np.asarray(Image.fromarray((reg*red*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2)))/255.; w=np.clip(w*1.5,0,1)[...,None]; L=a.mean(-1,keepdims=True); hair=np.minimum(L*.75,30)*np.array([1.1,.97,.93]); return Image.fromarray(np.clip(a*(1-w)+hair*w,0,255).astype('uint8'))
 def sound():
     SR=48000; T=N/FPS; n=int(SR*T); t=np.arange(n)/SR; rng=np.random.default_rng(1); mix=np.zeros(n); fr=np.fft.rfftfreq(n,1/SR); norm=lambda x:x/abs(x).max()
     def nz(a,b): return norm(np.fft.irfft(np.fft.rfft(rng.standard_normal(n))*np.exp(-((np.log(np.maximum(fr,1))-np.log((a*b)**.5))/(np.log(b/a)/2))**2),n))
@@ -53,7 +56,7 @@ def sound():
     o=np.tanh(mix*1.1)*.55*duck+v*.95; o*=np.clip((T-t)/.12,0,1); w=wave.open('renders/mix.wav','wb'); w.setparams((1,2,SR,0,'NONE','')); w.writeframes((np.clip(o/max(1,abs(o).max()),-1,1)*32000).astype('<i2').tobytes()); w.close()
 if __name__=='__main__':
     def frame(g):
-        k=next(i for i in range(11) if CUTS[i]<=g<CUTS[i+1]); im=Image.open('%s/s%02d_%04d.png'%(SRC,k+1,g-CUTS[k])).convert('RGB').resize((1080,1920),Image.LANCZOS); im=im.filter(ImageFilter.UnsharpMask(1.6,45,2)).convert('RGBA'); overlay(im,g); return im.convert('RGB')
+        k=next(i for i in range(11) if CUTS[i]<=g<CUTS[i+1]); im=Image.open('%s/s%02d_%04d.png'%(SRC,k+1,g-CUTS[k])).convert('RGB'); im=crown(im) if k==7 else im; im=im.resize((1080,1920),Image.LANCZOS); im=im.filter(ImageFilter.UnsharpMask(1.6,45,2)).convert('RGBA'); overlay(im,g); return im.convert('RGB')
     if STEP>1:
         fs=[g for g in range(N) if os.path.exists('%s/s%02d_%04d.png'%(SRC,(k:=next(i for i in range(11) if CUTS[i]<=g<CUTS[i+1]))+1,g-CUTS[k]))]; per=40
         for p in range(0,len(fs),per):
