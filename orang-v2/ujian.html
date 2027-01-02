@@ -1,0 +1,2 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style><script type="importmap">{"imports":{"three":"/rumah-tiang-video/assets/lib/three.module.min.js"}}</script>
+<script type="module">const p = new URLSearchParams(location.search); try { const { makeUjian } = await import("./assets/ujian.js"); window.film = await makeUjian(+p.get("w"), +p.get("h")); document.body.append(film.w.renderer.domElement); window.ready = 1; } catch (e) { window.err = String(e.stack || e); }</script>

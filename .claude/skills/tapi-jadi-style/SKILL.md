@@ -93,10 +93,23 @@ and show the person alone (still close-ups plus a short walking / working test) 
   stiff cloth, poses that slide from one to the next with no shift of weight.
 - Aim: separate bending fingers that grip what they hold, real feet, side views that hold up, hair with an uneven edge, cloth folds (normal map),
   skin with soft shine, breathing and weight shift, head turning before the hands move.
-- Options (none tried yet): a rigged GLB / FBX model with fingers supplied by the user; a free human base model with fingers, dressed here;
-  or rebuilding from more pictures (front, back, both sides, face, hands, feet, same clothes and light).
 - Keep the same man and clothes unless the user says otherwise.
-- Checked in the cloud machine (4 cores, 15 GB, no GPU): **Blender works** (`pip install bpy` in a venv, 428 MB; a 480 px test render took 1.5 s on the CPU).
-  Reachable: Blender's human base meshes (`download.blender.org/demo/asset-bundles/human-base-meshes/`; licence not read yet) and MakeHuman's CC0 `base.obj`.
-  TRELLIS (image to 3D) needs an NVIDIA GPU with 16 GB, UniRig 8 GB: not possible here. The user can run TRELLIS.2 on its Hugging Face page and send the GLB.
-  Plan: GLB from the user for face and clothes → hands and feet from a base mesh → skeleton, skinning and baked textures in Blender → GLB for `man.js`.
+
+**Built: `orang-v2/`** (character test, waiting for the user's verdict). TRELLIS / UniRig need an NVIDIA GPU and do not run here; not needed.
+- `tools/bina.py` builds `assets/orang2.glb` in about 15 s: MakeHuman body (CC0: 85 joints, all fingers and toes) + face from the front picture +
+  striped shirt and trousers (MakeHuman "male_casualsuit03", recoloured, sleeves and legs cut and given rolled cuffs) + 22 000 hair strands.
+  `<venv>/bin/python bina.py front.jpg ../assets/orang2.glb` (venv: `bpy`, `scipy`, `opencv-python-headless`). Data: clone `makehumancommunity/makehuman`
+  (`MH_DATA` = its `makehuman/data/`) and the system asset pack `files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip` (`MH_PACK` = unzipped folder with `clothes/ skins/ hair/ eyes/`).
+  Use only MakeHuman's data (CC0), not its source code (AGPL).
+- `tools/muka.py` fits the face: picture landmarks (rows and distances from the middle line) -> target weights in `muka.json`, then a small warp so eyelids,
+  lips and nose land exactly on the picture. **The mesh must match the picture, never shift the texture**, or the painted eye lands on the eyelid.
+  For another person: read the landmarks off a gridded crop and edit `L`, `LU`, `LD`, `LIPS`, `CX`, and the hairline table `TH` / `HY` in `bina.py`.
+- `assets/orang2.js`: `put, stand, walk(distance), hand(side, point, fingers, palm, elbow, grip), fist, relax, hang, foot, back, head, gaze, blink, breathe, drop`.
+  The walking foot is planted in the world (no sliding). Eyes rest at 0.12 closed; fully open looks like a stare. Keep blinks short.
+- `assets/ujian.js`: the five test shots in the stilt-house world. Stills: `tools/klip.mjs out 720 1280 t1 t2`; frames: `--range 0 516 3 k`.
+  `uji.html` + `tools/foto.mjs`: neutral studio stage for checking the model.
+- Solved: eye shell (cornea) needs its own clear material; picture's side light is evened between both halves of the face; only project the picture on the front
+  of the face (side edges carry a cool rim light); skin diffuse wraps past the shadow edge with red, diffuse only (wrapping specular gives fireflies);
+  collar takes its weights from the cloth below it; body under the cloth is deleted or it pokes through.
+- Sun direction `[-0.35, 0.75, 0.8]` keeps the yard clear of tree shade; dappled light on the face looks like stains.
+- Still simple: cloth folds do not react to movement, no talking mouth, closed lids are dark in close-up.

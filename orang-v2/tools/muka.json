@@ -1,0 +1,131 @@
+{
+ "targets": {
+  "eyes/l-eye-corner1-down": 0.518,
+  "eyes/l-eye-corner2-up": 0.071,
+  "eyes/l-eye-height1-incr": 0.144,
+  "eyes/l-eye-height2-incr": 0.163,
+  "eyes/l-eye-height3-incr": 0.142,
+  "eyes/l-eye-scale-incr": 1.0,
+  "eyes/l-eye-trans-down": 0.209,
+  "nose/nose-nostrils-angle-up": 0.328,
+  "nose/nose-nostrils-width-decr": 0.1,
+  "nose/nose-scale-horiz-decr": 0.031,
+  "nose/nose-scale-vert-incr": 0.058,
+  "nose/nose-trans-up": 0.029,
+  "mouth/mouth-angles-up": 0.475,
+  "mouth/mouth-lowerlip-height-incr": 0.138,
+  "mouth/mouth-lowerlip-middle-up": 0.151,
+  "mouth/mouth-lowerlip-volume-incr": 0.02,
+  "mouth/mouth-scale-horiz-decr": 0.065,
+  "mouth/mouth-scale-vert-decr": 0.181,
+  "mouth/mouth-trans-down": 0.218,
+  "mouth/mouth-upperlip-height-decr": 0.231,
+  "mouth/mouth-upperlip-middle-down": 0.09,
+  "chin/chin-bones-decr": 0.102,
+  "chin/chin-bones-incr": 0.141,
+  "chin/chin-height-decr": 0.106,
+  "chin/chin-height-incr": 0.334,
+  "cheek/l-cheek-inner-decr": 0.068,
+  "cheek/l-cheek-inner-incr": 0.341,
+  "head/head-fat-decr": 0.156,
+  "head/head-scale-horiz-decr": 0.241,
+  "head/head-scale-vert-decr": 0.694,
+  "ears/l-ear-lobe-incr": 0.145,
+  "ears/l-ear-scale-decr": 0.021,
+  "ears/l-ear-scale-vert-decr": 0.132,
+  "ears/l-ear-trans-down": 0.597,
+  "ears/l-ear-wing-decr": 0.129,
+  "forehead/forehead-temple-incr": 0.071,
+  "eyebrows/eyebrows-angle-up": 0.023,
+  "eyes/l-eye-trans-out": 0.148
+ },
+ "k": 0.006735052057011993,
+ "c": 10.167950760221762,
+ "points": {
+  "wing": [
+   11690,
+   27.5,
+   470
+  ],
+  "tip": [
+   294,
+   0,
+   463
+  ],
+  "base": [
+   317,
+   0,
+   481
+  ],
+  "corner": [
+   7122,
+   34.5,
+   511.5
+  ],
+  "uplip": [
+   362,
+   0,
+   500.5
+  ],
+  "lowlip": [
+   496,
+   0,
+   526
+  ],
+  "line": [
+   474,
+   0,
+   511
+  ],
+  "outer": [
+   6808,
+   66.5,
+   422.5
+  ],
+  "inner": [
+   6853,
+   21.5,
+   422.5
+  ],
+  "up": [
+   6785,
+   43.5,
+   409.5
+  ],
+  "low": [
+   6828,
+   43.5,
+   425
+  ],
+  "chin": [
+   991,
+   0,
+   575
+  ],
+  "jaw": [
+   7692,
+   71,
+   540
+  ],
+  "jaw2": [
+   7614,
+   83,
+   505
+  ],
+  "cheek": [
+   11844,
+   92,
+   455
+  ],
+  "earlobe": [
+   12329,
+   94,
+   494
+  ],
+  "eartop": [
+   12002,
+   111,
+   419
+  ]
+ }
+}
