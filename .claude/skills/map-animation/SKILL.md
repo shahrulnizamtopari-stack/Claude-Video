@@ -224,3 +224,11 @@ ducked under the voice, final −13 LUFS, TP −1). The remix only touches audio
 - Several SVGs with the same gradient `id` break when the first one is hidden: give each a unique id.
 - Killing a shell that runs a render chain also cancels the running render ("render_cancelled_parent_exited").
 - `at()` must strip the punctuation used in FIX (`.,?:`), or words like "Maphilindo:" are not found.
+
+## Faces of leaders (added with `iran-balas-video/`, user's favourite touch)
+- User: big faces of the real people make it "lagi padu". Use them in four places: hook face-off (blue/red halves, slanted light line, the two part
+  like doors and the map attack plays), "X kata / Y janji" (speaker bright, the other dimmed), "yang buat keputusan" (both go grey, fade, victims' lights appear), vote buttons.
+- Code: `FT`, `FP`, `put(face, cx, y, scale, opacity, brightness, grey)` in `iran-balas-video/index.html`. Real photos only, never AI: whitehouse.gov portraits,
+  kremlin.ru (CC BY 4.0, many heads of state). Cut with `npx hyperframes remove-background`, rim light baked into the PNG. Name plate with the office, credit line on screen.
+- A quote card under a face must name who said it; if it was someone else, title the card with that person or body.
+- `#cards` gets a transform while shaking, so full-screen layers inside it need explicit width and height, not `inset:0`.

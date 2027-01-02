@@ -89,7 +89,7 @@ def at(t, c=1):
             c -= 1
             if not c: return w["s"]
     raise SystemExit("not found " + t)
-SPEC = """balas sasarannya dilaporkan awam sabtu empat minhad udeid salem satu saudi iran2=iran:2 radar musnah tapi2=tapi:2 disahkan kedutaan dron terbakar tapi3=tapi:3 bukan
+SPEC = """balas sasarannya amerika dilaporkan awam sabtu empat minhad udeid salem satu saudi iran2=iran:2 radar musnah tapi2=tapi:2 disahkan kedutaan dron terbakar tapi3=tapi:3 bukan
 sekarang harganya riyadh2=riyadh:2 belas kuwait2=kuwait:2 dubai seorang semua langit iran4=iran:4 tujuh semula muda lapan bulan dan3=dan:4 kita selat ditutup penunjuk brent seratus trump sederhana iran7=iran:7 dahsyat buat mati ditanya jadi2=jadi:2 siapa2=siapa:2 berhenti komen"""
 T = {}
 for s in SPEC.split():

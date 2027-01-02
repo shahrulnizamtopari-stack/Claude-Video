@@ -56,8 +56,8 @@ def count(t, d=1.2, k=16):
     for i in range(k): put(tick(), t + d * (1 - (1 - i / k) ** .5), 1)
 def hit(t, g=.6, d=.5): put(impact(d), t, g)
 def wh(t, g=.4, d=.8): put(whoosh(d), t, g)
-# 0 hook
-wh(0, .3); boom(T["balas"] + .1, 1.3); hit(T["balas"] + .32, .6); wh(T["sasarannya"] - .2, .3, .5); hit(T["sasarannya"], .5); hit(T["awam"], .8)
+# 0 hook: two faces, then they part and the strikes land on "Amerika"
+wh(0, .3); boom(T["balas"], 1.2); wh(T["sasarannya"] - .05, .5, .8); wh(T["amerika"] - .75, .45, .9); boom(T["amerika"] + .02, 1.3); hit(T["amerika"] + .2, .6); hit(T["awam"], .8)
 # 1 four bases: incoming whistle then a hit on each name
 wh(T["sabtu"] - .2, .35); hit(T["empat"], .6)
 for k in ("minhad", "udeid", "salem", "saudi"): wh(T[k] - .85, .4, .9); boom(T[k] + .03, .9); put(ping(660), T[k] + .05, .3)
@@ -78,9 +78,10 @@ wh(T["iran4"] - .4, .35, 1.2); count(T["iran4"] + .4, T["tujuh"] - T["iran4"] - 
 # 6 strait
 wh(T["dan3"] - .1, .45, 1.2); hit(T["selat"], .35); boom(T["ditutup"] - .05, 1.3); wh(T["penunjuk"] - .2, .3, .5); count(T["brent"], .5, 10); hit(T["seratus"], .7)
 # 7 two stories
-wh(T["trump"] - .1, .45, 1.1); hit(T["trump"] + .3, .4); wh(T["iran7"] - .2, .35, .5); hit(T["iran7"] + .1, .45); boom(T["dahsyat"], 1.0)
+wh(T["trump"] - .1, .45, 1.1); boom(T["trump"] + .22, .8); wh(T["iran7"] - .2, .35, .5); boom(T["iran7"] + .15, .8); boom(T["dahsyat"], 1.0)
+wh(T["buat"] + .9, .25, 1.2)
 # 8 lights: nearly silent, soft bells as they appear
-for i in range(7): put(ping(523 * (1, 1.2, 1.5, 1.8, 2, 2.4, 3)[i]), T["buat"] - .1 + i * .28, .1)
+for i in range(7): put(ping(523 * (1, 1.2, 1.5, 1.8, 2, 2.4, 3)[i]), T["mati"] - 1.0 + i * .2, .1)
 put(ping(262), T["ditanya"], .25)
 # 9 question and outro
 wh(T["jadi2"] - .1, .35); hit(T["siapa2"], .6); put(pop(), T["berhenti"] - .1, 1); put(pop(), T["berhenti"] + .3, 1); put(ping(990), T["komen"], .5)

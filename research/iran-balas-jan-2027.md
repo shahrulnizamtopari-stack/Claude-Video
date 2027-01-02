@@ -21,3 +21,8 @@ Situasi bergerak. Semak semula setiap angka sebelum VO dan sebelum post.
 | Rakyat Malaysia | tiada laporan terjejas (Wisma Putra, 2 Jan); tak masuk VO | BusinessToday (ringkasan carian) |
 
 Pautan: https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/ · https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes · https://nbcnews.com/world/iran/live-blog/live-updates-iran-retaliatory-strikes-attack-us-israel-middle-east-rcna617424 · https://www.stripes.com/theaters/middle_east/2027-01-02/iran-retaliation-strikes-us-forces-23925253.html · https://thedefensepost.com/2027/01/02/gulf-states-jordan-report-incoming-missiles-as-iran-retaliates/
+
+## Foto
+- `assets/img/trump.png`: potret rasmi Presiden, whitehouse.gov (karya kerajaan AS).
+- `assets/img/pezeshkian.png`: Sergey Bobylev, GECF summit host photo agency, http://en.kremlin.ru/events/president/news/81098 (laman berlesen CC BY 4.0). Latar dibuang, rim cahaya ditambah.
+- Petikan "intense and devastating" ialah Ketua Staf tentera, bukan Pezeshkian: kad dilabel TENTERA IRAN.
